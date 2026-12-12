@@ -265,6 +265,9 @@ RELEASE_BIASES = (
     "Storm tide is still water less ground with no walls and no time for water to travel "
     "(MC-3): an upper bound, largest behind berms and dunes the rule ignores; no waves, so "
     "understated in VE.",
+    "The per-year storm-tide figure counts still-water levels up to 1,000 years; a building "
+    "first wet beyond 500 years has a per-year figure with no damage at 1-in-10, 100 or 500 "
+    "years (B2b).",
     "Values are Hazus replacement costs per ft2 times PLUTO gross floor area: not market values "
     "(D-16). Lots with several buildings are split by footprint share only inside the Brooklyn "
     "box; elsewhere their value is empty.",
