@@ -51,11 +51,16 @@ are not independent.
 
 ## 2. Curve fit with a point mass at zero
 
-**For:** a hazard curve per cell in CRC's canonical format, so `for_assets` can read a 1-in-N-year hail size.
+**For:** a hazard curve per cell in CRC's canonical format (Dataset 2.0), so crc-sdk's `evaluate` can read a
+1-in-N-year hail size.
 
-**Rule.** The pooled sample is passed to crc-sdk (`HazardDataset.from_table` with a curve-fit policy). The
-share of zero years becomes a point mass at zero; the positive values are fitted with a Gumbel distribution
-bounded below at zero. Where the fit is refused the SDK keeps a tabulated curve.
+**Rule.** The pooled sample is sorted, clipped at zero and resampled to 1,001 even probabilities (linear order
+statistics); the 999 interior knots go to crc-sdk (`Dataset.from_quantiles`) and are fitted by crc-framework
+(`HurdleQuantileFit`, Gumbel). The share of zero years becomes a point mass at zero; the positive values are
+fitted with a Gumbel distribution above it. Knots that all share one value are a point mass. Where no fit
+converges the knots are kept as a tabulated curve (`FitFailure.KEEP_EVIDENCE`). Until crc-sdk 0.11 the SDK did
+the resampling itself (`HazardDataset.from_table` with a curve-fit policy); crc-lab does it since the move to
+1.2 (`docs/reports/u6-hail-explorer-1.2.0.md`).
 
     P(annual maximum ≤ x) = p0 + (1 − p0) × Gumbel(x)        for x > 0,   p0 = share of hail-free years
 
@@ -64,7 +69,7 @@ bounded below at zero. Where the fit is refused the SDK keeps a tabulated curve.
 
 **Weakness.** The curve describes reports in a cell and its neighbours, not hail at a point.
 
-**Code:** `src/crc_lab/curves/fit.py`; the fitting itself is crc-sdk's.
+**Code:** `src/crc_lab/curves/fit.py`; the fitting itself is crc-framework's.
 
 ## 3. Report circle (nearest-N density)
 

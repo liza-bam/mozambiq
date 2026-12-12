@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 import argparse
-import json
 import time
 from pathlib import Path
 
 import duckdb
 import pyarrow.parquet as pq
-from crc_sdk.types import SourceProvenance
 
 from crc_lab.curves import annual_maxima as am_mod
 from crc_lab.curves import fit, sensitivity
@@ -32,16 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     started = time.time()
 
-    card = json.loads(args.events.with_suffix(".card.json").read_text())
-    provenance = SourceProvenance(
-        provider="NOAA NCEI",
-        dataset="Storm Events Database (bulk CSV), Texas, cleaned by crc-lab",
-        version=f"snapshot {card['retrieved_at'][:10]}",
-        uri=card["source_url"],
-        licence=card["licence"],
-        attribution=card["attribution"],
-        retrieved_at=card["retrieved_at"],
-    )
+    source = fit.storm_events_source(args.events)
     con = duckdb.connect()
     boundary = texas_boundary(args.cache)
     cells = intersecting_cells(boundary.wkb, 5)
@@ -58,21 +47,22 @@ def main(argv: list[str] | None = None) -> int:
     for hazard in fit.HAZARDS:
         path = args.out / f"{hazard}.parquet"
         diagnostics = args.out / f"{hazard}.diagnostics.parquet"
-        _, warns = fit.fit_hazard(
-            am, hazard, window, variant, provenance, path, diagnostics=diagnostics
-        )
-        card_out = fit.data_card(hazard, window, variant, provenance, path, am_summary, warns)
+        warns = fit.fit_hazard(am, hazard, window, variant, path, diagnostics=diagnostics)
+        card_out = fit.data_card(hazard, window, variant, source, path, am_summary, warns)
         card_out["cities"] = fit.evaluate_points(path, sensitivity.CITIES)
         fit.write_json(args.out / f"{hazard}.card.json", card_out)
         print(f"{hazard}: {card_out['curve_kinds']}")
         write_horizon_files(
-            path,
+            fit.curve_files(path),
             hazard,
             {5: cells},
             args.site,
             horizons=(window.end,),
             pathway=fit.PATHWAY,
-            release=f"crc-lab curves from NOAA Storm Events, {provenance.version}",
+            release=f"crc-lab curves from NOAA Storm Events, {source.release.id}",
+            unit=fit.HAZARDS[hazard]["unit"],
+            value_semantics=fit.HAZARDS[hazard]["semantics"]
+            + f"; k={variant.k} ring pooling; {window.start}-{window.end}",
         )
         if args.verify:
             check = fit.verify_shipped(path, args.site / hazard / f"{window.end}.json")
@@ -84,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.sensitivity:
         work = args.out / "sensitivity"
         work.mkdir(exist_ok=True)
-        results = sensitivity.run(am, window.end, provenance, work)
+        results = sensitivity.run(am, window.end, work)
         fit.write_json(work / "results.json", results)
         args.note.write_text(sensitivity.markdown(results))
         print(f"sensitivity: {len(results['variants'])} variants -> {args.note}")

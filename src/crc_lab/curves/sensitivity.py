@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import pyarrow as pa
-from crc_sdk.types import SourceProvenance
 
 from crc_lab.curves import fit
 from crc_lab.curves.annual_maxima import Window
@@ -37,7 +36,7 @@ VARIANTS = [
 SHOW = (10, 50, 100)
 
 
-def run(am: pa.Table, end: int, provenance: SourceProvenance, work: Path) -> dict[str, Any]:
+def run(am: pa.Table, end: int, work: Path) -> dict[str, Any]:
     """Fit every variant for both hazards; return city values and curve-kind counts per variant."""
     out: dict[str, Any] = {"cities": CITIES, "return_periods": list(SHOW), "variants": []}
     for variant in VARIANTS:
@@ -51,9 +50,7 @@ def run(am: pa.Table, end: int, provenance: SourceProvenance, work: Path) -> dic
         }
         for hazard in fit.HAZARDS:
             path = work / f"{hazard}-{variant.label}.parquet"
-            _, warns = fit.fit_hazard(
-                am, hazard, Window(variant.start, end), variant, provenance, path
-            )
+            warns = fit.fit_hazard(am, hazard, Window(variant.start, end), variant, path)
             rows = fit.evaluate_points(path, CITIES, return_periods=SHOW)
             entry["hazards"][hazard] = {
                 "kinds": fit.curve_kind_counts(path),
@@ -68,7 +65,7 @@ def markdown(results: dict[str, Any]) -> str:
     """One table per hazard and return period: cities × variants, plus curve kinds per variant."""
     lines = ["# Phase 3 note: sensitivity of the hail and gust curves", ""]
     lines.append(
-        "Values at ten city centres (the cell containing the point), from `for_assets`, for each way of building the "
+        "Values at ten city centres (the cell containing the point), from crc-sdk's `evaluate`, for each way of building the "
         "curves. The default is one ring of pooling (7 cells), window 1996–end, Gumbel with a zero atom. "
         "Units: hail mm, gust m/s. Every number is computed by the build (`just curves-sensitivity`)."
     )

@@ -16,9 +16,7 @@ HERE = Path(__file__).parent
 
 #: whole test files whose subject still imports removed crc-sdk modules
 PARKED_FILES = {
-    "test_curves.py": "hail curves: crc_sdk.fitting, HazardDataset.from_table",
     "test_explorer.py": "explorer: crc_sdk.connectors, CRC Open through HazardDataset",
-    "test_risk_layer.py": "hail risk layer: reaches crc_lab.curves.fit",
     "test_sources.py": "explorer sources: HazardDataset, IBTrACSPlan, NOAAExtremeWaterLevelPlan",
     "validation/test_data_source_check_era5.py": "draft assessment, not yet ported",
     "validation/test_data_source_check_jrc_flood_011.py": (
@@ -29,7 +27,6 @@ PARKED_FILES = {
 #: single tests in files that otherwise run
 PARKED_TESTS = {
     "test_impacts.py::test_crc_expressions_match_the_callables": "crc_sdk.impacts.ImpactExpression",
-    "test_impacts.py::test_plant_parameters_follow_year_and_mounting": "reaches crc_lab.curves.fit",
     "test_crc_surface.py::test_real_repository_uses_only_names_the_installed_upstream_has": (
         "true again when every project is ported"
     ),

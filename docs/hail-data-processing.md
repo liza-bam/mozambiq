@@ -48,10 +48,10 @@ Code: `src/crc_lab/curves/`. Report: [reports/3-curves.md](reports/3-curves.md).
    there was no report. 73% of cell-years are zero.
 2. **Pooling.** A cell's sample is its own 30 values plus those of its six neighbours (210 values). This steadies
    the estimate and smooths real differences over about 35 km.
-3. **Fit.** crc-sdk fits the sorted sample as a Gumbel distribution with a point mass at zero for the hail-free
-   years (`HazardDataset.from_table`, lower bound 0). The result is a standard CRC hazard dataset: horizon 2025,
-   pathway `observed`.
-4. **Use.** `for_assets` reads the 1-in-N-year hail size at any point. The explorer shows the curve per cell.
+3. **Fit.** crc-framework fits the sorted sample (999 knots, lower bound 0) as a Gumbel distribution with a point
+   mass at zero for the hail-free years (`Dataset.from_quantiles(...).fit(HurdleQuantileFit(...))`). The result
+   is a standard CRC dataset: period 1996–2025 (horizon 2025), scenario `observed`.
+4. **Use.** crc-sdk's `evaluate` reads the 1-in-N-year hail size at any point. The explorer shows the curve per cell.
 
 Assumption: the curve describes reports in a 253 km² cell and its neighbours, not hail at a point.
 

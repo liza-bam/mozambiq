@@ -87,3 +87,46 @@ def test_variant_label_and_hazard_specs() -> None:
     assert set(fit.HAZARDS) == {"hail_size", "thunderstorm_gust"}
     assert fit.HAZARDS["hail_size"]["unit"] == "mm"
     assert fit.HAZARDS["thunderstorm_gust"]["unit"] == "m/s"
+
+
+def test_knots_are_0_11_linear_order_statistics() -> None:
+    knots = fit.interior_knots([3.0, -1.0, 1.0])
+    assert len(knots) == 999 and len(fit.INTERIOR) == 999
+    # sorted, clipped at 0, then linear between 0 (p=0), 1 (p=0.5) and 3 (p=1)
+    assert knots[0] == 0.002 and knots[499] == 1.0 and abs(knots[-1] - 2.996) < 1e-12
+    assert fit.interior_knots([]) is None
+    assert set(fit.interior_knots([5.0])) == {5.0}
+
+
+def test_fit_gives_hurdles_point_masses_and_values_at_points(tmp_path: Path) -> None:
+    import numpy as np
+
+    centre = h3.latlng_to_cell(31.0, -99.0, 5)
+    ring = [h3.str_to_int(c) for c in h3.grid_disk(centre, 1)]
+    far = [h3.str_to_int(c) for c in h3.grid_disk(h3.latlng_to_cell(26.0, -106.0, 5), 1)]
+    rng = np.random.default_rng(3)
+    rows = []
+    for year in range(1996, 2026):
+        for cell in ring:
+            hail = float(rng.gumbel(30, 10)) if rng.random() < 0.4 else 0.0
+            rows.append((cell, year, max(hail, 0.0)))
+        for cell in far:
+            rows.append((cell, year, 0.0))
+    am = pa.table(
+        {
+            "cell": pa.array([r[0] for r in rows], pa.uint64()),
+            "year": pa.array([r[1] for r in rows], pa.int32()),
+            "hail_mm": [r[2] for r in rows],
+            "gust_ms": [0.0] * len(rows),
+        }
+    )
+    out = tmp_path / "hail_size.parquet"
+    warnings = fit.fit_hazard(am, fit.HAIL, am_mod.Window(1996, 2025), fit.Variant(), out)
+    assert fit.curve_files(out) == [out] and warnings == []
+    kinds = fit.curve_kind_counts(out)
+    assert kinds["point_mass"] == 7 and kinds["hurdle:gumbel_r"] == 7
+    lat, lon = h3.cell_to_latlng(centre)
+    (row,) = fit.evaluate_points(out, [{"name": "c", "lon": lon, "lat": lat}])
+    values = [row[f"value_rp{t}"] for t in fit.RETURN_PERIODS]
+    assert values == sorted(values) and values[-1] > 30
+    assert row["hazard_name"] == fit.HAIL and row["horizon"] == 2025
