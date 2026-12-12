@@ -216,6 +216,9 @@ def test_no_events_means_no_loss() -> None:
 
 
 def test_crc_expressions_match_the_callables() -> None:
+    import crc_framework as cf
+    import numpy as np
+
     from crc_lab.impacts import crc_adapter
 
     built = crc_adapter.expressions()
@@ -223,12 +226,21 @@ def test_crc_expressions_match_the_callables() -> None:
     for name, entry in built.items():
         assert entry["monotonicity"] == "non_decreasing", name
         assert entry["max_abs_gap"] < (1e-12 if entry["exact"] else 1e-4), name
-        calibration = entry["expression"].calibration
-        assert calibration.exposure_variable == "hail_diameter_obs_mm"
-        assert calibration.impact_metric == "damage_ratio"
+        impact = entry["expression"]
+        assert impact.input.quantity == "hail_diameter_obs_mm"
+        assert impact.input.unit is cf.LengthUnit.MILLIMETRE
+        assert impact.output == cf.Ratio()
     assert float(built["pv_plant_hail_v0"]["expression"].evaluate(50.8)) == pytest.approx(
         0.1248, abs=1e-4
     )
+    # the solar plant cases, resolved from the one contextual impact, are the callable
+    model = crc_adapter.plant_model()
+    fine = np.linspace(0.0, 200.0, 2001)
+    cases = crc_adapter.plant_cases()
+    assert len(cases) == 4
+    for context, arguments in cases:
+        values = np.asarray(model.resolve(context).evaluate(fine), dtype=float)
+        assert np.max(np.abs(values - hc.pv_plant_hail(fine, **arguments))) < 1e-12, context
 
 
 def test_plant_parameters_follow_year_and_mounting() -> None:

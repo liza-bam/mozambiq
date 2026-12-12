@@ -26,7 +26,6 @@ PARKED_FILES = {
 }
 #: single tests in files that otherwise run
 PARKED_TESTS = {
-    "test_impacts.py::test_crc_expressions_match_the_callables": "crc_sdk.impacts.ImpactExpression",
     "test_crc_surface.py::test_real_repository_uses_only_names_the_installed_upstream_has": (
         "true again when every project is ported"
     ),
