@@ -201,13 +201,28 @@ def bootstrap(
     *,
     reps: int = 200,
     seed: int = 5,
+    workers: int | None = None,
 ) -> dict[str, Any]:
-    """Cell bootstrap: resample cells with replacement, refit, keep parameters and per-cell rates."""
+    """Cell bootstrap: resample cells with replacement, refit, keep parameters and per-cell rates.
+
+    The resamples are drawn here, in order, from one generator; the refits are independent and
+    run in ``workers`` processes (default one per CPU; 1 runs them here), collected in the
+    order drawn, so the result does not depend on ``workers``. A script calling this needs the
+    ``if __name__ == "__main__"`` guard.
+    """
     rng = np.random.default_rng(seed)
+    samples = [rng.integers(0, len(counts), len(counts)) for _ in range(reps)]
+    jobs = [(counts[i], pop[i], road[i], region[i], years, model) for i in samples]
+    workers = min(workers or os.cpu_count() or 1, max(reps, 1))
+    if workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            fits = list(pool.map(fit, *zip(*jobs, strict=True), chunksize=8))
+    else:
+        fits = [fit(*job) for job in jobs]
     params, rhos = [], []
-    for _ in range(reps):
-        idx = rng.integers(0, len(counts), len(counts))
-        f = fit(counts[idx], pop[idx], road[idx], region[idx], years, model)
+    for f in fits:
         params.append((f.floor, f.b_pop, f.b_road))
         rhos.append(reporting_rate(pop, road, f.floor, f.b_pop, f.b_road))
     p, r = np.array(params), np.array(rhos)

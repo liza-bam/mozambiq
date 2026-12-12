@@ -316,3 +316,34 @@ def test_remembered_curve_tables_equal_a_fresh_read_and_follow_rewrites(tmp_path
     fit.fit_hazard(am, fit.HAIL, am_mod.Window(1996, 2025), fit.Variant(), out)
     assert not fit._read_table(out).equals(fresh)
     assert fit._read_table(out).equals(Dataset.open(out).read().table)
+
+
+def test_bootstrap_in_worker_processes_equals_the_serial_loop() -> None:
+    from crc_lab.assets import reporting_bias as rb
+
+    rng = np.random.default_rng(3)
+    region = np.repeat(np.arange(4), 60)
+    pop = rng.lognormal(1.5, 1.8, 240)
+    road = rng.gamma(1.2, 0.08, 240)
+    rho = rb.reporting_rate(pop, road, 0.2, 0.05, 2.0)
+    counts = rng.poisson(30.0 * rng.uniform(0.5, 4.0, 4)[region] * rho).astype(float)
+
+    def before(reps: int, seed: int) -> dict:  # the loop before Stage S
+        draw = np.random.default_rng(seed)
+        params, rhos = [], []
+        for _ in range(reps):
+            idx = draw.integers(0, len(counts), len(counts))
+            f = rb.fit(counts[idx], pop[idx], road[idx], region[idx], 30.0, "both")
+            params.append((f.floor, f.b_pop, f.b_road))
+            rhos.append(rb.reporting_rate(pop, road, f.floor, f.b_pop, f.b_road))
+        return {"params": params, "rhos": np.array(rhos)}
+
+    old = before(12, 5)
+    p = np.array(old["params"])
+    q = lambda a: [float(np.quantile(a, 0.05)), float(np.quantile(a, 0.95))]  # noqa: E731
+    for workers in (1, 3):
+        new = rb.bootstrap(counts, pop, road, region, 30.0, "both", reps=12, workers=workers)
+        assert new["floor"] == q(p[:, 0]) and new["b_pop"] == q(p[:, 1])
+        assert new["b_road"] == q(p[:, 2])
+        assert np.array_equal(new["rho_lo"], np.quantile(old["rhos"], 0.05, axis=0))
+        assert np.array_equal(new["rho_hi"], np.quantile(old["rhos"], 0.95, axis=0))
