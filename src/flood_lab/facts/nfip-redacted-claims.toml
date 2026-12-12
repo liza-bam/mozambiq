@@ -138,6 +138,16 @@ passage = "fields sum_net_building_paid_target_day and causeOfDamage per query i
 note = "Other cause tallies (claims dated on the target day): 2021-09-02 Kings 4:28, 0:3, 1:2, 2:4, Queens 4:35, 2:5, 1:2, 0:1; 2023-09-29 Kings 4:147, 0:12, 2:2, 1:5, empty 1, Queens 4:175, 0:12, 3:1, 1:4, 2:9, empty 2."
 verdict_note = ""
 
+[[fact]]
+name = "b4_five_counties"
+claimed = ""
+observed = "B4 (2026-12-12): every claim with state 'NY', countyCode one of 36005, 36047, 36061, 36081, 36085 and dateOfLoss from 2010-01-01 to 2026-12-12, thirteen fields by $select (id, dateOfLoss, censusGeoid, countyCode, state, causeOfDamage, floodEvent, ratedFloodZone, occupancyType, netBuildingPaymentAmount, netContentsPaymentAmount, buildingDamageAmount, asOfDate). Rows (equal to the API's metadata.count each): Bronx 1,095, Kings 4,720, New York 957, Queens 10,776, Richmond 5,813; 23,361 in all, 7,979,715 bytes. dateOfLoss from 2010-01-01 to 2026-11-12; asOfDate 2026-11-16 on the rows. 16,506 fall in 2012-10-28..2012-11-10. 36 rows carry no censusGeoid."
+outcome = "not applicable"
+source_url = "https://www.fema.gov/api/open/v3/NfipClaims"
+passage = "metadata.count per county as above; asOfDate=2026-11-16T00:00:00.000Z"
+note = "The Sandy-window count of the five counties (16,506) is well below the NY State count for the same window asked of the API (57,425, of which 63 carry no countyCode); the rest are likely Nassau, Suffolk and Westchester (not checked). Whether every claim of a New York City building carries one of the five county codes was not checked: the field text says the county 'may not reflect the individual county the property is located'. The claims mix 2010 and 2020 block-group geoids (B4 record, claims.placement)."
+verdict_note = ""
+
 [[file]]
 path = "nfip/nfip_kings_queens_windows.json"
 url = "https://www.fema.gov/api/open/v3/NfipClaims (six queries, see nfip/nfip_queries_log.json; 948 distinct claims (windows overlap), all fields)"

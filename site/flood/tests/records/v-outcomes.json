@@ -1,0 +1,2607 @@
+{
+ "checks": [
+  {
+   "figures": [],
+   "name": "rain_high_vs_claims",
+   "note": "top 20%: 398 hits, 920 false alarms, 805 misses of 6587 block groups; lift 1.9765143875060085",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (high end) and NFIP claims outside the Sandy window (count) per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.23935411718426106
+  },
+  {
+   "figures": [],
+   "name": "rain_high_vs_r311_ida_2021",
+   "note": "top 20%: 684 hits, 634 false alarms, 1503 misses of 6587 block groups; lift 1.8193234168991304",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (high end) and 311 flooding requests, ida_2021 per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.35623441607454326
+  },
+  {
+   "figures": [],
+   "name": "rain_high_vs_r311_sep29_2023",
+   "note": "top 20%: 397 hits, 921 false alarms, 866 misses of 6587 block groups; lift 1.8326747784276687",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (high end) and 311 flooding requests, sep29_2023 per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.22748561000000497
+  },
+  {
+   "figures": [],
+   "name": "rain_high_vs_r311_both",
+   "note": "top 20%: 806 hits, 512 false alarms, 1984 misses of 6587 block groups; lift 1.6240753034901365",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (high end) and 311 flooding requests, both storms per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.3829213189725231
+  },
+  {
+   "figures": [],
+   "name": "rain_low_vs_claims",
+   "note": "top 20%: 410 hits, 908 false alarms, 793 misses of 6587 block groups; lift 2.0669190010467156",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (low end) and NFIP claims outside the Sandy window (count) per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.24595372969880214
+  },
+  {
+   "figures": [],
+   "name": "rain_low_vs_r311_ida_2021",
+   "note": "top 20%: 692 hits, 626 false alarms, 1495 misses of 6587 block groups; lift 1.850451428890434",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (low end) and 311 flooding requests, ida_2021 per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.3608502184137378
+  },
+  {
+   "figures": [],
+   "name": "rain_low_vs_r311_sep29_2023",
+   "note": "top 20%: 401 hits, 917 false alarms, 862 misses of 6587 block groups; lift 1.859729992359935",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (low end) and 311 flooding requests, sep29_2023 per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.22837349830863815
+  },
+  {
+   "figures": [],
+   "name": "rain_low_vs_r311_both",
+   "note": "top 20%: 816 hits, 502 false alarms, 1974 misses of 6587 block groups; lift 1.6525545290598722",
+   "passed": null,
+   "proposed": false,
+   "rule": "Rank agreement (Spearman) of modelled rain loss per year (low end) and 311 flooding requests, both storms per 2020 block group",
+   "threshold": "outcome, no pass mark (plan \u00a75.6)",
+   "unit": "rho",
+   "value": 0.3870003367464334
+  },
+  {
+   "figures": [],
+   "name": "radius_high_claims",
+   "note": "best 5m",
+   "passed": null,
+   "proposed": false,
+   "rule": "Radius with the highest rank agreement (high|claims); information, not a retuning",
+   "threshold": "outcome, no pass mark; 10 m stays the stated placeholder",
+   "unit": "rho",
+   "value": {
+    "0m": 0.1369376075196256,
+    "10m": 0.23935411718426106,
+    "5m": 0.24070517247279338
+   }
+  },
+  {
+   "figures": [],
+   "name": "radius_high_r311_both",
+   "note": "best 5m",
+   "passed": null,
+   "proposed": false,
+   "rule": "Radius with the highest rank agreement (high|r311_both); information, not a retuning",
+   "threshold": "outcome, no pass mark; 10 m stays the stated placeholder",
+   "unit": "rho",
+   "value": {
+    "0m": 0.16160162316208324,
+    "10m": 0.3829213189725231,
+    "5m": 0.3947512873957815
+   }
+  },
+  {
+   "figures": [],
+   "name": "tiers_claims",
+   "note": "difference 0.07342064751229799, 95% bootstrap [-0.09929561514898062, 0.2356205268128573]",
+   "passed": null,
+   "proposed": false,
+   "rule": "Study-area block groups: rank agreement with claims of the detailed tier and of the screening tier (high) over the same buildings",
+   "threshold": "outcome, no pass mark",
+   "unit": "rho",
+   "value": {
+    "detailed": 0.29259220792821433,
+    "screening_high": 0.21917156041591634
+   }
+  },
+  {
+   "figures": [],
+   "name": "tiers_r311_both",
+   "note": "difference -0.12410875291247825, 95% bootstrap [-0.2855263740582086, 0.03710719540336156]",
+   "passed": null,
+   "proposed": false,
+   "rule": "Study-area block groups: rank agreement with r311_both of the detailed tier and of the screening tier (high) over the same buildings",
+   "threshold": "outcome, no pass mark",
+   "unit": "rho",
+   "value": {
+    "detailed": 0.19704550505800578,
+    "screening_high": 0.321154257970484
+   }
+  },
+  {
+   "figures": [],
+   "name": "sandy_storm_tide_inside_zone",
+   "note": "49,662 of 74,361",
+   "passed": null,
+   "proposed": false,
+   "rule": "Share of buildings with a storm-tide loss figure whose point lies in the Sandy zone",
+   "threshold": "outcome, no pass mark",
+   "unit": "share",
+   "value": 0.6678500827046435
+  },
+  {
+   "figures": [],
+   "name": "sandy_zone_without_figure",
+   "note": "9,877 of 59,539",
+   "passed": null,
+   "proposed": false,
+   "rule": "Share of buildings in the Sandy zone without a storm-tide figure",
+   "threshold": "outcome, no pass mark",
+   "unit": "share",
+   "value": 0.16589126454928702
+  }
+ ],
+ "created_at": "2026-12-12T17:11:46Z",
+ "figures": [],
+ "id": "v-outcomes",
+ "inputs": [
+  {
+   "bytes": 35788349,
+   "path": "flood-nyc-v0.1/flood_nyc_buildings.parquet",
+   "sha256": "08abb4db2530d846867c2e14fb9bc1e335610e7f9a537f5c8f4a182e7ccb53cd",
+   "url": ""
+  },
+  {
+   "bytes": 10008,
+   "path": "flood-nyc-v0.1/meta.json",
+   "sha256": "bd09b734b5613a5c915007724d9af8afa8699576fb7b277d0cf8ef0e68d6007d",
+   "url": ""
+  },
+  {
+   "bytes": 10151,
+   "path": "flood-nyc-v0.1/DATA_CARD.md",
+   "sha256": "26f8ca9ffbfc6afc6954e69e113930fa2c65b3b1b972659ce83640d60d6b0d6f",
+   "url": ""
+  },
+  {
+   "bytes": 1254,
+   "path": "b4/nfip/36005-2010-01-01-2026-12-12/query.json",
+   "sha256": "bbdafae5993d074f0aa545fafcc11075f39ad556ec34c88522b5b42db7af6e4f",
+   "url": ""
+  },
+  {
+   "bytes": 1255,
+   "path": "b4/nfip/36047-2010-01-01-2026-12-12/query.json",
+   "sha256": "2df6d6d34cdc15e01f428073e29281c4633ed2d890a70d87e4939597d9c75b3a",
+   "url": ""
+  },
+  {
+   "bytes": 1251,
+   "path": "b4/nfip/36061-2010-01-01-2026-12-12/query.json",
+   "sha256": "cdf9af055f72dda400bfe0258b3b9fb36d6c07a16395a96808db63d8be5e52f7",
+   "url": ""
+  },
+  {
+   "bytes": 2780,
+   "path": "b4/nfip/36081-2010-01-01-2026-12-12/query.json",
+   "sha256": "0b3d2f69bd9d7dc18e48a27168cb0b4caf97139981c596d6afa9bb745c051a19",
+   "url": ""
+  },
+  {
+   "bytes": 2015,
+   "path": "b4/nfip/36085-2010-01-01-2026-12-12/query.json",
+   "sha256": "74dd72f6880fd16e590e45f0a03077f341376e96d2d50b832e0710f93368fe45",
+   "url": ""
+  },
+  {
+   "bytes": 1992,
+   "path": "b4/nyc-311/ida_2021/query.json",
+   "sha256": "7ecfdd8309dbab8966ba1748f8ebf7cb1f67932e30dd028ca17c7d8121fc1faa",
+   "url": ""
+  },
+  {
+   "bytes": 1994,
+   "path": "b4/nyc-311/sep29_2023/query.json",
+   "sha256": "60f7ff40b2bbbfff5a65227540d1b06007f7e4423e6cd9a73ceee4d41b5a5cb3",
+   "url": ""
+  },
+  {
+   "bytes": 491,
+   "path": "b4/sandy-zone/query.json",
+   "sha256": "eb0a7b1f9c524fbce3296fb35e838ccef2537ea007e832cb1e8365f886edfb27",
+   "url": ""
+  }
+ ],
+ "notes": [
+  "No retuning: a disagreement is reported and explained, never fitted away (plan \u00a75.6).",
+  "The radius and tier comparisons are information for Yuri; the release's defaults stay.",
+  "Limit (claims): NFIP claims count insured buildings only: a claim exists where a policy was held and a claim filed. Take-up is low and uneven (policies cluster in FEMA's mapped flood zones, mostly on the coast), so a block group without a claim is not a dry block group, and claims near the coast may be storm tide on days outside the Sandy window. Locations are block groups, not buildings.",
+  "Limit (311): 311 reflects who calls: requests depend on residents' habit of calling, on street traffic and on where the City's sewers back up; a request is a report of water at an address, not a depth and not a building's damage. Three days per storm.",
+  "Limit (sandy): Sandy is one storm, not a frequency: the zone is the area one storm wetted, the release's storm-tide figure is a loss per year over all storms (a bathtub upper bound). A building is a point; the zone's edge is mapped from a 1 m DEM and field-verified marks.",
+  "Limit (radius): Information for Yuri, not a retuning: the 10 m radius stays the release's stated placeholder whatever the comparison shows.",
+  "Limit (tiers): Few block groups (the Brooklyn study area only), so the rank correlations carry wide bounds; the observations of a block group include buildings of the whole group.",
+  "The judgement is Yuri's."
+ ],
+ "numbers": {
+  "block_groups": {
+   "bg2010": 6494,
+   "bg2010_mapped_to_2020": 6494,
+   "bg2020": 6807,
+   "buildings": 861873,
+   "buildings_not_in_a_block_group": 122,
+   "release_rain_eal_nan": 22716,
+   "release_rows": 249900,
+   "release_rows_not_in_a_block_group": 9,
+   "units": 6587
+  },
+  "checker_commit": "03f73181bdd0976d9f27d393eed0d66b1b14a821-dirty",
+  "claims": {
+   "as_of_dates": [
+    "2026-11-16T00:00:00.000Z"
+   ],
+   "by_year_outside_sandy": {
+    "2010": 437,
+    "2011": 2770,
+    "2012": 147,
+    "2013": 67,
+    "2014": 274,
+    "2015": 67,
+    "2016": 52,
+    "2017": 66,
+    "2018": 154,
+    "2019": 40,
+    "2020": 43,
+    "2021": 1294,
+    "2022": 532,
+    "2023": 592,
+    "2024": 114,
+    "2025": 77,
+    "2026": 129
+   },
+   "bytes": 7979715,
+   "cause_outside_sandy": {
+    "0": 898,
+    "1": 1523,
+    "2": 520,
+    "3": 12,
+    "4": 3789,
+    "7": 1,
+    "C": 1,
+    "none": 111
+   },
+   "cause_sandy": {
+    "0": 2036,
+    "1": 12291,
+    "2": 459,
+    "3": 10,
+    "4": 1616,
+    "8": 1,
+    "A": 3,
+    "none": 90
+   },
+   "earliest_date_of_loss": "2010-01-01",
+   "geoid_in_both_vintages": 18011,
+   "geoid_in_both_vintages_2010_point_elsewhere": 2396,
+   "latest_date_of_loss": "2026-11-12",
+   "outside_sandy_placed_in_units": 6675,
+   "outside_sandy_rows": 6855,
+   "paid_outside_sandy_usd": 95851740.43,
+   "placement": {
+    "2010 to 2020": 3632,
+    "2020": 19693,
+    "no geoid": 36
+   },
+   "rows": 23361,
+   "rows_by_county": {
+    "36005": 1095,
+    "36047": 4720,
+    "36061": 957,
+    "36081": 10776,
+    "36085": 5813
+   },
+   "sandy_window": [
+    "2012-10-28",
+    "2012-11-10"
+   ],
+   "sandy_window_rows": 16506,
+   "window": [
+    "2010-01-01",
+    "2026-12-12"
+   ]
+  },
+  "limits": {
+   "311": "311 reflects who calls: requests depend on residents' habit of calling, on street traffic and on where the City's sewers back up; a request is a report of water at an address, not a depth and not a building's damage. Three days per storm.",
+   "claims": "NFIP claims count insured buildings only: a claim exists where a policy was held and a claim filed. Take-up is low and uneven (policies cluster in FEMA's mapped flood zones, mostly on the coast), so a block group without a claim is not a dry block group, and claims near the coast may be storm tide on days outside the Sandy window. Locations are block groups, not buildings.",
+   "radius": "Information for Yuri, not a retuning: the 10 m radius stays the release's stated placeholder whatever the comparison shows.",
+   "sandy": "Sandy is one storm, not a frequency: the zone is the area one storm wetted, the release's storm-tide figure is a loss per year over all storms (a bathtub upper bound). A building is a point; the zone's edge is mapped from a 1 m DEM and field-verified marks.",
+   "tiers": "Few block groups (the Brooklyn study area only), so the rank correlations carry wide bounds; the observations of a block group include buildings of the whole group."
+  },
+  "observed_columns": {
+   "claims": "NFIP claims outside the Sandy window (count)",
+   "claims_not_tidal": "NFIP claims outside the Sandy window, cause not tidal (count)",
+   "claims_paid": "NFIP net building + contents paid outside the Sandy window (USD)",
+   "r311_both": "311 flooding requests, both storms",
+   "r311_ida_2021": "311 flooding requests, ida_2021",
+   "r311_sep29_2023": "311 flooding requests, sep29_2023"
+  },
+  "r311": {
+   "ida_2021": {
+    "by_kind": {
+     "catch basin clogged": 599,
+     "highway flooding": 21,
+     "manhole overflow": 69,
+     "sewer backup": 3993,
+     "street flooding": 757,
+     "water in basement": 170
+    },
+    "by_scheme": {
+     "current": 1,
+     "legacy": 5608
+    },
+    "bytes": 1484036,
+    "flood_rows": 5609,
+    "requests": 5609,
+    "requests_in_units": 5579,
+    "requests_not_in_a_block_group": 2,
+    "requests_without_location": 27,
+    "rows": 5609,
+    "twins_removed": 0,
+    "window": [
+     "2021-09-01",
+     "2021-09-03"
+    ]
+   },
+   "sep29_2023": {
+    "by_kind": {
+     "catch basin clogged": 448,
+     "highway flooding": 24,
+     "manhole overflow": 44,
+     "sewer backup": 1234,
+     "street flooding": 673,
+     "water in basement": 164
+    },
+    "by_scheme": {
+     "current": 2298,
+     "legacy": 2487
+    },
+    "bytes": 1238569,
+    "flood_rows": 4785,
+    "requests": 2587,
+    "requests_in_units": 2546,
+    "requests_not_in_a_block_group": 1,
+    "requests_without_location": 40,
+    "rows": 4785,
+    "twins_removed": 2198,
+    "window": [
+     "2023-09-29",
+     "2023-09-30"
+    ]
+   }
+  },
+  "radius": {
+   "larger_radii": "15 and 20 m not run: a radius above 10 m would wet buildings that have no page record (records exist only for buildings wet within 10 m, in the study area or in the coastal area), so they have no curve inputs (v_sensitivity.RADII_M)",
+   "radii_m": [
+    0.0,
+    5.0,
+    10.0
+   ],
+   "route": {
+    "route_10m_class_mismatch": 0,
+    "route_10m_tidal_mismatch": 0,
+    "wet_records_by_scenario": {
+     "0m": {
+      "extreme-2080": 2025,
+      "limited-current": 174,
+      "moderate-2050": 371,
+      "moderate-current": 335
+     },
+     "10m": {
+      "extreme-2080": 177090,
+      "limited-current": 12571,
+      "moderate-2050": 28165,
+      "moderate-current": 26015
+     },
+     "5m": {
+      "extreme-2080": 79553,
+      "limited-current": 5096,
+      "moderate-2050": 11388,
+      "moderate-current": 10501
+     }
+    }
+   },
+   "table": {
+    "high|claims": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 207,
+       "hit": 135,
+       "lift": 2.3081756357185097,
+       "miss": 1068,
+       "model_zero_units": 6245,
+       "obs_share_in_top": 0.25887640449438204,
+       "quiet": 5177,
+       "recall": 0.11221945137157108,
+       "share_rest_with_obs": 0.1710168134507606,
+       "share_top_with_obs": 0.39473684210526316,
+       "top": 342,
+       "units": 6587
+      },
+      "spearman": 0.1369376075196256
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 920,
+       "hit": 398,
+       "lift": 1.9765143875060085,
+       "miss": 805,
+       "model_zero_units": 2435,
+       "obs_share_in_top": 0.4260674157303371,
+       "quiet": 4464,
+       "recall": 0.33083956774729845,
+       "share_rest_with_obs": 0.15278041374074777,
+       "share_top_with_obs": 0.30197268588770865,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.23935411718426106
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 920,
+       "hit": 398,
+       "lift": 1.9765143875060085,
+       "miss": 805,
+       "model_zero_units": 3122,
+       "obs_share_in_top": 0.4137827715355805,
+       "quiet": 4464,
+       "recall": 0.33083956774729845,
+       "share_rest_with_obs": 0.15278041374074777,
+       "share_top_with_obs": 0.30197268588770865,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24070517247279338
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.10241650966463545,
+      "high": -0.06842090654126726,
+      "low": -0.13657438760340018,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.0013510552885323268,
+      "high": 0.012634504388262947,
+      "low": -0.011524034697393368,
+      "resamples": 1000
+     }
+    },
+    "high|claims_not_tidal": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 207,
+       "hit": 135,
+       "lift": 2.361237144585602,
+       "miss": 1044,
+       "model_zero_units": 6245,
+       "obs_share_in_top": 0.2628669462447579,
+       "quiet": 5201,
+       "recall": 0.11450381679389313,
+       "share_rest_with_obs": 0.16717373899119295,
+       "share_top_with_obs": 0.39473684210526316,
+       "top": 342,
+       "units": 6587
+      },
+      "spearman": 0.14006450131057943
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 926,
+       "hit": 392,
+       "lift": 1.9912423621327604,
+       "miss": 787,
+       "model_zero_units": 2435,
+       "obs_share_in_top": 0.46111322912695385,
+       "quiet": 4482,
+       "recall": 0.3324851569126378,
+       "share_rest_with_obs": 0.1493642057316379,
+       "share_top_with_obs": 0.29742033383915023,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.2406552761605856
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 925,
+       "hit": 393,
+       "lift": 1.9988619119878606,
+       "miss": 786,
+       "model_zero_units": 3122,
+       "obs_share_in_top": 0.44738848646587875,
+       "quiet": 4483,
+       "recall": 0.3333333333333333,
+       "share_rest_with_obs": 0.14917441639779844,
+       "share_top_with_obs": 0.29817905918057663,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24241559832682977
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.10059077485000617,
+      "high": -0.0662685625798029,
+      "low": -0.13441538069929723,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.001760322166244166,
+      "high": 0.013025536009308744,
+      "low": -0.010664550739877755,
+      "resamples": 1000
+     }
+    },
+    "high|claims_paid": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 227,
+       "hit": 115,
+       "lift": 2.615101993256283,
+       "miss": 803,
+       "model_zero_units": 6245,
+       "obs_share_in_top": 0.23247447828433376,
+       "quiet": 5442,
+       "recall": 0.12527233115468409,
+       "share_rest_with_obs": 0.12858286629303442,
+       "share_top_with_obs": 0.3362573099415205,
+       "top": 342,
+       "units": 6587
+      },
+      "spearman": 0.14029176359844764
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 987,
+       "hit": 331,
+       "lift": 2.2542531273185067,
+       "miss": 587,
+       "model_zero_units": 2435,
+       "obs_share_in_top": 0.3960788938933341,
+       "quiet": 4682,
+       "recall": 0.36056644880174293,
+       "share_rest_with_obs": 0.11140633896375024,
+       "share_top_with_obs": 0.2511380880121396,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.2356920360221517
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 981,
+       "hit": 337,
+       "lift": 2.3188174331838516,
+       "miss": 581,
+       "model_zero_units": 3122,
+       "obs_share_in_top": 0.3784252706230397,
+       "quiet": 4688,
+       "recall": 0.3671023965141612,
+       "share_rest_with_obs": 0.11026760296071361,
+       "share_top_with_obs": 0.255690440060698,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24103566977012256
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.09540027242370405,
+      "high": -0.05990461905640572,
+      "low": -0.1304258673517634,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.005343633747970866,
+      "high": 0.016414408507281503,
+      "low": -0.006095853535256862,
+      "resamples": 1000
+     }
+    },
+    "high|r311_both": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 101,
+       "hit": 241,
+       "lift": 1.7264481656606536,
+       "miss": 2549,
+       "model_zero_units": 6245,
+       "obs_share_in_top": 0.14523076923076922,
+       "quiet": 3696,
+       "recall": 0.08637992831541219,
+       "share_rest_with_obs": 0.40816653322658125,
+       "share_top_with_obs": 0.7046783625730995,
+       "top": 342,
+       "units": 6587
+      },
+      "spearman": 0.16160162316208324
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 512,
+       "hit": 806,
+       "lift": 1.6240753034901365,
+       "miss": 1984,
+       "model_zero_units": 2435,
+       "obs_share_in_top": 0.4113230769230769,
+       "quiet": 3285,
+       "recall": 0.28888888888888886,
+       "share_rest_with_obs": 0.37654203833744543,
+       "share_top_with_obs": 0.6115326251896813,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.3829213189725231
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 461,
+       "hit": 857,
+       "lift": 1.7724000606038246,
+       "miss": 1933,
+       "model_zero_units": 3122,
+       "obs_share_in_top": 0.44664615384615386,
+       "quiet": 3336,
+       "recall": 0.307168458781362,
+       "share_rest_with_obs": 0.3668627823116341,
+       "share_top_with_obs": 0.650227617602428,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.3947512873957815
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.22131969581043984,
+      "high": -0.19149640162123077,
+      "low": -0.24921277450724663,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.011829968423258452,
+      "high": 0.02317559329013495,
+      "low": 0.0008160765857151409,
+      "resamples": 1000
+     }
+    },
+    "high|r311_ida_2021": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 135,
+       "hit": 207,
+       "lift": 1.9090244550770865,
+       "miss": 1980,
+       "model_zero_units": 6245,
+       "obs_share_in_top": 0.15343251478759634,
+       "quiet": 4265,
+       "recall": 0.09465020576131687,
+       "share_rest_with_obs": 0.31705364291433147,
+       "share_top_with_obs": 0.6052631578947368,
+       "top": 342,
+       "units": 6587
+      },
+      "spearman": 0.15856237887094948
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 634,
+       "hit": 684,
+       "lift": 1.8193234168991304,
+       "miss": 1503,
+       "model_zero_units": 2435,
+       "obs_share_in_top": 0.41853378741709985,
+       "quiet": 3766,
+       "recall": 0.31275720164609055,
+       "share_rest_with_obs": 0.28525336876067564,
+       "share_top_with_obs": 0.5189681335356601,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.35623441607454326
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 582,
+       "hit": 736,
+       "lift": 2.027790995483205,
+       "miss": 1451,
+       "model_zero_units": 3122,
+       "obs_share_in_top": 0.46208998028320486,
+       "quiet": 3818,
+       "recall": 0.33653406492912663,
+       "share_rest_with_obs": 0.27538432340102487,
+       "share_top_with_obs": 0.5584218512898331,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.3742423935977714
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.19767203720359378,
+      "high": -0.16672622243947663,
+      "low": -0.2263667958240493,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.018007977523228136,
+      "high": 0.028625911374994276,
+      "low": 0.006445562391037485,
+      "resamples": 1000
+     }
+    },
+    "high|r311_sep29_2023": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 225,
+       "hit": 117,
+       "lift": 1.8642647193900983,
+       "miss": 1146,
+       "model_zero_units": 6245,
+       "obs_share_in_top": 0.1272584446190102,
+       "quiet": 5099,
+       "recall": 0.09263657957244656,
+       "share_rest_with_obs": 0.1835068054443555,
+       "share_top_with_obs": 0.34210526315789475,
+       "top": 342,
+       "units": 6587
+      },
+      "spearman": 0.09790839131570098
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 921,
+       "hit": 397,
+       "lift": 1.8326747784276687,
+       "miss": 866,
+       "model_zero_units": 2435,
+       "obs_share_in_top": 0.39552238805970147,
+       "quiet": 4403,
+       "recall": 0.3143309580364212,
+       "share_rest_with_obs": 0.1643575631049535,
+       "share_top_with_obs": 0.30121396054628224,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.22748561000000497
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 909,
+       "hit": 409,
+       "lift": 1.914600754105468,
+       "miss": 854,
+       "model_zero_units": 3122,
+       "obs_share_in_top": 0.41280439905734484,
+       "quiet": 4415,
+       "recall": 0.3238321456848773,
+       "share_rest_with_obs": 0.16208009109888025,
+       "share_top_with_obs": 0.3103186646433991,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.22319814182450257
+     },
+     "best_rho_radius": "10m",
+     "diff_0m_minus_10m": {
+      "difference": -0.129577218684304,
+      "high": -0.09856340161721976,
+      "low": -0.159987927376427,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": -0.004287468175502407,
+      "high": 0.0076666971022080815,
+      "low": -0.016347833731154424,
+      "resamples": 1000
+     }
+    },
+    "low|claims": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 193,
+       "hit": 127,
+       "lift": 2.3115386849442374,
+       "miss": 1076,
+       "model_zero_units": 6267,
+       "obs_share_in_top": 0.250187265917603,
+       "quiet": 5191,
+       "recall": 0.1055694098088113,
+       "share_rest_with_obs": 0.17169299505345462,
+       "share_top_with_obs": 0.396875,
+       "top": 320,
+       "units": 6587
+      },
+      "spearman": 0.13359429308542606
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 908,
+       "hit": 410,
+       "lift": 2.0669190010467156,
+       "miss": 793,
+       "model_zero_units": 2521,
+       "obs_share_in_top": 0.4344569288389513,
+       "quiet": 4476,
+       "recall": 0.3408146300914381,
+       "share_rest_with_obs": 0.15050294173467452,
+       "share_top_with_obs": 0.3110773899848255,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24595372969880214
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 903,
+       "hit": 415,
+       "lift": 2.1054002372460965,
+       "miss": 788,
+       "model_zero_units": 3222,
+       "obs_share_in_top": 0.4254681647940075,
+       "quiet": 4481,
+       "recall": 0.34497090606816294,
+       "share_rest_with_obs": 0.1495539950654773,
+       "share_top_with_obs": 0.3148710166919575,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24766642346719558
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.11235943661337608,
+      "high": -0.07831026207132476,
+      "low": -0.1467513278984754,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.0017126937683934473,
+      "high": 0.013036275400225523,
+      "low": -0.010542104466308152,
+      "resamples": 1000
+     }
+    },
+    "low|claims_not_tidal": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 193,
+       "hit": 127,
+       "lift": 2.3642734077946765,
+       "miss": 1052,
+       "model_zero_units": 6267,
+       "obs_share_in_top": 0.25371711780404116,
+       "quiet": 5215,
+       "recall": 0.1077184054283291,
+       "share_rest_with_obs": 0.1678634115206638,
+       "share_top_with_obs": 0.396875,
+       "top": 320,
+       "units": 6587
+      },
+      "spearman": 0.13660699864305953
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 914,
+       "hit": 404,
+       "lift": 2.0839747417886336,
+       "miss": 775,
+       "model_zero_units": 2521,
+       "obs_share_in_top": 0.47102554327106366,
+       "quiet": 4494,
+       "recall": 0.3426632739609839,
+       "share_rest_with_obs": 0.14708673372556463,
+       "share_top_with_obs": 0.30652503793626706,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24800796244959308
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 908,
+       "hit": 410,
+       "lift": 2.131426226046873,
+       "miss": 769,
+       "model_zero_units": 3222,
+       "obs_share_in_top": 0.46168509340449865,
+       "quiet": 4500,
+       "recall": 0.3477523324851569,
+       "share_rest_with_obs": 0.145947997722528,
+       "share_top_with_obs": 0.3110773899848255,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24939375708585496
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.11140096380653355,
+      "high": -0.07767254918248251,
+      "low": -0.14556076212598096,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.0013857946362618723,
+      "high": 0.012414700990230848,
+      "low": -0.010759946338064761,
+      "resamples": 1000
+     }
+    },
+    "low|claims_paid": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 212,
+       "hit": 108,
+       "lift": 2.6112500000000005,
+       "miss": 810,
+       "model_zero_units": 6267,
+       "obs_share_in_top": 0.2277312747722101,
+       "quiet": 5457,
+       "recall": 0.11764705882352941,
+       "share_rest_with_obs": 0.1292484442316898,
+       "share_top_with_obs": 0.3375,
+       "top": 320,
+       "units": 6587
+      },
+      "spearman": 0.13660172063112633
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 974,
+       "hit": 344,
+       "lift": 2.395848424124822,
+       "miss": 574,
+       "model_zero_units": 2521,
+       "obs_share_in_top": 0.40128042224472776,
+       "quiet": 4695,
+       "recall": 0.3747276688453159,
+       "share_rest_with_obs": 0.10893907762383755,
+       "share_top_with_obs": 0.26100151745068284,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.24128232468742164
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 968,
+       "hit": 350,
+       "lift": 2.4633861591399686,
+       "miss": 568,
+       "model_zero_units": 3222,
+       "obs_share_in_top": 0.3902115636328841,
+       "quiet": 4701,
+       "recall": 0.3812636165577342,
+       "share_rest_with_obs": 0.1078003416208009,
+       "share_top_with_obs": 0.26555386949924126,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.2473579387772946
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.10468060405629531,
+      "high": -0.06840991538044196,
+      "low": -0.1414997840502491,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.006075614089872949,
+      "high": 0.016883707703849195,
+      "low": -0.005456337342927132,
+      "resamples": 1000
+     }
+    },
+    "low|r311_both": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 96,
+       "hit": 224,
+       "lift": 1.70962587685113,
+       "miss": 2566,
+       "model_zero_units": 6267,
+       "obs_share_in_top": 0.13956923076923078,
+       "quiet": 3701,
+       "recall": 0.08028673835125448,
+       "share_rest_with_obs": 0.40944630604755067,
+       "share_top_with_obs": 0.7,
+       "top": 320,
+       "units": 6587
+      },
+      "spearman": 0.1566590498869826
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 502,
+       "hit": 816,
+       "lift": 1.6525545290598722,
+       "miss": 1974,
+       "model_zero_units": 2521,
+       "obs_share_in_top": 0.41723076923076924,
+       "quiet": 3295,
+       "recall": 0.2924731182795699,
+       "share_rest_with_obs": 0.3746441449990511,
+       "share_top_with_obs": 0.6191198786039454,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.3870003367464334
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 453,
+       "hit": 865,
+       "lift": 1.7963797962280512,
+       "miss": 1925,
+       "model_zero_units": 3222,
+       "obs_share_in_top": 0.4518153846153846,
+       "quiet": 3344,
+       "recall": 0.3100358422939068,
+       "share_rest_with_obs": 0.3653444676409186,
+       "share_top_with_obs": 0.6562974203338392,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.396032618718616
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.23034128685945082,
+      "high": -0.19988688247866296,
+      "low": -0.2584836369296339,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.009032281972182588,
+      "high": 0.02018147175328933,
+      "low": -0.0020692279261802504,
+      "resamples": 1000
+     }
+    },
+    "low|r311_ida_2021": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 124,
+       "hit": 196,
+       "lift": 1.9279445002511302,
+       "miss": 1991,
+       "model_zero_units": 6267,
+       "obs_share_in_top": 0.15002688653880625,
+       "quiet": 4276,
+       "recall": 0.08962048468221308,
+       "share_rest_with_obs": 0.3176958672411042,
+       "share_top_with_obs": 0.6125,
+       "top": 320,
+       "units": 6587
+      },
+      "spearman": 0.15904043112230282
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 626,
+       "hit": 692,
+       "lift": 1.850451428890434,
+       "miss": 1495,
+       "model_zero_units": 2521,
+       "obs_share_in_top": 0.42516580032263845,
+       "quiet": 3774,
+       "recall": 0.31641518061271146,
+       "share_rest_with_obs": 0.28373505408996014,
+       "share_top_with_obs": 0.5250379362670713,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.3608502184137378
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 574,
+       "hit": 744,
+       "lift": 2.061196483047773,
+       "miss": 1443,
+       "model_zero_units": 3222,
+       "obs_share_in_top": 0.4701559419250762,
+       "quiet": 3826,
+       "recall": 0.3401920438957476,
+       "share_rest_with_obs": 0.27386600873030936,
+       "share_top_with_obs": 0.5644916540212443,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.37645475225563807
+     },
+     "best_rho_radius": "5m",
+     "diff_0m_minus_10m": {
+      "difference": -0.201809787291435,
+      "high": -0.16961394414443878,
+      "low": -0.2306678540260503,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": 0.015604533841900248,
+      "high": 0.02609015698520457,
+      "low": 0.0041535920394736095,
+      "resamples": 1000
+     }
+    },
+    "low|r311_sep29_2023": {
+     "0m": {
+      "hit_miss": {
+       "false_alarm": 211,
+       "hit": 109,
+       "lift": 1.8498239818024265,
+       "miss": 1154,
+       "model_zero_units": 6267,
+       "obs_share_in_top": 0.1166535742340927,
+       "quiet": 5113,
+       "recall": 0.08630245447347586,
+       "share_rest_with_obs": 0.18413914153502473,
+       "share_top_with_obs": 0.340625,
+       "top": 320,
+       "units": 6587
+      },
+      "spearman": 0.09368024756583182
+     },
+     "10m": {
+      "hit_miss": {
+       "false_alarm": 917,
+       "hit": 401,
+       "lift": 1.859729992359935,
+       "miss": 862,
+       "model_zero_units": 2521,
+       "obs_share_in_top": 0.39984289080911234,
+       "quiet": 4407,
+       "recall": 0.3174980205859066,
+       "share_rest_with_obs": 0.16359840576959575,
+       "share_top_with_obs": 0.30424886191198786,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.22837349830863815
+     },
+     "5m": {
+      "hit_miss": {
+       "false_alarm": 908,
+       "hit": 410,
+       "lift": 1.9215319669754345,
+       "miss": 853,
+       "model_zero_units": 3222,
+       "obs_share_in_top": 0.41162608012568735,
+       "quiet": 4416,
+       "recall": 0.3246239113222486,
+       "share_rest_with_obs": 0.1618903017650408,
+       "share_top_with_obs": 0.3110773899848255,
+       "top": 1318,
+       "units": 6587
+      },
+      "spearman": 0.22309543002716375
+     },
+     "best_rho_radius": "10m",
+     "diff_0m_minus_10m": {
+      "difference": -0.13469325074280633,
+      "high": -0.10183318043113705,
+      "low": -0.16487646364281597,
+      "resamples": 1000
+     },
+     "diff_5m_minus_10m": {
+      "difference": -0.005278068281474396,
+      "high": 0.0069901434693165065,
+      "low": -0.01711317422154043,
+      "resamples": 1000
+     }
+    }
+   },
+   "totals_usd": {
+    "high_0m": 12919072.959200475,
+    "high_10m": 506675338.65752167,
+    "high_5m": 184755147.50008577,
+    "low_0m": 8266153.073535133,
+    "low_10m": 331973614.30634284,
+    "low_5m": 121487489.76200038
+   }
+  },
+  "rain": {
+   "high|claims": {
+    "hit_miss": {
+     "false_alarm": 920,
+     "hit": 398,
+     "lift": 1.9765143875060085,
+     "miss": 805,
+     "model_zero_units": 2435,
+     "obs_share_in_top": 0.4260674157303371,
+     "quiet": 4464,
+     "recall": 0.33083956774729845,
+     "share_rest_with_obs": 0.15278041374074777,
+     "share_top_with_obs": 0.30197268588770865,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 506675338.65752167,
+    "observed_total": 6675.0,
+    "per_building_spearman": 0.17001729063586166,
+    "spearman": 0.23935411718426106
+   },
+   "high|claims_not_tidal": {
+    "hit_miss": {
+     "false_alarm": 926,
+     "hit": 392,
+     "lift": 1.9912423621327604,
+     "miss": 787,
+     "model_zero_units": 2435,
+     "obs_share_in_top": 0.46111322912695385,
+     "quiet": 4482,
+     "recall": 0.3324851569126378,
+     "share_rest_with_obs": 0.1493642057316379,
+     "share_top_with_obs": 0.29742033383915023,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 506675338.65752167,
+    "observed_total": 5246.0,
+    "per_building_spearman": 0.17069401790067673,
+    "spearman": 0.2406552761605856
+   },
+   "high|claims_paid": {
+    "hit_miss": {
+     "false_alarm": 987,
+     "hit": 331,
+     "lift": 2.2542531273185067,
+     "miss": 587,
+     "model_zero_units": 2435,
+     "obs_share_in_top": 0.3960788938933341,
+     "quiet": 4682,
+     "recall": 0.36056644880174293,
+     "share_rest_with_obs": 0.11140633896375024,
+     "share_top_with_obs": 0.2511380880121396,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 506675338.65752167,
+    "observed_total": 94075263.44999999,
+    "per_building_spearman": 0.17519902078187344,
+    "spearman": 0.2356920360221517
+   },
+   "high|r311_both": {
+    "hit_miss": {
+     "false_alarm": 512,
+     "hit": 806,
+     "lift": 1.6240753034901365,
+     "miss": 1984,
+     "model_zero_units": 2435,
+     "obs_share_in_top": 0.4113230769230769,
+     "quiet": 3285,
+     "recall": 0.28888888888888886,
+     "share_rest_with_obs": 0.37654203833744543,
+     "share_top_with_obs": 0.6115326251896813,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 506675338.65752167,
+    "observed_total": 8125.0,
+    "per_building_spearman": 0.2800950584810919,
+    "spearman": 0.3829213189725231
+   },
+   "high|r311_ida_2021": {
+    "hit_miss": {
+     "false_alarm": 634,
+     "hit": 684,
+     "lift": 1.8193234168991304,
+     "miss": 1503,
+     "model_zero_units": 2435,
+     "obs_share_in_top": 0.41853378741709985,
+     "quiet": 3766,
+     "recall": 0.31275720164609055,
+     "share_rest_with_obs": 0.28525336876067564,
+     "share_top_with_obs": 0.5189681335356601,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 506675338.65752167,
+    "observed_total": 5579.0,
+    "per_building_spearman": 0.2739648885257314,
+    "spearman": 0.35623441607454326
+   },
+   "high|r311_sep29_2023": {
+    "hit_miss": {
+     "false_alarm": 921,
+     "hit": 397,
+     "lift": 1.8326747784276687,
+     "miss": 866,
+     "model_zero_units": 2435,
+     "obs_share_in_top": 0.39552238805970147,
+     "quiet": 4403,
+     "recall": 0.3143309580364212,
+     "share_rest_with_obs": 0.1643575631049535,
+     "share_top_with_obs": 0.30121396054628224,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 506675338.65752167,
+    "observed_total": 2546.0,
+    "per_building_spearman": 0.18146346625109952,
+    "spearman": 0.22748561000000497
+   },
+   "low|claims": {
+    "hit_miss": {
+     "false_alarm": 908,
+     "hit": 410,
+     "lift": 2.0669190010467156,
+     "miss": 793,
+     "model_zero_units": 2521,
+     "obs_share_in_top": 0.4344569288389513,
+     "quiet": 4476,
+     "recall": 0.3408146300914381,
+     "share_rest_with_obs": 0.15050294173467452,
+     "share_top_with_obs": 0.3110773899848255,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 331973614.30634284,
+    "observed_total": 6675.0,
+    "per_building_spearman": 0.17836734593274595,
+    "spearman": 0.24595372969880214
+   },
+   "low|claims_not_tidal": {
+    "hit_miss": {
+     "false_alarm": 914,
+     "hit": 404,
+     "lift": 2.0839747417886336,
+     "miss": 775,
+     "model_zero_units": 2521,
+     "obs_share_in_top": 0.47102554327106366,
+     "quiet": 4494,
+     "recall": 0.3426632739609839,
+     "share_rest_with_obs": 0.14708673372556463,
+     "share_top_with_obs": 0.30652503793626706,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 331973614.30634284,
+    "observed_total": 5246.0,
+    "per_building_spearman": 0.18008594307202327,
+    "spearman": 0.24800796244959308
+   },
+   "low|claims_paid": {
+    "hit_miss": {
+     "false_alarm": 974,
+     "hit": 344,
+     "lift": 2.395848424124822,
+     "miss": 574,
+     "model_zero_units": 2521,
+     "obs_share_in_top": 0.40128042224472776,
+     "quiet": 4695,
+     "recall": 0.3747276688453159,
+     "share_rest_with_obs": 0.10893907762383755,
+     "share_top_with_obs": 0.26100151745068284,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 331973614.30634284,
+    "observed_total": 94075263.44999999,
+    "per_building_spearman": 0.18373910003232227,
+    "spearman": 0.24128232468742164
+   },
+   "low|r311_both": {
+    "hit_miss": {
+     "false_alarm": 502,
+     "hit": 816,
+     "lift": 1.6525545290598722,
+     "miss": 1974,
+     "model_zero_units": 2521,
+     "obs_share_in_top": 0.41723076923076924,
+     "quiet": 3295,
+     "recall": 0.2924731182795699,
+     "share_rest_with_obs": 0.3746441449990511,
+     "share_top_with_obs": 0.6191198786039454,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 331973614.30634284,
+    "observed_total": 8125.0,
+    "per_building_spearman": 0.2855945543152067,
+    "spearman": 0.3870003367464334
+   },
+   "low|r311_ida_2021": {
+    "hit_miss": {
+     "false_alarm": 626,
+     "hit": 692,
+     "lift": 1.850451428890434,
+     "miss": 1495,
+     "model_zero_units": 2521,
+     "obs_share_in_top": 0.42516580032263845,
+     "quiet": 3774,
+     "recall": 0.31641518061271146,
+     "share_rest_with_obs": 0.28373505408996014,
+     "share_top_with_obs": 0.5250379362670713,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 331973614.30634284,
+    "observed_total": 5579.0,
+    "per_building_spearman": 0.281927336346288,
+    "spearman": 0.3608502184137378
+   },
+   "low|r311_sep29_2023": {
+    "hit_miss": {
+     "false_alarm": 917,
+     "hit": 401,
+     "lift": 1.859729992359935,
+     "miss": 862,
+     "model_zero_units": 2521,
+     "obs_share_in_top": 0.39984289080911234,
+     "quiet": 4407,
+     "recall": 0.3174980205859066,
+     "share_rest_with_obs": 0.16359840576959575,
+     "share_top_with_obs": 0.30424886191198786,
+     "top": 1318,
+     "units": 6587
+    },
+    "model_total": 331973614.30634284,
+    "observed_total": 2546.0,
+    "per_building_spearman": 0.18418806658517867,
+    "spearman": 0.22837349830863815
+   }
+  },
+  "rain_any_loss": {
+   "claims": {
+    "observed_in_units_without_loss": 710.0,
+    "observed_total": 6675.0,
+    "of_which_observed": 1010,
+    "units_with_loss": 4152,
+    "units_without_loss_observed": 193
+   },
+   "r311_ida_2021": {
+    "observed_in_units_without_loss": 462.0,
+    "observed_total": 5579.0,
+    "of_which_observed": 1855,
+    "units_with_loss": 4152,
+    "units_without_loss_observed": 332
+   },
+   "r311_sep29_2023": {
+    "observed_in_units_without_loss": 316.0,
+    "observed_total": 2546.0,
+    "of_which_observed": 1066,
+    "units_with_loss": 4152,
+    "units_without_loss_observed": 197
+   }
+  },
+  "rain_vs_reference": {
+   "claims": {
+    "difference": -0.05946956305595183,
+    "high": -0.03696815477313828,
+    "low": -0.08362975217012147,
+    "resamples": 1000
+   },
+   "claims_not_tidal": {
+    "difference": -0.05834602565214367,
+    "high": -0.035731331035165056,
+    "low": -0.08221376415721351,
+    "resamples": 1000
+   },
+   "claims_paid": {
+    "difference": -0.048694624661660774,
+    "high": -0.026791442309404643,
+    "low": -0.07262515992707937,
+    "resamples": 1000
+   },
+   "r311_both": {
+    "difference": -0.09756412260714259,
+    "high": -0.07558550082462233,
+    "low": -0.11837781357926383,
+    "resamples": 1000
+   },
+   "r311_ida_2021": {
+    "difference": -0.08146465281858078,
+    "high": -0.05993449563292712,
+    "low": -0.10242452083271548,
+    "resamples": 1000
+   },
+   "r311_sep29_2023": {
+    "difference": -0.033657457945863084,
+    "high": -0.014444381668768474,
+    "low": -0.055699685936576274,
+    "resamples": 1000
+   }
+  },
+  "reference": {
+   "ref_buildings": {
+    "claims": {
+     "hit_miss": {
+      "false_alarm": 790,
+      "hit": 544,
+      "lift": 3.2506114165982263,
+      "miss": 659,
+      "model_zero_units": 0,
+      "obs_share_in_top": 0.6767041198501873,
+      "quiet": 4594,
+      "recall": 0.45220282626766417,
+      "share_rest_with_obs": 0.12545212259661145,
+      "share_top_with_obs": 0.4077961019490255,
+      "top": 1334,
+      "units": 6587
+     },
+     "model_total": 861751.0,
+     "observed_total": 6675.0,
+     "spearman": 0.2988236802402129
+    },
+    "claims_not_tidal": {
+     "hit_miss": {
+      "false_alarm": 798,
+      "hit": 536,
+      "lift": 3.282504937266981,
+      "miss": 643,
+      "model_zero_units": 0,
+      "obs_share_in_top": 0.6580251620282119,
+      "quiet": 4610,
+      "recall": 0.4546225614927905,
+      "share_rest_with_obs": 0.12240624405101846,
+      "share_top_with_obs": 0.4017991004497751,
+      "top": 1334,
+      "units": 6587
+     },
+     "model_total": 861751.0,
+     "observed_total": 5246.0,
+     "spearman": 0.29900130181272927
+    },
+    "claims_paid": {
+     "hit_miss": {
+      "false_alarm": 888,
+      "hit": 446,
+      "lift": 3.720869438162275,
+      "miss": 472,
+      "model_zero_units": 0,
+      "obs_share_in_top": 0.6031429973104159,
+      "quiet": 4781,
+      "recall": 0.485838779956427,
+      "share_rest_with_obs": 0.08985341709499334,
+      "share_top_with_obs": 0.3343328335832084,
+      "top": 1334,
+      "units": 6587
+     },
+     "model_total": 861751.0,
+     "observed_total": 94075263.44999999,
+     "spearman": 0.28438666068381246
+    },
+    "r311_both": {
+     "hit_miss": {
+      "false_alarm": 394,
+      "hit": 940,
+      "lift": 2.0008185096640867,
+      "miss": 1850,
+      "model_zero_units": 0,
+      "obs_share_in_top": 0.47396923076923075,
+      "quiet": 3403,
+      "recall": 0.33691756272401435,
+      "share_rest_with_obs": 0.35217970683419,
+      "share_top_with_obs": 0.704647676161919,
+      "top": 1334,
+      "units": 6587
+     },
+     "model_total": 861751.0,
+     "observed_total": 8125.0,
+     "spearman": 0.48048544157966566
+    },
+    "r311_ida_2021": {
+     "hit_miss": {
+      "false_alarm": 542,
+      "hit": 792,
+      "lift": 2.2356434685882864,
+      "miss": 1395,
+      "model_zero_units": 0,
+      "obs_share_in_top": 0.5190894425524287,
+      "quiet": 3858,
+      "recall": 0.36213991769547327,
+      "share_rest_with_obs": 0.2655625356938892,
+      "share_top_with_obs": 0.5937031484257871,
+      "top": 1334,
+      "units": 6587
+     },
+     "model_total": 861751.0,
+     "observed_total": 5579.0,
+     "spearman": 0.43769906889312404
+    },
+    "r311_sep29_2023": {
+     "hit_miss": {
+      "false_alarm": 913,
+      "hit": 421,
+      "lift": 1.9688905547226385,
+      "miss": 842,
+      "model_zero_units": 0,
+      "obs_share_in_top": 0.37509819324430477,
+      "quiet": 4411,
+      "recall": 0.3333333333333333,
+      "share_rest_with_obs": 0.16028935846183134,
+      "share_top_with_obs": 0.315592203898051,
+      "top": 1334,
+      "units": 6587
+     },
+     "model_total": 861751.0,
+     "observed_total": 2546.0,
+     "spearman": 0.26114306794586806
+    }
+   },
+   "ref_coast_area_buildings": {
+    "claims": {
+     "hit_miss": {
+      "false_alarm": 585,
+      "hit": 579,
+      "lift": 4.322953839545335,
+      "miss": 624,
+      "model_zero_units": 5423,
+      "obs_share_in_top": 0.846441947565543,
+      "quiet": 4799,
+      "recall": 0.48129675810473815,
+      "share_rest_with_obs": 0.11506546192144569,
+      "share_top_with_obs": 0.49742268041237114,
+      "top": 1164,
+      "units": 6587
+     },
+     "model_total": 92988.0,
+     "observed_total": 6675.0,
+     "spearman": 0.43254604003987984
+    },
+    "claims_not_tidal": {
+     "hit_miss": {
+      "false_alarm": 596,
+      "hit": 568,
+      "lift": 4.331055505874545,
+      "miss": 611,
+      "model_zero_units": 5423,
+      "obs_share_in_top": 0.8095691955775829,
+      "quiet": 4812,
+      "recall": 0.4817642069550466,
+      "share_rest_with_obs": 0.11266826479808224,
+      "share_top_with_obs": 0.4879725085910653,
+      "top": 1164,
+      "units": 6587
+     },
+     "model_total": 92988.0,
+     "observed_total": 5246.0,
+     "spearman": 0.4273503602311325
+    },
+    "claims_paid": {
+     "hit_miss": {
+      "false_alarm": 689,
+      "hit": 475,
+      "lift": 4.995471752267033,
+      "miss": 443,
+      "model_zero_units": 5423,
+      "obs_share_in_top": 0.822914843189844,
+      "quiet": 4980,
+      "recall": 0.5174291938997821,
+      "share_rest_with_obs": 0.08168910197307763,
+      "share_top_with_obs": 0.40807560137457044,
+      "top": 1164,
+      "units": 6587
+     },
+     "model_total": 92988.0,
+     "observed_total": 94075263.44999999,
+     "spearman": 0.4063641581374307
+    },
+    "r311_both": {
+     "hit_miss": {
+      "false_alarm": 561,
+      "hit": 603,
+      "lift": 1.284562244566063,
+      "miss": 2187,
+      "model_zero_units": 5423,
+      "obs_share_in_top": 0.27076923076923076,
+      "quiet": 3236,
+      "recall": 0.2161290322580645,
+      "share_rest_with_obs": 0.4032823160612207,
+      "share_top_with_obs": 0.5180412371134021,
+      "top": 1164,
+      "units": 6587
+     },
+     "model_total": 92988.0,
+     "observed_total": 8125.0,
+     "spearman": 0.1270910981544472
+    },
+    "r311_ida_2021": {
+     "hit_miss": {
+      "false_alarm": 753,
+      "hit": 411,
+      "lift": 1.078165633416922,
+      "miss": 1776,
+      "model_zero_units": 5423,
+      "obs_share_in_top": 0.21347911812152714,
+      "quiet": 3647,
+      "recall": 0.18792866941015088,
+      "share_rest_with_obs": 0.3274940070071916,
+      "share_top_with_obs": 0.35309278350515466,
+      "top": 1164,
+      "units": 6587
+     },
+     "model_total": 92988.0,
+     "observed_total": 5579.0,
+     "spearman": 0.03876959815545486
+    },
+    "r311_sep29_2023": {
+     "hit_miss": {
+      "false_alarm": 783,
+      "hit": 381,
+      "lift": 2.0125330200808844,
+      "miss": 882,
+      "model_zero_units": 5423,
+      "obs_share_in_top": 0.39630793401413983,
+      "quiet": 4541,
+      "recall": 0.3016627078384798,
+      "share_rest_with_obs": 0.1626406048312742,
+      "share_top_with_obs": 0.327319587628866,
+      "top": 1164,
+      "units": 6587
+     },
+     "model_total": 92988.0,
+     "observed_total": 2546.0,
+     "spearman": 0.19110992832011633
+    }
+   }
+  },
+  "release": "flood-nyc-v0.1",
+  "release_commit": "092007bd6e103dcfd63e34cb05b1066db985d3eb",
+  "sandy": {
+   "claims_sandy_vs_coast": {
+    "hit_miss": {
+     "false_alarm": 421,
+     "hit": 496,
+     "lift": 17.934913619927684,
+     "miss": 171,
+     "model_zero_units": 5670,
+     "obs_share_in_top": 0.895998489996225,
+     "quiet": 5499,
+     "recall": 0.7436281859070465,
+     "share_rest_with_obs": 0.03015873015873016,
+     "share_top_with_obs": 0.5408942202835333,
+     "top": 917,
+     "units": 6587
+    },
+    "model_total": 544207734.871445,
+    "observed_total": 15894.0,
+    "spearman": 0.6201291283979241
+   },
+   "release": {
+    "by_borough": {
+     "Bronx": {
+      "inside_zone": 907,
+      "with_storm_tide": 2854
+     },
+     "Brooklyn": {
+      "inside_zone": 24014,
+      "with_storm_tide": 36921
+     },
+     "Manhattan": {
+      "inside_zone": 1338,
+      "with_storm_tide": 2891
+     },
+     "Queens": {
+      "inside_zone": 14897,
+      "with_storm_tide": 19844
+     },
+     "Staten Island": {
+      "inside_zone": 8506,
+      "with_storm_tide": 11851
+     }
+    },
+    "coast_area_rows": 92991,
+    "coast_area_rows_inside_zone": 58888,
+    "rows": 249900,
+    "share_inside": 0.6678500827046435,
+    "storm_tide_usd_inside_zone": 490787271.6695188,
+    "storm_tide_usd_total": 544207745.8895307,
+    "with_storm_tide": 74361,
+    "with_storm_tide_inside_zone": 49662
+   },
+   "zone_area_km2": 121.81590103064879,
+   "zone_attributes": {
+    "demsource": {
+     "New York City OEM 1-meter": 492
+    },
+    "sourcedata": {
+     "USGS Mission Assignment/HWM/Surge Sensor Data thru February 14, 2013": 492
+    },
+    "status": {
+     "Final Field-Verified High Resolution": 492
+    },
+    "verified": {
+     "Yes": 492
+    }
+   },
+   "zone_buildings": {
+    "buildings_in_table": 861873,
+    "by_borough_from_bin": {
+     "Bronx": {
+      "inside_zone": 1385,
+      "without_storm_tide": 478
+     },
+     "Brooklyn": {
+      "inside_zone": 28114,
+      "without_storm_tide": 4100
+     },
+     "Manhattan": {
+      "inside_zone": 1963,
+      "without_storm_tide": 625
+     },
+     "Queens": {
+      "inside_zone": 17833,
+      "without_storm_tide": 2936
+     },
+     "Staten Island": {
+      "inside_zone": 10244,
+      "without_storm_tide": 1738
+     }
+    },
+    "inside_zone": 59539,
+    "share_without": 0.16589126454928702,
+    "with_storm_tide": 49662,
+    "without_in_coast_area_no_figure": 7659,
+    "without_in_coast_area_why": {
+     "(none given)": 5988,
+     "ground elevation not measured": 2352,
+     "number of floors not known": 436,
+     "occupancy not known": 450
+    },
+    "without_in_coast_area_zero": 1567,
+    "without_in_release_coast_area": 9226,
+    "without_not_in_release": 126,
+    "without_outside_coast_area_in_release": 525,
+    "without_storm_tide": 9877
+   },
+   "zone_bytes": 91393030,
+   "zone_features": 492
+  },
+  "tiers": {
+   "both_tier_buildings": 16228,
+   "both_tier_buildings_in_units": 15396,
+   "detailed_eal_nan": 0,
+   "share_of_unit_buildings_in_both_tier": 0.9484967964514539,
+   "study_block_groups": 184,
+   "table": {
+    "claims": {
+     "detailed": {
+      "hit_miss": {
+       "false_alarm": 25,
+       "hit": 12,
+       "lift": 2.8044515103338634,
+       "miss": 17,
+       "model_zero_units": 2,
+       "obs_share_in_top": 0.7835051546391752,
+       "quiet": 130,
+       "recall": 0.41379310344827586,
+       "share_rest_with_obs": 0.11564625850340136,
+       "share_top_with_obs": 0.32432432432432434,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 79384857.91324599,
+      "observed_total": 97.0,
+      "spearman": 0.29259220792821433
+     },
+     "detailed_minus_high": {
+      "difference": 0.07342064751229799,
+      "high": 0.2356205268128573,
+      "low": -0.09929561514898062,
+      "resamples": 1000
+     },
+     "observed_total": 97.0,
+     "screening_high": {
+      "hit_miss": {
+       "false_alarm": 25,
+       "hit": 12,
+       "lift": 2.8044515103338634,
+       "miss": 17,
+       "model_zero_units": 92,
+       "obs_share_in_top": 0.8041237113402062,
+       "quiet": 130,
+       "recall": 0.41379310344827586,
+       "share_rest_with_obs": 0.11564625850340136,
+       "share_top_with_obs": 0.32432432432432434,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 31042496.45085679,
+      "observed_total": 97.0,
+      "spearman": 0.21917156041591634
+     },
+     "screening_low": {
+      "hit_miss": {
+       "false_alarm": 26,
+       "hit": 11,
+       "lift": 2.427927927927928,
+       "miss": 18,
+       "model_zero_units": 99,
+       "obs_share_in_top": 0.7938144329896907,
+       "quiet": 129,
+       "recall": 0.3793103448275862,
+       "share_rest_with_obs": 0.12244897959183673,
+       "share_top_with_obs": 0.2972972972972973,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 21138999.760039896,
+      "observed_total": 97.0,
+      "spearman": 0.22692693880923345
+     },
+     "units_with_obs": 29
+    },
+    "claims_not_tidal": {
+     "detailed": {
+      "hit_miss": {
+       "false_alarm": 25,
+       "hit": 12,
+       "lift": 2.8044515103338634,
+       "miss": 17,
+       "model_zero_units": 2,
+       "obs_share_in_top": 0.7741935483870968,
+       "quiet": 130,
+       "recall": 0.41379310344827586,
+       "share_rest_with_obs": 0.11564625850340136,
+       "share_top_with_obs": 0.32432432432432434,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 79384857.91324599,
+      "observed_total": 93.0,
+      "spearman": 0.29259220792821433
+     },
+     "detailed_minus_high": {
+      "difference": 0.07342064751229799,
+      "high": 0.2356205268128573,
+      "low": -0.09929561514898062,
+      "resamples": 1000
+     },
+     "observed_total": 93.0,
+     "screening_high": {
+      "hit_miss": {
+       "false_alarm": 25,
+       "hit": 12,
+       "lift": 2.8044515103338634,
+       "miss": 17,
+       "model_zero_units": 92,
+       "obs_share_in_top": 0.7956989247311828,
+       "quiet": 130,
+       "recall": 0.41379310344827586,
+       "share_rest_with_obs": 0.11564625850340136,
+       "share_top_with_obs": 0.32432432432432434,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 31042496.45085679,
+      "observed_total": 93.0,
+      "spearman": 0.21917156041591634
+     },
+     "screening_low": {
+      "hit_miss": {
+       "false_alarm": 26,
+       "hit": 11,
+       "lift": 2.427927927927928,
+       "miss": 18,
+       "model_zero_units": 99,
+       "obs_share_in_top": 0.7849462365591398,
+       "quiet": 129,
+       "recall": 0.3793103448275862,
+       "share_rest_with_obs": 0.12244897959183673,
+       "share_top_with_obs": 0.2972972972972973,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 21138999.760039896,
+      "observed_total": 93.0,
+      "spearman": 0.22692693880923345
+     },
+     "units_with_obs": 29
+    },
+    "claims_paid": {
+     "detailed": {
+      "hit_miss": {
+       "false_alarm": 28,
+       "hit": 9,
+       "lift": 2.5540540540540544,
+       "miss": 14,
+       "model_zero_units": 2,
+       "obs_share_in_top": 0.9348575298722215,
+       "quiet": 133,
+       "recall": 0.391304347826087,
+       "share_rest_with_obs": 0.09523809523809523,
+       "share_top_with_obs": 0.24324324324324326,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 79384857.91324599,
+      "observed_total": 4278223.859999999,
+      "spearman": 0.22418900825034305
+     },
+     "detailed_minus_high": {
+      "difference": -0.013561606556467237,
+      "high": 0.14837728126675415,
+      "low": -0.1841295770800778,
+      "resamples": 1000
+     },
+     "observed_total": 4278223.859999999,
+     "screening_high": {
+      "hit_miss": {
+       "false_alarm": 26,
+       "hit": 11,
+       "lift": 3.6418918918918926,
+       "miss": 12,
+       "model_zero_units": 92,
+       "obs_share_in_top": 0.9388131550460758,
+       "quiet": 135,
+       "recall": 0.4782608695652174,
+       "share_rest_with_obs": 0.08163265306122448,
+       "share_top_with_obs": 0.2972972972972973,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 31042496.45085679,
+      "observed_total": 4278223.859999999,
+      "spearman": 0.23775061480681028
+     },
+     "screening_low": {
+      "hit_miss": {
+       "false_alarm": 27,
+       "hit": 10,
+       "lift": 3.0561330561330564,
+       "miss": 13,
+       "model_zero_units": 99,
+       "obs_share_in_top": 0.9386392066917228,
+       "quiet": 134,
+       "recall": 0.43478260869565216,
+       "share_rest_with_obs": 0.08843537414965986,
+       "share_top_with_obs": 0.2702702702702703,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 21138999.760039896,
+      "observed_total": 4278223.859999999,
+      "spearman": 0.24608790580117823
+     },
+     "units_with_obs": 23
+    },
+    "r311_both": {
+     "detailed": {
+      "hit_miss": {
+       "false_alarm": 17,
+       "hit": 20,
+       "lift": 1.2816041848299913,
+       "miss": 62,
+       "model_zero_units": 2,
+       "obs_share_in_top": 0.38144329896907214,
+       "quiet": 85,
+       "recall": 0.24390243902439024,
+       "share_rest_with_obs": 0.4217687074829932,
+       "share_top_with_obs": 0.5405405405405406,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 79384857.91324599,
+      "observed_total": 194.0,
+      "spearman": 0.19704550505800578
+     },
+     "detailed_minus_high": {
+      "difference": -0.12410875291247825,
+      "high": 0.03710719540336156,
+      "low": -0.2855263740582086,
+      "resamples": 1000
+     },
+     "observed_total": 194.0,
+     "screening_high": {
+      "hit_miss": {
+       "false_alarm": 13,
+       "hit": 24,
+       "lift": 1.6439888164026095,
+       "miss": 58,
+       "model_zero_units": 92,
+       "obs_share_in_top": 0.5,
+       "quiet": 89,
+       "recall": 0.2926829268292683,
+       "share_rest_with_obs": 0.3945578231292517,
+       "share_top_with_obs": 0.6486486486486487,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 31042496.45085679,
+      "observed_total": 194.0,
+      "spearman": 0.321154257970484
+     },
+     "screening_low": {
+      "hit_miss": {
+       "false_alarm": 13,
+       "hit": 24,
+       "lift": 1.6439888164026095,
+       "miss": 58,
+       "model_zero_units": 99,
+       "obs_share_in_top": 0.5,
+       "quiet": 89,
+       "recall": 0.2926829268292683,
+       "share_rest_with_obs": 0.3945578231292517,
+       "share_top_with_obs": 0.6486486486486487,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 21138999.760039896,
+      "observed_total": 194.0,
+      "spearman": 0.311144722515873
+     },
+     "units_with_obs": 82
+    },
+    "r311_ida_2021": {
+     "detailed": {
+      "hit_miss": {
+       "false_alarm": 22,
+       "hit": 15,
+       "lift": 1.7527821939586645,
+       "miss": 34,
+       "model_zero_units": 2,
+       "obs_share_in_top": 0.3815789473684211,
+       "quiet": 113,
+       "recall": 0.30612244897959184,
+       "share_rest_with_obs": 0.23129251700680273,
+       "share_top_with_obs": 0.40540540540540543,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 79384857.91324599,
+      "observed_total": 76.0,
+      "spearman": 0.22189972902042024
+     },
+     "detailed_minus_high": {
+      "difference": -0.0737777108472247,
+      "high": 0.09677737415809409,
+      "low": -0.24479126963035056,
+      "resamples": 1000
+     },
+     "observed_total": 76.0,
+     "screening_high": {
+      "hit_miss": {
+       "false_alarm": 17,
+       "hit": 20,
+       "lift": 2.739981360671016,
+       "miss": 29,
+       "model_zero_units": 92,
+       "obs_share_in_top": 0.4868421052631579,
+       "quiet": 118,
+       "recall": 0.40816326530612246,
+       "share_rest_with_obs": 0.19727891156462585,
+       "share_top_with_obs": 0.5405405405405406,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 31042496.45085679,
+      "observed_total": 76.0,
+      "spearman": 0.29567743986764494
+     },
+     "screening_low": {
+      "hit_miss": {
+       "false_alarm": 17,
+       "hit": 20,
+       "lift": 2.739981360671016,
+       "miss": 29,
+       "model_zero_units": 99,
+       "obs_share_in_top": 0.4868421052631579,
+       "quiet": 118,
+       "recall": 0.40816326530612246,
+       "share_rest_with_obs": 0.19727891156462585,
+       "share_top_with_obs": 0.5405405405405406,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 21138999.760039896,
+      "observed_total": 76.0,
+      "spearman": 0.29615579488299054
+     },
+     "units_with_obs": 49
+    },
+    "r311_sep29_2023": {
+     "detailed": {
+      "hit_miss": {
+       "false_alarm": 23,
+       "hit": 14,
+       "lift": 1.2641277641277642,
+       "miss": 44,
+       "model_zero_units": 2,
+       "obs_share_in_top": 0.3813559322033898,
+       "quiet": 103,
+       "recall": 0.2413793103448276,
+       "share_rest_with_obs": 0.29931972789115646,
+       "share_top_with_obs": 0.3783783783783784,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 79384857.91324599,
+      "observed_total": 118.0,
+      "spearman": 0.1451659434427737
+     },
+     "detailed_minus_high": {
+      "difference": -0.197879230174446,
+      "high": -0.044218708177972244,
+      "low": -0.3569797325703715,
+      "resamples": 1000
+     },
+     "observed_total": 118.0,
+     "screening_high": {
+      "hit_miss": {
+       "false_alarm": 16,
+       "hit": 21,
+       "lift": 2.2549306062819574,
+       "miss": 37,
+       "model_zero_units": 92,
+       "obs_share_in_top": 0.5084745762711864,
+       "quiet": 110,
+       "recall": 0.3620689655172414,
+       "share_rest_with_obs": 0.25170068027210885,
+       "share_top_with_obs": 0.5675675675675675,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 31042496.45085679,
+      "observed_total": 118.0,
+      "spearman": 0.3430451736172197
+     },
+     "screening_low": {
+      "hit_miss": {
+       "false_alarm": 16,
+       "hit": 21,
+       "lift": 2.2549306062819574,
+       "miss": 37,
+       "model_zero_units": 99,
+       "obs_share_in_top": 0.5084745762711864,
+       "quiet": 110,
+       "recall": 0.3620689655172414,
+       "share_rest_with_obs": 0.25170068027210885,
+       "share_top_with_obs": 0.5675675675675675,
+       "top": 37,
+       "units": 184
+      },
+      "model_total": 21138999.760039896,
+      "observed_total": 118.0,
+      "spearman": 0.33796109360636406
+     },
+     "units_with_obs": 58
+    }
+   },
+   "tier_rank_correlation": 0.3522498117518781,
+   "totals_usd": {
+    "detailed": 79384857.91324599,
+    "high": 31042496.45085679,
+    "low": 21138999.760039896
+   },
+   "units": 184
+  },
+  "timing_s": {
+   "inputs_and_rain": 14.4,
+   "radius": 54.3,
+   "tiers_sandy": 28.5
+  }
+ },
+ "parameters": [
+  {
+   "name": "claims_first_day",
+   "source": "brief of stage B4",
+   "tag": "P",
+   "value": "2010-01-01"
+  },
+  {
+   "name": "sandy_window",
+   "source": "brief of stage B4",
+   "tag": "P",
+   "value": [
+    "2012-10-28",
+    "2012-11-10"
+   ]
+  },
+  {
+   "name": "top_share",
+   "source": "brief of stage B4 (top quintile)",
+   "tag": "P",
+   "value": 0.2
+  },
+  {
+   "name": "storms_311",
+   "source": "F5 CH-24 windows (storm days and one day after)",
+   "tag": "I",
+   "value": {
+    "ida_2021": [
+     "2021-09-01",
+     "2021-09-03"
+    ],
+    "sep29_2023": [
+     "2023-09-29",
+     "2023-09-30"
+    ]
+   }
+  },
+  {
+   "name": "bg_2010_to_2020",
+   "source": "this stage",
+   "tag": "P",
+   "value": "representative point of the 2010 block group"
+  },
+  {
+   "name": "unit",
+   "source": "this stage",
+   "tag": "P",
+   "value": "2020 block group with at least one building of the page's table"
+  },
+  {
+   "name": "bootstrap_resamples",
+   "source": "this stage",
+   "tag": "P",
+   "value": 1000
+  },
+  {
+   "name": "study_area_rule",
+   "source": "sources.nfip statement step 4",
+   "tag": "P",
+   "value": "block group representative point in the study area"
+  }
+ ],
+ "passed": null,
+ "schema": "flood_lab/0.1",
+ "software": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
+  "python": "3.12.11"
+ },
+ "stage": "B4",
+ "tables": {
+  "rain": [
+   {
+    "end": "high",
+    "hm_false_alarm": 920,
+    "hm_hit": 398,
+    "hm_lift": 1.9765143875060085,
+    "hm_miss": 805,
+    "hm_model_zero_units": 2435,
+    "hm_obs_share_in_top": 0.4260674157303371,
+    "hm_quiet": 4464,
+    "hm_recall": 0.33083956774729845,
+    "hm_share_rest_with_obs": 0.15278041374074777,
+    "hm_share_top_with_obs": 0.30197268588770865,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "claims",
+    "per_building_spearman": 0.17001729063586166,
+    "spearman": 0.23935411718426106
+   },
+   {
+    "end": "high",
+    "hm_false_alarm": 987,
+    "hm_hit": 331,
+    "hm_lift": 2.2542531273185067,
+    "hm_miss": 587,
+    "hm_model_zero_units": 2435,
+    "hm_obs_share_in_top": 0.3960788938933341,
+    "hm_quiet": 4682,
+    "hm_recall": 0.36056644880174293,
+    "hm_share_rest_with_obs": 0.11140633896375024,
+    "hm_share_top_with_obs": 0.2511380880121396,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "claims_paid",
+    "per_building_spearman": 0.17519902078187344,
+    "spearman": 0.2356920360221517
+   },
+   {
+    "end": "high",
+    "hm_false_alarm": 926,
+    "hm_hit": 392,
+    "hm_lift": 1.9912423621327604,
+    "hm_miss": 787,
+    "hm_model_zero_units": 2435,
+    "hm_obs_share_in_top": 0.46111322912695385,
+    "hm_quiet": 4482,
+    "hm_recall": 0.3324851569126378,
+    "hm_share_rest_with_obs": 0.1493642057316379,
+    "hm_share_top_with_obs": 0.29742033383915023,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "claims_not_tidal",
+    "per_building_spearman": 0.17069401790067673,
+    "spearman": 0.2406552761605856
+   },
+   {
+    "end": "high",
+    "hm_false_alarm": 634,
+    "hm_hit": 684,
+    "hm_lift": 1.8193234168991304,
+    "hm_miss": 1503,
+    "hm_model_zero_units": 2435,
+    "hm_obs_share_in_top": 0.41853378741709985,
+    "hm_quiet": 3766,
+    "hm_recall": 0.31275720164609055,
+    "hm_share_rest_with_obs": 0.28525336876067564,
+    "hm_share_top_with_obs": 0.5189681335356601,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "r311_ida_2021",
+    "per_building_spearman": 0.2739648885257314,
+    "spearman": 0.35623441607454326
+   },
+   {
+    "end": "high",
+    "hm_false_alarm": 921,
+    "hm_hit": 397,
+    "hm_lift": 1.8326747784276687,
+    "hm_miss": 866,
+    "hm_model_zero_units": 2435,
+    "hm_obs_share_in_top": 0.39552238805970147,
+    "hm_quiet": 4403,
+    "hm_recall": 0.3143309580364212,
+    "hm_share_rest_with_obs": 0.1643575631049535,
+    "hm_share_top_with_obs": 0.30121396054628224,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "r311_sep29_2023",
+    "per_building_spearman": 0.18146346625109952,
+    "spearman": 0.22748561000000497
+   },
+   {
+    "end": "high",
+    "hm_false_alarm": 512,
+    "hm_hit": 806,
+    "hm_lift": 1.6240753034901365,
+    "hm_miss": 1984,
+    "hm_model_zero_units": 2435,
+    "hm_obs_share_in_top": 0.4113230769230769,
+    "hm_quiet": 3285,
+    "hm_recall": 0.28888888888888886,
+    "hm_share_rest_with_obs": 0.37654203833744543,
+    "hm_share_top_with_obs": 0.6115326251896813,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "r311_both",
+    "per_building_spearman": 0.2800950584810919,
+    "spearman": 0.3829213189725231
+   },
+   {
+    "end": "low",
+    "hm_false_alarm": 908,
+    "hm_hit": 410,
+    "hm_lift": 2.0669190010467156,
+    "hm_miss": 793,
+    "hm_model_zero_units": 2521,
+    "hm_obs_share_in_top": 0.4344569288389513,
+    "hm_quiet": 4476,
+    "hm_recall": 0.3408146300914381,
+    "hm_share_rest_with_obs": 0.15050294173467452,
+    "hm_share_top_with_obs": 0.3110773899848255,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "claims",
+    "per_building_spearman": 0.17836734593274595,
+    "spearman": 0.24595372969880214
+   },
+   {
+    "end": "low",
+    "hm_false_alarm": 974,
+    "hm_hit": 344,
+    "hm_lift": 2.395848424124822,
+    "hm_miss": 574,
+    "hm_model_zero_units": 2521,
+    "hm_obs_share_in_top": 0.40128042224472776,
+    "hm_quiet": 4695,
+    "hm_recall": 0.3747276688453159,
+    "hm_share_rest_with_obs": 0.10893907762383755,
+    "hm_share_top_with_obs": 0.26100151745068284,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "claims_paid",
+    "per_building_spearman": 0.18373910003232227,
+    "spearman": 0.24128232468742164
+   },
+   {
+    "end": "low",
+    "hm_false_alarm": 914,
+    "hm_hit": 404,
+    "hm_lift": 2.0839747417886336,
+    "hm_miss": 775,
+    "hm_model_zero_units": 2521,
+    "hm_obs_share_in_top": 0.47102554327106366,
+    "hm_quiet": 4494,
+    "hm_recall": 0.3426632739609839,
+    "hm_share_rest_with_obs": 0.14708673372556463,
+    "hm_share_top_with_obs": 0.30652503793626706,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "claims_not_tidal",
+    "per_building_spearman": 0.18008594307202327,
+    "spearman": 0.24800796244959308
+   },
+   {
+    "end": "low",
+    "hm_false_alarm": 626,
+    "hm_hit": 692,
+    "hm_lift": 1.850451428890434,
+    "hm_miss": 1495,
+    "hm_model_zero_units": 2521,
+    "hm_obs_share_in_top": 0.42516580032263845,
+    "hm_quiet": 3774,
+    "hm_recall": 0.31641518061271146,
+    "hm_share_rest_with_obs": 0.28373505408996014,
+    "hm_share_top_with_obs": 0.5250379362670713,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "r311_ida_2021",
+    "per_building_spearman": 0.281927336346288,
+    "spearman": 0.3608502184137378
+   },
+   {
+    "end": "low",
+    "hm_false_alarm": 917,
+    "hm_hit": 401,
+    "hm_lift": 1.859729992359935,
+    "hm_miss": 862,
+    "hm_model_zero_units": 2521,
+    "hm_obs_share_in_top": 0.39984289080911234,
+    "hm_quiet": 4407,
+    "hm_recall": 0.3174980205859066,
+    "hm_share_rest_with_obs": 0.16359840576959575,
+    "hm_share_top_with_obs": 0.30424886191198786,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "r311_sep29_2023",
+    "per_building_spearman": 0.18418806658517867,
+    "spearman": 0.22837349830863815
+   },
+   {
+    "end": "low",
+    "hm_false_alarm": 502,
+    "hm_hit": 816,
+    "hm_lift": 1.6525545290598722,
+    "hm_miss": 1974,
+    "hm_model_zero_units": 2521,
+    "hm_obs_share_in_top": 0.41723076923076924,
+    "hm_quiet": 3295,
+    "hm_recall": 0.2924731182795699,
+    "hm_share_rest_with_obs": 0.3746441449990511,
+    "hm_share_top_with_obs": 0.6191198786039454,
+    "hm_top": 1318,
+    "hm_units": 6587,
+    "observed": "r311_both",
+    "per_building_spearman": 0.2855945543152067,
+    "spearman": 0.3870003367464334
+   }
+  ]
+ },
+ "title": "Outcomes analysis of the citywide flood release flood-nyc-v0.1 (B4)"
+}
