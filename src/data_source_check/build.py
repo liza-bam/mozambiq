@@ -81,7 +81,9 @@ def assess_draft(source_id: str, *, live: bool, cache: Path = CACHE) -> dict[str
 
 #: "quick" runs a source on less than its published assessment covers, to see in minutes whether
 #: a new framework version changes anything. Its records say so and cannot be published.
-PROFILES = ("full", "quick")
+#: "extended" adds what a regression run leaves out (JRC: the Texas box); it can be published.
+#: Ordered from least to most covered.
+PROFILES = ("quick", "full", "extended")
 
 
 def assess_source(
@@ -95,6 +97,8 @@ def assess_source(
     """Run one source's assessment and write its records."""
     if profile not in PROFILES:
         raise SystemExit(f"unknown profile {profile!r}; one of {PROFILES}")
+    if profile == "extended" and source_id != "jrc-flood":
+        profile = "full"  # only JRC leaves anything out of its regular run
     reduced = ""
     if source_id not in ASSESSMENTS:
         raise SystemExit(
@@ -119,13 +123,19 @@ def assess_source(
     elif source_id == "jrc-flood":
         from .assessments import jrc_flood
 
-        areas = jrc_flood.AREAS
+        areas = jrc_flood.PROFILE_AREAS[profile]
         if profile == "quick":
-            areas = jrc_flood.QUICK_AREAS
-            reduced = "without the Texas box: " + ", ".join(area.title for area in areas)
+            reduced = "one box per product: " + ", ".join(area.title for area in areas)
         run = jrc_flood.assess(
             folder, live=live, versions=offered["versions"], log=print, areas=areas
         )
+        run |= {"profile": profile}
+        if profile == "full":
+            run["profile_covers"] = (
+                "a regression run of "
+                + ", ".join(area.title for area in areas)
+                + "; the Texas box is read only by an extended run (--profile extended)"
+            )
     else:
         from .assessments import ghcnh
 

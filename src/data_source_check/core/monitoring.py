@@ -27,6 +27,10 @@ CURRENT, NEW_COPY, STALE = "current", "current (new copy)", "stale"
 EARLIER = "current (assessed on an earlier version)"
 
 
+#: profiles whose staged records may be published (``quick`` covers less on purpose)
+ACCEPTABLE_PROFILES = ("full", "extended")
+
+
 def rewritten_in_place(url: str, monitoring: dict[str, Any] | None) -> bool:
     """Whether a person declared the file at ``url`` rewritten in place by its publisher."""
     name = url.rstrip("/").rsplit("/", 1)[-1]
@@ -364,12 +368,15 @@ def markdown(report: dict[str, Any]) -> str:
             ]  # fmt: skip
             continue
         lines += ["", f"## {diff['source']}: re-run against the previous records", ""]
-        if diff.get("profile", "full") != "full":
+        acceptable = diff.get("profile", "full") in ACCEPTABLE_PROFILES
+        if not acceptable:
             lines += [
                 f"**{diff['profile'].capitalize()} profile:** this run covers less than the "
                 "published records, so checks listed as no longer run were left out on purpose. "
                 "It cannot be accepted.", "",
             ]  # fmt: skip
+        elif diff.get("profile_covers"):
+            lines += [f"**{diff['profile'].capitalize()} profile:** {diff['profile_covers']}.", ""]
         if diff.get("reused"):
             lines += ["Staged by an earlier run at the same versions; not run again.", ""]
         if not (diff["outcomes_changed"] or diff["checks_added"] or diff["checks_removed"]):
@@ -391,6 +398,6 @@ def markdown(report: dict[str, Any]) -> str:
             "",
             f"The re-run is staged in `{diff['staged']}` and is not published."
             + (f" Review it, then accept it with `just validation-accept {diff['source']}`."
-               if diff.get("profile", "full") == "full" else ""),
+               if diff.get("profile", "full") in ACCEPTABLE_PROFILES else ""),
         ]  # fmt: skip
     return "\n".join(lines) + "\n"

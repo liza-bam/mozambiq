@@ -24,7 +24,9 @@ that is due by the declared cadence. ``--rerun`` does not re-run a source for ei
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import shutil
 import tomllib
 from concurrent.futures import ThreadPoolExecutor
@@ -102,6 +104,88 @@ def seed(source_id: str, staging_cache: Path, cache: Path) -> int:
     return copied
 
 
+#: publisher files a reference reader keeps whole, each with a sidecar ``<name>.json`` (url,
+#: sha256, bytes, etag, last_modified), in this folder of the source's cache
+ORIGINALS = {"jrc-flood": "original"}
+#: files fetched afresh on every re-run: small, and they name the release (README, tile index)
+ALWAYS_FRESH = (".txt", ".geojson")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def refresh_copies(source_id: str, staging_cache: Path, cache: Path, ask: Any,
+                   checked_at: str, heads: dict[str, dict[str, Any]] | None = None,
+                   ) -> dict[str, int]:  # fmt: skip
+    """Keep or bring into the staging cache only the publisher's files that have not changed.
+
+    A file held in the staging cache, or else in the published run's cache, is used again when
+    the publisher's answer to a HEAD request names the same file (``monitoring.classify``: the
+    ETag, else Last-Modified) at the same length, and its bytes still have the SHA-256 recorded
+    when it was fetched. A held copy is linked, not copied. Any other copy is removed from the
+    staging cache, so the re-run fetches it. Counts of ``kept``, ``linked`` and ``dropped``.
+    """
+    count = {"kept": 0, "linked": 0, "dropped": 0}
+    folder = ORIGINALS.get(source_id)
+    if not folder:
+        return count
+    heads = dict(heads or {})
+    staged, held = staging_cache / source_id / folder, cache / source_id / folder
+
+    def sidecars(root: Path) -> set[Path]:
+        if not root.is_dir():
+            return set()
+        return {p.relative_to(root) for p in root.rglob("*.json")
+                if p.with_suffix("").is_file() and p.with_suffix("").suffix != ".part"}  # fmt: skip
+
+    def unchanged(copy: Path, sidecar: Path) -> dict[str, Any] | None:
+        record = json.loads(sidecar.read_text(encoding="utf-8"))
+        if copy.suffix in ALWAYS_FRESH or copy.stat().st_size != record.get("bytes"):
+            return None
+        url = record["url"]
+        if url not in heads:
+            heads[url] = ask(url)
+        now = heads[url]
+        if monitoring.classify(record, now) != "unchanged":
+            return None
+        if now.get("length") not in (None, record["bytes"]) or _sha256(copy) != record["sha256"]:
+            return None
+        return record
+
+    for relative in sorted(sidecars(staged) | sidecars(held)):
+        name = relative.with_suffix("")
+        target, note = staged / name, staged / relative
+        if target.exists() and note.exists():
+            record = unchanged(target, note)
+            if record is None:
+                target.unlink()
+                note.unlink()
+                count["dropped"] += 1
+            else:
+                write_json_atomic(note, record | {"unchanged_per_head_at": checked_at})
+                count["kept"] += 1
+            continue
+        if not ((held / name).exists() and (held / relative).exists()):
+            continue
+        record = unchanged(held / name, held / relative)
+        if record is None:
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.unlink(missing_ok=True)  # a copy without its sidecar
+        try:
+            os.link(held / name, target)
+        except OSError:
+            shutil.copy2(held / name, target)
+        write_json_atomic(note, record | {"unchanged_per_head_at": checked_at})
+        count["linked"] += 1
+    return count
+
+
 def head(url: str) -> dict[str, Any]:
     request = Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
     try:
@@ -165,7 +249,8 @@ def run(*, rerun: bool = False, page_data: Path = build.PAGE_DATA, docs: Path = 
                     held
                     and held.get("versions") == offered["versions"]
                     and held["run_at"] > records[name]["run_at"]
-                    and held.get("profile", "full") in ("full", profile)
+                    and build.PROFILES.index(held.get("profile", "full"))
+                    >= build.PROFILES.index(profile)
                 ):
                     print(f"{name}: already staged at the installed versions ({held['run_at']})")
                     fresh, entry["reused"] = held, True
@@ -175,10 +260,18 @@ def run(*, rerun: bool = False, page_data: Path = build.PAGE_DATA, docs: Path = 
                     if removed:
                         print(f"{name}: output of other versions removed ({', '.join(removed)})")
                     seed(name, STAGING / "cache", build.CACHE)
+                    copies = refresh_copies(name, STAGING / "cache", build.CACHE, ask, run_at,
+                                            heads)  # fmt: skip
+                    if any(copies.values()):
+                        print(f"{name}: publisher's files unchanged and used again: "
+                              f"{copies['kept'] + copies['linked']}; changed or not "
+                              f"confirmed, fetched again: {copies['dropped']}")  # fmt: skip
                     more = {} if profile == "full" else {"profile": profile}
                     fresh = build.assess_source(name, live=True, page_data=staged,
                                                 cache=STAGING / "cache", **more)  # fmt: skip
                 entry["profile"] = fresh.get("profile", "full")
+                if fresh.get("profile_covers"):
+                    entry["profile_covers"] = fresh["profile_covers"]
                 entry |= monitoring.diff_records(records[name], fresh)
             except Exception as error:  # noqa: BLE001  one source failing must not lose the others
                 print(f"{name}: the re-run failed: {type(error).__name__}: {error}")
@@ -195,7 +288,7 @@ def accept(source_id: str) -> None:
     if not staged.exists():
         raise SystemExit(f"nothing is staged for {source_id!r}")
     profile = build.load_records(source_id, STAGING / "page-data").get("profile", "full")
-    if profile != "full":
+    if profile not in monitoring.ACCEPTABLE_PROFILES:
         raise SystemExit(
             f"the staged re-run of {source_id!r} used the {profile} profile and covers less than "
             "the published records; run it in full before accepting"
@@ -212,7 +305,8 @@ def main() -> None:
     parser.add_argument("--only", metavar="ID", action="append", default=[],
                         help="re-run this source, stale or not (repeatable)")  # fmt: skip
     parser.add_argument("--profile", choices=build.PROFILES, default="full",
-                        help="quick: small areas only; cannot be accepted")  # fmt: skip
+                        help="quick: small areas only, cannot be accepted; "
+                        "extended: adds JRC's Texas box (hours)")  # fmt: skip
     parser.add_argument("--again", action="store_true",
                         help="re-run even where one is already staged")  # fmt: skip
     args = parser.parse_args()
@@ -221,12 +315,12 @@ def main() -> None:
         return
     report = run(rerun=args.rerun or bool(args.only), only=tuple(args.only),
                  profile=args.profile, again=args.again)  # fmt: skip
-    for entry in report["reruns"]:
-        if "failed" in entry:
-            print(f"{entry['source']}: re-run FAILED: {entry['failed']}")
+    failed = [entry for entry in report["reruns"] if "failed" in entry]
+    for entry in failed:
+        print(f"{entry['source']}: re-run FAILED: {entry['failed']}")
     for state in report["sources"]:
         print(f"{state['source']}: {monitoring.state_text(state)}")
-    raise SystemExit(1 if report["needs_attention"] else 0)
+    raise SystemExit(1 if failed or report["needs_attention"] else 0)
 
 
 if __name__ == "__main__":

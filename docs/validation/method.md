@@ -197,6 +197,32 @@ listed in `docs/validation/monitoring.md` with that checksum and the new Last-Mo
 Once `rerun_after_days` have passed since the assessment, the report says a re-run is due; that does not
 fail the run either, and the re-run is started by a person (`just validation-monitor-rerun --only <id>`).
 
+### Regression runs and their size (from 12 December 2026)
+
+A first verification reads as much as it needs to settle a question; a re-run for a new framework
+release is a regression test and is kept to minutes where it can be. Each re-run has a profile:
+
+| Profile | What it reads | Can be published |
+| --- | --- | --- |
+| `quick` | Less than the published records, to see in minutes whether anything moved (JRC: Houston and the Rhine box) | no |
+| `full` (default) | The regression run. For JRC flood: Houston, Austin, Fremont and the Rhine box, plus the box outside EFAS; the Texas box is left out | yes |
+| `extended` | `full` plus what it leaves out on purpose (JRC: the Texas box, hours and 10 GB or more of memory). Run on demand, for example to measure CRC-022-JRC again | yes |
+
+A finding measured only by an `extended` run (CRC-022-JRC, the time and memory of a state-sized read)
+keeps its status after a `full` run; it is neither confirmed nor closed by it.
+
+Publisher files are not downloaded again when they have not changed. Before a re-run, each copy the
+reference reader holds whole (JRC's GeoTIFFs) is used again only when the publisher's answer to a HEAD
+request names the same file (ETag, else Last-Modified) at the same length, and its bytes still have the
+SHA-256 recorded when it was fetched; it is linked into the staging folder, not copied. Its records keep
+the date it was fetched and add the time it was confirmed unchanged (`unchanged_per_head_at`;
+`reused_copies` in the provenance of each check). "Unchanged" rests on the publisher's headers; the
+bytes are compared with the copy's own checksum, not with the publisher's. The README and the tile index
+are always fetched again. A download cut part-way continues with a `Range` request tied to the ETag
+of the answer that began it, and the length written must equal the length the publisher stated.
+
+A re-run that fails makes the command fail (exit status 1); the report names the error.
+
 ## 10. What this method does not claim
 
 - It is not a certification of any framework or dataset.

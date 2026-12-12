@@ -63,10 +63,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _open(url: str, *, method: str = "GET", attempts: int = 4) -> Any:
+def _open(url: str, *, method: str = "GET", attempts: int = 4,
+          headers: dict[str, str] | None = None) -> Any:  # fmt: skip
     """Open ``url``; a request that times out or is cut is tried again after a pause."""
     for attempt in range(attempts):
-        request = Request(url, method=method, headers={"User-Agent": USER_AGENT})
+        request = Request(url, method=method, headers={"User-Agent": USER_AGENT, **(headers or {})})
         try:
             return urlopen(request, timeout=120)  # noqa: S310
         except HTTPError:
@@ -78,8 +79,35 @@ def _open(url: str, *, method: str = "GET", attempts: int = 4) -> Any:
     raise AssertionError("unreachable")
 
 
-def _get(url: str) -> Any:
-    return _open(url)
+def _get(url: str, headers: dict[str, str] | None = None) -> Any:
+    return _open(url, headers=headers)
+
+
+def _download(url: str, temporary: Path) -> dict[str, str]:
+    """Write ``url`` into ``temporary``, continuing a part held from an earlier try; the headers.
+
+    A part is continued only with a ``Range`` request conditional on the ETag (``If-Range``)
+    of the answer that began it, kept beside it; a server that answers 200 instead of 206 (the
+    file changed, or ranges are not served) sends the whole file, which replaces the part.
+    """
+    note = temporary.with_name(temporary.name + ".json")
+    begun = json.loads(note.read_text(encoding="utf-8")) if note.exists() else {}
+    held = temporary.stat().st_size if temporary.exists() else 0
+    ask: dict[str, str] = {}
+    if held and begun.get("etag"):
+        ask = {"Range": f"bytes={held}-", "If-Range": begun["etag"]}
+    with _get(url, ask or None) as response:
+        headers = {k.lower(): v for k, v in response.headers.items()}
+        continued = bool(ask) and int(getattr(response, "status", 200)) == 206
+        if continued:
+            headers = begun  # the headers of the whole file, as first served
+        else:
+            note.write_text(json.dumps(headers), encoding="utf-8")
+        with temporary.open("ab" if continued else "wb") as target:
+            for chunk in iter(lambda: response.read(1 << 20), b""):
+                target.write(chunk)
+    note.unlink(missing_ok=True)
+    return headers
 
 
 #: tries per file; a download that fails part-way is started again from the beginning
@@ -106,17 +134,19 @@ def fetch(url: str, path: Path, *, live: bool) -> dict[str, Any]:
         temporary = path.with_name(path.name + ".part")
         for attempt in range(ATTEMPTS):
             try:
-                with _get(url) as response, temporary.open("wb") as target:
-                    headers = {k.lower(): v for k, v in response.headers.items()}
-                    for chunk in iter(lambda: response.read(1 << 20), b""):
-                        target.write(chunk)
+                headers = _download(url, temporary)
                 break
             except HTTPError:
                 raise
-            except OSError:  # a reset or a timeout part-way: start the file again
+            except OSError:  # a reset or a timeout part-way: continue the part held
                 if attempt == ATTEMPTS - 1:
                     raise
                 time.sleep(5 * (attempt + 1))
+        stated = int(headers.get("content-length", -1))
+        written = temporary.stat().st_size
+        if stated >= 0 and written != stated:
+            temporary.unlink()
+            raise RuntimeError(f"{path.name}: {written} bytes written, publisher states {stated}")
         os.replace(temporary, path)
         retrieved = datetime.now(UTC)
     else:  # fetched before its record was written: ask the publisher for the headers only
@@ -220,7 +250,14 @@ class Copy:
         for name in chosen:
             digest.update(f"{name}\0{self.used[name]['sha256']}\n".encode())
         times = [self.used[name]["retrieved_at"] for name in chosen]
-        return {
+        reused = [n for n in chosen if self.used[n].get("unchanged_per_head_at")]
+        more = {} if not reused else {
+            "reused_copies": len(reused),
+            "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and "
+                          "length unchanged at the time given; the bytes checked by SHA-256",
+            "checked_unchanged_at": max(self.used[n]["unchanged_per_head_at"] for n in reused),
+        }  # fmt: skip
+        return more | {
             "url": self.base,
             "files": len(chosen),
             "bytes": sum(self.used[name]["bytes"] for name in chosen),

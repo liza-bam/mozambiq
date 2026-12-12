@@ -54,8 +54,14 @@ AREAS = (
     Area("glofas-fremont", "glofas", FREMONT, "Fremont, California"),
     Area("efas-rhine", "efas", RHINE, "Rhine, Bonn to Mainz"),
 )
-#: the areas of a quick run: everything but the state-sized box
-QUICK_AREAS = tuple(area for area in AREAS if area.id != "glofas-tx")
+#: the areas of a regression run (profile ``full``, from 2026-12-12): every box but the
+#: state-sized one, which takes hours and 10 GB or more of memory; that box is read only by an
+#: ``extended`` run, on demand (CRC-022-JRC is measured there and nowhere else)
+REGRESSION_AREAS = tuple(area for area in AREAS if area.id != "glofas-tx")
+#: the areas of a quick run, minutes: one box per product; cannot be accepted
+QUICK_AREAS = tuple(area for area in AREAS if area.id in ("glofas-houston", "efas-rhine"))
+#: the areas each profile reads, and what it covers in words
+PROFILE_AREAS = {"quick": QUICK_AREAS, "full": REGRESSION_AREAS, "extended": AREAS}
 #: boxes outside a product's coverage
 OUTSIDE = (Area("efas-fremont", "efas", FREMONT, "Fremont, California (outside EFAS)"),)
 
@@ -609,6 +615,13 @@ def assess(
         "options_assessed": {"product": sorted({area.dataset for area in areas})},
         "checks": [check.to_dict() for check in checks],
         "exploration": explored,
+        # every publisher file read, one by one, so that the monitor can ask whether it changed
+        "files": [
+            {key: item.get(key) for key in ("url", "sha256", "etag", "last_modified", "bytes",
+                                            "retrieved_at", "unchanged_per_head_at")}
+            for copy in copies.values() if not copy.local
+            for _, item in sorted(copy.used.items())
+        ],
     })  # fmt: skip
 
 

@@ -208,6 +208,11 @@ bundle): `crc_023_jrc_skipped_pixels.py` NOT REPRODUCED (9,828 of 10,603 flooded
 `crc_027_window_checksum.py` REPRODUCED (two windows of one file record two checksums, neither the
 publisher file's).
 
+Superseded on 12 December 2026 by the regression profile (V10): the default re-run now leaves the Texas
+box out and uses unchanged publisher files again; the commands below are those of an `extended` run
+(`--profile extended`). Two quick tries on 12 December failed after 2 h 8 min and 2 h 38 min on an EFAS
+download that stalled while the machine slept (V10).
+
 To resume (on a machine with at least 15 GB free on disk and the virtual machine stopped):
 
 ```sh
