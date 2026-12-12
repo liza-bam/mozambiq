@@ -132,9 +132,13 @@ def verify_against_release(
     horizons: tuple[int, ...] = HORIZONS,
     return_periods: tuple[int, ...] = RETURN_PERIODS,
     seed: int = 7,
+    inspection: Any = None,
 ) -> dict[str, Any]:
     """The Phase 1 'done' test: shipped values equal crc-sdk evaluating the release itself
-    (``CRCOpen().select(...).evaluate(Assets(...))``) at sampled cells."""
+    (``CRCOpen().select(...).evaluate(Assets(...))``) at sampled cells.
+
+    ``inspection`` is ``source.inspect(runtime=runtime)`` when the caller already has it
+    (inspecting the release takes about 6 s; one inspection serves every hazard)."""
     import json
     import random
 
@@ -150,7 +154,7 @@ def verify_against_release(
     )
     periods = {
         horizon_of(s.period): s.period
-        for s in source.inspect(runtime=runtime).series
+        for s in (inspection or source.inspect(runtime=runtime)).series
         if s.variable.id == variable_id(hazard)
         and s.period is not None
         and horizon_of(s.period) in horizons

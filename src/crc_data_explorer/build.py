@@ -68,7 +68,8 @@ def main(argv: list[str] | None = None) -> int:
     cache = args.cache / "crc-open-2"
     runtime = Runtime(cache=(Cache.refresh if args.refresh else Cache.reuse)(cache / "release"))
     source = CRCOpen()
-    catalog = catalog_payload(source.inspect(runtime=runtime))
+    inspection = source.inspect(runtime=runtime)  # once: every verification reads it again
+    catalog = catalog_payload(inspection)
     print(f"catalog: {len(catalog['hazards'])} variables, release {catalog['release']}")
 
     boundary = texas_boundary(args.cache)
@@ -113,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
                 runtime,
                 sample=args.sample,
                 horizons=tuple(args.horizons),
+                inspection=inspection,
             )
             checks.append(check)
             status = "ok" if not check["mismatches"] else f"{len(check['mismatches'])} MISMATCHES"
