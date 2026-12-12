@@ -42,12 +42,33 @@ def cell_area_km2(grid: dict[str, Any]) -> np.ndarray:
     return abs(grid["dlat"]) * 110.57 * abs(grid["dlon"]) * 111.32 * np.cos(np.radians(lats))
 
 
+def swath_areas(hit: np.ndarray, row_area: np.ndarray, min_swath_cells: int) -> list[float]:
+    """Areas (km²) of the connected areas of ``hit`` with at least ``min_swath_cells`` cells.
+
+    Same numbers, bit for bit, as ``ndimage.sum`` over the whole grid (which sums each label's
+    cells with ``np.bincount`` in C order): the labelling runs on the bounding box of the hit
+    cells only (the same scan order, so the same labels), and the sums take the hit cells only,
+    in C order (the background label 0 is the only one left out).
+    """
+    from scipy import ndimage
+
+    rows, cols = np.nonzero(hit)
+    if not len(rows):
+        return []
+    r0, r1, c0, c1 = rows.min(), rows.max() + 1, cols.min(), cols.max() + 1
+    labels, n = ndimage.label(hit[r0:r1, c0:c1])
+    if not n:
+        return []
+    label = labels[rows - r0, cols - c0]
+    areas = np.bincount(label, weights=row_area[rows], minlength=n + 1)[1:]
+    sizes = np.bincount(label, minlength=n + 1)[1:]
+    return [float(a) for a, s in zip(areas, sizes, strict=True) if s >= min_swath_cells]
+
+
 def analyse(
     cache: Path, plants: list[dict[str, Any]], *, min_swath_cells: int = 5
 ) -> dict[str, Any]:
     """One pass over the days: per-cell hail-day counts, per-plant hail days, swath areas."""
-    from scipy import ndimage
-
     files = day_files(cache)
     grid = grid_of(files[0])
     rows_n, cols_n = grid["shape"]
@@ -89,17 +110,7 @@ def analyse(
         for t in THRESHOLDS_MM:
             hit = dense >= t
             counts[t] += hit
-            labels, n = ndimage.label(hit)
-            if n:
-                areas = ndimage.sum(
-                    np.broadcast_to(row_area[:, None], grid["shape"]),
-                    labels,
-                    index=np.arange(1, n + 1),
-                )
-                sizes = ndimage.sum(hit, labels, index=np.arange(1, n + 1))
-                swaths[t].extend(
-                    float(a) for a, s in zip(areas, sizes, strict=True) if s >= min_swath_cells
-                )
+            swaths[t].extend(swath_areas(hit, row_area, min_swath_cells))
         for i, (pr, pc_, rr, cc) in enumerate(masks):
             ri, ci = pr + rr, pc_ + cc
             ok = (ri >= 0) & (ri < rows_n) & (ci >= 0) & (ci < cols_n)
