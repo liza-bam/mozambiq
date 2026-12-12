@@ -32,13 +32,16 @@ def polyfill_wkb(wkb_values: pa.Array, resolution: int, *, flatten: bool = False
     """One sorted, unique ``list<uint64>`` of cells per WKB row, or with ``flatten`` all cells."""
     if not 0 <= resolution <= 15:
         raise ValueError("H3 resolution must be between 0 and 15")
-    geometries = shapely.force_2d(
-        shapely.from_wkb(np.asarray(wkb_values.to_numpy(zero_copy_only=False)))
-    )
-    rows = [
-        None if geometry is None else _unique(geometry_cells(geometry, resolution))
-        for geometry in geometries
-    ]
+    # Equal WKB gives equal cells: each distinct value is decoded and filled once (the Storm
+    # Events table names the same county or zone polygon in thousands of rows).
+    values = wkb_values.to_pylist()
+    distinct = list(dict.fromkeys(v for v in values if v is not None))
+    geometries = shapely.force_2d(shapely.from_wkb(np.array(distinct + [None], dtype=object)))
+    cells = {
+        wkb: None if geometry is None else _unique(geometry_cells(geometry, resolution))
+        for wkb, geometry in zip(distinct, geometries[:-1], strict=True)
+    }
+    rows = [None if value is None else cells[value] for value in values]
     flat = pa.array(
         np.concatenate([row for row in rows if row is not None] or [_EMPTY]), type=pa.uint64()
     )

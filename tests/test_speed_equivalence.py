@@ -50,3 +50,42 @@ def test_swath_areas_equal_the_full_grid_sums_bit_for_bit() -> None:
                 assert new == old  # exact float equality, same order
                 checked += len(old)
     assert checked > 100
+
+
+def _polyfill_before(wkb_values, resolution: int):
+    """``lab_common.h3cells.polyfill_wkb`` rows before Stage S: every row decoded and filled."""
+    import shapely
+
+    from lab_common.h3cells import _unique, geometry_cells
+
+    geometries = shapely.force_2d(
+        shapely.from_wkb(np.asarray(wkb_values.to_numpy(zero_copy_only=False)))
+    )
+    return [
+        None if g is None else _unique(geometry_cells(g, resolution)).tolist() for g in geometries
+    ]
+
+
+def test_polyfill_fills_each_distinct_wkb_once_with_the_same_rows() -> None:
+    import pyarrow as pa
+    import shapely
+
+    from lab_common.h3cells import polyfill_wkb
+
+    county = shapely.box(-99.4, 31.0, -98.9, 31.4)
+    zone = shapely.MultiPolygon(
+        [shapely.box(-97.0, 29.0, -96.8, 29.1), shapely.box(-96.0, 30.0, -95.7, 30.2)]
+    )
+    path = shapely.LineString([(-101.0, 33.0), (-100.2, 33.3), (-100.2, 33.3), (-99.0, 34.0)])
+    point = shapely.Point(-95.37, 29.76)
+    point_z = shapely.Point(-95.37, 29.76, 12.0)
+    tiny = shapely.box(-97.701, 30.301, -97.700, 30.302)
+    sample = [county, None, zone, point, county, path, point_z, county, None, tiny, zone]
+    sample += [shapely.Polygon(), shapely.LineString(), county, point]
+    wkbs = pa.array([None if g is None else shapely.to_wkb(g) for g in sample], pa.binary())
+    for resolution in (4, 5, 7):
+        new = polyfill_wkb(wkbs, resolution)
+        assert new.to_pylist() == _polyfill_before(wkbs, resolution)
+        flat = polyfill_wkb(wkbs, resolution, flatten=True).to_pylist()
+        assert flat == [c for row in _polyfill_before(wkbs, resolution) if row for c in row]
+    assert polyfill_wkb(pa.array([], pa.binary()), 5).to_pylist() == []
