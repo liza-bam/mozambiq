@@ -618,7 +618,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-026-FWK",
    "kind": "defect",
-   "note": "Seen again on crc-framework 1.0.1 and 1.1.0 (tools/repro/crc_026_fit_float32.py, 2026-11-26): both pixels converge as 32-bit values and fail as decimals, as on 1.0.0.",
+   "note": "Seen again on crc-framework 1.0.1 and 1.1.0 (tools/repro/crc_026_fit_float32.py, 2026-11-26): both pixels converge as 32-bit values and fail as decimals, as on 1.0.0. Not reproduced on crc-framework 1.2.0 (2026-12-10): tools/repro/crc_026_fit_float32.py gives 'the two forms differ in outcome for 0 of 2 pixels' (tools/repro/out/crc_026_fit_float32.1.2.0.txt; also on 1.2.0a3); tools/repro/gumbel_closed_form.py: both forms converge to the closed-form optimum. The release notes say the 1.2 fit solves location and scale exactly for each trial shape; no fix of this finding was announced and it was not reported upstream. Left open for Yuri to decide.",
    "observed": "crc-framework 1.0.0, `QuantileFit` with the Gumbel family, depths that are flat and then rise at the two longest return periods. As 32-bit floats: [..., 2.639, 3.768] converges after 54 iterations and [..., 1.016, 1.13] after 87. The same numbers as decimals do not converge after 362 and 300 iterations ('gumbel_r fitting did not converge'). At crc-framework 0.6.0 it was the reverse: the 32-bit values did not converge (374 and 358 iterations) and the decimals did (91 and 89).",
    "source": "framework",
    "status": "open",
@@ -642,7 +642,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-027-FWK",
    "kind": "doc-code difference",
-   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_027_window_checksum.py, 2026-11-26, the JRC server): two boxes in the same file record two checksums, neither the publisher file's; the file read whole is recorded correctly.",
+   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_027_window_checksum.py, 2026-11-26, the JRC server): two boxes in the same file record two checksums, neither the publisher file's; the file read whole is recorded correctly. Seen again on crc-sdk 1.2.0 (2026-12-10): tools/repro/crc_027_window_checksum.py REPRODUCED (the two window reads record different checksums for RP10/ID18_N40_W130_RP10_depth.tif, neither the publisher file's; read whole, the checksum is the publisher's). Upstream closed issue #96 with documentation only (pull request #98, in 1.2.0, docs/data-licences.md: the checksum of a raster window is of the part extracted and cannot be compared with the publisher's file). Whether this becomes 'by design' is Yuri's decision. Run with SSL_CERT_FILE set to certifi's bundle: the JRC server's certificate of 2 December 2026 chains to GlobalSign Root R46, which the macOS bundle /etc/ssl/cert.pem used by this Python lacks.",
    "observed": "For each JRC depth file the recorded resource has an address ending in '#crc-window=<west>,<south>,<east>,<north>' and a SHA-256 of the bundle crc-sdk wrote for that window (crc_sdk/_climate_io.py:423-515). In the four JRC areas 44 of 55 recorded resources are of this kind; the README and the tile index, read whole, carry checksums equal to the reference's. The same holds for NEX files (address ending '#crc-variable=...&window=...').",
    "source": "framework",
    "status": "reported upstream",
@@ -661,16 +661,16 @@
     "docs/sources.md:43",
     "check records ibtracs/values[*] (records of ibtracs, run of 2026-11-24 on crc-sdk 1.0.0)"
    ],
-   "fixed_in": "",
+   "fixed_in": "1.2.0",
    "found_on": "2026-11-24",
    "framework_version": "1.0.0",
    "id": "CRC-028-IBT",
    "kind": "observation",
-   "note": "",
+   "note": "Fixed by pull request #97 (answer to issues #93 and #94), released in crc-sdk 1.2.0: an agency returns only the points it reported, at its own position; WMO returns the points with a responsible agency in WMO_AGENCY at the combined position. Shown on 1.2.0 on 2026-12-10: tools/repro/crc_028_ibtracs_position.py on 1.2.0: 'of the 40012 rows where the two differ, 0 carry LAT/LON', NOT REPRODUCED (tools/repro/out/crc_028_ibtracs_position.1.2.0.txt). The staged re-run of 2026-12-10 on NOAA's file (last modified 6 December 2026) recomputes every row of the ten agencies at the agency's own position (WMO: the combined one) and agrees on all of them (checks values[<agency>], 40,587,616 values, 0 differ).",
    "observed": "The decoder reads the columns LAT and LON (crc_sdk/_observed_decoders.py:497-499); NOAA's file also holds a position per agency (USA_LAT, USA_LON, TOKYO_LAT, ...), which is not read. The reference reader, built on LAT and LON, agrees with crc-sdk on every row of all ten agencies (checks values[<agency>], 233,822,080 values, 0 differ).",
    "source": "ibtracs",
-   "status": "reported upstream",
-   "status_text": "reported upstream",
+   "status": "fixed",
+   "status_text": "fixed in 1.2.0",
    "superseded_by": "",
    "title": "An agency's wind and pressure are placed at the combined IBTrACS position, not at the position that agency reported",
    "upstream_ref": "https://github.com/RiskThinking/crc-sdk/issues/93"
@@ -684,16 +684,16 @@
     "crc_sdk/_observed_decoders.py:486-522",
     "table 'What crc-sdk returns for each agency' (records of ibtracs, run of 2026-11-24 on crc-sdk 1.0.0)"
    ],
-   "fixed_in": "",
+   "fixed_in": "1.2.0",
    "found_on": "2026-11-24",
    "framework_version": "1.0.0",
    "id": "CRC-029-IBT",
    "kind": "observation",
-   "note": "",
+   "note": "Fixed by pull request #97 (answer to issues #93 and #94), released in crc-sdk 1.2.0: an agency returns only the points it reported, at its own position; WMO returns the points with a responsible agency in WMO_AGENCY at the combined position. Shown on 1.2.0 on 2026-12-10: tools/repro/crc_029_ibtracs_empty_rows.py on 1.2.0: New Delhi returns 21,518 rows for 10,759 reported points, 3,446 without a value (16.0 %, against 98.8 % before), NOT REPRODUCED (tools/repro/out/crc_029_ibtracs_empty_rows.1.2.0.txt). The staged re-run of 2026-12-10 finds no wind or pressure value of any agency on a point it did not report (checks selection[<agency>]), so leaving those points out drops no value in that file.",
    "observed": "Each agency returns 1,461,388 rows (two per point of NOAA's file). Rows without a value: USA 884,001; TOKYO 1,275,029; CMA 1,183,352; HKO 1,288,864; NEWDELHI 1,443,316; REUNION 1,393,474; BOM 1,364,033; NADI 1,445,408; WELLINGTON 1,414,631; WMO 1,117,014. For New Delhi 98.8% of the rows are `source_no_data`.",
    "source": "ibtracs",
-   "status": "reported upstream",
-   "status_text": "reported upstream",
+   "status": "fixed",
+   "status_text": "fixed in 1.2.0",
    "superseded_by": "",
    "title": "Every point of the file is returned for every agency, most of them as rows with no value",
    "upstream_ref": "https://github.com/RiskThinking/crc-sdk/issues/94"
@@ -712,7 +712,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-030-IBT",
    "kind": "doc-code difference",
-   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_030_ibtracs_default_agency.py, offline, 2026-11-26): IBTrACS() is accepted and reads the USA agency.",
+   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_030_ibtracs_default_agency.py, offline, 2026-11-26): IBTrACS() is accepted and reads the USA agency. On crc-sdk 1.2.0 (2026-12-10) `IBTrACS()` still reads `Agency.USA` (tools/repro/crc_030_ibtracs_default_agency.py, REPRODUCED for the constructor), but docs/sources.md:43 at v1.2.0 now reads 'Native storm point observations of one `Agency` (default `USA`)', changed by pull request #97. The repro script prints the 1.0.0 wording from a constant. The documentation part no longer applies; no fix of this finding was announced. Left open for Yuri to decide.",
    "observed": "`IBTrACS()` with no argument reads `Agency.USA` (crc_sdk/_observed_sources.py:2305 at v1.1.0, 2262 at 1.0.0). The package's own interface declaration, crc_sdk/contracts/api/public-api.json, states this default, so the default is intended and the difference is in the wording of docs/sources.md, where `explicit` may also be meant as `typed`.",
    "source": "ibtracs",
    "status": "open",
@@ -736,7 +736,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-031-NEX",
    "kind": "observation",
-   "note": "",
+   "note": "Seen again on crc-sdk 1.2.0 (2026-12-10): staged re-run, check versions-served differs (revisions 1.0 and 1.1 served beside 2.0 cannot be requested); tools/repro/crc_031_nex_version.py REPRODUCED. Upstream closed issue #95 with documentation only (pull request #98, in 1.2.0, docs/sources.md: 'Earlier revisions cannot be selected'); the behaviour is unchanged. Whether this becomes 'by design' is Yuri's decision.",
    "observed": "`NEX(...)` has no version argument (crc_sdk/_climate_sampling.py:269-290). For each year the listing is read and the highest `_v<X.Y>` is taken (crc_sdk/_climate_sampling.py:119, 1627-1641). For ACCESS-CM2 r1i1p1f1, 2014 and 2050, crc-sdk 1.0.0 read version 2.0 of pr, tasmax and tasmin in all eight cases (checks file[*]); crc-sdk 0.11.2 read 1.0 and 1.1 for the same requests. NASA still serves 1.0 of all three variables and 1.1 of pr (check versions-served). The version is not a field of the output: it is in the file name inside the recorded address.",
    "source": "nex-gddp-cmip6",
    "status": "reported upstream",
@@ -851,16 +851,16 @@
     "crc_sdk/_evidence.py:672-674",
     "tests/validation/test_data_source_check_ghcnh.py (the refusal cases on constructed files)"
    ],
-   "fixed_in": "",
+   "fixed_in": "1.2.0",
    "found_on": "2026-11-24",
    "framework_version": "1.0.0",
    "id": "CRC-036-GHC",
    "kind": "observation",
-   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_036_ghcnh_bad_report.py, 2026-11-26): one duplicated report in the second station's file raises for the whole selection.",
+   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_036_ghcnh_bad_report.py, 2026-11-26): one duplicated report in the second station's file raises for the whole selection. Fixed by pull request #99 (answer to issue #92), released in crc-sdk 1.2.0: in the named annual reads a station-year whose file holds an unusable report is set aside as an `UnavailableStationYear` (stage decoding) and the other stations are returned; `observations()` still raises. Shown on 1.2.0 on 2026-12-10 by the repro script ('observed: rows for ['USW00012960']; diagnostics [('USW00012918', 2020, 'decoding', \"The file holds an unusable report (duplicate evidence record: ...)\")]', NOT REPRODUCED; tools/repro/out/crc_036_ghcnh_bad_report.1.2.0.txt) and by the offline assessment, which now reads the six constructed stations in one call: the four station-years with an unusable report are set aside and the other station-years are returned. One unusable report still sets the whole station-year aside; that limit is stated in #99.",
    "observed": "On constructed station files: station A alone returns its row. `select(stations=[A, C])`, where C's file holds one report of another station, raises `ValidationError: GHCNh returned an unrequested station` and returns nothing for A. The same holds for an unreadable DATE, a missing coordinate, a non-finite temperature, and two reports at one time and position (crc_sdk/_observed_decoders.py:409-421; crc_sdk/_evidence.py:672-674). At 0.11 such reports were dropped and the read went on. Not met in NOAA's files of the 40 stations assessed.",
    "source": "ghcnh",
-   "status": "reported upstream",
-   "status_text": "reported upstream",
+   "status": "fixed",
+   "status_text": "fixed in 1.2.0",
    "superseded_by": "",
    "title": "One unusable report in one station's file stops the read of every selected station",
    "upstream_ref": "https://github.com/RiskThinking/crc-sdk/issues/92"
@@ -906,7 +906,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-038-FWK",
    "kind": "observation",
-   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_no_retry.py, offline, 2026-11-26 and 2026-11-27): the first dropped connection ends the read; none of the 51 crc_sdk files mentions a retry. Line references are to v1.1.0 (280 and 407-420 at 1.0.0).",
+   "note": "Seen again on crc-sdk 1.1.0 (tools/repro/crc_no_retry.py, offline, 2026-11-26 and 2026-11-27): the first dropped connection ends the read; none of the 51 crc_sdk files mentions a retry. Line references are to v1.1.0 (280 and 407-420 at 1.0.0). Seen again on crc-sdk 1.2.0 (2026-12-10): tools/repro/crc_no_retry.py REPRODUCED (one request, the read raises RemoteDisconnected; installed .py files containing 'retry': 0 of 52). The script's constructed CSV gained USA_LAT and USA_LON, which 1.2.0 requires.",
    "observed": "A download is one `urllib.request.urlopen(request, timeout=60)` call (crc_sdk/_source_io.py:282 at v1.1.0); remote rasters are opened through GDAL with `GDAL_DISABLE_READDIR_ON_OPEN` and an optional header file only, without `GDAL_HTTP_MAX_RETRY` or `GDAL_HTTP_RETRY_DELAY` (`_gdal_options`, crc_sdk/_climate_io.py:486-499 at v1.1.0). The word `retry` occurs in none of the package's 51 Python files at v1.1.0. On a local server that closes the first connection and serves the second, `IBTrACS(...).read()` makes one request and raises `RemoteDisconnected`; the same call repeated returns its rows (tools/repro/crc_no_retry.py). Seen with three publishers on 2026-11-24 and 25: JRC (the Texas box, 28 remote files, was read on the fifth try, in 9,081 s (CRC-022-JRC); of the four earlier tries, one ended on a connection reset when the machine woke from sleep after 4 h 23 min, and three ended within 90 seconds: on a connection reset after 38 s, on `RemoteDisconnected` after 83 s, and on a file GDAL did not recognise after 26 s), NOAA (seven resets among 1,000 GHCNh station-years, each ending a read) and NASA (NEX reads completed only with a retry placed around the standard library call). The raster path was read in the code and seen failing on JRC; it was not exercised on a constructed server.",
    "source": "framework",
    "status": "open",
@@ -978,7 +978,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-041-NEX",
    "kind": "observation",
-   "note": "Continues the part of CRC-034-NEX that pull request #56 did not address. Shown on 1.0.0 and on the branch of #56; not re-run on the released 1.0.1 or 1.1.0 with NASA's files (about 250 MB of range requests).",
+   "note": "Continues the part of CRC-034-NEX that pull request #56 did not address. Shown on 1.0.0 and on the branch of #56; not re-run on the released 1.0.1 or 1.1.0 with NASA's files (about 250 MB of range requests). Seen again on crc-sdk 1.2.0 with NASA's files (2026-12-10): staged re-run, check year-without-file[rx1day historical 2015], crc-sdk read pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc for 2015; tools/repro/crc_034_nex_missing_year.py: 'files read: [...2014_v2.0.nc]' with the warning source_year_unavailable.",
    "observed": "Asked for the historical run in 2015, which ends in 2014, crc-sdk 1.0.0 read `pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc` and returned 2,332 rows without a value (check year-without-file[rx1day historical 2015]). With the change of pull request #56 applied (tools/repro/crc_034_nex_missing_year.py on its branch, tools/repro/out/crc_034_nex_missing_year.fix.txt): 'files read: ['pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc']' and the warning 'The source publishes no data for 2015; its published years are 1950-2014.' #56 states that it does not change which file is read.",
    "source": "nex-gddp-cmip6",
    "status": "open",
@@ -1002,7 +1002,7 @@
    "framework_version": "1.0.0",
    "id": "CRC-042-GHC",
    "kind": "observation",
-   "note": "Continues the licence and version part of CRC-037-GHC, which pull request #53 left out. On v1.1.0 the licence constant is unchanged (code reading; tools/repro/crc_037_ghcnh_attribution.py prints the attribution only).",
+   "note": "Continues the licence and version part of CRC-037-GHC, which pull request #53 left out. On v1.1.0 the licence constant is unchanged (code reading; tools/repro/crc_037_ghcnh_attribution.py prints the attribution only). Seen again on crc-sdk 1.2.0 (2026-12-10): staged re-run, checks provenance[*], licence 'NOAA open-use terms; originator terms may apply' on every resource; no GHCNh version recorded.",
    "observed": "Every GHCNh resource carries the licence 'NOAA open-use terms; originator terms may apply' (`_NOAA_TERMS`, crc_sdk/_observed_sources.py:119 at v1.1.0), shared by the NOAA providers. No GHCNh version or DOI is recorded; 0.11 recorded `ghcnh-v1` and `CC0-1.0`.",
    "source": "ghcnh",
    "status": "open",
@@ -1230,7 +1230,7 @@
   ],
   "unclaimed_symbols": []
  },
- "generated": "2026-12-10T20:34:15Z",
+ "generated": "2026-12-12T16:09:29Z",
  "schema": "data_source_check/0.1",
  "sources": [
   {
@@ -1479,7 +1479,7 @@
    "title": "ERA5 reanalysis extremes"
   },
   {
-   "adds": "Nothing is added to the values, and no unit is converted. crc-sdk downloads NOAA's file of all storms (ALL), keeps a checksummed copy, and for one agency returns two rows per track point: the agency's wind in knots and its pressure in hPa, as numbers, at IBTrACS's combined position, with longitudes moved into -180..180 and an H3 cell. A point the agency did not report keeps its rows, with no value and a failure code. Of NOAA's 174 columns six are read; the season, basin, name, track type and the agency's own position are not returned. Licence text, attribution, checksum and retrieval time travel with the output.",
+   "adds": "Nothing is added to the values, and no unit is converted. crc-sdk downloads NOAA's file of all storms (ALL), keeps a checksummed copy, and for one agency returns two rows per track point the agency reported: the agency's wind in knots and its pressure in hPa, as numbers, at the agency's own position (WMO: at IBTrACS's combined position), with longitudes moved into -180..180 and an H3 cell. A reported point without a wind or a pressure keeps its row, with no value and a failure code; points the agency did not report are left out (since crc-sdk 1.2.0). Of NOAA's 174 columns seven are read; the season, basin, name and track type are not returned. Licence text, attribution, checksum and retrieval time travel with the output.",
    "assessed_options": {
     "agency": [
      "BOM",
@@ -1494,7 +1494,7 @@
      "WMO"
     ]
    },
-   "compared": "NOAA's ALL file is downloaded independently and read with Python's csv module; for each of the ten agencies every row crc-sdk returns is recomputed from the file and compared field by field, in order (about 1.46 million rows per agency). The address, the bytes, the declared units and the provenance attached to the output are checked separately.",
+   "compared": "NOAA's ALL file is downloaded independently and read with Python's csv module; for each of the ten agencies every row crc-sdk returns is recomputed from the file and compared field by field, in order, and the reference counts whether any value of the agency lies on a point it did not report, which the read leaves out. The address, the bytes, the declared units and the provenance attached to the output are checked separately.",
    "draft": true,
    "drafted_by": "",
    "entry_points": [
@@ -1511,7 +1511,7 @@
      "ibtracs.ALL.list.v04r01.csv"
     ]
    },
-   "notes": "Assessed by default: no selection, each agency read in full. The output covers every point of the file for every agency, so most rows of most agencies carry no value. The position is the combined LAT and LON of IBTrACS, not the agency's own position columns. Times are ISO_TIME with a T and no zone designator; NOAA's times are UTC. Where a track crosses the date line NOAA's longitudes exceed 180 (up to 266.9); crc-sdk moves them into -180..180. It does so by arithmetic on every longitude, so for many points (350,339 of 730,694 in the file of 2026-11-24) the delivered longitude is not the number nearest to NOAA's decimal value but differs from it by at most 3e-14 degrees; the identifier, which hashes the position, then cannot be rebuilt from NOAA's text. In NOAA's file SEASON runs to 2027 because southern-hemisphere seasons are labelled by their second year; crc-sdk does not return it.",
+   "notes": "Assessed by default: no selection, each agency read in full. Since crc-sdk 1.2.0 (pull request #97, answer to our issues #93 and #94, findings CRC-028-IBT and CRC-029-IBT) an agency returns only the points it reported, at its own position (`<AGENCY>_LAT`, `<AGENCY>_LON`); WMO, which has no position column of its own, returns the points with a responsible agency in WMO_AGENCY at the combined LAT and LON. Up to 1.1.0 every point of the file was returned for every agency, at the combined position. Times are ISO_TIME with a T and no zone designator; NOAA's times are UTC. Where a track crosses the date line NOAA's longitudes exceed 180 (combined LON up to 266.9; agency columns up to 255.0 for CMA in the file of 2026-11-11); crc-sdk moves them into -180..180. It does so by arithmetic on every longitude, so for many points the delivered longitude is not the number nearest to NOAA's decimal value but differs from it by at most 3e-14 degrees; the identifier, which hashes the position, then cannot be rebuilt from NOAA's text. In NOAA's file SEASON runs to 2027 because southern-hemisphere seasons are labelled by their second year; crc-sdk does not return it.",
    "options": {
     "agency": [
      "BOM",
@@ -1562,11 +1562,11 @@
      "text": "`Runtime()` keeps no cache, so every read downloads the file again. With `Cache.reuse(path)` a file already indexed for the address is served by its recorded checksum without asking NOAA whether it has changed; `Cache.offline(path)` never downloads and fails if the file is not cached; `Cache.refresh(path)` downloads again."
     },
     {
-     "code_ref": "crc_sdk/_observed_decoders.py:467-478, 486-521",
+     "code_ref": "crc_sdk/_observed_decoders.py:469-482, 495-500 (v1.2.0)",
      "id": "columns",
      "note": "",
      "outcome": "confirmed",
-     "text": "Reads six of NOAA's columns: SID, ISO_TIME, LAT, LON and the agency's `<AGENCY>_WIND` and `<AGENCY>_PRES`; the read fails if one is absent. The other columns (season, basin, name, nature, track type, distance to land, the agency's own position and radii) are not returned."
+     "text": "Reads SID, ISO_TIME, the agency's own position `<AGENCY>_LAT` and `<AGENCY>_LON` (WMO: LAT, LON and WMO_AGENCY) and the agency's `<AGENCY>_WIND` and `<AGENCY>_PRES`; the read fails if one is absent. The other columns (season, basin, name, nature, track type, distance to land, radii) are not returned."
     },
     {
      "code_ref": "crc_sdk/_observed_decoders.py:479-485; crc_sdk/_observed_sources.py:318-345",
@@ -1597,11 +1597,11 @@
      "text": "The time is ISO_TIME with its space replaced by `T` (for example `2023-06-08T12:00:00`); it must parse as a date and time, or the read fails. No time zone is added."
     },
     {
-     "code_ref": "crc_sdk/_observed_decoders.py:49-56, 66-68, 497-506",
+     "code_ref": "crc_sdk/_observed_decoders.py:49-56, 66-68, 469-475, 508-518 (v1.2.0)",
      "id": "position",
-     "note": "",
+     "note": "Changed in crc-sdk 1.2.0 (pull request #97, finding CRC-028-IBT): up to 1.1.0 every agency's values were placed at the combined LAT and LON.",
      "outcome": "confirmed",
-     "text": "Parses LAT and LON as numbers; a longitude outside -180..360 or a latitude outside -90..90 fails the read. The longitude is moved into -180..180 as `(lon + 180) % 360 - 180`, so 180 becomes -180. The point is written as little-endian WKB. It is IBTrACS's combined position, not the agency's own."
+     "text": "Parses the agency's own latitude and longitude (`<AGENCY>_LAT`, `<AGENCY>_LON`; for WMO the combined LAT and LON) as numbers; a longitude outside -180..360 or a latitude outside -90..90 fails the read. The longitude is moved into -180..180 as `(lon + 180) % 360 - 180`, so 180 becomes -180. The point is written as little-endian WKB."
     },
     {
      "code_ref": "crc_sdk/_observed_decoders.py:74; crc_sdk/_observed_sources.py:1236",
@@ -1632,11 +1632,11 @@
      "text": "A value that is empty after trimming becomes a null value with the failure code `source_no_data` and the message 'The source reports no valid observation.'. coverage is null."
     },
     {
-     "code_ref": "crc_sdk/_observed_decoders.py:486-522; crc_sdk/_observed_sources.py:1514-1547; crc_sdk/_evidence.py:672-674",
+     "code_ref": "crc_sdk/_observed_decoders.py:495-536 (v1.2.0); crc_sdk/_observed_sources.py:1514-1547; crc_sdk/_evidence.py:672-674",
      "id": "rows",
-     "note": "",
+     "note": "Changed in crc-sdk 1.2.0 (pull request #97, finding CRC-029-IBT): up to 1.1.0 every row of the file gave two rows for every agency. The check selection[<agency>] counts whether a value of the agency lies on a point it did not report and is therefore left out.",
      "outcome": "confirmed",
-     "text": "Returns two rows for every data row of the file, the wind and then the pressure, in the file's order, whether or not the agency reported a value there. No row is dropped, merged or sorted; two rows with the same identity fail the read."
+     "text": "Returns two rows, the wind and then the pressure, for every data row of the file on which the agency reported a point: its own latitude is not empty (WMO: WMO_AGENCY names a responsible agency). A reported point keeps both rows whether or not the agency gave a value; other rows of the file are left out. Rows are in the file's order; none is merged or sorted; two rows with the same identity fail the read."
     },
     {
      "code_ref": "crc_sdk/_observed_sources.py:113-118, 864-867, 923-930, 1075-1083; crc_sdk/_source_io.py:356, 383-397, 514-532",
@@ -1809,7 +1809,7 @@
    "id": "ghcnh",
    "kind": "annual samples",
    "monitoring": {},
-   "notes": "Assessed on the sample of crc-sdk 0.11.2, so that the two versions can be compared: the first forty USW stations of NOAA's station list in the Texas box, 2000 to 2024. These are small airports whose records begin around 2005 (592 of 1,000 station-years had a file at the 0.11.2 run). What crc-sdk 1.0 returns by default is checked: annual samples, not a fitted curve. Two default rules are stricter than in 0.11: a day needs all 24 hours (0.11: 18) and a year needs every day (0.11: 90 per cent), so few station-years of these airports carry a value by default; the assessment therefore also checks Coverage.minimum_fraction(0.9), which matches 0.11's year rule but not its day rule. Days are UTC days: in Texas a UTC day runs from the local evening to the next. The values are extremes of sampled hourly temperature, not of an instrument's daily maximum and minimum.",
+   "notes": "Assessed on the sample of crc-sdk 0.11.2, so that the two versions can be compared: the first forty USW stations of NOAA's station list in the Texas box, 2000 to 2024. These are small airports whose records begin around 2005 (592 of 1,000 station-years had a file at the 0.11.2 run). What crc-sdk 1.x returns by default is checked: annual samples, not a fitted curve, for the forty stations read together in one call (from crc-sdk 1.2.0; until 1.1.0 one station at a time, because one unusable report stopped the whole read). Two default rules are stricter than in 0.11: a day needs all 24 hours (0.11: 18) and a year needs every day (0.11: 90 per cent), so few station-years of these airports carry a value by default; the assessment therefore also checks Coverage.minimum_fraction(0.9), which matches 0.11's year rule but not its day rule. Days are UTC days: in Texas a UTC day runs from the local evening to the next. The values are extremes of sampled hourly temperature, not of an instrument's daily maximum and minimum.",
    "options": {
     "indicator": [
      "annual_maximum_daily_maximum_temperature",
@@ -1852,11 +1852,11 @@
      "text": "Reads seven columns: STATION, DATE, LATITUDE, LONGITUDE, temperature, temperature_Quality_Code and temperature_Source_Code. A file without them stops the read. ELEVATION is not read."
     },
     {
-     "code_ref": "crc_sdk/_observed_decoders.py:35-57, 409-421; crc_sdk/_evidence.py:505-512, 672-674",
+     "code_ref": "crc_sdk/_observed_sources.py:1420-1490 (v1.2.0); crc_sdk/_observed_decoders.py:35-57, 409-421; crc_sdk/_evidence.py:505-512, 672-674",
      "id": "refusal",
-     "note": "",
+     "note": "Changed in crc-sdk 1.2.0 (pull request #99, answer to our issue #92, finding CRC-036-GHC): up to 1.1.0 such a report stopped the read of the whole selection with no rows. `observations()` still raises; only the named annual reads changed.",
      "outcome": "confirmed",
-     "text": "Stops the read of the whole selection, with no rows, when a file holds a report of another station or of another year, a DATE it cannot read, a coordinate missing or outside WGS84, a temperature that is not a finite number, or two reports with the same time at the same position. A report with no temperature is kept with no value."
+     "text": "Sets aside a station-year whose file holds a report of another station or of another year, a DATE it cannot read, a coordinate missing or outside WGS84, a temperature that is not a finite number, or two reports with the same time at the same position: that station-year has no row and becomes an `UnavailableStationYear` diagnostic (stage decoding, message 'The file holds an unusable report (<reason>) ...'), counted as requested and incomplete; none of its other reports is used. The other station-years and stations of the selection are returned. A report with no temperature is kept with no value."
     },
     {
      "code_ref": "crc_sdk/_observed_decoders.py:318-321, 417-430",
@@ -1919,7 +1919,7 @@
      "id": "output",
      "note": "",
      "outcome": "confirmed",
-     "text": "Returns `Samples`: one row per position and year, with the year as time, the value, its coverage and failure, the station and support identifiers, the H3 cell and the point; declared as annual values with an upper tail for the maximum and a lower tail for the minimum. A station-year with no file, or with a file holding no report, has no row: it is an `UnavailableStationYear` diagnostic, counted as requested and incomplete. The report counts requested, produced, no-data, usable and incomplete years. No curve is fitted: that needs an explicit `fit(SampleFit(...))`."
+     "text": "Returns `Samples`: one row per position and year, with the year as time, the value, its coverage and failure, the station and support identifiers, the H3 cell and the point; declared as annual values with an upper tail for the maximum and a lower tail for the minimum. A station-year with no file (stage acquisition), with a file holding no report, or set aside for an unusable report (stage decoding) has no row: it is an `UnavailableStationYear` diagnostic, counted as requested and incomplete. The report counts requested, produced, no-data, usable and incomplete years. No curve is fitted: that needs an explicit `fit(SampleFit(...))`."
     },
     {
      "code_ref": "crc_sdk/_observed_sources.py:118-122, 895-910, 1352-1366, 1549-1555",

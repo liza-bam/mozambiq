@@ -97,7 +97,7 @@ src/flood_lab/facts/; do not edit -->
   (docs/flood/requirements.md, section 4). Sources list the outcome of each fact read from the
   primary source (FS6), with the level of check named as in FS7.</p>
 </section>
-<section class="tiles" aria-label="Counts"><div class="tile-row"><span class="row-label">Records and sources</span><div class="tile" data-count="records"><b>36</b><span>records</span></div><div class="tile" data-count="pass"><b>25</b><span>pass</span></div><div class="tile" data-count="fail"><b>4</b><span>fail</span></div><div class="tile" data-count="not judged"><b>7</b><span>not judged</span></div><div class="tile" data-count="sources"><b>38</b><span>sources</span></div></div><div class="tile-row"><span class="row-label">Required facts (FS6, 8 per source), by outcome</span><div class="tile" data-count="required confirmed"><b>218</b><span>confirmed</span></div><div class="tile" data-count="required differs"><b>8</b><span>differs</span></div><div class="tile" data-count="required not checked"><b>15</b><span>not checked</span></div><div class="tile" data-count="required not applicable"><b>63</b><span>not applicable</span></div></div><div class="tile-row"><span class="row-label">Further facts, by outcome</span><div class="tile" data-count="further confirmed"><b>163</b><span>confirmed</span></div><div class="tile" data-count="further differs"><b>11</b><span>differs</span></div><div class="tile" data-count="further not checked"><b>14</b><span>not checked</span></div><div class="tile" data-count="further not applicable"><b>21</b><span>not applicable</span></div></div></section>
+<section class="tiles" aria-label="Counts"><div class="tile-row"><span class="row-label">Records and sources</span><div class="tile" data-count="records"><b>37</b><span>records</span></div><div class="tile" data-count="pass"><b>25</b><span>pass</span></div><div class="tile" data-count="fail"><b>5</b><span>fail</span></div><div class="tile" data-count="not judged"><b>7</b><span>not judged</span></div><div class="tile" data-count="sources"><b>38</b><span>sources</span></div></div><div class="tile-row"><span class="row-label">Required facts (FS6, 8 per source), by outcome</span><div class="tile" data-count="required confirmed"><b>218</b><span>confirmed</span></div><div class="tile" data-count="required differs"><b>8</b><span>differs</span></div><div class="tile" data-count="required not checked"><b>15</b><span>not checked</span></div><div class="tile" data-count="required not applicable"><b>63</b><span>not applicable</span></div></div><div class="tile-row"><span class="row-label">Further facts, by outcome</span><div class="tile" data-count="further confirmed"><b>163</b><span>confirmed</span></div><div class="tile" data-count="further differs"><b>11</b><span>differs</span></div><div class="tile" data-count="further not checked"><b>14</b><span>not checked</span></div><div class="tile" data-count="further not applicable"><b>21</b><span>not applicable</span></div></div></section>
 <section id="records"><div class="sec-head"><h2>Records</h2></div>
 <article class="card" id="record-f0-area-candidates">
 <header class="card-head">
@@ -31940,6 +31940,2368 @@ src/flood_lab/facts/; do not edit -->
 <div class="scroll"><table class="data"><thead><tr><th class="l">Parameter</th><th>Value</th><th>Tag</th><th class="l">Source</th></tr></thead><tbody><tr><td class="l">site</td><td>S-383102724</td><td><span class="tag">[I]</span></td><td class="l mute">command line</td></tr><tr><td class="l">raise_height_m</td><td>0.6</td><td><span class="tag">[P]</span></td><td class="l mute">command line (FM1)</td></tr><tr><td class="l">dry_threshold_m</td><td>0.05</td><td><span class="tag">[P]</span></td><td class="l mute">catalogue.WET_M, F6</td></tr><tr><td class="l">synthetic_years_M</td><td>1000</td><td><span class="tag">[P]</span></td><td class="l mute">RainyDay NYEARS, CH-19</td></tr><tr><td class="l">discount_rate_fema</td><td>0.07</td><td><span class="tag">[S]</span></td><td class="l mute">fema-bca discount_rate</td></tr><tr><td class="l">discount_rate_sensitivity_not_a_fema_rate</td><td>0.031</td><td><span class="tag">[P]</span></td><td class="l mute">revoked OMB A-94 (2023), fema-bca alternative_rate</td></tr><tr><td class="l">life_FM1_y</td><td>[30, 15, 50]</td><td><span class="tag">[P]</span></td><td class="l mute">assumption pending Yuri&#x27;s reading of the BCA Reference Guide Appendix D and P-1037</td></tr><tr><td class="l">replacement_value</td><td>FD4 low/mid/high</td><td><span class="tag">[P]</span></td><td class="l mute">exposures.csv value_tag P</td></tr></tbody></table></div>
 <details class="table"><summary>Inputs</summary><p class="caption"><b>Inputs.</b> One site and one raise height through the F6 and F7 route (CRC tables, the extension&#x27;s yearly sums, CRC&#x27;s mean); N = 150 catalogue storms, one per synthetic year, M = 1,000. Replacement value, raise height and project life are placeholders [P]; no measure cost is assumed; 3.1% is not a FEMA rate. Rain only: no river or coastal surge.</p><div class="scroll"><table class="data"><thead><tr><th class="l">Path</th><th>Bytes</th><th class="l">SHA-256</th></tr></thead><tbody><tr><td class="l">f4/selection.json</td><td>85422</td><td class="l"><code>a1fbeede2cd01b3f2915243e46731e9966538a33c540258ca7d09b02c39a03f6</code></td></tr><tr><td class="l">site/flood/data/exposures.csv</td><td>7308548</td><td class="l"><code>899ae8cd0df45ad63fd1d47555f3f1727685fe7cfc53276f1b03498e3f0d5dfc</code></td></tr><tr><td class="l">src/flood_lab/curves/curves.yaml</td><td>70724</td><td class="l"><code>153eb5588480a836cc5278d0e07931c46e6855eb188ad2c712c2b2ba4af87c92</code></td></tr><tr><td class="l">site/flood/data/f6/substations.csv</td><td>5695</td><td class="l"><code>78cf39b723af2d356c21b53cd85616bcdd4738ce877ed402115aecc32602e4bb</code></td></tr><tr><td class="l">site/flood/data/f7/substation_measures.csv</td><td>39189</td><td class="l"><code>0aeb17ce44be6664b42c0440910cd61356cb52decfaa313900023aef022d945b</code></td></tr></tbody></table></div></details>
 <p class="mute small">Software: crc-framework 1.2.0, crc-sdk 1.2.0, pyarrow 26.0.1, python 3.12.11</p>
+</article>
+<article class="card" id="record-v-plausibility">
+<header class="card-head">
+<h3>Plausibility of the citywide flood release flood-nyc-v0.1 (B2a)</h3>
+<span class="stage">B2a</span>
+<span class="badge fail">fail</span>
+</header>
+<div class="conditions"><b>Conditions</b><ul class="cond"><li class="c-fail">ratio_bounds: measured 1100 buildings, limit 0 buildings: fail</li><li class="c-fail">high_at_least_low: measured 5794 buildings, limit 0 buildings: fail</li><li class="c-fail">ratio_order: measured 490 buildings, limit 0 buildings: fail</li><li class="c-fail">coast_loss_without_damage: measured 6448 buildings, limit 0 buildings: fail</li><li class="c-fail">negative_amounts: measured 1100 buildings, limit 0 buildings: fail</li><li class="c-none">coast_loss_above_water: measured not stated, limit not checked: not judged (not checked: the release table carries neither the ground elevation at the building nor the still-water level (coast_save_point_m is not documented as a water level); nothing is assumed in their place)</li><li class="c-none">damage_below_curve_start: measured not stated, limit not checked: not judged (not checked: the release names each building&#x27;s curve (curve_id) but does not carry the curves&#x27; ordinates, so the depth where a curve starts is not in the release; basement curves start below the first floor, so depth at ...)</li><li class="c-none">annual_at_most_peak: measured not stated, limit not checked: not judged (not checked as a separate rule: eal_recomputation reproduces the annual ratio from the storm ratios and the AEPs, which implies the bound (anchor AEP 0.5 times the largest carried ratio) wherever it matches)</li><li class="c-none">top_rain_cost: measured 228 buildings, limit screen, no pass mark; top 0.1% [P]: not judged (screen: 228 of 227184 listed for a look.)</li><li class="c-none">nta_outliers_rain_eal_high_usd: measured 13,644 buildings, limit screen, no pass mark; |z| &gt; 4 [P]: not judged (screen: 13644 of 227158 listed for a look.)</li><li class="c-none">nta_outliers_coast_eal_usd: measured 11,666 buildings, limit screen, no pass mark; |z| &gt; 4 [P]: not judged (screen: 11666 of 80101 listed for a look.)</li><li class="c-none">lone_wet: measured 465 buildings, limit screen, no pass mark; 50 m [P]: not judged (screen: 465 of 177090 listed for a look.)</li><li class="c-none">coast_far_above_rain: measured 54,632 buildings, limit screen, no pass mark; 10 times [P]; distance condition (1 km [P]) not applied: not judged (screen: 54632 of 80123 listed for a look. ratio coast/rain is infinite where rain cost is 0; ordered by storm-tide cost)</li><li class="c-none">nta_totals_map: measured not stated, limit not checked: not judged (not built in stage B2a: the plan asks for a map for review; no rule or threshold)</li></ul><details class="cond"><summary>8 conditions passed</summary><ul class="cond"><li class="c-pass">rain_loss_without_rain: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">coast_loss_outside_area: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">value_without_occupancy: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">figure_without_reason: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">class_order: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">eal_recomputation: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">dollars_match_ratio: measured 0 buildings, limit 0 buildings: pass</li><li class="c-pass">value_per_sqft: measured 0 buildings, limit 0 buildings: pass</li></ul></details></div>
+<p class="mute small">Record <code>v-plausibility</code>, written 2026-12-12T16:08:08Z.</p>
+<ul class="notes"><li>Release read in place from /Users/yuri/work/crc/wt-citywide/data/release/flood-nyc-v0.1; every flagged row in /Users/yuri/work/crc/wt-b2a/data/cache/flood/validation/b2a/v_plausibility_flagged.csv (git-ignored).</li><li>An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri&#x27;s.</li></ul>
+<p class="caption"><b>Checks.</b> Reads the release table as a user would; imports no code that built it.</p>
+<div class="scroll"><table class="data"><thead><tr><th class="l">Check</th><th class="l">Rule</th><th>Value</th><th>Threshold</th><th>Verdict</th><th class="l">Note</th></tr></thead><tbody><tr><td class="l">rain_loss_without_rain</td><td class="l">A rain EAL (ratio or dollars, every frequency set) above 0 while the class of every storm used for present-day loss (limited_current, moderate_current, extreme_2080) is 0</td><td>0 buildings</td><td>0 buildings</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 249900 flagged; 0 flagged. </td></tr><tr><td class="l">coast_loss_outside_area</td><td class="l">A storm-tide EAL (coast_eal_ratio, its high end or dollars) above 0 while coast_area is 0</td><td>0 buildings</td><td>0 buildings</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 249900 flagged; 0 flagged. </td></tr><tr><td class="l">coast_loss_above_water</td><td class="l">coast_eal_ratio above 0 while the 0.2% still-water level is below the ground at the building</td><td>–</td><td>not checked</td><td><span class="badge none">not judged</span></td><td class='l mute'>not checked: the release table carries neither the ground elevation at the building nor the still-water level (coast_save_point_m is not documented as a water level); nothing is assumed in their place</td></tr><tr><td class="l">damage_below_curve_start</td><td class="l">A storm&#x27;s ratio above 0 while depth less first-floor height is at or below the depth where the curve starts</td><td>–</td><td>not checked</td><td><span class="badge none">not judged</span></td><td class='l mute'>not checked: the release names each building&#x27;s curve (curve_id) but does not carry the curves&#x27; ordinates, so the depth where a curve starts is not in the release; basement curves start below the first floor, so depth at or below ffh_m alone is not a defect</td></tr><tr><td class="l">value_without_occupancy</td><td class="l">value_usd present while occupancy_group is &#x27;unknown&#x27; (the release writes an unknown group as an empty string; both spellings count)</td><td>0 buildings</td><td>0 buildings</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 2280 flagged; 0 flagged. </td></tr><tr><td class="l">figure_without_reason</td><td class="l">A missing figure (NaN) with an empty reason column: per-storm ratios and rain EAL (rain_*_why, rain_eal_why), storm-tide figures inside the coastal area (coast_why), value_usd (value_why), detailed_eal_usd where tier is &#x27;both&#x27; (detailed_why)</td><td>0 buildings</td><td>0 buildings</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 23361 flagged; 0 flagged. n_examined counts buildings with at least one missing figure in scope</td></tr><tr><td class="l">ratio_bounds</td><td class="l">Every column whose name contains &#x27;ratio&#x27; lies within [0, 1] where present</td><td>1100 buildings</td><td>0 buildings</td><td><span class="badge fail">fail</span></td><td class='l mute'>invariant: 1100 of 249661 flagged; 0 flagged. </td></tr><tr><td class="l">high_at_least_low</td><td class="l">Every *_high ratio or dollar column is at least its *_low (relative tolerance 1e-9)</td><td>5794 buildings</td><td>0 buildings <span class="proposed">proposed</span></td><td><span class="badge fail">fail</span></td><td class='l mute'>invariant: 5794 of 249661 flagged; 0 flagged; tolerance 1e-9 relative [P]. </td></tr><tr><td class="l">class_order</td><td class="l">Depth class order limited_current &lt;= moderate_current &lt;= extreme_2080 (raw, as mapped, reported); the invariant: rain_class_carried is true exactly where the raw order is broken (the release&#x27;s running maximum of classes, D-20)</td><td>0 buildings</td><td>0 buildings</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 249900 flagged; 0 flagged. </td></tr><tr><td class="l">ratio_order</td><td class="l">Per-storm damage ratios do not fall as storms get rarer: limited_current &lt;= moderate_current &lt;= extreme_2080, low and high separately</td><td>490 buildings</td><td>0 buildings</td><td><span class="badge fail">fail</span></td><td class='l mute'>invariant: 490 of 246544 flagged; 0 flagged. </td></tr><tr><td class="l">annual_at_most_peak</td><td class="l">The annual ratio is at most the largest storm ratio times the total exceedance probability the frequencies give</td><td>–</td><td>not checked</td><td><span class="badge none">not judged</span></td><td class='l mute'>not checked as a separate rule: eal_recomputation reproduces the annual ratio from the storm ratios and the AEPs, which implies the bound (anchor AEP 0.5 times the largest carried ratio) wherever it matches</td></tr><tr><td class="l">eal_recomputation</td><td class="l">rain_eal_ratio_low/high (baseline) and _atlas14 recomputed from the per-storm ratios with the AEPs of meta.json: points (0.5, 0) anchor, limited, moderate (current sea level), extreme 2080; trapezoid over AEP between points plus the last point&#x27;s ratio times its AEP; classes carried forward as a running maximum over severity (D-20, A-2: a storm whose mapped class is below an earlier storm&#x27;s takes that storm&#x27;s ratio). rain_eal_ratio_high_class2_3ft is not recomputed: the release has no per-storm ratio at the 3 ft class-2 end</td><td>0 buildings</td><td>0 buildings <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 246544 flagged; 0 flagged; absolute difference above 1e-9 [P]. flagged_without_carry_by_column: the same comparison with the per-storm ratios as mapped (no running maximum), for reference only</td></tr><tr><td class="l">coast_loss_without_damage</td><td class="l">coast_eal_ratio above 0 while the damage ratio at the 10-, 100- and 500-year storm tides (coast_ratio_10, _100, _500) is 0 at all three</td><td>6448 buildings</td><td>0 buildings</td><td><span class="badge fail">fail</span></td><td class='l mute'>invariant: 6448 of 87904 flagged; 0 flagged. </td></tr><tr><td class="l">dollars_match_ratio</td><td class="l">Every dollar twin equals its ratio times value_usd (rain per storm and per year, storm tide, measures&#x27; avoided EAL), and each break-even equals its avoided EAL times the measure&#x27;s annuity factor in meta.json; empty exactly where the product is</td><td>0 buildings</td><td>0 buildings <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 227764 flagged; 0 flagged; tolerance 1e-6 relative [P]. </td></tr><tr><td class="l">negative_amounts</td><td class="l">No value below 0 in any *_usd column or numeric measure_* column</td><td>1100 buildings</td><td>0 buildings</td><td><span class="badge fail">fail</span></td><td class='l mute'>invariant: 1100 of 237244 flagged; 0 flagged. </td></tr><tr><td class="l">value_per_sqft</td><td class="l">value_usd / floor_area_sqft within the Hazus 7 unit-cost range of its occupancy (Table 6-2; RES1 the full range of Table 6-3) brought from 2022 to 2026 USD by CWCCIS feature code 19, with the widest 2026/2022 index ratio of the calendar-year quarters</td><td>0 buildings</td><td>0 buildings</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 227821 flagged; 0 flagged; bounds [S] (Hazus 7 Tables 6-2/6-3, CWCCIS), tolerance 1e-6 relative [S]. </td></tr><tr><td class="l">top_rain_cost</td><td class="l">The 0.1% of buildings with a figure that have the largest rain_eal_high_usd, with drivers</td><td>228 buildings</td><td>screen, no pass mark; top 0.1% [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 228 of 227184 listed for a look.</td></tr><tr><td class="l">nta_outliers_rain_eal_high_usd</td><td class="l">Within each 2020 NTA, buildings whose rain_eal_high_usd has a robust z-score (x - median) / (1.4826 MAD) above 4 in size; buildings with a figure only; an NTA whose MAD is 0 cannot be screened this way and is counted</td><td>13644 buildings</td><td>screen, no pass mark; |z| &gt; 4 [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 13644 of 227158 listed for a look.</td></tr><tr><td class="l">nta_outliers_coast_eal_usd</td><td class="l">Within each 2020 NTA, buildings whose coast_eal_usd has a robust z-score (x - median) / (1.4826 MAD) above 4 in size; buildings with a figure only; an NTA whose MAD is 0 cannot be screened this way and is counted</td><td>11666 buildings</td><td>screen, no pass mark; |z| &gt; 4 [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 11666 of 80101 listed for a look.</td></tr><tr><td class="l">lone_wet</td><td class="l">rain_extreme_2080_class above 0 while every other building within 50 m (EPSG:32618, KD-tree) has class 0; a wet building with no other building within 50 m is counted, not listed</td><td>465 buildings</td><td>screen, no pass mark; 50 m [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 465 of 177090 listed for a look.</td></tr><tr><td class="l">coast_far_above_rain</td><td class="l">coast_eal_usd more than 10 times rain_eal_high_usd (buildings with both figures and storm-tide cost above 0). The plan&#x27;s condition &#x27;more than 1 km from the shoreline&#x27; is NOT applied: no shoreline layer is in the release or the repository&#x27;s cache</td><td>54632 buildings</td><td>screen, no pass mark; 10 times [P]; distance condition (1 km [P]) not applied <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 54632 of 80123 listed for a look. ratio coast/rain is infinite where rain cost is 0; ordered by storm-tide cost</td></tr><tr><td class="l">nta_totals_map</td><td class="l">Neighbourhood totals far from what their building count and value predict, as a map</td><td>–</td><td>not checked</td><td><span class="badge none">not judged</span></td><td class='l mute'>not built in stage B2a: the plan asks for a map for review; no rule or threshold</td></tr></tbody></table></div>
+<p class="caption"><b>Numbers.</b> Reads the release table as a user would; imports no code that built it.</p>
+<div class="scroll"><table class="data kv"><thead><tr><th class="l">Number</th><th>Value</th></tr></thead><tbody><tr><td class="l">by_check</td><td>{&quot;class_order&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 249900, &quot;n_flagged&quot;: 0, &quot;rain_class_carried_true&quot;: 935, &quot;raw_class_order_broken&quot;: 935}, &quot;coast_far_above_rain&quot;: {&quot;flagged_with_rain_cost_0&quot;: 53726, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 80123, &quot;n_flagged&quot;: 54632}, &quot;coast_loss_outside_area&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 249900, &quot;n_flagged&quot;: 0, &quot;outside_coastal_area&quot;: 156909}, &quot;coast_loss_without_damage&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 87904, &quot;n_flagged&quot;: 6448, &quot;no_damage_at_any_return_period&quot;: 13030}, &quot;dollars_match_ratio&quot;: {&quot;flagged_by_column&quot;: {&quot;coast_100_usd&quot;: 0, &quot;coast_10_usd&quot;: 0, &quot;coast_500_usd&quot;: 0, &quot;coast_eal_high_usd&quot;: 0, &quot;coast_eal_usd&quot;: 0, &quot;measure_dfp3ft_avoided_coast_eal_usd&quot;: 0, &quot;measure_dfp3ft_avoided_eal_high_usd&quot;: 0, &quot;measure_dfp3ft_avoided_eal_usd&quot;: 0, &quot;measure_dfp3ft_break_even_high_usd&quot;: 0, &quot;measure_dfp3ft_break_even_usd&quot;: 0, &quot;measure_dfp3ft_coast_break_even_usd&quot;: 0, &quot;measure_fill_avoided_coast_eal_usd&quot;: 0, &quot;measure_fill_avoided_eal_high_usd&quot;: 0, &quot;measure_fill_avoided_eal_usd&quot;: 0, &quot;measure_fill_break_even_high_usd&quot;: 0, &quot;measure_fill_break_even_usd&quot;: 0, &quot;measure_fill_coast_break_even_usd&quot;: 0, &quot;rain_eal_high_atlas14_usd&quot;: 0, &quot;rain_eal_high_class2_3ft_usd&quot;: 0, &quot;rain_eal_high_usd&quot;: 0, &quot;rain_eal_low_atlas14_usd&quot;: 0, &quot;rain_eal_low_usd&quot;: 0, &quot;rain_extreme_2080_high_usd&quot;: 0, &quot;rain_extreme_2080_low_usd&quot;: 0, &quot;rain_limited_current_high_usd&quot;: 0, &quot;rain_limited_current_low_usd&quot;: 0, &quot;rain_moderate_2050_high_usd&quot;: 0, &quot;rain_moderate_2050_low_usd&quot;: 0, &quot;rain_moderate_current_high_usd&quot;: 0, &quot;rain_moderate_current_low_usd&quot;: 0}, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 227764, &quot;n_flagged&quot;: 0, &quot;pairs&quot;: 30}, &quot;eal_recomputation&quot;: {&quot;flagged_by_column&quot;: {&quot;rain_eal_ratio_high&quot;: 0, &quot;rain_eal_ratio_high_atlas14&quot;: 0, &quot;rain_eal_ratio_low&quot;: 0, &quot;rain_eal_ratio_low_atlas14&quot;: 0}, &quot;flagged_without_carry_by_column&quot;: {&quot;rain_eal_ratio_high&quot;: 490, &quot;rain_eal_ratio_high_atlas14&quot;: 490, &quot;rain_eal_ratio_low&quot;: 434, &quot;rain_eal_ratio_low_atlas14&quot;: 434}, &quot;kind&quot;: &quot;invariant&quot;, &quot;largest_abs_difference&quot;: {&quot;rain_eal_ratio_high&quot;: 2.7755575615628914e-17, &quot;rain_eal_ratio_high_atlas14&quot;: 1.5612511283791264e-17, &quot;rain_eal_ratio_low&quot;: 2.7755575615628914e-17, &quot;rain_eal_ratio_low_atlas14&quot;: 2.7755575615628914e-17}, &quot;n_examined&quot;: 246544, &quot;n_flagged&quot;: 0}, &quot;figure_without_reason&quot;: {&quot;flagged_by_column&quot;: {&quot;coast_eal_ratio&quot;: 0, &quot;coast_eal_ratio_high&quot;: 0, &quot;coast_ratio_10&quot;: 0, &quot;coast_ratio_100&quot;: 0, &quot;coast_ratio_500&quot;: 0, &quot;detailed_eal_usd&quot;: 0, &quot;rain_eal_ratio_high&quot;: 0, &quot;rain_eal_ratio_high_atlas14&quot;: 0, &quot;rain_eal_ratio_high_class2_3ft&quot;: 0, &quot;rain_eal_ratio_low&quot;: 0, &quot;rain_eal_ratio_low_atlas14&quot;: 0, &quot;rain_extreme_2080_ratio_high&quot;: 0, &quot;rain_extreme_2080_ratio_low&quot;: 0, &quot;rain_limited_current_ratio_high&quot;: 0, &quot;rain_limited_current_ratio_low&quot;: 0, &quot;rain_moderate_2050_ratio_high&quot;: 0, &quot;rain_moderate_2050_ratio_low&quot;: 0, &quot;rain_moderate_current_ratio_high&quot;: 0, &quot;rain_moderate_current_ratio_low&quot;: 0, &quot;value_usd&quot;: 0}, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 23361, &quot;n_flagged&quot;: 0}, &quot;high_at_least_low&quot;: {&quot;flagged_by_pair&quot;: {&quot;coast_eal_high_usd &lt; coast_eal_usd&quot;: 0, &quot;coast_eal_ratio_high &lt; coast_eal_ratio&quot;: 0, &quot;measure_dfp3ft_avoided_eal_high_usd &lt; measure_dfp3ft_avoided_eal_usd&quot;: 183, &quot;measure_dfp3ft_avoided_eal_ratio_high &lt; measure_dfp3ft_avoided_eal_ratio_low&quot;: 231, &quot;measure_dfp3ft_break_even_high_usd &lt; measure_dfp3ft_break_even_usd&quot;: 183, &quot;measure_fill_avoided_eal_high_usd &lt; measure_fill_avoided_eal_usd&quot;: 5464, &quot;measure_fill_avoided_eal_ratio_high &lt; measure_fill_avoided_eal_ratio_low&quot;: 5563, &quot;measure_fill_break_even_high_usd &lt; measure_fill_break_even_usd&quot;: 5464, &quot;rain_eal_high_atlas14_usd &lt; rain_eal_low_atlas14_usd&quot;: 0, &quot;rain_eal_high_usd &lt; rain_eal_low_usd&quot;: 0, &quot;rain_eal_ratio_high &lt; rain_eal_ratio_low&quot;: 0, &quot;rain_eal_ratio_high_atlas14 &lt; rain_eal_ratio_low_atlas14&quot;: 0, &quot;rain_extreme_2080_high_usd &lt; rain_extreme_2080_low_usd&quot;: 0, &quot;rain_extreme_2080_ratio_high &lt; rain_extreme_2080_ratio_low&quot;: 0, &quot;rain_limited_current_high_usd &lt; rain_limited_current_low_usd&quot;: 0, &quot;rain_limited_current_ratio_high &lt; rain_limited_current_ratio_low&quot;: 0, &quot;rain_moderate_2050_high_usd &lt; rain_moderate_2050_low_usd&quot;: 0, &quot;rain_moderate_2050_ratio_high &lt; rain_moderate_2050_ratio_low&quot;: 0, &quot;rain_moderate_current_high_usd &lt; rain_moderate_current_low_usd&quot;: 0, &quot;rain_moderate_current_ratio_high &lt; rain_moderate_current_ratio_low&quot;: 0}, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 249661, &quot;n_flagged&quot;: 5794, &quot;pairs&quot;: 20}, &quot;lone_wet&quot;: {&quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 177090, &quot;n_flagged&quot;: 465, &quot;wet_without_any_building_within_r&quot;: 2258}, &quot;negative_amounts&quot;: {&quot;columns&quot;: 39, &quot;flagged_by_column&quot;: {&quot;measure_dfp3ft_avoided_coast_eal_ratio&quot;: {&quot;min&quot;: -3.3881317890172014e-21, &quot;n&quot;: 20}, &quot;measure_dfp3ft_avoided_coast_eal_usd&quot;: {&quot;min&quot;: -5.828241127863027e-13, &quot;n&quot;: 15}, &quot;measure_dfp3ft_avoided_eal_high_usd&quot;: {&quot;min&quot;: -1.5154594806792888e-12, &quot;n&quot;: 180}, &quot;measure_dfp3ft_avoided_eal_ratio_high&quot;: {&quot;min&quot;: -8.673617379884035e-19, &quot;n&quot;: 227}, &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: {&quot;min&quot;: -1.3010426069826053e-18, &quot;n&quot;: 887}, &quot;measure_dfp3ft_avoided_eal_usd&quot;: {&quot;min&quot;: -9.157491326089936e-12, &quot;n&quot;: 703}, &quot;measure_dfp3ft_break_even_high_usd&quot;: {&quot;min&quot;: -1.6054799326818915e-11, &quot;n&quot;: 180}, &quot;measure_dfp3ft_break_even_usd&quot;: {&quot;min&quot;: -9.70145935617875e-11, &quot;n&quot;: 703}, &quot;measure_dfp3ft_coast_break_even_usd&quot;: {&quot;min&quot;: -6.174446953488411e-12, &quot;n&quot;: 15}}, &quot;kind&quot;: &quot;invariant&quot;, &quot;most_negative&quot;: -9.70145935617875e-11, &quot;n_examined&quot;: 237244, &quot;n_flagged&quot;: 1100}, &quot;nta_outliers_coast_eal_usd&quot;: {&quot;groups&quot;: 110, &quot;groups_mad_zero&quot;: 16, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 80101, &quot;n_flagged&quot;: 11666, &quot;not_screened_mad_zero_off_median&quot;: 60}, &quot;nta_outliers_rain_eal_high_usd&quot;: {&quot;groups&quot;: 214, &quot;groups_mad_zero&quot;: 89, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 227158, &quot;n_flagged&quot;: 13644, &quot;not_screened_mad_zero_off_median&quot;: 31744}, &quot;rain_loss_without_rain&quot;: {&quot;dry_in_every_used_storm&quot;: 71890, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 249900, &quot;n_flagged&quot;: 0}, &quot;ratio_bounds&quot;: {&quot;columns&quot;: 24, &quot;flagged_by_column&quot;: {&quot;measure_dfp3ft_avoided_coast_eal_ratio&quot;: {&quot;max&quot;: 0.11498793525998668, &quot;min&quot;: -3.3881317890172014e-21, &quot;n&quot;: 20}, &quot;measure_dfp3ft_avoided_eal_ratio_high&quot;: {&quot;max&quot;: 0.0544600000000001, &quot;min&quot;: -8.673617379884035e-19, &quot;n&quot;: 227}, &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: {&quot;max&quot;: 0.03572800000000018, &quot;min&quot;: -1.3010426069826053e-18, &quot;n&quot;: 887}}, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 249661, &quot;n_flagged&quot;: 1100}, &quot;ratio_order&quot;: {&quot;high_where_class_does_not_fall&quot;: 0, &quot;high_where_class_falls&quot;: 490, &quot;kind&quot;: &quot;invariant&quot;, &quot;low_where_class_does_not_fall&quot;: 0, &quot;low_where_class_falls&quot;: 434, &quot;n_examined&quot;: 246544, &quot;n_flagged&quot;: 490}, &quot;top_rain_cost&quot;: {&quot;cut_usd&quot;: 227309.51371821426, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 227184, &quot;n_flagged&quot;: 228}, &quot;value_per_sqft&quot;: {&quot;bounds_usd_per_sqft&quot;: {&quot;AGR1&quot;: [138.03102064896757, 144.617679139883], &quot;COM1&quot;: [136.13585789406184, 142.63208171462148], &quot;COM10&quot;: [95.6547738873926, 100.21929370083572], &quot;COM2&quot;: [138.03102064896757, 144.617679139883], &quot;COM3&quot;: [165.6535272540721, 173.55829537581886], &quot;COM4&quot;: [208.2946892394511, 218.23423744420376], &quot;COM5&quot;: [309.6247623444915, 324.3996481658496], &quot;COM6&quot;: [400.1850126971912, 419.2813143794231], &quot;COM7&quot;: [284.6615970244966, 298.24527347826466], &quot;COM8&quot;: [264.3853933564192, 277.001516078961], &quot;COM9&quot;: [217.36294113120434, 227.73521437153056], &quot;EDU1&quot;: [242.22421598050533, 253.78283650937024], &quot;EDU2&quot;: [200.82611773759137, 210.40927554787731], &quot;GOV1&quot;: [177.646035654739, 186.12307048083414], &quot;GOV2&quot;: [289.8376329357445, 303.6683030053231], &quot;IND1&quot;: [165.72485058355778, 173.63302216064054], &quot;IND2&quot;: [138.03102064896757, 144.617679139883], &quot;IND3&quot;: [234.78621161985382, 245.9899003779674], &quot;IND4&quot;: [234.78621161985382, 245.9899003779674], &quot;IND5&quot;: [234.78621161985382, 245.9899003779674], &quot;IND6&quot;: [138.03102064896757, 144.617679139883], &quot;REL1&quot;: [226.29873541105553, 237.09741298418848], &quot;RES1&quot;: [113.59768577658073, 292.8649449711043], &quot;RES3A&quot;: [137.11400641272283, 143.6569061921758], &quot;RES3B&quot;: [120.53642683083237, 126.28826634862449], &quot;RES3C&quot;: [254.91976862895987, 267.08420420762775], &quot;RES3D&quot;: [237.08893625753495, 248.4025080022099], &quot;RES3E&quot;: [221.1532666410158, 231.70640922205365], &quot;RES3F&quot;: [202.58882288059513, 212.25609465847006], &quot;RES4&quot;: [208.4475249454919, 218.39436626882164], &quot;RES5&quot;: [229.37582762601002, 240.32133998649488], &quot;RES6&quot;: [266.3926356290881, 279.10454130894226]}, &quot;distribution_by_occupancy&quot;: {&quot;COM1&quot;: {&quot;max&quot;: 140.97866227840137, &quot;median&quot;: 140.97866227840134, &quot;min&quot;: 140.97866227840132, &quot;n&quot;: 4674}, &quot;COM10&quot;: {&quot;max&quot;: 99.05753173187874, &quot;median&quot;: 99.05753173187873, &quot;min&quot;: 99.05753173187871, &quot;n&quot;: 338}, &quot;COM3&quot;: {&quot;max&quot;: 171.5463731249345, &quot;median&quot;: 171.54637312493443, &quot;min&quot;: 171.5463731249344, &quot;n&quot;: 772}, &quot;COM4&quot;: {&quot;max&quot;: 215.70442279450336, &quot;median&quot;: 215.7044227945033, &quot;min&quot;: 215.70442279450324, &quot;n&quot;: 1581}, &quot;COM5&quot;: {&quot;max&quot;: 320.63914297702723, &quot;median&quot;: 320.6391429770271, &quot;min&quot;: 320.63914297702706, &quot;n&quot;: 108}, &quot;COM6&quot;: {&quot;max&quot;: 414.4209220602119, &quot;median&quot;: 414.42092206021186, &quot;min&quot;: 414.4209220602118, &quot;n&quot;: 14}, &quot;COM7&quot;: {&quot;max&quot;: 294.7879549984265, &quot;median&quot;: 294.7879549984265, &quot;min&quot;: 294.7879549984264, &quot;n&quot;: 113}, &quot;COM8&quot;: {&quot;max&quot;: 273.79045945662443, &quot;median&quot;: 273.7904594566244, &quot;min&quot;: 273.7904594566243, &quot;n&quot;: 540}, &quot;COM9&quot;: {&quot;max&quot;: 225.09526250917867, &quot;median&quot;: 225.09526250917864, &quot;min&quot;: 225.0952625091786, &quot;n&quot;: 28}, &quot;EDU1&quot;: {&quot;max&quot;: 250.84093543480543, &quot;median&quot;: 250.8409354348054, &quot;min&quot;: 250.84093543480532, &quot;n&quot;: 575}, &quot;EDU2&quot;: {&quot;max&quot;: 207.9701694115179, &quot;median&quot;: 207.97016941151787, &quot;min&quot;: 207.97016941151782, &quot;n&quot;: 57}, &quot;GOV1&quot;: {&quot;max&quot;: 183.96549485996016, &quot;median&quot;: 183.96549485996013, &quot;min&quot;: 183.96549485996007, &quot;n&quot;: 72}, &quot;GOV2&quot;: {&quot;max&quot;: 300.14811968949965, &quot;median&quot;: 300.1481196894996, &quot;min&quot;: 300.14811968949954, &quot;n&quot;: 79}, &quot;IND1&quot;: {&quot;max&quot;: 171.62023366201618, &quot;median&quot;: 171.62023366201615, &quot;min&quot;: 171.62023366201612, &quot;n&quot;: 277}, &quot;IND2&quot;: {&quot;max&quot;: 142.94124226371554, &quot;median&quot;: 142.9412422637155, &quot;min&quot;: 142.94124226371548, &quot;n&quot;: 2237}, &quot;REL1&quot;: {&quot;max&quot;: 234.34893265498795, &quot;median&quot;: 234.34893265498792, &quot;min&quot;: 234.34893265498786, &quot;n&quot;: 1133}, &quot;RES1&quot;: {&quot;max&quot;: 151.65678563935805, &quot;median&quot;: 148.7551216825763, &quot;min&quot;: 135.27029791251437, &quot;n&quot;: 89307}, &quot;RES3A&quot;: {&quot;max&quot;: 141.9916067869506, &quot;median&quot;: 141.99160678695057, &quot;min&quot;: 141.99160678695054, &quot;n&quot;: 81718}, &quot;RES3B&quot;: {&quot;max&quot;: 124.8243076681003, &quot;median&quot;: 124.82430766810027, &quot;min&quot;: 124.82430766810025, &quot;n&quot;: 27397}, &quot;RES3C&quot;: {&quot;max&quot;: 263.9881110353509, &quot;median&quot;: 263.98811103535087, &quot;min&quot;: 263.9881110353508, &quot;n&quot;: 8835}, &quot;RES3D&quot;: {&quot;max&quot;: 245.52297676492188, &quot;median&quot;: 245.52297676492182, &quot;min&quot;: 245.52297676492176, &quot;n&quot;: 2711}, &quot;RES3E&quot;: {&quot;max&quot;: 229.02042247980702, &quot;median&quot;: 229.02042247980697, &quot;min&quot;: 229.02042247980694, &quot;n&quot;: 2867}, &quot;RES3F&quot;: {&quot;max&quot;: 209.79557982796607, &quot;median&quot;: 209.795579827966, &quot;min&quot;: 209.79557982796595, &quot;n&quot;: 1969}, &quot;RES4&quot;: {&quot;max&quot;: 215.8626953739642, &quot;median&quot;: 215.86269537396413, &quot;min&quot;: 215.86269537396407, &quot;n&quot;: 188}, &quot;RES5&quot;: {&quot;max&quot;: 237.53548725479914, &quot;median&quot;: 237.5354872547991, &quot;min&quot;: 237.53548725479908, &quot;n&quot;: 11}, &quot;RES6&quot;: {&quot;max&quot;: 275.8691060002098, &quot;median&quot;: 275.8691060002098, &quot;min&quot;: 275.8691060002097, &quot;n&quot;: 220}}, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 227821, &quot;n_flagged&quot;: 0}, &quot;value_without_occupancy&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 2280, &quot;n_flagged&quot;: 0, &quot;occupancy_group_spelled&quot;: {&quot;empty&quot;: 2280, &quot;unknown&quot;: 0}}}</td></tr><tr><td class="l">checker_commit</td><td>978c5e6ca37732778b366ee59f9cf3137dd59683-dirty</td></tr><tr><td class="l">release</td><td>flood-nyc-v0.1</td></tr><tr><td class="l">release_built_at</td><td>2026-12-10T20:43:21Z</td></tr><tr><td class="l">release_commit</td><td>092007bd6e103dcfd63e34cb05b1066db985d3eb</td></tr><tr><td class="l">release_versions</td><td>{&quot;crc-framework&quot;: &quot;1.2.0&quot;, &quot;crc-sdk&quot;: &quot;1.2.0&quot;, &quot;pinned&quot;: {&quot;crc-framework&quot;: &quot;1.2.0&quot;, &quot;crc-sdk&quot;: &quot;1.2.0&quot;}}</td></tr><tr><td class="l">rows</td><td>249900</td></tr></tbody></table></div>
+<p class="caption"><b>Parameters.</b> Reads the release table as a user would; imports no code that built it.</p>
+<div class="scroll"><table class="data"><thead><tr><th class="l">Parameter</th><th>Value</th><th>Tag</th><th class="l">Source</th></tr></thead><tbody><tr><td class="l">high_low_rtol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B2a</td></tr><tr><td class="l">eal_atol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B2a</td></tr><tr><td class="l">usd_rtol</td><td>1e-06</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B2a</td></tr><tr><td class="l">value_bound_rtol</td><td>1e-06</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B2a</td></tr><tr><td class="l">top_share</td><td>0.001</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">robust_z_limit</td><td>4.0</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">mad_scale</td><td>1.4826</td><td><span class="tag">[S]</span></td><td class="l mute">normal-consistency constant of the MAD</td></tr><tr><td class="l">lone_wet_radius_m</td><td>50.0</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">coast_over_rain</td><td>10.0</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">hazus_table_6_2_usd_per_sqft_2022</td><td>{&quot;AGR1&quot;: 135.47, &quot;COM1&quot;: 133.61, &quot;COM10&quot;: 93.88, &quot;COM2&quot;: 135.47, &quot;COM3&quot;: 162.58, &quot;COM4&quot;: 204.43, &quot;COM5&quot;: 303.88, &quot;COM6&quot;: 392.76, &quot;COM7&quot;: 279.38, &quot;COM8&quot;: 259.48, &quot;COM9&quot;: 213.33, &quot;EDU1&quot;: 237.73, &quot;EDU2&quot;: 197.1, &quot;GOV1&quot;: 174.35, &quot;GOV2&quot;: 284.46, &quot;IND1&quot;: 162.65, &quot;IND2&quot;: 135.47, &quot;IND3&quot;: 230.43, &quot;IND4&quot;: 230.43, &quot;IND5&quot;: 230.43, &quot;IND6&quot;: 135.47, &quot;REL1&quot;: 222.1, &quot;RES3A&quot;: 134.57, &quot;RES3B&quot;: 118.3, &quot;RES3C&quot;: 250.19, &quot;RES3D&quot;: 232.69, &quot;RES3E&quot;: 217.05, &quot;RES3F&quot;: 198.83, &quot;RES4&quot;: 204.58, &quot;RES5&quot;: 225.12, &quot;RES6&quot;: 261.45}</td><td><span class="tag">[S]</span></td><td class="l mute">Hazus 7.0 Inventory Technical Manual (FEMA, June 2025), Tables 6-2 and 6-3, pp. 6-2, 6-3</td></tr><tr><td class="l">hazus_table_6_3_range_2022</td><td>[111.49, 274.34]</td><td><span class="tag">[S]</span></td><td class="l mute">Hazus 7.0 Inventory Technical Manual (FEMA, June 2025), Tables 6-2 and 6-3, p. 6-4</td></tr><tr><td class="l">cwccis_19_2022</td><td>{&quot;1Q23&quot;: 1140.31, &quot;2Q22&quot;: 1162.67, &quot;3Q22&quot;: 1169.55, &quot;4Q22&quot;: 1143.96}</td><td><span class="tag">[S]</span></td><td class="l mute">USACE CWCCIS tables 31 March 2026, Table 1, feature code 19, pages 22 and 24</td></tr><tr><td class="l">cwccis_19_2026_projected</td><td>{&quot;1Q27&quot;: 1217.31, &quot;2Q26&quot;: 1191.66, &quot;3Q26&quot;: 1199.35, &quot;4Q26&quot;: 1207.05}</td><td><span class="tag">[S]</span></td><td class="l mute">USACE CWCCIS tables 31 March 2026, Table 1, feature code 19, pages 22 and 24</td></tr><tr><td class="l">aep_baseline_anchor</td><td>0.5</td><td><span class="tag">[P]</span></td><td class="l mute">meta.json: zero-damage anchor at the 2-year storm (requirements section 6; agreed, D-20)</td></tr><tr><td class="l">aep_baseline_limited-current</td><td>0.2</td><td><span class="tag">[S]</span></td><td class="l mute">meta.json: DEP&#x27;s 5-year storm: https://www.nyc.gov/assets/dep/downloads/pdf/whats-new/testimony/flooding-stormwater-infrastructure-testimony-042624.pdf</td></tr><tr><td class="l">aep_baseline_moderate-current</td><td>0.1</td><td><span class="tag">[S]</span></td><td class="l mute">meta.json: 10-year storm, 2021 Plan and NPCC4: https://www.bers.nyc.gov/assets/orr/pdf/publications/stormwater-resiliency-plan.pdf</td></tr><tr><td class="l">aep_baseline_extreme-2080</td><td>0.01</td><td><span class="tag">[P]</span></td><td class="l mute">meta.json: D-14: conservative; the Extreme map includes 2080s sea level and the City&#x27;s composite method (agreed placeholder, D-20)</td></tr><tr><td class="l">aep_atlas14_anchor</td><td>0.5</td><td><span class="tag">[P]</span></td><td class="l mute">meta.json: zero-damage anchor at the 2-year storm (requirements section 6; agreed, D-20)</td></tr><tr><td class="l">aep_atlas14_limited-current</td><td>0.14</td><td><span class="tag">[S]</span></td><td class="l mute">meta.json: about 7-year, interpolated: https://climateassessment.nyc/wp-content/uploads/2024/05/NPCC4_FloodingInterimR3.pdf</td></tr><tr><td class="l">aep_atlas14_moderate-current</td><td>0.055</td><td><span class="tag">[S]</span></td><td class="l mute">meta.json: about 18-year, interpolated: https://climateassessment.nyc/wp-content/uploads/2024/05/NPCC4_FloodingInterimR3.pdf</td></tr><tr><td class="l">aep_atlas14_extreme-2080</td><td>0.01</td><td><span class="tag">[P]</span></td><td class="l mute">meta.json: D-14: conservative; the Extreme map includes 2080s sea level and the City&#x27;s composite method (agreed placeholder, D-20)</td></tr></tbody></table></div>
+<details class="table"><summary>Table <code>examples</code></summary><p class="caption"><b>Table examples.</b> Reads the release table as a user would; imports no code that built it.</p><pre>{
+ &quot;coast_far_above_rain&quot;: [
+  {
+   &quot;bin&quot;: &quot;1001228&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 27175424.790056568,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0102&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1083346&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 15366740.537478417,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4541713&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 14629197.380514594,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3426734&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 6576438.607307851,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;BK1302&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1000874&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 6404253.159135595,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001064&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 6004682.872173121,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3336460&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 5952875.686735448,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;BK0601&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001417&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 5676012.311621541,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0102&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4536844&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 5320603.330878783,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;QN8191&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001134&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 4088922.694971949,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4541408&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 3883173.7148223408,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1000871&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 3817751.477314772,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2117335&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 3788821.3126850333,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;BX1161&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3246946&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 3744058.431144116,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001135&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 3322592.1701753614,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1000867&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 2879097.478659305,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4540156&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 2831558.8513118452,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001163&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 2662921.0076399604,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3008873&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 2631986.2916310267,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;BK0601&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1000007&quot;,
+   &quot;reason&quot;: &quot;storm-tide cost with rain cost 0&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_usd&quot;: 2572460.445708659,
+    &quot;coast_zone&quot;: &quot;AE&quot;,
+    &quot;nta2020&quot;: &quot;MN0101&quot;,
+    &quot;rain_eal_high_usd&quot;: 0.0
+   }
+  }
+ ],
+ &quot;coast_loss_without_damage&quot;: [
+  {
+   &quot;bin&quot;: &quot;3193092&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0005757239055375727,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4005752&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0004958817207727813,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5068616&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0004129231792706603,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3236136&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0004090195745736627,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3219159&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.00040755957570128454,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3200500&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.00040729869914125515,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3200499&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0004020074988707154,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3244196&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003992828337119609,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5068537&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003945213904667284,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5053186&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003897590437710379,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5050863&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003897163067664332,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1086300&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003891609249181846,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1007335&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.00038880720211775864,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5068614&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003866821122780011,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3348869&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.00038625611222265605,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3003580&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.000385651111236407,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4590413&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003792724428371764,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3200498&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003722767294932004,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3393884&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.00037092139467923935,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3244135&quot;,
+   &quot;reason&quot;: &quot;per-year storm-tide loss with no damage at 10, 100 or 500 years&quot;,
+   &quot;values&quot;: {
+    &quot;coast_eal_ratio&quot;: 0.0003682247771651245,
+    &quot;coast_ratio_10&quot;: 0.0,
+    &quot;coast_ratio_100&quot;: 0.0,
+    &quot;coast_ratio_500&quot;: 0.0
+   }
+  }
+ ],
+ &quot;high_at_least_low&quot;: [
+  {
+   &quot;bin&quot;: &quot;3251923&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 4231762.186751155
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3205436&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 2972413.71814653
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3115913&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 2254339.106240314
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2057317&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1968077.239786036
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3183162&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1945023.8101202557
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4036262&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1693782.0223190947
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3039983&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1620862.4363001606
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1036877&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1480129.7192349676
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4208960&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1327213.2283109687
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3061713&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1277881.7922425547
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3346536&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1224563.1648827798
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3138097&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1145343.9670659686
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3418435&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1063431.6135094713
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1002736&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1024153.7687775576
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5049417&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 1012089.1974478435
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3137473&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 999512.5201463635
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1038920&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 984081.692481507
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3137768&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 964357.9253840621
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1059810&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 852875.848205699
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3217329&quot;,
+   &quot;reason&quot;: &quot;measure_fill_break_even_high_usd below measure_fill_break_even_usd&quot;,
+   &quot;values&quot;: {
+    &quot;measure_fill_break_even_high_usd&quot;: 0.0,
+    &quot;measure_fill_break_even_usd&quot;: 850904.9614547737
+   }
+  }
+ ],
+ &quot;lone_wet&quot;: [
+  {
+   &quot;bin&quot;: &quot;4303390&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 39.0,
+    &quot;lat&quot;: 40.5896686,
+    &quot;lon&quot;: -73.8130334,
+    &quot;nta2020&quot;: &quot;QN1402&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.008939999999999998
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4301702&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 36.0,
+    &quot;lat&quot;: 40.5938815,
+    &quot;lon&quot;: -73.759684,
+    &quot;nta2020&quot;: &quot;QN1401&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.04
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3249072&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 30.0,
+    &quot;lat&quot;: 40.5879816,
+    &quot;lon&quot;: -73.92616517,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.04
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5170185&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 29.0,
+    &quot;lat&quot;: 40.56029468,
+    &quot;lon&quot;: -74.10522306,
+    &quot;nta2020&quot;: &quot;SI0301&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.12107999999999998
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3249099&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 26.0,
+    &quot;lat&quot;: 40.58850076,
+    &quot;lon&quot;: -73.92673357,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.12780000000000002
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3343395&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 25.0,
+    &quot;lat&quot;: 40.57639674,
+    &quot;lon&quot;: -73.9889138,
+    &quot;nta2020&quot;: &quot;BK1302&quot;,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4301653&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 25.0,
+    &quot;lat&quot;: 40.5946596,
+    &quot;lon&quot;: -73.7577008,
+    &quot;nta2020&quot;: &quot;QN1401&quot;,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.23123000000000005
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3245561&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 23.0,
+    &quot;lat&quot;: 40.58096267,
+    &quot;lon&quot;: -73.95427075,
+    &quot;nta2020&quot;: &quot;BK1303&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: null
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3254039&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 23.0,
+    &quot;lat&quot;: 40.59146486,
+    &quot;lon&quot;: -73.96312775,
+    &quot;nta2020&quot;: &quot;BK1501&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4530710&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 23.0,
+    &quot;lat&quot;: 40.5896232,
+    &quot;lon&quot;: -73.8039207,
+    &quot;nta2020&quot;: &quot;QN1402&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.026849999999999985
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2095501&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 22.0,
+    &quot;lat&quot;: 40.82364678,
+    &quot;lon&quot;: -73.81225378,
+    &quot;nta2020&quot;: &quot;BX1002&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3246665&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 22.0,
+    &quot;lat&quot;: 40.58003754,
+    &quot;lon&quot;: -73.94085361,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.04
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3243862&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 21.0,
+    &quot;lat&quot;: 40.60924757,
+    &quot;lon&quot;: -73.91104421,
+    &quot;nta2020&quot;: &quot;BK1802&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.06329000000000004
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3319830&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 20.0,
+    &quot;lat&quot;: 40.57944283,
+    &quot;lon&quot;: -73.9828506,
+    &quot;nta2020&quot;: &quot;BK1302&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0246
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4290777&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 20.0,
+    &quot;lat&quot;: 40.65205478,
+    &quot;lon&quot;: -73.7314042,
+    &quot;nta2020&quot;: &quot;QN1307&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.07340000000000002
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4533909&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 20.0,
+    &quot;lat&quot;: 40.5940684,
+    &quot;lon&quot;: -73.7761207,
+    &quot;nta2020&quot;: &quot;QN1402&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.056119999999999975
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5119517&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 20.0,
+    &quot;lat&quot;: 40.55906812,
+    &quot;lon&quot;: -74.12122047,
+    &quot;nta2020&quot;: &quot;SI0301&quot;,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.13060000000000002
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3236664&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 19.0,
+    &quot;lat&quot;: 40.62205617,
+    &quot;lon&quot;: -73.91025986,
+    &quot;nta2020&quot;: &quot;BK1802&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.12552000000000002
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5134762&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 19.0,
+    &quot;lat&quot;: 40.5131124,
+    &quot;lon&quot;: -74.1955528,
+    &quot;nta2020&quot;: &quot;SI0304&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.04
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2081042&quot;,
+   &quot;reason&quot;: &quot;wet while every building within 50 m is dry&quot;,
+   &quot;values&quot;: {
+    &quot;_neighbours_within_r&quot;: 18.0,
+    &quot;lat&quot;: 40.81579806,
+    &quot;lon&quot;: -73.81796532,
+    &quot;nta2020&quot;: &quot;BX1002&quot;,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.20643999999999998
+   }
+  }
+ ],
+ &quot;negative_amounts&quot;: [
+  {
+   &quot;bin&quot;: &quot;4620242&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -9.70145935617875e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1014419&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -5.5138325317668154e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1014430&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -4.190847694647252e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1017000&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -3.5613409951166744e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1036049&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -2.256095720216251e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4005252&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -2.1396488732470394e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2045398&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -1.9769205985887886e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1010287&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -1.8155797757242132e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3426997&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -1.6549653675128253e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5155659&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_high_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_high_usd&quot;: -1.6054799326818915e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5086714&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -1.3914159416576396e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1003025&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_high_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_high_usd&quot;: -1.2899585292451033e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4009599&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -1.2246244153179096e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1015154&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_high_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_high_usd&quot;: -1.0361539547019968e-11
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1046285&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -9.910369954826492e-12
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1026915&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_high_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_high_usd&quot;: -9.910369954826492e-12
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1036060&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_high_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_high_usd&quot;: -9.841740642889318e-12
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3086074&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_high_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_high_usd&quot;: -9.39886824046282e-12
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4620242&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_usd&quot;: -9.157491326089936e-12
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5000104&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_break_even_usd below 0&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_break_even_usd&quot;: -8.67157371047318e-12
+   }
+  }
+ ],
+ &quot;nta_outliers_coast_eal_usd&quot;: [
+  {
+   &quot;bin&quot;: &quot;4541713&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 20478.01507971427,
+    &quot;coast_eal_usd&quot;: 14629197.380514594,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 241382402.3268646
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001228&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 12321.718598518788,
+    &quot;coast_eal_usd&quot;: 27175424.790056568,
+    &quot;nta2020&quot;: &quot;MN0102&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 195648224.69784695
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3336460&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 7424.087537887196,
+    &quot;coast_eal_usd&quot;: 5952875.686735448,
+    &quot;nta2020&quot;: &quot;BK0601&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 36126589.05079592
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3246946&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 6762.263204175838,
+    &quot;coast_eal_usd&quot;: 3744058.431144116,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 40789505.60805229
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3426734&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 6302.322126846654,
+    &quot;coast_eal_usd&quot;: 6576438.607307851,
+    &quot;nta2020&quot;: &quot;BK1302&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 94751446.28676309
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4541408&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 5435.12849701388,
+    &quot;coast_eal_usd&quot;: 3883173.7148223408,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 47898219.0349431
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1085945&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4999.2138512244455,
+    &quot;coast_eal_usd&quot;: 884174.6134049719,
+    &quot;nta2020&quot;: &quot;MN0301&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 54546850.75527116
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3203889&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4884.692069959886,
+    &quot;coast_eal_usd&quot;: 486339.6177851425,
+    &quot;nta2020&quot;: &quot;BK1501&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 25753036.810622312
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3203888&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4310.971960706299,
+    &quot;coast_eal_usd&quot;: 429226.37844902335,
+    &quot;nta2020&quot;: &quot;BK1501&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 24303139.55843124
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4540156&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3963.019034704106,
+    &quot;coast_eal_usd&quot;: 2831558.8513118452,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 41897436.06512378
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1003205&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3698.972600316076,
+    &quot;coast_eal_usd&quot;: 654241.4175570551,
+    &quot;nta2020&quot;: &quot;MN0301&quot;,
+    &quot;occupancy&quot;: &quot;IND2&quot;,
+    &quot;value_usd&quot;: 39273392.194440365
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4006620&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3630.232881868718,
+    &quot;coast_eal_usd&quot;: 48275.892319789506,
+    &quot;nta2020&quot;: &quot;QN0103&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 42546543.58911151
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3246945&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3363.197572162594,
+    &quot;coast_eal_usd&quot;: 1862300.5065232436,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 40789505.60805229
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3008873&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3282.066304368575,
+    &quot;coast_eal_usd&quot;: 2631986.2916310267,
+    &quot;nta2020&quot;: &quot;BK0601&quot;,
+    &quot;occupancy&quot;: &quot;RES3E&quot;,
+    &quot;value_usd&quot;: 24913757.639043324
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4097876&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3242.6174189993217,
+    &quot;coast_eal_usd&quot;: 1198113.5598215323,
+    &quot;nta2020&quot;: &quot;QN0701&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 34894669.4060461
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3205035&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3080.046895445409,
+    &quot;coast_eal_usd&quot;: 1705545.360416006,
+    &quot;nta2020&quot;: &quot;BK1503&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 32081940.06729256
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5027380&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 3043.981416344798,
+    &quot;coast_eal_usd&quot;: 496033.53267707204,
+    &quot;nta2020&quot;: &quot;SI0107&quot;,
+    &quot;occupancy&quot;: &quot;IND2&quot;,
+    &quot;value_usd&quot;: 20222755.190501414
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4594739&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 2980.5026919311135,
+    &quot;coast_eal_usd&quot;: 2129689.3122893246,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 36293166.741179325
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2128970&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 2688.4069730740125,
+    &quot;coast_eal_usd&quot;: 50685.75191168156,
+    &quot;nta2020&quot;: &quot;BX0901&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;value_usd&quot;: 50232614.45168887
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001417&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 2573.049946805719,
+    &quot;coast_eal_usd&quot;: 5676012.311621541,
+    &quot;nta2020&quot;: &quot;MN0102&quot;,
+    &quot;occupancy&quot;: &quot;COM4&quot;,
+    &quot;value_usd&quot;: 57096960.71370502
+   }
+  }
+ ],
+ &quot;nta_outliers_rain_eal_high_usd&quot;: [
+  {
+   &quot;bin&quot;: &quot;3084436&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 82187.88407075158,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 357197.7488671812,
+    &quot;value_usd&quot;: 33897930.606283434
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3331716&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 56381.17494505371,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3C&quot;,
+    &quot;rain_eal_high_usd&quot;: 245039.8212102499,
+    &quot;value_usd&quot;: 2886709.9941715617
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3087808&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 18673.24257075219,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 81158.26890810214,
+    &quot;value_usd&quot;: 14093647.4616831
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3346645&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 16378.513000376572,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;REL1&quot;,
+    &quot;rain_eal_high_usd&quot;: 71185.1990411611,
+    &quot;value_usd&quot;: 3280885.057169831
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3093132&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 14698.236153149322,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES4&quot;,
+    &quot;rain_eal_high_usd&quot;: 63882.587609497816,
+    &quot;value_usd&quot;: 4449577.739743522
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3089672&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 13898.981524704443,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3A&quot;,
+    &quot;rain_eal_high_usd&quot;: 60408.96598808296,
+    &quot;value_usd&quot;: 1079136.2115808243
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3083265&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 13531.303507846775,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES6&quot;,
+    &quot;rain_eal_high_usd&quot;: 58811.00926237622,
+    &quot;value_usd&quot;: 10915588.7862163
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3089999&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 11515.12128802863,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;REL1&quot;,
+    &quot;rain_eal_high_usd&quot;: 50048.527442159255,
+    &quot;value_usd&quot;: 2166087.1845300533
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3089695&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 10967.400138764713,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3D&quot;,
+    &quot;rain_eal_high_usd&quot;: 47668.08952052819,
+    &quot;value_usd&quot;: 4272099.79570964
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3084398&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 8935.789088982361,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3B&quot;,
+    &quot;rain_eal_high_usd&quot;: 38838.55282762181,
+    &quot;value_usd&quot;: 561709.3845064512
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3397490&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 8764.686486791417,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3E&quot;,
+    &quot;rain_eal_high_usd&quot;: 38094.927858433664,
+    &quot;value_usd&quot;: 7471791.283403703
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3084259&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 7370.182168515641,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3D&quot;,
+    &quot;rain_eal_high_usd&quot;: 32034.3056502844,
+    &quot;value_usd&quot;: 3808552.415577467
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3088678&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 6281.92264795852,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3C&quot;,
+    &quot;rain_eal_high_usd&quot;: 27304.646708336233,
+    &quot;value_usd&quot;: 2349494.1882146224
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3089996&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 6060.794678081784,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3A&quot;,
+    &quot;rain_eal_high_usd&quot;: 26343.607672806418,
+    &quot;value_usd&quot;: 434494.31676806876
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3084175&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 5545.927773173647,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3E&quot;,
+    &quot;rain_eal_high_usd&quot;: 24105.95680487254,
+    &quot;value_usd&quot;: 3297894.0837092204
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3349325&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4990.761143873884,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3B&quot;,
+    &quot;rain_eal_high_usd&quot;: 21693.160258700696,
+    &quot;value_usd&quot;: 370728.19377425784
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4047257&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4733.430385122658,
+    &quot;nta2020&quot;: &quot;QN0401&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 396538.6853968991,
+    &quot;value_usd&quot;: 33804361.77768016
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3090009&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4521.223772058523,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3B&quot;,
+    &quot;rain_eal_high_usd&quot;: 19652.515001539537,
+    &quot;value_usd&quot;: 298829.3925574321
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3089995&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4311.481944594167,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3A&quot;,
+    &quot;rain_eal_high_usd&quot;: 18740.96101002518,
+    &quot;value_usd&quot;: 318061.1992027693
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3426592&quot;,
+   &quot;reason&quot;: &quot;|z| above 4 in its NTA&quot;,
+   &quot;values&quot;: {
+    &quot;_robust_z&quot;: 4259.927404831956,
+    &quot;nta2020&quot;: &quot;BK0502&quot;,
+    &quot;occupancy&quot;: &quot;RES3C&quot;,
+    &quot;rain_eal_high_usd&quot;: 18516.901045119444,
+    &quot;value_usd&quot;: 1361386.6886093046
+   }
+  }
+ ],
+ &quot;ratio_bounds&quot;: [
+  {
+   &quot;bin&quot;: &quot;3426997&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -1.3010426069826053e-18
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1046285&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3177451&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4005773&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4113631&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4303412&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4620242&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5086714&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5105310&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2005460&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_high outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_high&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5155659&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_high outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_high&quot;: -8.673617379884035e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3010251&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -6.505213034913027e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1012552&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1041884&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1082003&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2008404&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2045398&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3009219&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3189534&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3326327&quot;,
+   &quot;reason&quot;: &quot;measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]&quot;,
+   &quot;values&quot;: {
+    &quot;measure_dfp3ft_avoided_eal_ratio_low&quot;: -4.336808689942018e-19
+   }
+  }
+ ],
+ &quot;ratio_order&quot;: [
+  {
+   &quot;bin&quot;: &quot;5169224&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.29209999999999997,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.29209999999999997
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5056915&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.28022,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.28022
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4295491&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_limited_current_ratio_high&quot;: 0.0,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.26306
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5056912&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.2616200000000001,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.2616200000000001
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4294804&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_limited_current_ratio_high&quot;: 0.0,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.25500000000000006
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4299434&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.25115000000000004,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.25115000000000004
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4303717&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_limited_current_ratio_high&quot;: 0.24718999999999994,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.24718999999999994
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3348218&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.24657999999999997,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.24657999999999997
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4299432&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.2395,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.2395
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4247479&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_limited_current_ratio_high&quot;: 0.0,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.23721999999999988
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4531394&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.23604999999999998,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.23604999999999998
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1079115&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.23074,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.23074
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4247477&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_limited_current_ratio_high&quot;: 0.0,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.22866999999999998
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4247478&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_limited_current_ratio_high&quot;: 0.0,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.22794999999999993
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1001376&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.22723,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.22723
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3188682&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_limited_current_ratio_high&quot;: 0.1571,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.2239
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1079116&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_high&quot;: 0.2185,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.2185
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4247474&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_limited_current_ratio_high&quot;: 0.0,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.21516999999999994
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5056915&quot;,
+   &quot;reason&quot;: &quot;ratio_low falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_low&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_limited_current_ratio_low&quot;: 0.21358999999999997,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;rain_moderate_current_ratio_low&quot;: 0.21358999999999997
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;5056908&quot;,
+   &quot;reason&quot;: &quot;ratio_high falls with severity where the mapped class falls&quot;,
+   &quot;values&quot;: {
+    &quot;rain_extreme_2080_class&quot;: 0,
+    &quot;rain_extreme_2080_ratio_high&quot;: 0.0,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_limited_current_ratio_high&quot;: 0.21064999999999998,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;rain_moderate_current_ratio_high&quot;: 0.21064999999999998
+   }
+  }
+ ],
+ &quot;top_rain_cost&quot;: [
+  {
+   &quot;bin&quot;: &quot;1045212&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.21854159999999964,
+    &quot;nta2020&quot;: &quot;MN0801&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 2934846.04843301,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 45210947.45292667
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3398150&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.03139439999999993,
+    &quot;nta2020&quot;: &quot;BK0102&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 2614440.850110475,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 109640848.38273366
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1045264&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.13624559999999866,
+    &quot;nta2020&quot;: &quot;MN0801&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 2242952.2789164376,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 41203851.87821252
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1089836&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.16398239999999956,
+    &quot;nta2020&quot;: &quot;MN0401&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 2001947.8615094298,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 66208547.85558848
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4617191&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.06187439999999982,
+    &quot;nta2020&quot;: &quot;QN0201&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1821412.3361336754,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 0,
+    &quot;rain_moderate_current_class&quot;: 0,
+    &quot;value_usd&quot;: 142910231.43185252
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1019731&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.5279136000000009,
+    &quot;nta2020&quot;: &quot;MN0602&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1627312.0335327783,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 71055455.13635398
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1085965&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.07528559999999997,
+    &quot;nta2020&quot;: &quot;MN0401&quot;,
+    &quot;occupancy&quot;: &quot;RES3E&quot;,
+    &quot;rain_eal_high_usd&quot;: 1375968.5080756457,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 24956126.41720209
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3076116&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.3864863999999991,
+    &quot;nta2020&quot;: &quot;BK0402&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1299573.47435484,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 23602002.730646174
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3396713&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.10088879999999986,
+    &quot;nta2020&quot;: &quot;BK0401&quot;,
+    &quot;occupancy&quot;: &quot;RES3E&quot;,
+    &quot;rain_eal_high_usd&quot;: 1297448.9122239375,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 16833917.133955732
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1043252&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.011277599999999706,
+    &quot;nta2020&quot;: &quot;MN0802&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1220698.4134693476,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 50980325.898195736
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1056647&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.06614159999999962,
+    &quot;nta2020&quot;: &quot;MN0703&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1144568.055496055,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 41365394.47468006
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;2085188&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.0228599999999987,
+    &quot;nta2020&quot;: &quot;BX0803&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1117592.2515826502,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 13126909.429835834
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1032698&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.08717279999999826,
+    &quot;nta2020&quot;: &quot;MN0702&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1060608.360825247,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 31529128.71444587
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3398181&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.07010400000000014,
+    &quot;nta2020&quot;: &quot;BK0102&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 1021557.5644074196,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 15493403.570295287
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1032699&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.08869680000000336,
+    &quot;nta2020&quot;: &quot;MN0702&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 972121.7064688058,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 2,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 12410037.933563674
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3391840&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.003962400000000511,
+    &quot;nta2020&quot;: &quot;BK0203&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 962385.1861393339,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 0,
+    &quot;rain_moderate_2050_class&quot;: 0,
+    &quot;rain_moderate_current_class&quot;: 0,
+    &quot;value_usd&quot;: 70320751.01579644
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1053222&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.1993392,
+    &quot;nta2020&quot;: &quot;MN1001&quot;,
+    &quot;occupancy&quot;: &quot;RES3E&quot;,
+    &quot;rain_eal_high_usd&quot;: 934679.5796022286,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 2,
+    &quot;rain_moderate_current_class&quot;: 2,
+    &quot;value_usd&quot;: 15745154.04548673
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;1045262&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.20817839999999996,
+    &quot;nta2020&quot;: &quot;MN0801&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 929095.1611877288,
+    &quot;rain_extreme_2080_class&quot;: 1,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 17330793.258428615
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;4005448&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.14417040000000023,
+    &quot;nta2020&quot;: &quot;QN0102&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 913783.8055709347,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 15971527.696723225
+   }
+  },
+  {
+   &quot;bin&quot;: &quot;3426513&quot;,
+   &quot;reason&quot;: &quot;top 0.1% rain cost&quot;,
+   &quot;values&quot;: {
+    &quot;basement&quot;: &quot;N&quot;,
+    &quot;curve_id&quot;: &quot;204&quot;,
+    &quot;ffh_m&quot;: 0.015544800000000048,
+    &quot;nta2020&quot;: &quot;BK0103&quot;,
+    &quot;occupancy&quot;: &quot;RES3F&quot;,
+    &quot;rain_eal_high_usd&quot;: 891411.6190535754,
+    &quot;rain_extreme_2080_class&quot;: 2,
+    &quot;rain_limited_current_class&quot;: 1,
+    &quot;rain_moderate_2050_class&quot;: 1,
+    &quot;rain_moderate_current_class&quot;: 1,
+    &quot;value_usd&quot;: 14722614.610007342
+   }
+  }
+ ]
+}</pre></details>
+<details class="table"><summary>Table <code>summary</code></summary><p class="caption"><b>Table summary.</b> Reads the release table as a user would; imports no code that built it.</p><pre>[
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;rain_loss_without_rain&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 249900,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;coast_loss_outside_area&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 249900,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: false,
+  &quot;id&quot;: &quot;coast_loss_above_water&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 0,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;not checked: the release table carries neither the ground elevation at the building nor the still-water level (coast_save_point_m is not documented as a water level); nothing is assumed in their place&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;&quot;
+ },
+ {
+  &quot;checked&quot;: false,
+  &quot;id&quot;: &quot;damage_below_curve_start&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 0,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;not checked: the release names each building&#x27;s curve (curve_id) but does not carry the curves&#x27; ordinates, so the depth where a curve starts is not in the release; basement curves start below the first floor, so depth at or below ffh_m alone is not a defect&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;value_without_occupancy&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 2280,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;figure_without_reason&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 23361,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;n_examined counts buildings with at least one missing figure in scope&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;ratio_bounds&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 249661,
+  &quot;n_flagged&quot;: 1100,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;high_at_least_low&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 249661,
+  &quot;n_flagged&quot;: 5794,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;0 flagged; tolerance 1e-9 relative&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;class_order&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 249900,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;ratio_order&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 246544,
+  &quot;n_flagged&quot;: 490,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: false,
+  &quot;id&quot;: &quot;annual_at_most_peak&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 0,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;not checked as a separate rule: eal_recomputation reproduces the annual ratio from the storm ratios and the AEPs, which implies the bound (anchor AEP 0.5 times the largest carried ratio) wherever it matches&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;eal_recomputation&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 246544,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;flagged_without_carry_by_column: the same comparison with the per-storm ratios as mapped (no running maximum), for reference only&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;0 flagged; absolute difference above 1e-9&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;coast_loss_without_damage&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 87904,
+  &quot;n_flagged&quot;: 6448,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;dollars_match_ratio&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 227764,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;0 flagged; tolerance 1e-6 relative&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;negative_amounts&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 237244,
+  &quot;n_flagged&quot;: 1100,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;0 flagged&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;value_per_sqft&quot;,
+  &quot;kind&quot;: &quot;invariant&quot;,
+  &quot;n_examined&quot;: 227821,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;S&quot;,
+  &quot;threshold&quot;: &quot;0 flagged; bounds [S] (Hazus 7 Tables 6-2/6-3, CWCCIS), tolerance 1e-6 relative&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;top_rain_cost&quot;,
+  &quot;kind&quot;: &quot;screen&quot;,
+  &quot;n_examined&quot;: 227184,
+  &quot;n_flagged&quot;: 228,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;top 0.1% [P]&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;nta_outliers_rain_eal_high_usd&quot;,
+  &quot;kind&quot;: &quot;screen&quot;,
+  &quot;n_examined&quot;: 227158,
+  &quot;n_flagged&quot;: 13644,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;|z| &gt; 4 [P]&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;nta_outliers_coast_eal_usd&quot;,
+  &quot;kind&quot;: &quot;screen&quot;,
+  &quot;n_examined&quot;: 80101,
+  &quot;n_flagged&quot;: 11666,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;|z| &gt; 4 [P]&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;lone_wet&quot;,
+  &quot;kind&quot;: &quot;screen&quot;,
+  &quot;n_examined&quot;: 177090,
+  &quot;n_flagged&quot;: 465,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;50 m [P]&quot;
+ },
+ {
+  &quot;checked&quot;: true,
+  &quot;id&quot;: &quot;coast_far_above_rain&quot;,
+  &quot;kind&quot;: &quot;screen&quot;,
+  &quot;n_examined&quot;: 80123,
+  &quot;n_flagged&quot;: 54632,
+  &quot;note&quot;: &quot;ratio coast/rain is infinite where rain cost is 0; ordered by storm-tide cost&quot;,
+  &quot;tag&quot;: &quot;P&quot;,
+  &quot;threshold&quot;: &quot;10 times [P]; distance condition (1 km [P]) not applied&quot;
+ },
+ {
+  &quot;checked&quot;: false,
+  &quot;id&quot;: &quot;nta_totals_map&quot;,
+  &quot;kind&quot;: &quot;screen&quot;,
+  &quot;n_examined&quot;: 0,
+  &quot;n_flagged&quot;: 0,
+  &quot;note&quot;: &quot;not built in stage B2a: the plan asks for a map for review; no rule or threshold&quot;,
+  &quot;tag&quot;: &quot;&quot;,
+  &quot;threshold&quot;: &quot;&quot;
+ }
+]</pre></details>
+<details class="table"><summary>Inputs</summary><p class="caption"><b>Inputs.</b> Reads the release table as a user would; imports no code that built it.</p><div class="scroll"><table class="data"><thead><tr><th class="l">Path</th><th>Bytes</th><th class="l">SHA-256</th></tr></thead><tbody><tr><td class="l">flood-nyc-v0.1/flood_nyc_buildings.parquet</td><td>35788349</td><td class="l"><code>08abb4db2530d846867c2e14fb9bc1e335610e7f9a537f5c8f4a182e7ccb53cd</code></td></tr><tr><td class="l">flood-nyc-v0.1/meta.json</td><td>10008</td><td class="l"><code>bd09b734b5613a5c915007724d9af8afa8699576fb7b277d0cf8ef0e68d6007d</code></td></tr><tr><td class="l">flood-nyc-v0.1/DATA_CARD.md</td><td>10151</td><td class="l"><code>26f8ca9ffbfc6afc6954e69e113930fa2c65b3b1b972659ce83640d60d6b0d6f</code></td></tr></tbody></table></div></details>
+<p class="mute small">Software: crc-framework 1.2.0, crc-sdk 1.2.0, python 3.12.11</p>
 </article>
 <article class="card" id="record-c0">
 <header class="card-head">

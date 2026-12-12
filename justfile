@@ -219,6 +219,12 @@ flood-nyc-release tag="flood-nyc-v0.1":
     @echo "Built. To publish, Yuri runs (not run here):"
     @echo "gh release create {{tag}} data/release/{{tag}}/flood_nyc_buildings.parquet data/release/{{tag}}/flood_nyc_buildings.csv data/release/{{tag}}/meta.json data/release/{{tag}}/measures.csv data/release/{{tag}}/detailed_unjoined.csv data/release/{{tag}}/DATA_CARD.md --title '{{tag}}: NYC flood cost per building (screening)' --notes-file data/release/{{tag}}/DATA_CARD.md"
 
+# Flood validation B2a: plausibility checks of a release (invariants and screens, plan-validation-tier.md
+# section 5); e.g. `just flood-validate-b2a --release data/release/flood-nyc-v0.1`. Writes the record
+# v-plausibility.json and, git-ignored, the flagged rows and a summary in data/cache/flood/validation/b2a/
+flood-validate-b2a *args:
+    uv run --extra flood python -m flood_lab.checks.v_plausibility {{args}}
+
 # NYC citywide flood: the map page's data (site/citywide/data/) from a built release (just flood-nyc-release)
 flood-citywide-page *args:
     uv run --extra flood python -m flood_lab.page_citywide {{args}}

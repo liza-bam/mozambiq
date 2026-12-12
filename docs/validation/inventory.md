@@ -1,6 +1,6 @@
 # Inventory: crc-sdk sources
 
-Generated 2026-12-10 by `python -m data_source_check.build` against crc-framework 1.2.0, crc-sdk 1.2.0.
+Generated 2026-12-12 by `python -m data_source_check.build` against crc-framework 1.2.0, crc-sdk 1.2.0.
 Do not edit: change the files under `src/data_source_check/sources/` and rebuild.
 
 ## Sources
@@ -66,15 +66,15 @@ Option values (recipes, datasets, versions) not yet assessed: 39.
 | CRC-025-OWN | own-data | observation | `Dataset.from_raster` fails the whole read when one pixel's value decreases as probability rises, with an error that does not name the pixel; the JRC provider skips the same pixel | reproduced | fixed in 1.1.0 |
 | CRC-026-FWK | framework | defect | Whether the quantile fit of a Gumbel curve converges depends on how the same depths are written: 32-bit values converge, their decimal values do not | reproduced | open |
 | CRC-027-FWK | framework | doc-code difference | For a file read by window, the checksum recorded is of crc-sdk's own cut-out, not of the publisher's file | reproduced | reported upstream |
-| CRC-028-IBT | ibtracs | observation | An agency's wind and pressure are placed at the combined IBTrACS position, not at the position that agency reported | reproduced | reported upstream |
-| CRC-029-IBT | ibtracs | observation | Every point of the file is returned for every agency, most of them as rows with no value | reproduced | reported upstream |
+| CRC-028-IBT | ibtracs | observation | An agency's wind and pressure are placed at the combined IBTrACS position, not at the position that agency reported | reproduced | fixed in 1.2.0 |
+| CRC-029-IBT | ibtracs | observation | Every point of the file is returned for every agency, most of them as rows with no value | reproduced | fixed in 1.2.0 |
 | CRC-030-IBT | ibtracs | doc-code difference | The documentation says an explicit agency; the constructor defaults to the United States agencies | code reading | open |
 | CRC-031-NEX | nex-gddp-cmip6 | observation | The file version cannot be chosen: the highest on NASA's listing is read, older revisions NASA still serves cannot be requested, and the version read appears only inside a file name | reproduced | reported upstream |
 | CRC-032-NEX | nex-gddp-cmip6 | doc-code difference | Models whose calendar is not Gregorian are refused, although inspection lists them | reproduced | fixed in 1.1.0 |
 | CRC-033-NEX | nex-gddp-cmip6 | doc-code difference | No licence is recorded for NEX files; the model licence written in the file is not read, and a share-alike licence raises no warning | reproduced | superseded by CRC-039-NEX from 1.0.1 |
 | CRC-034-NEX | nex-gddp-cmip6 | observation | A year NASA has no file for is not refused: the nearest year's file is read and every cell comes back with no value | reproduced | superseded by CRC-041-NEX from 1.0.1 |
 | CRC-035-GHC | ghcnh | observation | With the default completeness rule no station-year of forty Texas airport stations carries a value | reproduced | fixed in 1.1.0 |
-| CRC-036-GHC | ghcnh | observation | One unusable report in one station's file stops the read of every selected station | reproduced | reported upstream |
+| CRC-036-GHC | ghcnh | observation | One unusable report in one station's file stops the read of every selected station | reproduced | fixed in 1.2.0 |
 | CRC-037-GHC | ghcnh | observation | GHCNh files are attributed to 'NOAA NCEI and NOAA CO-OPS', with a generic licence text and no dataset version | reproduced | superseded by CRC-042-GHC from 1.0.1 |
 | CRC-038-FWK | framework | observation | A connection the publisher drops ends the read: no download is tried a second time | reproduced | open |
 | CRC-039-NEX | nex-gddp-cmip6 | doc-code difference | NASA's archive-level CC0 statement is not recorded for NEX files | code reading | open |
@@ -303,7 +303,7 @@ Option values (recipes, datasets, versions) not yet assessed: 39.
 - **Observed:** The decoder reads the columns LAT and LON (crc_sdk/_observed_decoders.py:497-499); NOAA's file also holds a position per agency (USA_LAT, USA_LON, TOKYO_LAT, ...), which is not read. The reference reader, built on LAT and LON, agrees with crc-sdk on every row of all ten agencies (checks values[<agency>], 233,822,080 values, 0 differ).
 - **Consequence:** For a storm that several agencies tracked, each agency's wind is attached to the same merged position. A user comparing agencies, or wanting the agency's own best track, gets positions that are not that agency's without being told.
 - **Evidence:** crc_sdk/_observed_decoders.py:467-478, 497-499; docs/sources.md:43; check records ibtracs/values[*] (records of ibtracs, run of 2026-11-24 on crc-sdk 1.0.0)
-- **Basis:** reproduced · **Status:** reported upstream (https://github.com/RiskThinking/crc-sdk/issues/93) · found 2026-11-24 at crc-sdk 1.0.0
+- **Basis:** reproduced · **Status:** fixed in 1.2.0 (https://github.com/RiskThinking/crc-sdk/issues/93) · found 2026-11-24 at crc-sdk 1.0.0
 
 ### CRC-029-IBT: Every point of the file is returned for every agency, most of them as rows with no value
 
@@ -311,7 +311,7 @@ Option values (recipes, datasets, versions) not yet assessed: 39.
 - **Observed:** Each agency returns 1,461,388 rows (two per point of NOAA's file). Rows without a value: USA 884,001; TOKYO 1,275,029; CMA 1,183,352; HKO 1,288,864; NEWDELHI 1,443,316; REUNION 1,393,474; BOM 1,364,033; NADI 1,445,408; WELLINGTON 1,414,631; WMO 1,117,014. For New Delhi 98.8% of the rows are `source_no_data`.
 - **Consequence:** The number of rows says nothing about an agency's coverage, and a user must filter on `failure` before any count or statistic. Reading New Delhi costs the same time and memory as reading the United States agencies and returns 18,072 values.
 - **Evidence:** crc_sdk/_observed_decoders.py:486-522; table 'What crc-sdk returns for each agency' (records of ibtracs, run of 2026-11-24 on crc-sdk 1.0.0)
-- **Basis:** reproduced · **Status:** reported upstream (https://github.com/RiskThinking/crc-sdk/issues/94) · found 2026-11-24 at crc-sdk 1.0.0
+- **Basis:** reproduced · **Status:** fixed in 1.2.0 (https://github.com/RiskThinking/crc-sdk/issues/94) · found 2026-11-24 at crc-sdk 1.0.0
 
 ### CRC-030-IBT: The documentation says an explicit agency; the constructor defaults to the United States agencies
 
@@ -367,7 +367,7 @@ Option values (recipes, datasets, versions) not yet assessed: 39.
 - **Observed:** On constructed station files: station A alone returns its row. `select(stations=[A, C])`, where C's file holds one report of another station, raises `ValidationError: GHCNh returned an unrequested station` and returns nothing for A. The same holds for an unreadable DATE, a missing coordinate, a non-finite temperature, and two reports at one time and position (crc_sdk/_observed_decoders.py:409-421; crc_sdk/_evidence.py:672-674). At 0.11 such reports were dropped and the read went on. Not met in NOAA's files of the 40 stations assessed.
 - **Consequence:** One malformed file among hundreds loses the whole selection, and the user is not left with the stations that were good. The assessment's adapter reads one station at a time for this reason.
 - **Evidence:** crc_sdk/_observed_decoders.py:409-421; crc_sdk/_evidence.py:672-674; tests/validation/test_data_source_check_ghcnh.py (the refusal cases on constructed files)
-- **Basis:** reproduced · **Status:** reported upstream (https://github.com/RiskThinking/crc-sdk/issues/92) · found 2026-11-24 at crc-sdk 1.0.0
+- **Basis:** reproduced · **Status:** fixed in 1.2.0 (https://github.com/RiskThinking/crc-sdk/issues/92) · found 2026-11-24 at crc-sdk 1.0.0
 
 ### CRC-037-GHC: GHCNh files are attributed to 'NOAA NCEI and NOAA CO-OPS', with a generic licence text and no dataset version
 

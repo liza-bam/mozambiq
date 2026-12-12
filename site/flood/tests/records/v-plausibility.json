@@ -1,0 +1,3373 @@
+{
+ "checks": [
+  {
+   "figures": [],
+   "name": "rain_loss_without_rain",
+   "note": "invariant: 0 of 249900 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "A rain EAL (ratio or dollars, every frequency set) above 0 while the class of every storm used for present-day loss (limited_current, moderate_current, extreme_2080) is 0",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "coast_loss_outside_area",
+   "note": "invariant: 0 of 249900 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "A storm-tide EAL (coast_eal_ratio, its high end or dollars) above 0 while coast_area is 0",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "coast_loss_above_water",
+   "note": "not checked: the release table carries neither the ground elevation at the building nor the still-water level (coast_save_point_m is not documented as a water level); nothing is assumed in their place",
+   "passed": null,
+   "proposed": false,
+   "rule": "coast_eal_ratio above 0 while the 0.2% still-water level is below the ground at the building",
+   "threshold": "not checked",
+   "unit": "",
+   "value": null
+  },
+  {
+   "figures": [],
+   "name": "damage_below_curve_start",
+   "note": "not checked: the release names each building's curve (curve_id) but does not carry the curves' ordinates, so the depth where a curve starts is not in the release; basement curves start below the first floor, so depth at or below ffh_m alone is not a defect",
+   "passed": null,
+   "proposed": false,
+   "rule": "A storm's ratio above 0 while depth less first-floor height is at or below the depth where the curve starts",
+   "threshold": "not checked",
+   "unit": "",
+   "value": null
+  },
+  {
+   "figures": [],
+   "name": "value_without_occupancy",
+   "note": "invariant: 0 of 2280 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "value_usd present while occupancy_group is 'unknown' (the release writes an unknown group as an empty string; both spellings count)",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "figure_without_reason",
+   "note": "invariant: 0 of 23361 flagged; 0 flagged. n_examined counts buildings with at least one missing figure in scope",
+   "passed": true,
+   "proposed": false,
+   "rule": "A missing figure (NaN) with an empty reason column: per-storm ratios and rain EAL (rain_*_why, rain_eal_why), storm-tide figures inside the coastal area (coast_why), value_usd (value_why), detailed_eal_usd where tier is 'both' (detailed_why)",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "ratio_bounds",
+   "note": "invariant: 1100 of 249661 flagged; 0 flagged. ",
+   "passed": false,
+   "proposed": false,
+   "rule": "Every column whose name contains 'ratio' lies within [0, 1] where present",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 1100
+  },
+  {
+   "figures": [],
+   "name": "high_at_least_low",
+   "note": "invariant: 5794 of 249661 flagged; 0 flagged; tolerance 1e-9 relative [P]. ",
+   "passed": false,
+   "proposed": true,
+   "rule": "Every *_high ratio or dollar column is at least its *_low (relative tolerance 1e-9)",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 5794
+  },
+  {
+   "figures": [],
+   "name": "class_order",
+   "note": "invariant: 0 of 249900 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "Depth class order limited_current <= moderate_current <= extreme_2080 (raw, as mapped, reported); the invariant: rain_class_carried is true exactly where the raw order is broken (the release's running maximum of classes, D-20)",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "ratio_order",
+   "note": "invariant: 490 of 246544 flagged; 0 flagged. ",
+   "passed": false,
+   "proposed": false,
+   "rule": "Per-storm damage ratios do not fall as storms get rarer: limited_current <= moderate_current <= extreme_2080, low and high separately",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 490
+  },
+  {
+   "figures": [],
+   "name": "annual_at_most_peak",
+   "note": "not checked as a separate rule: eal_recomputation reproduces the annual ratio from the storm ratios and the AEPs, which implies the bound (anchor AEP 0.5 times the largest carried ratio) wherever it matches",
+   "passed": null,
+   "proposed": false,
+   "rule": "The annual ratio is at most the largest storm ratio times the total exceedance probability the frequencies give",
+   "threshold": "not checked",
+   "unit": "",
+   "value": null
+  },
+  {
+   "figures": [],
+   "name": "eal_recomputation",
+   "note": "invariant: 0 of 246544 flagged; 0 flagged; absolute difference above 1e-9 [P]. flagged_without_carry_by_column: the same comparison with the per-storm ratios as mapped (no running maximum), for reference only",
+   "passed": true,
+   "proposed": true,
+   "rule": "rain_eal_ratio_low/high (baseline) and _atlas14 recomputed from the per-storm ratios with the AEPs of meta.json: points (0.5, 0) anchor, limited, moderate (current sea level), extreme 2080; trapezoid over AEP between points plus the last point's ratio times its AEP; classes carried forward as a running maximum over severity (D-20, A-2: a storm whose mapped class is below an earlier storm's takes that storm's ratio). rain_eal_ratio_high_class2_3ft is not recomputed: the release has no per-storm ratio at the 3 ft class-2 end",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "coast_loss_without_damage",
+   "note": "invariant: 6448 of 87904 flagged; 0 flagged. ",
+   "passed": false,
+   "proposed": false,
+   "rule": "coast_eal_ratio above 0 while the damage ratio at the 10-, 100- and 500-year storm tides (coast_ratio_10, _100, _500) is 0 at all three",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 6448
+  },
+  {
+   "figures": [],
+   "name": "dollars_match_ratio",
+   "note": "invariant: 0 of 227764 flagged; 0 flagged; tolerance 1e-6 relative [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Every dollar twin equals its ratio times value_usd (rain per storm and per year, storm tide, measures' avoided EAL), and each break-even equals its avoided EAL times the measure's annuity factor in meta.json; empty exactly where the product is",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "negative_amounts",
+   "note": "invariant: 1100 of 237244 flagged; 0 flagged. ",
+   "passed": false,
+   "proposed": false,
+   "rule": "No value below 0 in any *_usd column or numeric measure_* column",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 1100
+  },
+  {
+   "figures": [],
+   "name": "value_per_sqft",
+   "note": "invariant: 0 of 227821 flagged; 0 flagged; bounds [S] (Hazus 7 Tables 6-2/6-3, CWCCIS), tolerance 1e-6 relative [S]. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "value_usd / floor_area_sqft within the Hazus 7 unit-cost range of its occupancy (Table 6-2; RES1 the full range of Table 6-3) brought from 2022 to 2026 USD by CWCCIS feature code 19, with the widest 2026/2022 index ratio of the calendar-year quarters",
+   "threshold": 0,
+   "unit": "buildings",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "top_rain_cost",
+   "note": "screen: 228 of 227184 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "The 0.1% of buildings with a figure that have the largest rain_eal_high_usd, with drivers",
+   "threshold": "screen, no pass mark; top 0.1% [P]",
+   "unit": "buildings",
+   "value": 228
+  },
+  {
+   "figures": [],
+   "name": "nta_outliers_rain_eal_high_usd",
+   "note": "screen: 13644 of 227158 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "Within each 2020 NTA, buildings whose rain_eal_high_usd has a robust z-score (x - median) / (1.4826 MAD) above 4 in size; buildings with a figure only; an NTA whose MAD is 0 cannot be screened this way and is counted",
+   "threshold": "screen, no pass mark; |z| > 4 [P]",
+   "unit": "buildings",
+   "value": 13644
+  },
+  {
+   "figures": [],
+   "name": "nta_outliers_coast_eal_usd",
+   "note": "screen: 11666 of 80101 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "Within each 2020 NTA, buildings whose coast_eal_usd has a robust z-score (x - median) / (1.4826 MAD) above 4 in size; buildings with a figure only; an NTA whose MAD is 0 cannot be screened this way and is counted",
+   "threshold": "screen, no pass mark; |z| > 4 [P]",
+   "unit": "buildings",
+   "value": 11666
+  },
+  {
+   "figures": [],
+   "name": "lone_wet",
+   "note": "screen: 465 of 177090 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "rain_extreme_2080_class above 0 while every other building within 50 m (EPSG:32618, KD-tree) has class 0; a wet building with no other building within 50 m is counted, not listed",
+   "threshold": "screen, no pass mark; 50 m [P]",
+   "unit": "buildings",
+   "value": 465
+  },
+  {
+   "figures": [],
+   "name": "coast_far_above_rain",
+   "note": "screen: 54632 of 80123 listed for a look. ratio coast/rain is infinite where rain cost is 0; ordered by storm-tide cost",
+   "passed": null,
+   "proposed": true,
+   "rule": "coast_eal_usd more than 10 times rain_eal_high_usd (buildings with both figures and storm-tide cost above 0). The plan's condition 'more than 1 km from the shoreline' is NOT applied: no shoreline layer is in the release or the repository's cache",
+   "threshold": "screen, no pass mark; 10 times [P]; distance condition (1 km [P]) not applied",
+   "unit": "buildings",
+   "value": 54632
+  },
+  {
+   "figures": [],
+   "name": "nta_totals_map",
+   "note": "not built in stage B2a: the plan asks for a map for review; no rule or threshold",
+   "passed": null,
+   "proposed": false,
+   "rule": "Neighbourhood totals far from what their building count and value predict, as a map",
+   "threshold": "not checked",
+   "unit": "",
+   "value": null
+  }
+ ],
+ "created_at": "2026-12-12T16:08:08Z",
+ "figures": [],
+ "id": "v-plausibility",
+ "inputs": [
+  {
+   "bytes": 35788349,
+   "path": "flood-nyc-v0.1/flood_nyc_buildings.parquet",
+   "sha256": "08abb4db2530d846867c2e14fb9bc1e335610e7f9a537f5c8f4a182e7ccb53cd",
+   "url": ""
+  },
+  {
+   "bytes": 10008,
+   "path": "flood-nyc-v0.1/meta.json",
+   "sha256": "bd09b734b5613a5c915007724d9af8afa8699576fb7b277d0cf8ef0e68d6007d",
+   "url": ""
+  },
+  {
+   "bytes": 10151,
+   "path": "flood-nyc-v0.1/DATA_CARD.md",
+   "sha256": "26f8ca9ffbfc6afc6954e69e113930fa2c65b3b1b972659ce83640d60d6b0d6f",
+   "url": ""
+  }
+ ],
+ "notes": [
+  "Reads the release table as a user would; imports no code that built it.",
+  "Release read in place from /Users/yuri/work/crc/wt-citywide/data/release/flood-nyc-v0.1; every flagged row in /Users/yuri/work/crc/wt-b2a/data/cache/flood/validation/b2a/v_plausibility_flagged.csv (git-ignored).",
+  "An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri's."
+ ],
+ "numbers": {
+  "by_check": {
+   "class_order": {
+    "kind": "invariant",
+    "n_examined": 249900,
+    "n_flagged": 0,
+    "rain_class_carried_true": 935,
+    "raw_class_order_broken": 935
+   },
+   "coast_far_above_rain": {
+    "flagged_with_rain_cost_0": 53726,
+    "kind": "screen",
+    "n_examined": 80123,
+    "n_flagged": 54632
+   },
+   "coast_loss_outside_area": {
+    "kind": "invariant",
+    "n_examined": 249900,
+    "n_flagged": 0,
+    "outside_coastal_area": 156909
+   },
+   "coast_loss_without_damage": {
+    "kind": "invariant",
+    "n_examined": 87904,
+    "n_flagged": 6448,
+    "no_damage_at_any_return_period": 13030
+   },
+   "dollars_match_ratio": {
+    "flagged_by_column": {
+     "coast_100_usd": 0,
+     "coast_10_usd": 0,
+     "coast_500_usd": 0,
+     "coast_eal_high_usd": 0,
+     "coast_eal_usd": 0,
+     "measure_dfp3ft_avoided_coast_eal_usd": 0,
+     "measure_dfp3ft_avoided_eal_high_usd": 0,
+     "measure_dfp3ft_avoided_eal_usd": 0,
+     "measure_dfp3ft_break_even_high_usd": 0,
+     "measure_dfp3ft_break_even_usd": 0,
+     "measure_dfp3ft_coast_break_even_usd": 0,
+     "measure_fill_avoided_coast_eal_usd": 0,
+     "measure_fill_avoided_eal_high_usd": 0,
+     "measure_fill_avoided_eal_usd": 0,
+     "measure_fill_break_even_high_usd": 0,
+     "measure_fill_break_even_usd": 0,
+     "measure_fill_coast_break_even_usd": 0,
+     "rain_eal_high_atlas14_usd": 0,
+     "rain_eal_high_class2_3ft_usd": 0,
+     "rain_eal_high_usd": 0,
+     "rain_eal_low_atlas14_usd": 0,
+     "rain_eal_low_usd": 0,
+     "rain_extreme_2080_high_usd": 0,
+     "rain_extreme_2080_low_usd": 0,
+     "rain_limited_current_high_usd": 0,
+     "rain_limited_current_low_usd": 0,
+     "rain_moderate_2050_high_usd": 0,
+     "rain_moderate_2050_low_usd": 0,
+     "rain_moderate_current_high_usd": 0,
+     "rain_moderate_current_low_usd": 0
+    },
+    "kind": "invariant",
+    "n_examined": 227764,
+    "n_flagged": 0,
+    "pairs": 30
+   },
+   "eal_recomputation": {
+    "flagged_by_column": {
+     "rain_eal_ratio_high": 0,
+     "rain_eal_ratio_high_atlas14": 0,
+     "rain_eal_ratio_low": 0,
+     "rain_eal_ratio_low_atlas14": 0
+    },
+    "flagged_without_carry_by_column": {
+     "rain_eal_ratio_high": 490,
+     "rain_eal_ratio_high_atlas14": 490,
+     "rain_eal_ratio_low": 434,
+     "rain_eal_ratio_low_atlas14": 434
+    },
+    "kind": "invariant",
+    "largest_abs_difference": {
+     "rain_eal_ratio_high": 2.7755575615628914e-17,
+     "rain_eal_ratio_high_atlas14": 1.5612511283791264e-17,
+     "rain_eal_ratio_low": 2.7755575615628914e-17,
+     "rain_eal_ratio_low_atlas14": 2.7755575615628914e-17
+    },
+    "n_examined": 246544,
+    "n_flagged": 0
+   },
+   "figure_without_reason": {
+    "flagged_by_column": {
+     "coast_eal_ratio": 0,
+     "coast_eal_ratio_high": 0,
+     "coast_ratio_10": 0,
+     "coast_ratio_100": 0,
+     "coast_ratio_500": 0,
+     "detailed_eal_usd": 0,
+     "rain_eal_ratio_high": 0,
+     "rain_eal_ratio_high_atlas14": 0,
+     "rain_eal_ratio_high_class2_3ft": 0,
+     "rain_eal_ratio_low": 0,
+     "rain_eal_ratio_low_atlas14": 0,
+     "rain_extreme_2080_ratio_high": 0,
+     "rain_extreme_2080_ratio_low": 0,
+     "rain_limited_current_ratio_high": 0,
+     "rain_limited_current_ratio_low": 0,
+     "rain_moderate_2050_ratio_high": 0,
+     "rain_moderate_2050_ratio_low": 0,
+     "rain_moderate_current_ratio_high": 0,
+     "rain_moderate_current_ratio_low": 0,
+     "value_usd": 0
+    },
+    "kind": "invariant",
+    "n_examined": 23361,
+    "n_flagged": 0
+   },
+   "high_at_least_low": {
+    "flagged_by_pair": {
+     "coast_eal_high_usd < coast_eal_usd": 0,
+     "coast_eal_ratio_high < coast_eal_ratio": 0,
+     "measure_dfp3ft_avoided_eal_high_usd < measure_dfp3ft_avoided_eal_usd": 183,
+     "measure_dfp3ft_avoided_eal_ratio_high < measure_dfp3ft_avoided_eal_ratio_low": 231,
+     "measure_dfp3ft_break_even_high_usd < measure_dfp3ft_break_even_usd": 183,
+     "measure_fill_avoided_eal_high_usd < measure_fill_avoided_eal_usd": 5464,
+     "measure_fill_avoided_eal_ratio_high < measure_fill_avoided_eal_ratio_low": 5563,
+     "measure_fill_break_even_high_usd < measure_fill_break_even_usd": 5464,
+     "rain_eal_high_atlas14_usd < rain_eal_low_atlas14_usd": 0,
+     "rain_eal_high_usd < rain_eal_low_usd": 0,
+     "rain_eal_ratio_high < rain_eal_ratio_low": 0,
+     "rain_eal_ratio_high_atlas14 < rain_eal_ratio_low_atlas14": 0,
+     "rain_extreme_2080_high_usd < rain_extreme_2080_low_usd": 0,
+     "rain_extreme_2080_ratio_high < rain_extreme_2080_ratio_low": 0,
+     "rain_limited_current_high_usd < rain_limited_current_low_usd": 0,
+     "rain_limited_current_ratio_high < rain_limited_current_ratio_low": 0,
+     "rain_moderate_2050_high_usd < rain_moderate_2050_low_usd": 0,
+     "rain_moderate_2050_ratio_high < rain_moderate_2050_ratio_low": 0,
+     "rain_moderate_current_high_usd < rain_moderate_current_low_usd": 0,
+     "rain_moderate_current_ratio_high < rain_moderate_current_ratio_low": 0
+    },
+    "kind": "invariant",
+    "n_examined": 249661,
+    "n_flagged": 5794,
+    "pairs": 20
+   },
+   "lone_wet": {
+    "kind": "screen",
+    "n_examined": 177090,
+    "n_flagged": 465,
+    "wet_without_any_building_within_r": 2258
+   },
+   "negative_amounts": {
+    "columns": 39,
+    "flagged_by_column": {
+     "measure_dfp3ft_avoided_coast_eal_ratio": {
+      "min": -3.3881317890172014e-21,
+      "n": 20
+     },
+     "measure_dfp3ft_avoided_coast_eal_usd": {
+      "min": -5.828241127863027e-13,
+      "n": 15
+     },
+     "measure_dfp3ft_avoided_eal_high_usd": {
+      "min": -1.5154594806792888e-12,
+      "n": 180
+     },
+     "measure_dfp3ft_avoided_eal_ratio_high": {
+      "min": -8.673617379884035e-19,
+      "n": 227
+     },
+     "measure_dfp3ft_avoided_eal_ratio_low": {
+      "min": -1.3010426069826053e-18,
+      "n": 887
+     },
+     "measure_dfp3ft_avoided_eal_usd": {
+      "min": -9.157491326089936e-12,
+      "n": 703
+     },
+     "measure_dfp3ft_break_even_high_usd": {
+      "min": -1.6054799326818915e-11,
+      "n": 180
+     },
+     "measure_dfp3ft_break_even_usd": {
+      "min": -9.70145935617875e-11,
+      "n": 703
+     },
+     "measure_dfp3ft_coast_break_even_usd": {
+      "min": -6.174446953488411e-12,
+      "n": 15
+     }
+    },
+    "kind": "invariant",
+    "most_negative": -9.70145935617875e-11,
+    "n_examined": 237244,
+    "n_flagged": 1100
+   },
+   "nta_outliers_coast_eal_usd": {
+    "groups": 110,
+    "groups_mad_zero": 16,
+    "kind": "screen",
+    "n_examined": 80101,
+    "n_flagged": 11666,
+    "not_screened_mad_zero_off_median": 60
+   },
+   "nta_outliers_rain_eal_high_usd": {
+    "groups": 214,
+    "groups_mad_zero": 89,
+    "kind": "screen",
+    "n_examined": 227158,
+    "n_flagged": 13644,
+    "not_screened_mad_zero_off_median": 31744
+   },
+   "rain_loss_without_rain": {
+    "dry_in_every_used_storm": 71890,
+    "kind": "invariant",
+    "n_examined": 249900,
+    "n_flagged": 0
+   },
+   "ratio_bounds": {
+    "columns": 24,
+    "flagged_by_column": {
+     "measure_dfp3ft_avoided_coast_eal_ratio": {
+      "max": 0.11498793525998668,
+      "min": -3.3881317890172014e-21,
+      "n": 20
+     },
+     "measure_dfp3ft_avoided_eal_ratio_high": {
+      "max": 0.0544600000000001,
+      "min": -8.673617379884035e-19,
+      "n": 227
+     },
+     "measure_dfp3ft_avoided_eal_ratio_low": {
+      "max": 0.03572800000000018,
+      "min": -1.3010426069826053e-18,
+      "n": 887
+     }
+    },
+    "kind": "invariant",
+    "n_examined": 249661,
+    "n_flagged": 1100
+   },
+   "ratio_order": {
+    "high_where_class_does_not_fall": 0,
+    "high_where_class_falls": 490,
+    "kind": "invariant",
+    "low_where_class_does_not_fall": 0,
+    "low_where_class_falls": 434,
+    "n_examined": 246544,
+    "n_flagged": 490
+   },
+   "top_rain_cost": {
+    "cut_usd": 227309.51371821426,
+    "kind": "screen",
+    "n_examined": 227184,
+    "n_flagged": 228
+   },
+   "value_per_sqft": {
+    "bounds_usd_per_sqft": {
+     "AGR1": [
+      138.03102064896757,
+      144.617679139883
+     ],
+     "COM1": [
+      136.13585789406184,
+      142.63208171462148
+     ],
+     "COM10": [
+      95.6547738873926,
+      100.21929370083572
+     ],
+     "COM2": [
+      138.03102064896757,
+      144.617679139883
+     ],
+     "COM3": [
+      165.6535272540721,
+      173.55829537581886
+     ],
+     "COM4": [
+      208.2946892394511,
+      218.23423744420376
+     ],
+     "COM5": [
+      309.6247623444915,
+      324.3996481658496
+     ],
+     "COM6": [
+      400.1850126971912,
+      419.2813143794231
+     ],
+     "COM7": [
+      284.6615970244966,
+      298.24527347826466
+     ],
+     "COM8": [
+      264.3853933564192,
+      277.001516078961
+     ],
+     "COM9": [
+      217.36294113120434,
+      227.73521437153056
+     ],
+     "EDU1": [
+      242.22421598050533,
+      253.78283650937024
+     ],
+     "EDU2": [
+      200.82611773759137,
+      210.40927554787731
+     ],
+     "GOV1": [
+      177.646035654739,
+      186.12307048083414
+     ],
+     "GOV2": [
+      289.8376329357445,
+      303.6683030053231
+     ],
+     "IND1": [
+      165.72485058355778,
+      173.63302216064054
+     ],
+     "IND2": [
+      138.03102064896757,
+      144.617679139883
+     ],
+     "IND3": [
+      234.78621161985382,
+      245.9899003779674
+     ],
+     "IND4": [
+      234.78621161985382,
+      245.9899003779674
+     ],
+     "IND5": [
+      234.78621161985382,
+      245.9899003779674
+     ],
+     "IND6": [
+      138.03102064896757,
+      144.617679139883
+     ],
+     "REL1": [
+      226.29873541105553,
+      237.09741298418848
+     ],
+     "RES1": [
+      113.59768577658073,
+      292.8649449711043
+     ],
+     "RES3A": [
+      137.11400641272283,
+      143.6569061921758
+     ],
+     "RES3B": [
+      120.53642683083237,
+      126.28826634862449
+     ],
+     "RES3C": [
+      254.91976862895987,
+      267.08420420762775
+     ],
+     "RES3D": [
+      237.08893625753495,
+      248.4025080022099
+     ],
+     "RES3E": [
+      221.1532666410158,
+      231.70640922205365
+     ],
+     "RES3F": [
+      202.58882288059513,
+      212.25609465847006
+     ],
+     "RES4": [
+      208.4475249454919,
+      218.39436626882164
+     ],
+     "RES5": [
+      229.37582762601002,
+      240.32133998649488
+     ],
+     "RES6": [
+      266.3926356290881,
+      279.10454130894226
+     ]
+    },
+    "distribution_by_occupancy": {
+     "COM1": {
+      "max": 140.97866227840137,
+      "median": 140.97866227840134,
+      "min": 140.97866227840132,
+      "n": 4674
+     },
+     "COM10": {
+      "max": 99.05753173187874,
+      "median": 99.05753173187873,
+      "min": 99.05753173187871,
+      "n": 338
+     },
+     "COM3": {
+      "max": 171.5463731249345,
+      "median": 171.54637312493443,
+      "min": 171.5463731249344,
+      "n": 772
+     },
+     "COM4": {
+      "max": 215.70442279450336,
+      "median": 215.7044227945033,
+      "min": 215.70442279450324,
+      "n": 1581
+     },
+     "COM5": {
+      "max": 320.63914297702723,
+      "median": 320.6391429770271,
+      "min": 320.63914297702706,
+      "n": 108
+     },
+     "COM6": {
+      "max": 414.4209220602119,
+      "median": 414.42092206021186,
+      "min": 414.4209220602118,
+      "n": 14
+     },
+     "COM7": {
+      "max": 294.7879549984265,
+      "median": 294.7879549984265,
+      "min": 294.7879549984264,
+      "n": 113
+     },
+     "COM8": {
+      "max": 273.79045945662443,
+      "median": 273.7904594566244,
+      "min": 273.7904594566243,
+      "n": 540
+     },
+     "COM9": {
+      "max": 225.09526250917867,
+      "median": 225.09526250917864,
+      "min": 225.0952625091786,
+      "n": 28
+     },
+     "EDU1": {
+      "max": 250.84093543480543,
+      "median": 250.8409354348054,
+      "min": 250.84093543480532,
+      "n": 575
+     },
+     "EDU2": {
+      "max": 207.9701694115179,
+      "median": 207.97016941151787,
+      "min": 207.97016941151782,
+      "n": 57
+     },
+     "GOV1": {
+      "max": 183.96549485996016,
+      "median": 183.96549485996013,
+      "min": 183.96549485996007,
+      "n": 72
+     },
+     "GOV2": {
+      "max": 300.14811968949965,
+      "median": 300.1481196894996,
+      "min": 300.14811968949954,
+      "n": 79
+     },
+     "IND1": {
+      "max": 171.62023366201618,
+      "median": 171.62023366201615,
+      "min": 171.62023366201612,
+      "n": 277
+     },
+     "IND2": {
+      "max": 142.94124226371554,
+      "median": 142.9412422637155,
+      "min": 142.94124226371548,
+      "n": 2237
+     },
+     "REL1": {
+      "max": 234.34893265498795,
+      "median": 234.34893265498792,
+      "min": 234.34893265498786,
+      "n": 1133
+     },
+     "RES1": {
+      "max": 151.65678563935805,
+      "median": 148.7551216825763,
+      "min": 135.27029791251437,
+      "n": 89307
+     },
+     "RES3A": {
+      "max": 141.9916067869506,
+      "median": 141.99160678695057,
+      "min": 141.99160678695054,
+      "n": 81718
+     },
+     "RES3B": {
+      "max": 124.8243076681003,
+      "median": 124.82430766810027,
+      "min": 124.82430766810025,
+      "n": 27397
+     },
+     "RES3C": {
+      "max": 263.9881110353509,
+      "median": 263.98811103535087,
+      "min": 263.9881110353508,
+      "n": 8835
+     },
+     "RES3D": {
+      "max": 245.52297676492188,
+      "median": 245.52297676492182,
+      "min": 245.52297676492176,
+      "n": 2711
+     },
+     "RES3E": {
+      "max": 229.02042247980702,
+      "median": 229.02042247980697,
+      "min": 229.02042247980694,
+      "n": 2867
+     },
+     "RES3F": {
+      "max": 209.79557982796607,
+      "median": 209.795579827966,
+      "min": 209.79557982796595,
+      "n": 1969
+     },
+     "RES4": {
+      "max": 215.8626953739642,
+      "median": 215.86269537396413,
+      "min": 215.86269537396407,
+      "n": 188
+     },
+     "RES5": {
+      "max": 237.53548725479914,
+      "median": 237.5354872547991,
+      "min": 237.53548725479908,
+      "n": 11
+     },
+     "RES6": {
+      "max": 275.8691060002098,
+      "median": 275.8691060002098,
+      "min": 275.8691060002097,
+      "n": 220
+     }
+    },
+    "kind": "invariant",
+    "n_examined": 227821,
+    "n_flagged": 0
+   },
+   "value_without_occupancy": {
+    "kind": "invariant",
+    "n_examined": 2280,
+    "n_flagged": 0,
+    "occupancy_group_spelled": {
+     "empty": 2280,
+     "unknown": 0
+    }
+   }
+  },
+  "checker_commit": "978c5e6ca37732778b366ee59f9cf3137dd59683-dirty",
+  "release": "flood-nyc-v0.1",
+  "release_built_at": "2026-12-10T20:43:21Z",
+  "release_commit": "092007bd6e103dcfd63e34cb05b1066db985d3eb",
+  "release_versions": {
+   "crc-framework": "1.2.0",
+   "crc-sdk": "1.2.0",
+   "pinned": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  "rows": 249900
+ },
+ "parameters": [
+  {
+   "name": "high_low_rtol",
+   "source": "brief of stage B2a",
+   "tag": "P",
+   "value": 1e-09
+  },
+  {
+   "name": "eal_atol",
+   "source": "brief of stage B2a",
+   "tag": "P",
+   "value": 1e-09
+  },
+  {
+   "name": "usd_rtol",
+   "source": "brief of stage B2a",
+   "tag": "P",
+   "value": 1e-06
+  },
+  {
+   "name": "value_bound_rtol",
+   "source": "brief of stage B2a",
+   "tag": "P",
+   "value": 1e-06
+  },
+  {
+   "name": "top_share",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 0.001
+  },
+  {
+   "name": "robust_z_limit",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 4.0
+  },
+  {
+   "name": "mad_scale",
+   "source": "normal-consistency constant of the MAD",
+   "tag": "S",
+   "value": 1.4826
+  },
+  {
+   "name": "lone_wet_radius_m",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 50.0
+  },
+  {
+   "name": "coast_over_rain",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 10.0
+  },
+  {
+   "name": "hazus_table_6_2_usd_per_sqft_2022",
+   "source": "Hazus 7.0 Inventory Technical Manual (FEMA, June 2025), Tables 6-2 and 6-3, pp. 6-2, 6-3",
+   "tag": "S",
+   "value": {
+    "AGR1": 135.47,
+    "COM1": 133.61,
+    "COM10": 93.88,
+    "COM2": 135.47,
+    "COM3": 162.58,
+    "COM4": 204.43,
+    "COM5": 303.88,
+    "COM6": 392.76,
+    "COM7": 279.38,
+    "COM8": 259.48,
+    "COM9": 213.33,
+    "EDU1": 237.73,
+    "EDU2": 197.1,
+    "GOV1": 174.35,
+    "GOV2": 284.46,
+    "IND1": 162.65,
+    "IND2": 135.47,
+    "IND3": 230.43,
+    "IND4": 230.43,
+    "IND5": 230.43,
+    "IND6": 135.47,
+    "REL1": 222.1,
+    "RES3A": 134.57,
+    "RES3B": 118.3,
+    "RES3C": 250.19,
+    "RES3D": 232.69,
+    "RES3E": 217.05,
+    "RES3F": 198.83,
+    "RES4": 204.58,
+    "RES5": 225.12,
+    "RES6": 261.45
+   }
+  },
+  {
+   "name": "hazus_table_6_3_range_2022",
+   "source": "Hazus 7.0 Inventory Technical Manual (FEMA, June 2025), Tables 6-2 and 6-3, p. 6-4",
+   "tag": "S",
+   "value": [
+    111.49,
+    274.34
+   ]
+  },
+  {
+   "name": "cwccis_19_2022",
+   "source": "USACE CWCCIS tables 31 March 2026, Table 1, feature code 19, pages 22 and 24",
+   "tag": "S",
+   "value": {
+    "1Q23": 1140.31,
+    "2Q22": 1162.67,
+    "3Q22": 1169.55,
+    "4Q22": 1143.96
+   }
+  },
+  {
+   "name": "cwccis_19_2026_projected",
+   "source": "USACE CWCCIS tables 31 March 2026, Table 1, feature code 19, pages 22 and 24",
+   "tag": "S",
+   "value": {
+    "1Q27": 1217.31,
+    "2Q26": 1191.66,
+    "3Q26": 1199.35,
+    "4Q26": 1207.05
+   }
+  },
+  {
+   "name": "aep_baseline_anchor",
+   "source": "meta.json: zero-damage anchor at the 2-year storm (requirements section 6; agreed, D-20)",
+   "tag": "P",
+   "value": 0.5
+  },
+  {
+   "name": "aep_baseline_limited-current",
+   "source": "meta.json: DEP's 5-year storm: https://www.nyc.gov/assets/dep/downloads/pdf/whats-new/testimony/flooding-stormwater-infrastructure-testimony-042624.pdf",
+   "tag": "S",
+   "value": 0.2
+  },
+  {
+   "name": "aep_baseline_moderate-current",
+   "source": "meta.json: 10-year storm, 2021 Plan and NPCC4: https://www.bers.nyc.gov/assets/orr/pdf/publications/stormwater-resiliency-plan.pdf",
+   "tag": "S",
+   "value": 0.1
+  },
+  {
+   "name": "aep_baseline_extreme-2080",
+   "source": "meta.json: D-14: conservative; the Extreme map includes 2080s sea level and the City's composite method (agreed placeholder, D-20)",
+   "tag": "P",
+   "value": 0.01
+  },
+  {
+   "name": "aep_atlas14_anchor",
+   "source": "meta.json: zero-damage anchor at the 2-year storm (requirements section 6; agreed, D-20)",
+   "tag": "P",
+   "value": 0.5
+  },
+  {
+   "name": "aep_atlas14_limited-current",
+   "source": "meta.json: about 7-year, interpolated: https://climateassessment.nyc/wp-content/uploads/2024/05/NPCC4_FloodingInterimR3.pdf",
+   "tag": "S",
+   "value": 0.14
+  },
+  {
+   "name": "aep_atlas14_moderate-current",
+   "source": "meta.json: about 18-year, interpolated: https://climateassessment.nyc/wp-content/uploads/2024/05/NPCC4_FloodingInterimR3.pdf",
+   "tag": "S",
+   "value": 0.055
+  },
+  {
+   "name": "aep_atlas14_extreme-2080",
+   "source": "meta.json: D-14: conservative; the Extreme map includes 2080s sea level and the City's composite method (agreed placeholder, D-20)",
+   "tag": "P",
+   "value": 0.01
+  }
+ ],
+ "passed": false,
+ "schema": "flood_lab/0.1",
+ "software": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
+  "python": "3.12.11"
+ },
+ "stage": "B2a",
+ "tables": {
+  "examples": {
+   "coast_far_above_rain": [
+    {
+     "bin": "1001228",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 27175424.790056568,
+      "coast_zone": "AE",
+      "nta2020": "MN0102",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1083346",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 15366740.537478417,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "4541713",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 14629197.380514594,
+      "coast_zone": "AE",
+      "nta2020": "QN0201",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "3426734",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 6576438.607307851,
+      "coast_zone": "AE",
+      "nta2020": "BK1302",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1000874",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 6404253.159135595,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1001064",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 6004682.872173121,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "3336460",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 5952875.686735448,
+      "coast_zone": "AE",
+      "nta2020": "BK0601",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1001417",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 5676012.311621541,
+      "coast_zone": "AE",
+      "nta2020": "MN0102",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "4536844",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 5320603.330878783,
+      "coast_zone": "AE",
+      "nta2020": "QN8191",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1001134",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 4088922.694971949,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "4541408",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 3883173.7148223408,
+      "coast_zone": "AE",
+      "nta2020": "QN0201",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1000871",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 3817751.477314772,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "2117335",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 3788821.3126850333,
+      "coast_zone": "AE",
+      "nta2020": "BX1161",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "3246946",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 3744058.431144116,
+      "coast_zone": "AE",
+      "nta2020": "BK1503",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1001135",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 3322592.1701753614,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1000867",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 2879097.478659305,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "4540156",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 2831558.8513118452,
+      "coast_zone": "AE",
+      "nta2020": "QN0201",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1001163",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 2662921.0076399604,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "3008873",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 2631986.2916310267,
+      "coast_zone": "AE",
+      "nta2020": "BK0601",
+      "rain_eal_high_usd": 0.0
+     }
+    },
+    {
+     "bin": "1000007",
+     "reason": "storm-tide cost with rain cost 0",
+     "values": {
+      "coast_eal_usd": 2572460.445708659,
+      "coast_zone": "AE",
+      "nta2020": "MN0101",
+      "rain_eal_high_usd": 0.0
+     }
+    }
+   ],
+   "coast_loss_without_damage": [
+    {
+     "bin": "3193092",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0005757239055375727,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "4005752",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0004958817207727813,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "5068616",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0004129231792706603,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3236136",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0004090195745736627,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3219159",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.00040755957570128454,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3200500",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.00040729869914125515,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3200499",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0004020074988707154,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3244196",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003992828337119609,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "5068537",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003945213904667284,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "5053186",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003897590437710379,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "5050863",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003897163067664332,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "1086300",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003891609249181846,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "1007335",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.00038880720211775864,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "5068614",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003866821122780011,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3348869",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.00038625611222265605,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3003580",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.000385651111236407,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "4590413",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003792724428371764,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3200498",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003722767294932004,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3393884",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.00037092139467923935,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    },
+    {
+     "bin": "3244135",
+     "reason": "per-year storm-tide loss with no damage at 10, 100 or 500 years",
+     "values": {
+      "coast_eal_ratio": 0.0003682247771651245,
+      "coast_ratio_10": 0.0,
+      "coast_ratio_100": 0.0,
+      "coast_ratio_500": 0.0
+     }
+    }
+   ],
+   "high_at_least_low": [
+    {
+     "bin": "3251923",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 4231762.186751155
+     }
+    },
+    {
+     "bin": "3205436",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 2972413.71814653
+     }
+    },
+    {
+     "bin": "3115913",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 2254339.106240314
+     }
+    },
+    {
+     "bin": "2057317",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1968077.239786036
+     }
+    },
+    {
+     "bin": "3183162",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1945023.8101202557
+     }
+    },
+    {
+     "bin": "4036262",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1693782.0223190947
+     }
+    },
+    {
+     "bin": "3039983",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1620862.4363001606
+     }
+    },
+    {
+     "bin": "1036877",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1480129.7192349676
+     }
+    },
+    {
+     "bin": "4208960",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1327213.2283109687
+     }
+    },
+    {
+     "bin": "3061713",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1277881.7922425547
+     }
+    },
+    {
+     "bin": "3346536",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1224563.1648827798
+     }
+    },
+    {
+     "bin": "3138097",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1145343.9670659686
+     }
+    },
+    {
+     "bin": "3418435",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1063431.6135094713
+     }
+    },
+    {
+     "bin": "1002736",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1024153.7687775576
+     }
+    },
+    {
+     "bin": "5049417",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 1012089.1974478435
+     }
+    },
+    {
+     "bin": "3137473",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 999512.5201463635
+     }
+    },
+    {
+     "bin": "1038920",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 984081.692481507
+     }
+    },
+    {
+     "bin": "3137768",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 964357.9253840621
+     }
+    },
+    {
+     "bin": "1059810",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 852875.848205699
+     }
+    },
+    {
+     "bin": "3217329",
+     "reason": "measure_fill_break_even_high_usd below measure_fill_break_even_usd",
+     "values": {
+      "measure_fill_break_even_high_usd": 0.0,
+      "measure_fill_break_even_usd": 850904.9614547737
+     }
+    }
+   ],
+   "lone_wet": [
+    {
+     "bin": "4303390",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 39.0,
+      "lat": 40.5896686,
+      "lon": -73.8130334,
+      "nta2020": "QN1402",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.008939999999999998
+     }
+    },
+    {
+     "bin": "4301702",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 36.0,
+      "lat": 40.5938815,
+      "lon": -73.759684,
+      "nta2020": "QN1401",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.04
+     }
+    },
+    {
+     "bin": "3249072",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 30.0,
+      "lat": 40.5879816,
+      "lon": -73.92616517,
+      "nta2020": "BK1503",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.04
+     }
+    },
+    {
+     "bin": "5170185",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 29.0,
+      "lat": 40.56029468,
+      "lon": -74.10522306,
+      "nta2020": "SI0301",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.12107999999999998
+     }
+    },
+    {
+     "bin": "3249099",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 26.0,
+      "lat": 40.58850076,
+      "lon": -73.92673357,
+      "nta2020": "BK1503",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.12780000000000002
+     }
+    },
+    {
+     "bin": "3343395",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 25.0,
+      "lat": 40.57639674,
+      "lon": -73.9889138,
+      "nta2020": "BK1302",
+      "rain_extreme_2080_class": 2,
+      "rain_extreme_2080_ratio_high": 0.0
+     }
+    },
+    {
+     "bin": "4301653",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 25.0,
+      "lat": 40.5946596,
+      "lon": -73.7577008,
+      "nta2020": "QN1401",
+      "rain_extreme_2080_class": 2,
+      "rain_extreme_2080_ratio_high": 0.23123000000000005
+     }
+    },
+    {
+     "bin": "3245561",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 23.0,
+      "lat": 40.58096267,
+      "lon": -73.95427075,
+      "nta2020": "BK1303",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": null
+     }
+    },
+    {
+     "bin": "3254039",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 23.0,
+      "lat": 40.59146486,
+      "lon": -73.96312775,
+      "nta2020": "BK1501",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.0
+     }
+    },
+    {
+     "bin": "4530710",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 23.0,
+      "lat": 40.5896232,
+      "lon": -73.8039207,
+      "nta2020": "QN1402",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.026849999999999985
+     }
+    },
+    {
+     "bin": "2095501",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 22.0,
+      "lat": 40.82364678,
+      "lon": -73.81225378,
+      "nta2020": "BX1002",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.0
+     }
+    },
+    {
+     "bin": "3246665",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 22.0,
+      "lat": 40.58003754,
+      "lon": -73.94085361,
+      "nta2020": "BK1503",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.04
+     }
+    },
+    {
+     "bin": "3243862",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 21.0,
+      "lat": 40.60924757,
+      "lon": -73.91104421,
+      "nta2020": "BK1802",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.06329000000000004
+     }
+    },
+    {
+     "bin": "3319830",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 20.0,
+      "lat": 40.57944283,
+      "lon": -73.9828506,
+      "nta2020": "BK1302",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.0246
+     }
+    },
+    {
+     "bin": "4290777",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 20.0,
+      "lat": 40.65205478,
+      "lon": -73.7314042,
+      "nta2020": "QN1307",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.07340000000000002
+     }
+    },
+    {
+     "bin": "4533909",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 20.0,
+      "lat": 40.5940684,
+      "lon": -73.7761207,
+      "nta2020": "QN1402",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.056119999999999975
+     }
+    },
+    {
+     "bin": "5119517",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 20.0,
+      "lat": 40.55906812,
+      "lon": -74.12122047,
+      "nta2020": "SI0301",
+      "rain_extreme_2080_class": 2,
+      "rain_extreme_2080_ratio_high": 0.13060000000000002
+     }
+    },
+    {
+     "bin": "3236664",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 19.0,
+      "lat": 40.62205617,
+      "lon": -73.91025986,
+      "nta2020": "BK1802",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.12552000000000002
+     }
+    },
+    {
+     "bin": "5134762",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 19.0,
+      "lat": 40.5131124,
+      "lon": -74.1955528,
+      "nta2020": "SI0304",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.04
+     }
+    },
+    {
+     "bin": "2081042",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 18.0,
+      "lat": 40.81579806,
+      "lon": -73.81796532,
+      "nta2020": "BX1002",
+      "rain_extreme_2080_class": 1,
+      "rain_extreme_2080_ratio_high": 0.20643999999999998
+     }
+    }
+   ],
+   "negative_amounts": [
+    {
+     "bin": "4620242",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -9.70145935617875e-11
+     }
+    },
+    {
+     "bin": "1014419",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -5.5138325317668154e-11
+     }
+    },
+    {
+     "bin": "1014430",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -4.190847694647252e-11
+     }
+    },
+    {
+     "bin": "1017000",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -3.5613409951166744e-11
+     }
+    },
+    {
+     "bin": "1036049",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -2.256095720216251e-11
+     }
+    },
+    {
+     "bin": "4005252",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -2.1396488732470394e-11
+     }
+    },
+    {
+     "bin": "2045398",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -1.9769205985887886e-11
+     }
+    },
+    {
+     "bin": "1010287",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -1.8155797757242132e-11
+     }
+    },
+    {
+     "bin": "3426997",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -1.6549653675128253e-11
+     }
+    },
+    {
+     "bin": "5155659",
+     "reason": "measure_dfp3ft_break_even_high_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_high_usd": -1.6054799326818915e-11
+     }
+    },
+    {
+     "bin": "5086714",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -1.3914159416576396e-11
+     }
+    },
+    {
+     "bin": "1003025",
+     "reason": "measure_dfp3ft_break_even_high_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_high_usd": -1.2899585292451033e-11
+     }
+    },
+    {
+     "bin": "4009599",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -1.2246244153179096e-11
+     }
+    },
+    {
+     "bin": "1015154",
+     "reason": "measure_dfp3ft_break_even_high_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_high_usd": -1.0361539547019968e-11
+     }
+    },
+    {
+     "bin": "1046285",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -9.910369954826492e-12
+     }
+    },
+    {
+     "bin": "1026915",
+     "reason": "measure_dfp3ft_break_even_high_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_high_usd": -9.910369954826492e-12
+     }
+    },
+    {
+     "bin": "1036060",
+     "reason": "measure_dfp3ft_break_even_high_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_high_usd": -9.841740642889318e-12
+     }
+    },
+    {
+     "bin": "3086074",
+     "reason": "measure_dfp3ft_break_even_high_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_high_usd": -9.39886824046282e-12
+     }
+    },
+    {
+     "bin": "4620242",
+     "reason": "measure_dfp3ft_avoided_eal_usd below 0",
+     "values": {
+      "measure_dfp3ft_avoided_eal_usd": -9.157491326089936e-12
+     }
+    },
+    {
+     "bin": "5000104",
+     "reason": "measure_dfp3ft_break_even_usd below 0",
+     "values": {
+      "measure_dfp3ft_break_even_usd": -8.67157371047318e-12
+     }
+    }
+   ],
+   "nta_outliers_coast_eal_usd": [
+    {
+     "bin": "4541713",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 20478.01507971427,
+      "coast_eal_usd": 14629197.380514594,
+      "nta2020": "QN0201",
+      "occupancy": "RES3F",
+      "value_usd": 241382402.3268646
+     }
+    },
+    {
+     "bin": "1001228",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 12321.718598518788,
+      "coast_eal_usd": 27175424.790056568,
+      "nta2020": "MN0102",
+      "occupancy": "RES3F",
+      "value_usd": 195648224.69784695
+     }
+    },
+    {
+     "bin": "3336460",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 7424.087537887196,
+      "coast_eal_usd": 5952875.686735448,
+      "nta2020": "BK0601",
+      "occupancy": "RES3F",
+      "value_usd": 36126589.05079592
+     }
+    },
+    {
+     "bin": "3246946",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 6762.263204175838,
+      "coast_eal_usd": 3744058.431144116,
+      "nta2020": "BK1503",
+      "occupancy": "RES3F",
+      "value_usd": 40789505.60805229
+     }
+    },
+    {
+     "bin": "3426734",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 6302.322126846654,
+      "coast_eal_usd": 6576438.607307851,
+      "nta2020": "BK1302",
+      "occupancy": "RES3F",
+      "value_usd": 94751446.28676309
+     }
+    },
+    {
+     "bin": "4541408",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 5435.12849701388,
+      "coast_eal_usd": 3883173.7148223408,
+      "nta2020": "QN0201",
+      "occupancy": "RES3F",
+      "value_usd": 47898219.0349431
+     }
+    },
+    {
+     "bin": "1085945",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4999.2138512244455,
+      "coast_eal_usd": 884174.6134049719,
+      "nta2020": "MN0301",
+      "occupancy": "RES3F",
+      "value_usd": 54546850.75527116
+     }
+    },
+    {
+     "bin": "3203889",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4884.692069959886,
+      "coast_eal_usd": 486339.6177851425,
+      "nta2020": "BK1501",
+      "occupancy": "RES3F",
+      "value_usd": 25753036.810622312
+     }
+    },
+    {
+     "bin": "3203888",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4310.971960706299,
+      "coast_eal_usd": 429226.37844902335,
+      "nta2020": "BK1501",
+      "occupancy": "RES3F",
+      "value_usd": 24303139.55843124
+     }
+    },
+    {
+     "bin": "4540156",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3963.019034704106,
+      "coast_eal_usd": 2831558.8513118452,
+      "nta2020": "QN0201",
+      "occupancy": "RES3F",
+      "value_usd": 41897436.06512378
+     }
+    },
+    {
+     "bin": "1003205",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3698.972600316076,
+      "coast_eal_usd": 654241.4175570551,
+      "nta2020": "MN0301",
+      "occupancy": "IND2",
+      "value_usd": 39273392.194440365
+     }
+    },
+    {
+     "bin": "4006620",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3630.232881868718,
+      "coast_eal_usd": 48275.892319789506,
+      "nta2020": "QN0103",
+      "occupancy": "RES3F",
+      "value_usd": 42546543.58911151
+     }
+    },
+    {
+     "bin": "3246945",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3363.197572162594,
+      "coast_eal_usd": 1862300.5065232436,
+      "nta2020": "BK1503",
+      "occupancy": "RES3F",
+      "value_usd": 40789505.60805229
+     }
+    },
+    {
+     "bin": "3008873",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3282.066304368575,
+      "coast_eal_usd": 2631986.2916310267,
+      "nta2020": "BK0601",
+      "occupancy": "RES3E",
+      "value_usd": 24913757.639043324
+     }
+    },
+    {
+     "bin": "4097876",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3242.6174189993217,
+      "coast_eal_usd": 1198113.5598215323,
+      "nta2020": "QN0701",
+      "occupancy": "RES3F",
+      "value_usd": 34894669.4060461
+     }
+    },
+    {
+     "bin": "3205035",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3080.046895445409,
+      "coast_eal_usd": 1705545.360416006,
+      "nta2020": "BK1503",
+      "occupancy": "RES3F",
+      "value_usd": 32081940.06729256
+     }
+    },
+    {
+     "bin": "5027380",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 3043.981416344798,
+      "coast_eal_usd": 496033.53267707204,
+      "nta2020": "SI0107",
+      "occupancy": "IND2",
+      "value_usd": 20222755.190501414
+     }
+    },
+    {
+     "bin": "4594739",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 2980.5026919311135,
+      "coast_eal_usd": 2129689.3122893246,
+      "nta2020": "QN0201",
+      "occupancy": "RES3F",
+      "value_usd": 36293166.741179325
+     }
+    },
+    {
+     "bin": "2128970",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 2688.4069730740125,
+      "coast_eal_usd": 50685.75191168156,
+      "nta2020": "BX0901",
+      "occupancy": "RES3F",
+      "value_usd": 50232614.45168887
+     }
+    },
+    {
+     "bin": "1001417",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 2573.049946805719,
+      "coast_eal_usd": 5676012.311621541,
+      "nta2020": "MN0102",
+      "occupancy": "COM4",
+      "value_usd": 57096960.71370502
+     }
+    }
+   ],
+   "nta_outliers_rain_eal_high_usd": [
+    {
+     "bin": "3084436",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 82187.88407075158,
+      "nta2020": "BK0502",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 357197.7488671812,
+      "value_usd": 33897930.606283434
+     }
+    },
+    {
+     "bin": "3331716",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 56381.17494505371,
+      "nta2020": "BK0502",
+      "occupancy": "RES3C",
+      "rain_eal_high_usd": 245039.8212102499,
+      "value_usd": 2886709.9941715617
+     }
+    },
+    {
+     "bin": "3087808",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 18673.24257075219,
+      "nta2020": "BK0502",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 81158.26890810214,
+      "value_usd": 14093647.4616831
+     }
+    },
+    {
+     "bin": "3346645",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 16378.513000376572,
+      "nta2020": "BK0502",
+      "occupancy": "REL1",
+      "rain_eal_high_usd": 71185.1990411611,
+      "value_usd": 3280885.057169831
+     }
+    },
+    {
+     "bin": "3093132",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 14698.236153149322,
+      "nta2020": "BK0502",
+      "occupancy": "RES4",
+      "rain_eal_high_usd": 63882.587609497816,
+      "value_usd": 4449577.739743522
+     }
+    },
+    {
+     "bin": "3089672",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 13898.981524704443,
+      "nta2020": "BK0502",
+      "occupancy": "RES3A",
+      "rain_eal_high_usd": 60408.96598808296,
+      "value_usd": 1079136.2115808243
+     }
+    },
+    {
+     "bin": "3083265",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 13531.303507846775,
+      "nta2020": "BK0502",
+      "occupancy": "RES6",
+      "rain_eal_high_usd": 58811.00926237622,
+      "value_usd": 10915588.7862163
+     }
+    },
+    {
+     "bin": "3089999",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 11515.12128802863,
+      "nta2020": "BK0502",
+      "occupancy": "REL1",
+      "rain_eal_high_usd": 50048.527442159255,
+      "value_usd": 2166087.1845300533
+     }
+    },
+    {
+     "bin": "3089695",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 10967.400138764713,
+      "nta2020": "BK0502",
+      "occupancy": "RES3D",
+      "rain_eal_high_usd": 47668.08952052819,
+      "value_usd": 4272099.79570964
+     }
+    },
+    {
+     "bin": "3084398",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 8935.789088982361,
+      "nta2020": "BK0502",
+      "occupancy": "RES3B",
+      "rain_eal_high_usd": 38838.55282762181,
+      "value_usd": 561709.3845064512
+     }
+    },
+    {
+     "bin": "3397490",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 8764.686486791417,
+      "nta2020": "BK0502",
+      "occupancy": "RES3E",
+      "rain_eal_high_usd": 38094.927858433664,
+      "value_usd": 7471791.283403703
+     }
+    },
+    {
+     "bin": "3084259",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 7370.182168515641,
+      "nta2020": "BK0502",
+      "occupancy": "RES3D",
+      "rain_eal_high_usd": 32034.3056502844,
+      "value_usd": 3808552.415577467
+     }
+    },
+    {
+     "bin": "3088678",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 6281.92264795852,
+      "nta2020": "BK0502",
+      "occupancy": "RES3C",
+      "rain_eal_high_usd": 27304.646708336233,
+      "value_usd": 2349494.1882146224
+     }
+    },
+    {
+     "bin": "3089996",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 6060.794678081784,
+      "nta2020": "BK0502",
+      "occupancy": "RES3A",
+      "rain_eal_high_usd": 26343.607672806418,
+      "value_usd": 434494.31676806876
+     }
+    },
+    {
+     "bin": "3084175",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 5545.927773173647,
+      "nta2020": "BK0502",
+      "occupancy": "RES3E",
+      "rain_eal_high_usd": 24105.95680487254,
+      "value_usd": 3297894.0837092204
+     }
+    },
+    {
+     "bin": "3349325",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4990.761143873884,
+      "nta2020": "BK0502",
+      "occupancy": "RES3B",
+      "rain_eal_high_usd": 21693.160258700696,
+      "value_usd": 370728.19377425784
+     }
+    },
+    {
+     "bin": "4047257",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4733.430385122658,
+      "nta2020": "QN0401",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 396538.6853968991,
+      "value_usd": 33804361.77768016
+     }
+    },
+    {
+     "bin": "3090009",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4521.223772058523,
+      "nta2020": "BK0502",
+      "occupancy": "RES3B",
+      "rain_eal_high_usd": 19652.515001539537,
+      "value_usd": 298829.3925574321
+     }
+    },
+    {
+     "bin": "3089995",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4311.481944594167,
+      "nta2020": "BK0502",
+      "occupancy": "RES3A",
+      "rain_eal_high_usd": 18740.96101002518,
+      "value_usd": 318061.1992027693
+     }
+    },
+    {
+     "bin": "3426592",
+     "reason": "|z| above 4 in its NTA",
+     "values": {
+      "_robust_z": 4259.927404831956,
+      "nta2020": "BK0502",
+      "occupancy": "RES3C",
+      "rain_eal_high_usd": 18516.901045119444,
+      "value_usd": 1361386.6886093046
+     }
+    }
+   ],
+   "ratio_bounds": [
+    {
+     "bin": "3426997",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -1.3010426069826053e-18
+     }
+    },
+    {
+     "bin": "1046285",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "3177451",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "4005773",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "4113631",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "4303412",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "4620242",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "5086714",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "5105310",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "2005460",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_high outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_high": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "5155659",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_high outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_high": -8.673617379884035e-19
+     }
+    },
+    {
+     "bin": "3010251",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -6.505213034913027e-19
+     }
+    },
+    {
+     "bin": "1012552",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "1041884",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "1082003",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "2008404",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "2045398",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "3009219",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "3189534",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    },
+    {
+     "bin": "3326327",
+     "reason": "measure_dfp3ft_avoided_eal_ratio_low outside [0, 1]",
+     "values": {
+      "measure_dfp3ft_avoided_eal_ratio_low": -4.336808689942018e-19
+     }
+    }
+   ],
+   "ratio_order": [
+    {
+     "bin": "5169224",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.29209999999999997,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.29209999999999997
+     }
+    },
+    {
+     "bin": "5056915",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.28022,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.28022
+     }
+    },
+    {
+     "bin": "4295491",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 0,
+      "rain_limited_current_ratio_high": 0.0,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.26306
+     }
+    },
+    {
+     "bin": "5056912",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.2616200000000001,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.2616200000000001
+     }
+    },
+    {
+     "bin": "4294804",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 0,
+      "rain_limited_current_ratio_high": 0.0,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.25500000000000006
+     }
+    },
+    {
+     "bin": "4299434",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.25115000000000004,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.25115000000000004
+     }
+    },
+    {
+     "bin": "4303717",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 1,
+      "rain_limited_current_ratio_high": 0.24718999999999994,
+      "rain_moderate_current_class": 1,
+      "rain_moderate_current_ratio_high": 0.24718999999999994
+     }
+    },
+    {
+     "bin": "3348218",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.24657999999999997,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.24657999999999997
+     }
+    },
+    {
+     "bin": "4299432",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.2395,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.2395
+     }
+    },
+    {
+     "bin": "4247479",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 0,
+      "rain_limited_current_ratio_high": 0.0,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.23721999999999988
+     }
+    },
+    {
+     "bin": "4531394",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.23604999999999998,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.23604999999999998
+     }
+    },
+    {
+     "bin": "1079115",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.23074,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.23074
+     }
+    },
+    {
+     "bin": "4247477",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 0,
+      "rain_limited_current_ratio_high": 0.0,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.22866999999999998
+     }
+    },
+    {
+     "bin": "4247478",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 0,
+      "rain_limited_current_ratio_high": 0.0,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.22794999999999993
+     }
+    },
+    {
+     "bin": "1001376",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.22723,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.22723
+     }
+    },
+    {
+     "bin": "3188682",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 1,
+      "rain_limited_current_ratio_high": 0.1571,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.2239
+     }
+    },
+    {
+     "bin": "1079116",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_high": 0.2185,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.2185
+     }
+    },
+    {
+     "bin": "4247474",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 0,
+      "rain_limited_current_ratio_high": 0.0,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_high": 0.21516999999999994
+     }
+    },
+    {
+     "bin": "5056915",
+     "reason": "ratio_low falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_low": 0.0,
+      "rain_limited_current_class": 2,
+      "rain_limited_current_ratio_low": 0.21358999999999997,
+      "rain_moderate_current_class": 2,
+      "rain_moderate_current_ratio_low": 0.21358999999999997
+     }
+    },
+    {
+     "bin": "5056908",
+     "reason": "ratio_high falls with severity where the mapped class falls",
+     "values": {
+      "rain_extreme_2080_class": 0,
+      "rain_extreme_2080_ratio_high": 0.0,
+      "rain_limited_current_class": 1,
+      "rain_limited_current_ratio_high": 0.21064999999999998,
+      "rain_moderate_current_class": 1,
+      "rain_moderate_current_ratio_high": 0.21064999999999998
+     }
+    }
+   ],
+   "top_rain_cost": [
+    {
+     "bin": "1045212",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.21854159999999964,
+      "nta2020": "MN0801",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 2934846.04843301,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 2,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 45210947.45292667
+     }
+    },
+    {
+     "bin": "3398150",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.03139439999999993,
+      "nta2020": "BK0102",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 2614440.850110475,
+      "rain_extreme_2080_class": 1,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 109640848.38273366
+     }
+    },
+    {
+     "bin": "1045264",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.13624559999999866,
+      "nta2020": "MN0801",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 2242952.2789164376,
+      "rain_extreme_2080_class": 1,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 41203851.87821252
+     }
+    },
+    {
+     "bin": "1089836",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.16398239999999956,
+      "nta2020": "MN0401",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 2001947.8615094298,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 66208547.85558848
+     }
+    },
+    {
+     "bin": "4617191",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.06187439999999982,
+      "nta2020": "QN0201",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1821412.3361336754,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 0,
+      "rain_moderate_current_class": 0,
+      "value_usd": 142910231.43185252
+     }
+    },
+    {
+     "bin": "1019731",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.5279136000000009,
+      "nta2020": "MN0602",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1627312.0335327783,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 71055455.13635398
+     }
+    },
+    {
+     "bin": "1085965",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.07528559999999997,
+      "nta2020": "MN0401",
+      "occupancy": "RES3E",
+      "rain_eal_high_usd": 1375968.5080756457,
+      "rain_extreme_2080_class": 1,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 24956126.41720209
+     }
+    },
+    {
+     "bin": "3076116",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.3864863999999991,
+      "nta2020": "BK0402",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1299573.47435484,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 2,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 23602002.730646174
+     }
+    },
+    {
+     "bin": "3396713",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.10088879999999986,
+      "nta2020": "BK0401",
+      "occupancy": "RES3E",
+      "rain_eal_high_usd": 1297448.9122239375,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 2,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 16833917.133955732
+     }
+    },
+    {
+     "bin": "1043252",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.011277599999999706,
+      "nta2020": "MN0802",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1220698.4134693476,
+      "rain_extreme_2080_class": 1,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 50980325.898195736
+     }
+    },
+    {
+     "bin": "1056647",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.06614159999999962,
+      "nta2020": "MN0703",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1144568.055496055,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 41365394.47468006
+     }
+    },
+    {
+     "bin": "2085188",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.0228599999999987,
+      "nta2020": "BX0803",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1117592.2515826502,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 2,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 13126909.429835834
+     }
+    },
+    {
+     "bin": "1032698",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.08717279999999826,
+      "nta2020": "MN0702",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1060608.360825247,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 31529128.71444587
+     }
+    },
+    {
+     "bin": "3398181",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.07010400000000014,
+      "nta2020": "BK0102",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 1021557.5644074196,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 15493403.570295287
+     }
+    },
+    {
+     "bin": "1032699",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.08869680000000336,
+      "nta2020": "MN0702",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 972121.7064688058,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 2,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 12410037.933563674
+     }
+    },
+    {
+     "bin": "3391840",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.003962400000000511,
+      "nta2020": "BK0203",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 962385.1861393339,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 0,
+      "rain_moderate_2050_class": 0,
+      "rain_moderate_current_class": 0,
+      "value_usd": 70320751.01579644
+     }
+    },
+    {
+     "bin": "1053222",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.1993392,
+      "nta2020": "MN1001",
+      "occupancy": "RES3E",
+      "rain_eal_high_usd": 934679.5796022286,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 2,
+      "rain_moderate_current_class": 2,
+      "value_usd": 15745154.04548673
+     }
+    },
+    {
+     "bin": "1045262",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.20817839999999996,
+      "nta2020": "MN0801",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 929095.1611877288,
+      "rain_extreme_2080_class": 1,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 17330793.258428615
+     }
+    },
+    {
+     "bin": "4005448",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.14417040000000023,
+      "nta2020": "QN0102",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 913783.8055709347,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 15971527.696723225
+     }
+    },
+    {
+     "bin": "3426513",
+     "reason": "top 0.1% rain cost",
+     "values": {
+      "basement": "N",
+      "curve_id": "204",
+      "ffh_m": 0.015544800000000048,
+      "nta2020": "BK0103",
+      "occupancy": "RES3F",
+      "rain_eal_high_usd": 891411.6190535754,
+      "rain_extreme_2080_class": 2,
+      "rain_limited_current_class": 1,
+      "rain_moderate_2050_class": 1,
+      "rain_moderate_current_class": 1,
+      "value_usd": 14722614.610007342
+     }
+    }
+   ]
+  },
+  "summary": [
+   {
+    "checked": true,
+    "id": "rain_loss_without_rain",
+    "kind": "invariant",
+    "n_examined": 249900,
+    "n_flagged": 0,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "coast_loss_outside_area",
+    "kind": "invariant",
+    "n_examined": 249900,
+    "n_flagged": 0,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": false,
+    "id": "coast_loss_above_water",
+    "kind": "invariant",
+    "n_examined": 0,
+    "n_flagged": 0,
+    "note": "not checked: the release table carries neither the ground elevation at the building nor the still-water level (coast_save_point_m is not documented as a water level); nothing is assumed in their place",
+    "tag": "",
+    "threshold": ""
+   },
+   {
+    "checked": false,
+    "id": "damage_below_curve_start",
+    "kind": "invariant",
+    "n_examined": 0,
+    "n_flagged": 0,
+    "note": "not checked: the release names each building's curve (curve_id) but does not carry the curves' ordinates, so the depth where a curve starts is not in the release; basement curves start below the first floor, so depth at or below ffh_m alone is not a defect",
+    "tag": "",
+    "threshold": ""
+   },
+   {
+    "checked": true,
+    "id": "value_without_occupancy",
+    "kind": "invariant",
+    "n_examined": 2280,
+    "n_flagged": 0,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "figure_without_reason",
+    "kind": "invariant",
+    "n_examined": 23361,
+    "n_flagged": 0,
+    "note": "n_examined counts buildings with at least one missing figure in scope",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "ratio_bounds",
+    "kind": "invariant",
+    "n_examined": 249661,
+    "n_flagged": 1100,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "high_at_least_low",
+    "kind": "invariant",
+    "n_examined": 249661,
+    "n_flagged": 5794,
+    "note": "",
+    "tag": "P",
+    "threshold": "0 flagged; tolerance 1e-9 relative"
+   },
+   {
+    "checked": true,
+    "id": "class_order",
+    "kind": "invariant",
+    "n_examined": 249900,
+    "n_flagged": 0,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "ratio_order",
+    "kind": "invariant",
+    "n_examined": 246544,
+    "n_flagged": 490,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": false,
+    "id": "annual_at_most_peak",
+    "kind": "invariant",
+    "n_examined": 0,
+    "n_flagged": 0,
+    "note": "not checked as a separate rule: eal_recomputation reproduces the annual ratio from the storm ratios and the AEPs, which implies the bound (anchor AEP 0.5 times the largest carried ratio) wherever it matches",
+    "tag": "",
+    "threshold": ""
+   },
+   {
+    "checked": true,
+    "id": "eal_recomputation",
+    "kind": "invariant",
+    "n_examined": 246544,
+    "n_flagged": 0,
+    "note": "flagged_without_carry_by_column: the same comparison with the per-storm ratios as mapped (no running maximum), for reference only",
+    "tag": "P",
+    "threshold": "0 flagged; absolute difference above 1e-9"
+   },
+   {
+    "checked": true,
+    "id": "coast_loss_without_damage",
+    "kind": "invariant",
+    "n_examined": 87904,
+    "n_flagged": 6448,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "dollars_match_ratio",
+    "kind": "invariant",
+    "n_examined": 227764,
+    "n_flagged": 0,
+    "note": "",
+    "tag": "P",
+    "threshold": "0 flagged; tolerance 1e-6 relative"
+   },
+   {
+    "checked": true,
+    "id": "negative_amounts",
+    "kind": "invariant",
+    "n_examined": 237244,
+    "n_flagged": 1100,
+    "note": "",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "value_per_sqft",
+    "kind": "invariant",
+    "n_examined": 227821,
+    "n_flagged": 0,
+    "note": "",
+    "tag": "S",
+    "threshold": "0 flagged; bounds [S] (Hazus 7 Tables 6-2/6-3, CWCCIS), tolerance 1e-6 relative"
+   },
+   {
+    "checked": true,
+    "id": "top_rain_cost",
+    "kind": "screen",
+    "n_examined": 227184,
+    "n_flagged": 228,
+    "note": "",
+    "tag": "P",
+    "threshold": "top 0.1% [P]"
+   },
+   {
+    "checked": true,
+    "id": "nta_outliers_rain_eal_high_usd",
+    "kind": "screen",
+    "n_examined": 227158,
+    "n_flagged": 13644,
+    "note": "",
+    "tag": "P",
+    "threshold": "|z| > 4 [P]"
+   },
+   {
+    "checked": true,
+    "id": "nta_outliers_coast_eal_usd",
+    "kind": "screen",
+    "n_examined": 80101,
+    "n_flagged": 11666,
+    "note": "",
+    "tag": "P",
+    "threshold": "|z| > 4 [P]"
+   },
+   {
+    "checked": true,
+    "id": "lone_wet",
+    "kind": "screen",
+    "n_examined": 177090,
+    "n_flagged": 465,
+    "note": "",
+    "tag": "P",
+    "threshold": "50 m [P]"
+   },
+   {
+    "checked": true,
+    "id": "coast_far_above_rain",
+    "kind": "screen",
+    "n_examined": 80123,
+    "n_flagged": 54632,
+    "note": "ratio coast/rain is infinite where rain cost is 0; ordered by storm-tide cost",
+    "tag": "P",
+    "threshold": "10 times [P]; distance condition (1 km [P]) not applied"
+   },
+   {
+    "checked": false,
+    "id": "nta_totals_map",
+    "kind": "screen",
+    "n_examined": 0,
+    "n_flagged": 0,
+    "note": "not built in stage B2a: the plan asks for a map for review; no rule or threshold",
+    "tag": "",
+    "threshold": ""
+   }
+  ]
+ },
+ "title": "Plausibility of the citywide flood release flood-nyc-v0.1 (B2a)"
+}
