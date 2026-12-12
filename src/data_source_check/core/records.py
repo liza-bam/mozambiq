@@ -21,8 +21,9 @@ SOURCE_KINDS = (
     "user data",  # not an upstream source
 )
 TIERS = (1, 2, 3)
-#: Outcome of one transformation step or one check.
-OUTCOMES = ("confirmed", "differs", "not checked", "not applicable")
+#: Outcome of one transformation step or one check. "reported": a validation-tier screen or
+#: comparison ran and gives counts and a list for a look; it has no pass mark (plan §3).
+OUTCOMES = ("confirmed", "differs", "not checked", "not applicable", "reported")
 #: Progress of each assessment tier for a source.
 TIER_STATUS = ("not assessed", "in progress", "assessed", "not possible")
 ASSESSMENT_TIERS = ("exploration", "verification", "validation")
@@ -280,8 +281,13 @@ class CheckRecord:
         _one_of(self.outcome, OUTCOMES, f"check {self.check}: outcome")
         _require(bool(self.versions), f"check {self.check}: versions are missing")
         _require(self.run_at.endswith(("Z", "+00:00")), f"check {self.check}: run_at must be UTC")
-        if self.outcome in ("confirmed", "differs"):
+        if self.outcome in ("confirmed", "differs", "reported"):
             _require(bool(self.result), f"check {self.check}: an outcome needs a result")
+        if self.outcome == "reported":
+            _require(
+                self.tier == "validation",
+                f"check {self.check}: only a validation-tier check is reported, with no pass mark",
+            )
         if self.outcome == "not checked":
             _require(bool(self.note), f"check {self.check}: say why it was not checked")
 
