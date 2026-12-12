@@ -1,0 +1,2263 @@
+{
+ "checks": [
+  {
+   "figures": [],
+   "name": "f6_loss_without_wet_run",
+   "note": "invariant: 0 of 16827 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "A building in the sums with eal_event_table or eal_point above 0 while runs_read is 0 (no catalogue run brought 0.05 m or more to its walls, BD-6)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_loss_without_any_storm",
+   "note": "invariant: 0 of 16827 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "A building with eal_event_table above 0 and no row in the event-loss table: every storm's wall depth below 0.05 m, so it reads as dry in every storm",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_event_loss_dry_wall",
+   "note": "invariant: 0 of 238833 flagged; 0 flagged; wall depth tolerance 1 mm (heights published to the mm) [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "A row of the building event-loss table with loss above 0 while the depth at the wall (intensity + first-floor height) is under 0.05 m (BD-6), or a row read at the -4 ft clamp (BD-3) on a building whose basement is not Y",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_loss_at_t_without_depth",
+   "note": "invariant: 0 of 50529 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "loss_{10,100,500}y_point above 0 while depth_{T}y_point is under 0.05 m (BD-6), buildings in the sums and every substation row (four families)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_substation_dry",
+   "note": "invariant: 0 of 2400 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "Substation event rows: depth_used_m equals depth_raw_m when that is 0.05 m or more and 0 below (BD-6); no ratio or loss above 0 where depth_used_m is under 0.05 m",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_ratio_bounds",
+   "note": "invariant: 0 of 308589 flagged; 0 flagged; tolerance 1e-12 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Damage ratios in [0, 1] (building event rows, substation event rows, substation ratio at 1 in T); building EAL and loss at 1 in T between 0 and the building's value",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_loss_is_ratio_times_value",
+   "note": "invariant: 0 of 241233 flagged; relative 1e-06 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Every event row: loss = damage ratio x the asset's mid value (algorithms.md \u00a715)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_ratio_monotone_in_depth",
+   "note": "invariant: 0 of 241233 flagged; 0 flagged; tolerance 1e-12 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Per asset (and per curve family for substations), the damage ratio does not fall as the depth read on its curve rises, over the catalogue storms",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_rarity_order",
+   "note": "invariant: 0 of 67404 flagged; 0 flagged. ",
+   "passed": true,
+   "proposed": false,
+   "rule": "Per asset, depth, ratio and loss at 1 in 10 <= 1 in 100 <= 1 in 500 (point route; buildings in the sums and every substation family)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_event_sums",
+   "note": "invariant: 0 of 750 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Per catalogue year: the buildings' event losses add to main__buildings, and main__buildings + the family's substation losses add to main__<family>",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_building_eal",
+   "note": "invariant: 0 of 33654 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Per building in the sums: runs_read + runs_no_loss + runs_failed = the catalogue's runs; runs_read = its rows in the event-loss table; eal_event_table = the sum over its rows of loss x the year's mass",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_year_table",
+   "note": "invariant: 0 of 191 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "annual_losses.csv: mass = weight_years / M (1,000), masses sum to 1, and every published EAL (metrics.json results, every scenario and family, and buildings) equals the sum over years of loss x mass (the mean of the year-loss table)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_exceedance",
+   "note": "invariant: 0 of 251 flagged; probability tolerance 1e-09 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "metrics.json exceedance_main, points [loss, P(L > x), P(L >= x)]: loss rising, both probabilities not rising, P(L > x) <= P(L >= x), both recomputed from the year table (main__<family> with its masses)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f6_one_in_t",
+   "note": "invariant: 0 of 72 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "metrics.json loss_by_return_period_main: CRC's VaR (smallest loss whose cumulative mass reaches 1 - 1/T) and the tools' 1 in T (largest x with P(L >= x) >= 1/T), recomputed from the year table",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f7_avoided_nonnegative",
+   "note": "invariant: 0 of 199137 flagged; below -1e-12 x max(baseline, $1) [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Avoided loss >= 0: every FM8 building column (buildings_fm8.csv), every substation measure row (substation_measures.csv) and every year of annual_avoided.csv; a value below 0 by less than 1e-12 of its baseline (at least $1) is rounding, counted apart",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f7_avoided_bounds",
+   "note": "invariant: 0 of 185817 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Avoided <= the baseline (buildings and substations); eal_measure = eal_baseline - avoided_eal and avoided_eal_per_value = avoided_eal / value (substation rows)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f7_break_even",
+   "note": "invariant: 0 of 1716 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Break-even = avoided EAL x A(r, L), A = (1 - (1 + r)^-L) / r (algorithms.md \u00a721), with the rates and the lives (main, low, high) stated in f7/metrics.json; FM8 per metre = break-even / perimeter; the annuity factors of fm7_grid",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f7_sums",
+   "note": "invariant: 0 of 290 flagged; relative 1e-09 + $0.01 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "FM8 portfolio figures (avoided, non-residential avoided, buildings with a benefit, baseline, perimeter, count) equal the sums over buildings_fm8.csv; the baseline equals F6's buildings EAL year by year; annual_avoided x mass equals each published avoided EAL (FM8 portfolio; substations at the mid value)",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f7_monotone_in_height",
+   "note": "invariant: 0 of 218847 flagged; 1e-12 x max(baseline, $1) (buildings), $0.01 (substations) [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Per building, FM8 avoided does not fall as H rises (0.3 to 0.9 m, each reading); the 'hold' reading avoids no more than 'zero' at the same H (it keeps r(0) where 'zero' gives 0, algorithms.md \u00a720); per substation, family and value, FM1 avoided does not fall from 0.3 to 0.9 m",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f7_fill_zero_at_high_end",
+   "note": "screen: 2413 of 5840 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "The citywide fill question (B2a \u00a72.1) asked of FM8: buildings with a baseline loss whose avoided loss at the highest H (0.9 m, 'zero' reading) is 0. FM8 leaves the curve below the first floor unchanged (algorithms.md \u00a720), so a building whose every loss is below the floor gains nothing",
+   "threshold": "screen, no pass mark; |avoided| <= 1e-12 x max(baseline, $1) [P]",
+   "unit": "items",
+   "value": 2413
+  },
+  {
+   "figures": [],
+   "name": "f8_trigger_levels",
+   "note": "invariant: 0 of 156 flagged; relative 1e-8 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "Each set's trigger levels recomputed from its years table (f8/years_<set>.csv, with its weights): attachment = the tools' level at the stated return period (25 y main, 10 y sensitivity; the smallest positive value if that level is 0), exhaustion = the 100-year level (algorithms.md \u00a731); index (c)'s attachment is a fixed rule (2 of 12, CH-37), so only its level is recomputed; the share of years with a positive index",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f8_payouts",
+   "note": "invariant: 0 of 348 flagged; relative 1e-7 [P]. basis-risk figures not recomputed for more_years (no year-aligned losses published)",
+   "passed": true,
+   "proposed": true,
+   "rule": "Per set and trigger set, payouts recomputed per year from the years table with the stated payout structure (0 below the attachment, 10% of the limit at it, linear to the limit at the exhaustion; algorithms.md \u00a731): frequency of payment, pure premium, and where the set's losses are published (F6 main__low; F9 extended.json) the loss-year shares, coverage ratio, overpayment and shortfall. So a payment can occur only in a year whose index meets the attachment",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f8_storm_panel",
+   "note": "invariant: 0 of 16 flagged; share tolerance 1e-8 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "The two storm panels (2021-09-01, 2023-09-29; 25-year and 10-year triggers): 'paid' exactly when the value meets the attachment, the share of the limit by the payout structure, the attachment equal to the solver set's trigger",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f8_day_scores",
+   "note": "invariant: 0 of 269 flagged; exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 relative (day_indices.csv prints 6 significant digits) [P]. not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative",
+   "passed": true,
+   "proposed": true,
+   "rule": "Scores against the fused label recomputed from f8/day_indices.csv and f8/fused.csv: a flood day is fused P >= 0.5, an index pays when it meets the solver set's attachment (algorithms.md \u00a734); days, flood days, days paid, the hit/miss table, precision, recall and PR-AUC; and the two-of-N vote from day_by_source.csv",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f9_scores_from_predictions",
+   "note": "the held-out predictions are not published (they are in the cache, data/cache/flood/f9/predict/eval/, one compressed grid per year, not committed); only the scores and their hit/miss/false-alarm counts are in f9/scores.json",
+   "passed": null,
+   "proposed": false,
+   "rule": "CSI, RMSE and reliability recomputed from the held-out predictions",
+   "threshold": "not checked",
+   "unit": "",
+   "value": null
+  },
+  {
+   "figures": [],
+   "name": "f9_scores_from_counts",
+   "note": "invariant: 0 of 15 flagged; 1e-4 (scores printed to 4 decimals) [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "f9/scores.json, every split: CSI at 0.1 and 0.3 m = hits / (hits + misses + false alarms) from its own published counts; ECE = cell-weighted mean |mean_p - solver wet share| over its published reliability bins (algorithms.md \u00a728). A consistency check of the published scores, not of the predictions",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "f9_extended_year_table",
+   "note": "invariant: 0 of 2208 flagged; relative 1e-09 + $0.01; probability 1e-09 [P]. ",
+   "passed": true,
+   "proposed": true,
+   "rule": "f9/extended.json: each set's EAL (Nirandjan) = the mean of its year-loss table (annual_totals_low; block masses for the 150 solver years, 1/years otherwise, algorithms.md \u00a729); its exceedance curve rising in loss, falling in probability and equal to the table's; the solver years equal F6's main__low year by year",
+   "threshold": 0,
+   "unit": "items",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "top_losses",
+   "note": "screen: 17 of 16827 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "The 0.1% of buildings in the sums with the largest EAL, each with its drivers",
+   "threshold": "screen, no pass mark; top 0.1% [P]",
+   "unit": "items",
+   "value": 17
+  },
+  {
+   "figures": [],
+   "name": "robust_z_wet",
+   "note": "screen: 4179 of 10639 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "Within the study area (one area), buildings in the sums that are wet (runs_read > 0: 0.05 m or more at the walls in some run) whose EAL has a robust z-score (x - median) / (1.4826 MAD) above 4 in size",
+   "threshold": "screen, no pass mark; |z| > 4 [P]",
+   "unit": "items",
+   "value": 4179
+  },
+  {
+   "figures": [],
+   "name": "lone_wet",
+   "note": "screen: 61 of 10639 listed for a look.",
+   "passed": null,
+   "proposed": true,
+   "rule": "A wet building (runs_read > 0) while every other building within 50 m (projected x, y of assets_oed.csv; buildings without a failure) is dry in every run; a wet building with no other building within 50 m is counted, not listed",
+   "threshold": "screen, no pass mark; 50 m [P]",
+   "unit": "items",
+   "value": 61
+  }
+ ],
+ "created_at": "2026-12-12T17:09:12Z",
+ "figures": [],
+ "id": "v-brooklyn",
+ "inputs": [
+  {
+   "bytes": 2161395,
+   "path": "site/flood/data/f6/buildings.csv",
+   "sha256": "d6af26037c8eb30b76860fe27b561ba43c6cf42e4aaec556fd533d4d5efaac15",
+   "url": ""
+  },
+  {
+   "bytes": 5695,
+   "path": "site/flood/data/f6/substations.csv",
+   "sha256": "78cf39b723af2d356c21b53cd85616bcdd4738ce877ed402115aecc32602e4bb",
+   "url": ""
+  },
+  {
+   "bytes": 163373,
+   "path": "site/flood/data/f6/substation_event_losses.csv",
+   "sha256": "ea9e4bc970d4fe93fd4ad13c7220c7d36525e24e6b01abd96f1dd3630a311ead",
+   "url": ""
+  },
+  {
+   "bytes": 51360,
+   "path": "site/flood/data/f6/annual_losses.csv",
+   "sha256": "2f7d9deab4a2af3848c013f5a818c13bc9d0be03fffc1492583f73628b1684bc",
+   "url": ""
+  },
+  {
+   "bytes": 62560,
+   "path": "site/flood/data/f6/metrics.json",
+   "sha256": "a65f7361fb5df44ed7c4b9286719d0ca08adc78db5c0c931652db479a292713a",
+   "url": ""
+  },
+  {
+   "bytes": 5811602,
+   "path": "site/flood/data/assets_oed.csv",
+   "sha256": "1ea90d67871a479ccbc0d6bad05da7c2dd831ebf8d9ea03ed7d254cef10260f1",
+   "url": ""
+  },
+  {
+   "bytes": 2082341,
+   "path": "site/flood/data/f7/buildings_fm8.csv",
+   "sha256": "eef60459f273b0ea59199a484c34d88bb0c62ff65401761eae92fc17b7e84d91",
+   "url": ""
+  },
+  {
+   "bytes": 39189,
+   "path": "site/flood/data/f7/substation_measures.csv",
+   "sha256": "0aeb17ce44be6664b42c0440910cd61356cb52decfaa313900023aef022d945b",
+   "url": ""
+  },
+  {
+   "bytes": 66443,
+   "path": "site/flood/data/f7/annual_avoided.csv",
+   "sha256": "666b217b163870761f9fc2062be6237f43fe1d3e4a6ce905a5e851bbc561b28e",
+   "url": ""
+  },
+  {
+   "bytes": 113874,
+   "path": "site/flood/data/f7/metrics.json",
+   "sha256": "34af3b2089ca9be2272ff4f71871e80eb60671447c7996fe18072023542d89bf",
+   "url": ""
+  },
+  {
+   "bytes": 214857,
+   "path": "site/flood/data/f8/results.json",
+   "sha256": "6800b42aef7aebe02cf1358ed9f21bede12c9603afeb1de2b591fd6dd3db339f",
+   "url": ""
+  },
+  {
+   "bytes": 7855,
+   "path": "site/flood/data/f8/years_solver.csv",
+   "sha256": "dd9e888ae078c548acfa80c045b18beadc3d150e7d1eeb5774fb204dc17e37bc",
+   "url": ""
+  },
+  {
+   "bytes": 53076,
+   "path": "site/flood/data/f8/years_extended.csv",
+   "sha256": "d562b29120c8ab5c79e672ef2356324aabd083ebcffc78c0c21fb548f1c0f07d",
+   "url": ""
+  },
+  {
+   "bytes": 298007,
+   "path": "site/flood/data/f8/years_more_years.csv",
+   "sha256": "07ca499365f9baf3870b3af937202f1f37cda56092a618087e6fdfde8ebba948",
+   "url": ""
+  },
+  {
+   "bytes": 8195,
+   "path": "site/flood/data/f8/years_emulator_on_runs.csv",
+   "sha256": "76b50bb9150f0324249482e9741c284ac21531db674ac8112d88c6a0e9831eef",
+   "url": ""
+  },
+  {
+   "bytes": 13240,
+   "path": "site/flood/data/f8/day_indices.csv",
+   "sha256": "80cd22a96f216d47d20d6e8ded92b3e218834faec99a36a2a59dc57eb1eb7137",
+   "url": ""
+  },
+  {
+   "bytes": 7152,
+   "path": "site/flood/data/f8/fused.csv",
+   "sha256": "b79fd84f8451b38a57393029939ab06ee9084798bbc964c4be91973a5ccf2fef",
+   "url": ""
+  },
+  {
+   "bytes": 4280,
+   "path": "site/flood/data/f8/day_by_source.csv",
+   "sha256": "77298d357ab15ead344c9767cccb0f8e39b212ccce3b4852ed0176a9377d0dfe",
+   "url": ""
+  },
+  {
+   "bytes": 20743,
+   "path": "site/flood/data/f9/scores.json",
+   "sha256": "979866df072d742b7132ce9e1e5aa0d3a93916641be975e02d62d5dcd0a211c6",
+   "url": ""
+  },
+  {
+   "bytes": 356310,
+   "path": "site/flood/data/f9/extended.json",
+   "sha256": "0082d00a4ba92f9f2e3b6234ae2410ad2c236800a9818b5830a4f4b470dd5cfa",
+   "url": ""
+  },
+  {
+   "bytes": 4835579,
+   "path": "data/cache/flood/f6/event_losses_buildings_main.parquet",
+   "sha256": "7c0b6a09d84abac7b7d618d82d76f23824e026718b1767176d12ed8294c84fd1",
+   "url": ""
+  }
+ ],
+ "notes": [
+  "Reads F6 to F9's published files as a user would; imports no code that built them.",
+  "F6's building event-loss table is read from the cache (not committed) when present.",
+  "Every flagged item in /Users/yuri/work/crc/wt-b3/data/cache/flood/validation/b3/v_brooklyn_flagged.csv (git-ignored).",
+  "An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri's."
+ ],
+ "numbers": {
+  "by_check": {
+   "f6_building_eal": {
+    "kind": "invariant",
+    "n_examined": 33654,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_event_loss_dry_wall": {
+    "kind": "invariant",
+    "n_examined": 238833,
+    "n_flagged": 0,
+    "rows_read_at_minus_4ft": 93384,
+    "smallest_wall_depth_m_not_clamped": 0.05000019073486328,
+    "stage": "F6"
+   },
+   "f6_event_sums": {
+    "kind": "invariant",
+    "n_examined": 750,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_exceedance": {
+    "kind": "invariant",
+    "n_examined": 251,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_loss_at_t_without_depth": {
+    "kind": "invariant",
+    "n_examined": 50529,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_loss_is_ratio_times_value": {
+    "kind": "invariant",
+    "n_examined": 241233,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_loss_without_any_storm": {
+    "buildings_with_rows": 10639,
+    "kind": "invariant",
+    "n_examined": 16827,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_loss_without_wet_run": {
+    "kind": "invariant",
+    "n_examined": 16827,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_one_in_t": {
+    "kind": "invariant",
+    "n_examined": 72,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_rarity_order": {
+    "kind": "invariant",
+    "n_examined": 67404,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_ratio_bounds": {
+    "kind": "invariant",
+    "n_examined": 308589,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_ratio_monotone_in_depth": {
+    "kind": "invariant",
+    "n_examined": 241233,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f6_substation_dry": {
+    "kind": "invariant",
+    "n_examined": 2400,
+    "n_flagged": 0,
+    "rows_set_dry": 2012,
+    "stage": "F6"
+   },
+   "f6_year_table": {
+    "kind": "invariant",
+    "n_examined": 191,
+    "n_flagged": 0,
+    "stage": "F6"
+   },
+   "f7_avoided_bounds": {
+    "kind": "invariant",
+    "n_examined": 185817,
+    "n_flagged": 0,
+    "stage": "F7"
+   },
+   "f7_avoided_nonnegative": {
+    "kind": "invariant",
+    "most_negative_usd": -1.86264514923e-09,
+    "n_examined": 199137,
+    "n_flagged": 0,
+    "negative_within_rounding": 3353,
+    "stage": "F7"
+   },
+   "f7_break_even": {
+    "kind": "invariant",
+    "lives": {
+     "FM1": [
+      30,
+      15,
+      50
+     ],
+     "FM2": [
+      50,
+      30,
+      50
+     ],
+     "FM8": [
+      20,
+      15,
+      30
+     ]
+    },
+    "n_examined": 1716,
+    "n_flagged": 0,
+    "rates": [
+     0.07,
+     0.031
+    ],
+    "stage": "F7"
+   },
+   "f7_fill_zero_at_high_end": {
+    "avoided_zero_at_top_height_hold_reading": 2419,
+    "avoided_zero_at_top_height_zero_reading": 2413,
+    "baseline_eal_of_flagged_usd": 9328928.570972923,
+    "buildings_with_baseline_loss": 5840,
+    "flagged_non_residential": 220,
+    "flagged_with_a_loss_at_or_above_the_floor": 4,
+    "flagged_with_basement_Y": 1278,
+    "flagged_with_every_loss_above_the_floor_lies_above_h": 4,
+    "flagged_with_every_loss_below_the_floor": 2409,
+    "kind": "screen",
+    "n_examined": 5840,
+    "n_flagged": 2413,
+    "stage": "F7",
+    "top_height_m": 0.9
+   },
+   "f7_monotone_in_height": {
+    "kind": "invariant",
+    "n_examined": 218847,
+    "n_flagged": 0,
+    "stage": "F7"
+   },
+   "f7_sums": {
+    "kind": "invariant",
+    "n_examined": 290,
+    "n_flagged": 0,
+    "stage": "F7"
+   },
+   "f8_day_scores": {
+    "flood_days_p_ge_0_5": 9,
+    "kind": "invariant",
+    "n_examined": 269,
+    "n_flagged": 0,
+    "paid_only_within_print_rounding": [
+     "scores_10y|c_sensors|2025-08-13"
+    ],
+    "stage": "F8"
+   },
+   "f8_payouts": {
+    "kind": "invariant",
+    "n_examined": 348,
+    "n_flagged": 0,
+    "stage": "F8"
+   },
+   "f8_storm_panel": {
+    "kind": "invariant",
+    "n_examined": 16,
+    "n_flagged": 0,
+    "stage": "F8"
+   },
+   "f8_trigger_levels": {
+    "kind": "invariant",
+    "n_examined": 156,
+    "n_flagged": 0,
+    "stage": "F8"
+   },
+   "f9_extended_year_table": {
+    "kind": "invariant",
+    "n_examined": 2208,
+    "n_flagged": 0,
+    "stage": "F9"
+   },
+   "f9_scores_from_counts": {
+    "kind": "invariant",
+    "n_examined": 15,
+    "n_flagged": 0,
+    "stage": "F9"
+   },
+   "lone_wet": {
+    "kind": "screen",
+    "n_examined": 10639,
+    "n_flagged": 61,
+    "stage": "F6",
+    "wet_without_any_building_within_r": 288
+   },
+   "robust_z_wet": {
+    "eal_at_z_4_usd": 458.40949351385876,
+    "kind": "screen",
+    "mad_scaled_usd": 98.06618883233969,
+    "median_usd": 66.1447381845,
+    "n_examined": 10639,
+    "n_flagged": 4179,
+    "stage": "F6",
+    "wet_buildings": 10639,
+    "wet_with_eal_0": 4799
+   },
+   "top_losses": {
+    "cut_usd": 580842.473801,
+    "kind": "screen",
+    "n_examined": 16827,
+    "n_flagged": 17,
+    "share_of_buildings_eal": 0.2386660022792766,
+    "stage": "F6"
+   }
+  },
+  "checker_commit": "03f73181bdd0976d9f27d393eed0d66b1b14a821-dirty",
+  "event_table_read": true
+ },
+ "parameters": [
+  {
+   "name": "dry_threshold_m",
+   "source": "loss-rules.md BD-6 (accepted CH-34)",
+   "tag": "P",
+   "value": 0.05
+  },
+  {
+   "name": "curve_lowest_point_m",
+   "source": "loss-rules.md BD-3 (Hazus -4 ft)",
+   "tag": "S",
+   "value": -1.2192
+  },
+  {
+   "name": "flood_day_p",
+   "source": "algorithms.md \u00a734",
+   "tag": "P",
+   "value": 0.5
+  },
+  {
+   "name": "payout_share_at_attachment",
+   "source": "algorithms.md \u00a731",
+   "tag": "P",
+   "value": 0.1
+  },
+  {
+   "name": "rtol",
+   "source": "brief of stage B3",
+   "tag": "P",
+   "value": 1e-09
+  },
+  {
+   "name": "atol_usd",
+   "source": "brief of stage B3",
+   "tag": "P",
+   "value": 0.01
+  },
+  {
+   "name": "ratio_tol",
+   "source": "brief of stage B3",
+   "tag": "P",
+   "value": 1e-12
+  },
+  {
+   "name": "loss_rtol",
+   "source": "brief of stage B3",
+   "tag": "P",
+   "value": 1e-06
+  },
+  {
+   "name": "ffh_rounding_m",
+   "source": "buildings.csv ffh_m in millimetres",
+   "tag": "P",
+   "value": 0.001
+  },
+  {
+   "name": "avoided_rtol",
+   "source": "brief of stage B3 (1e-12 rounding)",
+   "tag": "P",
+   "value": 1e-12
+  },
+  {
+   "name": "prob_atol",
+   "source": "brief of stage B3",
+   "tag": "P",
+   "value": 1e-09
+  },
+  {
+   "name": "trigger_rtol",
+   "source": "brief of stage B3",
+   "tag": "P",
+   "value": 1e-09
+  },
+  {
+   "name": "top_share",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 0.001
+  },
+  {
+   "name": "robust_z_limit",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 4.0
+  },
+  {
+   "name": "mad_scale",
+   "source": "normal-consistency constant of the MAD",
+   "tag": "S",
+   "value": 1.4826
+  },
+  {
+   "name": "lone_wet_radius_m",
+   "source": "plan-validation-tier.md \u00a75.3",
+   "tag": "P",
+   "value": 50.0
+  }
+ ],
+ "passed": null,
+ "schema": "flood_lab/0.1",
+ "software": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
+  "python": "3.12.11"
+ },
+ "stage": "B3",
+ "tables": {
+  "examples": {
+   "f7_fill_zero_at_high_end": [
+    {
+     "item": "B-3059901",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.282,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 1.210719347e-11,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 395641.862324,
+      "occupancy": "RES3A"
+     }
+    },
+    {
+     "item": "B-3425049",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.6096,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 287948.861948,
+      "occupancy": "RES3A"
+     }
+    },
+    {
+     "item": "B-3425618",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.311,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": -6.053596735e-12,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 280522.04423,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3391206",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.214,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 9.31322574615e-12,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 268560.69316,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3426036",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.6096,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 236759.207533,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3378426",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.076,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": -1.86264514923e-12,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 233747.764614,
+      "occupancy": "RES3A"
+     }
+    },
+    {
+     "item": "B-3329928",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.184,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": -2.79396772385e-12,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 199166.178064,
+      "occupancy": "RES3E"
+     }
+    },
+    {
+     "item": "B-3329438",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.261,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 186343.156582,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3059538",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.881,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 1.86264514923e-12,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 180746.557313,
+      "occupancy": "RES3B"
+     }
+    },
+    {
+     "item": "B-3055137",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 2.141,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 3.72529029846e-12,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 160819.089176,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3425050",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.6096,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 4.65661287308e-13,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 138001.392357,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3251736",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.196,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 1.86264514923e-12,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 134320.484595,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3070393",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.161,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": -4.19095158577e-12,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 100543.946306,
+      "occupancy": "RES3D"
+     }
+    },
+    {
+     "item": "B-3324252",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 1.152,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 9.31322574615e-13,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 97661.0801223,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3424477",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.6096,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 91922.8349513,
+      "occupancy": "RES3E"
+     }
+    },
+    {
+     "item": "B-3421592",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "N",
+      "_ffh_m": 0.202,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": -1.86264514923e-12,
+      "curve_id": "hazus_struct_204",
+      "eal_baseline": 91182.0316926,
+      "occupancy": "RES3E"
+     }
+    },
+    {
+     "item": "B-3426082",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.6096,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 85631.6009969,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3413974",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.631,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 85348.6558021,
+      "occupancy": "RES3E"
+     }
+    },
+    {
+     "item": "B-3421412",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.14,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 3.25962901115e-12,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 76846.2897609,
+      "occupancy": "RES3F"
+     }
+    },
+    {
+     "item": "B-3058256",
+     "reason": "FM8 avoids nothing at the top H",
+     "values": {
+      "_basement": "Y",
+      "_ffh_m": 0.941,
+      "_loss_rows_at_or_above_floor": 0.0,
+      "avoided_FM8_H0.9_zero": 1.39698386192e-12,
+      "curve_id": "hazus_struct_205",
+      "eal_baseline": 72158.2608034,
+      "occupancy": "RES3F"
+     }
+    }
+   ],
+   "lone_wet": [
+    {
+     "item": "B-3050268",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 4.0,
+      "depth_100y_point": 0.716192245483,
+      "eal_event_table": 92551.3134624,
+      "runs_read": 39,
+      "x": 589403.796,
+      "y": 4504872.831
+     }
+    },
+    {
+     "item": "B-3071571",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.138122081757,
+      "eal_event_table": 0.0,
+      "runs_read": 39,
+      "x": 589421.981,
+      "y": 4506306.008
+     }
+    },
+    {
+     "item": "B-3391186",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 3.0,
+      "depth_100y_point": 0.358878612518,
+      "eal_event_table": 718565.726912,
+      "runs_read": 39,
+      "x": 585574.504,
+      "y": 4506169.275
+     }
+    },
+    {
+     "item": "B-3063558",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.271149635315,
+      "eal_event_table": 1343.74393404,
+      "runs_read": 38,
+      "x": 587638.986,
+      "y": 4507113.337
+     }
+    },
+    {
+     "item": "B-3420828",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.221476554871,
+      "eal_event_table": 0.0,
+      "runs_read": 38,
+      "x": 585941.523,
+      "y": 4505400.623
+     }
+    },
+    {
+     "item": "B-3426817",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 3.0,
+      "depth_100y_point": 0.352728843689,
+      "eal_event_table": 135028.555445,
+      "runs_read": 38,
+      "x": 587493.262,
+      "y": 4507934.337
+     }
+    },
+    {
+     "item": "B-3048555",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 5.0,
+      "depth_100y_point": 0.401567459106,
+      "eal_event_table": 1719.33342009,
+      "runs_read": 37,
+      "x": 588225.398,
+      "y": 4505357.726
+     }
+    },
+    {
+     "item": "B-3396768",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.698896408081,
+      "eal_event_table": 400484.220859,
+      "runs_read": 37,
+      "x": 587544.617,
+      "y": 4507975.529
+     }
+    },
+    {
+     "item": "B-3000449",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 4.0,
+      "depth_100y_point": 1.16903400421,
+      "eal_event_table": 7452.04460133,
+      "runs_read": 36,
+      "x": 585819.322,
+      "y": 4504843.976
+     }
+    },
+    {
+     "item": "B-3063397",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 5.0,
+      "depth_100y_point": 0.418049812317,
+      "eal_event_table": 0.0,
+      "runs_read": 36,
+      "x": 587230.75,
+      "y": 4507419.453
+     }
+    },
+    {
+     "item": "B-3335127",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 2.0,
+      "depth_100y_point": 0.889769554138,
+      "eal_event_table": 15473.975091,
+      "runs_read": 36,
+      "x": 587563.388,
+      "y": 4505794.903
+     }
+    },
+    {
+     "item": "B-3335251",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.582631111145,
+      "eal_event_table": 554.196145567,
+      "runs_read": 36,
+      "x": 586708.801,
+      "y": 4505349.079
+     }
+    },
+    {
+     "item": "B-3000349",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 2.0,
+      "depth_100y_point": 1.30940723419,
+      "eal_event_table": 260456.537656,
+      "runs_read": 35,
+      "x": 585710.783,
+      "y": 4505126.497
+     }
+    },
+    {
+     "item": "B-3059905",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.702260017395,
+      "eal_event_table": 0.0,
+      "runs_read": 35,
+      "x": 587586.695,
+      "y": 4506564.606
+     }
+    },
+    {
+     "item": "B-3327879",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 1.0,
+      "depth_100y_point": 0.682725906372,
+      "eal_event_table": 0.0,
+      "runs_read": 35,
+      "x": 588986.532,
+      "y": 4507048.113
+     }
+    },
+    {
+     "item": "B-3428621",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 2.0,
+      "depth_100y_point": 0.511183738708,
+      "eal_event_table": 14587.2413896,
+      "runs_read": 35,
+      "x": 586942.284,
+      "y": 4505553.28
+     }
+    },
+    {
+     "item": "B-3061651",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 6.0,
+      "depth_100y_point": 0.335466384888,
+      "eal_event_table": 129032.159685,
+      "runs_read": 34,
+      "x": 587987.007,
+      "y": 4508266.144
+     }
+    },
+    {
+     "item": "B-3000162",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 2.0,
+      "depth_100y_point": 0.0540103912354,
+      "eal_event_table": 0.0,
+      "runs_read": 33,
+      "x": 585583.408,
+      "y": 4506100.484
+     }
+    },
+    {
+     "item": "B-3054323",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 2.0,
+      "depth_100y_point": 0.57264995575,
+      "eal_event_table": 0.0,
+      "runs_read": 33,
+      "x": 587126.224,
+      "y": 4505463.26
+     }
+    },
+    {
+     "item": "B-3255870",
+     "reason": "wet while every building within 50 m is dry",
+     "values": {
+      "_neighbours_within_r": 2.0,
+      "depth_100y_point": 0.503092765808,
+      "eal_event_table": 1.37956156586,
+      "runs_read": 33,
+      "x": 588823.37,
+      "y": 4505020.887
+     }
+    }
+   ],
+   "robust_z_wet": [
+    {
+     "item": "B-3424451",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 59234.44971929196,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.931611061096,
+      "eal_event_table": 5808962.87629,
+      "ffh_m": 0.002,
+      "loss_100y_point": 109017058.859,
+      "occupancy": "RES3F",
+      "runs_read": 42,
+      "value_mid_usd_2026": 388653931.772,
+      "value_substitute": true
+     }
+    },
+    {
+     "item": "B-3398150",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 15938.404558211732,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.248488426208,
+      "eal_event_table": 1563084.73583,
+      "ffh_m": 0.031,
+      "loss_100y_point": 21367048.4206,
+      "occupancy": "RES3F",
+      "runs_read": 42,
+      "value_mid_usd_2026": 135978538.396,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3396741",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 15690.77122638604,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 2.46499061584,
+      "eal_event_table": 1538800.27875,
+      "ffh_m": 0.011,
+      "loss_100y_point": 29279337.5518,
+      "occupancy": "RES3F",
+      "runs_read": 45,
+      "value_mid_usd_2026": 67929871.7808,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3048341",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 14714.216687453874,
+      "basement": "N",
+      "curve_id": "hazus_struct_475",
+      "depth_100y_point": 1.79323816299,
+      "eal_event_table": 1443033.29693,
+      "ffh_m": 0.59,
+      "loss_100y_point": 40986839.2425,
+      "occupancy": "COM7",
+      "runs_read": 42,
+      "value_mid_usd_2026": 293862355.439,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3424124",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 13540.021933675222,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.423753738403,
+      "eal_event_table": 1327884.49248,
+      "ffh_m": 0.084,
+      "loss_100y_point": 29390402.7485,
+      "occupancy": "RES3F",
+      "runs_read": 34,
+      "value_mid_usd_2026": 172558904.701,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3391840",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 11534.3755969315,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.867902755737,
+      "eal_event_table": 1131198.40009,
+      "ffh_m": 0.004,
+      "loss_100y_point": 28540727.4108,
+      "occupancy": "RES3F",
+      "runs_read": 36,
+      "value_mid_usd_2026": 103773218.524,
+      "value_substitute": true
+     }
+    },
+    {
+     "item": "B-3062572",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 11024.432653339627,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.0530605316162,
+      "eal_event_table": 1081190.23909,
+      "ffh_m": 0.038,
+      "loss_100y_point": 20797009.5453,
+      "occupancy": "RES3E",
+      "runs_read": 36,
+      "value_mid_usd_2026": 138191516.456,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3413889",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 9202.663560533967,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.807464599609,
+      "eal_event_table": 902536.287226,
+      "ffh_m": 0.11,
+      "loss_100y_point": 30927962.7003,
+      "occupancy": "RES3F",
+      "runs_read": 27,
+      "value_mid_usd_2026": 119575453.424,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3000519",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 8871.133659218189,
+      "basement": "N",
+      "curve_id": "hazus_struct_431",
+      "depth_100y_point": 0.805852890015,
+      "eal_event_table": 870024.41332,
+      "ffh_m": 0.008,
+      "loss_100y_point": 23911325.1357,
+      "occupancy": "COM4",
+      "runs_read": 41,
+      "value_mid_usd_2026": 121341772.149,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3000037",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 8029.634555515016,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 1.13064312935,
+      "eal_event_table": 787501.803314,
+      "ffh_m": 0.02,
+      "loss_100y_point": 16293904.7256,
+      "occupancy": "RES3F",
+      "runs_read": 37,
+      "value_mid_usd_2026": 56884493.9232,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3058223",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 7378.186683739127,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.552875518799,
+      "eal_event_table": 723616.793306,
+      "ffh_m": 0.543,
+      "loss_100y_point": 31631122.81,
+      "occupancy": "RES3F",
+      "runs_read": 38,
+      "value_mid_usd_2026": 210419645.687,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3424177",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 7334.611343778625,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 1.64100146294,
+      "eal_event_table": 719343.525789,
+      "ffh_m": 0.081,
+      "loss_100y_point": 15495078.3211,
+      "occupancy": "RES3F",
+      "runs_read": 40,
+      "value_mid_usd_2026": 48326922.7789,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3391186",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 7326.679977359056,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.358878612518,
+      "eal_event_table": 718565.726912,
+      "ffh_m": 0.052,
+      "loss_100y_point": 10663352.9686,
+      "occupancy": "RES3F",
+      "runs_read": 39,
+      "value_mid_usd_2026": 66391277.6443,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3255603",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 7243.892371817658,
+      "basement": "N",
+      "curve_id": "hazus_struct_467",
+      "depth_100y_point": 0.599427223206,
+      "eal_event_table": 710447.061954,
+      "ffh_m": 0.102,
+      "loss_100y_point": 39880382.8685,
+      "occupancy": "COM5",
+      "runs_read": 25,
+      "value_mid_usd_2026": 362548935.168,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3426897",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 6639.140482056827,
+      "basement": "N",
+      "curve_id": "hazus_struct_375",
+      "depth_100y_point": 0.434518098831,
+      "eal_event_table": 651141.348936,
+      "ffh_m": 0.0762,
+      "loss_100y_point": 16314193.488,
+      "occupancy": "COM3",
+      "runs_read": 35,
+      "value_mid_usd_2026": 171246106.503,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3338413",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 6428.332848170451,
+      "basement": "Y",
+      "curve_id": "hazus_struct_205",
+      "depth_100y_point": 1.06018614769,
+      "eal_event_table": 630468.247704,
+      "ffh_m": 0.311,
+      "loss_100y_point": 12051756.9541,
+      "occupancy": "RES3F",
+      "runs_read": 47,
+      "value_mid_usd_2026": 56385444.7054,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3398096",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 5922.289180175528,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.765652894974,
+      "eal_event_table": 580842.473801,
+      "ffh_m": 0.027,
+      "loss_100y_point": 13387172.6049,
+      "occupancy": "RES3F",
+      "runs_read": 37,
+      "value_mid_usd_2026": 50959527.2246,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3418255",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 5796.249929898026,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.291651725769,
+      "eal_event_table": 568482.284883,
+      "ffh_m": -0.133,
+      "loss_100y_point": 11145948.9272,
+      "occupancy": "RES3F",
+      "runs_read": 38,
+      "value_mid_usd_2026": 57044830.7491,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3000265",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 5750.932534382657,
+      "basement": "N",
+      "curve_id": "hazus_struct_431",
+      "depth_100y_point": 0.821782112122,
+      "eal_event_table": 564038.180617,
+      "ffh_m": 0.107,
+      "loss_100y_point": 18777004.9404,
+      "occupancy": "COM4",
+      "runs_read": 38,
+      "value_mid_usd_2026": 103909633.791,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3400332",
+     "reason": "|z| above 4",
+     "values": {
+      "_robust_z": 5701.98294123382,
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.624173164368,
+      "eal_event_table": 559237.880572,
+      "ffh_m": 0.147,
+      "loss_100y_point": 13244109.3027,
+      "occupancy": "RES3F",
+      "runs_read": 39,
+      "value_mid_usd_2026": 62798770.8838,
+      "value_substitute": false
+     }
+    }
+   ],
+   "top_losses": [
+    {
+     "item": "B-3424451",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.931611061096,
+      "eal_event_table": 5808962.87629,
+      "ffh_m": 0.002,
+      "loss_100y_point": 109017058.859,
+      "occupancy": "RES3F",
+      "runs_read": 42,
+      "value_mid_usd_2026": 388653931.772,
+      "value_substitute": true
+     }
+    },
+    {
+     "item": "B-3398150",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.248488426208,
+      "eal_event_table": 1563084.73583,
+      "ffh_m": 0.031,
+      "loss_100y_point": 21367048.4206,
+      "occupancy": "RES3F",
+      "runs_read": 42,
+      "value_mid_usd_2026": 135978538.396,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3396741",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 2.46499061584,
+      "eal_event_table": 1538800.27875,
+      "ffh_m": 0.011,
+      "loss_100y_point": 29279337.5518,
+      "occupancy": "RES3F",
+      "runs_read": 45,
+      "value_mid_usd_2026": 67929871.7808,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3048341",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_475",
+      "depth_100y_point": 1.79323816299,
+      "eal_event_table": 1443033.29693,
+      "ffh_m": 0.59,
+      "loss_100y_point": 40986839.2425,
+      "occupancy": "COM7",
+      "runs_read": 42,
+      "value_mid_usd_2026": 293862355.439,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3424124",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.423753738403,
+      "eal_event_table": 1327884.49248,
+      "ffh_m": 0.084,
+      "loss_100y_point": 29390402.7485,
+      "occupancy": "RES3F",
+      "runs_read": 34,
+      "value_mid_usd_2026": 172558904.701,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3391840",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.867902755737,
+      "eal_event_table": 1131198.40009,
+      "ffh_m": 0.004,
+      "loss_100y_point": 28540727.4108,
+      "occupancy": "RES3F",
+      "runs_read": 36,
+      "value_mid_usd_2026": 103773218.524,
+      "value_substitute": true
+     }
+    },
+    {
+     "item": "B-3062572",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.0530605316162,
+      "eal_event_table": 1081190.23909,
+      "ffh_m": 0.038,
+      "loss_100y_point": 20797009.5453,
+      "occupancy": "RES3E",
+      "runs_read": 36,
+      "value_mid_usd_2026": 138191516.456,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3413889",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.807464599609,
+      "eal_event_table": 902536.287226,
+      "ffh_m": 0.11,
+      "loss_100y_point": 30927962.7003,
+      "occupancy": "RES3F",
+      "runs_read": 27,
+      "value_mid_usd_2026": 119575453.424,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3000519",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_431",
+      "depth_100y_point": 0.805852890015,
+      "eal_event_table": 870024.41332,
+      "ffh_m": 0.008,
+      "loss_100y_point": 23911325.1357,
+      "occupancy": "COM4",
+      "runs_read": 41,
+      "value_mid_usd_2026": 121341772.149,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3000037",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 1.13064312935,
+      "eal_event_table": 787501.803314,
+      "ffh_m": 0.02,
+      "loss_100y_point": 16293904.7256,
+      "occupancy": "RES3F",
+      "runs_read": 37,
+      "value_mid_usd_2026": 56884493.9232,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3058223",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.552875518799,
+      "eal_event_table": 723616.793306,
+      "ffh_m": 0.543,
+      "loss_100y_point": 31631122.81,
+      "occupancy": "RES3F",
+      "runs_read": 38,
+      "value_mid_usd_2026": 210419645.687,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3424177",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 1.64100146294,
+      "eal_event_table": 719343.525789,
+      "ffh_m": 0.081,
+      "loss_100y_point": 15495078.3211,
+      "occupancy": "RES3F",
+      "runs_read": 40,
+      "value_mid_usd_2026": 48326922.7789,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3391186",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.358878612518,
+      "eal_event_table": 718565.726912,
+      "ffh_m": 0.052,
+      "loss_100y_point": 10663352.9686,
+      "occupancy": "RES3F",
+      "runs_read": 39,
+      "value_mid_usd_2026": 66391277.6443,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3255603",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_467",
+      "depth_100y_point": 0.599427223206,
+      "eal_event_table": 710447.061954,
+      "ffh_m": 0.102,
+      "loss_100y_point": 39880382.8685,
+      "occupancy": "COM5",
+      "runs_read": 25,
+      "value_mid_usd_2026": 362548935.168,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3426897",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_375",
+      "depth_100y_point": 0.434518098831,
+      "eal_event_table": 651141.348936,
+      "ffh_m": 0.0762,
+      "loss_100y_point": 16314193.488,
+      "occupancy": "COM3",
+      "runs_read": 35,
+      "value_mid_usd_2026": 171246106.503,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3338413",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "Y",
+      "curve_id": "hazus_struct_205",
+      "depth_100y_point": 1.06018614769,
+      "eal_event_table": 630468.247704,
+      "ffh_m": 0.311,
+      "loss_100y_point": 12051756.9541,
+      "occupancy": "RES3F",
+      "runs_read": 47,
+      "value_mid_usd_2026": 56385444.7054,
+      "value_substitute": false
+     }
+    },
+    {
+     "item": "B-3398096",
+     "reason": "among the largest 0.1% of EAL",
+     "values": {
+      "basement": "N",
+      "curve_id": "hazus_struct_204",
+      "depth_100y_point": 0.765652894974,
+      "eal_event_table": 580842.473801,
+      "ffh_m": 0.027,
+      "loss_100y_point": 13387172.6049,
+      "occupancy": "RES3F",
+      "runs_read": 37,
+      "value_mid_usd_2026": 50959527.2246,
+      "value_substitute": false
+     }
+    }
+   ]
+  },
+  "summary": [
+   {
+    "checked": true,
+    "id": "f6_loss_without_wet_run",
+    "kind": "invariant",
+    "n_examined": 16827,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "f6_loss_without_any_storm",
+    "kind": "invariant",
+    "n_examined": 16827,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "f6_event_loss_dry_wall",
+    "kind": "invariant",
+    "n_examined": 238833,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "0 flagged; wall depth tolerance 1 mm (heights published to the mm) [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_loss_at_t_without_depth",
+    "kind": "invariant",
+    "n_examined": 50529,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "f6_substation_dry",
+    "kind": "invariant",
+    "n_examined": 2400,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "f6_ratio_bounds",
+    "kind": "invariant",
+    "n_examined": 308589,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "0 flagged; tolerance 1e-12 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_loss_is_ratio_times_value",
+    "kind": "invariant",
+    "n_examined": 241233,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "relative 1e-06 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_ratio_monotone_in_depth",
+    "kind": "invariant",
+    "n_examined": 241233,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "0 flagged; tolerance 1e-12 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_rarity_order",
+    "kind": "invariant",
+    "n_examined": 67404,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "",
+    "threshold": "0 flagged"
+   },
+   {
+    "checked": true,
+    "id": "f6_event_sums",
+    "kind": "invariant",
+    "n_examined": 750,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_building_eal",
+    "kind": "invariant",
+    "n_examined": 33654,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_year_table",
+    "kind": "invariant",
+    "n_examined": 191,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_exceedance",
+    "kind": "invariant",
+    "n_examined": 251,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "probability tolerance 1e-09 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f6_one_in_t",
+    "kind": "invariant",
+    "n_examined": 72,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f7_avoided_nonnegative",
+    "kind": "invariant",
+    "n_examined": 199137,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F7",
+    "tag": "P",
+    "threshold": "below -1e-12 x max(baseline, $1) [P]"
+   },
+   {
+    "checked": true,
+    "id": "f7_avoided_bounds",
+    "kind": "invariant",
+    "n_examined": 185817,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F7",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f7_break_even",
+    "kind": "invariant",
+    "n_examined": 1716,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F7",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f7_sums",
+    "kind": "invariant",
+    "n_examined": 290,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F7",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f7_monotone_in_height",
+    "kind": "invariant",
+    "n_examined": 218847,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F7",
+    "tag": "P",
+    "threshold": "1e-12 x max(baseline, $1) (buildings), $0.01 (substations) [P]"
+   },
+   {
+    "checked": true,
+    "id": "f7_fill_zero_at_high_end",
+    "kind": "screen",
+    "n_examined": 5840,
+    "n_flagged": 2413,
+    "note": "",
+    "stage": "F7",
+    "tag": "P",
+    "threshold": "|avoided| <= 1e-12 x max(baseline, $1) [P]"
+   },
+   {
+    "checked": true,
+    "id": "f8_trigger_levels",
+    "kind": "invariant",
+    "n_examined": 156,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F8",
+    "tag": "P",
+    "threshold": "relative 1e-8 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f8_payouts",
+    "kind": "invariant",
+    "n_examined": 348,
+    "n_flagged": 0,
+    "note": "basis-risk figures not recomputed for more_years (no year-aligned losses published)",
+    "stage": "F8",
+    "tag": "P",
+    "threshold": "relative 1e-7 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f8_storm_panel",
+    "kind": "invariant",
+    "n_examined": 16,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F8",
+    "tag": "P",
+    "threshold": "share tolerance 1e-8 [P]"
+   },
+   {
+    "checked": true,
+    "id": "f8_day_scores",
+    "kind": "invariant",
+    "n_examined": 269,
+    "n_flagged": 0,
+    "note": "not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative",
+    "stage": "F8",
+    "tag": "P",
+    "threshold": "exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 relative (day_indices.csv prints 6 significant digits) [P]"
+   },
+   {
+    "checked": false,
+    "id": "f9_scores_from_predictions",
+    "kind": "invariant",
+    "n_examined": 0,
+    "n_flagged": 0,
+    "note": "the held-out predictions are not published (they are in the cache, data/cache/flood/f9/predict/eval/, one compressed grid per year, not committed); only the scores and their hit/miss/false-alarm counts are in f9/scores.json",
+    "stage": "F9",
+    "tag": "",
+    "threshold": ""
+   },
+   {
+    "checked": true,
+    "id": "f9_scores_from_counts",
+    "kind": "invariant",
+    "n_examined": 15,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F9",
+    "tag": "P",
+    "threshold": "1e-4 (scores printed to 4 decimals) [P]"
+   },
+   {
+    "checked": true,
+    "id": "f9_extended_year_table",
+    "kind": "invariant",
+    "n_examined": 2208,
+    "n_flagged": 0,
+    "note": "",
+    "stage": "F9",
+    "tag": "P",
+    "threshold": "relative 1e-09 + $0.01; probability 1e-09 [P]"
+   },
+   {
+    "checked": true,
+    "id": "top_losses",
+    "kind": "screen",
+    "n_examined": 16827,
+    "n_flagged": 17,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "top 0.1% [P]"
+   },
+   {
+    "checked": true,
+    "id": "robust_z_wet",
+    "kind": "screen",
+    "n_examined": 10639,
+    "n_flagged": 4179,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "|z| > 4 [P]"
+   },
+   {
+    "checked": true,
+    "id": "lone_wet",
+    "kind": "screen",
+    "n_examined": 10639,
+    "n_flagged": 61,
+    "note": "",
+    "stage": "F6",
+    "tag": "P",
+    "threshold": "50 m [P]"
+   }
+  ]
+ },
+ "title": "Plausibility of Brooklyn's own outputs F6 to F9 (B3)"
+}
