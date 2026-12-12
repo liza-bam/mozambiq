@@ -56,6 +56,7 @@ class HazardBuild:
     outside_tabulated_support: int = 0
     warnings: list[str] = field(default_factory=list)
     files: list[str] = field(default_factory=list)
+    periods: dict[str, list[int]] = field(default_factory=dict)
     seconds: float = 0.0
 
 
@@ -161,13 +162,31 @@ def evaluate_cells(
     return values, failures
 
 
+def _unit(unit: Any) -> str | None:
+    """A measurement's unit as text: an enum member's value, or the string itself."""
+    if unit is None:
+        return None
+    return str(getattr(unit, "value", unit))
+
+
+def horizon_of(period: Any) -> int | None:
+    """The horizon a period stands for: its year, or the middle of a window (CRC Open's
+    ten-year climatologies are "around each horizon: 2050 is 2046-2055"); None for a period
+    without years."""
+    if period.start is None or period.end is None:
+        return None
+    if period.start == period.end:
+        return int(period.start)
+    return int(period.start + (period.end - period.start + 1) // 2 - 1)
+
+
 def _series_meta(dataset: Dataset) -> dict[str, Any]:
     meta = dataset.metadata
     series = meta.spec.series[0]
     measurement = series.variable.measurement
     probability = series.probability
     return {
-        "unit": getattr(getattr(measurement, "unit", None), "value", None),
+        "unit": _unit(getattr(measurement, "unit", None)),
         "value_semantics": series.variable.label or getattr(measurement, "quantity", None),
         "tail": probability.tail.value if probability and probability.tail else None,
         "probability_semantics": "annual_value_distribution"

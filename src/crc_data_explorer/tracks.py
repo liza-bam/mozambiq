@@ -1,21 +1,25 @@
 """IBTrACS tropical cyclone tracks for the explorer (the worked example of explorer v2).
 
-Reads the North Atlantic basin subset through crc-sdk's ``IBTrACSPlan`` (cached, checksummed),
-keeps every storm with at least one best-track point inside the Texas box, clips each track
-to a wide Gulf box so the approach is visible, and writes one compact JSON file with one
-record per storm and one row per track point. Winds are WMO agency winds (knots) when
-present, else the US agency wind, with a flag; the Saffir-Simpson category is NOAA's
-``USA_SSHS`` as published. Track points are observations, not asset winds or curves.
+The committed ``site/data/sources/ibtracs.json`` was built with crc-sdk 0.11's ``IBTrACSPlan``:
+the North Atlantic basin subset, every storm with at least one best-track point inside the
+Texas box, each track clipped to a wide Gulf box so the approach is visible, one record per
+storm and one row per track point. Winds are WMO agency winds (knots) when present, else the
+US agency wind, with a flag; the Saffir-Simpson category is NOAA's ``USA_SSHS`` as published.
+Track points are observations, not asset winds or curves.
+
+crc-sdk 1.2 cannot rebuild that file: ``IBTrACS(agency=...)`` returns only the agency's
+maximum sustained wind and minimum central pressure per point (``ibtracs_rows`` in
+``crc_sdk/_observed_decoders.py``), without the storm name, season, nature, ``USA_SSHS``,
+quadrant wind radii, RMW or ROCI that the storm layer and the hail tour use. ``build_tracks``
+therefore stops with an error and the committed file stays as it is; ``storm_records`` and
+the helpers below are kept for the day crc-sdk returns those columns.
 """
 
 from __future__ import annotations
 
-import time
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
-
-from lab_common.texas import write_json_atomic
 
 TEXAS = (-106.645646, 25.837377, -93.508292, 36.500704)
 WIDE_BOX = (-110.0, 14.0, -75.0, 45.0)
@@ -135,70 +139,21 @@ def storm_records(
     return storms
 
 
-def build_tracks(cache_dir: Path, out: Path) -> dict[str, Any]:
-    from crc_sdk.workflows import IBTrACSPlan
+#: the IBTrACS columns ``storm_records`` needs that crc-sdk 1.2's ``IBTrACS`` does not return
+MISSING_IN_CRC_SDK = (
+    "NAME", "SEASON", "NATURE", "USA_SSHS", "USA_R34_*", "USA_R50_*", "USA_R64_*", "USA_RMW",
+    "USA_ROCI",
+)  # fmt: skip
 
-    started = time.time()
-    plan = IBTrACSPlan("NA", cache_dir / "ibtracs").years(*SEASONS)
-    source = dict(plan.prefetch())
-    rows: list[dict[str, Any]] = []
-    for batch in plan.batches():
-        rows.extend(batch.to_pylist())
-    storms = storm_records(rows)
-    with_wind = sum(1 for s in storms if s["max_wind_kt"] is not None)
-    payload = {
-        "source": "NOAA NCEI IBTrACS v04r01, North Atlantic basin, via crc-sdk IBTrACSPlan",
-        "citation": CITATION,
-        "licence": "U.S. government work; attribution requested",
-        "url": source.get("url"),
-        "sha256": source.get("sha256"),
-        "retrieved_at": source.get("retrieved_at"),
-        "seasons": list(SEASONS),
-        "texas_box": TEXAS,
-        "clip_box": WIDE_BOX,
-        "rule": "storms with at least one best-track point inside the Texas box; "
-        "tracks clipped to the clip box",
-        "point_fields": [
-            "lon",
-            "lat",
-            "wind_kt",
-            "pressure_mb",
-            "category",
-            "time_utc",
-            "nature",
-            "r34_nm",
-            "r50_nm",
-            "r64_nm",
-            "rmw_nm",
-            "roci_nm",
-        ],
-        "extent_note": "r34/r50/r64 are US agency estimates of the largest radius of 34, 50 and "
-        "64 kt winds in the NE, SE, SW and NW quadrants (nautical miles); rmw is the radius of "
-        "maximum wind, roci the radius of the outermost closed isobar; null where IBTrACS has none",
-        "wind_note": "WMO agency wind where present, else US agency wind (wind_source says which); "
-        "knots, 10-minute or 1-minute mean per agency; category is NOAA USA_SSHS",
-        "storms": storms,
-    }
-    write_json_atomic(out, payload)
-    return {
-        "layer": "ibtracs",
-        "file": str(out),
-        "basin": "NA",
-        "seasons": list(SEASONS),
-        "rows_read": len(rows),
-        "storms_crossing_texas": len(storms),
-        "storms_with_wind": with_wind,
-        "storms_with_r34": sum(1 for s in storms if s["extent_points"]["r34"]),
-        "storms_with_r64": sum(1 for s in storms if s["extent_points"]["r64"]),
-        "storms_with_rmw": sum(1 for s in storms if s["extent_points"]["rmw"]),
-        "storms_with_roci": sum(1 for s in storms if s["extent_points"]["roci"]),
-        "track_points": sum(len(s["points"]) for s in storms),
-        "source": {
-            k: str(v)[:200]
-            for k, v in source.items()
-            if k in ("url", "version", "sha256", "retrieved_at", "citation", "terms_url")
-        },
-        "licence": payload["licence"],
-        "seconds": round(time.time() - started, 1),
-        "bytes": out.stat().st_size,
-    }
+
+def build_tracks(cache_dir: Path, out: Path) -> dict[str, Any]:
+    """Stops: crc-sdk 1.2 does not return the columns this layer is built from.
+
+    The committed ``out`` (built with crc-sdk 0.11) is left untouched.
+    """
+    del cache_dir, out
+    raise RuntimeError(
+        "crc-sdk 1.2 IBTrACS(agency=...) returns only maximum wind and minimum pressure per "
+        f"point, not {', '.join(MISSING_IN_CRC_SDK)}; the storm layer cannot be rebuilt and "
+        "the committed site/data/sources/ibtracs.json is kept."
+    )

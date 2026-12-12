@@ -1,19 +1,22 @@
 """E3/E4: the Texas explorer's hazard files, built from CRC Open through crc-sdk.
 
 The file format and the evaluation of curves are in ``lab_common.horizons``; this module
-materializes each CRC Open hazard and checks shipped values against crc-sdk.
+writes each CRC Open variable over Texas to a local Dataset 2.0 file (``CRCOpen().select(...)``)
+and checks shipped values against crc-sdk evaluating the release itself.
+
+Since the CRC Open release of 2026-11-30 a future horizon is a ten-year climatology around it
+(2050 is 2046-2055; ``lab_common.horizons.horizon_of``); river flood keeps single years.
 """
 
 from __future__ import annotations
 
 import math
-import warnings
+import time
 from pathlib import Path
 from typing import Any
 
 import pyarrow as pa
-from crc_sdk.connectors import read_hazard_metadata
-from crc_sdk.workflows.crc_open import CRCOpenPlan
+from crc_sdk import Assets, Bounds, CellColumn, CRCOpen, Dataset, Runtime
 
 from lab_common.horizons import (
     KINDS,
@@ -22,14 +25,16 @@ from lab_common.horizons import (
     HazardBuild,
     _params,
     _round,
-    evaluate,
+    evaluate_cells,
+    flat_curve,
+    horizon_of,
     write_horizon_files,
 )
 
 __all__ = [
     "HAZARDS", "HORIZONS", "KINDS", "RETURN_PERIODS", "SIGNIFICANT_DIGITS", "HazardBuild",
-    "_params", "_round", "build_hazard", "evaluate", "materialize", "verify_against_for_assets",
-    "write_horizon_files",
+    "_params", "_round", "build_hazard", "evaluate_cells", "flat_curve", "horizon_of",
+    "materialize", "variable_id", "verify_against_release", "write_horizon_files",
 ]  # fmt: skip
 
 HORIZONS: tuple[int, ...] = (2030, 2050, 2080)
@@ -43,139 +48,148 @@ HAZARDS: tuple[str, ...] = (
     "spei",
     "hot_days",
 )
+PATHWAY = "ssp585"
+
+
+def variable_id(hazard: str) -> str:
+    """A 0.x CRC Open hazard name as the 1.x variable ID."""
+    return f"crc:{hazard}"
+
+
+def bounds(box: tuple[float, float, float, float]) -> Bounds:
+    return Bounds(west=box[0], south=box[1], east=box[2], north=box[3])
 
 
 def materialize(
-    plan: CRCOpenPlan, hazard: str, cache_dir: Path, *, refresh: bool
-) -> tuple[Path, list[str]]:
-    """Materialize one hazard's canonical Parquet for the plan's area, every horizon.
+    source: CRCOpen,
+    hazard: str,
+    box: tuple[float, float, float, float],
+    cache_dir: Path,
+    runtime: Runtime,
+    *,
+    refresh: bool,
+) -> Path:
+    """One variable's rows over the box, every period, as a local Dataset 2.0 file.
 
-    The file is reused when present; ``refresh`` downloads again. All horizons are
-    kept so any subset can be built from the cache.
+    The file is reused when present; ``refresh`` reads the release again. All periods are
+    kept so any subset of horizons can be built from the file.
     """
     cache_dir.mkdir(parents=True, exist_ok=True)
     target = cache_dir / f"{hazard}.parquet"
-    notes: list[str] = []
     if target.exists() and not refresh:
-        return target, notes
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        plan.hazards([hazard]).materialize(target)
-    notes.extend(str(w.message) for w in caught)
-    return target, notes
+        return target
+    source.select(area=bounds(box), variables=variable_id(hazard)).write(
+        target, overwrite=True, runtime=runtime
+    )
+    return target
 
 
 def build_hazard(
-    plan: CRCOpenPlan,
+    source: CRCOpen,
     hazard: str,
+    box: tuple[float, float, float, float],
     cells_by_resolution: dict[int, set[int]],
     out_dir: Path,
     cache_dir: Path,
+    runtime: Runtime,
     *,
+    release: str,
     horizons: tuple[int, ...] = HORIZONS,
     return_periods: tuple[int, ...] = RETURN_PERIODS,
-    workers: int | None = None,
     refresh: bool = False,
 ) -> HazardBuild:
-    import time
-
     started = time.time()
-    parquet, notes = materialize(plan, hazard, cache_dir, refresh=refresh)
-    meta = read_hazard_metadata(parquet)
-    result = HazardBuild(
-        hazard=hazard,
-        parquet=str(parquet),
-        unit=meta.value_unit,
-        tail=meta.return_period_tail,
-        h3_resolution=meta.h3_resolution,
-        horizons=list(horizons),
-        cells_in_texas=len(cells_by_resolution[meta.h3_resolution]),
-        warnings=notes,
-    )
-    write_horizon_files(
+    parquet = materialize(source, hazard, box, cache_dir, runtime, refresh=refresh)
+    result = write_horizon_files(
         parquet,
         hazard,
         cells_by_resolution,
         out_dir,
         horizons=horizons,
-        pathway=plan.pathway,
-        release=plan.release,
+        pathway=PATHWAY,
+        release=release,
         return_periods=return_periods,
-        workers=workers,
-        result=result,
+        period_of=horizon_of,
     )
+    report = Dataset.open(parquet).metadata.report
+    result.warnings = [f"{d.code}: {d.message}"[:200] for d in report.diagnostics]
+    result.periods = {
+        str(horizon_of(p)): [p.start, p.end]
+        for p in Dataset.open(parquet).metadata.spec.periods
+        if horizon_of(p) in horizons
+    }
     result.seconds = round(time.time() - started, 1)
     return result
 
 
-def verify_against_for_assets(
-    plan: CRCOpenPlan,
+def verify_against_release(
+    source: CRCOpen,
     hazard: str,
     out_dir: Path,
+    runtime: Runtime,
     *,
     sample: int = 5,
     horizons: tuple[int, ...] = HORIZONS,
     return_periods: tuple[int, ...] = RETURN_PERIODS,
     seed: int = 7,
 ) -> dict[str, Any]:
-    """The Phase 1 'done' test: shipped values equal ``for_assets`` at sampled cells."""
+    """The Phase 1 'done' test: shipped values equal crc-sdk evaluating the release itself
+    (``CRCOpen().select(...).evaluate(Assets(...))``) at sampled cells."""
     import json
     import random
-    import tempfile
-
-    import pyarrow.parquet as pq
 
     first = json.loads((out_dir / hazard / f"{horizons[0]}.json").read_text())
     rng = random.Random(seed)
-    tabulated_kind = first["kinds"].index("tabulated")
-    candidates = [i for i, p in enumerate(first["params"]) if p[0] != tabulated_kind]
+    skip = {first["kinds"].index("tabulated"), first["kinds"].index("no_data")}
+    candidates = [i for i, p in enumerate(first["params"]) if p[0] not in skip]
     chosen = rng.sample(candidates, min(sample, len(candidates)))
     cell_ids = [int(first["cells"][i], 16) for i in chosen]
-    assets = pa.table(
-        {"asset_id": [f"cell-{i}" for i in chosen], "cell_index": pa.array(cell_ids, pa.uint64())}
+    assets = Assets(
+        {"asset_id": [f"{c:x}" for c in cell_ids], "cell_id": pa.array(cell_ids, pa.uint64())},
+        location=CellColumn(),
     )
-    with tempfile.TemporaryDirectory() as tmp:
-        target = Path(tmp) / "eval.parquet"
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            (
-                plan.hazards([hazard])
-                .horizons(list(horizons))
-                .for_assets(assets)
-                .select(horizons=list(horizons), pathways=[plan.pathway])
-                .return_periods(list(return_periods))
-                .write_parquet(target)
-            )
-        evaluated = pq.read_table(target).to_pylist()
+    periods = {
+        horizon_of(s.period): s.period
+        for s in source.inspect(runtime=runtime).series
+        if s.variable.id == variable_id(hazard)
+        and s.period is not None
+        and horizon_of(s.period) in horizons
+    }
+    table = (
+        source.select(variables=variable_id(hazard), periods=list(periods.values()))
+        .evaluate(assets)
+        .return_periods(list(return_periods))
+        .read(runtime=runtime)
+        .table
+    )
+    by_period = {p.id: h for h, p in periods.items()}
     checked = 0
     mismatches: list[dict[str, Any]] = []
-    for horizon in horizons:
-        shipped = json.loads((out_dir / hazard / f"{horizon}.json").read_text())
-        index = {cell: i for i, cell in enumerate(shipped["cells"])}
-        for row in evaluated:
-            if row["horizon"] != horizon:
-                continue
-            cell = f"{row['cell_index']:x}"
-            ours = shipped["values"][index[cell]]
-            for rp, mine in zip(return_periods, ours, strict=True):
-                theirs = row[f"value_rp{rp}"]
-                checked += 1
-                if theirs is None and mine is None:
-                    continue
-                if (
-                    theirs is None
-                    or mine is None
-                    or not math.isclose(theirs, mine, rel_tol=1e-5, abs_tol=1e-6)
-                ):
-                    mismatches.append(
-                        {
-                            "cell": cell,
-                            "horizon": horizon,
-                            "rp": rp,
-                            "shipped": mine,
-                            "for_assets": theirs,
-                        }
-                    )
+    shipped_files = {h: json.loads((out_dir / hazard / f"{h}.json").read_text()) for h in horizons}
+    columns = ["asset_id", "period_id", "query_value", "value"]
+    for row in table.select(columns).to_pylist():
+        horizon = by_period[row["period_id"]]
+        shipped = shipped_files[horizon]
+        index = shipped["cells"].index(row["asset_id"])
+        mine = shipped["values"][index][return_periods.index(int(row["query_value"]))]
+        theirs = row["value"]
+        checked += 1
+        if theirs is None and mine is None:
+            continue
+        if (
+            theirs is None
+            or mine is None
+            or not math.isclose(theirs, mine, rel_tol=1e-5, abs_tol=1e-6)
+        ):
+            mismatches.append(
+                {
+                    "cell": row["asset_id"],
+                    "horizon": horizon,
+                    "rp": int(row["query_value"]),
+                    "shipped": mine,
+                    "evaluate": theirs,
+                }
+            )
     return {
         "hazard": hazard,
         "cells": [f"{c:x}" for c in cell_ids],

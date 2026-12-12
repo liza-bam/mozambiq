@@ -65,42 +65,33 @@ def test_return_periods_match_requirement_e4() -> None:
 
 
 def test_evaluate_handles_tabulated_rows_outside_support() -> None:
-    """A tabulated curve with knots near the rare end gives nulls elsewhere, not an error."""
-    from crc_sdk.workflows.distributions import return_periods_to_probabilities
+    """A quantile curve with knots near the rare end gives nulls elsewhere, not an error."""
+    import crc_framework as cf
+    from crc_sdk import Dataset, Probability, QuantileColumns, Variable
 
-    rows = [
+    cells = [599686042433355775, 599686030622195711]  # H3 r5
+    dataset = Dataset.from_quantiles(
         {
-            "curve_kind": "fitted",
-            "curve_type": "gumbel_r",
-            "curve_location": 10.0,
-            "curve_scale": 2.0,
-            "curve_shape": None,
-            "curve_atom_probability": None,
-            "curve_atom_location": None,
-            "curve_probabilities": None,
-            "curve_values": None,
+            "support_id": [f"h3:{c:x}" for c in cells],
+            "cell": pa.array(cells, pa.uint64()),
+            "value": [[10.0, 12.0, 15.0], [0.0, 0.5, 1.0]],
         },
-        {
-            "curve_kind": "tabulated",
-            "curve_type": "linear_probability",
-            "curve_location": None,
-            "curve_scale": None,
-            "curve_shape": None,
-            "curve_atom_probability": None,
-            "curve_atom_location": None,
-            "curve_probabilities": [0.996, 0.998, 0.999],
-            "curve_values": [0.0, 0.5, 1.0],
-        },
-    ]
-    table = pa.Table.from_pylist(rows)
-    probabilities = return_periods_to_probabilities(hazards.RETURN_PERIODS, tail="upper")
-    values, outside = hazards.evaluate(table, rows, probabilities, workers=1)
-    assert len(values) == 2
-    assert all(v is not None for v in values[0])
-    assert values[0][-1] > values[0][0]
-    assert values[1][:7] == (None,) * 7
-    assert values[1][7] == pytest.approx(0.5)
-    assert outside == 7
+        columns=QuantileColumns(cell="cell", probabilities=(0.996, 0.998, 0.999)),
+        variable=Variable("test:x", measurement=cf.Measurement(quantity="x", unit="m")),
+        probability=Probability.annual(tail=cf.Tail.UPPER),
+    )
+    values, failures = hazards.evaluate_cells(dataset, cells, hazards.RETURN_PERIODS)
+    assert values[cells[1]][:7] == [None] * 7
+    assert values[cells[1]][7] == pytest.approx(0.5)
+    assert failures[cells[1]] == {"query_outside_support"}
+
+
+def test_horizon_is_the_middle_of_a_ten_year_window() -> None:
+    from crc_sdk import Period
+
+    assert hazards.horizon_of(Period.window(2046, 2055)) == 2050
+    assert hazards.horizon_of(Period.window(2021, 2030)) == 2025
+    assert hazards.horizon_of(Period.window(2030, 2030)) == 2030
 
 
 def test_registry_and_sources_are_valid_json() -> None:

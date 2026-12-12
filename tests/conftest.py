@@ -16,8 +16,6 @@ HERE = Path(__file__).parent
 
 #: whole test files whose subject still imports removed crc-sdk modules
 PARKED_FILES = {
-    "test_explorer.py": "explorer: crc_sdk.connectors, CRC Open through HazardDataset",
-    "test_sources.py": "explorer sources: HazardDataset, IBTrACSPlan, NOAAExtremeWaterLevelPlan",
     "validation/test_data_source_check_era5.py": "draft assessment, not yet ported",
     "validation/test_data_source_check_jrc_flood_011.py": (
         "the 0.11 assessment (fitted curves), kept as the previous version"
@@ -25,11 +23,7 @@ PARKED_FILES = {
     "validation/test_data_source_check_noaa_water_levels.py": "draft assessment, not yet ported",
 }
 #: single tests in files that otherwise run
-PARKED_TESTS = {
-    "test_crc_surface.py::test_real_repository_uses_only_names_the_installed_upstream_has": (
-        "true again when every project is ported"
-    ),
-}
+PARKED_TESTS: dict[str, str] = {}
 
 
 def pytest_ignore_collect(collection_path: Path) -> bool | None:

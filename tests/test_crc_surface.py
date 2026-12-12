@@ -212,10 +212,26 @@ def test_check_reports_missing_names_private_first(tmp_path: Path, fake_package:
     assert cs.check(ok, PKG, out=io.StringIO()) == 0
 
 
+#: files that keep 0.11 names on purpose: the 0.11 JRC flood assessment, kept as the previous
+#: version, and the two unpublished drafts (ERA5, NOAA water levels) not yet ported
+KEPT_ON_0_11 = {
+    "src/data_source_check/adapters/crc/jrc_flood_011.py",
+    "src/data_source_check/adapters/crc/era5.py",
+    "src/data_source_check/adapters/crc/noaa_water_levels.py",
+    "tests/validation/test_data_source_check_era5.py",
+    "tests/validation/test_data_source_check_noaa_water_levels.py",
+}
+
+
 def test_real_repository_uses_only_names_the_installed_upstream_has() -> None:
-    """Fails right after a pin move if crc-sdk or crc-framework dropped a name crc-lab uses."""
+    """Fails right after a pin move if crc-sdk or crc-framework dropped a name crc-lab uses,
+    outside the files kept on 0.11 on purpose."""
     surface = cs.collect()
     assert len(surface.names) > 50  # the collector found the real uses
-    out = io.StringIO()
-    code = cs.check(surface, out=out)
-    assert code == 0, out.getvalue()
+    gone = {
+        use.rsplit(":", 1)[0]
+        for name, uses in surface.names.items()
+        if cs.resolve(name) is not None
+        for use in uses
+    }
+    assert gone <= KEPT_ON_0_11, sorted(gone - KEPT_ON_0_11)

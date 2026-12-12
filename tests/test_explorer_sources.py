@@ -89,30 +89,136 @@ def test_coops_feature_orders_published_levels_by_return_period() -> None:
 
 def test_station_features_carry_curve_and_params() -> None:
     point = shapely.Point(-97.68, 30.25)
-    row = {
-        "source_geometry": shapely.to_wkb(point),
-        "source_id": "noaa-ghcnh:USW00013904",
-        "hazard_name": "ghcnh_temperature_max",
-        "horizon": 2012,
-        "cell_index": 599661791974260735,
-        "curve_kind": "fitted",
-        "curve_type": "genextreme",
-        "curve_location": 40.4,
-        "curve_scale": 1.47,
-        "curve_shape": 0.24,
-        "curve_atom_probability": None,
-        "curve_atom_location": None,
-        "curve_probabilities": None,
+    row = {  # a Dataset 2.0 row as crc-sdk 1.2 writes a fitted station
+        "variable_id": "ghcnh:annual_maximum_daily_maximum_temperature",
+        "scenario_id": None,
+        "period_id": "2000-2024",
+        "support_id": "USW00013904@0123456789abcdef0123",
+        "cell_id": 617174794458152959,
+        "geometry": shapely.to_wkb(point),
+        "curve": {
+            "kind": "parametric",
+            "parametric": {"family": "genextreme", "location": 40.4, "scale": 1.47, "shape": 0.24},
+        },
+        "fit": None,
+        "failure": None,
     }
     values = [tuple(float(40 + i) for i in range(len(sources.RETURN_PERIODS)))]
-    feats = sources.station_features([row], values, {"noaa-ghcnh:USW00013904": "AUSTIN"}, "degC")
+    feats = sources.station_features([row], values, {"USW00013904": "AUSTIN"}, "degC", horizon=2012)
     assert len(feats) == 1
     p = feats[0]["properties"]
     assert feats[0]["geometry"]["coordinates"] == [-97.68, 30.25]
-    assert p["label"].startswith("AUSTIN")
+    assert p["label"] == "AUSTIN (USW00013904)" and p["station"] == "USW00013904"
+    assert p["horizon"] == 2012 and p["cell_index"] == f"{617174794458152959:x}"
     assert p["curve"]["return_periods"] == list(sources.RETURN_PERIODS)
     assert p["curve"]["values"][0] == 40.0
-    assert p["params"][:2] == [0, "genextreme"]
+    assert p["params"] == [0, "genextreme", 40.4, 1.47, 0.24]
+    failed = {**row, "curve": None, "failure": {"code": "fit_failed", "message": "few years"}}
+    p = sources.station_features([failed], [(None,) * 8], {}, "degC")[0]["properties"]
+    assert p["curve_kind"] == "no_data" and p["params"] == [4, "fit_failed"]
+
+
+def test_coops_levels_adapt_crc_sdk_rows_to_the_feature() -> None:
+    geometry = shapely.to_wkb(shapely.Point(-94.724725, 29.357461))
+    variable = "noaa:8771341:annual_high_water"
+    rows = [  # confidence_intervals() rows of crc-sdk 1.2, in no particular order
+        {
+            "variable_id": variable,
+            "scenario_id": None,
+            "period_id": None,
+            "support_id": "8771341@abc",
+            "cell_id": 1,
+            "geometry": geometry,
+            "coordinate": {"kind": "return_period", "years": rp},
+            "probability": None,
+            "value": level,
+            "interval": None if rp == 100.0 else {"confidence": 0.9, "lower": level - 0.05,
+                                                  "upper": level + 0.05},
+            "station_id": "8771341",
+            "failure": None,
+        }
+        for rp, level in [(10.0, 1.5), (1.01, 0.37), (100.0, 2.4)]
+    ]  # fmt: skip
+    variables = {
+        variable: (
+            "Annual high-water elevation at Galveston Bay Entrance, TX",
+            "noaa:8771341:MHHW:1997-2001",
+        )
+    }
+    levels = sources.coops_levels(rows, variables)
+    assert levels[0]["station_name"] == "Galveston Bay Entrance, TX"
+    assert levels[0]["datum"] == "MHHW" and levels[0]["datum_epoch"] == "1997-2001"
+    feature = sources.coops_feature({}, levels)
+    p = feature["properties"]
+    assert feature["geometry"]["coordinates"] == [-94.72473, 29.35746]
+    assert p["label"] == "Galveston Bay Entrance, TX (8771341)"
+    assert p["datum"] == "MHHW (epoch 1997-2001)"
+    assert p["trend_mm_per_year"] is None and p["station_title"] is None
+    assert p["curve"]["return_periods"] == [1.01, 10.0, 100.0]
+    assert p["curve"]["values"] == [0.37, 1.5, 2.4]
+    assert p["curve"]["upper_90ci"] == [0.42, 1.55, None]
+    assert p["curve"]["unit"] == "m above MHHW"
+    assert sources.coops_levels([], variables) == []
+
+
+def test_largest_by_cell_takes_the_largest_pixel_touching_a_cell() -> None:
+    import h3
+    import numpy as np
+
+    # a pixel of about 90 m that spans several r10 cells, and a point inside one of them
+    pixel = shapely.to_wkb(shapely.box(-97.0, 30.0, -96.999, 30.001))
+    covered = sources.cells_touching(pixel, 10)
+    assert len(covered) > 1 and all(h3.get_resolution(h3.int_to_str(c)) == 10 for c in covered)
+    inside = shapely.to_wkb(shapely.Point(-96.9995, 30.0005))
+    nan = float("nan")
+    values = [[nan, 1.0, 2.0], [nan, 3.0, nan]]
+    cells, largest, counts = sources.largest_by_cell([pixel, inside], values, 10)
+    assert sorted(int(c) for c in cells) == covered
+    shared = list(cells).index(sources.cells_touching(inside, 10)[0])
+    assert counts[shared] == 2 and largest[shared, 1] == 3.0 and largest[shared, 2] == 2.0
+    assert np.isnan(largest[:, 0]).all()  # every pixel empty: stays empty
+
+
+def test_evaluate_points_reads_published_knots_through_crc_sdk() -> None:
+    import pytest
+    from crc_framework import DepthAboveGround, LengthUnit, Tail
+    from crc_sdk import Dataset, Probability, Variable
+
+    depth = Dataset.from_quantiles(
+        {
+            "support_id": ["p1"] * 3,
+            "longitude": [24.0] * 3,
+            "latitude": [60.0] * 3,
+            "probability": [0.9, 0.99, 0.998],
+            "value": [0.5, 1.0, 1.5],
+        },
+        variable=Variable("lab:depth", measurement=DepthAboveGround(unit=LengthUnit.METRE)),
+        probability=Probability.annual(tail=Tail.UPPER),
+    )
+    found = sources.evaluate_points(
+        depth, [("a", 24.0, 60.0), ("far", 30.0, 60.0)], [5, 10, 100, 500]
+    )
+    assert set(found) == {"a"}
+    support, values = found["a"]
+    assert support == "p1"
+    assert values[0] is None  # 5 years lies outside the knots: null, not extrapolated
+    assert values[1:] == pytest.approx([0.5, 1.0, 1.5])
+    assert sources.point_of(shapely.to_wkb(shapely.box(0, 0, 2, 2))) == (1.0, 1.0)
+
+
+def test_box_cells_and_centre_year() -> None:
+    cells = sources.box_cells((-98.0, 30.0, -97.0, 31.0), 4)
+    assert cells == sorted(cells) and 3 <= len(cells) <= 20
+    assert sources._centre_year((1991, 2020)) == 2005 and sources._centre_year((2000, 2024)) == 2012
+
+
+def test_build_tracks_stops_on_the_crc_sdk_gap(tmp_path: Path) -> None:
+    import pytest
+
+    out = tmp_path / "ibtracs.json"
+    with pytest.raises(RuntimeError, match="USA_SSHS"):
+        tracks.build_tracks(tmp_path, out)
+    assert not out.exists()
 
 
 def test_registry_lists_the_sources_layers() -> None:
@@ -170,8 +276,10 @@ def test_registry_lists_the_sources_layers() -> None:
     assert shown == {"CRC-013-FWK", "CRC-014-JRC", "CRC-015-JRC", "CRC-019-JRC"} and shown <= known
     for layer in registry["layers"]:
         assert layer.get("provenance", "crc-sdk") in registry["provenances"]
-    # every map link of the JRC assessment names a layer or a source of the registry
-    records = json.loads((root / "validation" / "data" / "records" / "jrc-flood.json").read_text())
+    # every map link of the JRC assessment names a layer or a source of the registry; the links
+    # are in the 0.11.2 record (the 1.0 record has no charts or map links), which the page keeps
+    folder = root / "validation" / "data" / "records" / "0.11.2"
+    records = json.loads((folder / "jrc-flood.json").read_text())
     ids = {layer["id"] for layer in registry["layers"]}
     linked = [
         link["href"]

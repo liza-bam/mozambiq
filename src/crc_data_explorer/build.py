@@ -9,15 +9,16 @@ from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
 
-from crc_sdk.workflows import HazardDataset
+from crc_sdk import Cache, CRCOpen, Dataset, Runtime
 
-from crc_data_explorer.catalog import write_catalog
+from crc_data_explorer.catalog import catalog_payload, write_catalog
 from crc_data_explorer.hazards import (
     HAZARDS,
     HORIZONS,
+    PATHWAY,
     RETURN_PERIODS,
     build_hazard,
-    verify_against_for_assets,
+    verify_against_release,
 )
 from lab_common import PINNED
 from lab_common.texas import (
@@ -28,20 +29,34 @@ from lab_common.texas import (
 )
 
 
+class TexasCells(dict[int, set[int]]):
+    """Texas cells by H3 resolution, computed the first time a resolution is asked for."""
+
+    def __init__(self, wkb: bytes) -> None:
+        super().__init__()
+        self.wkb = wkb
+
+    def __missing__(self, resolution: int) -> set[int]:
+        self[resolution] = intersecting_cells(self.wkb, resolution)
+        print(f"texas: {len(self[resolution])} cells intersect at r{resolution}")
+        return self[resolution]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("site/data"))
     parser.add_argument("--cache", type=Path, default=Path("data/cache"))
     parser.add_argument("--hazards", nargs="+", default=list(HAZARDS))
     parser.add_argument("--horizons", nargs="+", type=int, default=list(HORIZONS))
-    parser.add_argument("--workers", type=int, default=None)
     parser.add_argument(
-        "--refresh", action="store_true", help="re-download materialized Parquet files"
+        "--refresh",
+        action="store_true",
+        help="read the current release again (moves the cache to it) and rewrite the local files",
     )
     parser.add_argument(
         "--verify",
         action="store_true",
-        help="compare shipped values with for_assets at sampled cells",
+        help="compare shipped values with crc-sdk evaluating the release at sampled cells",
     )
     parser.add_argument("--sample", type=int, default=5)
     args = parser.parse_args(argv)
@@ -50,44 +65,52 @@ def main(argv: list[str] | None = None) -> int:
     out: Path = args.out
     out.mkdir(parents=True, exist_ok=True)
 
-    plan = HazardDataset.crc_open()
-    catalog = plan.catalog()
-    write_catalog(catalog, out / "catalog.json")
-    print(f"catalog: {len(catalog.hazards)} hazards, release {catalog.release}")
+    cache = args.cache / "crc-open-2"
+    runtime = Runtime(cache=(Cache.refresh if args.refresh else Cache.reuse)(cache / "release"))
+    source = CRCOpen()
+    catalog = catalog_payload(source.inspect(runtime=runtime))
+    print(f"catalog: {len(catalog['hazards'])} variables, release {catalog['release']}")
 
     boundary = texas_boundary(args.cache)
     write_geojson(boundary, out / "texas.geojson")
-    resolutions = sorted({catalog.hazards[h].h3_resolution for h in args.hazards})
-    cells = {r: intersecting_cells(boundary.wkb, r) for r in resolutions}
-    for r, c in cells.items():
-        print(f"texas: {len(c)} cells intersect at r{r}")
+    cells = TexasCells(boundary.wkb)  # at each resolution a variable's file declares
 
-    area_plan = plan.for_area(boundary.bounds)
     builds = []
     for hazard in args.hazards:
         build = build_hazard(
-            area_plan,
+            source,
             hazard,
+            boundary.bounds,
             cells,
             out / "hazards",
-            args.cache / "crc-open",
+            cache / catalog["release"],
+            runtime,
+            release=catalog["release"],
             horizons=tuple(args.horizons),
-            workers=args.workers,
             refresh=args.refresh,
         )
         builds.append(build)
+        catalog["hazards"][hazard]["h3_resolution"] = build.h3_resolution
         print(
             f"{hazard}: r{build.h3_resolution}, rows/horizon {build.rows_per_horizon}, "
             f"kinds {build.kinds}, {build.seconds}s"
         )
+    if builds:
+        first = Dataset.open(cache / catalog["release"] / f"{args.hazards[0]}.parquet")
+        resource = first.metadata.source.resources[0] if first.metadata.source else None
+        if resource is not None and resource.attribution:
+            catalog["attribution_index"] = catalog["attribution"]
+            catalog["attribution"] = resource.attribution
+    write_catalog(catalog, out / "catalog.json")
 
     checks = []
     if args.verify:
         for hazard in args.hazards:
-            check = verify_against_for_assets(
-                area_plan,
+            check = verify_against_release(
+                source,
                 hazard,
                 out / "hazards",
+                runtime,
                 sample=args.sample,
                 horizons=tuple(args.horizons),
             )
@@ -101,10 +124,12 @@ def main(argv: list[str] | None = None) -> int:
     manifest = {
         "built_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "versions": {name: version(name) for name in PINNED},
-        "release": catalog.release,
-        "licence": catalog.licence,
-        "attribution": catalog.attribution,
-        "pathway": plan.pathway,
+        "release": catalog["release"],
+        "licence": catalog["licence"],
+        "attribution": catalog["attribution"],
+        "pathway": PATHWAY,
+        "horizon_rule": "a horizon is the ten-year climatology around it (2050: 2046-2055); "
+        "river flood keeps single years",
         "horizons": args.horizons,
         "return_periods": list(RETURN_PERIODS),
         "texas": {

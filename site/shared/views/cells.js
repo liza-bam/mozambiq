@@ -98,7 +98,7 @@ export function showDetail(index) {
   openDetail(layer.title, `${horizonLabel(layer, state.horizon)} · ${layer.source}`);
   const at = vals[rps.indexOf(state.rp)];
   $("detail-meta").innerHTML = kv([[`1 in ${state.rp} years`, `<span class="big">${fmt(at)}</span> <small>${esc(unit)}</small>`], ["Cell", `${payload.cells[index]} <small>H3 r${payload.h3_resolution}</small>`], ["Centre", latLon(centre[0], centre[1])], [layer.kind_label || "Curve kind", esc(kind)], [layer.param_label || "Family / reason", esc(p[1])], ["Pathway", esc(payload.pathway)]], true);
-  const params = kind === "fitted" || kind === "hurdle" ? [["location", p[2]], ["scale", p[3]], ["shape", p[4]]] : kind === "point_mass" ? [["value", p[2]]] : kind === "tabulated" ? [["knots", p[2]]] : [];
+  const params = kind === "fitted" || kind === "hurdle" ? [["location", p[2]], ["scale", p[3]], ["shape", p[4]]] : kind === "point_mass" ? [["value", p[2]]] : kind === "tabulated" || kind === "discrete" ? [["knots", p[2]]] : [];
   if (kind === "hurdle") params.push(["atom probability", p[5]], ["atom location", p[6]]);
   $("detail-params").innerHTML = params.length ? kv([`Raw parameters (${payload.unit}, as shipped)`, ...params.map(([k, v]) => [k, v === null ? "–" : String(v)])]) : "";
   $("detail-table").innerHTML = `<tr><th>Return period</th><th class="num">Non-exceedance</th><th class="num">${esc(unit)}</th></tr>` + rps.map((t, i) => `<tr class="${t === state.rp ? "sel" : ""}"><td>1 in ${t} years</td><td class="num">${payload.probabilities[i]}</td><td class="num">${fmt(vals[i])}</td></tr>`).join("");
