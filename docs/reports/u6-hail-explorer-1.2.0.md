@@ -227,6 +227,60 @@ port (wall seconds, peak resident memory in MB):
 
 No 0.11.2 timings were recorded for the same steps, so there is no before-and-after for the port itself.
 
+### Stage S: after the speedups
+
+Each step was profiled first (`cProfile`), and only what the profile showed was changed. The hail fits
+themselves were not the cost: crc-framework's quantile fits take about 1.4 s of the 42 s curves build, so
+`Runtime(workers=...)` and the larger fit tables of the plan had nothing to gain there. The costs were
+in our own loops and in how often a file was read or evaluated.
+
+Wall seconds and peak resident memory (MB) from `/usr/bin/time -l`, one run each on this machine on
+2026-12-12, same inputs before and after. "Before" is the baseline above; where it was measured again
+in the Stage S session, that figure follows in brackets (the machine was shared with another build, so
+single runs vary by a few seconds).
+
+| Step | Before (s) | After (s) | Peak before (MB) | Peak after (MB) | What did it (technique) | Commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| curves-sensitivity | 148.2 | 62.4 | 1,091 | 1,101 (parent; 3,443 summed over parent and workers) | the ten variant-hazard fits in an ordered process pool (S-a); each written curve file read once (S-c, decode once) | 932ac55, 6577a8e |
+| data (explorer, verify) | 98.0 [76.2] | 36.7 | 913 [975] | 1,105 | each CRC Open file read and evaluated once for its three horizons, not once per horizon (S-e, fewer round trips); the release inspected once, not once per hazard (S-e) | cdefb12, dbfaab6 |
+| radar: build | 68.0 | 15.4 | 234 | 225 | swath areas summed over the hit cells only, labels on their bounding box, not the whole grid (S-b, whole-array work on what matters) | 5f3ddf7 |
+| curves (verify) | 41.7 [42.0] | 28.3 | 931 [957] | 1,293 | each written curve file read once and its table reused for the diagnostics and kinds (S-c) | 6577a8e |
+| storm-events | 38.5 | 11.8 | 2,175 | 1,471 | cells of each distinct county or zone polygon computed once, not once per event (S-f, short-cut the repeated case) | fc7470b |
+| impacts | 20.6 | 6.4 | 219 | 359 | the annual-loss convolutions in a process pool, collected per plant (S-a) | 7074e9e |
+| reporting-bias | 18.0 | 8.4 | 365 | 372 | the 200 bootstrap refits in an ordered process pool; resamples still drawn in order in the parent (S-a) | ba149ba |
+| assets | 5.2 | 4.8 | 552 | 578 | unchanged | |
+| radar: compare_cells | 5.4 | 3.2 | 273 | 336 | unchanged code (run-to-run variation) | |
+| impacts: risk_layer | 4.6 | 4.1 | 233 | 258 | unchanged | |
+
+Peak memory is that of the main process; the pools add workers of a few hundred MB each (8 CPUs). The
+summed figure was sampled with `ps` every 0.5 s for the sensitivity run only.
+
+**Identical outputs.** Every rebuilt output was compared with the same step's output before the change,
+on the same inputs:
+
+- byte for byte: all curve files, diagnostics and sensitivity files, `results.json` and the sensitivity
+  note, the hail and gust site files, the eight explorer hazard files, the explorer layer of Storm Events
+  (`events.bin`), `radar_plants.parquet`, `reporting_bias.parquet`, the CRC expressions, the site files under
+  `site/data/assets/` and the reports;
+- equal as tables (`pyarrow.Table.equals`), with only `built_at` or the snapshot's `retrieved_at` in
+  their embedded cards differing: `events.parquet`, `solar_tx_hail_loss.parquet`; cards and manifests
+  differ in `built_at` (and, for the explorer manifest, the timing fields) only.
+
+No fitted value moved, so the 1e-6 tolerance for curve floats was not needed.
+
+**Equivalence tests** (`tests/test_speed_equivalence.py`; the old paths are copied there as they were):
+swath areas against the full-grid `ndimage.sum` on 40 synthetic days (exact); polyfill of distinct WKB
+against the row-by-row fill (rows and flattened, three resolutions); horizon files against the
+per-horizon loop on curve parts and on two CRC Open files with three horizons (the latter from the local
+cache, skipped without it); the sensitivity run in workers against the serial loop (results and every
+file); the remembered curve table against a fresh read, with and without it, and after a rewrite; the
+bootstrap with 1 and 3 workers against the old loop; pooled against direct `annual_loss`.
+
+**Left in crc-sdk** (seen in the profiles, not changed here, nothing sent upstream): reading a local
+Dataset 2.0 file validates every row and decodes every fit record again (about 3 s for 2,566 curves);
+for river flood at r7 the row-identity check (`_identity.add`) takes about 20 s of the explorer build,
+and the release inspection about 6 s. `just flood-f6` was not profiled in this stage.
+
 ## Checks
 
 | Check | Result |
