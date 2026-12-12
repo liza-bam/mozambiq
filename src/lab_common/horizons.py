@@ -162,6 +162,33 @@ def evaluate_cells(
     return values, failures
 
 
+def evaluate_cells_by_period(
+    dataset: Dataset, cells: Sequence[int], return_periods: Sequence[int]
+) -> dict[str, tuple[dict[int, list[float | None]], dict[int, set[str]]]]:
+    """``evaluate_cells`` for every period of ``dataset`` in one ``evaluate`` call, keyed by
+    period ID (one call over several periods costs about what one call over one period does)."""
+    assets = Assets(
+        {"asset_id": [f"{c:x}" for c in cells], "cell_id": pa.array(list(cells), pa.uint64())},
+        location=CellColumn(),
+    )
+    table = dataset.evaluate(assets).return_periods(list(return_periods)).read().table
+    index = {rp: i for i, rp in enumerate(return_periods)}
+    out: dict[str, tuple[dict[int, list[float | None]], dict[int, set[str]]]] = {}
+    for row in table.select(
+        ["asset_id", "period_id", "support_id", "query_value", "value", "failure"]
+    ).to_pylist():
+        if row["support_id"] is None:
+            continue
+        values, failures = out.setdefault(row["period_id"], ({}, {}))
+        cell = int(row["asset_id"], 16)
+        values.setdefault(cell, [None] * len(return_periods))[index[int(row["query_value"])]] = row[
+            "value"
+        ]
+        if row["failure"] is not None:
+            failures.setdefault(cell, set()).add(row["failure"]["code"])
+    return out
+
+
 def _unit(unit: Any) -> str | None:
     """A measurement's unit as text: an enum member's value, or the string itself."""
     if unit is None:
@@ -233,22 +260,49 @@ def write_horizon_files(
         horizons=list(horizons),
         cells_in_texas=len(cells),
     )
-    for horizon in horizons:
-        rows: list[dict[str, Any]] = []
-        values: dict[int, list[float | None]] = {}
-        outside = 0
-        for dataset in datasets:
-            periods = [p for p in dataset.metadata.spec.periods if period_of(p) == horizon]
-            if not periods:
-                continue
+    # Each file is read and evaluated once for all horizons, then split by period. A horizon
+    # that several periods stand for keeps its own read and evaluate, as before, since their
+    # values per cell would otherwise mix in another order.
+    found_by: dict[tuple[int, int], list[dict[str, Any]]] = {}
+    evaluated: dict[tuple[int, int], dict[str, Any]] = {}
+    for d, dataset in enumerate(datasets):
+        wanted = {
+            h: [p for p in dataset.metadata.spec.periods if period_of(p) == h] for h in horizons
+        }
+        wanted = {h: ps for h, ps in wanted.items() if ps}
+        if all(len(ps) == 1 for ps in wanted.values()):
+            batches = [list(wanted)] if wanted else []
+        else:
+            batches = [[h] for h in wanted]
+        for batch in batches:
+            periods = [p for h in batch for p in wanted[h]]
             part = dataset.select(periods=periods)
             table = part.read().table
             keep = [i for i, c in enumerate(table["cell_id"].to_pylist()) if c in cells]
             found = table.take(pa.array(keep, pa.int64())).to_pylist()
-            rows += [flat_curve(r) for r in found]
-            v, failures = evaluate_cells(
+            by_period = evaluate_cells_by_period(
                 part, sorted({r["cell_id"] for r in found}), return_periods
             )
+            for h in batch:
+                ids = {p.id for p in wanted[h]}
+                found_by[d, h] = [r for r in found if r["period_id"] in ids]
+                merged: tuple[dict[int, Any], dict[int, set[str]]] = ({}, {})
+                for period_id, (v, f) in by_period.items():
+                    if period_id in ids:
+                        merged[0].update(v)
+                        for c, codes in f.items():
+                            merged[1].setdefault(c, set()).update(codes)
+                evaluated[d, h] = {"values": merged[0], "failures": merged[1]}
+    for horizon in horizons:
+        rows: list[dict[str, Any]] = []
+        values: dict[int, list[float | None]] = {}
+        outside = 0
+        for d in range(len(datasets)):
+            if (d, horizon) not in found_by:
+                continue
+            rows += [flat_curve(r) for r in found_by[d, horizon]]
+            v = evaluated[d, horizon]["values"]
+            failures = evaluated[d, horizon]["failures"]
             values.update(v)
             outside += sum(
                 sum(1 for x in v[c] if x is None)
