@@ -225,6 +225,14 @@ flood-nyc-release tag="flood-nyc-v0.1":
 flood-validate-b2a *args:
     uv run --extra flood python -m flood_lab.checks.v_plausibility {{args}}
 
+# Flood validation B2b: what-if analysis of a release (basement fill above the floor, storm-tide onset,
+# two tiers, wet-only neighbourhood screen, sensitivity table; plan-validation-tier.md 5.4, 5.5). Re-runs
+# the builder's engine with one assumption changed; never changes the release. E.g. `just
+# flood-validate-b2b --release data/release/flood-nyc-v0.1 [--maps-cache <flood cache>]`. Writes the
+# record v-sensitivity.json and, git-ignored, CSVs and a summary in data/cache/flood/validation/b2b/
+flood-validate-b2b *args:
+    uv run --extra flood python -m flood_lab.checks.v_sensitivity {{args}}
+
 # NYC citywide flood: the map page's data (site/citywide/data/) from a built release (just flood-nyc-release)
 flood-citywide-page *args:
     uv run --extra flood python -m flood_lab.page_citywide {{args}}
