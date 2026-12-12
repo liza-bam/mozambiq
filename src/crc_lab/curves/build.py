@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--start", type=int, default=am_mod.FIRST_FULL_YEAR)
     parser.add_argument("--sensitivity", action="store_true")
     parser.add_argument(
-        "--verify", action="store_true", help="compare shipped values with for_assets"
+        "--verify", action="store_true", help="compare shipped values with crc-sdk evaluate"
     )
     parser.add_argument("--note", type=Path, default=Path("docs/reports/3-curves-sensitivity.md"))
     args = parser.parse_args(argv)

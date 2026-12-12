@@ -87,7 +87,7 @@ def module(r: dict[str, Any]) -> str | None:
 
 
 def return_levels(assets: pa.Table, curves_dir: Path) -> dict[str, dict[str, list[float | None]]]:
-    """C4: hail and gust return levels at each plant from the Phase 3 curves (``for_assets``)."""
+    """C4: hail and gust return levels at each plant from the Phase 3 curves (crc-sdk ``evaluate``)."""
     points = [
         {"name": a, "lon": lo, "lat": la}
         for a, lo, la in zip(
@@ -337,7 +337,7 @@ def main(argv: list[str] | None = None) -> int:
             "region": "Texas, Oklahoma, New Mexico, Arkansas, Louisiana",
             "source": "NOAA NCEI Storm Events, cleaned by crc-lab (Phase 2); neighbouring states from the same snapshot",
         },
-        "return_levels": "hail (mm) and gust (m/s) at the plant centroid from the Phase 3 curves via for_assets; return periods "
+        "return_levels": "hail (mm) and gust (m/s) at the plant centroid from the Phase 3 curves via crc-sdk evaluate; return periods "
         + ", ".join(map(str, RETURN_PERIODS)),
         "counts": {
             "plants": assets.num_rows,
