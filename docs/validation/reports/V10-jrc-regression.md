@@ -70,11 +70,26 @@ checks them.
   - exit status 1 on a failed re-run;
   - `full` and `extended` runs accepted.
 - **Existing tests.** All 166 earlier validation tests pass.
-- **Live run:** not yet run; see section 5.
+- **Live run** (12 December 2026, 09:58 to 10:02, crc-sdk 1.2.0 and crc-framework 1.2.0, under
+  `caffeinate -dims`):
+  - The run took 3 min 54 s and exited 0; the run's processes peaked at 1.36 GB of memory.
+  - 54 publisher files were confirmed unchanged and used again. 4 were fetched again: the README and
+    tile index (always), plus 2 that could not be confirmed. No EFAS map was downloaded.
+  - All 39 checks were confirmed, in Houston, Austin, Fremont, the Rhine box and the box outside EFAS.
+  - The record lists 35 publisher files.
+  - Against the published records of 25 November (crc-sdk 1.0.0): the nine Texas-box checks show as
+    no longer run, as intended, and no outcome moved.
+  - Numbers moved in 21 checks, all in the way the 1.1.0 changes predict: pixels with one depth are now
+    delivered and dry pixels are noted rather than requested. For example, Houston went from 252,578
+    rows to 274,664, Rhine from 154,353 to 161,168, and Fremont from 9,369 to 9,828. In every area 0
+    depths and 0 probabilities differ from the publisher's.
+  - Staged in `data/cache/validation/staging/page-data/records/jrc-flood.json`; it awaits
+    `just validation-accept jrc-flood`.
 
 ## 5. Next
 
-Yuri's go, then a live regression run on crc-sdk 1.2.0. It must run with the lid open, under
+Yuri reads the monitoring report and accepts the staged record. Later regression runs use the commands
+below. It must run with the lid open, under
 `caffeinate -dims` (with `-i` alone the machine slept), and with `SSL_CERT_FILE` set to certifi's bundle:
 
 ```sh
