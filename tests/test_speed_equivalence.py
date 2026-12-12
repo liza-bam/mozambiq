@@ -217,3 +217,102 @@ def test_horizon_files_of_a_crc_open_file_equal_the_per_horizon_path(tmp_path) -
             [path], path.stem, cells, tmp_path / path.stem, (2030, 2050, 2080), horizon_of
         )
         assert compared == 3 * len(cells[5])
+
+
+def _synthetic_maxima(seed: int = 9):
+    """Annual maxima 1996-2025 around Dallas and Lubbock (two of the sensitivity cities)."""
+    import h3
+    import pyarrow as pa
+
+    rng = np.random.default_rng(seed)
+    cells = [
+        h3.str_to_int(c)
+        for lat, lon in ((32.78, -96.80), (33.58, -101.86))
+        for c in h3.grid_disk(h3.latlng_to_cell(lat, lon, 5), 2)
+    ]
+    rows = [
+        (cell, year, float(rng.gumbel(30, 10)) if rng.random() < 0.4 else 0.0,
+         float(rng.gumbel(25, 5)) if rng.random() < 0.6 else 0.0)
+        for cell in cells
+        for year in range(1996, 2026)
+    ]  # fmt: skip
+    return pa.table(
+        {
+            "cell": pa.array([r[0] for r in rows], pa.uint64()),
+            "year": pa.array([r[1] for r in rows], pa.int32()),
+            "hail_mm": [max(r[2], 0.0) for r in rows],
+            "gust_ms": [max(r[3], 0.0) for r in rows],
+        }
+    )
+
+
+def _sensitivity_run_before(am, end, work):
+    """``crc_lab.curves.sensitivity.run`` before Stage S: one variant and hazard after another."""
+    from crc_lab.curves import fit
+    from crc_lab.curves.annual_maxima import Window
+    from crc_lab.curves.sensitivity import CITIES, SHOW, VARIANTS
+
+    out = {"cities": CITIES, "return_periods": list(SHOW), "variants": []}
+    for variant in VARIANTS:
+        entry = {
+            "name": variant.name, "label": variant.label, "k": variant.k,
+            "start": variant.start, "family": variant.family, "hazards": {},
+        }  # fmt: skip
+        for hazard in fit.HAZARDS:
+            path = work / f"{hazard}-{variant.label}.parquet"
+            warns = fit.fit_hazard(am, hazard, Window(variant.start, end), variant, path)
+            rows = fit.evaluate_points(path, CITIES, return_periods=SHOW)
+            entry["hazards"][hazard] = {
+                "kinds": fit.curve_kind_counts(path),
+                "warnings": warns,
+                "cities": {r["asset_id"]: [r[f"value_rp{t}"] for t in SHOW] for r in rows},
+            }
+        out["variants"].append(entry)
+    return out
+
+
+def test_sensitivity_in_worker_processes_equals_the_serial_run(tmp_path) -> None:
+    import json
+
+    from crc_lab.curves import fit, sensitivity
+
+    am = _synthetic_maxima()
+    old_dir, new_dir = tmp_path / "old", tmp_path / "new"
+    old_dir.mkdir()
+    new_dir.mkdir()
+    fit._TABLES.clear()  # the old path read every file from disk
+    old = _sensitivity_run_before(am, 2025, old_dir)
+    new = sensitivity.run(am, 2025, new_dir, workers=3)
+    assert json.dumps(new) == json.dumps(old)  # same values, same key order
+    assert new["variants"][1]["hazards"][fit.HAIL]["cities"]["Dallas"][0] is not None
+    files = sorted(p.name for p in old_dir.glob("*.parquet"))
+    assert files == sorted(p.name for p in new_dir.glob("*.parquet")) and len(files) >= 10
+    for name in files:
+        assert (old_dir / name).read_bytes() == (new_dir / name).read_bytes(), name
+
+
+def test_remembered_curve_tables_equal_a_fresh_read_and_follow_rewrites(tmp_path) -> None:
+    from crc_sdk import Dataset
+
+    from crc_lab.curves import annual_maxima as am_mod
+    from crc_lab.curves import fit
+
+    am = _synthetic_maxima(4)
+    out = tmp_path / "hail_size.parquet"
+    fit.fit_hazard(am, fit.HAIL, am_mod.Window(1996, 2025), fit.Variant(), out)
+    assert fit._read_table(out).equals(Dataset.open(out).read().table)
+    kinds = fit.curve_kind_counts(out)
+    diag_new = tmp_path / "new.diagnostics.parquet"
+    fit.write_diagnostics([out], diag_new)
+    fit._TABLES.clear()
+    diag_old = tmp_path / "old.diagnostics.parquet"
+    fit.write_diagnostics([out], diag_old)
+    assert fit.curve_kind_counts(out) == kinds
+    assert diag_new.read_bytes() == diag_old.read_bytes()
+    # a rewrite with other data is read again, not served from memory
+    fit.fit_hazard(am, fit.HAIL, am_mod.Window(2005, 2025), fit.Variant(k=0), out)
+    fit._TABLES.clear()
+    fresh = Dataset.open(out).read().table
+    fit.fit_hazard(am, fit.HAIL, am_mod.Window(1996, 2025), fit.Variant(), out)
+    assert not fit._read_table(out).equals(fresh)
+    assert fit._read_table(out).equals(Dataset.open(out).read().table)

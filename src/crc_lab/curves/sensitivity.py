@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import os
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -36,28 +38,54 @@ VARIANTS = [
 SHOW = (10, 50, 100)
 
 
-def run(am: pa.Table, end: int, work: Path) -> dict[str, Any]:
-    """Fit every variant for both hazards; return city values and curve-kind counts per variant."""
+def _variant_hazard(
+    am: pa.Table, end: int, work: Path, variant: fit.Variant, hazard: str
+) -> dict[str, Any]:
+    """One variant and hazard: fit, curve kinds, city values (runs in a worker process)."""
+    path = work / f"{hazard}-{variant.label}.parquet"
+    warns = fit.fit_hazard(am, hazard, Window(variant.start, end), variant, path)
+    rows = fit.evaluate_points(path, CITIES, return_periods=SHOW)
+    return {
+        "kinds": fit.curve_kind_counts(path),
+        "warnings": warns,
+        "cities": {r["asset_id"]: [r[f"value_rp{t}"] for t in SHOW] for r in rows},
+    }
+
+
+def run(am: pa.Table, end: int, work: Path, *, workers: int | None = None) -> dict[str, Any]:
+    """Fit every variant for both hazards; return city values and curve-kind counts per variant.
+
+    The variant-hazard pairs are independent, so they run in ``workers`` processes (default:
+    one per CPU, at most one per pair; 1 runs them here). Results are collected in the order of
+    ``VARIANTS`` and ``fit.HAZARDS`` whatever the order the workers finish in, and each pair
+    writes its own files, so the output does not depend on ``workers``. A caller running this
+    as a script needs the ``if __name__ == "__main__"`` guard (macOS starts workers by spawn).
+    """
+    jobs = [(variant, hazard) for variant in VARIANTS for hazard in fit.HAZARDS]
+    workers = min(workers or os.cpu_count() or 1, len(jobs))
+    if workers > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            done = list(
+                pool.map(
+                    _variant_hazard,
+                    *zip(*[(am, end, work, v, h) for v, h in jobs], strict=True),
+                )
+            )
+    else:
+        done = [_variant_hazard(am, end, work, v, h) for v, h in jobs]
+    results = dict(zip(jobs, done, strict=True))
     out: dict[str, Any] = {"cities": CITIES, "return_periods": list(SHOW), "variants": []}
     for variant in VARIANTS:
-        entry: dict[str, Any] = {
-            "name": variant.name,
-            "label": variant.label,
-            "k": variant.k,
-            "start": variant.start,
-            "family": variant.family,
-            "hazards": {},
-        }
-        for hazard in fit.HAZARDS:
-            path = work / f"{hazard}-{variant.label}.parquet"
-            warns = fit.fit_hazard(am, hazard, Window(variant.start, end), variant, path)
-            rows = fit.evaluate_points(path, CITIES, return_periods=SHOW)
-            entry["hazards"][hazard] = {
-                "kinds": fit.curve_kind_counts(path),
-                "warnings": warns,
-                "cities": {r["asset_id"]: [r[f"value_rp{t}"] for t in SHOW] for r in rows},
+        out["variants"].append(
+            {
+                "name": variant.name,
+                "label": variant.label,
+                "k": variant.k,
+                "start": variant.start,
+                "family": variant.family,
+                "hazards": {hazard: results[variant, hazard] for hazard in fit.HAZARDS},
             }
-        out["variants"].append(entry)
+        )
     return out
 
 
