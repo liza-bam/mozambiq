@@ -1798,6 +1798,13 @@
     "verdict": "not judged"
    },
    {
+    "checks": 14,
+    "id": "v-outcomes",
+    "stage": "B4",
+    "title": "Outcomes analysis of the citywide flood release flood-nyc-v0.1 (B4)",
+    "verdict": "not judged"
+   },
+   {
     "checks": 4,
     "id": "c0",
     "stage": "C0",
@@ -2073,7 +2080,7 @@
     "facts": {
      "confirmed": 9,
      "differs": 0,
-     "not applicable": 7,
+     "not applicable": 8,
      "not checked": 1
     },
     "id": "nfip-redacted-claims",
@@ -2112,7 +2119,7 @@
     "facts": {
      "confirmed": 12,
      "differs": 0,
-     "not applicable": 2,
+     "not applicable": 3,
      "not checked": 0
     },
     "id": "nyc-311",
@@ -2185,6 +2192,19 @@
     "second_reader": null,
     "stage": "F6",
     "title": "NYC Primary Land Use Tax Lot Output (PLUTO), version 26v3 (NYC Open Data `64uk-42ks`)"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 1,
+     "not checked": 0
+    },
+    "id": "nyc-sandy-inundation-zone",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "B4",
+    "title": "Sandy Inundation Zone"
    },
    {
     "facts": {

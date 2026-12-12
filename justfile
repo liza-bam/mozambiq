@@ -233,6 +233,14 @@ flood-validate-b2a *args:
 flood-validate-b2b *args:
     uv run --extra flood python -m flood_lab.checks.v_sensitivity {{args}}
 
+# Flood validation B4: outcomes analysis of a release against NFIP claims, 311 flooding requests and the
+# City's Sandy inundation zone (plan-validation-tier.md §5.6; no retuning); e.g. `just flood-validate-b4
+# --release data/release/flood-nyc-v0.1 [--fetch] [--maps-cache <flood cache>] [--bes-cache <flood cache>]`.
+# Downloads to data/cache/flood/b4/; writes the record v-outcomes.json and, git-ignored, CSVs, a GeoJSON
+# of hits and misses and a summary in data/cache/flood/validation/b4/
+flood-validate-b4 *args:
+    uv run --extra flood python -m flood_lab.checks.v_outcomes {{args}}
+
 # NYC citywide flood: the map page's data (site/citywide/data/) from a built release (just flood-nyc-release)
 flood-citywide-page *args:
     uv run --extra flood python -m flood_lab.page_citywide {{args}}

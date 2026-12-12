@@ -1,0 +1,102 @@
+id = "nyc-sandy-inundation-zone"
+title = "Sandy Inundation Zone"
+publisher = "NYC Department of Small Business Services (SBS), on NYC Open Data"
+checked_on = "2026-12-12"
+stage = "B4"
+level = "facts"
+second_reader_stage = ""
+used_for = ["B4"]
+known_biases = "One storm (Sandy, October 2012), not a frequency. The extent is FEMA Modeling Task Force's final field-verified surge extent (high-water marks and surge sensors to 14 February 2013 on New York City OEM's 1 m elevation model), clipped, by its own comment, 'to 1000ft HSIP buffer': land farther than that from the features of that layer is not shown whatever its water. How the extent was drawn between marks was not read. No depth, no date of water, no building."
+
+[[fact]]
+name = "identifier"
+claimed = "the City's Sandy inundation zone (plan-validation-tier.md §5.6)"
+observed = "NYC Open Data map view uyj8-7rv5 'Sandy Inundation Zone' (assetType map) is built on the table 5xsi-dfpx of the same name (assetType dataset, provenance official), attribution Department of Small Business Services (SBS), category Environment. The table is the one read."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/api/views/5xsi-dfpx.json"
+passage = "uyj8-7rv5: name=Sandy Inundation Zone ; assetType=map ; modifyingViewUid=5xsi-dfpx ; 5xsi-dfpx: name=Sandy Inundation Zone ; assetType=dataset ; attribution=Department of Small Business Services (SBS) ; description=Areas of New York City that were flooded as a result of Hurricane Sandy."
+note = "The plan named the dataset only as 'the City's Sandy inundation zone'; this is the dataset of that name on NYC Open Data."
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://data.cityofnewyork.us/resource/5xsi-dfpx.geojson?$limit=5000&$order=id returns all 492 features as GeoJSON without a token (91,393,030 bytes on 2026-12-12)."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/resource/5xsi-dfpx.geojson?$limit=5000&$order=id"
+passage = "492 features; geometry type MultiPolygon"
+note = "The count of rows was also asked of the API ($select=count(*)): 492."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = ""
+observed = "No licence field on either record (license None, licenseId None). The NYC Open Data terms read for the other city datasets apply (data card nyc-311, fact licence: datasets are 'a public resource available to anyone, without restriction or licensing requirements'; source, version and modifications to be identified when re-published)."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/api/views/5xsi-dfpx.json"
+passage = "license=None ; licenseId=None"
+note = "The general terms were read once and recorded under nyc-311; not read again here."
+verdict_note = "Confirmed that the record carries no licence; the governing terms are the City's general ones."
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "the_geom (multipolygon), comments, state, demsource, id, status, sourcedata, verified. Every one of the 492 rows has comments 'Surge extent clipped to 1000ft HSIP buffer', status 'Final Field-Verified High Resolution', verified 'Yes', demsource 'New York City OEM 1-meter', sourcedata 'USGS Mission Assignment/HWM/Surge Sensor Data thru February 14, 2013'. Only the geometry is used."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/api/views/5xsi-dfpx/files/aae94d3c-719a-4e4c-9be9-4eb7cd79f1b8?download=true&filename=Sandy_Inundation_Zone.xlsx"
+passage = """
+[data dictionary, Column Info] comments | Comment on verified storm surge | FEMA Modeling Task Force information on Storm Surge Sensor data from the USGS
+the_geom | Multipolygon geographic vector coordinates of the Inundation zone
+demsource | Source of digital elevation models (DEM) | New York City OEM
+status | Status of storm surge and HWM verification | Final Field-Verified High Resolution
+sourcedata | Source of data | USGS Mission Assignment/HWM/Surge Sensor Data thru February 14, 2013
+verified | FEMA indicator if storm surge and High Water Marks (HWMs) have been verified | Yes/No"""
+note = "The dictionary's 'Detailed Description' section is empty (the template's questions only). What 'HSIP buffer' clips was not read further; HSIP is likely the Homeland Security Infrastructure Program layer (not verified)."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Polygons along the shores of the five boroughs; union area computed in EPSG:32618 in the B4 record (sandy.zone_area_km2)."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/resource/5xsi-dfpx.geojson?$limit=5000&$order=id"
+passage = "state=New York (every row)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Hurricane Sandy, 29-30 October 2012; marks and sensors to 14 February 2013. Update frequency 'Historical data'."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/api/views/5xsi-dfpx.json"
+passage = "sourcedata=USGS Mission Assignment/HWM/Surge Sensor Data thru February 14, 2013 ; Update Frequency=Historical data"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Rows last updated 2015-11-09 (rowsUpdatedAt 1447111284); made public 11/12/2015. No version label."
+outcome = "confirmed"
+source_url = "https://data.cityofnewyork.us/api/views/5xsi-dfpx.json"
+passage = "rowsUpdatedAt=1447111284 ; Date Made Public=11/12/2015"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "The publisher gives no checksum for an API response; the checksum of our copy is recorded with the file."
+outcome = "not applicable"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "b4/sandy-zone/zone.geojson"
+url = "https://data.cityofnewyork.us/resource/5xsi-dfpx.geojson?%24limit=5000&%24order=id"
+bytes = 91393030
+sha256 = "d72b677b1e82ef9852a9bd6a7ce2bb3aa20cef19ba5495e1780dcc5bced8520d"
+fetched_at = "2026-12-12T17:06:36Z"
