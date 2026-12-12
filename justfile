@@ -233,6 +233,13 @@ flood-validate-b2a *args:
 flood-validate-b2b *args:
     uv run --extra flood python -m flood_lab.checks.v_sensitivity {{args}}
 
+# Flood validation B3: plausibility of Brooklyn's own outputs F6 to F9 (plan-validation-tier.md §7),
+# read from the committed site/flood/data and, if present, F6's event-loss table in the cache. Writes
+# the record v-brooklyn.json and, git-ignored, flagged items and a summary in
+# data/cache/flood/validation/b3/. `--no-event-losses` reads the committed files only
+flood-validate-b3 *args:
+    uv run --extra flood python -m flood_lab.checks.v_brooklyn {{args}}
+
 # NYC citywide flood: the map page's data (site/citywide/data/) from a built release (just flood-nyc-release)
 flood-citywide-page *args:
     uv run --extra flood python -m flood_lab.page_citywide {{args}}
