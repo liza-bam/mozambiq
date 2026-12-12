@@ -115,3 +115,10 @@ def test_a_measure_of_ones_own_equals_the_built_in_one() -> None:
         a = own[f"avoided_{end}"].to_numpy()
         b = built_in[f"measure_fill_avoided_eal_ratio_{end}"].to_numpy()
         assert np.allclose(a, b, equal_nan=True, rtol=0, atol=1e-15)
+
+
+def test_rounding_below_zero_is_written_as_zero_and_a_real_negative_is_kept() -> None:
+    from flood_lab.citywide import measures as cm
+
+    out = cm.avoided(np.array([0.1, 0.1, 0.1]), np.array([0.1 + 1e-17, 0.05, 0.2]))
+    assert out[0] == 0.0 and out[1] == pytest.approx(0.05) and out[2] == pytest.approx(-0.1)

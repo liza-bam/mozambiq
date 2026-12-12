@@ -271,6 +271,9 @@ RELEASE_BIASES = (
     "Curve inputs come from PLUTO by tax lot (occupancy, tallest building's floors, basement code "
     "unverified outside 1-3 family) and the city's elevation table (first-floor height); errors "
     "there move a building's figure. A missing input leaves the figure empty with the reason.",
+    "The per-storm columns keep the classes as mapped; only the per-year figure carries a class "
+    "forward over severity (a rarer storm floods at least as deep, D-20; `rain_class_carried`), "
+    "so in some buildings a rarer storm's per-storm damage reads lower than a more frequent one's.",
     "Rain and storm tide are separate estimates and must not be added. No river flooding.",
 )
 

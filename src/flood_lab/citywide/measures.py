@@ -104,6 +104,17 @@ MEASURE_COSTS = (
 )
 
 
+#: below this size a negative avoided ratio is float rounding of "before less after" and is
+#: written as 0 (B2a, decision of 2026-12-12); a larger negative is kept, for the checks to flag
+ROUNDING = 1e-12
+
+
+def avoided(before: np.ndarray, after: np.ndarray) -> np.ndarray:
+    """Before less after, with rounding below ``ROUNDING`` written as 0."""
+    out = np.asarray(before, float) - np.asarray(after, float)
+    return np.where((out < 0) & (out > -ROUNDING), 0.0, out)
+
+
 def applies(records: pd.DataFrame) -> dict[str, np.ndarray]:
     occ = records["occ"].fillna("").astype(str)
     return {
@@ -153,7 +164,7 @@ def run(
             col = f"measure_{m.name}_avoided_eal_ratio_{end}"
             out[col] = np.nan
             before = year.loc[hit, f"rain_eal_ratio_{end}"].to_numpy(float)
-            out.loc[hit, col] = before - after[f"rain_eal_ratio_{end}"].to_numpy(float)
+            out.loc[hit, col] = avoided(before, after[f"rain_eal_ratio_{end}"].to_numpy(float))
         col = f"measure_{m.name}_avoided_coast_eal_ratio"
         out[col] = np.nan
         if coast is not None:
@@ -161,7 +172,7 @@ def run(
             if coastal.any():
                 c_after = engine.coast_per_year(records[coastal], mc, bands=("central",))
                 before = coast.loc[coastal, "coast_eal_ratio"].to_numpy(float)
-                out.loc[coastal, col] = before - c_after["coast_eal_ratio"].to_numpy(float)
+                out.loc[coastal, col] = avoided(before, c_after["coast_eal_ratio"].to_numpy(float))
     return out
 
 
