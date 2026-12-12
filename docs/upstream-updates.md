@@ -110,6 +110,12 @@ the first look only.
 
 The hail project (`crc_lab`) and the explorer layers are rebuilt only when the release notes or the diff
 touch what they call; step 1 decides this, and the report says which was chosen.
+Both run on 1.x since the port of 2026-12-12 (`docs/reports/u6-hail-explorer-1.2.0.md`). A rebuild is
+compared with the build before it as that report does: the same H3 cell sets, hail and gust curves within
+relative 1e-6 (atom and 1-in-2 to 1-in-100 years), the 1-in-100 hail size at the ten city centres, the
+plant loss totals, and the explorer's hazards cell by cell (these change whenever CRC Open publishes a
+new release). The explorer's source layers (`site/data/sources/`) are built by `just sources`, which needs
+the network; IBTrACS tracks cannot be rebuilt on 1.2.0 (see the report).
 
 ## Findings across versions
 
@@ -145,3 +151,5 @@ On each move, every finding that is not `fixed` or `by design` is checked again 
 | 2026-11-23 | crc-sdk 0.11.1 to 0.11.2 | `docs/reports/u2-crc-sdk-0.11.2.md` |
 | 2026-11-24 | crc-sdk 0.11.2 to 1.0.0 and crc-framework 0.6.0 to 1.0.0 (validation project ported; explorer and hail frozen) | `docs/reports/u3-crc-1.0.0.md` |
 | 2026-11-26 | crc-sdk 1.0.0 to 1.0.1 to 1.1.0 and crc-framework 1.0.0 to 1.0.1 to 1.1.0, four commits (no staged re-run: downloads) | `docs/reports/u4-crc-1.1.0.md` |
+| 2026-12-10 | crc-sdk 1.1.0 to 1.2.0 and crc-framework 1.1.0 to 1.2.0 (pin move; re-validation the same day) | `docs/reports/u5-crc-1.2.0.md`, `docs/validation/reports/V9-crc-1.2.0.md` |
+| 2026-12-12 | Hail project and explorer ported from 0.11.2 to crc-sdk 1.2.0 and crc-framework 1.2.0; explorer on CRC Open `ssp585-global-2026-11-30-dataset2-v1` | `docs/reports/u6-hail-explorer-1.2.0.md` |

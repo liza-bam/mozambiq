@@ -416,7 +416,7 @@ await shot("p-explore");
 }
 await ev("document.querySelector('.tab[data-tab=\"crc-about\"]').click()"); await sleep(1500);
 const about = await ev("document.getElementById('tab-crc-about').innerText");
-check("CRC About lists the sources shown and the SDK catalogue", (await data()).crcAbout === "1" && /Tropical cyclone tracks/.test(about) && /HazardDataset/.test(about) && /crc-sdk 0\.\d+/.test(about), about.slice(0, 200));
+check("CRC About lists the sources shown and the SDK catalogue", (await data()).crcAbout === "1" && /Tropical cyclone tracks/.test(about) && /Samples/.test(about) && /crc-sdk \d+\.\d+\.\d+/.test(about), about.slice(0, 200));
 await shot("p-crc-about");
 check("About links to the hail project and to the assessments", (await ev("[...document.querySelectorAll('#tab-crc-about a')].map((a) => a.getAttribute('href')).join(' ')")).includes("../../hail/") && (await ev("[...document.querySelectorAll('#tab-crc-about a')].some((a) => a.getAttribute('href') === '../')")) === true);
 await open(HAIL); await sleep(500);

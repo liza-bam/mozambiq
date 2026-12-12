@@ -43,11 +43,12 @@ the staging folder on 2026-12-10 and await Yuri's acceptance; JRC flood was paus
 re-run (`docs/validation/reports/V9-crc-1.2.0.md`). From 2026-12-12 its re-run is a regression test
 (profile `full`: four small boxes, unchanged publisher files used again; the Texas box only with
 `--profile extended`; `docs/validation/reports/V10-jrc-regression.md`).
-Only the source validation project is ported,
+The source validation project is ported
 for its four assessed sources; each statement describes what 1.0 does by default (nothing is fitted). The
-explorer, the hail project where it calls CRC, `lab_common/horizons.py`, the ERA5 and NOAA water-level
-drafts and `adapters/crc/jrc_flood_011.py` still use 0.11 names: do not run them, and do not "fix" one
-import at a time; each is a port. Their tests are parked in `tests/conftest.py` (`PARKED_FILES`,
+explorer, the hail project and `lab_common/horizons.py` were ported to 1.2.0 on 2026-12-12
+(`docs/reports/u6-hail-explorer-1.2.0.md`). The ERA5 and NOAA water-level drafts and
+`adapters/crc/jrc_flood_011.py` still use 0.11 names: do not run them, and do not "fix" one import at a
+time; each is a port. Their tests are parked in `tests/conftest.py` (`PARKED_FILES`,
 `PARKED_TESTS`), and a test run prints the count. In 1.0 everything is imported from `crc_sdk` (providers
 such as `JRC`, `IBTrACS`, `NEX`, `GHCNh`, `CRCOpen`; `select(area=Bounds(...))`, `read()`); the descriptions
 of module paths further down this file predate the move where they name `crc_sdk.workflows`.
@@ -192,10 +193,9 @@ polygon. Browser libraries are pinned by URL in `index.html` (h3-js before deck.
 - One branch: `main`. Side work happens in short-lived branches and is merged; no long-lived preview branches.
 - `site/demo.webm` is re-recorded after each major release (`node tools/record-demo.mjs <work dir> <url>` against
   `just serve`), not on every change.
-- Everything under `site/data/` is committed since the move to crc-sdk 1.0.0 (2026-11-24): it is a frozen
-  build made with crc-sdk 0.11.2 (`site/data/README.md`). `just data`, `just storm-events`, `just curves` and
-  `just sources` stop with a message, and the pages workflow builds none of it, until the explorer and the
-  hail project are ported to 1.0.
+- Everything under `site/data/` is committed. Since the port of 2026-12-12 it is built with crc-sdk 1.2.0,
+  except `site/data/sources/`, still the 0.11.2 build (`site/data/README.md`). The pages workflow rebuilds
+  the explorer hazards, the Storm Events layer and the hail and gust curves on deploy.
 - Source groups in `site/layers.json`: "Reached through crc-sdk" and "Experimental new sources" (second).
 
 ## Task runner: why `just`
