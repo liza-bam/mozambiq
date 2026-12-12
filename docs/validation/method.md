@@ -110,7 +110,8 @@ Categories follow the Copernicus C3S quality assessments, with one added for tie
 
 Range, step and neighbour tests follow common practice for climate station data (WMO guidance on quality
 control). The specific criteria for tier 3 are written per kind of source when that tier starts, beginning
-with climate projections.
+with climate projections. From 12 December 2026 the plan for that tier, for the source values and for
+crc-lab's flood losses, is [plan-validation-tier.md](plan-validation-tier.md) (draft for review).
 
 ## 6. Records, findings and sign-off
 
