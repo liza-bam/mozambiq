@@ -1,0 +1,1816 @@
+{
+ "checks": [
+  {
+   "category": "consistency",
+   "check": "tasmax-at-least-tasmin[historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmax is at or above tasmin on each day and cell.",
+   "note": "NASA's technical note for v2.0 says tasmax and tasmin values were swapped in grid cells where tx<tn (sections 4.3.8 and 4.3.9; docs/validation/references/nex-gddp-cmip6-v2/), so in v2.0 files this invariant likely holds by construction.",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days with both values",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days with both values examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "",
+    "threshold": "0 cell-days"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "pr-not-negative[historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "Daily pr is at or above 0.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365
+    },
+    "unit": "mm/day"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "",
+    "threshold": "0 cell-days"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[tasmax][historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmax lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "highest": 46.675104,
+     "lowest": -13.069373
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[tasmin][historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmin lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "highest": 30.352106,
+     "lowest": -34.458838
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[pr][historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "pr lies within the world records, 0 to 1825 mm/day (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "highest": 78.986943,
+     "lowest": 0.0
+    },
+    "unit": "mm/day"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 1825 mm/day"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "pr-extreme[historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "Daily pr above 500 mm/day.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "screen",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "largest_mm_day": 78.986943
+    },
+    "unit": "mm/day"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "500 mm/day"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "tasmax-jump[historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmax changes by more than 25 \u00b0C from one day to the next at a cell.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 785512,
+    "examined_what": "pairs of days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "screen",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "largest_c": 18.821716
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "785,512 pairs of days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "25 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "tasmax-at-least-tasmin[ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmax is at or above tasmin on each day and cell.",
+   "note": "NASA's technical note for v2.0 says tasmax and tasmin values were swapped in grid cells where tx<tn (sections 4.3.8 and 4.3.9; docs/validation/references/nex-gddp-cmip6-v2/), so in v2.0 files this invariant likely holds by construction.",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days with both values",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days with both values examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "",
+    "threshold": "0 cell-days"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "pr-not-negative[ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "Daily pr is at or above 0.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365
+    },
+    "unit": "mm/day"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "",
+    "threshold": "0 cell-days"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[tasmax][ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmax lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "highest": 51.232111,
+     "lowest": -4.015479
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[tasmin][ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmin lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "highest": 33.054163,
+     "lowest": -32.211783
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[pr][ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "pr lies within the world records, 0 to 1825 mm/day (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "highest": 101.597739,
+     "lowest": 0.0
+    },
+    "unit": "mm/day"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 1825 mm/day"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "pr-extreme[ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "Daily pr above 500 mm/day.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 787670,
+    "examined_what": "cell-days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "screen",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "largest_mm_day": 101.597739
+    },
+    "unit": "mm/day"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "787,670 cell-days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "500 mm/day"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "tasmax-jump[ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tasmax changes by more than 25 \u00b0C from one day to the next at a cell.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 785512,
+    "examined_what": "pairs of days",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "screen",
+    "numbers": {
+     "cells": 2332,
+     "days": 365,
+     "largest_c": 22.048615
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "785,512 pairs of days examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "25 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[delivered-txx-historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "txx lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 2158,
+    "examined_what": "cells delivered by crc-sdk",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 46.675104,
+     "lowest": 27.321832
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "2,158 cells delivered by crc-sdk examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[delivered-tnn-historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tnn lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 2158,
+    "examined_what": "cells delivered by crc-sdk",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 1.783746,
+     "lowest": -34.458838
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "2,158 cells delivered by crc-sdk examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[delivered-rx1day-historical-2014]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "rx1day lies within the world records, 0 to 1825 mm (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 2158,
+    "examined_what": "cells delivered by crc-sdk",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 78.986943,
+     "lowest": 12.736761
+    },
+    "unit": "mm"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "2,158 cells delivered by crc-sdk examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 1825 mm"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[delivered-txx-ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "txx lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 2158,
+    "examined_what": "cells delivered by crc-sdk",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 51.232111,
+     "lowest": 30.225824
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "2,158 cells delivered by crc-sdk examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[delivered-tnn-ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "tnn lies within the world records, -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 2158,
+    "examined_what": "cells delivered by crc-sdk",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 8.816919,
+     "lowest": -32.211783
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "2,158 cells delivered by crc-sdk examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[delivered-rx1day-ssp585-2050]",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "rx1day lies within the world records, 0 to 1825 mm (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 2158,
+    "examined_what": "cells delivered by crc-sdk",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 101.597739,
+     "lowest": 11.961916
+    },
+    "unit": "mm"
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "2,158 cells delivered by crc-sdk examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 1825 mm"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "uncertainty",
+   "check": "ensemble-outlier",
+   "inputs": [
+    {
+     "bytes": 247566057,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247342173,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 219047564,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+    },
+    {
+     "bytes": 247537726,
+     "retrieved_at": "2026-12-10T19:47:06Z",
+     "role": "publisher file",
+     "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 249079502,
+     "retrieved_at": "2026-12-10T19:47:12Z",
+     "role": "publisher file",
+     "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    },
+    {
+     "bytes": 218402972,
+     "retrieved_at": "2026-12-10T19:46:32Z",
+     "role": "publisher file",
+     "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+     "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+    }
+   ],
+   "method": "One model's annual maximum at a cell and year with a robust z-score beyond 4 against the other models (median, 1.4826 MAD; at least 5 others).",
+   "note": "Not checked: the cache holds crc-sdk's rx1day for 2 models (ACCESS-CM2, BCC-CSM2-MR), 2014 only; the robust z needs at least 5 other models. The check ran and examined nothing.",
+   "outcome": "not checked",
+   "result": {
+    "examined": 0,
+    "examined_what": "model-cell-years",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "screen",
+    "numbers": {
+     "models_in_cache": [
+      "ACCESS-CM2",
+      "BCC-CSM2-MR"
+     ],
+     "others_mad_zero": 0,
+     "too_few_models": 4664
+    },
+    "unit": ""
+   },
+   "run_at": "2026-12-12T17:09:56Z",
+   "sample": {
+    "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "nex-gddp-cmip6",
+   "steps": [],
+   "summary": "not checked",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "|z| > 4"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  }
+ ],
+ "context": {
+  "units": {
+   "pr": "kg m-2 s-1 -> mm/day (times 86400)",
+   "tasmax": "K -> \u00b0C (minus 273.15)",
+   "tasmin": "K -> \u00b0C (minus 273.15)"
+  }
+ },
+ "drafted_by": "agent (stage B1 of plan-validation-tier.md), 2026-12-12",
+ "framework": "crc-sdk",
+ "inputs": [
+  {
+   "bytes": 247566057,
+   "retrieved_at": "2026-12-10T19:46:32Z",
+   "role": "publisher file",
+   "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
+   "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+  },
+  {
+   "bytes": 247342173,
+   "retrieved_at": "2026-12-10T19:46:32Z",
+   "role": "publisher file",
+   "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
+   "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+  },
+  {
+   "bytes": 219047564,
+   "retrieved_at": "2026-12-10T19:46:32Z",
+   "role": "publisher file",
+   "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
+   "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
+  },
+  {
+   "bytes": 247537726,
+   "retrieved_at": "2026-12-10T19:47:06Z",
+   "role": "publisher file",
+   "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
+   "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+  },
+  {
+   "bytes": 249079502,
+   "retrieved_at": "2026-12-10T19:47:12Z",
+   "role": "publisher file",
+   "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
+   "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+  },
+  {
+   "bytes": 218402972,
+   "retrieved_at": "2026-12-10T19:46:32Z",
+   "role": "publisher file",
+   "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
+   "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
+  }
+ ],
+ "read": "NASA's daily files of ACCESS-CM2 r1i1p1f1 (historical 2014, ssp585 2050; v2.0) over the Texas box, read by the reference reader (h5py). crc-sdk delivers annual indicators made from these daily values, not the daily values themselves; in the V9 re-run 0 of its 17,264 indicator values differed from the reference's. The ranges are also run on crc-sdk's delivered indicators (its cached answers).",
+ "reviewed_by": "",
+ "reviewed_on": "",
+ "run_at": "2026-12-12T17:09:56Z",
+ "schema": "data_source_check/0.1",
+ "source": "nex-gddp-cmip6",
+ "stage": "B1",
+ "tally": {
+  "confirmed": 16,
+  "not checked": 1,
+  "reported": 4
+ },
+ "tier": "validation",
+ "versions": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0"
+ }
+}

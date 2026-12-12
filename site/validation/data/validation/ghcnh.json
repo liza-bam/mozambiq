@@ -1,0 +1,3662 @@
+{
+ "checks": [
+  {
+   "category": "extremes",
+   "check": "range[temperature]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "Each reported temperature lies within -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "differs",
+   "result": {
+    "examined": 13711325,
+    "examined_what": "reports with a value",
+    "flagged": 40,
+    "flagged_items": [
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 186.3,
+      "station": "USW00000272",
+      "time": "2016-10-21T15:32:00+00:00",
+      "value": 243.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 37.3,
+      "station": "USW00000225",
+      "time": "2019-10-06T19:16:00+00:00",
+      "value": 94.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 30.3,
+      "station": "USW00000225",
+      "time": "2020-05-04T17:01:00+00:00",
+      "value": 87.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 25.3,
+      "station": "USW00000172",
+      "time": "2021-05-08T23:16:00+00:00",
+      "value": 82.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 19.3,
+      "station": "USW00000225",
+      "time": "2019-06-06T04:18:00+00:00",
+      "value": 76.0
+     },
+     {
+      "accepted": false,
+      "quality": "5",
+      "size": 17.3,
+      "station": "USW00000225",
+      "time": "2019-04-27T00:57:00+00:00",
+      "value": 74.0
+     },
+     {
+      "accepted": false,
+      "quality": "5",
+      "size": 15.3,
+      "station": "USW00000225",
+      "time": "2019-05-14T16:56:00+00:00",
+      "value": 72.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 15.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T17:15:00+00:00",
+      "value": 72.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 14.3,
+      "station": "USW00000225",
+      "time": "2019-07-02T13:01:00+00:00",
+      "value": 71.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 14.3,
+      "station": "USW00000225",
+      "time": "2020-12-08T19:01:00+00:00",
+      "value": 71.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 11.3,
+      "station": "USW00000225",
+      "time": "2019-05-02T18:37:00+00:00",
+      "value": 68.0
+     },
+     {
+      "accepted": false,
+      "quality": "5",
+      "size": 10.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T17:35:00+00:00",
+      "value": 67.0
+     },
+     {
+      "accepted": false,
+      "quality": "5",
+      "size": 10.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T20:35:00+00:00",
+      "value": 67.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 9.3,
+      "station": "USW00000225",
+      "time": "2020-12-21T19:01:00+00:00",
+      "value": 66.0
+     },
+     {
+      "accepted": false,
+      "quality": "5",
+      "size": 7.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T20:15:00+00:00",
+      "value": 64.0
+     },
+     {
+      "accepted": false,
+      "quality": "1",
+      "size": 6.3,
+      "station": "USW00000364",
+      "time": "2013-11-06T20:35:00+00:00",
+      "value": 63.0
+     },
+     {
+      "accepted": false,
+      "quality": "5",
+      "size": 5.3,
+      "station": "USW00000230",
+      "time": "2016-10-21T21:55:00+00:00",
+      "value": 62.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 4.3,
+      "station": "USW00000225",
+      "time": "2019-04-28T13:37:00+00:00",
+      "value": 61.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 4.3,
+      "station": "USW00000230",
+      "time": "2016-10-21T22:35:00+00:00",
+      "value": 61.0
+     },
+     {
+      "accepted": true,
+      "quality": "1",
+      "size": 4.3,
+      "station": "USW00000364",
+      "time": "2013-11-06T13:55:00+00:00",
+      "value": 61.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 3.3,
+      "station": "USW00000225",
+      "time": "2019-05-10T05:00:00+00:00",
+      "value": 60.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 3.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T19:15:00+00:00",
+      "value": 60.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 3.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T19:35:00+00:00",
+      "value": 60.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 2.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T18:55:00+00:00",
+      "value": 59.0
+     },
+     {
+      "accepted": true,
+      "quality": "1",
+      "size": 2.3,
+      "station": "USW00000364",
+      "time": "2013-11-06T20:15:00+00:00",
+      "value": 59.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 1.3,
+      "station": "USW00000230",
+      "time": "2016-10-18T16:55:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 1.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T19:55:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 1.3,
+      "station": "USW00000230",
+      "time": "2016-10-20T20:15:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 1.3,
+      "station": "USW00000230",
+      "time": "2016-10-21T22:15:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": false,
+      "quality": "2",
+      "size": 1.3,
+      "station": "USW00000364",
+      "time": "2013-11-06T13:15:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": false,
+      "quality": "2",
+      "size": 1.3,
+      "station": "USW00000364",
+      "time": "2013-11-06T19:55:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": true,
+      "quality": "1",
+      "size": 1.3,
+      "station": "USW00000364",
+      "time": "2014-05-27T08:35:00+00:00",
+      "value": 58.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 1.1,
+      "station": "USW00000229",
+      "time": "2015-07-17T11:15:00+00:00",
+      "value": 57.8
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 1.0,
+      "station": "USW00000229",
+      "time": "2015-07-17T04:15:00+00:00",
+      "value": 57.7
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 0.7,
+      "station": "USW00000229",
+      "time": "2015-07-17T12:15:00+00:00",
+      "value": 57.4
+     },
+     {
+      "accepted": false,
+      "quality": "6",
+      "size": 0.3,
+      "station": "USW00000230",
+      "time": "2016-10-10T17:35:00+00:00",
+      "value": 57.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 0.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T18:15:00+00:00",
+      "value": 57.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 0.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T18:35:00+00:00",
+      "value": 57.0
+     },
+     {
+      "accepted": true,
+      "quality": "5",
+      "size": 0.3,
+      "station": "USW00000230",
+      "time": "2016-10-20T22:35:00+00:00",
+      "value": 57.0
+     },
+     {
+      "accepted": true,
+      "quality": "1",
+      "size": 0.3,
+      "station": "USW00000364",
+      "time": "2013-11-06T20:55:00+00:00",
+      "value": 57.0
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 40",
+    "kind": "invariant",
+    "numbers": {
+     "flagged_accepted_by_crc_sdk_rules": 17,
+     "highest": 243.0,
+     "lowest": -45.0
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "13,711,325 reports with a value examined, 40 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "step[temperature]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "temperature changes by more than 10 \u00b0C between consecutive reports of a station at most 3 h apart.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 13704009,
+    "examined_what": "pairs of consecutive reports",
+    "flagged": 571,
+    "flagged_items": [
+     {
+      "hours": 1.016667,
+      "previous": 23.0,
+      "quality": "6",
+      "size": 220.0,
+      "station": "USW00000272",
+      "time": "2016-10-21T15:32:00+00:00",
+      "value": 243.0
+     },
+     {
+      "hours": 1.066667,
+      "previous": 243.0,
+      "quality": "6",
+      "size": 220.0,
+      "station": "USW00000272",
+      "time": "2016-10-21T16:36:00+00:00",
+      "value": 23.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -40.0,
+      "quality": "6",
+      "size": 74.0,
+      "station": "USW00000208",
+      "time": "2018-07-03T16:15:00+00:00",
+      "value": 34.0
+     },
+     {
+      "hours": 1.416667,
+      "previous": -40.0,
+      "quality": "6",
+      "size": 70.0,
+      "station": "USW00000255",
+      "time": "2018-08-12T14:20:00+00:00",
+      "value": 30.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 61.0,
+      "quality": "2",
+      "size": 69.0,
+      "station": "USW00000364",
+      "time": "2013-11-06T14:15:00+00:00",
+      "value": -8.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -9.0,
+      "quality": "2",
+      "size": 67.0,
+      "station": "USW00000364",
+      "time": "2013-11-06T19:55:00+00:00",
+      "value": 58.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 58.0,
+      "quality": "2",
+      "size": 66.0,
+      "station": "USW00000364",
+      "time": "2014-05-27T09:15:00+00:00",
+      "value": -8.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -34.0,
+      "quality": "6",
+      "size": 65.0,
+      "station": "USW00000272",
+      "time": "2017-07-10T18:35:00+00:00",
+      "value": 31.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 57.0,
+      "quality": "2",
+      "size": 65.0,
+      "station": "USW00000364",
+      "time": "2013-11-06T21:15:00+00:00",
+      "value": -8.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -40.0,
+      "quality": "5",
+      "size": 63.0,
+      "station": "USW00000260",
+      "time": "2017-10-17T15:55:00+00:00",
+      "value": 23.0
+     },
+     {
+      "hours": 2.0,
+      "previous": -8.0,
+      "quality": "2",
+      "size": 61.0,
+      "station": "USW00000364",
+      "time": "2014-05-27T07:55:00+00:00",
+      "value": 53.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 34.0,
+      "quality": "6",
+      "size": 60.0,
+      "station": "USW00000225",
+      "time": "2019-10-06T19:16:00+00:00",
+      "value": 94.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 94.0,
+      "quality": "6",
+      "size": 59.0,
+      "station": "USW00000225",
+      "time": "2019-10-06T19:36:00+00:00",
+      "value": 35.0
+     },
+     {
+      "hours": 0.35,
+      "previous": 30.0,
+      "quality": "6",
+      "size": 57.0,
+      "station": "USW00000225",
+      "time": "2020-05-04T17:01:00+00:00",
+      "value": 87.0
+     },
+     {
+      "hours": 0.25,
+      "previous": -6.0,
+      "quality": "1",
+      "size": 57.0,
+      "station": "USW00000229",
+      "time": "2013-01-09T13:15:00+00:00",
+      "value": 51.0
+     },
+     {
+      "hours": 0.65,
+      "previous": 87.0,
+      "quality": "6",
+      "size": 55.0,
+      "station": "USW00000225",
+      "time": "2020-05-04T17:40:00+00:00",
+      "value": 32.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -30.0,
+      "quality": "2",
+      "size": 54.1,
+      "station": "USW00000129",
+      "time": "2014-05-22T23:15:00+00:00",
+      "value": 24.1
+     },
+     {
+      "hours": 0.666667,
+      "previous": 28.0,
+      "quality": "6",
+      "size": 54.0,
+      "station": "USW00000172",
+      "time": "2021-05-08T23:16:00+00:00",
+      "value": 82.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 82.0,
+      "quality": "6",
+      "size": 54.0,
+      "station": "USW00000172",
+      "time": "2021-05-08T23:36:00+00:00",
+      "value": 28.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 42.0,
+      "quality": "1",
+      "size": 54.0,
+      "station": "USW00000364",
+      "time": "2012-08-02T20:15:00+00:00",
+      "value": -12.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 42.0,
+      "quality": "1",
+      "size": 54.0,
+      "station": "USW00000364",
+      "time": "2012-08-03T20:15:00+00:00",
+      "value": -12.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 41.0,
+      "quality": "1",
+      "size": 53.0,
+      "station": "USW00000364",
+      "time": "2012-07-31T19:15:00+00:00",
+      "value": -12.0
+     },
+     {
+      "hours": 0.75,
+      "previous": 41.0,
+      "quality": "1",
+      "size": 53.0,
+      "station": "USW00000364",
+      "time": "2012-08-01T19:00:00+00:00",
+      "value": -12.0
+     },
+     {
+      "hours": 0.583333,
+      "previous": 41.0,
+      "quality": "1",
+      "size": 53.0,
+      "station": "USW00000364",
+      "time": "2012-08-04T21:35:00+00:00",
+      "value": -12.0
+     },
+     {
+      "hours": 0.3,
+      "previous": 74.0,
+      "quality": "6",
+      "size": 52.0,
+      "station": "USW00000225",
+      "time": "2019-04-27T01:15:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.65,
+      "previous": 76.0,
+      "quality": "5",
+      "size": 52.0,
+      "station": "USW00000225",
+      "time": "2019-06-06T04:57:00+00:00",
+      "value": 24.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 18.7,
+      "quality": "2",
+      "size": 51.7,
+      "station": "USW00000129",
+      "time": "2013-11-16T17:15:00+00:00",
+      "value": -33.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -17.0,
+      "quality": "1",
+      "size": 51.0,
+      "station": "USW00000129",
+      "time": "2009-06-15T19:25:00+00:00",
+      "value": 34.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 21.0,
+      "quality": "5",
+      "size": 51.0,
+      "station": "USW00000225",
+      "time": "2019-05-14T16:56:00+00:00",
+      "value": 72.0
+     },
+     {
+      "hours": 0.35,
+      "previous": 25.0,
+      "quality": "6",
+      "size": 51.0,
+      "station": "USW00000225",
+      "time": "2019-06-06T04:18:00+00:00",
+      "value": 76.0
+     },
+     {
+      "hours": 0.75,
+      "previous": 39.0,
+      "quality": "1",
+      "size": 51.0,
+      "station": "USW00000364",
+      "time": "2012-08-07T19:00:00+00:00",
+      "value": -12.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 33.0,
+      "quality": "1",
+      "size": 50.0,
+      "station": "USW00000129",
+      "time": "2009-06-15T19:05:00+00:00",
+      "value": -17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 72.0,
+      "quality": "6",
+      "size": 50.0,
+      "station": "USW00000225",
+      "time": "2019-05-14T17:16:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.35,
+      "previous": 21.0,
+      "quality": "6",
+      "size": 50.0,
+      "station": "USW00000225",
+      "time": "2020-12-08T19:01:00+00:00",
+      "value": 71.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 25.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000225",
+      "time": "2019-04-27T00:57:00+00:00",
+      "value": 74.0
+     },
+     {
+      "hours": 0.983333,
+      "previous": 68.0,
+      "quality": "6",
+      "size": 49.0,
+      "station": "USW00000225",
+      "time": "2019-05-02T19:36:00+00:00",
+      "value": 19.0
+     },
+     {
+      "hours": 0.316667,
+      "previous": 71.0,
+      "quality": "6",
+      "size": 49.0,
+      "station": "USW00000225",
+      "time": "2020-12-08T19:20:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 14.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000272",
+      "time": "2015-03-06T19:55:00+00:00",
+      "value": -35.0
+     },
+     {
+      "hours": 0.75,
+      "previous": -12.0,
+      "quality": "1",
+      "size": 49.0,
+      "station": "USW00000364",
+      "time": "2012-08-05T01:00:00+00:00",
+      "value": 37.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -10.0,
+      "quality": "2",
+      "size": 49.0,
+      "station": "USW00000364",
+      "time": "2013-07-28T12:35:00+00:00",
+      "value": 39.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 18.0,
+      "quality": "6",
+      "size": 48.0,
+      "station": "USW00000225",
+      "time": "2020-12-21T19:01:00+00:00",
+      "value": 66.0
+     },
+     {
+      "hours": 0.75,
+      "previous": -12.0,
+      "quality": "1",
+      "size": 48.0,
+      "station": "USW00000364",
+      "time": "2012-08-03T03:00:00+00:00",
+      "value": 36.0
+     },
+     {
+      "hours": 0.75,
+      "previous": -12.0,
+      "quality": "1",
+      "size": 48.0,
+      "station": "USW00000364",
+      "time": "2012-08-07T23:00:00+00:00",
+      "value": 36.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 24.0,
+      "quality": "6",
+      "size": 47.0,
+      "station": "USW00000225",
+      "time": "2019-07-02T13:01:00+00:00",
+      "value": 71.0
+     },
+     {
+      "hours": 1.0,
+      "previous": -12.0,
+      "quality": "1",
+      "size": 47.0,
+      "station": "USW00000364",
+      "time": "2012-08-01T02:35:00+00:00",
+      "value": 35.0
+     },
+     {
+      "hours": 0.583333,
+      "previous": -12.0,
+      "quality": "1",
+      "size": 47.0,
+      "station": "USW00000364",
+      "time": "2012-08-02T02:35:00+00:00",
+      "value": 35.0
+     },
+     {
+      "hours": 0.583333,
+      "previous": -12.0,
+      "quality": "1",
+      "size": 47.0,
+      "station": "USW00000364",
+      "time": "2012-08-04T02:35:00+00:00",
+      "value": 35.0
+     },
+     {
+      "hours": 0.316667,
+      "previous": 71.0,
+      "quality": "5",
+      "size": 46.0,
+      "station": "USW00000225",
+      "time": "2019-07-02T13:20:00+00:00",
+      "value": 25.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 66.0,
+      "quality": "6",
+      "size": 46.0,
+      "station": "USW00000225",
+      "time": "2020-12-21T19:21:00+00:00",
+      "value": 20.0
+     },
+     {
+      "hours": 1.0,
+      "previous": 51.0,
+      "quality": "1",
+      "size": 46.0,
+      "station": "USW00000229",
+      "time": "2013-01-09T14:15:00+00:00",
+      "value": 5.0
+     },
+     {
+      "hours": 2.0,
+      "previous": 23.0,
+      "quality": "6",
+      "size": 45.0,
+      "station": "USW00000225",
+      "time": "2019-05-02T18:37:00+00:00",
+      "value": 68.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 16.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000225",
+      "time": "2019-05-10T05:00:00+00:00",
+      "value": 60.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 60.0,
+      "quality": "6",
+      "size": 44.0,
+      "station": "USW00000225",
+      "time": "2019-05-10T05:20:00+00:00",
+      "value": 16.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -35.0,
+      "quality": "6",
+      "size": 43.0,
+      "station": "USW00000272",
+      "time": "2015-03-06T20:15:00+00:00",
+      "value": 8.0
+     },
+     {
+      "hours": 0.366667,
+      "previous": 19.0,
+      "quality": "6",
+      "size": 42.0,
+      "station": "USW00000225",
+      "time": "2019-04-28T13:37:00+00:00",
+      "value": 61.0
+     },
+     {
+      "hours": 0.35,
+      "previous": 29.0,
+      "quality": "6",
+      "size": 42.0,
+      "station": "USW00000225",
+      "time": "2019-05-21T00:39:00+00:00",
+      "value": -13.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -31.0,
+      "quality": "2",
+      "size": 42.0,
+      "station": "USW00000246",
+      "time": "2014-02-18T16:15:00+00:00",
+      "value": 11.0
+     },
+     {
+      "hours": 0.3,
+      "previous": 61.0,
+      "quality": "5",
+      "size": 41.0,
+      "station": "USW00000225",
+      "time": "2019-04-28T13:55:00+00:00",
+      "value": 20.0
+     },
+     {
+      "hours": 0.283333,
+      "previous": -13.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000225",
+      "time": "2019-05-21T00:56:00+00:00",
+      "value": 27.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -32.0,
+      "quality": "6",
+      "size": 40.0,
+      "station": "USW00000272",
+      "time": "2015-03-06T14:15:00+00:00",
+      "value": 8.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 4.0,
+      "quality": "6",
+      "size": 40.0,
+      "station": "USW00000272",
+      "time": "2015-05-10T05:35:00+00:00",
+      "value": 44.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 25.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000225",
+      "time": "2020-09-03T02:56:00+00:00",
+      "value": -14.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -14.0,
+      "quality": "6",
+      "size": 38.0,
+      "station": "USW00000225",
+      "time": "2020-09-03T03:16:00+00:00",
+      "value": 24.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -21.0,
+      "quality": "2",
+      "size": 38.0,
+      "station": "USW00000246",
+      "time": "2014-02-18T08:15:00+00:00",
+      "value": 17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -20.0,
+      "quality": "2",
+      "size": 38.0,
+      "station": "USW00000246",
+      "time": "2014-02-18T21:35:00+00:00",
+      "value": 18.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -37.0,
+      "quality": "2",
+      "size": 37.0,
+      "station": "USW00000246",
+      "time": "2014-02-03T01:35:00+00:00",
+      "value": 0.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -30.0,
+      "quality": "2",
+      "size": 37.0,
+      "station": "USW00000246",
+      "time": "2014-02-16T08:55:00+00:00",
+      "value": 7.0
+     },
+     {
+      "hours": 1.0,
+      "previous": -8.0,
+      "quality": "2",
+      "size": 37.0,
+      "station": "USW00000364",
+      "time": "2014-05-29T02:35:00+00:00",
+      "value": 29.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 3.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000225",
+      "time": "2020-12-20T14:41:00+00:00",
+      "value": 39.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -3.0,
+      "quality": "2",
+      "size": 36.0,
+      "station": "USW00000246",
+      "time": "2014-02-04T08:15:00+00:00",
+      "value": -39.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 22.0,
+      "quality": "2",
+      "size": 35.0,
+      "station": "USW00000246",
+      "time": "2014-02-02T00:35:00+00:00",
+      "value": -13.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 20.0,
+      "quality": "2",
+      "size": 35.0,
+      "station": "USW00000246",
+      "time": "2014-02-02T23:35:00+00:00",
+      "value": -15.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 18.0,
+      "quality": "5",
+      "size": 34.0,
+      "station": "USW00000225",
+      "time": "2020-11-22T06:58:00+00:00",
+      "value": -16.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -37.0,
+      "quality": "2",
+      "size": 34.0,
+      "station": "USW00000246",
+      "time": "2014-02-15T10:35:00+00:00",
+      "value": -3.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -14.0,
+      "quality": "1",
+      "size": 33.0,
+      "station": "USW00000129",
+      "time": "2009-06-14T13:25:00+00:00",
+      "value": 19.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -16.0,
+      "quality": "6",
+      "size": 33.0,
+      "station": "USW00000225",
+      "time": "2020-11-22T07:18:00+00:00",
+      "value": 17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 17.0,
+      "quality": "6",
+      "size": 33.0,
+      "station": "USW00000225",
+      "time": "2020-11-27T03:19:00+00:00",
+      "value": -16.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -16.0,
+      "quality": "6",
+      "size": 33.0,
+      "station": "USW00000225",
+      "time": "2020-11-27T03:39:00+00:00",
+      "value": 17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 39.0,
+      "quality": "6",
+      "size": 33.0,
+      "station": "USW00000225",
+      "time": "2020-12-20T15:01:00+00:00",
+      "value": 6.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 18.0,
+      "quality": "1",
+      "size": 32.0,
+      "station": "USW00000129",
+      "time": "2009-06-14T13:05:00+00:00",
+      "value": -14.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 30.0,
+      "quality": "5",
+      "size": 32.0,
+      "station": "USW00000230",
+      "time": "2016-10-21T21:55:00+00:00",
+      "value": 62.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -17.9,
+      "quality": "6",
+      "size": 30.6,
+      "station": "USW00000209",
+      "time": "2015-07-08T12:15:00+00:00",
+      "value": 12.7
+     },
+     {
+      "hours": 0.3,
+      "previous": -16.0,
+      "quality": "1",
+      "size": 30.0,
+      "station": "USW00000225",
+      "time": "2019-10-27T13:57:00+00:00",
+      "value": 14.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 35.0,
+      "quality": "2",
+      "size": 30.0,
+      "station": "USW00000229",
+      "time": "2013-01-16T01:35:00+00:00",
+      "value": 5.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -8.0,
+      "quality": "2",
+      "size": 30.0,
+      "station": "USW00000246",
+      "time": "2014-01-11T06:35:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -8.0,
+      "quality": "2",
+      "size": 30.0,
+      "station": "USW00000246",
+      "time": "2014-02-02T01:15:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 1.666667,
+      "previous": 22.0,
+      "quality": "2",
+      "size": 30.0,
+      "station": "USW00000364",
+      "time": "2013-07-26T05:55:00+00:00",
+      "value": -8.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 12.0,
+      "quality": "6",
+      "size": 29.5,
+      "station": "USW00000209",
+      "time": "2015-07-08T05:35:00+00:00",
+      "value": -17.5
+     },
+     {
+      "hours": 1.0,
+      "previous": 3.0,
+      "quality": "6",
+      "size": 29.4,
+      "station": "USW00000134",
+      "time": "2015-01-20T16:35:00+00:00",
+      "value": -26.4
+     },
+     {
+      "hours": 0.316667,
+      "previous": 14.0,
+      "quality": "6",
+      "size": 29.0,
+      "station": "USW00000225",
+      "time": "2019-05-11T07:16:00+00:00",
+      "value": -15.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -15.0,
+      "quality": "6",
+      "size": 29.0,
+      "station": "USW00000225",
+      "time": "2019-05-11T07:36:00+00:00",
+      "value": 14.0
+     },
+     {
+      "hours": 1.416667,
+      "previous": 14.0,
+      "quality": "1",
+      "size": 29.0,
+      "station": "USW00000229",
+      "time": "2013-01-16T00:00:00+00:00",
+      "value": 43.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -38.0,
+      "quality": "2",
+      "size": 29.0,
+      "station": "USW00000246",
+      "time": "2014-02-04T09:15:00+00:00",
+      "value": -9.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 18.0,
+      "quality": "2",
+      "size": 29.0,
+      "station": "USW00000246",
+      "time": "2014-02-15T18:35:00+00:00",
+      "value": -11.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 25.1,
+      "quality": "5",
+      "size": 27.9,
+      "station": "USW00000134",
+      "time": "2015-02-02T15:55:00+00:00",
+      "value": -2.8
+     },
+     {
+      "hours": 0.366667,
+      "previous": 11.0,
+      "quality": "6",
+      "size": 27.0,
+      "station": "USW00000225",
+      "time": "2019-10-27T13:39:00+00:00",
+      "value": -16.0
+     },
+     {
+      "hours": 0.25,
+      "previous": 43.0,
+      "quality": "1",
+      "size": 27.0,
+      "station": "USW00000229",
+      "time": "2013-01-16T00:15:00+00:00",
+      "value": 16.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 1.0,
+      "quality": "2",
+      "size": 27.0,
+      "station": "USW00000246",
+      "time": "2014-02-03T02:15:00+00:00",
+      "value": -26.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -24.0,
+      "quality": "2",
+      "size": 27.0,
+      "station": "USW00000246",
+      "time": "2014-02-03T05:35:00+00:00",
+      "value": 3.0
+     },
+     {
+      "hours": 1.0,
+      "previous": 18.0,
+      "quality": "2",
+      "size": 27.0,
+      "station": "USW00000364",
+      "time": "2014-05-27T04:35:00+00:00",
+      "value": -9.0
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 571",
+    "kind": "screen",
+    "numbers": {},
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "13,704,009 pairs of consecutive reports examined, 571 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "10 \u00b0C within 3 h"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "stuck[temperature]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "The same temperature in consecutive reports of a station for 24 h or more (a gap above 3 h ends a run).",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 7583342,
+    "examined_what": "runs of one repeated value (a single report is a run of one)",
+    "flagged": 512,
+    "flagged_items": [
+     {
+      "end": "2013-05-13T03:25:00+00:00",
+      "reports": 6178,
+      "size": 2064.166667,
+      "span_h": 2064.166667,
+      "start": "2013-02-16T03:15:00+00:00",
+      "station": "USW00000306",
+      "value": 19.0
+     },
+     {
+      "end": "2018-07-07T15:20:00+00:00",
+      "reports": 3200,
+      "size": 1104.083333,
+      "span_h": 1104.083333,
+      "start": "2018-05-22T15:15:00+00:00",
+      "station": "USW00000255",
+      "value": -40.0
+     },
+     {
+      "end": "2013-02-16T00:00:00+00:00",
+      "reports": 2725,
+      "size": 912.75,
+      "span_h": 912.75,
+      "start": "2013-01-08T23:15:00+00:00",
+      "station": "USW00000306",
+      "value": 19.0
+     },
+     {
+      "end": "2013-01-07T23:00:00+00:00",
+      "reports": 2432,
+      "size": 815.0,
+      "span_h": 815.0,
+      "start": "2012-12-05T00:00:00+00:00",
+      "station": "USW00000306",
+      "value": 19.0
+     },
+     {
+      "end": "2017-07-10T17:55:00+00:00",
+      "reports": 2067,
+      "size": 694.0,
+      "span_h": 694.0,
+      "start": "2017-06-11T19:55:00+00:00",
+      "station": "USW00000272",
+      "value": -34.0
+     },
+     {
+      "end": "2018-07-29T18:00:00+00:00",
+      "reports": 1448,
+      "size": 501.416667,
+      "span_h": 501.416667,
+      "start": "2018-07-08T20:35:00+00:00",
+      "station": "USW00000255",
+      "value": -40.0
+     },
+     {
+      "end": "2017-09-30T16:30:00+00:00",
+      "reports": 1274,
+      "size": 424.583333,
+      "span_h": 424.583333,
+      "start": "2017-09-12T23:55:00+00:00",
+      "station": "USW00000260",
+      "value": -40.0
+     },
+     {
+      "end": "2017-10-17T15:15:00+00:00",
+      "reports": 1211,
+      "size": 403.666667,
+      "span_h": 403.666667,
+      "start": "2017-09-30T19:35:00+00:00",
+      "station": "USW00000260",
+      "value": -40.0
+     },
+     {
+      "end": "2018-08-12T12:55:00+00:00",
+      "reports": 897,
+      "size": 318.75,
+      "span_h": 318.75,
+      "start": "2018-07-30T06:10:00+00:00",
+      "station": "USW00000255",
+      "value": -40.0
+     },
+     {
+      "end": "2017-09-12T20:25:00+00:00",
+      "reports": 526,
+      "size": 174.833333,
+      "span_h": 174.833333,
+      "start": "2017-09-05T13:35:00+00:00",
+      "station": "USW00000260",
+      "value": -40.0
+     },
+     {
+      "end": "2010-07-16T16:50:00+00:00",
+      "reports": 522,
+      "size": 173.583333,
+      "span_h": 173.583333,
+      "start": "2010-07-09T11:15:00+00:00",
+      "station": "USW00000259",
+      "value": -40.0
+     },
+     {
+      "end": "2012-06-10T18:35:00+00:00",
+      "reports": 509,
+      "size": 170.0,
+      "span_h": 170.0,
+      "start": "2012-06-03T16:35:00+00:00",
+      "station": "USW00000259",
+      "value": 6.0
+     },
+     {
+      "end": "2013-05-28T16:35:00+00:00",
+      "reports": 449,
+      "size": 150.0,
+      "span_h": 150.0,
+      "start": "2013-05-22T10:35:00+00:00",
+      "station": "USW00000308",
+      "value": 26.0
+     },
+     {
+      "end": "2018-07-03T15:55:00+00:00",
+      "reports": 414,
+      "size": 139.0,
+      "span_h": 139.0,
+      "start": "2018-06-27T20:55:00+00:00",
+      "station": "USW00000208",
+      "value": -40.0
+     },
+     {
+      "end": "2014-06-20T14:55:00+00:00",
+      "reports": 367,
+      "size": 122.666667,
+      "span_h": 122.666667,
+      "start": "2014-06-15T12:15:00+00:00",
+      "station": "USW00000259",
+      "value": 28.0
+     },
+     {
+      "end": "2010-06-19T20:00:00+00:00",
+      "reports": 304,
+      "size": 104.416667,
+      "span_h": 104.416667,
+      "start": "2010-06-15T11:35:00+00:00",
+      "station": "USW00000259",
+      "value": 29.0
+     },
+     {
+      "end": "2017-01-16T13:55:00+00:00",
+      "reports": 263,
+      "size": 87.666667,
+      "span_h": 87.666667,
+      "start": "2017-01-12T22:15:00+00:00",
+      "station": "USW00000247",
+      "value": 23.0
+     },
+     {
+      "end": "2024-09-02T13:55:00+00:00",
+      "reports": 262,
+      "size": 87.333333,
+      "span_h": 87.333333,
+      "start": "2024-08-29T22:35:00+00:00",
+      "station": "USW00000357",
+      "value": 24.0
+     },
+     {
+      "end": "2011-03-21T16:35:00+00:00",
+      "reports": 224,
+      "size": 74.333333,
+      "span_h": 74.333333,
+      "start": "2011-03-18T14:15:00+00:00",
+      "station": "USW00000308",
+      "value": 21.0
+     },
+     {
+      "end": "2012-03-18T16:00:00+00:00",
+      "reports": 220,
+      "size": 73.0,
+      "span_h": 73.0,
+      "start": "2012-03-15T15:00:00+00:00",
+      "station": "USW00000259",
+      "value": 22.0
+     },
+     {
+      "end": "2011-05-22T14:00:00+00:00",
+      "reports": 220,
+      "size": 73.0,
+      "span_h": 73.0,
+      "start": "2011-05-19T13:00:00+00:00",
+      "station": "USW00000260",
+      "value": 26.0
+     },
+     {
+      "end": "2015-05-14T20:55:00+00:00",
+      "reports": 214,
+      "size": 71.0,
+      "span_h": 71.0,
+      "start": "2015-05-11T21:55:00+00:00",
+      "station": "USW00000260",
+      "value": 26.0
+     },
+     {
+      "end": "2016-05-12T13:15:00+00:00",
+      "reports": 210,
+      "size": 69.666667,
+      "span_h": 69.666667,
+      "start": "2016-05-09T15:35:00+00:00",
+      "station": "USW00000247",
+      "value": 25.0
+     },
+     {
+      "end": "2011-07-11T16:35:00+00:00",
+      "reports": 209,
+      "size": 69.333333,
+      "span_h": 69.333333,
+      "start": "2011-07-08T19:15:00+00:00",
+      "station": "USW00000259",
+      "value": 29.0
+     },
+     {
+      "end": "2015-11-29T02:55:00+00:00",
+      "reports": 204,
+      "size": 68.0,
+      "span_h": 68.0,
+      "start": "2015-11-26T06:55:00+00:00",
+      "station": "USW00000247",
+      "value": 25.0
+     },
+     {
+      "end": "2016-08-14T12:35:00+00:00",
+      "reports": 204,
+      "size": 68.0,
+      "span_h": 68.0,
+      "start": "2016-08-11T16:35:00+00:00",
+      "station": "USW00000247",
+      "value": 30.0
+     },
+     {
+      "end": "2012-05-27T08:15:00+00:00",
+      "reports": 203,
+      "size": 67.666667,
+      "span_h": 67.666667,
+      "start": "2012-05-24T12:35:00+00:00",
+      "station": "USW00000308",
+      "value": 27.0
+     },
+     {
+      "end": "2014-06-23T12:55:00+00:00",
+      "reports": 201,
+      "size": 66.666667,
+      "span_h": 66.666667,
+      "start": "2014-06-20T18:15:00+00:00",
+      "station": "USW00000259",
+      "value": 28.0
+     },
+     {
+      "end": "2011-06-01T04:35:00+00:00",
+      "reports": 184,
+      "size": 64.583333,
+      "span_h": 64.583333,
+      "start": "2011-05-29T12:00:00+00:00",
+      "station": "USW00000259",
+      "value": 27.0
+     },
+     {
+      "end": "2011-11-09T04:00:00+00:00",
+      "reports": 193,
+      "size": 64.0,
+      "span_h": 64.0,
+      "start": "2011-11-06T12:00:00+00:00",
+      "station": "USW00000308",
+      "value": 26.0
+     },
+     {
+      "end": "2017-01-16T14:15:00+00:00",
+      "reports": 189,
+      "size": 63.333333,
+      "span_h": 63.333333,
+      "start": "2017-01-13T22:55:00+00:00",
+      "station": "USW00000272",
+      "value": 23.0
+     },
+     {
+      "end": "2012-07-12T14:35:00+00:00",
+      "reports": 182,
+      "size": 63.0,
+      "span_h": 63.0,
+      "start": "2012-07-09T23:35:00+00:00",
+      "station": "USW00000308",
+      "value": 29.0
+     },
+     {
+      "end": "2014-07-02T14:15:00+00:00",
+      "reports": 187,
+      "size": 62.333333,
+      "span_h": 62.333333,
+      "start": "2014-06-29T23:55:00+00:00",
+      "station": "USW00000259",
+      "value": 28.0
+     },
+     {
+      "end": "2015-08-27T16:35:00+00:00",
+      "reports": 185,
+      "size": 61.333333,
+      "span_h": 61.333333,
+      "start": "2015-08-25T03:15:00+00:00",
+      "station": "USW00000223",
+      "value": 46.5
+     },
+     {
+      "end": "2020-05-25T10:55:00+00:00",
+      "reports": 184,
+      "size": 61.0,
+      "span_h": 61.0,
+      "start": "2020-05-22T21:55:00+00:00",
+      "station": "USW00000247",
+      "value": 27.0
+     },
+     {
+      "end": "2011-02-19T10:00:00+00:00",
+      "reports": 180,
+      "size": 59.75,
+      "span_h": 59.75,
+      "start": "2011-02-16T22:15:00+00:00",
+      "station": "USW00000308",
+      "value": 20.0
+     },
+     {
+      "end": "2012-10-13T13:35:00+00:00",
+      "reports": 178,
+      "size": 59.333333,
+      "span_h": 59.333333,
+      "start": "2012-10-11T02:15:00+00:00",
+      "station": "USW00000259",
+      "value": 27.0
+     },
+     {
+      "end": "2014-05-10T17:35:00+00:00",
+      "reports": 171,
+      "size": 59.0,
+      "span_h": 59.0,
+      "start": "2014-05-08T06:35:00+00:00",
+      "station": "USW00000247",
+      "value": 24.0
+     },
+     {
+      "end": "2014-08-19T04:35:00+00:00",
+      "reports": 174,
+      "size": 58.0,
+      "span_h": 58.0,
+      "start": "2014-08-16T18:35:00+00:00",
+      "station": "USW00000259",
+      "value": 30.0
+     },
+     {
+      "end": "2010-05-21T21:35:00+00:00",
+      "reports": 170,
+      "size": 57.0,
+      "span_h": 57.0,
+      "start": "2010-05-19T12:35:00+00:00",
+      "station": "USW00000259",
+      "value": 26.0
+     },
+     {
+      "end": "2012-04-15T21:35:00+00:00",
+      "reports": 168,
+      "size": 55.583333,
+      "span_h": 55.583333,
+      "start": "2012-04-13T14:00:00+00:00",
+      "station": "USW00000308",
+      "value": 25.0
+     },
+     {
+      "end": "2012-07-09T20:15:00+00:00",
+      "reports": 166,
+      "size": 55.0,
+      "span_h": 55.0,
+      "start": "2012-07-07T13:15:00+00:00",
+      "station": "USW00000308",
+      "value": 29.0
+     },
+     {
+      "end": "2014-05-23T19:55:00+00:00",
+      "reports": 165,
+      "size": 55.0,
+      "span_h": 55.0,
+      "start": "2014-05-21T12:55:00+00:00",
+      "station": "USW00000308",
+      "value": 24.0
+     },
+     {
+      "end": "2015-06-21T17:15:00+00:00",
+      "reports": 160,
+      "size": 54.0,
+      "span_h": 54.0,
+      "start": "2015-06-19T11:15:00+00:00",
+      "station": "USW00000259",
+      "value": 28.0
+     },
+     {
+      "end": "2015-11-30T13:55:00+00:00",
+      "reports": 156,
+      "size": 53.333333,
+      "span_h": 53.333333,
+      "start": "2015-11-28T08:35:00+00:00",
+      "station": "USW00000215",
+      "value": 0.0
+     },
+     {
+      "end": "2012-05-19T19:00:00+00:00",
+      "reports": 156,
+      "size": 52.416667,
+      "span_h": 52.416667,
+      "start": "2012-05-17T14:35:00+00:00",
+      "station": "USW00000259",
+      "value": 25.0
+     },
+     {
+      "end": "2017-05-20T14:55:00+00:00",
+      "reports": 157,
+      "size": 52.0,
+      "span_h": 52.0,
+      "start": "2017-05-18T10:55:00+00:00",
+      "station": "USW00000247",
+      "value": 26.0
+     },
+     {
+      "end": "2017-02-08T16:55:00+00:00",
+      "reports": 155,
+      "size": 51.333333,
+      "span_h": 51.333333,
+      "start": "2017-02-06T13:35:00+00:00",
+      "station": "USW00000272",
+      "value": 23.0
+     },
+     {
+      "end": "2014-06-08T13:55:00+00:00",
+      "reports": 150,
+      "size": 50.0,
+      "span_h": 50.0,
+      "start": "2014-06-06T11:55:00+00:00",
+      "station": "USW00000259",
+      "value": 27.0
+     },
+     {
+      "end": "2016-12-26T15:55:00+00:00",
+      "reports": 151,
+      "size": 50.0,
+      "span_h": 50.0,
+      "start": "2016-12-24T13:55:00+00:00",
+      "station": "USW00000272",
+      "value": 24.0
+     },
+     {
+      "end": "2014-05-27T14:55:00+00:00",
+      "reports": 148,
+      "size": 49.333333,
+      "span_h": 49.333333,
+      "start": "2014-05-25T13:35:00+00:00",
+      "station": "USW00000308",
+      "value": 25.0
+     },
+     {
+      "end": "2018-03-05T17:15:00+00:00",
+      "reports": 146,
+      "size": 48.666667,
+      "span_h": 48.666667,
+      "start": "2018-03-03T16:35:00+00:00",
+      "station": "USW00000247",
+      "value": 23.0
+     },
+     {
+      "end": "2015-10-24T23:15:00+00:00",
+      "reports": 147,
+      "size": 48.666667,
+      "span_h": 48.666667,
+      "start": "2015-10-22T22:35:00+00:00",
+      "station": "USW00000272",
+      "value": 27.0
+     },
+     {
+      "end": "2010-11-25T14:00:00+00:00",
+      "reports": 146,
+      "size": 48.416667,
+      "span_h": 48.416667,
+      "start": "2010-11-23T13:35:00+00:00",
+      "station": "USW00000259",
+      "value": 24.0
+     },
+     {
+      "end": "2013-11-25T15:15:00+00:00",
+      "reports": 140,
+      "size": 48.333333,
+      "span_h": 48.333333,
+      "start": "2013-11-23T14:55:00+00:00",
+      "station": "USW00000239",
+      "value": 0.0
+     },
+     {
+      "end": "2013-02-12T22:35:00+00:00",
+      "reports": 146,
+      "size": 48.333333,
+      "span_h": 48.333333,
+      "start": "2013-02-10T22:15:00+00:00",
+      "station": "USW00000272",
+      "value": 23.0
+     },
+     {
+      "end": "2013-12-27T21:15:00+00:00",
+      "reports": 145,
+      "size": 48.0,
+      "span_h": 48.0,
+      "start": "2013-12-25T21:15:00+00:00",
+      "station": "USW00000260",
+      "value": 16.0
+     },
+     {
+      "end": "2018-02-11T14:55:00+00:00",
+      "reports": 144,
+      "size": 47.666667,
+      "span_h": 47.666667,
+      "start": "2018-02-09T15:15:00+00:00",
+      "station": "USW00000247",
+      "value": 22.0
+     },
+     {
+      "end": "2015-10-24T23:35:00+00:00",
+      "reports": 143,
+      "size": 47.333333,
+      "span_h": 47.333333,
+      "start": "2015-10-23T00:15:00+00:00",
+      "station": "USW00000246",
+      "value": 27.0
+     },
+     {
+      "end": "2011-06-18T09:35:00+00:00",
+      "reports": 140,
+      "size": 46.333333,
+      "span_h": 46.333333,
+      "start": "2011-06-16T11:15:00+00:00",
+      "station": "USW00000259",
+      "value": 29.0
+     },
+     {
+      "end": "2012-04-29T18:00:00+00:00",
+      "reports": 138,
+      "size": 45.75,
+      "span_h": 45.75,
+      "start": "2012-04-27T20:15:00+00:00",
+      "station": "USW00000308",
+      "value": 25.0
+     },
+     {
+      "end": "2015-02-23T07:35:00+00:00",
+      "reports": 133,
+      "size": 45.666667,
+      "span_h": 45.666667,
+      "start": "2015-02-21T09:55:00+00:00",
+      "station": "USW00000246",
+      "value": 21.0
+     },
+     {
+      "end": "2014-05-27T13:55:00+00:00",
+      "reports": 138,
+      "size": 45.666667,
+      "span_h": 45.666667,
+      "start": "2014-05-25T16:15:00+00:00",
+      "station": "USW00000259",
+      "value": 25.0
+     },
+     {
+      "end": "2017-05-19T15:55:00+00:00",
+      "reports": 136,
+      "size": 45.666667,
+      "span_h": 45.666667,
+      "start": "2017-05-17T18:15:00+00:00",
+      "station": "USW00000260",
+      "value": 26.0
+     },
+     {
+      "end": "2014-06-03T09:35:00+00:00",
+      "reports": 135,
+      "size": 45.333333,
+      "span_h": 45.333333,
+      "start": "2014-06-01T12:15:00+00:00",
+      "station": "USW00000259",
+      "value": 26.0
+     },
+     {
+      "end": "2010-09-21T16:35:00+00:00",
+      "reports": 127,
+      "size": 45.333333,
+      "span_h": 45.333333,
+      "start": "2010-09-19T19:15:00+00:00",
+      "station": "USW00000260",
+      "value": 29.0
+     },
+     {
+      "end": "2017-05-09T14:55:00+00:00",
+      "reports": 131,
+      "size": 45.333333,
+      "span_h": 45.333333,
+      "start": "2017-05-07T17:35:00+00:00",
+      "station": "USW00000260",
+      "value": 24.0
+     },
+     {
+      "end": "2012-04-29T16:15:00+00:00",
+      "reports": 136,
+      "size": 45.0,
+      "span_h": 45.0,
+      "start": "2012-04-27T19:15:00+00:00",
+      "station": "USW00000259",
+      "value": 24.0
+     },
+     {
+      "end": "2011-12-16T07:35:00+00:00",
+      "reports": 136,
+      "size": 45.0,
+      "span_h": 45.0,
+      "start": "2011-12-14T10:35:00+00:00",
+      "station": "USW00000308",
+      "value": 23.0
+     },
+     {
+      "end": "2012-02-01T23:00:00+00:00",
+      "reports": 134,
+      "size": 44.75,
+      "span_h": 44.75,
+      "start": "2012-01-31T02:15:00+00:00",
+      "station": "USW00000259",
+      "value": 20.0
+     },
+     {
+      "end": "2023-05-04T14:20:00+00:00",
+      "reports": 135,
+      "size": 44.666667,
+      "span_h": 44.666667,
+      "start": "2023-05-02T17:40:00+00:00",
+      "station": "USW00000247",
+      "value": 24.0
+     },
+     {
+      "end": "2011-07-22T14:15:00+00:00",
+      "reports": 132,
+      "size": 44.666667,
+      "span_h": 44.666667,
+      "start": "2011-07-20T17:35:00+00:00",
+      "station": "USW00000259",
+      "value": 29.0
+     },
+     {
+      "end": "2010-12-24T16:15:00+00:00",
+      "reports": 135,
+      "size": 44.666667,
+      "span_h": 44.666667,
+      "start": "2010-12-22T19:35:00+00:00",
+      "station": "USW00000308",
+      "value": 22.0
+     },
+     {
+      "end": "2017-10-14T08:55:00+00:00",
+      "reports": 132,
+      "size": 44.0,
+      "span_h": 44.0,
+      "start": "2017-10-12T12:55:00+00:00",
+      "station": "USW00000247",
+      "value": 28.0
+     },
+     {
+      "end": "2012-06-21T20:15:00+00:00",
+      "reports": 133,
+      "size": 44.0,
+      "span_h": 44.0,
+      "start": "2012-06-20T00:15:00+00:00",
+      "station": "USW00000259",
+      "value": 28.0
+     },
+     {
+      "end": "2014-04-21T14:35:00+00:00",
+      "reports": 133,
+      "size": 44.0,
+      "span_h": 44.0,
+      "start": "2014-04-19T18:35:00+00:00",
+      "station": "USW00000308",
+      "value": 21.0
+     },
+     {
+      "end": "2019-11-30T14:30:00+00:00",
+      "reports": 131,
+      "size": 43.333333,
+      "span_h": 43.333333,
+      "start": "2019-11-28T19:10:00+00:00",
+      "station": "USW00000247",
+      "value": 25.0
+     },
+     {
+      "end": "2013-09-18T19:55:00+00:00",
+      "reports": 131,
+      "size": 43.333333,
+      "span_h": 43.333333,
+      "start": "2013-09-17T00:35:00+00:00",
+      "station": "USW00000260",
+      "value": 29.0
+     },
+     {
+      "end": "2013-08-29T15:55:00+00:00",
+      "reports": 131,
+      "size": 43.333333,
+      "span_h": 43.333333,
+      "start": "2013-08-27T20:35:00+00:00",
+      "station": "USW00000308",
+      "value": 29.0
+     },
+     {
+      "end": "2012-06-03T18:15:00+00:00",
+      "reports": 131,
+      "size": 43.25,
+      "span_h": 43.25,
+      "start": "2012-06-01T23:00:00+00:00",
+      "station": "USW00000308",
+      "value": 27.0
+     },
+     {
+      "end": "2012-09-30T13:15:00+00:00",
+      "reports": 130,
+      "size": 43.0,
+      "span_h": 43.0,
+      "start": "2012-09-28T18:15:00+00:00",
+      "station": "USW00000247",
+      "value": 28.0
+     },
+     {
+      "end": "2016-05-26T09:35:00+00:00",
+      "reports": 126,
+      "size": 43.0,
+      "span_h": 43.0,
+      "start": "2016-05-24T14:35:00+00:00",
+      "station": "USW00000247",
+      "value": 27.0
+     },
+     {
+      "end": "2010-12-30T07:35:00+00:00",
+      "reports": 130,
+      "size": 43.0,
+      "span_h": 43.0,
+      "start": "2010-12-28T12:35:00+00:00",
+      "station": "USW00000308",
+      "value": 21.0
+     },
+     {
+      "end": "2016-03-10T08:35:00+00:00",
+      "reports": 123,
+      "size": 42.666667,
+      "span_h": 42.666667,
+      "start": "2016-03-08T13:55:00+00:00",
+      "station": "USW00000247",
+      "value": 23.0
+     },
+     {
+      "end": "2014-06-05T13:35:00+00:00",
+      "reports": 129,
+      "size": 42.666667,
+      "span_h": 42.666667,
+      "start": "2014-06-03T18:55:00+00:00",
+      "station": "USW00000259",
+      "value": 26.0
+     },
+     {
+      "end": "2012-03-17T10:15:00+00:00",
+      "reports": 129,
+      "size": 42.666667,
+      "span_h": 42.666667,
+      "start": "2012-03-15T15:35:00+00:00",
+      "station": "USW00000308",
+      "value": 22.0
+     },
+     {
+      "end": "2011-09-18T15:00:00+00:00",
+      "reports": 128,
+      "size": 42.416667,
+      "span_h": 42.416667,
+      "start": "2011-09-16T20:35:00+00:00",
+      "station": "USW00000308",
+      "value": 29.0
+     },
+     {
+      "end": "2014-04-13T12:15:00+00:00",
+      "reports": 128,
+      "size": 42.333333,
+      "span_h": 42.333333,
+      "start": "2014-04-11T17:55:00+00:00",
+      "station": "USW00000260",
+      "value": 22.0
+     },
+     {
+      "end": "2014-07-20T17:15:00+00:00",
+      "reports": 128,
+      "size": 42.333333,
+      "span_h": 42.333333,
+      "start": "2014-07-18T22:55:00+00:00",
+      "station": "USW00000272",
+      "value": 29.0
+     },
+     {
+      "end": "2013-01-28T13:35:00+00:00",
+      "reports": 127,
+      "size": 42.333333,
+      "span_h": 42.333333,
+      "start": "2013-01-26T19:15:00+00:00",
+      "station": "USW00000308",
+      "value": 21.0
+     },
+     {
+      "end": "2024-08-29T18:35:00+00:00",
+      "reports": 128,
+      "size": 42.333333,
+      "span_h": 42.333333,
+      "start": "2024-08-28T00:15:00+00:00",
+      "station": "USW00000357",
+      "value": 24.0
+     },
+     {
+      "end": "2015-11-30T15:55:00+00:00",
+      "reports": 128,
+      "size": 42.333333,
+      "span_h": 42.333333,
+      "start": "2015-11-28T21:35:00+00:00",
+      "station": "USW00000364",
+      "value": 0.0
+     },
+     {
+      "end": "2018-02-23T17:15:00+00:00",
+      "reports": 127,
+      "size": 42.0,
+      "span_h": 42.0,
+      "start": "2018-02-21T23:15:00+00:00",
+      "station": "USW00000246",
+      "value": 24.0
+     },
+     {
+      "end": "2017-03-11T16:35:00+00:00",
+      "reports": 127,
+      "size": 42.0,
+      "span_h": 42.0,
+      "start": "2017-03-09T22:35:00+00:00",
+      "station": "USW00000247",
+      "value": 23.0
+     },
+     {
+      "end": "2013-10-29T19:55:00+00:00",
+      "reports": 127,
+      "size": 42.0,
+      "span_h": 42.0,
+      "start": "2013-10-28T01:55:00+00:00",
+      "station": "USW00000260",
+      "value": 26.0
+     },
+     {
+      "end": "2015-11-28T14:55:00+00:00",
+      "reports": 127,
+      "size": 42.0,
+      "span_h": 42.0,
+      "start": "2015-11-26T20:55:00+00:00",
+      "station": "USW00000272",
+      "value": 25.0
+     },
+     {
+      "end": "2015-07-12T13:15:00+00:00",
+      "reports": 126,
+      "size": 41.666667,
+      "span_h": 41.666667,
+      "start": "2015-07-10T19:35:00+00:00",
+      "station": "USW00000259",
+      "value": 29.0
+     },
+     {
+      "end": "2015-10-25T02:15:00+00:00",
+      "reports": 126,
+      "size": 41.666667,
+      "span_h": 41.666667,
+      "start": "2015-10-23T08:35:00+00:00",
+      "station": "USW00000260",
+      "value": 27.0
+     },
+     {
+      "end": "2018-05-21T04:55:00+00:00",
+      "reports": 125,
+      "size": 41.333333,
+      "span_h": 41.333333,
+      "start": "2018-05-19T11:35:00+00:00",
+      "station": "USW00000260",
+      "value": 27.0
+     },
+     {
+      "end": "2015-12-13T07:10:00+00:00",
+      "reports": 125,
+      "size": 41.25,
+      "span_h": 41.25,
+      "start": "2015-12-11T13:55:00+00:00",
+      "station": "USW00000260",
+      "value": 25.0
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 512",
+    "kind": "screen",
+    "numbers": {
+     "longest_h": 2064.166667
+    },
+    "unit": "h"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "7,583,342 runs of one repeated value (a single report is a run of one) examined, 512 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "24 h"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[dew_point_temperature]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "Each reported dew_point_temperature lies within -89.2 to 56.7 \u00b0C (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "differs",
+   "result": {
+    "examined": 13671494,
+    "examined_what": "reports with a value",
+    "flagged": 6,
+    "flagged_items": [
+     {
+      "quality": "5",
+      "size": 14.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T17:15:00+00:00",
+      "value": 71.0
+     },
+     {
+      "quality": "5",
+      "size": 8.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T17:35:00+00:00",
+      "value": 65.0
+     },
+     {
+      "quality": "5",
+      "size": 8.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T20:35:00+00:00",
+      "value": 65.0
+     },
+     {
+      "quality": "5",
+      "size": 6.3,
+      "station": "USW00000225",
+      "time": "2019-05-02T18:37:00+00:00",
+      "value": 63.0
+     },
+     {
+      "quality": "5",
+      "size": 6.3,
+      "station": "USW00000225",
+      "time": "2020-05-04T17:01:00+00:00",
+      "value": 63.0
+     },
+     {
+      "quality": "5",
+      "size": 2.3,
+      "station": "USW00000230",
+      "time": "2016-10-19T20:15:00+00:00",
+      "value": 59.0
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 6",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 71.0,
+     "lowest": -45.0
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "13,671,494 reports with a value examined, 6 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "-89.2 to 56.7 \u00b0C"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "step[dew_point_temperature]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "dew_point_temperature changes by more than 10 \u00b0C between consecutive reports of a station at most 3 h apart.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 13663568,
+    "examined_what": "pairs of consecutive reports",
+    "flagged": 1306,
+    "flagged_items": [
+     {
+      "hours": 0.333333,
+      "previous": -32.0,
+      "quality": "5",
+      "size": 63.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T19:15:00+00:00",
+      "value": 31.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -39.0,
+      "quality": "5",
+      "size": 63.0,
+      "station": "USW00000272",
+      "time": "2017-07-10T18:35:00+00:00",
+      "value": 24.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 27.0,
+      "quality": "5",
+      "size": 61.0,
+      "station": "USW00000208",
+      "time": "2022-09-05T00:35:00+00:00",
+      "value": -34.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -28.0,
+      "quality": "5",
+      "size": 61.0,
+      "station": "USW00000208",
+      "time": "2022-09-11T21:15:00+00:00",
+      "value": 33.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -36.0,
+      "quality": "5",
+      "size": 60.0,
+      "station": "USW00000208",
+      "time": "2022-09-08T13:55:00+00:00",
+      "value": 24.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -35.0,
+      "quality": "5",
+      "size": 60.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T14:35:00+00:00",
+      "value": 25.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 28.0,
+      "quality": "5",
+      "size": 60.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T17:35:00+00:00",
+      "value": -32.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -34.0,
+      "quality": "5",
+      "size": 59.0,
+      "station": "USW00000208",
+      "time": "2022-09-03T05:15:00+00:00",
+      "value": 25.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 59.0,
+      "station": "USW00000208",
+      "time": "2022-09-08T11:55:00+00:00",
+      "value": -37.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -39.0,
+      "quality": "5",
+      "size": 59.0,
+      "station": "USW00000208",
+      "time": "2022-09-15T07:55:00+00:00",
+      "value": 20.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 27.0,
+      "quality": "5",
+      "size": 58.0,
+      "station": "USW00000208",
+      "time": "2022-09-10T21:55:00+00:00",
+      "value": -31.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 24.0,
+      "quality": "5",
+      "size": 57.0,
+      "station": "USW00000208",
+      "time": "2022-08-30T19:55:00+00:00",
+      "value": -33.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 25.0,
+      "quality": "5",
+      "size": 57.0,
+      "station": "USW00000208",
+      "time": "2022-09-03T04:15:00+00:00",
+      "value": -32.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 23.0,
+      "quality": "5",
+      "size": 57.0,
+      "station": "USW00000208",
+      "time": "2022-09-10T14:15:00+00:00",
+      "value": -34.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 26.0,
+      "quality": "5",
+      "size": 57.0,
+      "station": "USW00000208",
+      "time": "2022-09-11T16:35:00+00:00",
+      "value": -31.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 24.0,
+      "quality": "5",
+      "size": 56.0,
+      "station": "USW00000208",
+      "time": "2022-09-08T14:15:00+00:00",
+      "value": -32.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -32.0,
+      "quality": "5",
+      "size": 56.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T17:55:00+00:00",
+      "value": 24.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 19.0,
+      "quality": "5",
+      "size": 55.0,
+      "station": "USW00000208",
+      "time": "2022-09-05T12:55:00+00:00",
+      "value": -36.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -34.0,
+      "quality": "5",
+      "size": 55.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T10:55:00+00:00",
+      "value": 21.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -32.0,
+      "quality": "5",
+      "size": 54.0,
+      "station": "USW00000208",
+      "time": "2022-12-31T21:35:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -32.0,
+      "quality": "5",
+      "size": 54.0,
+      "station": "USW00000208",
+      "time": "2023-01-06T17:35:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -35.0,
+      "quality": "5",
+      "size": 54.0,
+      "station": "USW00000208",
+      "time": "2023-01-17T13:55:00+00:00",
+      "value": 19.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -32.0,
+      "quality": "5",
+      "size": 53.0,
+      "station": "USW00000208",
+      "time": "2022-05-08T15:15:00+00:00",
+      "value": 21.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -38.0,
+      "quality": "5",
+      "size": 53.0,
+      "station": "USW00000208",
+      "time": "2023-01-05T23:15:00+00:00",
+      "value": 15.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -20.0,
+      "quality": "5",
+      "size": 52.0,
+      "station": "USW00000208",
+      "time": "2022-09-09T21:15:00+00:00",
+      "value": 32.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 17.0,
+      "quality": "5",
+      "size": 52.0,
+      "station": "USW00000208",
+      "time": "2023-01-19T22:55:00+00:00",
+      "value": -35.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 21.0,
+      "quality": "5",
+      "size": 51.0,
+      "station": "USW00000208",
+      "time": "2022-05-08T15:35:00+00:00",
+      "value": -30.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 18.0,
+      "quality": "5",
+      "size": 51.0,
+      "station": "USW00000208",
+      "time": "2022-12-31T22:35:00+00:00",
+      "value": -33.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -39.0,
+      "quality": "5",
+      "size": 51.0,
+      "station": "USW00000208",
+      "time": "2023-01-19T18:35:00+00:00",
+      "value": 12.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 51.0,
+      "station": "USW00000306",
+      "time": "2018-03-26T17:35:00+00:00",
+      "value": -29.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -41.9,
+      "quality": "2",
+      "size": 50.8,
+      "station": "USW00000129",
+      "time": "2014-05-22T23:15:00+00:00",
+      "value": 8.9
+     },
+     {
+      "hours": 2.333333,
+      "previous": -29.0,
+      "quality": "2",
+      "size": 50.7,
+      "station": "USW00000313",
+      "time": "2013-09-17T15:35:00+00:00",
+      "value": 21.7
+     },
+     {
+      "hours": 0.333333,
+      "previous": -30.0,
+      "quality": "5",
+      "size": 50.0,
+      "station": "USW00000208",
+      "time": "2022-09-01T06:15:00+00:00",
+      "value": 20.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 15.0,
+      "quality": "5",
+      "size": 50.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T14:15:00+00:00",
+      "value": -35.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -33.0,
+      "quality": "5",
+      "size": 50.0,
+      "station": "USW00000208",
+      "time": "2023-01-19T22:35:00+00:00",
+      "value": 17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 26.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000208",
+      "time": "2022-08-31T14:15:00+00:00",
+      "value": -23.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -33.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000208",
+      "time": "2022-09-01T23:35:00+00:00",
+      "value": 16.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -34.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000208",
+      "time": "2022-09-04T17:35:00+00:00",
+      "value": 15.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -23.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000208",
+      "time": "2022-09-04T21:15:00+00:00",
+      "value": 26.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -33.0,
+      "quality": "5",
+      "size": 49.0,
+      "station": "USW00000208",
+      "time": "2022-09-04T22:15:00+00:00",
+      "value": 16.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 4.9,
+      "quality": "2",
+      "size": 48.9,
+      "station": "USW00000129",
+      "time": "2013-11-16T17:15:00+00:00",
+      "value": -44.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 12.0,
+      "quality": "5",
+      "size": 48.0,
+      "station": "USW00000208",
+      "time": "2022-09-02T04:35:00+00:00",
+      "value": -36.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -21.0,
+      "quality": "5",
+      "size": 48.0,
+      "station": "USW00000208",
+      "time": "2022-09-05T00:15:00+00:00",
+      "value": 27.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -28.0,
+      "quality": "5",
+      "size": 48.0,
+      "station": "USW00000208",
+      "time": "2022-09-14T17:15:00+00:00",
+      "value": 20.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": -31.8,
+      "quality": "2",
+      "size": 48.0,
+      "station": "USW00000313",
+      "time": "2013-12-02T20:15:00+00:00",
+      "value": 16.2
+     },
+     {
+      "hours": 0.333333,
+      "previous": -34.0,
+      "quality": "5",
+      "size": 46.0,
+      "station": "USW00000208",
+      "time": "2022-09-02T03:35:00+00:00",
+      "value": 12.0
+     },
+     {
+      "hours": 2.0,
+      "previous": 17.0,
+      "quality": "5",
+      "size": 46.0,
+      "station": "USW00000225",
+      "time": "2019-05-02T18:37:00+00:00",
+      "value": 63.0
+     },
+     {
+      "hours": 0.983333,
+      "previous": 63.0,
+      "quality": "5",
+      "size": 46.0,
+      "station": "USW00000225",
+      "time": "2019-05-02T19:36:00+00:00",
+      "value": 17.0
+     },
+     {
+      "hours": 0.65,
+      "previous": 63.0,
+      "quality": "5",
+      "size": 46.0,
+      "station": "USW00000225",
+      "time": "2020-05-04T17:40:00+00:00",
+      "value": 17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 45.0,
+      "station": "USW00000208",
+      "time": "2022-09-10T08:55:00+00:00",
+      "value": -23.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -38.0,
+      "quality": "5",
+      "size": 45.0,
+      "station": "USW00000208",
+      "time": "2022-09-12T11:15:00+00:00",
+      "value": 7.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -33.0,
+      "quality": "2",
+      "size": 45.0,
+      "station": "USW00000208",
+      "time": "2022-12-31T23:35:00+00:00",
+      "value": 12.0
+     },
+     {
+      "hours": 0.35,
+      "previous": 18.0,
+      "quality": "5",
+      "size": 45.0,
+      "station": "USW00000225",
+      "time": "2020-05-04T17:01:00+00:00",
+      "value": 63.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -34.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000208",
+      "time": "2022-09-05T00:55:00+00:00",
+      "value": 10.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000208",
+      "time": "2022-09-09T07:15:00+00:00",
+      "value": -22.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -22.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000208",
+      "time": "2022-09-09T07:35:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 1.666667,
+      "previous": 5.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000208",
+      "time": "2022-12-31T16:55:00+00:00",
+      "value": -39.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 10.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000208",
+      "time": "2023-01-07T16:55:00+00:00",
+      "value": -34.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 12.0,
+      "quality": "5",
+      "size": 44.0,
+      "station": "USW00000208",
+      "time": "2023-01-17T11:35:00+00:00",
+      "value": -32.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 7.0,
+      "quality": "5",
+      "size": 43.0,
+      "station": "USW00000208",
+      "time": "2022-09-12T10:15:00+00:00",
+      "value": -36.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -39.0,
+      "quality": "5",
+      "size": 43.0,
+      "station": "USW00000208",
+      "time": "2023-01-04T23:55:00+00:00",
+      "value": 4.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 15.0,
+      "quality": "5",
+      "size": 43.0,
+      "station": "USW00000208",
+      "time": "2023-01-06T16:55:00+00:00",
+      "value": -28.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -31.0,
+      "quality": "5",
+      "size": 42.0,
+      "station": "USW00000208",
+      "time": "2022-09-10T22:15:00+00:00",
+      "value": 11.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 29.0,
+      "quality": "5",
+      "size": 42.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T16:55:00+00:00",
+      "value": -13.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 11.0,
+      "quality": "5",
+      "size": 42.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T19:55:00+00:00",
+      "value": -31.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -35.0,
+      "quality": "5",
+      "size": 42.0,
+      "station": "USW00000208",
+      "time": "2022-12-31T20:55:00+00:00",
+      "value": 7.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -13.0,
+      "quality": "5",
+      "size": 41.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T17:15:00+00:00",
+      "value": 28.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 2.0,
+      "quality": "5",
+      "size": 41.0,
+      "station": "USW00000208",
+      "time": "2023-01-01T14:15:00+00:00",
+      "value": -39.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -27.0,
+      "quality": "5",
+      "size": 41.0,
+      "station": "USW00000208",
+      "time": "2023-01-03T21:15:00+00:00",
+      "value": 14.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -36.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000208",
+      "time": "2022-09-02T04:55:00+00:00",
+      "value": 4.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 4.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000208",
+      "time": "2022-09-02T05:15:00+00:00",
+      "value": -36.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 8.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000208",
+      "time": "2022-09-13T18:55:00+00:00",
+      "value": -32.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 19.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000208",
+      "time": "2023-01-17T14:15:00+00:00",
+      "value": -21.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 15.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000230",
+      "time": "2016-10-21T21:55:00+00:00",
+      "value": 55.0
+     },
+     {
+      "hours": 0.666667,
+      "previous": 4.0,
+      "quality": "5",
+      "size": 40.0,
+      "station": "USW00000272",
+      "time": "2015-05-10T05:35:00+00:00",
+      "value": 44.0
+     },
+     {
+      "hours": 0.3,
+      "previous": 23.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000172",
+      "time": "2017-08-07T16:54:00+00:00",
+      "value": -16.0
+     },
+     {
+      "hours": 0.366667,
+      "previous": -16.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000172",
+      "time": "2017-08-07T17:16:00+00:00",
+      "value": 23.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 26.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000208",
+      "time": "2022-09-01T13:35:00+00:00",
+      "value": -13.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -26.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000208",
+      "time": "2022-09-05T02:55:00+00:00",
+      "value": 13.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 6.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000208",
+      "time": "2022-09-12T09:15:00+00:00",
+      "value": -33.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 7.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000208",
+      "time": "2022-12-31T21:15:00+00:00",
+      "value": -32.0
+     },
+     {
+      "hours": 0.316667,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000225",
+      "time": "2019-05-18T13:56:00+00:00",
+      "value": -17.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -17.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000225",
+      "time": "2019-05-18T14:16:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 0.35,
+      "previous": 21.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000225",
+      "time": "2019-05-23T12:57:00+00:00",
+      "value": -18.0
+     },
+     {
+      "hours": 0.35,
+      "previous": -18.0,
+      "quality": "5",
+      "size": 39.0,
+      "station": "USW00000225",
+      "time": "2019-05-23T13:18:00+00:00",
+      "value": 21.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -34.0,
+      "quality": "5",
+      "size": 38.0,
+      "station": "USW00000208",
+      "time": "2022-09-04T23:35:00+00:00",
+      "value": 4.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 10.0,
+      "quality": "5",
+      "size": 38.0,
+      "station": "USW00000208",
+      "time": "2022-09-05T01:15:00+00:00",
+      "value": -28.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 3.0,
+      "quality": "5",
+      "size": 38.0,
+      "station": "USW00000208",
+      "time": "2022-09-14T14:35:00+00:00",
+      "value": -35.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 25.1,
+      "quality": "5",
+      "size": 37.2,
+      "station": "USW00000134",
+      "time": "2015-02-02T15:55:00+00:00",
+      "value": -12.1
+     },
+     {
+      "hours": 0.333333,
+      "previous": -19.0,
+      "quality": "5",
+      "size": 37.0,
+      "station": "USW00000208",
+      "time": "2022-09-02T08:55:00+00:00",
+      "value": 18.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -14.0,
+      "quality": "5",
+      "size": 37.0,
+      "station": "USW00000208",
+      "time": "2022-09-09T08:35:00+00:00",
+      "value": 23.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 17.0,
+      "quality": "5",
+      "size": 37.0,
+      "station": "USW00000208",
+      "time": "2022-09-12T13:15:00+00:00",
+      "value": -20.0
+     },
+     {
+      "hours": 1.0,
+      "previous": -38.0,
+      "quality": "5",
+      "size": 37.0,
+      "station": "USW00000208",
+      "time": "2023-01-17T07:15:00+00:00",
+      "value": -1.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -33.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2022-05-09T14:15:00+00:00",
+      "value": 3.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 9.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2022-05-09T14:55:00+00:00",
+      "value": -27.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2022-09-09T08:15:00+00:00",
+      "value": -14.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": 22.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2022-09-11T10:15:00+00:00",
+      "value": -14.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -14.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2022-09-11T10:35:00+00:00",
+      "value": 22.0
+     },
+     {
+      "hours": 1.333333,
+      "previous": 6.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2023-01-05T18:35:00+00:00",
+      "value": -30.0
+     },
+     {
+      "hours": 0.333333,
+      "previous": -1.0,
+      "quality": "5",
+      "size": 36.0,
+      "station": "USW00000208",
+      "time": "2023-01-17T07:35:00+00:00",
+      "value": -37.0
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 1306",
+    "kind": "screen",
+    "numbers": {},
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "13,663,568 pairs of consecutive reports examined, 1,306 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "10 \u00b0C within 3 h"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[sea_level_pressure]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "Each reported sea_level_pressure lies within 870 to 1089.1 hPa (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 1,
+    "examined_what": "reports with a value",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 1020.3,
+     "lowest": 1020.3
+    },
+    "unit": "hPa"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "1 reports with a value examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "870 to 1089.1 hPa"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "step[sea_level_pressure]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "sea_level_pressure changes by more than 10 hPa between consecutive reports of a station at most 3 h apart.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 0,
+    "examined_what": "pairs of consecutive reports",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "screen",
+    "numbers": {},
+    "unit": "hPa"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "0 pairs of consecutive reports examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "10 hPa within 3 h"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[wind_speed]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "Each reported wind_speed lies within 0 to 113.2 m/s (WMO Records of Weather and Climate Extremes, table as of 31 July 2025 (maximum gust as the ceiling)).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 13375456,
+    "examined_what": "reports with a value",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 50.9,
+     "lowest": 0.0
+    },
+    "unit": "m/s"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "13,375,456 reports with a value examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 113.2 m/s"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[wind_gust]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "Each reported wind_gust lies within 0 to 113.2 m/s (WMO Records of Weather and Climate Extremes, table as of 31 July 2025).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 3015689,
+    "examined_what": "reports with a value",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 62.8,
+     "lowest": 3.1
+    },
+    "unit": "m/s"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "3,015,689 reports with a value examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 113.2 m/s"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "range[precipitation]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "Each reported precipitation lies within 0 to 305 mm (WMO Records of Weather and Climate Extremes, table as of 31 July 2025 (greatest 60-min rainfall; GHCNh totals are nominally for the hour)).",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "examined": 230349,
+    "examined_what": "reports with a value",
+    "flagged": 0,
+    "flagged_items": [],
+    "flagged_items_kept": "at most 100, largest first, of 0",
+    "kind": "invariant",
+    "numbers": {
+     "highest": 254.0,
+     "lowest": 0.0
+    },
+    "unit": "mm"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "230,349 reports with a value examined, 0 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "invariant",
+    "tag": "S",
+    "threshold": "0 to 305 mm"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "extremes",
+   "check": "neighbour-outlier[temperature_max]",
+   "inputs": [
+    {
+     "bytes": 632567825,
+     "files": 592,
+     "retrieved_at": "2026-12-10T19:51:52Z",
+     "role": "publisher files (NOAA GHCNh Parquet, by year)",
+     "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+     "sha256_of": "the sorted list of addresses and sha256"
+    }
+   ],
+   "method": "A station's annual maximum with a robust z-score above 4 against the other stations within 100 km in the same year (median, 1.4826 MAD; at least 3 others).",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 25,
+    "examined_what": "station-years with enough neighbours",
+    "flagged": 4,
+    "flagged_items": [
+     {
+      "neighbours": 4,
+      "neighbours_median": 39.7,
+      "size": 57.466613,
+      "station": "USW00000230",
+      "value": 61.0,
+      "year": 2016,
+      "z": 57.466613
+     },
+     {
+      "neighbours": 4,
+      "neighbours_median": 40.0,
+      "size": 14.838797,
+      "station": "USW00000229",
+      "value": 51.0,
+      "year": 2013,
+      "z": 14.838797
+     },
+     {
+      "neighbours": 4,
+      "neighbours_median": 38.65,
+      "size": 4.721435,
+      "station": "USW00000230",
+      "value": 39.0,
+      "year": 2014,
+      "z": 4.721435
+     },
+     {
+      "neighbours": 3,
+      "neighbours_median": 39.8,
+      "size": 4.046945,
+      "station": "USW00000362",
+      "value": 41.0,
+      "year": 2016,
+      "z": 4.046945
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 4",
+    "kind": "screen",
+    "numbers": {
+     "coverage": "Coverage.minimum_fraction(0.9)",
+     "neighbours_mad_zero": 7,
+     "station_years": 592,
+     "too_few_neighbours": 307,
+     "with_an_annual_value": 339
+    },
+    "unit": "\u00b0C"
+   },
+   "run_at": "2026-12-12T17:10:14Z",
+   "sample": {
+    "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/)."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ghcnh",
+   "steps": [],
+   "summary": "25 station-years with enough neighbours examined, 4 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "z > 4 within 100 km"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  }
+ ],
+ "context": {
+  "station_files": 592
+ },
+ "drafted_by": "agent (stage B1 of plan-validation-tier.md), 2026-12-12",
+ "framework": "crc-sdk",
+ "inputs": [
+  {
+   "bytes": 632567825,
+   "files": 592,
+   "retrieved_at": "2026-12-10T19:51:52Z",
+   "role": "publisher files (NOAA GHCNh Parquet, by year)",
+   "sha256": "a0c76a0ff8c4a34ecb428c6bfc9009e60c09528e2a3fc4c8241912e190b459f0",
+   "sha256_of": "the sorted list of addresses and sha256"
+  }
+ ],
+ "read": "NOAA's GHCNh Parquet files of the forty stations of the regression run, 2000-2024, every report, as published (no quality code applied; the temperature range says how many flagged reports crc-sdk's quality rules accept). crc-sdk delivers annual temperature indicators; the neighbour check uses the annual maximum as crc-sdk computes it, recomputed by the reference reader (V9: identical). Units: NOAA, GHCNh documentation v1.1.0, section IV, Table 1 (docs/validation/references/ghcnh-documentation/).",
+ "reviewed_by": "",
+ "reviewed_on": "",
+ "run_at": "2026-12-12T17:10:14Z",
+ "schema": "data_source_check/0.1",
+ "source": "ghcnh",
+ "stage": "B1",
+ "tally": {
+  "confirmed": 4,
+  "differs": 2,
+  "reported": 5
+ },
+ "tier": "validation",
+ "versions": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0"
+ }
+}

@@ -1,0 +1,3794 @@
+{
+ "checks": [
+  {
+   "category": "consistency",
+   "check": "track-speed",
+   "inputs": [
+    {
+     "bytes": 333337961,
+     "retrieved_at": "2026-12-10T19:46:30Z",
+     "role": "publisher file (NOAA ALL CSV)",
+     "sha256": "6dbc6be622801f2481de69b92ce01d0e56807e4afd30a6d61000990a621ec518",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Two consecutive fixes of one storm by one agency imply more than 120 km/h (great-circle distance over the time between them).",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 1017349,
+    "examined_what": "pairs of consecutive fixes",
+    "flagged": 211,
+    "flagged_items": [
+     {
+      "agency": "BOM",
+      "hours": 1.0,
+      "km": 365.718025,
+      "lat": -21.5,
+      "lon": 168.0,
+      "name": "UNNAMED",
+      "previous_lat": -22.0,
+      "previous_lon": 171.5,
+      "sid": "1958077S23174",
+      "size": 365.718025,
+      "speed_kmh": 365.718025,
+      "time": "1958-03-18T12:00:00"
+     },
+     {
+      "agency": "BOM",
+      "hours": 3.0,
+      "km": 985.785399,
+      "lat": -19.8,
+      "lon": 158.7,
+      "name": "UNNAMED",
+      "previous_lat": -21.5,
+      "previous_lon": 168.0,
+      "sid": "1958077S23174",
+      "size": 328.595133,
+      "speed_kmh": 328.595133,
+      "time": "1958-03-18T15:00:00"
+     },
+     {
+      "agency": "BOM",
+      "hours": 0.5,
+      "km": 146.746873,
+      "lat": -15.6,
+      "lon": 148.2,
+      "name": "UNNAMED",
+      "previous_lat": -14.7,
+      "previous_lon": 147.2,
+      "sid": "1970060S14147",
+      "size": 293.493746,
+      "speed_kmh": 293.493746,
+      "time": "1970-03-02T02:30:00"
+     },
+     {
+      "agency": "BOM",
+      "hours": 2.0,
+      "km": 398.116119,
+      "lat": -19.0,
+      "lon": 155.0,
+      "name": "UNNAMED",
+      "previous_lat": -19.8,
+      "previous_lon": 158.7,
+      "sid": "1958077S23174",
+      "size": 199.058059,
+      "speed_kmh": 199.058059,
+      "time": "1958-03-18T17:00:00"
+     },
+     {
+      "agency": "WELLINGTON",
+      "hours": 3.0,
+      "km": 593.532165,
+      "lat": -42.0,
+      "lon": -119.0,
+      "name": "KELI",
+      "previous_lat": -39.9,
+      "previous_lon": -125.5,
+      "sid": "1997156S11192",
+      "size": 197.844055,
+      "speed_kmh": 197.844055,
+      "time": "1997-06-17T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 574.939505,
+      "lat": 32.0,
+      "lon": 171.0,
+      "name": "BART",
+      "previous_lat": 32.1,
+      "previous_lon": 164.9,
+      "sid": "1996128N07138",
+      "size": 191.646502,
+      "speed_kmh": 191.646502,
+      "time": "1996-05-20T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 566.139317,
+      "lat": 40.0,
+      "lon": 160.0,
+      "name": "HUNT",
+      "previous_lat": 36.0,
+      "previous_lon": 156.0,
+      "sid": "1992318N11160",
+      "size": 188.713106,
+      "speed_kmh": 188.713106,
+      "time": "1992-11-22T00:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 553.994109,
+      "lat": -23.8,
+      "lon": 91.5,
+      "name": "RAY",
+      "previous_lat": -19.8,
+      "previous_lon": 88.3,
+      "sid": "1975321S07102",
+      "size": 184.664703,
+      "speed_kmh": 184.664703,
+      "time": "1975-11-25T00:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 1.0,
+      "km": 184.416979,
+      "lat": 38.0,
+      "lon": 140.0,
+      "name": "KINNA",
+      "previous_lat": 37.5,
+      "previous_lon": 138.0,
+      "sid": "1991251N12138",
+      "size": 184.416979,
+      "speed_kmh": 184.416979,
+      "time": "1991-09-14T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 517.492263,
+      "lat": 57.8,
+      "lon": 168.8,
+      "name": "LOUISE",
+      "previous_lat": 54.0,
+      "previous_lon": 164.0,
+      "sid": "1955263N13150",
+      "size": 172.497421,
+      "speed_kmh": 172.497421,
+      "time": "1955-10-01T21:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 517.30379,
+      "lat": 52.0,
+      "lon": -158.5,
+      "name": "VIRGINIA",
+      "previous_lat": 48.0,
+      "previous_lon": -162.2,
+      "sid": "1968237N21177",
+      "size": 172.434597,
+      "speed_kmh": 172.434597,
+      "time": "1968-08-27T12:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 509.101259,
+      "lat": 47.5,
+      "lon": 174.0,
+      "name": "BABS",
+      "previous_lat": 43.0,
+      "previous_lon": 172.8,
+      "sid": "1951344N09143",
+      "size": 169.70042,
+      "speed_kmh": 169.70042,
+      "time": "1951-12-17T06:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 508.044324,
+      "lat": 29.1,
+      "lon": 153.9,
+      "name": "RUTH",
+      "previous_lat": 26.7,
+      "previous_lon": 149.5,
+      "sid": "1955346N06142",
+      "size": 169.348108,
+      "speed_kmh": 169.348108,
+      "time": "1955-12-17T18:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 2.0,
+      "km": 338.542707,
+      "lat": 43.5,
+      "lon": 141.7,
+      "name": "MIREILLE",
+      "previous_lat": 41.2,
+      "previous_lon": 139.0,
+      "sid": "1991256N13171",
+      "size": 169.271354,
+      "speed_kmh": 169.271354,
+      "time": "1991-09-28T00:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 504.843959,
+      "lat": 50.5,
+      "lon": -175.0,
+      "name": "MARIE",
+      "previous_lat": 46.3,
+      "previous_lon": -177.6,
+      "sid": "1966303N14168",
+      "size": 168.28132,
+      "speed_kmh": 168.28132,
+      "time": "1966-11-05T00:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 489.960559,
+      "lat": -10.4,
+      "lon": 63.4,
+      "name": "CLAUDE",
+      "previous_lat": -9.6,
+      "previous_lon": 67.8,
+      "sid": "1965358S11061",
+      "size": 163.320186,
+      "speed_kmh": 163.320186,
+      "time": "1965-12-24T21:00:00"
+     },
+     {
+      "agency": "WELLINGTON",
+      "hours": 3.0,
+      "km": 489.940734,
+      "lat": -40.0,
+      "lon": -129.0,
+      "name": "GARRY",
+      "previous_lat": -38.6,
+      "previous_lon": -134.4,
+      "sid": "2013019S12174",
+      "size": 163.313578,
+      "speed_kmh": 163.313578,
+      "time": "2013-01-29T06:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 489.583068,
+      "lat": 40.7,
+      "lon": 165.6,
+      "name": "LEEPI",
+      "previous_lat": 38.1,
+      "previous_lon": 161.0,
+      "sid": "2013167N12128",
+      "size": 163.194356,
+      "speed_kmh": 163.194356,
+      "time": "2013-06-23T03:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 478.45484,
+      "lat": 43.1,
+      "lon": 170.4,
+      "name": "LEEPI",
+      "previous_lat": 40.7,
+      "previous_lon": 165.6,
+      "sid": "2013167N12128",
+      "size": 159.484947,
+      "speed_kmh": 159.484947,
+      "time": "2013-06-23T06:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 477.300988,
+      "lat": 42.0,
+      "lon": 159.0,
+      "name": "NURI",
+      "previous_lat": 39.3,
+      "previous_lon": 154.6,
+      "sid": "2014303N13141",
+      "size": 159.100329,
+      "speed_kmh": 159.100329,
+      "time": "2014-11-07T06:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 470.776374,
+      "lat": 42.0,
+      "lon": 161.0,
+      "name": "JUNE",
+      "previous_lat": 39.3,
+      "previous_lon": 156.7,
+      "sid": "1975319N08146",
+      "size": 156.925458,
+      "speed_kmh": 156.925458,
+      "time": "1975-11-24T06:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 469.452548,
+      "lat": 10.4,
+      "lon": -145.6,
+      "name": "NEKI",
+      "previous_lat": 11.3,
+      "previous_lon": -141.4,
+      "sid": "2009289N12230",
+      "size": 156.484183,
+      "speed_kmh": 156.484183,
+      "time": "2009-10-17T09:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 465.901474,
+      "lat": 48.0,
+      "lon": -68.0,
+      "name": "FREDERIC",
+      "previous_lat": 45.1,
+      "previous_lon": -72.4,
+      "sid": "1979241N11335",
+      "size": 155.300491,
+      "speed_kmh": 155.300491,
+      "time": "1979-09-15T00:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 465.631431,
+      "lat": 26.7,
+      "lon": 149.5,
+      "name": "RUTH",
+      "previous_lat": 24.9,
+      "previous_lon": 145.3,
+      "sid": "1955346N06142",
+      "size": 155.210477,
+      "speed_kmh": 155.210477,
+      "time": "1955-12-17T15:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 465.417465,
+      "lat": 40.3,
+      "lon": 161.4,
+      "name": "FORREST",
+      "previous_lat": 36.6,
+      "previous_lon": 158.9,
+      "sid": "1986283N10179",
+      "size": 155.139155,
+      "speed_kmh": 155.139155,
+      "time": "1986-10-20T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 461.905945,
+      "lat": 32.1,
+      "lon": 164.9,
+      "name": "BART",
+      "previous_lat": 32.0,
+      "previous_lon": 160.0,
+      "sid": "1996128N07138",
+      "size": 153.968648,
+      "speed_kmh": 153.968648,
+      "time": "1996-05-20T09:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 461.502254,
+      "lat": 61.0,
+      "lon": 174.0,
+      "name": "LOUISE",
+      "previous_lat": 57.8,
+      "previous_lon": 168.8,
+      "sid": "1955263N13150",
+      "size": 153.834085,
+      "speed_kmh": 153.834085,
+      "time": "1955-10-02T00:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 453.087161,
+      "lat": 41.0,
+      "lon": -140.5,
+      "name": "OHO",
+      "previous_lat": 37.0,
+      "previous_lon": -139.5,
+      "sid": "2015274N13201",
+      "size": 151.029054,
+      "speed_kmh": 151.029054,
+      "time": "2015-10-08T21:00:00"
+     },
+     {
+      "agency": "BOM",
+      "hours": 3.0,
+      "km": 452.403044,
+      "lat": -32.0,
+      "lon": 129.0,
+      "name": "HERBIE",
+      "previous_lat": -30.1,
+      "previous_lon": 124.8,
+      "sid": "1988138S07092",
+      "size": 150.801015,
+      "speed_kmh": 150.801015,
+      "time": "1988-05-21T18:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 452.142874,
+      "lat": 45.0,
+      "lon": -141.5,
+      "name": "OHO",
+      "previous_lat": 41.0,
+      "previous_lon": -140.5,
+      "sid": "2015274N13201",
+      "size": 150.714291,
+      "speed_kmh": 150.714291,
+      "time": "2015-10-09T00:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 452.10579,
+      "lat": -19.8,
+      "lon": 88.3,
+      "name": "RAY",
+      "previous_lat": -16.5,
+      "previous_lon": 85.8,
+      "sid": "1975321S07102",
+      "size": 150.70193,
+      "speed_kmh": 150.70193,
+      "time": "1975-11-24T21:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 452.038151,
+      "lat": 9.4,
+      "lon": -149.6,
+      "name": "NEKI",
+      "previous_lat": 10.4,
+      "previous_lon": -145.6,
+      "sid": "2009289N12230",
+      "size": 150.679384,
+      "speed_kmh": 150.679384,
+      "time": "2009-10-17T12:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 450.109718,
+      "lat": 42.1,
+      "lon": 159.5,
+      "name": "NURI",
+      "previous_lat": 39.5,
+      "previous_lon": 155.4,
+      "sid": "2014303N13141",
+      "size": 150.036573,
+      "speed_kmh": 150.036573,
+      "time": "2014-11-07T06:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 1.0,
+      "km": 149.943538,
+      "lat": -26.8,
+      "lon": 95.0,
+      "name": "JACKIE:LAURA",
+      "previous_lat": -26.3,
+      "previous_lon": 93.6,
+      "sid": "1967096S10096",
+      "size": 149.943538,
+      "speed_kmh": 149.943538,
+      "time": "1967-04-12T22:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 448.464892,
+      "lat": 41.0,
+      "lon": 187.0,
+      "name": "AGNES",
+      "previous_lat": 39.9,
+      "previous_lon": -178.1,
+      "sid": "1952303N09149",
+      "size": 149.488297,
+      "speed_kmh": 149.488297,
+      "time": "1952-11-07T18:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 447.150726,
+      "lat": 44.7,
+      "lon": 165.1,
+      "name": "JUNE",
+      "previous_lat": 42.0,
+      "previous_lon": 161.0,
+      "sid": "1975319N08146",
+      "size": 149.050242,
+      "speed_kmh": 149.050242,
+      "time": "1975-11-24T09:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 444.737514,
+      "lat": 43.2,
+      "lon": -56.1,
+      "name": "IRENE",
+      "previous_lat": 41.5,
+      "previous_lon": -61.0,
+      "sid": "1999286N16278",
+      "size": 148.245838,
+      "speed_kmh": 148.245838,
+      "time": "1999-10-19T03:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 443.82157,
+      "lat": 36.6,
+      "lon": 158.9,
+      "name": "FORREST",
+      "previous_lat": 33.0,
+      "previous_lon": 156.8,
+      "sid": "1986283N10179",
+      "size": 147.940523,
+      "speed_kmh": 147.940523,
+      "time": "1986-10-20T09:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 442.854381,
+      "lat": 42.0,
+      "lon": 162.1,
+      "name": "JUNE",
+      "previous_lat": 39.6,
+      "previous_lon": 157.9,
+      "sid": "1975319N08146",
+      "size": 147.618127,
+      "speed_kmh": 147.618127,
+      "time": "1975-11-24T06:00:00"
+     },
+     {
+      "agency": "WELLINGTON",
+      "hours": 3.0,
+      "km": 442.712519,
+      "lat": -39.9,
+      "lon": -125.5,
+      "name": "KELI",
+      "previous_lat": -38.0,
+      "previous_lon": -130.0,
+      "sid": "1997156S11192",
+      "size": 147.57084,
+      "speed_kmh": 147.57084,
+      "time": "1997-06-17T09:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 442.170389,
+      "lat": 39.9,
+      "lon": -178.1,
+      "name": "AGNES",
+      "previous_lat": 38.7,
+      "previous_lon": 177.0,
+      "sid": "1952303N09149",
+      "size": 147.39013,
+      "speed_kmh": 147.39013,
+      "time": "1952-11-07T15:00:00"
+     },
+     {
+      "agency": "WELLINGTON",
+      "hours": 3.0,
+      "km": 441.516781,
+      "lat": -38.6,
+      "lon": -134.4,
+      "name": "GARRY",
+      "previous_lat": -37.0,
+      "previous_lon": -139.0,
+      "sid": "2013019S12174",
+      "size": 147.17226,
+      "speed_kmh": 147.17226,
+      "time": "2013-01-29T03:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 440.258148,
+      "lat": 39.3,
+      "lon": 156.7,
+      "name": "JUNE",
+      "previous_lat": 36.8,
+      "previous_lon": 152.8,
+      "sid": "1975319N08146",
+      "size": 146.752716,
+      "speed_kmh": 146.752716,
+      "time": "1975-11-24T03:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 439.873683,
+      "lat": 39.6,
+      "lon": -178.0,
+      "name": "OLGA",
+      "previous_lat": 38.8,
+      "previous_lon": 177.0,
+      "sid": "1954285N14160",
+      "size": 146.624561,
+      "speed_kmh": 146.624561,
+      "time": "1954-10-18T18:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 439.520054,
+      "lat": 40.7,
+      "lon": -156.8,
+      "name": "OLGA",
+      "previous_lat": 40.5,
+      "previous_lon": -162.0,
+      "sid": "1954285N14160",
+      "size": 146.506685,
+      "speed_kmh": 146.506685,
+      "time": "1954-10-19T09:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 438.120767,
+      "lat": 39.0,
+      "lon": 142.1,
+      "name": "TIP",
+      "previous_lat": 36.2,
+      "previous_lon": 138.6,
+      "sid": "1979275N06159",
+      "size": 146.040256,
+      "speed_kmh": 146.040256,
+      "time": "1979-10-19T09:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 432.739246,
+      "lat": 47.5,
+      "lon": 169.0,
+      "name": "JUNE",
+      "previous_lat": 44.7,
+      "previous_lon": 165.1,
+      "sid": "1975319N08146",
+      "size": 144.246415,
+      "speed_kmh": 144.246415,
+      "time": "1975-11-24T12:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 432.697727,
+      "lat": 45.9,
+      "lon": 178.0,
+      "name": "AMY",
+      "previous_lat": 44.0,
+      "previous_lon": 173.2,
+      "sid": "1967268N06165",
+      "size": 144.232576,
+      "speed_kmh": 144.232576,
+      "time": "1967-10-07T00:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 425.590129,
+      "lat": 49.0,
+      "lon": 186.0,
+      "name": "FAYE",
+      "previous_lat": 48.7,
+      "previous_lon": -179.8,
+      "sid": "1965317N09169",
+      "size": 141.863376,
+      "speed_kmh": 141.863376,
+      "time": "1965-11-27T06:00:00"
+     },
+     {
+      "agency": "WELLINGTON",
+      "hours": 3.0,
+      "km": 425.585833,
+      "lat": -39.0,
+      "lon": -123.0,
+      "name": "WILLIAM",
+      "previous_lat": -38.7,
+      "previous_lon": -127.9,
+      "sid": "1994364S11195",
+      "size": 141.861944,
+      "speed_kmh": 141.861944,
+      "time": "1995-01-05T06:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 424.920223,
+      "lat": 44.1,
+      "lon": 173.7,
+      "name": "AMY",
+      "previous_lat": 42.4,
+      "previous_lon": 169.0,
+      "sid": "1967268N06165",
+      "size": 141.640074,
+      "speed_kmh": 141.640074,
+      "time": "1967-10-06T21:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 423.227906,
+      "lat": 39.0,
+      "lon": 183.0,
+      "name": "MARGE",
+      "previous_lat": 39.1,
+      "previous_lon": 178.1,
+      "sid": "1983299N07172",
+      "size": 141.075969,
+      "speed_kmh": 141.075969,
+      "time": "1983-11-08T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 422.98076,
+      "lat": 49.6,
+      "lon": 172.8,
+      "name": "JUNE",
+      "previous_lat": 46.5,
+      "previous_lon": 169.5,
+      "sid": "1975319N08146",
+      "size": 140.993587,
+      "speed_kmh": 140.993587,
+      "time": "1975-11-24T15:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 422.354645,
+      "lat": -11.1,
+      "lon": 59.6,
+      "name": "CLAUDE",
+      "previous_lat": -10.4,
+      "previous_lon": 63.4,
+      "sid": "1965358S11061",
+      "size": 140.784882,
+      "speed_kmh": 140.784882,
+      "time": "1965-12-25T00:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 421.873273,
+      "lat": 47.5,
+      "lon": 160.1,
+      "name": "COLLEEN",
+      "previous_lat": 44.0,
+      "previous_lon": 158.0,
+      "sid": "1989271N14168",
+      "size": 140.624424,
+      "speed_kmh": 140.624424,
+      "time": "1989-10-08T15:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 421.686859,
+      "lat": 46.1,
+      "lon": 157.1,
+      "name": "CARMEN",
+      "previous_lat": 43.3,
+      "previous_lon": 153.5,
+      "sid": "1965274N09162",
+      "size": 140.562286,
+      "speed_kmh": 140.562286,
+      "time": "1965-10-10T03:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 421.460172,
+      "lat": 49.0,
+      "lon": 153.0,
+      "name": "LOUISE",
+      "previous_lat": 46.4,
+      "previous_lon": 148.9,
+      "sid": "1955263N13150",
+      "size": 140.486724,
+      "speed_kmh": 140.486724,
+      "time": "1955-10-01T06:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 421.42811,
+      "lat": 35.9,
+      "lon": 154.0,
+      "name": "DALE",
+      "previous_lat": 34.3,
+      "previous_lon": 149.8,
+      "sid": "1996318N33146",
+      "size": 140.476037,
+      "speed_kmh": 140.476037,
+      "time": "1996-11-13T09:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 420.369153,
+      "lat": 38.7,
+      "lon": 177.0,
+      "name": "AGNES",
+      "previous_lat": 37.6,
+      "previous_lon": 172.4,
+      "sid": "1952303N09149",
+      "size": 140.123051,
+      "speed_kmh": 140.123051,
+      "time": "1952-11-07T12:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 418.796397,
+      "lat": 49.0,
+      "lon": 150.0,
+      "name": "LOUISE",
+      "previous_lat": 46.3,
+      "previous_lon": 146.1,
+      "sid": "1955263N13150",
+      "size": 139.598799,
+      "speed_kmh": 139.598799,
+      "time": "1955-10-01T06:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 418.526351,
+      "lat": 52.1,
+      "lon": -32.0,
+      "name": "LISA",
+      "previous_lat": 49.7,
+      "previous_lon": -36.6,
+      "sid": "1998278N14314",
+      "size": 139.508784,
+      "speed_kmh": 139.508784,
+      "time": "1998-10-10T00:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 418.292203,
+      "lat": 39.6,
+      "lon": 157.9,
+      "name": "JUNE",
+      "previous_lat": 37.4,
+      "previous_lon": 154.0,
+      "sid": "1975319N08146",
+      "size": 139.430734,
+      "speed_kmh": 139.430734,
+      "time": "1975-11-24T03:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 418.282274,
+      "lat": 39.0,
+      "lon": 170.0,
+      "name": "WYNNE",
+      "previous_lat": 38.6,
+      "previous_lon": 165.2,
+      "sid": "1980277N09157",
+      "size": 139.427425,
+      "speed_kmh": 139.427425,
+      "time": "1980-10-15T18:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 2.0,
+      "km": 278.753506,
+      "lat": -26.3,
+      "lon": 93.6,
+      "name": "JACKIE:LAURA",
+      "previous_lat": -25.4,
+      "previous_lon": 91.0,
+      "sid": "1967096S10096",
+      "size": 139.376753,
+      "speed_kmh": 139.376753,
+      "time": "1967-04-12T21:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 417.845363,
+      "lat": 37.3,
+      "lon": 173.3,
+      "name": "LOLA",
+      "previous_lat": 37.0,
+      "previous_lon": 168.6,
+      "sid": "1957311N06171",
+      "size": 139.281788,
+      "speed_kmh": 139.281788,
+      "time": "1957-11-21T18:00:00"
+     },
+     {
+      "agency": "BOM",
+      "hours": 0.5,
+      "km": 69.571572,
+      "lat": -16.0,
+      "lon": 148.7,
+      "name": "UNNAMED",
+      "previous_lat": -15.6,
+      "previous_lon": 148.2,
+      "sid": "1970060S14147",
+      "size": 139.143144,
+      "speed_kmh": 139.143144,
+      "time": "1970-03-02T03:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 417.006314,
+      "lat": 38.7,
+      "lon": 177.0,
+      "name": "AGNES",
+      "previous_lat": 37.7,
+      "previous_lon": 172.4,
+      "sid": "1952303N09149",
+      "size": 139.002105,
+      "speed_kmh": 139.002105,
+      "time": "1952-11-07T12:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 416.718081,
+      "lat": 36.0,
+      "lon": 150.5,
+      "name": "JUNE",
+      "previous_lat": 33.8,
+      "previous_lon": 146.8,
+      "sid": "1969299N10142",
+      "size": 138.906027,
+      "speed_kmh": 138.906027,
+      "time": "1969-11-05T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 416.714106,
+      "lat": 42.5,
+      "lon": 188.0,
+      "name": "PAT",
+      "previous_lat": 41.6,
+      "previous_lon": -176.9,
+      "sid": "1994272N40159",
+      "size": 138.904702,
+      "speed_kmh": 138.904702,
+      "time": "1994-09-30T12:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 415.623451,
+      "lat": 33.8,
+      "lon": 146.8,
+      "name": "JUNE",
+      "previous_lat": 31.5,
+      "previous_lon": 143.3,
+      "sid": "1969299N10142",
+      "size": 138.54115,
+      "speed_kmh": 138.54115,
+      "time": "1969-11-05T09:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 414.047801,
+      "lat": 48.5,
+      "lon": 161.3,
+      "name": "CARMEN",
+      "previous_lat": 46.1,
+      "previous_lon": 157.1,
+      "sid": "1965274N09162",
+      "size": 138.015934,
+      "speed_kmh": 138.015934,
+      "time": "1965-10-10T06:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 413.550615,
+      "lat": 37.0,
+      "lon": 168.6,
+      "name": "LOLA",
+      "previous_lat": 36.5,
+      "previous_lon": 164.0,
+      "sid": "1957311N06171",
+      "size": 137.850205,
+      "speed_kmh": 137.850205,
+      "time": "1957-11-21T15:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 413.294171,
+      "lat": 44.9,
+      "lon": -51.5,
+      "name": "IRENE",
+      "previous_lat": 43.2,
+      "previous_lon": -56.1,
+      "sid": "1999286N16278",
+      "size": 137.764724,
+      "speed_kmh": 137.764724,
+      "time": "1999-10-19T06:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 413.098457,
+      "lat": 46.3,
+      "lon": -177.6,
+      "name": "MARIE",
+      "previous_lat": 43.0,
+      "previous_lon": 180.0,
+      "sid": "1966303N14168",
+      "size": 137.699486,
+      "speed_kmh": 137.699486,
+      "time": "1966-11-04T21:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 413.097325,
+      "lat": 51.5,
+      "lon": 162.3,
+      "name": "HARRIET",
+      "previous_lat": 49.0,
+      "previous_lon": 158.0,
+      "sid": "1956263N15142",
+      "size": 137.699108,
+      "speed_kmh": 137.699108,
+      "time": "1956-09-28T03:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 412.857487,
+      "lat": 51.0,
+      "lon": 162.0,
+      "name": "COLLEEN",
+      "previous_lat": 47.5,
+      "previous_lon": 160.1,
+      "sid": "1989271N14168",
+      "size": 137.619162,
+      "speed_kmh": 137.619162,
+      "time": "1989-10-08T18:00:00"
+     },
+     {
+      "agency": "HKO",
+      "hours": 3.0,
+      "km": 411.957123,
+      "lat": 37.7,
+      "lon": 153.4,
+      "name": "JUNE",
+      "previous_lat": 35.2,
+      "previous_lon": 150.0,
+      "sid": "1975319N08146",
+      "size": 137.319041,
+      "speed_kmh": 137.319041,
+      "time": "1975-11-24T00:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 411.65178,
+      "lat": 39.5,
+      "lon": 155.4,
+      "name": "NURI",
+      "previous_lat": 37.2,
+      "previous_lon": 151.7,
+      "sid": "2014303N13141",
+      "size": 137.21726,
+      "speed_kmh": 137.21726,
+      "time": "2014-11-07T03:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 411.175683,
+      "lat": 43.1,
+      "lon": 170.1,
+      "name": "VIOLA",
+      "previous_lat": 41.0,
+      "previous_lon": 166.0,
+      "sid": "1958189N11149",
+      "size": 137.058561,
+      "speed_kmh": 137.058561,
+      "time": "1958-07-16T03:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 410.148862,
+      "lat": 46.0,
+      "lon": 159.3,
+      "name": "COLLEEN",
+      "previous_lat": 43.1,
+      "previous_lon": 156.1,
+      "sid": "1989271N14168",
+      "size": 136.716287,
+      "speed_kmh": 136.716287,
+      "time": "1989-10-08T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 409.611866,
+      "lat": 42.0,
+      "lon": 164.1,
+      "name": "HUNT",
+      "previous_lat": 40.0,
+      "previous_lon": 160.0,
+      "sid": "1992318N11160",
+      "size": 136.537289,
+      "speed_kmh": 136.537289,
+      "time": "1992-11-22T03:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 409.127667,
+      "lat": 55.0,
+      "lon": -20.0,
+      "name": "CHANTAL",
+      "previous_lat": 54.0,
+      "previous_lon": -26.1,
+      "sid": "1995193N17305",
+      "size": 136.375889,
+      "speed_kmh": 136.375889,
+      "time": "1995-07-22T00:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 408.646606,
+      "lat": 45.1,
+      "lon": -72.4,
+      "name": "FREDERIC",
+      "previous_lat": 42.5,
+      "previous_lon": -76.0,
+      "sid": "1979241N11335",
+      "size": 136.215535,
+      "speed_kmh": 136.215535,
+      "time": "1979-09-14T21:00:00"
+     },
+     {
+      "agency": "WELLINGTON",
+      "hours": 3.0,
+      "km": 408.56844,
+      "lat": -38.7,
+      "lon": -127.9,
+      "name": "WILLIAM",
+      "previous_lat": -38.0,
+      "previous_lon": -132.5,
+      "sid": "1994364S11195",
+      "size": 136.18948,
+      "speed_kmh": 136.18948,
+      "time": "1995-01-05T03:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 407.781342,
+      "lat": 53.0,
+      "lon": 175.0,
+      "name": "JUNE",
+      "previous_lat": 49.6,
+      "previous_lon": 172.8,
+      "sid": "1975319N08146",
+      "size": 135.927114,
+      "speed_kmh": 135.927114,
+      "time": "1975-11-24T18:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 407.718431,
+      "lat": 41.2,
+      "lon": 162.1,
+      "name": "CECIL",
+      "previous_lat": 38.7,
+      "previous_lon": 158.6,
+      "sid": "1993263N11168",
+      "size": 135.906144,
+      "speed_kmh": 135.906144,
+      "time": "1993-09-28T03:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 407.67532,
+      "lat": 48.3,
+      "lon": 169.2,
+      "name": "JUNE",
+      "previous_lat": 46.0,
+      "previous_lon": 165.0,
+      "sid": "1969299N10142",
+      "size": 135.891773,
+      "speed_kmh": 135.891773,
+      "time": "1969-11-06T09:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 407.297391,
+      "lat": 45.0,
+      "lon": 181.0,
+      "name": "DORIS",
+      "previous_lat": 46.3,
+      "previous_lon": 176.1,
+      "sid": "1966247N17137",
+      "size": 135.765797,
+      "speed_kmh": 135.765797,
+      "time": "1966-09-12T06:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 407.099045,
+      "lat": 49.0,
+      "lon": 158.0,
+      "name": "HARRIET",
+      "previous_lat": 46.2,
+      "previous_lon": 154.5,
+      "sid": "1956263N15142",
+      "size": 135.699682,
+      "speed_kmh": 135.699682,
+      "time": "1956-09-28T00:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 406.000767,
+      "lat": 43.0,
+      "lon": 167.0,
+      "name": "HUNT",
+      "previous_lat": 41.1,
+      "previous_lon": 162.8,
+      "sid": "1992318N11160",
+      "size": 135.333589,
+      "speed_kmh": 135.333589,
+      "time": "1992-11-22T06:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 405.610259,
+      "lat": 46.4,
+      "lon": 148.9,
+      "name": "LOUISE",
+      "previous_lat": 44.0,
+      "previous_lon": 145.0,
+      "sid": "1955263N13150",
+      "size": 135.20342,
+      "speed_kmh": 135.20342,
+      "time": "1955-10-01T03:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 405.528869,
+      "lat": 39.3,
+      "lon": 154.6,
+      "name": "NURI",
+      "previous_lat": 37.0,
+      "previous_lon": 151.0,
+      "sid": "2014303N13141",
+      "size": 135.17629,
+      "speed_kmh": 135.17629,
+      "time": "2014-11-07T03:00:00"
+     },
+     {
+      "agency": "CMA",
+      "hours": 3.0,
+      "km": 405.215466,
+      "lat": 37.7,
+      "lon": 172.4,
+      "name": "AGNES",
+      "previous_lat": 36.7,
+      "previous_lon": 168.0,
+      "sid": "1952303N09149",
+      "size": 135.071822,
+      "speed_kmh": 135.071822,
+      "time": "1952-11-07T09:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 405.055246,
+      "lat": 41.0,
+      "lon": -152.0,
+      "name": "OLGA",
+      "previous_lat": 40.7,
+      "previous_lon": -156.8,
+      "sid": "1954285N14160",
+      "size": 135.018415,
+      "speed_kmh": 135.018415,
+      "time": "1954-10-19T12:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 404.834099,
+      "lat": 69.0,
+      "lon": 179.0,
+      "name": "ELLIE",
+      "previous_lat": 65.5,
+      "previous_lon": 176.4,
+      "sid": "1994215N30149",
+      "size": 134.9447,
+      "speed_kmh": 134.9447,
+      "time": "1994-08-19T18:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 403.35798,
+      "lat": 37.6,
+      "lon": 158.0,
+      "name": "DALE",
+      "previous_lat": 35.9,
+      "previous_lon": 154.0,
+      "sid": "1996318N33146",
+      "size": 134.45266,
+      "speed_kmh": 134.45266,
+      "time": "1996-11-13T12:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 403.131068,
+      "lat": 49.0,
+      "lon": -164.0,
+      "name": "ALLYN",
+      "previous_lat": 46.8,
+      "previous_lon": -168.3,
+      "sid": "1949317N09158",
+      "size": 134.377023,
+      "speed_kmh": 134.377023,
+      "time": "1949-11-26T12:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 402.882348,
+      "lat": 50.3,
+      "lon": 172.5,
+      "name": "JUNE",
+      "previous_lat": 47.5,
+      "previous_lon": 169.0,
+      "sid": "1975319N08146",
+      "size": 134.294116,
+      "speed_kmh": 134.294116,
+      "time": "1975-11-24T15:00:00"
+     },
+     {
+      "agency": "TOKYO",
+      "hours": 3.0,
+      "km": 402.55873,
+      "lat": 37.6,
+      "lon": 172.4,
+      "name": "AGNES",
+      "previous_lat": 36.7,
+      "previous_lon": 168.0,
+      "sid": "1952303N09149",
+      "size": 134.186243,
+      "speed_kmh": 134.186243,
+      "time": "1952-11-07T09:00:00"
+     },
+     {
+      "agency": "USA",
+      "hours": 3.0,
+      "km": 400.809841,
+      "lat": 63.0,
+      "lon": -19.0,
+      "name": "BETH",
+      "previous_lat": 60.1,
+      "previous_lon": -23.5,
+      "sid": "1971223N27280",
+      "size": 133.60328,
+      "speed_kmh": 133.60328,
+      "time": "1971-08-19T00:00:00"
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 211",
+    "kind": "screen",
+    "numbers": {
+     "agencies": [
+      "USA",
+      "TOKYO",
+      "CMA",
+      "HKO",
+      "NEWDELHI",
+      "REUNION",
+      "BOM",
+      "NADI",
+      "WELLINGTON"
+     ],
+     "by_agency": {
+      "BOM": 10,
+      "CMA": 38,
+      "HKO": 4,
+      "NADI": 1,
+      "NEWDELHI": 3,
+      "TOKYO": 79,
+      "USA": 67,
+      "WELLINGTON": 9
+     },
+     "pairs_not_forward_in_time": 0
+    },
+    "unit": "km/h"
+   },
+   "run_at": "2026-12-12T17:11:28Z",
+   "sample": {
+    "read": "NOAA's ibtracs.ALL.list.v04r01.csv, the bytes crc-sdk read in the V9 re-run (same SHA-256), each agency's own position; crc-sdk 1.2 delivers each agency's points at that position, and V9 found every value identical. WMO is left out of the position checks: it has no position of its own in the file."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [],
+   "summary": "1,017,349 pairs of consecutive fixes examined, 211 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "120 km/h"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "agency-spread",
+   "inputs": [
+    {
+     "bytes": 333337961,
+     "retrieved_at": "2026-12-10T19:46:30Z",
+     "role": "publisher file (NOAA ALL CSV)",
+     "sha256": "6dbc6be622801f2481de69b92ce01d0e56807e4afd30a6d61000990a621ec518",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Two agencies' positions for one storm and time more than 200 km apart.",
+   "note": "",
+   "outcome": "reported",
+   "result": {
+    "examined": 246550,
+    "examined_what": "storm-times with two or more agency positions",
+    "flagged": 11299,
+    "flagged_items": [
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 3,
+      "km": 1688.529979,
+      "name": "AGNES",
+      "positions": [
+       [
+        36.5,
+        158.0
+       ],
+       [
+        38.7,
+        177.0
+       ]
+      ],
+      "sid": "1952303N09149",
+      "size": 1688.529979,
+      "time": "1952-11-07T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 3,
+      "km": 1449.644471,
+      "name": "BABE",
+      "positions": [
+       [
+        27.0,
+        107.0
+       ],
+       [
+        23.8,
+        121.0
+       ]
+      ],
+      "sid": "1965150N18109",
+      "size": 1449.644471,
+      "time": "1965-06-05T06:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1389.643963,
+      "name": "BILLIE",
+      "positions": [
+       [
+        27.4,
+        108.4
+       ],
+       [
+        30.7,
+        122.2
+       ]
+      ],
+      "sid": "1955153N18115",
+      "size": 1389.643963,
+      "time": "1955-06-07T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 3,
+      "km": 1332.47973,
+      "name": "MAMIE",
+      "positions": [
+       [
+        44.0,
+        172.0
+       ],
+       [
+        32.1,
+        173.8
+       ]
+      ],
+      "sid": "1957321N06172",
+      "size": 1332.47973,
+      "time": "1957-11-24T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 3,
+      "km": 1322.643806,
+      "name": "AGNES",
+      "positions": [
+       [
+        35.9,
+        157.7
+       ],
+       [
+        37.7,
+        172.4
+       ]
+      ],
+      "sid": "1952303N09149",
+      "size": 1322.643806,
+      "time": "1952-11-07T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1309.834502,
+      "name": "VAL",
+      "positions": [
+       [
+        7.8,
+        166.8
+       ],
+       [
+        6.5,
+        155.0
+       ]
+      ],
+      "sid": "1992263N05175",
+      "size": 1309.834502,
+      "time": "1992-09-21T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 3,
+      "km": 1302.469081,
+      "name": "BABE",
+      "positions": [
+       [
+        26.5,
+        107.6
+       ],
+       [
+        23.5,
+        120.1
+       ]
+      ],
+      "sid": "1965150N18109",
+      "size": 1302.469081,
+      "time": "1965-06-05T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1280.976844,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -31.7,
+        72.2
+       ],
+       [
+        -23.9,
+        62.6
+       ]
+      ],
+      "sid": "1952051S09057",
+      "size": 1280.976844,
+      "time": "1952-02-25T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1253.142116,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -28.0,
+        56.0
+       ],
+       [
+        -36.7,
+        64.5
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1253.142116,
+      "time": "1972-12-25T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "WELLINGTON"
+      ],
+      "agencies_at_time": 2,
+      "km": 1215.659216,
+      "name": "FRANCES",
+      "positions": [
+       [
+        -37.0,
+        -155.0
+       ],
+       [
+        -26.2,
+        -153.0
+       ]
+      ],
+      "sid": "1976034S21228",
+      "size": 1215.659216,
+      "time": "1976-02-07T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 3,
+      "km": 1202.072592,
+      "name": "MAMIE",
+      "positions": [
+       [
+        42.6,
+        171.8
+       ],
+       [
+        31.8,
+        172.4
+       ]
+      ],
+      "sid": "1957321N06172",
+      "size": 1202.072592,
+      "time": "1957-11-24T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 1198.965506,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        21.8,
+        68.8
+       ],
+       [
+        29.1,
+        77.6
+       ]
+      ],
+      "sid": "1989159N17072",
+      "size": 1198.965506,
+      "time": "1989-06-11T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1174.920677,
+      "name": "VAL",
+      "positions": [
+       [
+        8.3,
+        166.1
+       ],
+       [
+        6.5,
+        155.6
+       ]
+      ],
+      "sid": "1992263N05175",
+      "size": 1174.920677,
+      "time": "1992-09-21T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1167.156607,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -30.6,
+        71.7
+       ],
+       [
+        -23.9,
+        62.6
+       ]
+      ],
+      "sid": "1952051S09057",
+      "size": 1167.156607,
+      "time": "1952-02-25T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 1162.866025,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        21.7,
+        68.5
+       ],
+       [
+        28.9,
+        76.9
+       ]
+      ],
+      "sid": "1989159N17072",
+      "size": 1162.866025,
+      "time": "1989-06-11T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 1161.469903,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        22.0,
+        69.1
+       ],
+       [
+        29.0,
+        77.7
+       ]
+      ],
+      "sid": "1989159N17072",
+      "size": 1161.469903,
+      "time": "1989-06-11T06:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1159.858686,
+      "name": "DOT",
+      "positions": [
+       [
+        40.5,
+        151.0
+       ],
+       [
+        36.0,
+        139.0
+       ]
+      ],
+      "sid": "1976230N18143",
+      "size": 1159.858686,
+      "time": "1976-08-24T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1143.080636,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.7,
+        55.6
+       ],
+       [
+        -12.0,
+        66.0
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1143.080636,
+      "time": "1972-12-15T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "HKO"
+      ],
+      "agencies_at_time": 4,
+      "km": 1134.833047,
+      "name": "BABE",
+      "positions": [
+       [
+        26.0,
+        109.0
+       ],
+       [
+        23.5,
+        119.9
+       ]
+      ],
+      "sid": "1965150N18109",
+      "size": 1134.833047,
+      "time": "1965-06-05T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1134.090628,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -27.8,
+        55.7
+       ],
+       [
+        -35.4,
+        63.7
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1134.090628,
+      "time": "1972-12-25T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1134.076635,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.8,
+        55.8
+       ],
+       [
+        -12.0,
+        66.1
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1134.076635,
+      "time": "1972-12-15T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1127.977751,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.4,
+        55.6
+       ],
+       [
+        -12.0,
+        65.9
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1127.977751,
+      "time": "1972-12-15T09:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1125.444249,
+      "name": "FORREST",
+      "positions": [
+       [
+        35.0,
+        160.0
+       ],
+       [
+        43.0,
+        168.0
+       ]
+      ],
+      "sid": "1986283N10179",
+      "size": 1125.444249,
+      "time": "1986-10-20T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "WELLINGTON"
+      ],
+      "agencies_at_time": 2,
+      "km": 1118.154727,
+      "name": "VAL",
+      "positions": [
+       [
+        -29.7,
+        -151.5
+       ],
+       [
+        -31.5,
+        -163.0
+       ]
+      ],
+      "sid": "1991338S08181",
+      "size": 1118.154727,
+      "time": "1991-12-13T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 2,
+      "km": 1112.10968,
+      "name": "LOLA",
+      "positions": [
+       [
+        33.0,
+        164.0
+       ],
+       [
+        41.8,
+        170.0
+       ]
+      ],
+      "sid": "1968311N08165",
+      "size": 1112.10968,
+      "time": "1968-11-13T06:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1110.146544,
+      "name": "BILLIE",
+      "positions": [
+       [
+        27.0,
+        109.0
+       ],
+       [
+        29.8,
+        119.9
+       ]
+      ],
+      "sid": "1955153N18115",
+      "size": 1110.146544,
+      "time": "1955-06-06T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1101.646502,
+      "name": "HUGUETTE",
+      "positions": [
+       [
+        -25.0,
+        60.2
+       ],
+       [
+        -27.0,
+        71.0
+       ]
+      ],
+      "sid": "1967039S13063",
+      "size": 1101.646502,
+      "time": "1967-02-16T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1092.169059,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.1,
+        55.8
+       ],
+       [
+        -12.0,
+        65.8
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1092.169059,
+      "time": "1972-12-15T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1089.24789,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.8,
+        56.2
+       ],
+       [
+        -12.1,
+        66.1
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1089.24789,
+      "time": "1972-12-15T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 1087.87118,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        22.2,
+        69.3
+       ],
+       [
+        28.6,
+        77.5
+       ]
+      ],
+      "sid": "1989159N17072",
+      "size": 1087.87118,
+      "time": "1989-06-11T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1071.109125,
+      "name": "RAY",
+      "positions": [
+       [
+        -14.0,
+        84.0
+       ],
+       [
+        -21.9,
+        89.8
+       ]
+      ],
+      "sid": "1975321S07102",
+      "size": 1071.109125,
+      "time": "1975-11-24T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "WELLINGTON"
+      ],
+      "agencies_at_time": 2,
+      "km": 1069.691057,
+      "name": "WALLY",
+      "positions": [
+       [
+        -28.6,
+        -165.0
+       ],
+       [
+        -25.0,
+        -175.0
+       ]
+      ],
+      "sid": "1980092S15183",
+      "size": 1069.691057,
+      "time": "1980-04-07T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1059.339211,
+      "name": "VAL",
+      "positions": [
+       [
+        8.7,
+        165.4
+       ],
+       [
+        6.7,
+        156.0
+       ]
+      ],
+      "sid": "1992263N05175",
+      "size": 1059.339211,
+      "time": "1992-09-21T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1056.547911,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -29.5,
+        71.2
+       ],
+       [
+        -23.9,
+        62.6
+       ]
+      ],
+      "sid": "1952051S09057",
+      "size": 1056.547911,
+      "time": "1952-02-25T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1052.146291,
+      "name": "RAY",
+      "positions": [
+       [
+        -14.5,
+        84.3
+       ],
+       [
+        -22.2,
+        90.1
+       ]
+      ],
+      "sid": "1975321S07102",
+      "size": 1052.146291,
+      "time": "1975-11-24T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1050.942784,
+      "name": "HUGUETTE",
+      "positions": [
+       [
+        -25.0,
+        60.7
+       ],
+       [
+        -26.9,
+        71.0
+       ]
+      ],
+      "sid": "1967039S13063",
+      "size": 1050.942784,
+      "time": "1967-02-16T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 3,
+      "km": 1046.607713,
+      "name": "MAMIE",
+      "positions": [
+       [
+        41.0,
+        171.5
+       ],
+       [
+        31.6,
+        170.9
+       ]
+      ],
+      "sid": "1957321N06172",
+      "size": 1046.607713,
+      "time": "1957-11-24T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1046.293365,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -12.8,
+        56.1
+       ],
+       [
+        -12.0,
+        65.7
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1046.293365,
+      "time": "1972-12-15T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 1041.002283,
+      "name": "EMMA",
+      "positions": [
+       [
+        49.5,
+        128.0
+       ],
+       [
+        46.7,
+        141.4
+       ]
+      ],
+      "sid": "1956245N24140",
+      "size": 1041.002283,
+      "time": "1956-09-11T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1040.963052,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.0,
+        124.1
+       ],
+       [
+        -18.9,
+        115.2
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 1040.963052,
+      "time": "1962-02-02T23:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1035.941062,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.8,
+        56.7
+       ],
+       [
+        -12.1,
+        66.1
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1035.941062,
+      "time": "1972-12-14T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "WELLINGTON"
+      ],
+      "agencies_at_time": 2,
+      "km": 1033.301822,
+      "name": "FRANCES",
+      "positions": [
+       [
+        -35.5,
+        -155.5
+       ],
+       [
+        -26.4,
+        -153.3
+       ]
+      ],
+      "sid": "1976034S21228",
+      "size": 1033.301822,
+      "time": "1976-02-07T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1032.590133,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -27.5,
+        55.4
+       ],
+       [
+        -34.2,
+        62.9
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 1032.590133,
+      "time": "1972-12-25T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1031.917883,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.1,
+        124.4
+       ],
+       [
+        -18.8,
+        115.5
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 1031.917883,
+      "time": "1962-02-02T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1031.307884,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.0,
+        123.9
+       ],
+       [
+        -18.9,
+        115.1
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 1031.307884,
+      "time": "1962-02-03T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1024.792189,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.0,
+        121.3
+       ],
+       [
+        -18.8,
+        130.8
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 1024.792189,
+      "time": "1956-02-25T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1021.67204,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.0,
+        123.7
+       ],
+       [
+        -18.9,
+        115.0
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 1021.67204,
+      "time": "1962-02-03T01:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1016.833526,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.7,
+        122.0
+       ],
+       [
+        -19.0,
+        131.3
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 1016.833526,
+      "time": "1956-02-24T23:30:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1016.833526,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.7,
+        121.9
+       ],
+       [
+        -19.0,
+        131.2
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 1016.833526,
+      "time": "1956-02-25T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "WELLINGTON"
+      ],
+      "agencies_at_time": 2,
+      "km": 1015.44449,
+      "name": "FRANCES",
+      "positions": [
+       [
+        -35.0,
+        -154.5
+       ],
+       [
+        -26.0,
+        -152.7
+       ]
+      ],
+      "sid": "1976034S21228",
+      "size": 1015.44449,
+      "time": "1976-02-06T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1015.142898,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.3,
+        120.9
+       ],
+       [
+        -18.6,
+        130.4
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 1015.142898,
+      "time": "1956-02-25T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1014.572757,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.4,
+        124.8
+       ],
+       [
+        -18.7,
+        115.9
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 1014.572757,
+      "time": "1962-02-02T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1012.056074,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.0,
+        123.4
+       ],
+       [
+        -18.9,
+        114.8
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 1012.056074,
+      "time": "1962-02-03T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1009.986985,
+      "name": "HUGUETTE",
+      "positions": [
+       [
+        -25.0,
+        61.1
+       ],
+       [
+        -26.8,
+        71.0
+       ]
+      ],
+      "sid": "1967039S13063",
+      "size": 1009.986985,
+      "time": "1967-02-16T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 1009.736346,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.6,
+        122.2
+       ],
+       [
+        -19.0,
+        131.4
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 1009.736346,
+      "time": "1956-02-24T23:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 1009.493222,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        21.6,
+        68.1
+       ],
+       [
+        28.0,
+        75.2
+       ]
+      ],
+      "sid": "1989159N17072",
+      "size": 1009.493222,
+      "time": "1989-06-11T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 1000.137084,
+      "name": "CLAUDE",
+      "positions": [
+       [
+        -9.6,
+        67.8
+       ],
+       [
+        -11.7,
+        58.9
+       ]
+      ],
+      "sid": "1965358S11061",
+      "size": 1000.137084,
+      "time": "1965-12-24T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 999.822218,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        22.3,
+        69.5
+       ],
+       [
+        28.1,
+        77.1
+       ]
+      ],
+      "sid": "1989159N17072",
+      "size": 999.822218,
+      "time": "1989-06-11T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 997.2857,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.6,
+        120.5
+       ],
+       [
+        -18.3,
+        129.9
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 997.2857,
+      "time": "1956-02-25T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 3,
+      "km": 996.686795,
+      "name": "AGNES",
+      "positions": [
+       [
+        35.5,
+        157.0
+       ],
+       [
+        36.7,
+        168.0
+       ]
+      ],
+      "sid": "1952303N09149",
+      "size": 996.686795,
+      "time": "1952-11-07T06:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 988.459518,
+      "name": "WANDA",
+      "positions": [
+       [
+        11.4,
+        143.9
+       ],
+       [
+        7.5,
+        152.0
+       ]
+      ],
+      "sid": "1962237N07155",
+      "size": 988.459518,
+      "time": "1962-08-25T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 985.242607,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.7,
+        120.3
+       ],
+       [
+        -18.2,
+        129.6
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 985.242607,
+      "time": "1956-02-25T11:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 985.053511,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.8,
+        125.2
+       ],
+       [
+        -18.6,
+        116.4
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 985.053511,
+      "time": "1962-02-02T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 984.240758,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.8,
+        120.2
+       ],
+       [
+        -18.1,
+        129.5
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 984.240758,
+      "time": "1956-02-25T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 982.909561,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.1,
+        122.8
+       ],
+       [
+        -19.0,
+        114.5
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 982.909561,
+      "time": "1962-02-03T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 982.727837,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.8,
+        57.2
+       ],
+       [
+        -12.1,
+        66.1
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 982.727837,
+      "time": "1972-12-14T18:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 981.638843,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        37.2,
+        143.2
+       ],
+       [
+        31.0,
+        135.6
+       ]
+      ],
+      "sid": "1966272N23138",
+      "size": 981.638843,
+      "time": "1966-10-02T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 979.49987,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -12.5,
+        56.5
+       ],
+       [
+        -12.0,
+        65.5
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 979.49987,
+      "time": "1972-12-15T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 978.912684,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.4,
+        122.8
+       ],
+       [
+        -19.1,
+        131.6
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 978.912684,
+      "time": "1956-02-24T21:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 976.312679,
+      "name": "FORREST",
+      "positions": [
+       [
+        34.6,
+        159.1
+       ],
+       [
+        42.3,
+        164.5
+       ]
+      ],
+      "sid": "1986283N10179",
+      "size": 976.312679,
+      "time": "1986-10-20T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 975.151878,
+      "name": "VAL",
+      "positions": [
+       [
+        9.1,
+        164.8
+       ],
+       [
+        7.0,
+        156.2
+       ]
+      ],
+      "sid": "1992263N05175",
+      "size": 975.151878,
+      "time": "1992-09-21T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 2,
+      "km": 974.478099,
+      "name": "LOLA",
+      "positions": [
+       [
+        32.4,
+        161.9
+       ],
+       [
+        40.1,
+        167.1
+       ]
+      ],
+      "sid": "1968311N08165",
+      "size": 974.478099,
+      "time": "1968-11-13T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 969.002986,
+      "name": "HUGUETTE",
+      "positions": [
+       [
+        -25.0,
+        61.5
+       ],
+       [
+        -26.7,
+        71.0
+       ]
+      ],
+      "sid": "1967039S13063",
+      "size": 969.002986,
+      "time": "1967-02-15T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 968.219962,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.2,
+        125.7
+       ],
+       [
+        -18.5,
+        116.9
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 968.219962,
+      "time": "1962-02-02T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 962.510034,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.1,
+        119.8
+       ],
+       [
+        -17.9,
+        128.9
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 962.510034,
+      "time": "1956-02-25T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 959.718554,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.4,
+        125.9
+       ],
+       [
+        -18.4,
+        117.1
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 959.718554,
+      "time": "1962-02-02T11:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 953.900234,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -28.5,
+        70.6
+       ],
+       [
+        -23.8,
+        62.6
+       ]
+      ],
+      "sid": "1952051S09057",
+      "size": 953.900234,
+      "time": "1952-02-24T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 953.016071,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.7,
+        127.6
+       ],
+       [
+        -17.9,
+        118.6
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 953.016071,
+      "time": "1962-02-02T03:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 2,
+      "km": 951.1545,
+      "name": "MAMIE",
+      "positions": [
+       [
+        29.8,
+        126.7
+       ],
+       [
+        23.0,
+        120.9
+       ]
+      ],
+      "sid": "1972153N14117",
+      "size": 951.1545,
+      "time": "1972-06-06T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 949.915007,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.7,
+        126.3
+       ],
+       [
+        -18.3,
+        117.5
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 949.915007,
+      "time": "1962-02-02T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 948.246166,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -17.2,
+        126.9
+       ],
+       [
+        -18.1,
+        118.0
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 948.246166,
+      "time": "1962-02-02T06:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 943.46565,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.3,
+        119.5
+       ],
+       [
+        -17.7,
+        128.4
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 943.46565,
+      "time": "1956-02-25T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 942.690003,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.1,
+        128.1
+       ],
+       [
+        -17.7,
+        119.2
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 942.690003,
+      "time": "1962-02-02T00:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 941.904597,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.0,
+        127.9
+       ],
+       [
+        -17.8,
+        119.0
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 941.904597,
+      "time": "1962-02-02T01:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 940.235482,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -13.8,
+        57.7
+       ],
+       [
+        -12.1,
+        66.2
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 940.235482,
+      "time": "1972-12-14T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 939.397952,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -27.2,
+        55.1
+       ],
+       [
+        -33.1,
+        62.1
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 939.397952,
+      "time": "1972-12-24T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 932.123676,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.1,
+        128.2
+       ],
+       [
+        -17.7,
+        119.4
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 932.123676,
+      "time": "1962-02-01T23:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 929.5312,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -15.4,
+        122.2
+       ],
+       [
+        -19.0,
+        114.3
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 929.5312,
+      "time": "1962-02-03T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 2,
+      "km": 927.666963,
+      "name": "MAMIE",
+      "positions": [
+       [
+        30.5,
+        127.0
+       ],
+       [
+        23.5,
+        121.9
+       ]
+      ],
+      "sid": "1972153N14117",
+      "size": 927.666963,
+      "time": "1972-06-06T15:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 926.645202,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.5,
+        119.2
+       ],
+       [
+        -17.5,
+        127.9
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 926.645202,
+      "time": "1956-02-25T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 926.309047,
+      "name": "HUGUETTE",
+      "positions": [
+       [
+        -25.0,
+        61.9
+       ],
+       [
+        -26.5,
+        71.0
+       ]
+      ],
+      "sid": "1967039S13063",
+      "size": 926.309047,
+      "time": "1967-02-15T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "REUNION"
+      ],
+      "agencies_at_time": 2,
+      "km": 924.549761,
+      "name": "BEATRICE:IVY",
+      "positions": [
+       [
+        -12.3,
+        56.8
+       ],
+       [
+        -12.0,
+        65.3
+       ]
+      ],
+      "sid": "1972342S09087",
+      "size": 924.549761,
+      "time": "1972-12-15T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 921.545013,
+      "name": "RENA",
+      "positions": [
+       [
+        26.3,
+        112.6
+       ],
+       [
+        18.1,
+        113.9
+       ]
+      ],
+      "sid": "1949313N06137",
+      "size": 921.545013,
+      "time": "1949-11-14T09:00:00"
+     },
+     {
+      "agencies": [
+       "TOKYO",
+       "CMA"
+      ],
+      "agencies_at_time": 2,
+      "km": 920.51991,
+      "name": "DOT",
+      "positions": [
+       [
+        39.8,
+        148.1
+       ],
+       [
+        36.1,
+        138.7
+       ]
+      ],
+      "sid": "1976230N18143",
+      "size": 920.51991,
+      "time": "1976-08-24T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "TOKYO"
+      ],
+      "agencies_at_time": 2,
+      "km": 918.42758,
+      "name": "MAMIE",
+      "positions": [
+       [
+        28.9,
+        125.7
+       ],
+       [
+        22.5,
+        119.9
+       ]
+      ],
+      "sid": "1972153N14117",
+      "size": 918.42758,
+      "time": "1972-06-06T09:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 916.238097,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -16.3,
+        123.9
+       ],
+       [
+        -19.2,
+        132.0
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 916.238097,
+      "time": "1956-02-24T18:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 912.85592,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.1,
+        128.4
+       ],
+       [
+        -17.5,
+        119.8
+       ]
+      ],
+      "sid": "1962028S13130",
+      "size": 912.85592,
+      "time": "1962-02-01T21:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 910.66085,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        10.8,
+        67.6
+       ],
+       [
+        12.4,
+        75.8
+       ]
+      ],
+      "sid": "1984332N08086",
+      "size": 910.66085,
+      "time": "1984-12-03T12:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "BOM"
+      ],
+      "agencies_at_time": 2,
+      "km": 908.649053,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        -18.6,
+        119.0
+       ],
+       [
+        -17.4,
+        127.5
+       ]
+      ],
+      "sid": "1956047S15124",
+      "size": 908.649053,
+      "time": "1956-02-25T23:00:00"
+     },
+     {
+      "agencies": [
+       "USA",
+       "NEWDELHI"
+      ],
+      "agencies_at_time": 2,
+      "km": 908.399931,
+      "name": "UNNAMED",
+      "positions": [
+       [
+        10.9,
+        68.1
+       ],
+       [
+        12.4,
+        76.3
+       ]
+      ],
+      "sid": "1984332N08086",
+      "size": 908.399931,
+      "time": "1984-12-03T09:00:00"
+     }
+    ],
+    "flagged_items_kept": "at most 100, largest first, of 11299",
+    "kind": "screen",
+    "numbers": {
+     "agencies": [
+      "USA",
+      "TOKYO",
+      "CMA",
+      "HKO",
+      "NEWDELHI",
+      "REUNION",
+      "BOM",
+      "NADI",
+      "WELLINGTON"
+     ]
+    },
+    "unit": "km"
+   },
+   "run_at": "2026-12-12T17:11:28Z",
+   "sample": {
+    "read": "NOAA's ibtracs.ALL.list.v04r01.csv, the bytes crc-sdk read in the V9 re-run (same SHA-256), each agency's own position; crc-sdk 1.2 delivers each agency's points at that position, and V9 found every value identical. WMO is left out of the position checks: it has no position of its own in the file."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [],
+   "summary": "246,550 storm-times with two or more agency positions examined, 11,299 flagged",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "P",
+    "threshold": "200 km"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "wind-pressure",
+   "inputs": [
+    {
+     "bytes": 333337961,
+     "retrieved_at": "2026-12-10T19:46:30Z",
+     "role": "publisher file (NOAA ALL CSV)",
+     "sha256": "6dbc6be622801f2481de69b92ce01d0e56807e4afd30a6d61000990a621ec518",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Wind against pressure, far from a published wind-pressure relation.",
+   "note": "Not checked: no wind-pressure relation is filed under docs/validation/references/ with its passage; the plan asks for a cited one.",
+   "outcome": "not checked",
+   "result": {},
+   "run_at": "2026-12-12T17:11:28Z",
+   "sample": {
+    "read": "NOAA's ibtracs.ALL.list.v04r01.csv, the bytes crc-sdk read in the V9 re-run (same SHA-256), each agency's own position; crc-sdk 1.2 delivers each agency's points at that position, and V9 found every value identical. WMO is left out of the position checks: it has no position of its own in the file."
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [],
+   "summary": "not checked",
+   "tier": "validation",
+   "tolerance": {
+    "kind": "screen",
+    "tag": "S",
+    "threshold": "relation to be cited"
+   },
+   "versions": {
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
+   }
+  }
+ ],
+ "context": {
+  "positions": 1036037
+ },
+ "drafted_by": "agent (stage B1 of plan-validation-tier.md), 2026-12-12",
+ "framework": "crc-sdk",
+ "inputs": [
+  {
+   "bytes": 333337961,
+   "retrieved_at": "2026-12-10T19:46:30Z",
+   "role": "publisher file (NOAA ALL CSV)",
+   "sha256": "6dbc6be622801f2481de69b92ce01d0e56807e4afd30a6d61000990a621ec518",
+   "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+  }
+ ],
+ "read": "NOAA's ibtracs.ALL.list.v04r01.csv, the bytes crc-sdk read in the V9 re-run (same SHA-256), each agency's own position; crc-sdk 1.2 delivers each agency's points at that position, and V9 found every value identical. WMO is left out of the position checks: it has no position of its own in the file.",
+ "reviewed_by": "",
+ "reviewed_on": "",
+ "run_at": "2026-12-12T17:11:28Z",
+ "schema": "data_source_check/0.1",
+ "source": "ibtracs",
+ "stage": "B1",
+ "tally": {
+  "not checked": 1,
+  "reported": 2
+ },
+ "tier": "validation",
+ "versions": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0"
+ }
+}

@@ -1,0 +1,584 @@
+                      Records of Weather and Climate Extremes
+
+  As of 31 July 2025. Records that have been the subject of a formal World Meteorological Organization
+  (WMO) evaluation are underlined. This table does not include a number of potential Records which are
+  under evaluation.
+
+                               World weather and climate extremes
+  World
+               World element                                                 Site            Geopolitical         Longitude/
+ weather                             Value          Date (D/M/Y)                                                               Elevation
+               characteristic                                            observations         location              latitude
+ element
+                                                                                            Furnace Creek
+                   Highest          56.7 °C                                                                        36°27'N,      -54 m
+                                                      10/July/1913       1911–present     (Greenland Ranch),
+                 temperature        (134 °F)                                                                       116°51'W     (-179 ft)
+Temperature                                                                                    CA, USA
+                     Lowest          -89.2 °C                                                                      77°32'S,     3 420 m
+                                                      21/July/1983       1912–present     Vostok, Antarctica
+                  temperature      (-128.6 °F)                                                                     106°40'E    (11 220 ft)
+               Highest sea-level
+                                                                                            Agata, Russian         66°53'N,      261 m
+              air pressure below   1 083.8 hPa     31/December/1968      1961–present
+                                                                                              Federation           93°28'E     (856.3 ft)
+                     750 m
+               Highest sea-level
+                                                                                             Tosontsengel          48°44'N,     1 724.6 m
+              air pressure above   1 089.1 hPa     30/December/2004      1963–present
+ Pressure                                                                                      Mongolia            98°16'E     (5 658.1 ft)
+                     750 m
+               Lowest sea-level
+                  air pressure                                                                                     16°44'N,
+                                    870 hPa         12/October/1979      1951–present     Eye of Typhoon Tip                       0m
+                   (excluding                                                                                      137°46'E
+                   tornadoes)
+                Greatest 1-min       31.2 mm                                                                       38°48'N,       152 m
+                                                      4/July/1956        1948–present    Unionville, MD, USA
+                     rainfall        (1.23 in.)                                                                    76°08'W       (499 ft)
+               Greatest 60-min        305 mm                                                                       39°27'N,       263 m
+                                                     22/June/1947                           Holt, MO, USA
+                     rainfall        (12.0 in.)                                                                    94°20'W       (863 ft)
+                Greatest 12-hr        1.144 m                                                                      21°14'S,      2 290 m
+                                                   7–8/January/1966       1966–1990      Foc-Foc, La Réunion
+                     rainfall        (45.0 in.)                                                                    55°41'E      (7 513 ft)
+                Greatest 24-hr        1.825 m                                                                      21°14'S,      2 290 m
+                                                   7–8/January/1966       1966–1990      Foc-Foc, La Réunion
+                     rainfall        (71.8 in.)                                                                    55°41'E      (7 513 ft)
+  Rainfall
+                Greatest 48-hr        2.493 m                                                                      25°02'N,      1 313 m
+                                                    15–16/June/1995      1850–present     Cherrapunji, India
+                     rainfall       (98.15 in.)                                                                    91°08'E      (4 308 ft)
+                Greatest 72-hr        3.930 m                                            Cratère Commerson,        21°12'S,      2 310 m
+                                                  24–26/February/2007    1968–present
+                     rainfall      (154.72 in.)                                               La Réunion           55°39'E      (7 579 ft)
+                Greatest 96-hr        4.936 m                                            Cratère Commerson,        21°12'S,      2 310 m
+                                                  24–27/February/2007    1968–present
+                     rainfall      (194.33 in.)                                               La Réunion           55°39'E      (7 579 ft)
+               Greatest 12-mo.        26.47 m        August/1860–                                                  25°02'N,      1 313 m
+                                                                         1851–present     Cherrapunji, India
+                     rainfall       (1042 in.)         July/1861                                                   91°08'E      (4 308 ft)
+                                      1.02 kg                                             Gopalganj district,      23°00'N,         4m
+   Hail       Heaviest hailstone                     14/April/1986
+                                     (2.25 lb)                                               Bangladesh            89°56'E       (13.1 ft)
+                                                     October/1903–                                                 18°48'S,        65 m
+  Aridity     Longest dry period   172 months                                                 Arica, Chile
+                                                     January/1918                                                  70°30'W       (213 ft)
+                                    113.2 m/s
+                                                       1055 UTC                              Barrow Island         20°49'S,       64 m
+               Maximum gust        (253 mph;                             1932–present
+                                                     10/April/1996                             Australia           115°23'E      (210 ft)
+                                     220 kt)
+   Wind
+                                    113.2 m/s
+              Maximum gust for                         1055 UTC                              Barrow Island         20°49'S,       64 m
+                                   (253 mph;                             1949–present
+               tropical cyclone                      10/April/1996                             Australia           115°23'E      (210 ft)
+                                     220 kt)
+                                   829 ± 8 km      08:56:45.834 UTC -    1/January/201   Crossing between the      32.32°N,
+              Longest distance     (510.2 ± 5     08:56:45.834 UTC on      7-present      states of Texas and     9498°W to
+               lightning flash         mi)        22/10 (October)/2020                   Missouri in the United    38.40°N,
+                                                                                                 States            93.84°W
+ Lightning
+                                    17.102 ±      06:48:58.822 UTC -     1/January/201    Crossing portions of     36.25°S,
+              Longest duration        0.002        06:49:15.924 UTC        8-present         Argentina and        57.22°W to
+               lightning flash       seconds       18/6 (June)/2020                             Uruguay            31.68°S,
+                                                                                                                   58.06°W
+              Highest mortality:       469                                                                          27.2°N,
+                                                   2/November/1994       1873–present       Dronka, Egypt
+                   Lightning       individuals                                                                      31.0°W
+              Highest mortality:
+                                       21                                                 Manica Tribal Trust      18.30°S,
+               Lightning (single                   23/December/1975      1873–present
+                                   individuals                                            Lands, Zimbabwe          32.58°E
+                    stroke)
+ Weather-                           Estimated
+              Highest Mortality:                        12–13/                                                     22.3°N,
+  related                            300 000                             1873–present     Coastal Bangladesh
+               Tropical Cyclone                     November/1970                                                  91.8°E
+ mortality                         individuals
+                                    Estimated
+              Highest mortality:                                                          Manikganj district,      22.80°N,
+                                      1 300          26/April/1989       1873–present
+                  Tornado                                                                   Bangladesh              90.1°E
+                                   individuals
+              Highest mortality:       246                                                                         28.80°N,
+                                                     20/April/1888       1873–present      Moradabad, India
+                  Hailstorm        individuals                                                                      78.8°E
+
+
+
+
+                                                                     1
+                Hemispheric weather and climate extremes
+              Continental
+                                                                    Length of    Geopolitical      Longitude/
+Hemisphere     element             Value         Date (D/M/Y)                                                   Elevation
+                                                                     record       location           latitude
+             characteristic
+                                                                                 Furnace Creek
+ Northern       Highest           56.7 °C                            1911–                          36°27'N,       -54 m
+                                                  10/July/1913                    (Greenland
+hemisphere    temperature         (134 °F)                           present                        116°51'W     (-179 ft)
+                                                                                Ranch), CA, USA
+ Southern       Highest             50.7 °C                                       Oodnadatta,       27°32'S,        112 m
+                                                 2/January/1960      59 years
+hemisphere    temperature          (123 °F)                                        Australia        135°26'E       (367 ft)
+  Eastern       Highest             55.0 °C                                                         33°42'N,       38.1 m
+                                                  7/July/1931       Unknown      Kebili, Tunisia
+hemisphere    temperature          (131 °F)                                                           8°58'E       (125 ft)
+ Western        Highest             56.7 °C                          1911–       Furnace Creek      36°27'N,        -54 m
+                                                  10/July/1913
+hemisphere    temperature          (134 °F)                          present    Ranch, CA, USA      116°51'W      (-179 ft)
+ Northern       Lowest             -69.6 °C                                        Klinck AWS       72°18'N,      3 216 m
+                                               22/December/1991     1989–1994
+hemisphere    temperature         (-93.3 °F)                                       Greenland         40°28'E    (10 551 ft)
+ Southern       Lowest             -89.2 °C                          1912–           Vostok,        77°32'S,      3 420 m
+                                                  21/July/1983
+hemisphere    temperature        (-128.6 °F)                         present        Antarctica      106°40'E    (11 220 ft)
+  Eastern       Lowest             -89.2 °C                          1912–           Vostok,        77°32'S,      3 420 m
+                                                  21/July/1983
+hemisphere    temperature        (-128.6 °F)                         present        Antarctica      106°40'E    (11 220 ft)
+ Western        Lowest             -69.6 °C                                        Klinck AWS       72°18'N,      3 216 m
+                                               22/December/1991     1989–1994
+hemisphere    temperature         (-93.3 °F)                                       Greenland        40°28'W     (10 551 ft)
+ Northern                       1 633.98 mm           21–                         Isla Mujeres,     21°15'N,         3m
+             24-hour rainfall
+hemisphere                        (64.3 in.)   22/November/2005                       Mexico        86°44'W         (10 ft)
+ Southern                         1 825 mm                                         Foc-Foc, La      21°14'S,      2 990 m
+             24-hour rainfall                   7–8/January/1966    1966–1990
+hemisphere                        (72.0 in.)                                         Reunion         55°40'E     (9 810 ft)
+  Eastern                         1 825 mm                                         Foc-Foc, La      21°14'S,      2 990 m
+             24-hour rainfall                   7–8/January/1966    1966–1990
+hemisphere                        (72.0 in.)                                         Reunion         55°40'E     (9 810 ft)
+ Western                        1 633.98 mm                                       Isla Mujeres,     21°15'N,
+             24-hour rainfall                  21–22/October/2005                                               3 m (10 ft)
+hemisphere                        (64.3 in.)                                          Mexico        86°44'W
+                                                                                    Gopalganj
+  Eastern       Heaviest           1.02 kg                                                          23°00'N,       4m
+                                                  14/April/1986                      district,
+hemisphere      hailstone         (2.25 lb)                                                         89°56'E      (13.1 ft)
+                                                                                   Bangladesh
+ Western       Heaviest            0.88 kg                                       Vivian, South      43°55'N,      581 m
+                                                  23/July/2010
+hemisphere     hailstone          (1.94 lb)                                          Dakota         100°17'W    (1 907 ft)
+ Northern    Maximum wind        103.3 m/s                           1932–      Mt. Washington      44°16'N,     1 856 m
+                                                  12/April/1934
+hemisphere       gust            (231 mph)                           present         NH USA         71°18'W     (6 089 ft)
+                                 113.2 m/s
+ Southern    Maximum wind                                            1932–       Barrow Island      20°49'S,      64 m
+                                 (253 mph;        10/April/1996
+hemisphere       gust                                                present       Australia        115°23'E     (210 ft)
+                                   220 kt)
+                                 113.2 m/s
+  Eastern    Maximum wind                                            1932–       Barrow Island      20°49'S,      64 m
+                                 (253 mph;        10/April/1996
+hemisphere       gust                                                present       Australia        115°23'E     (210 ft)
+                                   220 kt)
+ Western     Maximum wind        103.3 m/s                           1932–      Mt. Washington      44°16'N,     1 856 m
+                                                  12/April/1934
+hemisphere       gust            (231 mph)                           present        NH USA          71°18'W     (6 089 ft)
+
+
+
+
+                                                           2
+          Continental weather and climate extremes: based on
+          WMO defined regions
+                       Continental
+                                                                          Length of      Geopolitical        Longitude/
+  WMO region             element         Value        Date (D/M/Y)                                                          Elevation
+                                                                           record         location             latitude
+                      characteristic
+ WMO Region I:            Highest       55.0 °C                                                                33°42'N,      38.1 m
+                                                        7/July/1931       Unknown        Kebili, Tunisia
+    Africa             temperature      (131 °F)                                                                8°58'E       (125 ft)
+                                        53.9 °C
+ WMO Region II:          Highest        ±0.1 °C                                                              29°49’28′′N,   119.56 m
+                                                        21/July/2016                    Mitribah, Kuwait
+     Asia              temperature     (129.0 °F                                                             47°21’35′′E     (398 ft)
+                                       ±0.2 °F)
+                                        53.7 °C
+ WMO Region II:          Highest        ±0.4 °C                                                               25°59’N;        151 m
+                                                       28/May/2017                      Turbat Pakistan
+     Asia              temperature     (128.7 °F                                                              63°04’E        (495 ft)
+                                       ±0.7 °F)
+WMO Region III:          Highest        48.9 °C                                            Rivadavia,         24°10'S,         205 m
+                                                     11/December/1905
+ South America         temperature      (120 °F)                                           Argentina          62°54'W       (672.6 ft)
+WMO Region IV:           Highest        56.7 °C                            1911–         Furnace Creek        36°28'N,         -54 m
+                                                        10/July/1913
+ North America         temperature      (134 °F)                           present      Ranch, CA, USA        116°51'W       (-179 ft)
+ WMO Region V:           Highest        50.7 °C                                           Oodnadatta,         27°32'S,         112 m
+                                                      2/January/1960       59 years
+Southwest Pacific      temperature      (123 °F)                                            Australia         135°26'E        (367 ft)
+WMO Region VI:
+Europe (including        Highest         54 °C                                          Tirat Tsvi (Tirat      32°25'N,       -220 m
+                                                       21/June/1942
+     Middle            temperature      (129 °F)                                          Zevi) Israel         35°32'E       (-722 ft)
+East/Greenland)
+WMO Region VI:
+                         Highest        48.8 °C                                         Siracusa, Sicilia,   37°04′25′′N,     80m
+     Europe                                           11/August/2021
+                       temperature     (119.8 °F)                                             Italy          15°15′16′′E    (262.5 ft)
+  (Continental)
+   Arctic Circle         Highest        38.0 °C                             1953–        Verkhoyansk;         67.50°N;        138 m
+                                                       20/June/2020
+   (>66.5°N)           temperature     (100.4 °F)                           present    Russian Federation     134.66°E;     (452.8 ft)
+                                                                            1947–
+ Antarctic region                                                           present
+                         Highest         19.8 °C                                        Signy Research         60°43'S,        7m
+(all land/sea south                                   30/January/1982      (summer
+                       temperature      (67.6 °F)                                        Station (UK)          45°36'W       (23.0 ft)
+       of 60°S)                                                           only: 1996
+                                                                              on)
+ Antarctic region                                                                          Esperanza
+                         Highest         18.3 °C                           1953–                               63°24'S,        24 m
+  (mainland &                                         6/February/2020                   Research Station
+                       temperature      (64.9 °F)                          present                             56°59'W       (78.7 ft)
+adjoining islands)                                                                        (Argentina)
+                                                                          14/January
+ Antarctic region        Highest         -7.0 °C                           / 1983 to    AWS D-80 inland       70°6' S,       2 500 m
+                                                     28/December/1989
+(plateau>2500 m)       temperature      (19.4 °F)                         1/January/   of the Adélie Coast    134°53'E      (8 202 ft)
+                                                                             2001
+ WMO Region I:           Lowest         -23.9 °C                             1912-                             33°30'N,      1 635 m
+                                                     11/February/1935                   Ifrane, Morocco
+    Africa             temperature      (-11 °F)                            present                             5°06'W      (5 364 ft)
+                                                     a) 5/February/1892                 a) Verkhoyansk,        67°33'N,       107 m
+ WMO Region II:          Lowest         -67.8 °C             and                       Russian Federation    133°23'E and    (350 ft)
+     Asia              temperature      (-90 °F)      7/February/1892                     b) Oimaykon,         63°28'N,     and 800 m
+                                                     b) 6/February/1933                Russian Federation      142°23'E     (2 625 ft)
+ WMO Region III:         Lowest         -32.8 °C                                           Sarmiento,          54°21'S        268 m
+                                                        1/June/1907
+  South America        temperature      (-27 °F)                                            Argentina          68°11'W       (879 ft)
+ WMO Region IV:          Lowest         -63.0 °C                                          Snag, Yukon         140°22'W,       646 m
+                                                      3/February/1947     1943–1966
+  North America        temperature     (-81.4 °F)                                       Territory, Canada      62°23'N      (2 120 ft)
+ WMO Region V:           Lowest         -25.6 °C                           1897–         Ranfurly, New         45°08'S,       423 m
+                                                        17/July/1903
+South-West Pacific     temperature     (-14.0 °F)                          present           Zealand           170°06'E     (1 388 ft)
+ WMO Region V:
+                         Lowest          -23 °C                                         Charlotte Pass,       36°31'S,       1 755 m
+South-West Pacific                                     29/June/1994
+                       temperature      (-9.4 °F)                                      New South Wales        148°19'E      (5 758 ft)
+ (Australia only)
+ WMO Region VI:
+Europe (including        Lowest         -69.6 °C                                          Klinck AWS           72°18'N,      3 216 m
+                                                     22/December/1991     1989–1994
+      Middle           temperature     (-93.3 °F)                                         Greenland            40°28'E      (10 551 ft)
+ East/Greenland)
+ WMO Region VI:
+                         Lowest         -58.1 °C                                         Ust 'Schugor,         57°45'E,       85 m
+      Europe                                         31/December/1978
+                       temperature     (-72.6 °F)                                      Russian Federation      64°15'N       (279 ft)
+   (Continental)
+                          Lowest         -89.2 °C                          1912–                              77°32'S,       3 420 m
+ Antarctic Region                                       21/July/1983                   Vostok, Antarctica
+                       temperature     (-128.6 °F)                         present                            106°40'E      (11 220 ft)
+                         Greatest
+ WMO Region I:         precipitation    10.287 m                                         Debundscha,           4°06'N,         9m
+                                                                           32 years
+    Africa               (average      (405.0 in.)                                        Cameroon             8°59'E         (30 ft)
+                          annual)
+                         Greatest
+ WMO Region II:        precipitation    11.872 m                                                               25°18'N,      1 431 m
+                                                                           38 years    Mawsynram, India
+     Asia                (average      (467.4 in.)                                                             91°35'E      (4 695 ft)
+                          annual)
+                         Greatest
+WMO Region III:        precipitation     8.99 m                                                                5°41'N,        70 m
+                                                                           29 years    Quibdo, Colombia
+ South America           (average      (354.0 in.)                                                             76°40'W       (230 ft)
+                          annual)
+                         Greatest
+ WMO Region IV:        precipitation      7m            1923–1935;                      Henderson Lake,       49°88'N,       3.66 m
+                                                                           15 years
+  North America          (average       (276 in.)       1998–2000                         BC, Canada          125°08'W       (12 ft)
+                          annual)
+ WMO Region V:           Greatest       11.64 m                                          Mt. Waialeale,       22°04'N,       1 569 m
+                                                                           30 years
+South-West Pacific     precipitation   (460.0 in.)                                     Kauai, Hawaii, USA     159°29'W      (5 148 ft)
+
+                                                               3
+                      Continental
+                                                                   Length of      Geopolitical       Longitude/
+  WMO region            element         Value       Date (D/M/Y)                                                  Elevation
+                                                                    record         location            latitude
+                     characteristic
+                        (average
+                         annual)
+                        Greatest
+ WMO Region V:                                                                    Bellenden Ker,
+                      precipitation    8.034 m                                                        17°16'S,     1 555 m
+South-West Pacific                                                  34 years       Queensland,
+                        (average      (316.3 in.)                                                     145°51'E    (5 102 ft)
+ (Australia only)                                                                    Australia
+                         annual)
+                        Greatest
+ WMO Region VI:       precipitation    4.593 m                                      Crkvice,          43°00'N,     1 055 m
+                                                     1961–1990      30 years
+    Europe              (average      (180.8 in.)                                  Montenegro         18°30'E     (3 461 ft)
+                         annual)
+                                      >800 mm                                   Along the coast of
+                        Greatest
+                                       (31.5 in.)                                 East and West
+                      precipitation                                July 1996–
+ Antarctic region                        water                                   Antarctica, and
+                        (average                                   June 1999
+                                      equivalent                                over the Antarctic
+                         annual)
+                                      (460.0 in.)                                   Peninsula
+                          Least
+ WMO Region I:        precipitation   < 2.54 mm                                                       21°47'N,      180 m
+                                                                    39 years    Wadi Halfa, Sudan
+    Africa              (average      (< 0.1 in.)                                                     31°22'E      (590 ft)
+                         annual)
+                          Least
+ WMO Region II:       precipitation    45.7 mm                                                        12°45'N,      19 m
+                                                                    50 years      Aden, Yemen
+     Asia               (average       (1.8 in.)                                                       45°4'E      (63 ft)
+                         annual)
+                          Least
+WMO Region III:       precipitation   0.76 mm                                                         18°29'S,      65 m
+                                                                    59 years       Arica, Chile
+ South America          (average      (0.03 in.)                                                      70°18'W      (213 ft)
+                         annual)
+                          Least
+ WMO Region IV:       precipitation    30.5 mm                                                        32°33'N,      21 m
+                                                                    14 years    Batagues, Mexico
+  North America         (average        (1.2")                                                        115°04'W     (69 ft)
+                         annual)
+                          Least
+ WMO Region V:        precipitation   102.9 mm                                    Troudaninna,        29°03'S,      14 m
+                                                                    42 years
+South-West Pacific      (average      (4.05 in.)                                 South Australia      139°10'E     (46 ft)
+                         annual)
+                          Least
+ WMO Region VI:
+                      precipitation   162.6 mm                                  Astrakhan, Russian    46°22'N,      20 m
+     Europe                                                         25 years
+                        (average       (6.4 in.)                                    Federation        48°00'E      (66 ft)
+  (continental)
+                         annual)
+                          Least
+                      precipitation     2 mm                                     Amundsen-Scott                    2 835 m
+ Antarctic region                                                   10 years                            90°S
+                        (average      (0.08 in.)                                South Pole Station                (9 301 ft)
+                         annual)
+
+
+
+
+                                                           4
+                                               World tornado Records
+
+   Tornado                                                                              Geopolitical     Longitude/
+                              Value          Date (D/M/Y)      Length of record                                                Elevation
+ characteristic                                                                          location          latitude
+
+
+                                                                                         Manikganj
+Highest mortality:     Estimated 1 300                                                                       22.80°S;
+                                             26 /April /1989     1873–present              district,
+     tornado              individuals                                                                         90.1°E
+                                                                                        Bangladesh
+ Longest-lasting/            352.4 km                                                   Ellington MO
+greatest distance            (219 mi)/                                                      USA to
+                                             18/March/1925
+ travelled (single           3.5 hours                                                  Princeton in
+      tornado)                duration                                                       USA
+       Biggest
+                                                                                     South-eastern
+    (numerical)          209 tornadoes        27/April/2011      1787–present
+                                                                                     United States
+tornado outbreak
+  Widest tornado                                                                        El Reno
+                           4 184 m             31/ 5 (May)                                                   35°31'N,              4 184 m
+    (maximum                                                                         Oklahoma EF5
+                       (2.6 mi) in width          2011                                                       97°57'W               (2.6 mi)
+     diameter)                                                                          Tornado
+ Calendar month
+   with greatest
+                         543 tornadoes          May/2003         1950–present               USA
+     number of
+     tornadoes
+Highest recorded
+                              135 m/s                                                 Bridge Creek,          35°14'N,
+   tornadic wind                             3/5 (May)/1999     ~1996–present                                               416 m (1 365 ft)
+                             (302 mph)                                                   OK USA              97°44'W
+        speed
+                                                                                     Stockton, KS
+                       A personal check
+ Longest tornado                                 11/4                                   USA to
+                        carried 359 km                           1871–present
+    transport                                 (April)/1991                           Winnetoon, NE
+                           (223 mi)
+                                                                                         USA
+
+
+
+
+                                         World tropical cyclone Records
+
+    Tropical cyclone                                                                        Length of           Geopolitical           Longitude/
+                                            Value                 Date (D/M/Y)
+     characteristic                                                                          record              location                latitude
+
+
+Highest mortality: tropical           Estimated 300 000                                                              Coastal
+                                                               12–13/November/1970         1873–present                              22.3°N; 91.8°W
+         cyclone                          individuals                                                             Bangladesh
+Most intense - by central                                                                                       Typhoon Tip in
+                                                                                                                                        16°44'N,
+   pressure (world and                870 mb (25.69 in.)          12/October/1979          1951–present         the north-west
+                                                                                                                                        137°46'E
+   eastern hemisphere)                                                                                           Pacific Ocean
+                                                                                                                   Hurricane
+Most intense - by central
+                                                                     1200 UTC                                    Patricia in the        17°18'N,
+   pressure (western                  872 mb (25.75 in.)                                   1951–present
+                                                                  23/October/2015                               eastern Pacific         105°47'W
+      hemisphere)
+                                                                                                                     Ocean
+                                                                                                               Typhoon Nancy
+    Most intense - by
+                                                                                                                 in the north-          15°30'N,
+   maximum sustained              95 m/s (185 kt, 215 mph)      12/September/1961          1945–present
+                                                                                                                  west Pacific          137°30'E
+    surface wind (tie)
+                                                                                                                     Ocean
+                                                                                                                   Hurricane
+    Most intense - by
+                                                                     1200 UTC                                    Patricia in the        17°18'N,
+   maximum sustained              95 m/s (185 kt, 215 mph)                                 1951–present
+                                                                  23/October/2015                               eastern Pacific         105°47'W
+    surface wind (tie)
+                                                                                                                     Ocean
+ Maximum surface wind                                                                                           Barrow Island,          20°49'S,
+                                113.2 m/s (253 mph; 220 kt)    1055 UTC 10/April/1996      1949–present
+ gust for tropical cyclone                                                                                          Australia           115°23'E
+                                                                                                               Typhoon Forrest
+                                 100 mb (976 to 876 mb) in                                                       in the north-
+  Fastest intensification                                      22–23/September/1983        1951–present                              18°0'N, 136°0'E
+                                    just under 24 hours                                                           west Pacific
+                                                                                                                     Ocean
+                                                                                                               Tropical Cyclone
+                                                                                                                    Mahina;
+                                                                                                                                        14°15'S,
+   Highest storm surge                   13 m (42 ft)              5/March/1899                                  Bathurst Bay,
+                                                                                                                                        144°23'E
+                                                                                                                  Queensland,
+                                                                                                                    Australia
+                                                                                                               Tropical Cyclone
+  First identified South                                                                                        Catarina; state       Approximately
+                                                                   28/March/2004           1966–present
+    Atlantic hurricane                                                                                              of Santa           27°S, 48°W
+                                                                                                               Catarina, Brazil
+                                 Gale winds [17 m/s, 34 kt,                                                     Typhoon Tip in
+ Largest tropical cyclone                                                                                                               16°44'N,
+                                39 mph] extending 1 100 km        12/October/1979          1945–present         the north-west
+   (winds from centre)                                                                                                                  137°46'E
+                                   (675 mi) from centre                                                          Pacific Ocean
+                                                                                                               Tropical Cyclone
+                                  Gale winds [17 m/s, 34 kt,
+Smallest tropical cyclone                                                                                          Tracy near           12°12'S,
+                                  39 mph] extending 50 km        24/December/1974          1956–present
+  (winds from centre)                                                                                               Darwin,             130°00'E
+                                     (30 mi) from centre
+                                                                                                                    Australia
+                                                                                                               Tropical Cyclone
+ Longest lasting tropical                                       04/February/2023 –         1961–present
+                                           36 days                                                               Freddy in the
+        cyclone                                                   14/March/2023            (satellite era)
+                                                                                                                 Indian Ocean
+
+
+
+                                                                     5
+    Tropical cyclone                                                                    Length of           Geopolitical         Longitude/
+                                         Value                   Date (D/M/Y)
+     characteristic                                                                      record              location              latitude
+
+
+                                                                                                             Hurricane/
+                                                                                                          Typhoon John in
+Longest distance travelled        13 159 km (8 177 mi,          10/August/1994–        1961–present
+                                                                                                           the north-east
+   by tropical cyclone               7 105 naut. mi)           10/September/1994       (satellite era)
+                                                                                                          and north-west
+                                                                                                            Pacific basins
+                                                                                                          Tropical Cyclone
+                                                                                                                                   12°12'S,
+      Smallest eye                   6.7 km (4 mi)             24/December/1974        1956–present       Tracy at Darwin
+                                                                                                                                   130°00'E
+                                                                                                              Australia
+                                                                                                          Tropical Cyclone         17°30'S,
+       Largest eye                   90 km (56 mi)              21/February/1979       1956–present
+                                                                                                          Kerry, Coral Sea         154°06'W
+
+   Largest rainfall of tropical                                                     Length of          Tropical        Latitude/
+                                              Value            Date (D/M/Y)
+            cyclones                                                                 record            cyclone         longitude
+                                                                                                       Tropical
+                                                                                                       Cyclone
+                                                                                                                        21°14'S,
+                         12 hr          1.144 m (45.0 in.)    7–8/January/1966      1966–1990       Denise in the
+                                                                                                                        55°41'E
+                                                                                                    South Indian
+                                                                                                        Ocean
+                                                                                                       Tropical
+                                                                                                       Cyclone
+                                                                                                                        21°15'S,
+                         24 hr          1.825 m (71.8 in.)    7–8/January/1966      1966–1990       Denise in the
+                                                                                                                        55°40'E
+                                                                                                    South Indian
+                                                                                                        Ocean
+                                                                                                      Unnamed
+                                                                                                       Tropical
+                                                                                                                        21°00'S,
+                         48 hr          2.467 m (97.1 in.)     7–9/April/1958      1968–present       Cyclone in
+                                                                                                                        55°26'E
+                                                                                                      the South
+ Accumulation                                                                                       Indian Ocean
+  time period                                                                                          Tropical
+                                                                                                       Cyclone
+                                             3.930 m                24–                                                 21°12'S,
+                         72 hr                                                     1968–present      Gamede in
+                                           (154.72 in.)       27/February/2007                                          55°39'E
+                                                                                                      the South
+                                                                                                    Indian Ocean
+                                                                                                       Tropical
+                                                                                                       Cyclone
+                                             4.936 m                24–                                                 21°12'S,
+                         96 hr                                                     1968–present      Gamede in
+                                           (194.33 in.)       28/February/2007                                          55°39'E
+                                                                                                      the South
+                                                                                                    Indian Ocean
+                                                                                                       Tropical
+                                                                                                       Cyclone
+                                                                     18–                                                21°12'S,
+                        10-day          5.678 m (223.5 in.)                        1968–present      Hyacinte in
+                                                               27/January/1980                                          55°39'E
+                                                                                                      the South
+                                                                                                    Indian Ocean
+
+
+
+
+                World meteorological-related phenomena Records
+                                                                                       Geopoliti                             Elevation
+                                                                        Length of                        Longitude/
+    Phenomena Characteristic              Value       Date (D/M/Y)                        cal
+                                                                         Record                           Latitude
+                                                                                       Location
+  World’s highest significant wave        18.5 m         2214 UTC                        North            57°30'N,           0 m (0 ft)
+    height by ship observation           (60.7 ft)    8/February/2000                   Atlantic          12°42'W
+  World’s highest significant wave        19.0 m         0600 UTC                        North            59°07'N,           0 m (0 ft)
+          height by buoy                 (62.3 ft)    4/February/2013                   Atlantic          11°42'W
+
+
+
+
+                                                                   6
+

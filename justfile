@@ -34,6 +34,13 @@ regen:
     uv run --extra flood python -m flood_lab.page_about
     uv run --extra flood python -m flood_lab.page_analyse
     uv run python -m data_source_check.build
+    uv run python -m data_source_check.validation_tier --report-only
+
+# Validation tier of the source values (plan-validation-tier.md §4): checks on the regression runs'
+# caches, one record per source in site/validation/data/validation/, report V11
+# (just validation-tier [--only <source>] [--cache <folder>] | --report-only)
+validation-tier *args:
+    uv run python -m data_source_check.validation_tier {{args}}
 
 # Run tools/ci.sh before every push of main from this clone (.githooks/pre-push); undo: git config --unset core.hooksPath
 hooks:
