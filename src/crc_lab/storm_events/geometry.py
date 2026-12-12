@@ -4,7 +4,7 @@ Priority: the ``locations`` file points (a path when there are several), else ``
 coordinates from ``details`` (a path when they differ), else the county (``cz_type`` C) or NWS
 public forecast zone (``Z``) polygon, else nothing (marine zones, unmatched codes).
 ``geometry_kind`` records which. A path covers every cell it crosses
-(``crc_sdk.geometry.vector.polyfill_wkb`` handles LineStrings); a polygon covers every cell that
+(``lab_common.h3cells.polyfill_wkb`` handles LineStrings); a polygon covers every cell that
 intersects it.
 """
 
@@ -21,7 +21,8 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.csv as pacsv
 import shapely
-from crc_sdk.geometry.vector import polyfill_wkb
+
+from lab_common.h3cells import polyfill_wkb
 
 COUNTY_URL = "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip"
 COUNTY_FILE = "cb_2024_us_county_500k"

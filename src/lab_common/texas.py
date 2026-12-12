@@ -1,9 +1,9 @@
 """Texas boundary and the H3 cells that intersect it.
 
 The boundary is the Census TIGER cartographic file ``cb_2024_us_state_500k``
-(public domain). Cells are selected with ``crc_sdk.geometry.vector.polyfill_wkb``,
-whose polygon mode keeps every cell that overlaps the polygon (decided
-2026-11-10: intersecting, not centre-inside, so the borders are covered).
+(public domain). Cells are selected with ``lab_common.h3cells.polyfill_wkb`` (crc-sdk 0.11.2's
+function of that name, over ``h3``), whose polygon mode keeps every cell that overlaps the
+polygon (decided 2026-11-10: intersecting, not centre-inside, so the borders are covered).
 """
 
 from __future__ import annotations
@@ -18,8 +18,8 @@ from pathlib import Path
 import duckdb
 import pyarrow as pa
 import shapely
-from crc_sdk.geometry.vector import polyfill_wkb
 
+from lab_common.h3cells import polyfill_wkb
 from lab_common.io import write_json_atomic  # noqa: F401  (kept importable from here)
 
 TIGER_URL = "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_500k.zip"
