@@ -1,6 +1,6 @@
 # Plan: the validation tier (SR 26-2), for source values and flood losses
 
-Status: draft for Yuri's review, 12 December 2026 (stage B0). Nothing in it is built yet.
+Status: reviewed by Yuri, 12 December 2026 (stage B0); decisions in §7. Stage B2a started the same day.
 
 ## 1. Why now
 
@@ -182,12 +182,25 @@ Each stage ends with a report and a stop for review.
 | B2b | Two tiers (5.5) and the sensitivity table (5.4) | 1 day | B2a |
 | B1a | Part 1 for JRC and NEX | 1 day | the regression runs' reads |
 | B1b | Part 1 for GHCNh and IBTrACS | 1 day | the same |
+| B3 | Brooklyn's own outputs (F6 to F9): the same kinds of check on its losses, break-evens and triggers | 1-2 days | B2a |
 | B4 | Outcomes analysis (5.6) | 1-2 days | NFIP claims for all five counties; licences read first |
 
 The order puts the flood losses first: they are the numbers shown to people outside CRC, and the
 cheapest to check, because the table is already on disk.
 
-## 7. Questions for Yuri
+## 7. Decisions (Yuri, 12 December 2026)
+
+1. **Thresholds.** The [P] thresholds of §4 and §5 are accepted as a start. They stay [P]; a change is
+   a new version of the check, with its reason.
+2. **Brooklyn.** Brooklyn's own outputs (F6 to F9) get their own checks, not only where they meet the
+   citywide table (5.5). They form a stage of their own after B2b.
+3. **Not answered; the default until Yuri decides:**
+   - If an invariant flags buildings in v0.1, the list is published in the B2a report beside v0.1,
+     and no new release is built without his go.
+   - The judgement "fit for use" is written per output.
+
+### The questions as asked
+
 
 1. **Thresholds.** The [P] thresholds in §4 and §5 are proposals. Accept them as a start, or set others?
 2. **First invariants.** If a §5.1 invariant flags buildings in v0.1, fix them in a v0.2 release, or
