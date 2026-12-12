@@ -263,15 +263,44 @@ def fit_hazard(
     messages: list[str] = []
     for (_, recipe), target in zip(parts, targets, strict=True):
         saved = recipe.write(target)
-        for diagnostic in saved.read().report.diagnostics:
+        result = saved.read()
+        _remember(target, result.table)  # the cards and diagnostics read it again
+        for diagnostic in result.report.diagnostics:
             messages.append(f"{diagnostic.code} at {diagnostic.support_id}: {diagnostic.message}")
     if diagnostics is not None:
         write_diagnostics(targets, diagnostics)
     return messages
 
 
+#: Tables read from curve files, keyed by the file's identity on disk (device, inode, size,
+#: modification time): reading a file validates every row, which costs seconds, and the build
+#: reads each file it writes three times. Files are replaced atomically, so a rewritten file
+#: has a new identity and is read again. Only the last few files are kept.
+_TABLES: dict[tuple[str, int, int, int, int], pa.Table] = {}
+_TABLES_KEPT = 4
+
+
+def _identity(path: Path) -> tuple[str, int, int, int, int]:
+    stat = path.stat()
+    return (str(path.resolve()), stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+
+
+def _remember(path: Path, table: pa.Table) -> None:
+    _TABLES[_identity(path)] = table
+    while len(_TABLES) > _TABLES_KEPT:
+        del _TABLES[next(iter(_TABLES))]
+
+
+def _read_table(path: Path) -> pa.Table:
+    table = _TABLES.get(_identity(path))
+    if table is None:
+        table = Dataset.open(path).read().table
+        _remember(path, table)
+    return table
+
+
 def _rows(path: Path) -> list[dict[str, Any]]:
-    table = Dataset.open(path).read().table
+    table = _read_table(path)
     curves = decode_curves(table)
     rows = []
     for row, curve in zip(table.to_pylist(), curves, strict=True):
