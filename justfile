@@ -85,30 +85,31 @@ v1-probes sdk_version framework_version *flags:
 
 # Rebuild every explorer data file from CRC Open and the Census boundary (needs the network)
 data:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
+    uv run python -m crc_data_explorer.build
 
-# Same, then check shipped values against crc-sdk's for_assets at sampled cells
+# Same, then check shipped values against crc-sdk's evaluate at sampled cells
 verify:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
+    uv run python -m crc_data_explorer.build --verify
 
 # NOAA Storm Events: snapshot (about 400 MB, cached), Texas event table, explorer layer
 storm-events:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
+    uv run python -m crc_lab.storm_events.build
 
 # Same, plus the two-source comparison report (needs the Source Cooperative copy in the cache)
 storm-events-compare:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
-# Sources track: IBTrACS tracks, CO-OPS water-level stations, GHCNh station curves (network, ~10 min)
+    uv run python -m crc_lab.storm_events.build --compare
+# Sources track: CO-OPS water-level stations, GHCNh station curves, ERA5, JRC (network); IBTrACS tracks
+# stop on a crc-sdk 1.2 gap (docs/reports/u6-hail-explorer-1.2.0.md): pass --only to choose builders
 sources:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
+    uv run python -m crc_data_explorer.sources --verify
 
 # Hail-size and thunderstorm-gust curves from the Storm Events table, into CRC and the explorer
 curves:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
+    uv run python -m crc_lab.curves.build
 
 # Same, plus the sensitivity note (pooling ring, start year, family) at ten cities
 curves-sensitivity:
-    @echo 'Awaiting the port to crc-sdk 1.0: site/data holds a frozen build made with 0.11.2 (site/data/README.md)'; exit 1
+    uv run python -m crc_lab.curves.build --sensitivity
 
 # Solar plants (USPVDB), replacement value (NREL ATB), hail exposure by local report density
 assets:
