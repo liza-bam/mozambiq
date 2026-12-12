@@ -1,6 +1,6 @@
 # Report B2a: plausibility of the citywide release flood-nyc-v0.1
 
-Date: 2026-12-12 · branch `flood/validation-b2a` · release flood-nyc-v0.1 (commit 092007bd) · awaiting review
+Date: 2026-12-12 · branch `flood/validation-b2a` · release flood-nyc-v0.1 (commit 092007bd) · reviewed by Yuri 2026-12-12
 
 This is stage B2a of the [validation plan](../../validation/plan-validation-tier.md) (§5.1 to §5.3).
 
@@ -105,3 +105,13 @@ buildings only.
 
 Models: the checks and the run were built by an Opus 5.5 agent (175,805 tokens, 40 tool calls, 9 min 10 s).
 The spot checks and this report were written by Opus 5.5 in the main session (tokens not available).
+
+## 7. Decisions (Yuri, 12 December 2026)
+
+1. Fill: look into the fill curve above the first floor, and how the high end is shown, in B2b.
+2. Rounding: clip the tiny negatives at 0 in the next release.
+3. Data card: state that the per-storm columns keep the mapped classes and only the per-year figure
+   carries them.
+4. Storm tide: confirm the 1,000-year cause of the 6,448 buildings building by building, in B2b.
+
+No new release is built without his go; B2b changes the code, and the release is rebuilt when he says.
