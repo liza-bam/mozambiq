@@ -13,6 +13,7 @@ import json
 import math
 import statistics
 import time
+from concurrent.futures import ProcessPoolExecutor
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
@@ -149,86 +150,111 @@ def main(argv: list[str] | None = None) -> int:
     ] = []  # per plant: sizes and the rate per km2, for the sensitivity runs
     bias_path = args.assets / "reporting_bias.parquet"
     regions = regional.build(bias_path, reports) if bias_path.exists() else None
-    for r in rows:
-        sizes, radius, _, fraction = exposure.local_reports(
-            r["longitude"], r["latitude"], reports, rule, region=region
-        )
-        area = math.pi * radius**2 * fraction
-        per_km2_year = len(sizes) / (area * reports.years)
-        plant_area = (r["area_m2"] or 0) / 1e6
-        touch_rate = per_km2_year * exposure.hit_area_km2(rule.footprint_km2, plant_area)
-        params = plant_parameters(r)
-        ratio = hc.pv_plant_hail(sizes, **curve_arguments(params))
-        damage = np.outer(ratio, annual.covered_shares(plant_area, rule.footprint_km2)).ravel()
-        rr = r["hail_reporting_rate"]
-        plain = annual.annual_loss(touch_rate, damage)
-        fixed = annual.annual_loss(touch_rate / rr, damage) if rr else None
-        value = r["value_usd"]
-        # regional variant: the region's corrected rate and its pooled report sizes, no circle
-        reg = regions.at(r["longitude"], r["latitude"]) if regions else None
-        wide = None
-        if reg is not None and reg.reports:
-            ratio_r = hc.pv_plant_hail(reg.sizes_mm, **curve_arguments(params))
-            shares = annual.covered_shares(plant_area, rule.footprint_km2)
-            wide = annual.annual_loss(
-                reg.rate_per_km2_year * exposure.hit_area_km2(rule.footprint_km2, plant_area),
-                np.outer(ratio_r, shares).ravel(),
+    # The annual-loss distributions (a convolution per event count, 16 s for the 250 plants)
+    # run in worker processes while the plants are read; each is collected for its own plant,
+    # so the table does not depend on the order they finish in.
+    plants: list[dict[str, Any]] = []
+    with ProcessPoolExecutor() as pool:
+        for r in rows:
+            sizes, radius, _, fraction = exposure.local_reports(
+                r["longitude"], r["latitude"], reports, rule, region=region
             )
-            hit = exposure.hit_area_km2(rule.footprint_km2, plant_area)
-            rate_2in = reg.rate_per_km2_year * float((reg.sizes_mm >= 50.8).mean())
-            p2in_regional = 1 - math.exp(-rate_2in * hit)
-        local.append(
-            {
-                "sizes": sizes,
-                "per_km2_year": per_km2_year,
-                "params": params,
-                "value": value,
-                "rr": rr,
-            }
-        )
-        out.append(
-            {
-                "asset_id": r["asset_id"],
-                "glass_class": params["glass_class"],
-                "stow_tilt_deg": params["stow_tilt_deg"],
-                "p_stow": params["p_stow"],
-                "stow_basis": params["stow_basis"],
-                "assumption_notes": "; ".join(params["notes"]) or None,
-                "module_cost_share": share_default,
-                "damage_ratio_at_2in": float(hc.pv_plant_hail(50.8, **curve_arguments(params))),
-                "reports_in_circle": len(sizes),
-                "reports_that_damage": int((ratio > 0).sum()),
-                "mean_damage_ratio_per_report": float(ratio.mean()) if len(ratio) else 0.0,
-                "touching_events_per_year": touch_rate,
-                "expected_annual_damage_ratio": plain.expected,
-                "expected_annual_damage_ratio_uncapped": plain.expected_uncapped,
-                "chance_damage_1pct_or_more": plain.chance_at_least(0.01),
-                "damage_ratio_exceeded_1_in_100": plain.exceeded_with_chance(0.01),
-                "expected_annual_loss_usd": plain.expected * value,
-                "expected_annual_damage_ratio_corrected": fixed.expected if fixed else None,
-                "expected_annual_damage_ratio_corrected_uncapped": fixed.expected_uncapped
-                if fixed
-                else None,
-                "chance_damage_1pct_or_more_corrected": fixed.chance_at_least(0.01)
-                if fixed
-                else None,
-                "damage_ratio_exceeded_1_in_100_corrected": fixed.exceeded_with_chance(0.01)
-                if fixed
-                else None,
-                "expected_annual_loss_usd_corrected": fixed.expected * value if fixed else None,
-                "region": reg.name if reg else None,
-                "region_reports": reg.reports if reg else None,
-                "region_cells": reg.cells if reg else None,
-                "region_mean_reporting_rate": reg.mean_reporting_rate if reg else None,
-                "region_rate_per_100km2_year": reg.rate_per_km2_year * 100 if reg else None,
-                "expected_annual_damage_ratio_regional": wide.expected if wide else None,
-                "damage_ratio_exceeded_1_in_100_regional": wide.exceeded_with_chance(0.01)
-                if wide
-                else None,
-                "expected_annual_loss_usd_regional": wide.expected * value if wide else None,
-                "annual_prob_ge_2in_regional": p2in_regional if wide else None,
-            }
-        )
+            area = math.pi * radius**2 * fraction
+            per_km2_year = len(sizes) / (area * reports.years)
+            plant_area = (r["area_m2"] or 0) / 1e6
+            touch_rate = per_km2_year * exposure.hit_area_km2(rule.footprint_km2, plant_area)
+            params = plant_parameters(r)
+            ratio = hc.pv_plant_hail(sizes, **curve_arguments(params))
+            damage = np.outer(ratio, annual.covered_shares(plant_area, rule.footprint_km2)).ravel()
+            rr = r["hail_reporting_rate"]
+            plain = pool.submit(annual.annual_loss, touch_rate, damage)
+            fixed = pool.submit(annual.annual_loss, touch_rate / rr, damage) if rr else None
+            value = r["value_usd"]
+            # regional variant: the region's corrected rate and its pooled report sizes, no circle
+            reg = regions.at(r["longitude"], r["latitude"]) if regions else None
+            wide = None
+            if reg is not None and reg.reports:
+                ratio_r = hc.pv_plant_hail(reg.sizes_mm, **curve_arguments(params))
+                shares = annual.covered_shares(plant_area, rule.footprint_km2)
+                wide = pool.submit(
+                    annual.annual_loss,
+                    reg.rate_per_km2_year * exposure.hit_area_km2(rule.footprint_km2, plant_area),
+                    np.outer(ratio_r, shares).ravel(),
+                )
+                hit = exposure.hit_area_km2(rule.footprint_km2, plant_area)
+                rate_2in = reg.rate_per_km2_year * float((reg.sizes_mm >= 50.8).mean())
+                p2in_regional = 1 - math.exp(-rate_2in * hit)
+            plants.append(
+                {
+                    "r": r, "sizes": sizes, "per_km2_year": per_km2_year, "params": params,
+                    "ratio": ratio, "rr": rr, "touch_rate": touch_rate, "value": value, "reg": reg,
+                    "plain": plain, "fixed": fixed, "wide": wide,
+                    "p2in_regional": p2in_regional if wide is not None else None,
+                }
+            )  # fmt: skip
+        for plant in plants:
+            r, sizes, per_km2_year, params = (
+                plant[k] for k in ("r", "sizes", "per_km2_year", "params")
+            )
+            ratio, rr, touch_rate, value, reg = (
+                plant[k] for k in ("ratio", "rr", "touch_rate", "value", "reg")
+            )
+            plain = plant["plain"].result()
+            fixed = plant["fixed"].result() if plant["fixed"] is not None else None
+            wide = plant["wide"].result() if plant["wide"] is not None else None
+            p2in_regional = plant["p2in_regional"]
+            local.append(
+                {
+                    "sizes": sizes,
+                    "per_km2_year": per_km2_year,
+                    "params": params,
+                    "value": value,
+                    "rr": rr,
+                }
+            )
+            out.append(
+                {
+                    "asset_id": r["asset_id"],
+                    "glass_class": params["glass_class"],
+                    "stow_tilt_deg": params["stow_tilt_deg"],
+                    "p_stow": params["p_stow"],
+                    "stow_basis": params["stow_basis"],
+                    "assumption_notes": "; ".join(params["notes"]) or None,
+                    "module_cost_share": share_default,
+                    "damage_ratio_at_2in": float(hc.pv_plant_hail(50.8, **curve_arguments(params))),
+                    "reports_in_circle": len(sizes),
+                    "reports_that_damage": int((ratio > 0).sum()),
+                    "mean_damage_ratio_per_report": float(ratio.mean()) if len(ratio) else 0.0,
+                    "touching_events_per_year": touch_rate,
+                    "expected_annual_damage_ratio": plain.expected,
+                    "expected_annual_damage_ratio_uncapped": plain.expected_uncapped,
+                    "chance_damage_1pct_or_more": plain.chance_at_least(0.01),
+                    "damage_ratio_exceeded_1_in_100": plain.exceeded_with_chance(0.01),
+                    "expected_annual_loss_usd": plain.expected * value,
+                    "expected_annual_damage_ratio_corrected": fixed.expected if fixed else None,
+                    "expected_annual_damage_ratio_corrected_uncapped": fixed.expected_uncapped
+                    if fixed
+                    else None,
+                    "chance_damage_1pct_or_more_corrected": fixed.chance_at_least(0.01)
+                    if fixed
+                    else None,
+                    "damage_ratio_exceeded_1_in_100_corrected": fixed.exceeded_with_chance(0.01)
+                    if fixed
+                    else None,
+                    "expected_annual_loss_usd_corrected": fixed.expected * value if fixed else None,
+                    "region": reg.name if reg else None,
+                    "region_reports": reg.reports if reg else None,
+                    "region_cells": reg.cells if reg else None,
+                    "region_mean_reporting_rate": reg.mean_reporting_rate if reg else None,
+                    "region_rate_per_100km2_year": reg.rate_per_km2_year * 100 if reg else None,
+                    "expected_annual_damage_ratio_regional": wide.expected if wide else None,
+                    "damage_ratio_exceeded_1_in_100_regional": wide.exceeded_with_chance(0.01)
+                    if wide
+                    else None,
+                    "expected_annual_loss_usd_regional": wide.expected * value if wide else None,
+                    "annual_prob_ge_2in_regional": p2in_regional if wide else None,
+                }
+            )
 
     # identity check: expected damage = report rate x footprint x mean damage ratio, whatever the plant's size
     for o, loc in zip(out, local, strict=True):

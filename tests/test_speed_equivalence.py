@@ -347,3 +347,26 @@ def test_bootstrap_in_worker_processes_equals_the_serial_loop() -> None:
         assert new["b_road"] == q(p[:, 2])
         assert np.array_equal(new["rho_lo"], np.quantile(old["rhos"], 0.05, axis=0))
         assert np.array_equal(new["rho_hi"], np.quantile(old["rhos"], 0.95, axis=0))
+
+
+def test_annual_losses_from_worker_processes_equal_the_direct_calls() -> None:
+    """``impacts/build.py`` now submits ``annual_loss`` to a pool and collects each plant's
+    result by its own future; the distributions must equal the direct calls bit for bit."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    from crc_lab.impacts import annual
+
+    rng = np.random.default_rng(2)
+    jobs = [
+        (float(rate), np.outer(rng.beta(0.6, 4.0, n), annual.covered_shares(area, 61.0)).ravel())
+        for rate, n, area in zip(
+            rng.gamma(1.0, 0.05, 12), rng.integers(1, 300, 12), rng.uniform(0, 8, 12), strict=True
+        )
+    ]
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        futures = [pool.submit(annual.annual_loss, rate, damage) for rate, damage in jobs]
+        new = [f.result() for f in futures]
+    for (rate, damage), got in zip(jobs, new, strict=True):
+        old = annual.annual_loss(rate, damage)
+        assert np.array_equal(got.pmf, old.pmf) and got.expected == old.expected
+        assert got.chance_of_any == old.chance_of_any
