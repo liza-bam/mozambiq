@@ -1,6 +1,6 @@
 # Phase 3 note: sensitivity of the hail and gust curves
 
-Values at ten city centres (the cell containing the point), from `for_assets`, for each way of building the curves. The default is one ring of pooling (7 cells), window 1996–end, Gumbel with a zero atom. Units: hail mm, gust m/s. Every number is computed by the build (`just curves-sensitivity`).
+Values at ten city centres (the cell containing the point), from crc-sdk's `evaluate`, for each way of building the curves. The default is one ring of pooling (7 cells), window 1996–end, Gumbel with a zero atom. Units: hail mm, gust m/s. Every number is computed by the build (`just curves-sensitivity`).
 
 ## hail_size, 1 in 10 years (mm)
 
@@ -49,13 +49,13 @@ Values at ten city centres (the cell containing the point), from `for_assets`, f
 
 ### Curve kinds, hail_size
 
-| Variant | hurdle:genextreme | hurdle:gumbel_r | point_mass | tabulated |
-| --- | --- | --- | --- | --- |
-| no pooling | 0 | 2314 | 228 | 24 |
-| default | 0 | 2531 | 14 | 21 |
-| two rings | 0 | 2556 | 0 | 10 |
-| from 2005 | 0 | 2504 | 50 | 12 |
-| GEV | 2548 | 4 | 14 | 0 |
+| Variant | fitted:gumbel_r | hurdle:genextreme | hurdle:gumbel_r | point_mass | tabulated |
+| --- | --- | --- | --- | --- | --- |
+| no pooling | 4 | 0 | 2334 | 228 | 0 |
+| default | 0 | 0 | 2552 | 14 | 0 |
+| two rings | 0 | 0 | 2564 | 0 | 2 |
+| from 2005 | 0 | 0 | 2516 | 50 | 0 |
+| GEV | 0 | 2552 | 0 | 14 | 0 |
 
 ## thunderstorm_gust, 1 in 10 years (m/s)
 
@@ -106,11 +106,11 @@ Values at ten city centres (the cell containing the point), from `for_assets`, f
 
 | Variant | fitted:gumbel_r | hurdle:genextreme | hurdle:gumbel_r | point_mass | tabulated |
 | --- | --- | --- | --- | --- | --- |
-| no pooling | 2 | 0 | 2132 | 406 | 26 |
-| default | 0 | 0 | 2515 | 29 | 22 |
-| two rings | 0 | 0 | 2544 | 0 | 22 |
-| from 2005 | 0 | 0 | 2497 | 59 | 10 |
-| GEV | 0 | 2535 | 2 | 29 | 0 |
+| no pooling | 2 | 0 | 2158 | 406 | 0 |
+| default | 0 | 0 | 2537 | 29 | 0 |
+| two rings | 0 | 0 | 2561 | 0 | 5 |
+| from 2005 | 0 | 0 | 2507 | 59 | 0 |
+| GEV | 0 | 2537 | 0 | 29 | 0 |
 
 ## Reading
 

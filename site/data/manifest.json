@@ -1,13 +1,14 @@
 {
- "built_at":"2026-11-24T14:52:26+00:00",
+ "built_at":"2026-12-12T21:10:20+00:00",
  "versions":{
-  "crc-sdk":"0.11.2",
-  "crc-framework":"0.6.0"
+  "crc-sdk":"1.2.0",
+  "crc-framework":"1.2.0"
  },
- "release":"ssp585-global-2026-10-20-v1",
+ "release":"ssp585-global-2026-11-30-dataset2-v1",
  "licence":"CC-BY-NC-4.0",
- "attribution":"Riskthinking.AI bias-corrected climate distributions",
+ "attribution":"RiskThinking",
  "pathway":"ssp585",
+ "horizon_rule":"a horizon is the ten-year climatology around it (2050: 2046-2055); river flood keeps single years",
  "horizons":[
   2030,
   2050,
@@ -40,7 +41,7 @@
  "hazards":[
   {
    "hazard":"tx_max",
-   "parquet":"data/cache/crc-open/tx_max.parquet",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/tx_max.parquet",
    "unit":"K",
    "tail":"upper",
    "h3_resolution":5,
@@ -56,11 +57,13 @@
     "2080":2566
    },
    "kinds":{
-    "hurdle":4564,
-    "fitted":3134
+    "fitted":7698
    },
    "families":{
-    "gumbel_r":7698
+    "weibull_max":616,
+    "genextreme":6374,
+    "weibull_min":507,
+    "genpareto":201
    },
    "no_data_reasons":{},
    "outside_tabulated_support":0,
@@ -70,11 +73,25 @@
     "hazards/tx_max/2050.json",
     "hazards/tx_max/2080.json"
    ],
-   "seconds":3.3
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":3.7
   },
   {
    "hazard":"tn_min",
-   "parquet":"data/cache/crc-open/tn_min.parquet",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/tn_min.parquet",
    "unit":"K",
    "tail":"upper",
    "h3_resolution":5,
@@ -90,11 +107,13 @@
     "2080":2566
    },
    "kinds":{
-    "hurdle":5685,
-    "fitted":2013
+    "fitted":7698
    },
    "families":{
-    "gumbel_r":7698
+    "weibull_min":4361,
+    "weibull_max":1329,
+    "genextreme":1340,
+    "gumbel_l":668
    },
    "no_data_reasons":{},
    "outside_tabulated_support":0,
@@ -104,12 +123,26 @@
     "hazards/tn_min/2050.json",
     "hazards/tn_min/2080.json"
    ],
-   "seconds":4.8
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":7.2
   },
   {
    "hazard":"rx1day",
-   "parquet":"data/cache/crc-open/rx1day.parquet",
-   "unit":"mm/day",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/rx1day.parquet",
+   "unit":"mm",
    "tail":"upper",
    "h3_resolution":5,
    "horizons":[
@@ -124,11 +157,12 @@
     "2080":2566
    },
    "kinds":{
-    "hurdle":6519,
-    "fitted":1179
+    "fitted":7698
    },
    "families":{
-    "gumbel_r":7698
+    "genextreme":4724,
+    "weibull_min":1316,
+    "genpareto":1658
    },
    "no_data_reasons":{},
    "outside_tabulated_support":0,
@@ -138,11 +172,25 @@
     "hazards/rx1day/2050.json",
     "hazards/rx1day/2080.json"
    ],
-   "seconds":3.4
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":5.9
   },
   {
    "hazard":"rflood",
-   "parquet":"data/cache/crc-open/rflood.parquet",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/rflood.parquet",
    "unit":"m",
    "tail":"upper",
    "h3_resolution":7,
@@ -169,53 +217,35 @@
    "no_data_reasons":{},
    "outside_tabulated_support":10423,
    "warnings":[
-    "rflood: Scenario-compatible SSP585-labelled curves; not independently fitted SSP585 projections."
+    "scientific_exclusion: 10884 source rows unavailable. Excluded by the source scientific policy",
+    "scientific_exclusion: 18975 source rows unavailable. Excluded by the source scientific policy",
+    "scientific_exclusion: 951 source rows unavailable. Excluded by the source scientific policy"
    ],
    "files":[
     "hazards/rflood/2030.json",
     "hazards/rflood/2050.json",
     "hazards/rflood/2080.json"
    ],
-   "seconds":23.3
+   "periods":{
+    "2030":[
+     2030,
+     2030
+    ],
+    "2050":[
+     2050,
+     2050
+    ],
+    "2080":[
+     2080,
+     2080
+    ]
+   },
+   "seconds":32.5
   },
   {
    "hazard":"wind_max_daily_max",
-   "parquet":"data/cache/crc-open/wind_max_daily_max.parquet",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/wind_max_daily_max.parquet",
    "unit":"m/s",
-   "tail":"upper",
-   "h3_resolution":5,
-   "horizons":[
-    2030,
-    2050,
-    2080
-   ],
-   "cells_in_texas":2566,
-   "rows_per_horizon":{
-    "2030":2566,
-    "2050":2566,
-    "2080":2566
-   },
-   "kinds":{
-    "hurdle":7471,
-    "fitted":227
-   },
-   "families":{
-    "gumbel_r":7698
-   },
-   "no_data_reasons":{},
-   "outside_tabulated_support":0,
-   "warnings":[],
-   "files":[
-    "hazards/wind_max_daily_max/2030.json",
-    "hazards/wind_max_daily_max/2050.json",
-    "hazards/wind_max_daily_max/2080.json"
-   ],
-   "seconds":4.9
-  },
-  {
-   "hazard":"fwi",
-   "parquet":"data/cache/crc-open/fwi.parquet",
-   "unit":"dimensionless",
    "tail":"upper",
    "h3_resolution":5,
    "horizons":[
@@ -233,7 +263,60 @@
     "fitted":7698
    },
    "families":{
-    "gumbel_r":7698
+    "genpareto":117,
+    "weibull_min":1896,
+    "weibull_max":2757,
+    "genextreme":2928
+   },
+   "no_data_reasons":{},
+   "outside_tabulated_support":0,
+   "warnings":[],
+   "files":[
+    "hazards/wind_max_daily_max/2030.json",
+    "hazards/wind_max_daily_max/2050.json",
+    "hazards/wind_max_daily_max/2080.json"
+   ],
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":6.2
+  },
+  {
+   "hazard":"fwi",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/fwi.parquet",
+   "unit":"1",
+   "tail":"upper",
+   "h3_resolution":5,
+   "horizons":[
+    2030,
+    2050,
+    2080
+   ],
+   "cells_in_texas":2566,
+   "rows_per_horizon":{
+    "2030":2566,
+    "2050":2566,
+    "2080":2566
+   },
+   "kinds":{
+    "fitted":7698
+   },
+   "families":{
+    "weibull_min":4894,
+    "genpareto":2761,
+    "genextreme":23,
+    "weibull_max":20
    },
    "no_data_reasons":{},
    "outside_tabulated_support":0,
@@ -243,12 +326,26 @@
     "hazards/fwi/2050.json",
     "hazards/fwi/2080.json"
    ],
-   "seconds":3.1
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":5.9
   },
   {
    "hazard":"spei",
-   "parquet":"data/cache/crc-open/spei.parquet",
-   "unit":"dimensionless",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/spei.parquet",
+   "unit":"1",
    "tail":"upper",
    "h3_resolution":5,
    "horizons":[
@@ -263,11 +360,15 @@
     "2080":2566
    },
    "kinds":{
-    "hurdle":7695,
-    "fitted":3
+    "hurdle":7683,
+    "fitted":15
    },
    "families":{
-    "gumbel_r":7698
+    "genextreme":233,
+    "weibull_max":1271,
+    "weibull_min":5559,
+    "gumbel_l":464,
+    "genpareto":171
    },
    "no_data_reasons":{},
    "outside_tabulated_support":0,
@@ -277,12 +378,26 @@
     "hazards/spei/2050.json",
     "hazards/spei/2080.json"
    ],
-   "seconds":4.9
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":7.2
   },
   {
    "hazard":"hot_days",
-   "parquet":"data/cache/crc-open/hot_days.parquet",
-   "unit":"days",
+   "parquet":"data/cache/crc-open-2/ssp585-global-2026-11-30-dataset2-v1/hot_days.parquet",
+   "unit":"count",
    "tail":"upper",
    "h3_resolution":5,
    "horizons":[
@@ -297,11 +412,13 @@
     "2080":2566
    },
    "kinds":{
-    "hurdle":7505,
-    "fitted":193
+    "hurdle":4661,
+    "fitted":3037
    },
    "families":{
-    "gumbel_r":7698
+    "genpareto":4299,
+    "weibull_max":2276,
+    "genextreme":1123
    },
    "no_data_reasons":{},
    "outside_tabulated_support":0,
@@ -311,7 +428,21 @@
     "hazards/hot_days/2050.json",
     "hazards/hot_days/2080.json"
    ],
-   "seconds":3.1
+   "periods":{
+    "2030":[
+     2026,
+     2035
+    ],
+    "2050":[
+     2046,
+     2055
+    ],
+    "2080":[
+     2076,
+     2085
+    ]
+   },
+   "seconds":7.7
   }
  ],
  "verification":[
@@ -412,5 +543,5 @@
    "mismatches":[]
   }
  ],
- "seconds":86.5
+ "seconds":96.0
 }

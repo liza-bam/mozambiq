@@ -1,6 +1,6 @@
 # Report 5: a first reporting-bias correction for hail reports
 
-Built 2026-11-10 on branch `reporting-bias`; a first attempt at section 2 of `docs/plan-hail-exposure.md`, for review. Every number below is written by `just reporting-bias` (`python -m crc_lab.assets.reporting_bias`).
+Built 2026-12-12 on branch `reporting-bias`; a first attempt at section 2 of `docs/plan-hail-exposure.md`, for review. Every number below is written by `just reporting-bias` (`python -m crc_lab.assets.reporting_bias`).
 
 ## What was built
 

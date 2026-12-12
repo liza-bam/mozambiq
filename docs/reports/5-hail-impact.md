@@ -1,6 +1,6 @@
 # Phase 5 report: hail impact functions v0 and hail loss at Texas solar plants
 
-Built 2026-11-11 with crc-sdk 0.11.1 and crc-framework 0.6.0. Every number below is written by `python -m crc_lab.impacts.build` (`just impacts`).
+Built 2026-12-12 with crc-sdk 1.2.0 and crc-framework 1.2.0. Every number below is written by `python -m crc_lab.impacts.build` (`just impacts`).
 
 **These are first-approximation numbers.** The curves are the v0 curves of [the spec](../requirements-hail-impact-v0.md). Four inputs have no source and are placeholders: the stow angle (60°), the chance a tracker is stowed when hail arrives (0.8), the modules' share of plant value (0.4) and the area hit per hail report (25 km²). The sensitivity table shows how far each moves the result.
 
@@ -16,7 +16,7 @@ Built 2026-11-11 with crc-sdk 0.11.1 and crc-framework 0.6.0. Every number below
 - `src/crc_lab/impacts/hail_v0.json`: the spec's parameter block, unchanged (a test compares the two).
 - `src/crc_lab/impacts/hail_curves.py`: a validating loader, the three functional forms and the four curves. It imports only numpy and the standard library, so it can be offered to crc-sdk with the data file and tests.
 - `src/crc_lab/impacts/annual.py`: from events at an asset to a year's damage ratio (events added, capped at full loss).
-- `src/crc_lab/impacts/crc_adapter.py`: the curves as crc-sdk impact expressions.
+- `src/crc_lab/impacts/crc_adapter.py`: the curves as crc-framework impacts, the solar plant cases as one crc-sdk `ContextualImpact`.
 - `src/crc_lab/impacts/build.py`: loss per plant, this report, `data/assets/solar_tx_hail_loss.parquet` with its card, and the loss fields on the explorer's plant panel.
 - `tests/test_impacts.py`: every test vector in the spec, the extra checks, monotonicity and bounds on a grid from 0 to 150 mm, rejection of bad input, and the annual-loss rule against a simulation.
 
@@ -139,22 +139,26 @@ The two building curves differ by a factor of 235 at the median city. The spec e
 
 ## The curves in CRC
 
-Checked against the pins: crc-framework's sigmoid is a logistic, not the Emanuel cubic; the impact context carries no glass class, stow or roof class; CRC has no hail factor. So each curve is built as a tabulated `ImpactExpression` with exposure variable `hail_diameter_obs_mm` (mm) and impact metric `damage_ratio`. The solar curves are exact (their knots); the others are sampled every millimetre to 150 mm.
+Checked against the pins: crc-framework's sigmoid is a logistic, not the Emanuel cubic; the impact context carries no glass class, stow or roof class; CRC has no hail factor. So each curve is built as a tabulated `crc_framework.Impact` with input measurement `hail_diameter_obs_mm` (mm) and output a ratio (the damage ratio). The solar plant curve's cases (glass class, mounting, stow) are gathered in one `crc_sdk.ContextualImpact`. The solar curves are exact (their knots); the others are sampled every millimetre to 150 mm. crc-framework 1.x refuses an exposure outside a table, so each table runs from 0 to 500 mm with its end values (the clamped function crc-sdk 0.11 evaluated).
 
 | Expression | Points | Exact | Largest gap to the callable | Monotonicity |
 | --- | --- | --- | --- | --- |
 | `pv_break_probability_glass_glass_2.0` | 6 | yes | 1.1e-16 | non_decreasing |
 | `pv_break_probability_glass_backsheet_3.2` | 6 | yes | 1.1e-16 | non_decreasing |
 | `pv_plant_hail_v0` | 12 | yes | 1.7e-16 | non_decreasing |
+| `pv_plant_hail_v0[glass_glass_2.0, tracker]` | 12 | yes | 1.7e-16 | non_decreasing |
+| `pv_plant_hail_v0[glass_glass_2.0, fixed_tilt]` | 6 | yes | 5.6e-17 | non_decreasing |
+| `pv_plant_hail_v0[glass_backsheet_3.2, tracker]` | 12 | yes | 1.7e-16 | non_decreasing |
+| `pv_plant_hail_v0[glass_backsheet_3.2, fixed_tilt]` | 6 | yes | 5.6e-17 | non_decreasing |
 | `bld_hail_swiss_v0` | 151 | sampled | 5.9e-05 | non_decreasing |
 | `bld_hail_roof_v0` | 151 | sampled | 3.0e-05 | non_decreasing |
 | `car_hail_swiss_v0` | 151 | sampled | 5.7e-05 | non_decreasing |
 
-The definitions with their hashes are in `data/assets/hail_v0_crc_expressions.json`. Their provenance is "user defined": a published origin needs a source record in CRC's registry, which these curves do not have. Loss was not computed through CRC's return-level path, as the spec asks: the curves are applied to each event and losses are aggregated afterwards.
+The definitions with their hashes (crc-framework's sha256 of each definition) are in `data/assets/hail_v0_crc_expressions.json`, the solar plant cases under `pv_plant_hail_v0 by context`. They are user defined: no source record in CRC stands behind them. Loss was not computed through CRC's return-level path, as the spec asks: the curves are applied to each event and losses are aggregated afterwards.
 
 ## Not done, and limits
 
-- No hazard factor was registered inside crc-sdk: that is an upstream change. The expressions carry the variable name, so a hail factor added later must match it.
+- No hazard factor was registered inside crc-sdk: that is an upstream change. The impacts carry the input quantity's name, so a hail factor added later must match it.
 - The Swiss parameters are still tagged "verify against the paper's final Table 2"; the paper was not opened in this phase.
 - Cars in the open have no curve.
 - Lab breakage is applied to the largest reported stone, which overstates damage to unstowed modules; storm reports miss hail away from people, which understates the rate. The two errors do not cancel in any known way.
