@@ -1,7 +1,7 @@
 {
- "release": "flood-nyc-v0.1",
- "commit": "092007bd6e103dcfd63e34cb05b1066db985d3eb",
- "built_at": "2026-12-10T20:43:21Z",
+ "release": "flood-nyc-v0.2",
+ "commit": "9a87303a899413f28d93e7fa814d87a61068297e",
+ "built_at": "2026-12-13T05:28:52Z",
  "versions": {
   "crc-sdk": "1.2.0",
   "crc-framework": "1.2.0",
@@ -15,7 +15,8 @@
   "Conservative: the Extreme map, used as the 1% rain tail, includes 2080s sea level and the City's composite modelling method (D-14).",
   "Replacement value from Hazus unit costs, not market value (D-16).",
   "Storm tide is a bathtub upper bound (still-water level less ground, no walls, no time for water to travel; MC-3); waves are left out, so in zone VE it can understate damage.",
-  "Rain and storm tide are separate estimates; do not add them."
+  "Rain and storm tide are separate estimates; do not add them.",
+  "The rain figure is exposure to mapped stormwater flooding: where the City's maps put water near buildings. Its dollars are an upper-range screening estimate, not an expected loss (V12)."
  ],
  "totals_usd": {
   "rain_eal_low_usd": 331978885.0,
