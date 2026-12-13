@@ -2305,7 +2305,8 @@ def build_record(
             f"Check version {CHECK_VERSION} (2026-12-13, V12 decision 6): robust z screen dropped "
             "for Brooklyn; F6's building event-loss table read from its committed copy; F8 day "
             "indices compared with round-trip digits; FM8 screen under CH-41.",
-            f"Every flagged item in {csv_path} (git-ignored).",
+            f"Every flagged item in {csv_path.name}, in the --out folder (default "
+            "data/cache/flood/validation/b3/, git-ignored).",
             "An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri's.",
         ],
     )
