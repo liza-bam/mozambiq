@@ -1,6 +1,6 @@
 ---
 name: nyc-flood-building-cost
-description: Tells New Yorkers, building owners and workshop participants what a rain or storm-tide flood could cost a building in New York City, per storm and per year, and what a protective measure (basement fill, dry floodproofing to 3 ft) is worth against it, from the published per-building table flood-nyc-v0.1. Use when someone asks about flood cost, flood damage or flood risk for an NYC address, BIN, neighborhood (NTA) or borough, or whether a flood measure pays off.
+description: Tells New Yorkers, building owners and workshop participants what a rain or storm-tide flood could cost a building in New York City, per storm and per year, and what a protective measure (basement fill, dry floodproofing to 3 ft) is worth against it, from the published per-building table (release flood-nyc-v0.2; v0.1 until v0.2 is published). Use when someone asks about flood cost, flood damage or flood risk for an NYC address, BIN, neighborhood (NTA) or borough, or whether a flood measure pays off.
 ---
 
 # NYC flood cost per building (draft, untested)
@@ -13,8 +13,9 @@ value of the table (or a sum or median of its values that you computed and show)
 
 ## The data
 
-Release `flood-nyc-v0.1` of crc-lab (GitHub release assets; until published, the
-local build in `data/release/flood-nyc-v0.1/`):
+Release `flood-nyc-v0.2` of crc-lab (GitHub release assets; until it is published,
+the local build in `data/release/flood-nyc-v0.2/`, or the release published before
+it, `flood-nyc-v0.1`, which has the same columns):
 
 - `flood_nyc_buildings.parquet` (or `.csv`): one row per building; columns in
   `reference/columns.md`;
@@ -69,6 +70,9 @@ above 1. For a measure of the person's own, see the notebook
 
 "Screening estimate from public data. Rain and storm tide only; no river
 flooding; still water, no waves. Not a quote, an appraisal or insurance advice."
+With any rain figure: "The rain figure is exposure to mapped stormwater flooding:
+where the City's maps put water near buildings. Its dollars are an upper-range
+screening estimate, not an expected loss." (the release label, from v0.2).
 Add when relevant: the 1% rain storm is the City's Extreme map with 2080s sea
 level (conservative); values are Hazus replacement values, not market values;
 storm tide is an upper bound (no walls); in zone VE waves are left out.
@@ -77,6 +81,6 @@ storm tide is an upper bound (no walls); in zone VE waves are left out.
 
 - Never invent or guess numbers. Never state a figure the table does not hold.
 - Name the sources: NYC Stormwater Flood Maps, FEMA preliminary flood maps,
-  USACE Coastal Hazards System, Hazus via FEMA FAST, NYC PLUTO; crc-lab release
-  `flood-nyc-v0.1`.
+  USACE Coastal Hazards System, Hazus via FEMA FAST, NYC PLUTO; the crc-lab release
+  you read (its tag is in `meta.json`, `release`).
 - Rules and their sources: `reference/rules.md`.

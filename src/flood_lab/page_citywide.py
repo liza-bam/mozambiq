@@ -51,7 +51,7 @@ from lab_common.io import write_text_atomic
 
 from . import paths
 
-RELEASE = paths.ROOT / "data" / "release" / "flood-nyc-v0.1"
+RELEASE = paths.ROOT / "data" / "release" / "flood-nyc-v0.2"
 NTA = paths.ROOT / "data" / "cache" / "flood" / "nyc-nta-2020" / "nta2020.geojson"
 OUT = paths.ROOT / "site" / "citywide" / "data"
 TOLERANCE_M = 15.0

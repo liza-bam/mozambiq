@@ -1,6 +1,6 @@
 <!-- generated from flood_lab.citywide.table.COLUMNS; do not edit -->
 
-# Columns of flood_nyc_buildings (flood-nyc-v0.1)
+# Columns of flood_nyc_buildings (flood-nyc-v0.2)
 
 Empty means not available, never 0. `*_usd` = the ratio column of the same name x `value_usd`. Scenarios: `limited_current`, `moderate_current`, `moderate_2050`, `extreme_2080`.
 
