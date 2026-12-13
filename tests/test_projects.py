@@ -14,7 +14,8 @@ SITE = SRC.parent / "site"
 ALLOWED = {
     "lab_common": set(),
     "crc_event_loss": set(),
-    "crc_lab": {"lab_common"},
+    # crc_event_loss: the hail event set of Stage R (2026-12-13) uses the same machinery as the flood lab
+    "crc_lab": {"lab_common", "crc_event_loss"},
     "crc_data_explorer": {"lab_common"},
     "data_source_check": set(),
     "flood_lab": {"lab_common", "crc_event_loss"},

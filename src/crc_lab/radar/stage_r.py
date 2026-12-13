@@ -1,0 +1,645 @@
+# ruff: noqa: E501
+"""``python -m crc_lab.radar.stage_r``: Stage R (radar hail) in the focus box, steps R.1-R.7.
+
+Reads the caches pulled by ``myrorss``, ``mrms`` / ``mrms_isu``, ``daytime`` and ``envfilter``,
+the population tiles, the Storm Events table and the plant table; writes
+
+* ``data/assets/radar_r/``: pairs, swath catalogue, event set, event-loss table, per-plant loss
+  (git-ignored, rebuilt by this command);
+* ``docs/reports/7-radar-hail.data.json``: every number the report quotes (committed);
+* ``docs/data-cards/radar/*.md``: one data card per dataset (committed).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import math
+import time
+from importlib.metadata import version
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from crc_lab.radar import analysis, cards, convert, envfilter, events, pairs, popmask, swaths
+from crc_lab.radar.daytime import FOCUS
+from lab_common.texas import write_json_atomic
+
+OUT = Path("data/assets/radar_r")
+SUMMARY = Path("docs/reports/7-radar-hail.data.json")
+YEARS = 2000  # synthetic years [P]
+SEED = 1
+THRESHOLDS_MESH = (25.0, 38.0, 51.0)
+THRESHOLDS_SIZE = (25.4, 50.8)
+RETURN_PERIODS = (10, 25, 50, 100)
+DALLAS_CELL = (
+    -97.0,
+    32.75,
+    -96.75,
+    33.0,
+)  # the 0.25 degree cell holding Dallas [P: cell edges assumed on quarter degrees]
+VALIDATION_UNITS = 30
+
+
+def units_for(cache: Path, res: int, min_area: float) -> np.ndarray:
+    import h3
+
+    doc = popmask.build(cache, FOCUS, min_area)
+    mask = set(doc["mask_cells_r8"])
+    if res == popmask.RES_UNIT:
+        return np.array(doc["units_r6"], dtype=np.uint64), doc
+    cells = popmask.box_cells(FOCUS, res)
+    lat, lon = popmask.cell_centres(cells)
+    inside = popmask.units_in_mask(mask, cells) & popmask.in_texas(lat, lon, cache)
+    del h3
+    return cells[inside], doc
+
+
+def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
+    cache = root / "data/cache"
+    events_path = root / "data/storm-events/events.parquet"
+    out = {}
+    main = None
+    for res, area in ((6, popmask.MIN_AREA_KM2), (6, 50.0), (7, popmask.MIN_AREA_KM2)):
+        units, doc = units_for(cache, res, area)
+        p, info = pairs.build(root / "data/cache/mrms-daytime", events_path, units, FOCUS, res)
+        key = f"r{res}_min{int(area)}"
+        out[key] = {
+            "info": info,
+            "mask_area_km2": doc["area_mask_km2"],
+            "units_area_km2": round(
+                len(units) * __import__("h3").average_hexagon_area(res, "km^2"), 1
+            ),
+            "counts": pairs.counts_by_class(p),
+        }
+        if res == 6 and area == popmask.MIN_AREA_KM2:
+            main = p
+            results["mask"] = {
+                k: v for k, v in doc.items() if not isinstance(v, list) or k == "box"
+            } | {"units_r6": len(doc["units_r6"])}
+            mask_doc = doc
+        else:
+            out[key]["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
+    results["pairs"] = out
+    main.to_parquet(OUT / "pairs.parquet", index=False)
+    write_json_atomic(OUT / "popmask.json", mask_doc)
+    return main
+
+
+def step_convert(p: pd.DataFrame, results: dict[str, Any]) -> convert.Conversion:
+    hits = p[(p["mesh_mm"] >= 19) & (p["report_mm"] > 0)]
+    conv = convert.Conversion.fit(hits["mesh_mm"].to_numpy(), hits["report_mm"].to_numpy())
+    results["conversion"] = conv.to_dict() | {
+        "table": convert.binned_table(p, conv),
+        "mesh_for_median": {f"{t:g}": conv.mesh_for_median(t) for t in pairs.SIZE_CLASSES_MM},
+        "size_at_mesh": {
+            f"{m:g}": [round(float(x), 1) for x in conv.quantiles(np.array([m]))[0]]
+            for m in (25, 38, 51, 64, 76, 102, 127)
+        },
+    }
+    results["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
+    write_json_atomic(OUT / "conversion.json", results["conversion"])
+    return conv
+
+
+def step_catalogue(root: Path, results: dict[str, Any]) -> swaths.Catalogue:
+    sites = swaths.nexrad_sites(root / "data/cache/nexrad/nexrad-stations.txt")
+    cat = swaths.build(root, sites)
+    results["eras"] = swaths.era_table(cat, "D1")
+    results["era_map"] = swaths.era_map(cat, "D1")
+    table = results["era_map"]
+    probs = np.asarray(table["probabilities"])
+    results["era_map_summary"] = (
+        [
+            {
+                "probability": float(q),
+                "myrorss_mm": round(float(np.interp(q, probs, table["myrorss_mm"])), 1),
+                "mrms_mm": round(float(np.interp(q, probs, table["mrms_mm"])), 1),
+            }
+            for q in (0.25, 0.5, 0.75, 0.9, 0.99)
+        ]
+        if table["myrorss_mm"]
+        else []
+    )
+    rng = cat.range_km
+    results["r11"] = {
+        "pixels": int(len(rng)),
+        "range_km_p50": round(float(np.median(rng)), 1),
+        "range_km_p90": round(float(np.quantile(rng, 0.9)), 1),
+        "beam_m_p50": round(float(np.median(cat.beam_m)), 0),
+        "beam_m_p90": round(float(np.quantile(cat.beam_m, 0.9)), 0),
+        "radars": int(len(sites)),
+    }
+    # domain homogeneity: MRMS swath-pixel area >= 29 mm per km² per year in the focus box and in the rings
+    results["domains"] = domain_check(cat)
+    return cat
+
+
+def domain_check(cat: swaths.Catalogue) -> list[dict[str, Any]]:
+    sw = cat.swaths
+    years = sum(len(cat.days[e]) for e in swaths.MRMS_ERAS) / 365.25
+    out = []
+    prev = None
+    for name, box in swaths.DOMAINS.items():
+        area = (
+            (box[3] - box[1])
+            * 110.57
+            * (box[2] - box[0])
+            * 111.32
+            * math.cos(math.radians((box[1] + box[3]) / 2))
+        )
+        m = sw[f"in_{name}"] & sw["era"].isin(swaths.MRMS_ERAS)
+        idx = np.repeat(np.arange(len(sw)), np.diff(cat.start))
+        px = cat.mesh[m.to_numpy()[idx]]
+        n = int(m.sum())
+        row = {
+            "domain": name,
+            "box": list(box),
+            "area_km2": round(area, 0),
+            "mrms_swaths": n,
+            "swaths_per_1000km2_year": round(1000 * n / (years * area), 3),
+            "pixels_ge29_per_km2_year": round(float((px >= 29).sum()) / (years * area), 4),
+        }
+        if prev is not None:
+            ring_n = n - prev["n"]
+            ring_area = area - prev["area"]
+            ring_px = float((px >= 29).sum()) - prev["px"]
+            row["ring_swaths_per_1000km2_year"] = round(1000 * ring_n / (years * ring_area), 3)
+            row["ring_pixels_ge29_per_km2_year"] = round(ring_px / (years * ring_area), 4)
+        prev = {"n": n, "area": area, "px": float((px >= 29).sum())}
+        out.append(row)
+    return out
+
+
+def step_env(
+    root: Path, cat: swaths.Catalogue, units: np.ndarray, results: dict[str, Any]
+) -> np.ndarray:
+    """Environment per swath, confirmation in the mask, filter fit, skill and weights."""
+    import h3
+
+    env = envfilter.Environment(root / "data/cache/narr")
+    sw = cat.swaths
+    vals = np.array(
+        [env.at(d, la, lo) for d, la, lo in zip(sw["day"], sw["lat"], sw["lon"], strict=True)]
+    )
+    sw["pw_mm"], sw["shear_ms"] = vals[:, 0], vals[:, 1]
+    # confirmation: MRMS swaths with pixels in masked units; a report (any hour) that day in one of them
+    grid = analysis.grid_of(analysis.day_files(root / "data/cache/mrms")[0])
+    rows, cols, cells = pairs.pixel_units(grid, FOCUS, popmask.RES_UNIT)
+    index = {int(u): i for i, u in enumerate(units)}
+    lut = np.full(grid["shape"], -1, dtype=np.int64)
+    lut[rows, cols] = [index.get(int(c), -1) for c in cells]
+    rep = pairs.reports_by_unit(root / "data/storm-events/events.parquet", units, popmask.RES_UNIT)
+    rep_days = set(zip(rep["day"], rep["unit"], strict=True))
+    in_mask = np.zeros(len(sw), bool)
+    confirmed = np.zeros(len(sw), bool)
+    mrms = sw["era"].isin(swaths.MRMS_ERAS).to_numpy()
+    for i in np.flatnonzero(mrms):
+        a, b = cat.start[i], cat.start[i + 1]
+        r = sw.at[i, "anchor_row"] + cat.drow[a:b]
+        c = sw.at[i, "anchor_col"] + cat.dcol[a:b]
+        ok = (r >= 0) & (r < grid["shape"][0]) & (c >= 0) & (c < grid["shape"][1])
+        u = np.unique(lut[r[ok], c[ok]])
+        u = u[u >= 0]
+        if len(u):
+            in_mask[i] = True
+            confirmed[i] = any((sw.at[i, "day"], int(k)) in rep_days for k in u)
+    sw["in_mask"], sw["confirmed"] = in_mask, confirmed
+    fit_rows = (
+        in_mask & np.isfinite(sw["pw_mm"].to_numpy()) & np.isfinite(sw["shear_ms"].to_numpy())
+    )
+    f = sw[fit_rows]
+    y = f["confirmed"].to_numpy().astype(float)
+    years = np.array([d.year for d in f["day"]])
+    results["env_filter"] = {
+        "source": "NARR (NOAA PSL OPeNDAP), 21 UTC of the convective day's first date, nearest point to the swath centroid",
+        "skill_leave_one_year_out": envfilter.skill(
+            f["pw_mm"].to_numpy(), f["shear_ms"].to_numpy(), y, years
+        ),
+    }
+    beta = envfilter.fit_logistic(f["pw_mm"].to_numpy(), f["shear_ms"].to_numpy(), y)
+    results["env_filter"]["coefficients"] = {
+        "intercept": float(beta[0]),
+        "per_10mm_pw_from_30": float(beta[1]),
+        "per_10ms_shear_from_15": float(beta[2]),
+    }
+    p = envfilter.predict(
+        beta,
+        np.nan_to_num(sw["pw_mm"].to_numpy(), nan=30.0),
+        np.nan_to_num(sw["shear_ms"].to_numpy(), nan=15.0),
+    )
+    ref = p[mrms & sw["in_D1"].to_numpy()].mean()
+    w = p / ref
+    sw["env_weight"] = w
+    results["env_filter"]["weights"] = {
+        era: {
+            "p10": round(float(np.quantile(w[sw["era"] == era], 0.1)), 3),
+            "p50": round(float(np.median(w[sw["era"] == era])), 3),
+            "p90": round(float(np.quantile(w[sw["era"] == era], 0.9)), 3),
+            "missing_environment": int((~np.isfinite(sw.loc[sw["era"] == era, "pw_mm"])).sum()),
+        }
+        for era in swaths.ERAS
+        if (sw["era"] == era).any()
+    }
+    results["env_filter"]["confirmed_share_in_mask"] = round(float(y.mean()), 3) if len(y) else None
+    del h3
+    return w
+
+
+def plant_table(root: Path) -> pd.DataFrame:
+    import pyarrow.parquet as pq
+
+    from crc_lab.impacts import crc_adapter
+    from crc_lab.impacts.build import curve_arguments, plant_parameters
+
+    rows = pq.read_table(root / "data/assets/solar_tx.parquet").to_pylist()
+    rows = [
+        r
+        for r in rows
+        if FOCUS[1] <= r["latitude"] <= FOCUS[3] and FOCUS[0] <= r["longitude"] <= FOCUS[2]
+    ]
+    out = []
+    impacts = {}
+    for r in rows:
+        params = plant_parameters(r)
+        args = curve_arguments(params)
+        name = f"pv_plant_hail_v0[{args['glass_class']}, tilt {args['stow_tilt_deg']:g}, p_stow {args['p_stow']:g}]"
+        if name not in impacts:
+            impacts[name] = crc_adapter.tabulated(crc_adapter.pv_plant_knots(**args))
+        out.append(
+            {
+                "asset_id": r["asset_id"],
+                "name": r["name"],
+                "latitude": r["latitude"],
+                "longitude": r["longitude"],
+                "area_km2": (r["area_m2"] or 0) / 1e6,
+                "value_usd": r["value_usd"],
+                "impact": name,
+            }
+        )
+    df = pd.DataFrame(out)
+    df.attrs["impacts"] = impacts
+    return df
+
+
+def build_targets(
+    root: Path, plants: pd.DataFrame, units: np.ndarray, grid: dict
+) -> events.Targets:
+    parts = []
+    for r in plants.itertuples():
+        rr, cc = events.disc_pixels(r.latitude, r.longitude, r.area_km2, grid)
+        parts.append((r.asset_id, "plant", rr, cc))
+    rng = np.random.default_rng(0)
+    pick = rng.choice(len(units), size=min(VALIDATION_UNITS, len(units)), replace=False)
+    for u in sorted(units[pick]):
+        rr, cc = events.h3_pixels(int(u), grid)
+        parts.append((f"unit:{int(u):x}", "unit", rr, cc))
+    rr, cc = events.box_pixels(DALLAS_CELL, grid)
+    parts.append(("dallas_cell", "cell", rr, cc))
+    return events.make_targets(parts)
+
+
+def empirical_mrms(root: Path, targets: events.Targets, grid: dict) -> tuple[pd.DataFrame, float]:
+    """Days per year with raw MESH >= t at each target, MRMS 2019-09-28 to 2025-12-31."""
+    lut = np.full(grid["shape"], -1, dtype=np.int64)
+    lut[targets.rows, targets.cols] = targets.target
+    n_t = len(targets.names)
+    counts = {t: np.zeros(n_t) for t in THRESHOLDS_MESH + THRESHOLDS_SIZE}
+    n_days = 0
+    for folder in ("data/cache/mrms-isu", "data/cache/mrms"):
+        for path in analysis.day_files(root / folder):
+            day = dt.datetime.strptime(path.stem, "%Y%m%d").date()
+            if folder.endswith("mrms") and day < dt.date(2020, 10, 14):
+                continue
+            n_days += 1
+            with np.load(path) as z:
+                r, c, v = z["rows"].astype(np.int64), z["cols"].astype(np.int64), z["tenths"] / 10.0
+            t = lut[r, c]
+            ok = (t >= 0) & (v <= swaths.CAP_MM)
+            if not ok.any():
+                continue
+            best = np.zeros(n_t)
+            np.maximum.at(best, t[ok], v[ok])
+            for th in counts:
+                counts[th] += best >= th
+    years = n_days / 365.25
+    df = pd.DataFrame(
+        {"target": targets.names, "kind": targets.kinds}
+        | {f"days_ge_{t:g}": counts[t] for t in counts}
+    )
+    return df, years
+
+
+def report_rates(root: Path, targets: events.Targets, units: np.ndarray) -> pd.DataFrame:
+    """Report days per year with a report >= T in each validation unit (all hours)."""
+    import h3
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+
+    t = pq.read_table(
+        root / "data/storm-events/events.parquet",
+        columns=["event_type", "year", "begin_utc", "begin_lat", "begin_lon", "hail_size_mm"],
+    )
+    t = (
+        t.filter(pc.equal(t["event_type"], "Hail"))
+        .to_pandas()
+        .dropna(subset=["begin_lat", "begin_lon", "hail_size_mm", "begin_utc"])
+    )
+    t["cell"] = [
+        h3.str_to_int(h3.latlng_to_cell(a, o, popmask.RES_UNIT))
+        for a, o in zip(t.begin_lat, t.begin_lon, strict=True)
+    ]
+    t["day"] = pairs.convective_day(t["begin_utc"])
+    rows = []
+    for name, kind in zip(targets.names, targets.kinds, strict=True):
+        if kind != "unit":
+            continue
+        u = int(name.split(":")[1], 16)
+        part = t[t["cell"] == u]
+        row = {"target": name}
+        for T in THRESHOLDS_SIZE:
+            p = part[part["hail_size_mm"] >= T]
+            row[f"reports_1996_2025_ge_{T:g}"] = (
+                p[(p.year >= 1996) & (p.year <= 2025)]["day"].nunique() / 30.0
+            )
+            recent = p[(p["day"] >= dt.date(2019, 9, 28)) & (p["day"] <= dt.date(2025, 12, 31))]
+            row[f"reports_2019_2025_ge_{T:g}"] = recent["day"].nunique() / (
+                (dt.date(2025, 12, 31) - dt.date(2019, 9, 28)).days / 365.25
+            )
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def run_sim(
+    cat,
+    era_tab,
+    weights,
+    targets,
+    grid,
+    conv,
+    mrms_years,
+    *,
+    domain="D1",
+    use_myrorss=True,
+    use_weights=True,
+    u_fixed=None,
+    seed=SEED,
+    years=YEARS,
+):
+    lib = events.library(
+        cat,
+        domain,
+        era_tab,
+        weights if use_weights else None,
+        use_myrorss=use_myrorss,
+        mrms_years=mrms_years,
+    )
+    t0 = time.time()
+    sim = events.simulate(lib, targets, grid, years=years, seed=seed, conv=conv, u_fixed=u_fixed)
+    return lib, sim, time.time() - t0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--years", type=int, default=YEARS)
+    parser.add_argument("--quick", action="store_true", help="skip the sensitivity runs")
+    a = parser.parse_args(argv)
+    root = a.root
+    (root / OUT).mkdir(parents=True, exist_ok=True)
+    results: dict[str, Any] = {
+        "built": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "focus_box": list(FOCUS),
+        "crc_framework": version("crc-framework"),
+        "crc_sdk": version("crc-sdk"),
+    }
+    timings: dict[str, float] = {}
+
+    t = time.time()
+    p = step_pairs(root, results)
+    timings["pairs"] = time.time() - t
+    t = time.time()
+    conv = step_convert(p, results)
+    timings["conversion_and_skill"] = time.time() - t
+    t = time.time()
+    cat = step_catalogue(root, results)
+    timings["catalogue"] = time.time() - t
+    units, _ = units_for(root / "data/cache", popmask.RES_UNIT, popmask.MIN_AREA_KM2)
+    t = time.time()
+    weights = step_env(root, cat, units, results)
+    timings["environment"] = time.time() - t
+    swaths.write(cat, root / OUT)
+
+    grid = analysis.grid_of(analysis.day_files(root / "data/cache/mrms")[0])
+    plants = plant_table(root)
+    targets = build_targets(root, plants, units, grid)
+    mrms_years = sum(len(cat.days[e]) for e in swaths.MRMS_ERAS) / 365.25
+    t = time.time()
+    lib, sim, sim_s = run_sim(
+        cat, results["era_map"], weights, targets, grid, conv, mrms_years, years=a.years
+    )
+    timings["simulation"] = sim_s
+    results["event_set"] = {
+        "domain": "D1",
+        "synthetic_years": a.years,
+        "library_swaths": int(len(lib.anchor)),
+        "library_by_era": lib.anchor["era"].value_counts().to_dict(),
+        "rho_per_1000km2_year": round(lib.rho * 1000, 4),
+        "placements_per_year": round(sim.rate_per_year, 1),
+        "placements": sim.placements,
+        "events_reaching_a_target": int(len(sim.events)),
+        "mrms_years": round(mrms_years, 3),
+        "target_pixels": int(len(targets.rows)),
+        "plant_pixels": int(sum(1 for k in targets.target if targets.kinds[k] == "plant")),
+    }
+    t = time.time()
+    description = f"Transposed radar hail swaths, focus box 32-34.5 N 96-101 W, domain D1, {a.years} synthetic years (Stage R)"
+    ev, elt, annual, per_plant = events.loss(
+        sim,
+        targets,
+        plants,
+        plants.attrs["impacts"],
+        label="stage-r-radar-v0",
+        description=description,
+        provenance={
+            "generator": "crc_lab.radar.events",
+            "domain": "D1",
+            "years": str(a.years),
+            "seed": str(SEED),
+            "impact": "pv_plant_hail_v0",
+        },
+    )
+    timings["loss"] = time.time() - t
+    (root / OUT / "event_set.json").write_text(ev.to_json())
+    elt.write(root / OUT / "event_loss_table.parquet", overwrite=True)
+    results["event_set"]["events_reaching_a_plant"] = len(ev.event_ids)
+    results["event_set"]["loss_rows"] = int(elt.to_arrow().num_rows)
+
+    # per-plant comparison with the report-based loss
+    import pyarrow.parquet as pq
+
+    rep = (
+        pq.read_table(root / "data/assets/solar_tx_hail_loss.parquet")
+        .to_pandas()
+        .set_index("asset_id")
+    )
+    rows = []
+    for r in plants.itertuples():
+        x = per_plant[r.asset_id]
+        rr = rep.loc[r.asset_id]
+        rows.append(
+            {
+                "asset_id": r.asset_id, "name": r.name, "value_usd": r.value_usd, "pixels": int((targets.target == targets.names.index(r.asset_id)).sum()),
+                "radar_eal_usd": x["eal_usd"], "radar_loss_1_in_100_usd": x["loss_1_in_100_usd"], "radar_years_with_loss": x["years_with_loss_share"],
+                "reports_eal_usd": float(rr["expected_annual_loss_usd"]), "reports_corrected_eal_usd": float(rr["expected_annual_loss_usd_corrected"] or 0.0),
+                "reports_regional_eal_usd": float(rr["expected_annual_loss_usd_regional"] or 0.0),
+            }
+        )  # fmt: skip
+    pp = pd.DataFrame(rows)
+    pp.to_parquet(root / OUT / "plant_loss.parquet", index=False)
+    results["loss"] = {
+        "portfolio_value_usd": float(pp["value_usd"].sum()),
+        "radar_eal_usd": float(pp["radar_eal_usd"].sum()),
+        "reports_eal_usd": float(pp["reports_eal_usd"].sum()),
+        "reports_corrected_eal_usd": float(pp["reports_corrected_eal_usd"].sum()),
+        "reports_regional_eal_usd": float(pp["reports_regional_eal_usd"].sum()),
+        "per_plant": pp.round(6).to_dict(orient="records"),
+    }
+
+    # R10 validation
+    emp, emp_years = empirical_mrms(root, targets, grid)
+    sim_mesh = events.exceedance_rates(sim, targets, "mesh_mm", THRESHOLDS_MESH)
+    sim_size = events.exceedance_rates(sim, targets, "size_mm", THRESHOLDS_SIZE)
+    va = emp.merge(sim_mesh, on=["target", "kind"]).merge(
+        sim_size.rename(columns={f"ge_{t:g}": f"size_ge_{t:g}" for t in THRESHOLDS_SIZE}),
+        on=["target", "kind"],
+    )
+    for th in THRESHOLDS_MESH + THRESHOLDS_SIZE:
+        va[f"mrms_rate_ge_{th:g}"] = va[f"days_ge_{th:g}"] / emp_years
+    rr_units = report_rates(root, targets, units)
+    vu = va[va["kind"] == "unit"].merge(rr_units, on="target")
+    va.to_parquet(root / OUT / "validation_targets.parquet", index=False)
+    plants_va = va[va["kind"] == "plant"]
+    dallas_i = targets.names.index("dallas_cell")
+    results["validation"] = {
+        "mrms_years": round(emp_years, 3),
+        "a_plants": {
+            f"{th:g}": {
+                "mrms_days_total": int(plants_va[f"days_ge_{th:g}"].sum()),
+                "mrms_rate_sum": round(float(plants_va[f"mrms_rate_ge_{th:g}"].sum()), 3),
+                "event_set_rate_sum": round(float(plants_va[f"ge_{th:g}"].sum()), 3),
+                "plants_with_no_mrms_day": int((plants_va[f"days_ge_{th:g}"] == 0).sum()),
+                "rank_correlation": round(
+                    float(
+                        plants_va[f"mrms_rate_ge_{th:g}"]
+                        .rank()
+                        .corr(plants_va[f"ge_{th:g}"].rank())
+                    ),
+                    3,
+                ),
+            }
+            for th in THRESHOLDS_MESH
+        },
+        "b_dallas_cell": {
+            "return_levels_mm": {
+                str(k): round(v, 1) for k, v in annual_levels(sim, dallas_i, RETURN_PERIODS).items()
+            },
+            "mrms_rate_ge_50.8": round(
+                float(va.loc[va["target"] == "dallas_cell", "mrms_rate_ge_50.8"].iloc[0]), 3
+            ),
+            "event_set_size_rate_ge_50.8": round(
+                float(va.loc[va["target"] == "dallas_cell", "size_ge_50.8"].iloc[0]), 3
+            ),
+        },
+        "c_units": {
+            "units": int(len(vu)),
+            **{
+                f"{T:g}": {
+                    "event_set_rate_median": round(float(vu[f"size_ge_{T:g}"].median()), 3),
+                    "event_set_rate_range": [
+                        round(float(vu[f"size_ge_{T:g}"].min()), 3),
+                        round(float(vu[f"size_ge_{T:g}"].max()), 3),
+                    ],
+                    "mrms_raw_rate_median": round(float(vu[f"mrms_rate_ge_{T:g}"].median()), 3),
+                    "reports_1996_2025_median": round(
+                        float(vu[f"reports_1996_2025_ge_{T:g}"].median()), 3
+                    ),
+                    "reports_1996_2025_mean": round(
+                        float(vu[f"reports_1996_2025_ge_{T:g}"].mean()), 3
+                    ),
+                    "reports_2019_2025_mean": round(
+                        float(vu[f"reports_2019_2025_ge_{T:g}"].mean()), 3
+                    ),
+                }
+                for T in THRESHOLDS_SIZE
+            },
+        },
+    }
+
+    # sensitivity
+    if not a.quick:
+        sens = []
+        cases = [
+            ("D0 (focus box only)", {"domain": "D0"}),
+            ("D2 (focus box + 2 degrees)", {"domain": "D2"}),
+            ("MRMS swaths only (no MYRORSS)", {"use_myrorss": False}),
+            ("No environmental weight", {"use_weights": False}),
+            ("Conversion at the median (u = 0.5)", {"u_fixed": 0.5}),
+            ("Conversion at u = 0.9", {"u_fixed": 0.9}),
+            ("Another seed", {"seed": SEED + 1}),
+        ]
+        for name, kw in cases:
+            t = time.time()
+            lib2, sim2, _ = run_sim(
+                cat,
+                results["era_map"],
+                weights,
+                targets,
+                grid,
+                conv,
+                mrms_years,
+                years=a.years,
+                **kw,
+            )
+            _, _, _, pp2 = events.loss(
+                sim2,
+                targets,
+                plants,
+                plants.attrs["impacts"],
+                label="sens",
+                description=name,
+                provenance={"case": name},
+            )
+            eal = np.array([pp2[x]["eal_usd"] for x in plants["asset_id"]])
+            base = pp["radar_eal_usd"].to_numpy()
+            sens.append({
+                "case": name, "rho_per_1000km2_year": round(lib2.rho * 1000, 4), "library_swaths": int(len(lib2.anchor)),
+                "radar_eal_usd": float(eal.sum()), "ratio_to_main": round(float(eal.sum() / base.sum()), 3) if base.sum() else None,
+                "plant_ratio_p10_p50_p90": [round(float(x), 3) for x in np.nanquantile(np.where(base > 0, eal / np.where(base > 0, base, 1), np.nan), [0.1, 0.5, 0.9])],
+                "seconds": round(time.time() - t, 1),
+            })  # fmt: skip
+        results["sensitivity"] = sens
+    results["timings_s"] = {k: round(v, 1) for k, v in timings.items()}
+    write_json_atomic(root / SUMMARY, results, default=_plain)
+    cards.write_all(root, results)
+    print(json.dumps({k: results[k] for k in ("event_set", "timings_s")}, default=str))
+    return 0
+
+
+def _plain(o: object) -> object:
+    return o.item() if hasattr(o, "item") else str(o)
+
+
+def annual_levels(sim: events.Simulation, target: int, rps: tuple[int, ...]) -> dict[int, float]:
+    m = sim.hits[sim.hits["target"] == target].groupby("year")["size_mm"].max()
+    annual = np.zeros(sim.years)
+    annual[m.index.to_numpy()] = m.to_numpy()
+    srt = np.sort(annual)[::-1]
+    return {rp: float(srt[int(round(sim.years / rp)) - 1]) for rp in rps}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
