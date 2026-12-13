@@ -150,7 +150,7 @@ const EMPTY_HINT = {
   tracks: "Pick a storm in the list or on the map. Its track is emphasised, its wind extent is shaded, and the time bar under the map plays it with the storm reports of those days near its track.",
   "points-binary": "Click a report on the map, or switch on the date window and click a mark on the timeline. The report is ringed on the map.",
   "h3-cells": "Click a cell for its curve: the values at every return period, as crc-sdk evaluated them. The cell is outlined on the map.",
-  "h3-compare": "Click a cell to see its values from every source side by side. The cell is outlined on the map.",
+  "h3-compare": "Click a cell to see hail days per year from all four sources side by side. The cell is outlined on the map.",
   points: "Pick a station in the list or on the map for its published levels or fitted curve. The station is ringed on the map.",
 };
 
@@ -200,7 +200,7 @@ function buildSourcePanel() {
   const s = sourceById(state.source); const kind = kindOf(state.source);
   $("src-title").textContent = s.title; $("src-sub").textContent = s.provider;
   $("source-blurb").innerHTML = `<b>${esc(s.title)}</b> · ${esc(s.provider)}. ${esc(s.returns)} <span>Coverage: ${esc(s.coverage)}. Licence: ${esc(s.licence)}.</span>`;
-  $("src-empty-text").textContent = kind === "h3-cells" && provenanceId(layerById(state.hazard)) !== "crc-sdk" && state.tags ? "Click a cell for its values at every return period. This layer is not crc-sdk's output; its tag says where it comes from. The cell is outlined on the map." : EMPTY_HINT[kind];
+  $("src-empty-text").textContent = kind === "h3-cells" && provenanceId(layerById(state.hazard)) !== "crc-sdk" && state.tags ? "Click a cell for its values at every return period. This layer is not crc-sdk's output; its tag says where it comes from. The cell is outlined on the map." : (kind === "h3-compare" && compareLayerOf(state.source).empty) || EMPTY_HINT[kind]; // a layer may name its own
   const show = { tracks: "ctl-ibtracs", "points-binary": "ctl-storm_events", "h3-compare": "ctl-compare", "h3-cells": "ctl-cells", points: "ctl-stations" }[kind];
   for (const el of document.querySelectorAll("#source-panel .ctl")) el.classList.toggle("hidden", el.id !== show);
   if (kind === "tracks") buildTracksControls();

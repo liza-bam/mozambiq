@@ -185,6 +185,7 @@ const stationClick = async (id) => {
 };
 const perSource = {
   wind_reports: async () => {
+    check("wind_reports: empty state names its own records", /measured and estimated gust reports/.test(await text("src-empty-text")), await text("src-empty-text"));
     const lg = await legendText(); check("wind_reports: legend opens on measured gusts per year", /Measured gusts/.test(lg) && /2006–2025/.test(lg), lg);
     const cell = await J("(() => { const c = S.cmp; const v = c.data.sources.MG.values; let best = 0; v.forEach((x, i) => { if (x > v[best]) best = i; }); const [lat, lon] = h3.cellToLatLng(c.data.cells[best]); return { cell: c.data.cells[best], lat, lon }; })()");
     const hover = await clickMap(cell.lon, cell.lat);

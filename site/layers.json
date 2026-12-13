@@ -3296,7 +3296,8 @@
       "defaults": {
         "a": "MG",
         "b": "EG"
-      }
+      },
+      "empty": "Click a cell to see its measured and estimated gust reports per year and its largest measured gust. The cell is outlined on the map."
     },
     {
       "id": "wind_stations",
