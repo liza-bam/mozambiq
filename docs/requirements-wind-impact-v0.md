@@ -223,7 +223,7 @@ until v0.1; these proposals change ranges and tags, not the code's defaults.
 | `theta` flat 2P 36 (28–45) | Extend the low end to about 21 m/s: two field failures of two-in-portrait trackers at 21 m/s (Oakey 2, Australia) and 22 m/s (Lamar County, Texas); v0 gives about zero damage there | IEA PVPS T13-33 [S]; single events, no denominators |
 | `beta` 0.15 | Keep the value, change the reason: onset happens on all rows at once (Zaracho), so the spread is not a row-position spread | Zaracho [S] |
 | `p_stow` 0.8 | No published fleet rate; keep [P]. Only cases: Sandia passive design stowed only the exterior row at 58 mph | Sandia [S]; "a quarter of rows" not confirmed |
-| `c` 0.55 | No change; cross-check: a derecho with 20% of modules shattered had loss / insured value 0.20, where v0 at 100 mph gives 0.13 (1P) and 0.21 (2P) | Descartes, vendor, undated [S]; v0 figures [I] |
+| `c` 0.55 | No change (run 4: modules 0.40 and structure 0.15 agree with the S&L cost lines; sensitivity 0.45–0.65); cross-check: a derecho with 20% of modules shattered had loss / insured value 0.20, where v0 at 100 mph gives 0.13 (1P) and 0.21 (2P) | Descartes, vendor, undated [S]; v0 figures [I] |
 | Fixed tilt `theta` 60 (50–70) | No change; cross-check: fixed-tilt plants were damaged at 22–28 m/s, below the range | IEA PVPS T13-33 [S] |
 | Tornado `r(EF)` | No published ratios. An EF2 at Lake Placid stripped one quadrant (no cost released); 2 of 74 plants in one SynMax sample were damaged, both by tornadoes | [S]; ratios stay [P] |
 
