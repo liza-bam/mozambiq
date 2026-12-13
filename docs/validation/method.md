@@ -47,6 +47,7 @@ Each step of the statement then carries one outcome:
 | `differs` | It does not; a finding is opened |
 | `not checked` | No check bears on this step yet; the record says why |
 | `not applicable` | The step does not arise for this source |
+| `reported` | Validation tier only: a screen or a comparison ran; it gives counts, and for a screen a list for a look, and has no pass mark (plan-validation-tier.md §3). Added by stage B1, accepted by Yuri on 2026-12-13 |
 
 A check that cannot fail proves nothing. Every comparison therefore has a test in which the reference rule
 is deliberately wrong and the outcome must be `differs`.

@@ -1,6 +1,6 @@
 """W4: the citywide table ``flood_nyc_buildings`` and its release files (WR-9 to WR-12).
 
-    python -m flood_lab.citywide.table [--tag flood-nyc-v0.1] [--out data/release/<tag>]
+    python -m flood_lab.citywide.table [--tag flood-nyc-v0.2] [--out data/release/<tag>]
 
 Joins W1 to W3 and W6 into one row per building of the "my building" page's records and writes,
 into ``data/release/<tag>/`` (git-ignored; release assets, never committed):
@@ -40,7 +40,7 @@ from ..risk import benefit_cost as bc
 from ..sources import citywide
 from . import engine, measures, tiers, value
 
-TAG = "flood-nyc-v0.1"
+TAG = "flood-nyc-v0.2"
 RELEASE = paths.ROOT / "data" / "release"
 NAME = "flood_nyc_buildings"
 LABEL = (

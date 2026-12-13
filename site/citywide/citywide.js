@@ -8,8 +8,9 @@
   const LIB_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css";
   const STYLE = "https://tiles.openfreemap.org/styles/positron";
   const TILES = "../flood/data/mine/map/";
-  const RELEASE = "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.1";
-  const CARD = "https://github.com/shlyakh/crc-lab/releases/download/flood-nyc-v0.1/DATA_CARD.md";
+  // the published release (download links)
+  const RELEASE = "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.2";
+  const CARD = "https://github.com/shlyakh/crc-lab/releases/download/flood-nyc-v0.2/DATA_CARD.md";
   const COLAB = "https://colab.research.google.com/github/shlyakh/crc-lab/blob/main/docs/flood/notebooks/flood_nyc_start.ipynb";
   const HOW = "https://github.com/shlyakh/crc-lab/blob/main/src/flood_lab/page_citywide.py";
   const B_ZOOM = 14, T_ZOOM = 15, MODERATE = 1; // scenario 1 of the tiles: Moderate Flood, current sea levels
@@ -283,7 +284,7 @@
     await cssReady;
     const maplibregl = lib.default || lib;
     map = new maplibregl.Map({ container: "map", style: STYLE, bounds: [[-74.26, 40.49], [-73.70, 40.92]], fitBoundsOptions: { padding: 10 },
-      attributionControl: { compact: true, customAttribution: "Flood figures: crc-lab flood-nyc-v0.1 · NYC Stormwater Flood Maps · FEMA preliminary flood zones · NTAs: NYC DCP" } });
+      attributionControl: { compact: true, customAttribution: `Flood figures: crc-lab ${M.release} · NYC Stormwater Flood Maps · FEMA preliminary flood zones · NTAs: NYC DCP` } });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const ok = await new Promise((res) => { map.on("load", () => res(true)); map.on("error", () => {}); setTimeout(() => res(map.loaded()), 15000); });
     if (!ok) return false;

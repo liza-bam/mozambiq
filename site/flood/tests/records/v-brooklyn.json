@@ -212,13 +212,13 @@
   {
    "figures": [],
    "name": "f7_fill_zero_at_high_end",
-   "note": "screen: 2413 of 5840 listed for a look.",
+   "note": "screen: 4 of 5840 listed for a look.",
    "passed": null,
    "proposed": true,
-   "rule": "The citywide fill question (B2a \u00a72.1) asked of FM8: buildings with a baseline loss whose avoided loss at the highest H (0.9 m, 'zero' reading) is 0. FM8 leaves the curve below the first floor unchanged (algorithms.md \u00a720), so a building whose every loss is below the floor gains nothing",
+   "rule": "The citywide fill question (B2a \u00a72.1) asked of FM8: buildings with a baseline loss whose avoided loss at the highest H (0.9 m, 'zero' reading) is 0. Since CH-41 (2026-12-13) FM8 seals below the first floor too (algorithms.md \u00a720), so only a building overtopped in every storm with a loss should gain nothing",
    "threshold": "screen, no pass mark; |avoided| <= 1e-12 x max(baseline, $1) [P]",
    "unit": "items",
-   "value": 2413
+   "value": 4
   },
   {
    "figures": [],
@@ -256,7 +256,7 @@
   {
    "figures": [],
    "name": "f8_day_scores",
-   "note": "invariant: 0 of 269 flagged; exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 relative (day_indices.csv prints 6 significant digits) [P]. not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative",
+   "note": "invariant: 0 of 269 flagged; exact counts; 1e-9 on rates; an index meets its attachment within 1e-9 relative (day_indices.csv prints round-trip digits since 2026-12-13) [P]. not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative",
    "passed": true,
    "proposed": true,
    "rule": "Scores against the fused label recomputed from f8/day_indices.csv and f8/fused.csv: a flood day is fused P >= 0.5, an index pays when it meets the solver set's attachment (algorithms.md \u00a734); days, flood days, days paid, the hit/miss table, precision, recall and PR-AUC; and the two-of-N vote from day_by_source.csv",
@@ -310,17 +310,6 @@
   },
   {
    "figures": [],
-   "name": "robust_z_wet",
-   "note": "screen: 4179 of 10639 listed for a look.",
-   "passed": null,
-   "proposed": true,
-   "rule": "Within the study area (one area), buildings in the sums that are wet (runs_read > 0: 0.05 m or more at the walls in some run) whose EAL has a robust z-score (x - median) / (1.4826 MAD) above 4 in size",
-   "threshold": "screen, no pass mark; |z| > 4 [P]",
-   "unit": "items",
-   "value": 4179
-  },
-  {
-   "figures": [],
    "name": "lone_wet",
    "note": "screen: 61 of 10639 listed for a look.",
    "passed": null,
@@ -331,7 +320,7 @@
    "value": 61
   }
  ],
- "created_at": "2026-12-12T17:09:12Z",
+ "created_at": "2026-12-13T05:22:43Z",
  "figures": [],
  "id": "v-brooklyn",
  "inputs": [
@@ -372,9 +361,9 @@
    "url": ""
   },
   {
-   "bytes": 2082341,
+   "bytes": 2141988,
    "path": "site/flood/data/f7/buildings_fm8.csv",
-   "sha256": "eef60459f273b0ea59199a484c34d88bb0c62ff65401761eae92fc17b7e84d91",
+   "sha256": "14da2fddcb36ba948d6276cc92aa8e0716ad389e77b705d1142e76bbe4504370",
    "url": ""
   },
   {
@@ -384,21 +373,21 @@
    "url": ""
   },
   {
-   "bytes": 66443,
+   "bytes": 66471,
    "path": "site/flood/data/f7/annual_avoided.csv",
-   "sha256": "666b217b163870761f9fc2062be6237f43fe1d3e4a6ce905a5e851bbc561b28e",
+   "sha256": "154b6313d7a71c34e8929d629c8d2d3e3ba225caf3922f8133aec6b720c2a69e",
    "url": ""
   },
   {
-   "bytes": 113874,
+   "bytes": 110334,
    "path": "site/flood/data/f7/metrics.json",
-   "sha256": "34af3b2089ca9be2272ff4f71871e80eb60671447c7996fe18072023542d89bf",
+   "sha256": "01d68622954bf8fc97b09b97729e31dff0bc1f459ca06efe35ec64351f47cd59",
    "url": ""
   },
   {
    "bytes": 214857,
    "path": "site/flood/data/f8/results.json",
-   "sha256": "6800b42aef7aebe02cf1358ed9f21bede12c9603afeb1de2b591fd6dd3db339f",
+   "sha256": "80af1b992804f13e16e71e67faf517db1f312c063df9785cdd0b4b06b5479b76",
    "url": ""
   },
   {
@@ -426,9 +415,9 @@
    "url": ""
   },
   {
-   "bytes": 13240,
+   "bytes": 23526,
    "path": "site/flood/data/f8/day_indices.csv",
-   "sha256": "80cd22a96f216d47d20d6e8ded92b3e218834faec99a36a2a59dc57eb1eb7137",
+   "sha256": "93b27bdf7e81ba55e281b9463b56d4ec8889f84b819e9c147ad7c4cf84f04bf7",
    "url": ""
   },
   {
@@ -457,15 +446,15 @@
   },
   {
    "bytes": 4835579,
-   "path": "data/cache/flood/f6/event_losses_buildings_main.parquet",
+   "path": "site/flood/data/f6/event_losses_buildings_main.parquet",
    "sha256": "7c0b6a09d84abac7b7d618d82d76f23824e026718b1767176d12ed8294c84fd1",
    "url": ""
   }
  ],
  "notes": [
   "Reads F6 to F9's published files as a user would; imports no code that built them.",
-  "F6's building event-loss table is read from the cache (not committed) when present.",
-  "Every flagged item in /Users/yuri/work/crc/wt-b3/data/cache/flood/validation/b3/v_brooklyn_flagged.csv (git-ignored).",
+  "Check version 2 (2026-12-13, V12 decision 6): robust z screen dropped for Brooklyn; F6's building event-loss table read from its committed copy; F8 day indices compared with round-trip digits; FM8 screen under CH-41.",
+  "Every flagged item in v_brooklyn_flagged.csv, in the --out folder (default data/cache/flood/validation/b3/, git-ignored).",
   "An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri's."
  ],
  "numbers": {
@@ -569,7 +558,7 @@
     "most_negative_usd": -1.86264514923e-09,
     "n_examined": 199137,
     "n_flagged": 0,
-    "negative_within_rounding": 3353,
+    "negative_within_rounding": 27,
     "stage": "F7"
    },
    "f7_break_even": {
@@ -601,17 +590,17 @@
    },
    "f7_fill_zero_at_high_end": {
     "avoided_zero_at_top_height_hold_reading": 2419,
-    "avoided_zero_at_top_height_zero_reading": 2413,
-    "baseline_eal_of_flagged_usd": 9328928.570972923,
+    "avoided_zero_at_top_height_zero_reading": 4,
+    "baseline_eal_of_flagged_usd": 72187.35680513999,
     "buildings_with_baseline_loss": 5840,
-    "flagged_non_residential": 220,
+    "flagged_non_residential": 1,
     "flagged_with_a_loss_at_or_above_the_floor": 4,
-    "flagged_with_basement_Y": 1278,
+    "flagged_with_basement_Y": 2,
     "flagged_with_every_loss_above_the_floor_lies_above_h": 4,
-    "flagged_with_every_loss_below_the_floor": 2409,
+    "flagged_with_every_loss_below_the_floor": 0,
     "kind": "screen",
     "n_examined": 5840,
-    "n_flagged": 2413,
+    "n_flagged": 4,
     "stage": "F7",
     "top_height_m": 0.9
    },
@@ -632,9 +621,6 @@
     "kind": "invariant",
     "n_examined": 269,
     "n_flagged": 0,
-    "paid_only_within_print_rounding": [
-     "scores_10y|c_sensors|2025-08-13"
-    ],
     "stage": "F8"
    },
    "f8_payouts": {
@@ -674,17 +660,6 @@
     "stage": "F6",
     "wet_without_any_building_within_r": 288
    },
-   "robust_z_wet": {
-    "eal_at_z_4_usd": 458.40949351385876,
-    "kind": "screen",
-    "mad_scaled_usd": 98.06618883233969,
-    "median_usd": 66.1447381845,
-    "n_examined": 10639,
-    "n_flagged": 4179,
-    "stage": "F6",
-    "wet_buildings": 10639,
-    "wet_with_eal_0": 4799
-   },
    "top_losses": {
     "cut_usd": 580842.473801,
     "kind": "screen",
@@ -694,7 +669,8 @@
     "stage": "F6"
    }
   },
-  "checker_commit": "03f73181bdd0976d9f27d393eed0d66b1b14a821-dirty",
+  "check_version": 2,
+  "checker_commit": "5e053b10d7e31c11fe8404307c56690be7f9813a",
   "event_table_read": true
  },
  "parameters": [
@@ -777,18 +753,6 @@
    "value": 0.001
   },
   {
-   "name": "robust_z_limit",
-   "source": "plan-validation-tier.md \u00a75.3",
-   "tag": "P",
-   "value": 4.0
-  },
-  {
-   "name": "mad_scale",
-   "source": "normal-consistency constant of the MAD",
-   "tag": "S",
-   "value": 1.4826
-  },
-  {
    "name": "lone_wet_radius_m",
    "source": "plan-validation-tier.md \u00a75.3",
    "tag": "P",
@@ -807,263 +771,55 @@
   "examples": {
    "f7_fill_zero_at_high_end": [
     {
-     "item": "B-3059901",
+     "item": "B-3000203",
      "reason": "FM8 avoids nothing at the top H",
      "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.282,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 1.210719347e-11,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 395641.862324,
-      "occupancy": "RES3A"
+      "_basement": "N",
+      "_ffh_m": 0.608,
+      "_loss_rows_at_or_above_floor": 32.0,
+      "avoided_FM8_H0.9_zero": 0.0,
+      "curve_id": "hazus_struct_643",
+      "eal_baseline": 62701.3222448,
+      "occupancy": "EDU1"
      }
     },
     {
-     "item": "B-3425049",
+     "item": "B-3393659",
      "reason": "FM8 avoids nothing at the top H",
      "values": {
       "_basement": "Y",
-      "_ffh_m": 0.6096,
-      "_loss_rows_at_or_above_floor": 0.0,
+      "_ffh_m": 0.346,
+      "_loss_rows_at_or_above_floor": 3.0,
       "avoided_FM8_H0.9_zero": 0.0,
       "curve_id": "hazus_struct_205",
-      "eal_baseline": 287948.861948,
-      "occupancy": "RES3A"
-     }
-    },
-    {
-     "item": "B-3425618",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "N",
-      "_ffh_m": 0.311,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": -6.053596735e-12,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 280522.04423,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3391206",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "N",
-      "_ffh_m": 0.214,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 9.31322574615e-12,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 268560.69316,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3426036",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.6096,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 0.0,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 236759.207533,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3378426",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "N",
-      "_ffh_m": 0.076,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": -1.86264514923e-12,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 233747.764614,
-      "occupancy": "RES3A"
-     }
-    },
-    {
-     "item": "B-3329928",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "N",
-      "_ffh_m": 0.184,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": -2.79396772385e-12,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 199166.178064,
-      "occupancy": "RES3E"
-     }
-    },
-    {
-     "item": "B-3329438",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "N",
-      "_ffh_m": 0.261,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 0.0,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 186343.156582,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3059538",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.881,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 1.86264514923e-12,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 180746.557313,
-      "occupancy": "RES3B"
-     }
-    },
-    {
-     "item": "B-3055137",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 2.141,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 3.72529029846e-12,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 160819.089176,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3425050",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.6096,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 4.65661287308e-13,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 138001.392357,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3251736",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.196,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 1.86264514923e-12,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 134320.484595,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3070393",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "N",
-      "_ffh_m": 0.161,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": -4.19095158577e-12,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 100543.946306,
+      "eal_baseline": 3902.57644927,
       "occupancy": "RES3D"
      }
     },
     {
-     "item": "B-3324252",
+     "item": "B-3060024",
      "reason": "FM8 avoids nothing at the top H",
      "values": {
       "_basement": "Y",
-      "_ffh_m": 1.152,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 9.31322574615e-13,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 97661.0801223,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3424477",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.6096,
-      "_loss_rows_at_or_above_floor": 0.0,
+      "_ffh_m": -2.936,
+      "_loss_rows_at_or_above_floor": 17.0,
       "avoided_FM8_H0.9_zero": 0.0,
       "curve_id": "hazus_struct_205",
-      "eal_baseline": 91922.8349513,
-      "occupancy": "RES3E"
+      "eal_baseline": 3714.04122202,
+      "occupancy": "RES3A"
      }
     },
     {
-     "item": "B-3421592",
+     "item": "B-3061080",
      "reason": "FM8 avoids nothing at the top H",
      "values": {
       "_basement": "N",
-      "_ffh_m": 0.202,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": -1.86264514923e-12,
-      "curve_id": "hazus_struct_204",
-      "eal_baseline": 91182.0316926,
-      "occupancy": "RES3E"
-     }
-    },
-    {
-     "item": "B-3426082",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.6096,
-      "_loss_rows_at_or_above_floor": 0.0,
+      "_ffh_m": 1.259,
+      "_loss_rows_at_or_above_floor": 1.0,
       "avoided_FM8_H0.9_zero": 0.0,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 85631.6009969,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3413974",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.631,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 0.0,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 85348.6558021,
-      "occupancy": "RES3E"
-     }
-    },
-    {
-     "item": "B-3421412",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.14,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 3.25962901115e-12,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 76846.2897609,
-      "occupancy": "RES3F"
-     }
-    },
-    {
-     "item": "B-3058256",
-     "reason": "FM8 avoids nothing at the top H",
-     "values": {
-      "_basement": "Y",
-      "_ffh_m": 0.941,
-      "_loss_rows_at_or_above_floor": 0.0,
-      "avoided_FM8_H0.9_zero": 1.39698386192e-12,
-      "curve_id": "hazus_struct_205",
-      "eal_baseline": 72158.2608034,
-      "occupancy": "RES3F"
+      "curve_id": "hazus_struct_215",
+      "eal_baseline": 1869.41688905,
+      "occupancy": "RES6"
      }
     }
    ],
@@ -1306,348 +1062,6 @@
       "runs_read": 33,
       "x": 588823.37,
       "y": 4505020.887
-     }
-    }
-   ],
-   "robust_z_wet": [
-    {
-     "item": "B-3424451",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 59234.44971929196,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.931611061096,
-      "eal_event_table": 5808962.87629,
-      "ffh_m": 0.002,
-      "loss_100y_point": 109017058.859,
-      "occupancy": "RES3F",
-      "runs_read": 42,
-      "value_mid_usd_2026": 388653931.772,
-      "value_substitute": true
-     }
-    },
-    {
-     "item": "B-3398150",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 15938.404558211732,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.248488426208,
-      "eal_event_table": 1563084.73583,
-      "ffh_m": 0.031,
-      "loss_100y_point": 21367048.4206,
-      "occupancy": "RES3F",
-      "runs_read": 42,
-      "value_mid_usd_2026": 135978538.396,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3396741",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 15690.77122638604,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 2.46499061584,
-      "eal_event_table": 1538800.27875,
-      "ffh_m": 0.011,
-      "loss_100y_point": 29279337.5518,
-      "occupancy": "RES3F",
-      "runs_read": 45,
-      "value_mid_usd_2026": 67929871.7808,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3048341",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 14714.216687453874,
-      "basement": "N",
-      "curve_id": "hazus_struct_475",
-      "depth_100y_point": 1.79323816299,
-      "eal_event_table": 1443033.29693,
-      "ffh_m": 0.59,
-      "loss_100y_point": 40986839.2425,
-      "occupancy": "COM7",
-      "runs_read": 42,
-      "value_mid_usd_2026": 293862355.439,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3424124",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 13540.021933675222,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.423753738403,
-      "eal_event_table": 1327884.49248,
-      "ffh_m": 0.084,
-      "loss_100y_point": 29390402.7485,
-      "occupancy": "RES3F",
-      "runs_read": 34,
-      "value_mid_usd_2026": 172558904.701,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3391840",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 11534.3755969315,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.867902755737,
-      "eal_event_table": 1131198.40009,
-      "ffh_m": 0.004,
-      "loss_100y_point": 28540727.4108,
-      "occupancy": "RES3F",
-      "runs_read": 36,
-      "value_mid_usd_2026": 103773218.524,
-      "value_substitute": true
-     }
-    },
-    {
-     "item": "B-3062572",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 11024.432653339627,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.0530605316162,
-      "eal_event_table": 1081190.23909,
-      "ffh_m": 0.038,
-      "loss_100y_point": 20797009.5453,
-      "occupancy": "RES3E",
-      "runs_read": 36,
-      "value_mid_usd_2026": 138191516.456,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3413889",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 9202.663560533967,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.807464599609,
-      "eal_event_table": 902536.287226,
-      "ffh_m": 0.11,
-      "loss_100y_point": 30927962.7003,
-      "occupancy": "RES3F",
-      "runs_read": 27,
-      "value_mid_usd_2026": 119575453.424,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3000519",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 8871.133659218189,
-      "basement": "N",
-      "curve_id": "hazus_struct_431",
-      "depth_100y_point": 0.805852890015,
-      "eal_event_table": 870024.41332,
-      "ffh_m": 0.008,
-      "loss_100y_point": 23911325.1357,
-      "occupancy": "COM4",
-      "runs_read": 41,
-      "value_mid_usd_2026": 121341772.149,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3000037",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 8029.634555515016,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 1.13064312935,
-      "eal_event_table": 787501.803314,
-      "ffh_m": 0.02,
-      "loss_100y_point": 16293904.7256,
-      "occupancy": "RES3F",
-      "runs_read": 37,
-      "value_mid_usd_2026": 56884493.9232,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3058223",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 7378.186683739127,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.552875518799,
-      "eal_event_table": 723616.793306,
-      "ffh_m": 0.543,
-      "loss_100y_point": 31631122.81,
-      "occupancy": "RES3F",
-      "runs_read": 38,
-      "value_mid_usd_2026": 210419645.687,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3424177",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 7334.611343778625,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 1.64100146294,
-      "eal_event_table": 719343.525789,
-      "ffh_m": 0.081,
-      "loss_100y_point": 15495078.3211,
-      "occupancy": "RES3F",
-      "runs_read": 40,
-      "value_mid_usd_2026": 48326922.7789,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3391186",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 7326.679977359056,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.358878612518,
-      "eal_event_table": 718565.726912,
-      "ffh_m": 0.052,
-      "loss_100y_point": 10663352.9686,
-      "occupancy": "RES3F",
-      "runs_read": 39,
-      "value_mid_usd_2026": 66391277.6443,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3255603",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 7243.892371817658,
-      "basement": "N",
-      "curve_id": "hazus_struct_467",
-      "depth_100y_point": 0.599427223206,
-      "eal_event_table": 710447.061954,
-      "ffh_m": 0.102,
-      "loss_100y_point": 39880382.8685,
-      "occupancy": "COM5",
-      "runs_read": 25,
-      "value_mid_usd_2026": 362548935.168,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3426897",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 6639.140482056827,
-      "basement": "N",
-      "curve_id": "hazus_struct_375",
-      "depth_100y_point": 0.434518098831,
-      "eal_event_table": 651141.348936,
-      "ffh_m": 0.0762,
-      "loss_100y_point": 16314193.488,
-      "occupancy": "COM3",
-      "runs_read": 35,
-      "value_mid_usd_2026": 171246106.503,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3338413",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 6428.332848170451,
-      "basement": "Y",
-      "curve_id": "hazus_struct_205",
-      "depth_100y_point": 1.06018614769,
-      "eal_event_table": 630468.247704,
-      "ffh_m": 0.311,
-      "loss_100y_point": 12051756.9541,
-      "occupancy": "RES3F",
-      "runs_read": 47,
-      "value_mid_usd_2026": 56385444.7054,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3398096",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 5922.289180175528,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.765652894974,
-      "eal_event_table": 580842.473801,
-      "ffh_m": 0.027,
-      "loss_100y_point": 13387172.6049,
-      "occupancy": "RES3F",
-      "runs_read": 37,
-      "value_mid_usd_2026": 50959527.2246,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3418255",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 5796.249929898026,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.291651725769,
-      "eal_event_table": 568482.284883,
-      "ffh_m": -0.133,
-      "loss_100y_point": 11145948.9272,
-      "occupancy": "RES3F",
-      "runs_read": 38,
-      "value_mid_usd_2026": 57044830.7491,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3000265",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 5750.932534382657,
-      "basement": "N",
-      "curve_id": "hazus_struct_431",
-      "depth_100y_point": 0.821782112122,
-      "eal_event_table": 564038.180617,
-      "ffh_m": 0.107,
-      "loss_100y_point": 18777004.9404,
-      "occupancy": "COM4",
-      "runs_read": 38,
-      "value_mid_usd_2026": 103909633.791,
-      "value_substitute": false
-     }
-    },
-    {
-     "item": "B-3400332",
-     "reason": "|z| above 4",
-     "values": {
-      "_robust_z": 5701.98294123382,
-      "basement": "N",
-      "curve_id": "hazus_struct_204",
-      "depth_100y_point": 0.624173164368,
-      "eal_event_table": 559237.880572,
-      "ffh_m": 0.147,
-      "loss_100y_point": 13244109.3027,
-      "occupancy": "RES3F",
-      "runs_read": 39,
-      "value_mid_usd_2026": 62798770.8838,
-      "value_substitute": false
      }
     }
    ],
@@ -2141,7 +1555,7 @@
     "id": "f7_fill_zero_at_high_end",
     "kind": "screen",
     "n_examined": 5840,
-    "n_flagged": 2413,
+    "n_flagged": 4,
     "note": "",
     "stage": "F7",
     "tag": "P",
@@ -2189,7 +1603,7 @@
     "note": "not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative",
     "stage": "F8",
     "tag": "P",
-    "threshold": "exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 relative (day_indices.csv prints 6 significant digits) [P]"
+    "threshold": "exact counts; 1e-9 on rates; an index meets its attachment within 1e-9 relative (day_indices.csv prints round-trip digits since 2026-12-13) [P]"
    },
    {
     "checked": false,
@@ -2234,17 +1648,6 @@
     "stage": "F6",
     "tag": "P",
     "threshold": "top 0.1% [P]"
-   },
-   {
-    "checked": true,
-    "id": "robust_z_wet",
-    "kind": "screen",
-    "n_examined": 10639,
-    "n_flagged": 4179,
-    "note": "",
-    "stage": "F6",
-    "tag": "P",
-    "threshold": "|z| > 4 [P]"
    },
    {
     "checked": true,

@@ -65,6 +65,17 @@ from lab_common.io import write_json_atomic, write_text_atomic
 
 OUT = paths.SITE / "data" / "f6"
 WORK = "f6"  # under the cache: the full event-loss tables (Parquet), not committed
+#: the buildings' main event-loss table, also committed beside the other F6 files (4.8 MB)
+EVENT_TABLE = "event_losses_buildings_main.parquet"
+
+
+def _copy_atomic(src: Path, dst: Path) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(dst.name + ".part")
+    tmp.write_bytes(src.read_bytes())
+    tmp.replace(dst)
+
+
 RETURN_PERIODS = (10, 100, 500)
 LEVELS = tuple(1 - 1 / t for t in RETURN_PERIODS)
 #: FR8: bootstrap resamples and seed [P]
@@ -531,6 +542,8 @@ def main(argv: list[str] | None = None) -> int:
     t0 = lap("tables_and_figures_s", t0)
     main_b_table, main_b_annual, main_left_out = b_cache[("main", "mid")]
     main_b_table.write(work / "event_losses_buildings_main.parquet", overwrite=True)
+    # committed copy (V12 decision 6, 2026-12-13): B3's checks run from the repository alone
+    _copy_atomic(work / "event_losses_buildings_main.parquet", args.out / EVENT_TABLE)
     for fam, (_, st, _) in main_tables.items():
         st.write(work / f"event_losses_substations_{fam}.parquet", overwrite=True)
 

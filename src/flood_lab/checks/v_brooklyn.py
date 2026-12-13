@@ -6,8 +6,8 @@
 Plan: ``docs/validation/plan-validation-tier.md`` §3, §5 and §7 (decision 2: Brooklyn's own outputs
 get their own checks). The checks read what F6 to F9 published, as a user would: the committed
 files under ``site/flood/data/f6`` to ``f9`` (and the asset coordinates in ``assets_oed.csv``),
-plus, where it exists, F6's full building event-loss table in the cache
-(``data/cache/flood/f6/event_losses_buildings_main.parquet``, not committed). They never import the
+plus F6's full building event-loss table, committed since check version 2
+(``site/flood/data/f6/event_losses_buildings_main.parquet``). They never import the
 code that built those outputs (``flood_lab.risk``, ``flood_lab.triggers``, ``flood_lab.emulator``):
 only ``flood_lab.records``, ``flood_lab.paths`` and ``lab_common``. Every rule recomputed here is
 written out from ``docs/algorithms.md`` §15–§34 and ``docs/flood/loss-rules.md``.
@@ -20,6 +20,16 @@ each flag. A rule the published outputs cannot answer is returned as "not checke
 Writes the record ``site/flood/tests/records/v-brooklyn.json``, a CSV of every flagged item and a
 short summary (``data/cache/flood/validation/b3/``, git-ignored). A check never says "valid": the
 judgement is Yuri's (plan §3).
+
+Versions of the checks (``CHECK_VERSION``, written into the record):
+
+1. 2026-12-12, stage B3 as first run (report B3).
+2. 2026-12-13, Yuri's decisions on B3 §6 (V12 decision 6): the robust z-score screen of the wet
+   buildings' EAL is dropped for Brooklyn (it said little on a distribution this skewed); F6's
+   building event-loss table is read from its committed copy in the repository; F8's day indices
+   are printed with round-trip digits, so an index meets its attachment within ``TRIGGER_RTOL``
+   only (the 1e-5 allowance for 6 printed digits is gone); the FM8 screen states the rule of
+   CH-41 (a sealed building takes no below-floor damage).
 """
 
 from __future__ import annotations
@@ -42,7 +52,10 @@ from lab_common.io import write_text_atomic
 RECORD_ID = "v-brooklyn"
 STAGE = "B3"
 SITE_DATA = paths.SITE / "data"
-EVENT_LOSSES = paths.CACHE / "f6" / "event_losses_buildings_main.parquet"
+#: committed since check version 2 (V12 decision 6); F6 (``risk.metrics``) writes it there
+EVENT_LOSSES = SITE_DATA / "f6" / "event_losses_buildings_main.parquet"
+#: the version of these checks (module text); version 2 since 2026-12-13
+CHECK_VERSION = 2
 OUT = paths.CACHE / "validation" / "b3"
 CSV_NAME = "v_brooklyn_flagged.csv"
 MD_NAME = "v_brooklyn_summary.md"
@@ -90,11 +103,8 @@ FFH_ROUND_M = 1e-3  # first-floor height is published to the millimetre
 AVOIDED_RTOL = 1e-12  # avoided loss below 0 beyond this share of the baseline (B3 brief)
 PROB_ATOL = 1e-9  # exceedance probabilities and shares of years
 TRIGGER_RTOL = 1e-9  # an index "meets" its attachment within this relative rounding
-DAY_RTOL = 1e-5  # f8/day_indices.csv prints indices to 6 significant digits
 #: screens [P] (plan §5.3, thresholds accepted as a start on 12 Dec 2026)
 TOP_SHARE = 0.001
-Z_LIMIT = 4.0
-MAD_SCALE = 1.4826
 LONE_RADIUS_M = 50.0
 
 
@@ -274,9 +284,8 @@ def joined_events(d: Data) -> pd.DataFrame:
 
 
 EVENTS_MISSING = (
-    "F6's building event-loss table (cache data/cache/flood/f6/event_losses_buildings_main"
-    ".parquet) is not committed and was not found; the published per-building columns do not "
-    "carry per-storm depths"
+    "F6's building event-loss table (site/flood/data/f6/event_losses_buildings_main.parquet) "
+    "was not found or not read; the published per-building columns do not carry per-storm depths"
 )
 
 
@@ -1482,9 +1491,9 @@ def f7_fill_zero_at_high_end(d: Data) -> Result:
         kind="screen",
         rule=(
             f"The citywide fill question (B2a §2.1) asked of FM8: buildings with a baseline loss "
-            f"whose avoided loss at the highest H ({top:g} m, 'zero' reading) is 0. FM8 leaves the "
-            "curve below the first floor unchanged (algorithms.md §20), so a building whose every "
-            "loss is below the floor gains nothing"
+            f"whose avoided loss at the highest H ({top:g} m, 'zero' reading) is 0. Since CH-41 "
+            "(2026-12-13) FM8 seals below the first floor too (algorithms.md §20), so only a "
+            "building overtopped in every storm with a loss should gain nothing"
         ),
         threshold="|avoided| <= 1e-12 x max(baseline, $1) [P]",
         tag="P",
@@ -1767,7 +1776,6 @@ def f8_day_scores(d: Data) -> Result:
     rows: list[dict[str, Any]] = []
     n = 0
     skipped: list[str] = []
-    rounding_days: set[str] = set()
     for skey, tkey in (("scores", "triggers"), ("scores_10y", "triggers_10y")):
         trig = r8.get(tkey, {}).get("solver", {})
         for name, s in r8.get(skey, {}).items():
@@ -1779,10 +1787,7 @@ def f8_day_scores(d: Data) -> Result:
             x = _num(days, col)
             ok = ~np.isnan(x)
             a = float(trig[base]["attachment"])
-            paid = x[ok] >= a - DAY_RTOL * abs(a)
-            strict = x[ok] >= a - TRIGGER_RTOL * abs(a)
-            for day in days["day"].to_numpy()[ok][paid & ~strict]:
-                rounding_days.add(f"{skey}|{name}|{day}")
+            paid = x[ok] >= a - TRIGGER_RTOL * abs(a)
             lab = flood[ok]
             table = {
                 "paid_flood": int((paid & lab).sum()),
@@ -1842,8 +1847,8 @@ def f8_day_scores(d: Data) -> Result:
             "attachment (algorithms.md §34); days, flood days, days paid, the hit/miss table, "
             "precision, recall and PR-AUC; and the two-of-N vote from day_by_source.csv"
         ),
-        threshold="exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 "
-        "relative (day_indices.csv prints 6 significant digits) [P]",
+        threshold="exact counts; 1e-9 on rates; an index meets its attachment within 1e-9 "
+        "relative (day_indices.csv prints round-trip digits since 2026-12-13) [P]",
         tag="P",
         n_examined=n,
         n_flagged=len(flagged),
@@ -1851,7 +1856,6 @@ def f8_day_scores(d: Data) -> Result:
         note=("not recomputed: " + ", ".join(skipped)) if skipped else "",
         numbers={
             "flood_days_p_ge_0_5": int(flood.sum()),
-            "paid_only_within_print_rounding": sorted(rounding_days),
         },
     )
 
@@ -2035,51 +2039,6 @@ def top_losses(d: Data) -> Result:
     )
 
 
-def robust_z_wet(d: Data) -> Result:
-    b = _drivers(d, in_sums(d.buildings))
-    wet = _num(b, "runs_read") > 0
-    w = b[wet].reset_index(drop=True)
-    x = _num(w, "eal_event_table")
-    med = float(np.median(x)) if len(x) else float("nan")
-    mad = float(np.median(np.abs(x - med))) * MAD_SCALE if len(x) else float("nan")
-    numbers = {"wet_buildings": len(w), "median_usd": med, "mad_scaled_usd": mad}
-    if not mad > 0:
-        return Result(
-            id="robust_z_wet",
-            stage="F6",
-            kind="screen",
-            rule="Robust z of EAL within the study area, wet buildings only",
-            threshold="|z| > 4 [P]",
-            tag="P",
-            n_examined=len(w),
-            checked=False,
-            note="the MAD of the wet buildings' EAL is 0: the z-score cannot screen",
-            numbers=numbers,
-        )
-    z = (x - med) / mad
-    hit = np.abs(z) > Z_LIMIT
-    numbers["eal_at_z_4_usd"] = med + Z_LIMIT * mad
-    numbers["wet_with_eal_0"] = int((x == 0).sum())
-    return Result(
-        id="robust_z_wet",
-        stage="F6",
-        kind="screen",
-        rule=(
-            "Within the study area (one area), buildings in the sums that are wet (runs_read > 0: "
-            "0.05 m or more at the walls in some run) whose EAL has a robust z-score "
-            "(x - median) / (1.4826 MAD) above 4 in size"
-        ),
-        threshold="|z| > 4 [P]",
-        tag="P",
-        n_examined=len(w),
-        n_flagged=int(hit.sum()),
-        flagged=flag_rows(
-            w.assign(_robust_z=z), hit, "LocNumber", [*DRIVERS, "_robust_z"], "|z| above 4", z
-        ),
-        numbers=numbers,
-    )
-
-
 def lone_wet(d: Data, radius_m: float = LONE_RADIUS_M) -> Result:
     from scipy.spatial import cKDTree
 
@@ -2163,7 +2122,6 @@ def run_checks(d: Data, *, spatial: bool = True) -> list[Result]:
         f9_scores_from_counts(d),
         f9_extended_year_table(d),
         top_losses(d),
-        robust_z_wet(d),
     ]
     if spatial:
         out.append(lone_wet(d))
@@ -2311,12 +2269,11 @@ def build_record(
         Parameter("prob_atol", PROB_ATOL, "P", "brief of stage B3"),
         Parameter("trigger_rtol", TRIGGER_RTOL, "P", "brief of stage B3"),
         Parameter("top_share", TOP_SHARE, "P", "plan-validation-tier.md §5.3"),
-        Parameter("robust_z_limit", Z_LIMIT, "P", "plan-validation-tier.md §5.3"),
-        Parameter("mad_scale", MAD_SCALE, "S", "normal-consistency constant of the MAD"),
         Parameter("lone_wet_radius_m", LONE_RADIUS_M, "P", "plan-validation-tier.md §5.3"),
     ]
     numbers: dict[str, Any] = {
         "checker_commit": _commit(),
+        "check_version": CHECK_VERSION,
         "event_table_read": event_losses is not None and Path(event_losses).is_file(),
         "by_check": {
             r.id: {
@@ -2345,8 +2302,11 @@ def build_record(
         checks=[_check(r) for r in results],
         notes=[
             "Reads F6 to F9's published files as a user would; imports no code that built them.",
-            "F6's building event-loss table is read from the cache (not committed) when present.",
-            f"Every flagged item in {csv_path} (git-ignored).",
+            f"Check version {CHECK_VERSION} (2026-12-13, V12 decision 6): robust z screen dropped "
+            "for Brooklyn; F6's building event-loss table read from its committed copy; F8 day "
+            "indices compared with round-trip digits; FM8 screen under CH-41.",
+            f"Every flagged item in {csv_path.name}, in the --out folder (default "
+            "data/cache/flood/validation/b3/, git-ignored).",
             "An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri's.",
         ],
     )

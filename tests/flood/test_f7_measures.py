@@ -93,15 +93,21 @@ def test_floodproofing(cid, reading):
     base = np.array(pts)
     r0 = float(np.interp(0.0, *base.T))
     held = 0.0 if reading == "zero" else r0
-    # below the first floor unchanged (to the 1 mm step)
     x = np.linspace(pts[0][0], -measures.STEP_M, 50)
-    assert np.allclose(_crc(mod, x), _crc(pts, x), atol=1e-12)
+    if reading == "zero":
+        # sealed below the first floor too (V12 decision 6, 2026-12-13)
+        assert np.all(_crc(mod, x) == 0.0)
+    else:
+        # "hold": below the first floor unchanged (to the 1 mm step)
+        assert np.allclose(_crc(mod, x), _crc(pts, x), atol=1e-12)
     # sealed: 0 (or the floor value) up to H, read on both sides of H
     assert np.allclose(_crc(mod, [0.0, 0.4, H - 0.0005, H]), held)
     above = [H + measures.STEP_M, H + 0.002, 3.0, pts[-1][0]]
     assert np.allclose(_crc(mod, above), _crc(pts, above), rtol=1e-12, atol=1e-15)
     xs = np.linspace(pts[0][0], pts[-1][0], 2001)
     assert np.all(_crc(mod, xs) <= _crc(pts, xs) + 1e-12)
+    if np.all(np.diff(np.array(pts)[:, 1]) >= 0):
+        assert np.all(np.diff(_crc(mod, xs)) >= -1e-12)  # monotone where the baseline is
 
 
 @pytest.mark.parametrize("cid", sorted(BLD))

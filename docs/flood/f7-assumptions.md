@@ -27,7 +27,11 @@ version number found: 6.0 (2019)".
   apart at H, tested on both sides (as FM2).
 - H main case 0.9 m (3 ft) [P], sweep 0.3-0.9 m: assumption pending FEMA's Dry Floodproofing
   Technical Review and P-1037 on the height limit for buildings.
-- Applies to the curve above grade only; basement damage (curve depth below 0) unchanged [P].
+- Below the first floor (curve depth below 0, basement or crawl space) the sealed building takes no
+  damage either, in the main reading "zero" [P] (Yuri, 2026-12-13, CH-41; V12 decision 6, B3 §3.1).
+  Until then the rule was "applies to the curve above the first floor only; basement damage
+  unchanged". The sensitivity "hold" keeps the below-floor damage and holds the floor-level damage
+  r(0) up to H (CH-34).
 - Main case: every building with a curve, as a "what if"; beside it the non-residential-only case
   (NFIP Technical Bulletin 3: dry floodproofing counts for non-residential buildings; pending Yuri).
 - Cost: no source, and no number is assumed. F7 reports the break-even cost instead: the present

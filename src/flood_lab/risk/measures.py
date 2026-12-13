@@ -18,16 +18,18 @@ BD-5, read on the baseline's ends, give the same cases.
 * **FM8, dry floodproofing of buildings to H above the first floor** (CH-32, ``f7-assumptions``),
   on a Hazus curve indexed by depth above the first floor ``x``:
 
-  - ``"zero"`` (main case, as CH-32 is written): ``r*(x) = r(x)`` for ``x < 0`` (the part of the
-    curve below the first floor, "basement", unchanged) **[P]**; ``r*(x) = 0`` for
-    ``0 <= x <= H``; baseline once overtopped. Two steps of ``STEP_M``: ``(-STEP_M, r(-STEP_M))``
-    to ``(0, 0)``, and ``(H, 0)`` to ``(H + STEP_M, r(H + STEP_M))``. Where ``r(0) > 0`` the curve
-    drops at the first floor: it is not monotone, but it is never above the baseline.
-  - ``"hold"`` (sensitivity, a reading for Yuri): below the first floor unchanged; between 0 and
-    ``H`` held at ``r(0)``, the damage of water at the floor (what the sealed building takes from
-    the water below its floor is kept); baseline once overtopped. Monotone where the baseline is.
+  - ``"zero"`` (main case): ``r*(x) = 0`` for every ``x <= H``, the part of the curve below the
+    first floor included (the sealed building keeps the water out below its floor too; Yuri,
+    2026-12-13, V12 decision 6, B3 §3.1; until then the below-floor part was left unchanged, as
+    CH-32 was written) **[P]**; baseline once overtopped. One step of ``STEP_M``: ``(H, 0)`` to
+    ``(H + STEP_M, r(H + STEP_M))``. Monotone where the baseline is, never above it.
+  - ``"hold"`` (sensitivity, a reading for Yuri; unchanged by the decision of 2026-12-13): below
+    the first floor unchanged; between 0 and ``H`` held at ``r(0)``, the damage of water at the
+    floor (what the sealed building takes from the water below its floor is kept); baseline once
+    overtopped. Monotone where the baseline is.
 
-  ``H = 0`` seals nothing (the interval ``0 <= x < H`` is empty): the baseline points are returned.
+  ``H = 0`` seals nothing: the baseline points are returned (the identity case of FM6, in both
+  readings).
 * **Basement fill** (citywide W3, WR-7; residential buildings with a basement), on a Hazus curve
   indexed by depth above the first floor ``x``: ``r*(x) = 0`` for ``x < 0`` (the filled basement
   takes no damage), the baseline from the first floor up **[P]** (agreed, citywide D-20; WR-7 as
@@ -135,14 +137,13 @@ def dry_floodproof(
     lo, hi = xs[0], xs[-1]
     if not (lo < -STEP_M and height + STEP_M < hi):
         raise ValueError("FM8 needs a curve that runs below 0 and above H")
-    r0 = _at(xs, ys, 0.0)
-    held = 0.0 if reading == "zero" else r0
-    below = [(x, y) for x, y in zip(xs, ys, strict=True) if x < -STEP_M]
-    knots = list(below)
-    if reading == "zero":
-        knots.append((-STEP_M, _at(xs, ys, -STEP_M)))
-    knots += [(0.0, held), (height, held)]
     top = height + STEP_M
+    if reading == "zero":
+        knots = [(float(lo), 0.0), (height, 0.0)]
+    else:
+        r0 = _at(xs, ys, 0.0)
+        knots = [(x, y) for x, y in zip(xs, ys, strict=True) if x < -STEP_M]
+        knots += [(0.0, r0), (height, r0)]
     knots.append((top, _at(xs, ys, top)))
     knots += [(x, y) for x, y in zip(xs, ys, strict=True) if x > top]
     return _clean(knots)

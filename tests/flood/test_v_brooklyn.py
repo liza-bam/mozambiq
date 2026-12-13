@@ -576,7 +576,7 @@ def test_event_checks_not_checked_without_event_table() -> None:
     d.events = None
     for check in (vb.f6_event_loss_dry_wall, vb.f6_loss_without_any_storm):
         r = check(d)
-        assert not r.checked and "not committed" in r.note
+        assert not r.checked and "not found or not read" in r.note
     # the others still run on the published files alone
     assert vb.f6_ratio_bounds(d).n_flagged == 0 and vb.f6_ratio_bounds(d).note
 
@@ -610,12 +610,18 @@ def test_fill_screen_counts_buildings_below_the_floor() -> None:
     assert r.numbers["flagged_with_every_loss_below_the_floor"] == 1
 
 
-def test_top_losses_and_robust_z() -> None:
+def test_top_losses() -> None:
     d = toy()
     top = vb.top_losses(d)
     assert top.n_flagged == 1 and top.flagged["item"].tolist() == ["B1"]
-    z = vb.robust_z_wet(d)
-    assert z.n_examined == 2
+
+
+def test_version_2_drops_robust_z() -> None:
+    # V12 decision 6 (2026-12-13): no robust z screen for Brooklyn; the version is recorded
+    assert vb.CHECK_VERSION == 2
+    assert not hasattr(vb, "robust_z_wet")
+    assert "robust_z_wet" not in {r.id for r in vb.run_checks(toy())}
+    assert vb.EVENT_LOSSES.is_relative_to(vb.SITE_DATA)
 
 
 def test_lone_wet() -> None:

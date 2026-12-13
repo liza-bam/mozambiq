@@ -221,7 +221,7 @@ flood-facts:
 
 # Flood citywide W4: build the table, meta, card and measures of a release into data/release/<tag>/
 # (refuses a dirty tree; ~2 min). It never publishes: it prints the command for Yuri to run.
-flood-nyc-release tag="flood-nyc-v0.1":
+flood-nyc-release tag="flood-nyc-v0.2":
     uv run --extra flood python -m flood_lab.citywide.table --tag {{tag}} --require-clean
     @echo ""
     @echo "Built. To publish, Yuri runs (not run here):"

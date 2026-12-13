@@ -652,7 +652,7 @@
   },
   "schematics": {
    "captions": {
-    "building": "Building B-3399886 (RES3C, 1 storey, no basement), an ordinary building chosen by a stated rule (16 candidates), of the kind that carries most of the buildings' loss here: read on the curve, building without a basement, 85.6% of their expected annual loss. First floor 0.12 m above ground (city table). Water at the wall in the 1-in-100 year 0.192 m (the median of buildings wet in that year is 0.167 m), so the depth above first floor is 0.07 m (BD-2) and the Hazus curve is read there, damage ratio 0.1523. A building with a basement whose water stays below the curve's start (−4 ft) is read at that point instead (BD-3, a placeholder rule [P]). Dry below 0.05 m (BD-6) [P]. Ghost line: dry floodproofing 0.9 m above the first floor [P] (FM8). Limit: schematic, not to scale (heights below 0.5 m are stretched); not the real site's layout.",
+    "building": "Building B-3399886 (RES3C, 1 storey, no basement), an ordinary building chosen by a stated rule (16 candidates), of the kind that carries most of the buildings' loss here: read on the curve, building without a basement, 85.6% of their expected annual loss. First floor 0.12 m above ground (city table). Water at the wall in the 1-in-100 year 0.192 m (the median of buildings wet in that year is 0.167 m), so the depth above first floor is 0.07 m (BD-2) and the Hazus curve is read there, damage ratio 0.1523. A building with a basement whose water stays below the curve's start (−4 ft) is read at that point instead (BD-3, a placeholder rule [P]). Dry below 0.05 m (BD-6) [P]. Ghost line: dry floodproofing 0.9 m above the first floor [P] (FM8; sealed below the floor too, CH-41). Limit: schematic, not to scale (heights below 0.5 m are stretched); not the real site's layout.",
     "substation": "Hudson Avenue as three subsystems, in a side view. Switchgear on its 3 ft (0.9144 m) base [S] (Hazus-MH 2.1 Table 7.9, footnote 2); control house at ground level, damaged from 0 ft [S] (the same table); transformers at ground level [P]. Water: the Ida replay (0.415 m) and the deepest of 150 catalogue storms (0.504 m), as lead depth [P]. Out of service above 1.25 m [S, caveated]. Ghost outline: the 0.9 m raise [P]. Value shares control house 37.3%, switchgear 37.6%, transformers 25.1% [P] (assumption: MISO Midcontinent unit costs, not a New York provider); equal thirds as the sensitivity. Limit: schematic, not to scale; not the real site's layout; one depth for the whole site, and no sourced curve for any subsystem."
    },
    "files": {
@@ -962,7 +962,7 @@
   "finding": "Limit: the day rule matters wherever floods are matched to storm days; it changes no depth.",
   "flow": "The chain as built (2026-11-29; the plan is requirements §3): blue sources, orange the depth solver, green CRC 1.1.0, teal the extension written here, grey flood_lab, violet the emulator. Limit: the extension (crc_event_loss) is not part of CRC and has not been reviewed by CRC's authors; dashed boxes are not built yet.",
   "gallery": "One card per check record, generated from the records. Limit: a source marked 'facts confirmed' has had its identity, licence, fields and coverage read from the publisher; only one marked 'values recomputed' has been read a second time by independent code.",
-  "loss_curves": "Exceedance of a year's loss, before and after: the lead substation and the second site under the selected raise, and the study area's buildings under dry floodproofing 0.9 m [P] (FM8, reading 'zero': no damage up to the sealed height; 'hold' is a sensitivity). Limit: mid values [P]; buildings left out of the sums are named in F6 (488); N = 150 catalogue storms, one per synthetic year, M = 1,000 years.",
+  "loss_curves": "Exceedance of a year's loss, before and after: the lead substation and the second site under the selected raise, and the study area's buildings under dry floodproofing 0.9 m [P] (FM8, reading 'zero': no damage below the first floor or up to the sealed height; 'hold' is a sensitivity). Limit: mid values [P]; buildings left out of the sums are named in F6 (488); N = 150 catalogue storms, one per synthetic year, M = 1,000 years.",
   "loss_rp": "Loss in the year at 1 in 10, 100 and 500 years, tools' convention (the largest loss with P(L ≥ x) ≥ 1/T), at the mid replacement value [P], dollars shown as the range over the four families. Limit: N = 150 catalogue storms, one per synthetic year, M = 1,000 years; 1 in 500 rests on a handful of runs.",
   "no_value": "Results that need no replacement value: damage as a share of value. Limit: they still rest on the curve family [P] and the lead depth [P].",
   "outage": "Out of service above 1.25 m (Hazus functional depth 4 ft plus 0.1 ft [S, caveated]). Limit: Hazus 7 does not analyse substations in flood; customer-hours and outage cost are not computed, since no customer count exists (FD7).",
@@ -1798,7 +1798,7 @@
     "verdict": "not judged"
    },
    {
-    "checks": 30,
+    "checks": 29,
     "id": "v-brooklyn",
     "stage": "B3",
     "title": "Plausibility of Brooklyn's own outputs F6 to F9 (B3)",
@@ -2515,8 +2515,8 @@
  ],
  "outage_threshold_m": 1.24968,
  "portfolio": {
-  "avoided_all": 55223432.16,
-  "avoided_nonres": 9559388.853,
+  "avoided_all": 77690938.34,
+  "avoided_nonres": 10134224.21,
   "baseline": [
    [
     0.0,
@@ -2773,250 +2773,174 @@
   "fm8_all": [
    [
     0.0,
-    0.131
-   ],
-   [
-    44614.2456,
-    0.129
-   ],
-   [
-    132052.0752,
-    0.115
-   ],
-   [
-    642005.0075,
-    0.113
-   ],
-   [
-    1376156.149,
-    0.111
-   ],
-   [
-    2073282.971,
-    0.11
-   ],
-   [
-    3040608.43,
-    0.108
-   ],
-   [
-    4229038.494,
-    0.106
-   ],
-   [
-    5716907.529,
-    0.104
-   ],
-   [
-    7294333.311,
-    0.102
-   ],
-   [
-    9117368.332,
-    0.088
-   ],
-   [
-    9694326.093,
-    0.086
-   ],
-   [
-    10842140.09,
-    0.084
-   ],
-   [
-    16037777.48,
-    0.07
-   ],
-   [
-    17757063.59,
-    0.069
-   ],
-   [
-    19668934.99,
-    0.067
-   ],
-   [
-    40259846.92,
-    0.065
-   ],
-   [
-    41736467.22,
-    0.063
-   ],
-   [
-    65757097.92,
-    0.061
-   ],
-   [
-    70676801.58,
     0.059
    ],
    [
-    100550531.1,
+    175381.9202,
     0.057
    ],
    [
-    113813566.8,
+    2607271.667,
     0.055
    ],
    [
-    124307530.1,
-    0.054
+    3111570.735,
+    0.053
    ],
    [
-    154935350.5,
+    3114880.512,
     0.052
    ],
    [
-    155798374.7,
+    9239654.095,
     0.05
    ],
    [
-    174143058.4,
-    0.049
-   ],
-   [
-    192883909.4,
+    11834716.67,
     0.048
    ],
    [
-    198580690.4,
+    18135914.85,
     0.047
    ],
    [
-    242298085.8,
-    0.045
+    23191612.76,
+    0.046
    ],
    [
-    246063959.7,
-    0.043
+    24021619.48,
+    0.044
    ],
    [
-    255557780.9,
+    27601708.46,
+    0.042
+   ],
+   [
+    27721710.3,
     0.041
    ],
    [
-    262936344.4,
-    0.039
+    28197656.28,
+    0.04
    ],
    [
-    265567660.8,
+    36462869.08,
     0.038
    ],
    [
-    273386195.5,
-    0.037
+    40879022.27,
+    0.036
    ],
    [
-    318702832.6,
-    0.035
+    51391476.48,
+    0.034
    ],
    [
-    429157466.3,
-    0.033
+    61487979.16,
+    0.032
    ],
    [
-    447211460.6,
-    0.031
+    64140710.24,
+    0.03
    ],
    [
-    461958292.6,
+    67350885.16,
     0.029
    ],
    [
-    478487386.0,
+    72743501.42,
     0.027
    ],
    [
-    507398527.6,
+    74705074.6,
     0.025
    ],
    [
-    527959840.6,
+    103414161.2,
     0.023
    ],
    [
-    612654523.5,
+    127194349.3,
     0.022
    ],
    [
-    612990657.9,
+    135149809.1,
+    0.021
+   ],
+   [
+    142933853.7,
     0.02
    ],
    [
-    653712499.8,
-    0.019
+    143971480.6,
+    0.018
    ],
    [
-    674623485.6,
+    168925846.6,
     0.017
    ],
    [
-    686139712.0,
-    0.016
-   ],
-   [
-    710667105.3,
+    178417820.3,
     0.015
    ],
    [
-    726002673.6,
+    206227568.3,
     0.014
    ],
    [
-    740372779.9,
+    211615831.0,
     0.013
    ],
    [
-    776759035.2,
+    213476642.6,
     0.012
    ],
    [
-    840854361.5,
+    282308833.2,
     0.011
    ],
    [
-    853620816.0,
+    283996618.6,
     0.01
    ],
    [
-    939432806.4,
+    398116943.1,
     0.009
    ],
    [
-    995178900.6,
+    435304575.5,
     0.008
    ],
    [
-    1030875654.0,
+    466546835.6,
     0.007
    ],
    [
-    1196834532.0,
+    664973744.8,
     0.006
    ],
    [
-    1249739582.0,
+    720517724.6,
     0.005
    ],
    [
-    1261551088.0,
+    728690163.5,
     0.004
    ],
    [
-    1270811432.0,
+    733107804.8,
     0.003
    ],
    [
-    1342380330.0,
+    785506584.5,
     0.002
    ],
    [
-    1716500204.0,
+    1150423867.0,
     0.001
    ],
    [
-    1806386605.0,
+    1253392773.0,
     0.0
    ]
   ],
@@ -3038,235 +2962,235 @@
     0.113
    ],
    [
-    20576840.86,
+    20532226.62,
     0.111
    ],
    [
-    21909363.44,
+    21850820.12,
     0.109
    ],
    [
-    24157836.59,
+    24106001.42,
     0.108
    ],
    [
-    28179698.2,
+    27980445.69,
     0.106
    ],
    [
-    31290929.52,
+    31220703.52,
     0.092
    ],
    [
-    39900105.61,
+    38974065.01,
     0.09
    ],
    [
-    63304822.02,
+    61741795.59,
     0.089
    ],
    [
-    66244826.85,
+    62599460.52,
     0.087
    ],
    [
-    95534283.61,
+    94203300.49,
     0.085
    ],
    [
-    96657773.05,
+    95152222.63,
     0.083
    ],
    [
-    109661188.0,
+    109164116.2,
     0.069
    ],
    [
-    114275258.3,
+    110013837.0,
     0.067
    ],
    [
-    130396569.9,
+    128905104.9,
     0.065
    ],
    [
-    137801491.5,
+    135716113.2,
     0.063
    ],
    [
-    164271041.4,
+    162936460.8,
     0.061
    ],
    [
-    187602310.8,
+    184168461.5,
     0.059
    ],
    [
-    258876136.5,
+    257191439.1,
     0.058
    ],
    [
-    288610017.5,
+    286363840.7,
     0.056
    ],
    [
-    291518897.1,
+    288268324.8,
     0.054
    ],
    [
-    406334372.1,
+    398763236.5,
     0.052
    ],
    [
-    486148229.7,
+    481859524.1,
     0.051
    ],
    [
-    490542894.5,
+    485193552.1,
     0.049
    ],
    [
-    502504355.1,
+    497130206.7,
     0.048
    ],
    [
-    521335721.3,
+    513603727.9,
     0.047
    ],
    [
-    578046913.4,
+    573638228.5,
     0.045
    ],
    [
-    601890141.2,
+    594523228.7,
     0.043
    ],
    [
-    603141958.6,
+    598923095.0,
     0.042
    ],
    [
-    615107992.8,
+    607196353.8,
     0.04
    ],
    [
-    618022267.7,
+    613762944.9,
     0.038
    ],
    [
-    631897631.8,
+    627325444.8,
     0.037
    ],
    [
-    767980787.1,
+    757480286.3,
     0.035
    ],
    [
-    1028533232.0,
+    1017131391.0,
     0.033
    ],
    [
-    1028630248.0,
+    1019178495.0,
     0.031
    ],
    [
-    1033313116.0,
+    1025951006.0,
     0.029
    ],
    [
-    1045993896.0,
+    1036516568.0,
     0.027
    ],
    [
-    1120411562.0,
+    1113019115.0,
     0.025
    ],
    [
-    1234178962.0,
+    1221128164.0,
     0.023
    ],
    [
-    1430019085.0,
+    1418623551.0,
     0.022
    ],
    [
-    1476169862.0,
+    1464927042.0,
     0.02
    ],
    [
-    1547884664.0,
+    1534142385.0,
     0.019
    ],
    [
-    1710793431.0,
+    1699539494.0,
     0.017
    ],
    [
-    1746521835.0,
+    1734359783.0,
     0.016
    ],
    [
-    1750211857.0,
+    1735428687.0,
     0.015
    ],
    [
-    1816477909.0,
+    1806283911.0,
     0.014
    ],
    [
-    1847153818.0,
+    1835257334.0,
     0.013
    ],
    [
-    1886594858.0,
+    1874647152.0,
     0.012
    ],
    [
-    1976784132.0,
+    1963667286.0,
     0.011
    ],
    [
-    2035847357.0,
+    2023335069.0,
     0.01
    ],
    [
-    2123073350.0,
+    2109867797.0,
     0.009
    ],
    [
-    2246031819.0,
+    2234462005.0,
     0.008
    ],
    [
-    2349925704.0,
+    2335719692.0,
     0.007
    ],
    [
-    2603589306.0,
+    2593724235.0,
     0.006
    ],
    [
-    2665726840.0,
+    2654363711.0,
     0.005
    ],
    [
-    2740508006.0,
+    2727564299.0,
     0.004
    ],
    [
-    2786552785.0,
+    2773935060.0,
     0.003
    ],
    [
-    2877213514.0,
+    2867739630.0,
     0.002
    ],
    [
-    3325152345.0,
+    3315154746.0,
     0.001
    ],
    [
-    3487971010.0,
+    3475184865.0,
     0.0
    ]
   ],
