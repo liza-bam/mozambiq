@@ -1,9 +1,10 @@
-// Hail days per year, four sources compared on the same cells (one source / swipe / ratio), moved from site/app.js.
+// Several records compared on the same cells (one source / swipe / ratio): hail days per year from four sources, and
+// thunderstorm gust reports per year (measured and estimated). The file may name its own panel title and an extra value.
 // Settled by the redesign plan: one source opens on its own range, swipe on the shared scale, ratio on radar ÷ reports.
 import { $, state, api, esc, H3HexagonLayer, fetchJSON, quantile, fmt, fmtTick, ramp, colorAt, gradient, rgbCss, NODATA, compareLayerOf, kv, openDetail, latLon, ticksBetween } from "./core.js";
 
 export async function loadCompare(l) {
-  if (state.cmp) return state.cmp;
+  if (state.cmp && state.cmp.id === l.id) return state.cmp;
   const data = await fetchJSON(l.file);
   const lon = data.cells.map((c) => globalThis.h3.cellToLatLng(c)[1]);
   const ids = Object.keys(data.sources);
@@ -11,7 +12,7 @@ export async function loadCompare(l) {
   const own = Object.fromEntries(ids.map((k) => [k, q(data.sources[k].values, 0.98) || 1]));
   const shared = q(ids.flatMap((k) => data.sources[k].values), 0.98) || 1;
   const d = l.defaults || {}; const has = (k, alt) => (ids.includes(k) ? k : alt);
-  state.cmp = { data, lon, ids, own, shared, mode: "single", a: d.a || ids[0], b: d.b || ids[1], ra: has("mrms", ids[0]), rb: has("reports", ids[1]), ownScale: true, split: 0.5 };
+  state.cmp = { id: l.id, data, lon, ids, own, shared, mode: "single", a: d.a || ids[0], b: d.b || ids[1], ra: has("mrms", ids[0]), rb: has("reports", ids[1]), ownScale: true, split: 0.5 };
   return state.cmp;
 }
 // The two sources in play: the ratio view keeps its own pair, so it opens on radar ÷ reports whatever the other views show.
@@ -64,7 +65,7 @@ export function compareLegend(l) {
     const dv = l.style.diverging;
     const both = c.data.cells.filter((_, i) => s[a].values[i] > 0 && s[b].values[i] > 0).length;
     return {
-      title: `${s[a].title} ÷ ${s[b].title}`, unit: "ratio of hail days per year (×), log scale",
+      title: `${s[a].title} ÷ ${s[b].title}`, unit: `ratio of ${c.data.unit} (×), log scale`,
       ramps: [{ css: `linear-gradient(90deg, ${rgbCss(dv.low)}, ${rgbCss(dv.mid)}, ${rgbCss(dv.high)})`, ticks: ["≤ 1/16", "1/4", "1", "4", "≥ 16"] }],
       rows: [{ color: rgbCss(NODATA), shape: "box", label: "no value in one of the two", n: c.data.cells.length - both }],
       foot: `${both.toLocaleString("en-US")} cells have a value in both. Periods: ${s[a].period} and ${s[b].period}.`,
@@ -72,7 +73,7 @@ export function compareLegend(l) {
   }
   const top = (k) => (c.ownScale ? c.own[k] : c.shared);
   const ticks = (k) => ticksBetween(0, top(k)).map((v, i, all) => (i === all.length - 1 ? `≥ ${fmtTick(v)}` : fmtTick(v)));
-  const note = c.ownScale ? "Each source is scaled to its own 98th percentile: read the pattern, not the level." : "One scale for all four sources (98th percentile of all values), so levels can be compared.";
+  const note = c.ownScale ? "Each source is scaled to its own 98th percentile: read the pattern, not the level." : `One scale for all ${["", "one", "both", "three", "four", "five", "six"][c.ids.length] || c.ids.length}${c.ids.length > 2 ? " sources" : ""} (98th percentile of all values), so levels can be compared.`;
   if (c.mode === "swipe") {
     return {
       title: "Left and right of the line", unit: c.data.unit,
@@ -83,12 +84,12 @@ export function compareLegend(l) {
   return { title: s[a].title, unit: `${c.data.unit} · ${s[a].period}`, ramps: [{ css: gradient(stops), ticks: ticks(a) }], foot: note };
 }
 export function buildCompareControls() {
-  const l = compareLayerOf(state.source); const c = state.cmp; if (!c) return; const s = c.data.sources; const [a, b] = pair(c);
+  const l = compareLayerOf(state.source); const c = state.cmp; if (!c || !l || c.id !== l.id) return; const s = c.data.sources; const [a, b] = pair(c);
   for (const id of ["cmp-a", "cmp-b"]) { const sel = $(id); sel.innerHTML = ""; for (const k of c.ids) sel.append(new Option(`${s[k].title} (${s[k].period})`, k)); }
   for (const btn of document.querySelectorAll("#cmp-mode button")) btn.setAttribute("aria-checked", String(btn.dataset.mode === c.mode));
   $("cmp-a").value = a; $("cmp-b").value = b; $("cmp-own").checked = c.ownScale;
   $("cmp-b-label").classList.toggle("hidden", c.mode === "single"); $("cmp-own-label").classList.toggle("hidden", c.mode === "ratio");
-  $("cmp-preset").classList.toggle("hidden", c.mode !== "ratio");
+  $("cmp-preset").classList.toggle("hidden", c.mode !== "ratio" || !c.ids.includes("mrms"));
   for (const btn of document.querySelectorAll("#cmp-preset button")) btn.setAttribute("aria-checked", String(c.ra === "mrms" && c.rb === btn.dataset.b));
   $("cmp-a-label").firstElementChild.textContent = c.mode === "ratio" ? "Numerator" : c.mode === "swipe" ? "Left of the line" : "Source";
   $("cmp-b-label").firstElementChild.textContent = c.mode === "ratio" ? "Denominator" : "Right of the line";
@@ -110,12 +111,15 @@ function drawSignatureYears(l) {
 export function showCompareCell(l, i) {
   const c = state.cmp; const s = c.data.sources; state.selected = null;
   state.pick = { kind: "cell", cell: c.data.cells[i], key: `cmp:${i}` };
-  const centre = globalThis.h3.cellToLatLng(c.data.cells[i]); const rate = c.data.reporting_rate[i];
-  openDetail("Hail days per year in this cell", "Four sources on the same cell");
-  $("detail-meta").innerHTML = kv([["Cell", `${c.data.cells[i]} <small>H3 r${c.data.h3_resolution}</small>`], ["Centre", latLon(centre[0], centre[1])], ["Fitted reporting rate", rate === null || Number.isNaN(rate) ? "–" : `${(100 * rate).toFixed(0)}% <small>of hail days reported (model)</small>`]], true);
+  const centre = globalThis.h3.cellToLatLng(c.data.cells[i]); const rate = c.data.reporting_rate ? c.data.reporting_rate[i] : undefined; const extra = c.data.extra;
+  openDetail(c.data.title || "Hail days per year in this cell", c.data.subtitle || "Four sources on the same cell");
+  const meta = [["Cell", `${c.data.cells[i]} <small>H3 r${c.data.h3_resolution}</small>`], ["Centre", latLon(centre[0], centre[1])]];
+  if (rate !== undefined) meta.push(["Fitted reporting rate", rate === null || Number.isNaN(rate) ? "–" : `${(100 * rate).toFixed(0)}% <small>of hail days reported (model)</small>`]);
+  if (extra) { const v = extra.values[i]; meta.push([esc(extra.label), v === null || v === undefined ? "–" : `${fmt(v)} <small>${esc(extra.unit)}</small>`]); }
+  $("detail-meta").innerHTML = kv(meta, true);
   delete $("detail-meta").dataset.groups;
   const vals = c.ids.map((k) => s[k].values[i]); const max = Math.max(...vals, 0.001);
-  const W = 348, row = 34, left = 2, barMax = W - 64; const parts = [`<svg viewBox="0 0 ${W} ${c.ids.length * row + 6}" role="img" aria-label="Hail days per year by source">`];
+  const W = 348, row = 34, left = 2, barMax = W - 64; const parts = [`<svg viewBox="0 0 ${W} ${c.ids.length * row + 6}" role="img" aria-label="${esc(c.data.unit)} by source">`];
   c.ids.forEach((k, j) => { const y = j * row; const w = (vals[j] / max) * barMax; parts.push(`<text x="${left}" y="${y + 12}" font-size="11.5" fill="#0b0b0b">${esc(s[k].title)} · ${esc(s[k].period)}</text><rect class="bar" data-k="${k}" x="${left}" y="${y + 17}" width="${Math.max(1, w).toFixed(1)}" height="11" fill="${rgbCss(l.style.series[k])}"/><text x="${(left + Math.max(1, w) + 6).toFixed(1)}" y="${y + 27}" font-size="11.5" fill="#0b0b0b">${fmt(vals[j])}</text>`); });
   parts.push("</svg>");
   $("chart").innerHTML = `<div class="bars">${parts.join("")}</div>`;

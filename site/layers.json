@@ -203,6 +203,37 @@
         "A hail day is counted per cell of about 253 km\u00b2, so every record is a regional figure, not a point value."
       ],
       "origin": "crc-lab"
+    },
+    {
+      "id": "wind_reports",
+      "title": "Thunderstorm gust reports per cell",
+      "provider": "NOAA NCEI Storm Events reports (measured and estimated thunderstorm gusts), counted per cell by crc-lab (Stage W)",
+      "short": "Measured and estimated thunderstorm gust reports per year in each cell of the North Texas focus box, 2006\u20132025.",
+      "returns": "Per H3 resolution-5 cell, measured gust (MG) and estimated gust (EG) reports per year, and the largest measured gust. Data card: data/wind/card.json.",
+      "coverage": "363 cells in the focus box (32\u201334.5\u00b0 N, 96\u2013101\u00b0 W), reports 2006\u20132025",
+      "licence": "U.S. government work; NOAA asks for attribution",
+      "status": "prototype",
+      "caveats": [
+        "Regional screening: a cell is about 253 km\u00b2.",
+        "Built from storm reports: an empty cell may be unobserved rather than calm. Reports follow people and roads.",
+        "Estimated gusts give occurrence only: their speeds are human estimates and are not used as values."
+      ],
+      "origin": "crc-lab"
+    },
+    {
+      "id": "wind_stations",
+      "title": "Thunderstorm gust stations",
+      "provider": "NOAA GHCNh hourly records (METAR peak wind remarks), thunderstorm gusts separated and fitted by crc-lab (Stage W) with crc-framework",
+      "short": "The 22 airport stations in and near the focus box with 15 or more complete years, each with its 1-in-50-year thunderstorm gust.",
+      "returns": "Per station, the thunderstorm gust curve (GEV, 3-s gust at 10 m, open terrain), the Gumbel levels and the regional pooled levels for comparison. Data card: data/wind/card.json.",
+      "coverage": "22 stations, complete years 2000\u20132025 (531 station-years)",
+      "licence": "U.S. government work; NOAA asks for attribution",
+      "status": "prototype",
+      "caveats": [
+        "A station curve stands for its own site; the regional curve pools all 22 stations. Report 7w \u00a710 compares the two at every plant.",
+        "Stations without a NIST file are assumed to measure at 10 m [P]."
+      ],
+      "origin": "crc-lab"
     }
   ],
   "layers": [
@@ -3219,6 +3250,159 @@
         "a": "reports",
         "b": "mrms"
       }
+    },
+    {
+      "id": "wind_reports",
+      "source_id": "wind_reports",
+      "kind": "h3-compare",
+      "title": "Thunderstorm gust reports per year (regional screening)",
+      "file": "data/wind/cells.json",
+      "source": "NOAA Storm Events, thunderstorm wind reports, counted by crc-lab",
+      "licence": "U.S. government work; attribution requested",
+      "caveat": "Regional screening (a cell is about 253 km\u00b2). An empty cell may be unobserved, not calm. Estimated gusts give occurrence only. Measured gusts here are mostly the airport anemometers.",
+      "style": {
+        "hue": 285,
+        "chroma": 0.14,
+        "series": {
+          "MG": [
+            42,
+            120,
+            214
+          ],
+          "EG": [
+            235,
+            104,
+            52
+          ]
+        },
+        "diverging": {
+          "low": [
+            42,
+            120,
+            214
+          ],
+          "mid": [
+            240,
+            239,
+            236
+          ],
+          "high": [
+            235,
+            104,
+            52
+          ]
+        }
+      },
+      "defaults": {
+        "a": "MG",
+        "b": "EG"
+      },
+      "empty": "Click a cell to see its measured and estimated gust reports per year and its largest measured gust. The cell is outlined on the map."
+    },
+    {
+      "id": "wind_stations",
+      "source_id": "wind_stations",
+      "kind": "points",
+      "title": "Thunderstorm gust stations, 1 in 50 years",
+      "file": "data/wind/stations.geojson",
+      "source": "NOAA GHCNh hourly records 2000\u20132025, fitted by crc-lab with crc-framework",
+      "licence": "U.S. government work; attribution requested",
+      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. The regional value pools all 22 stations; a station value stands for its own site.",
+      "style": {
+        "fill": [
+          123,
+          63,
+          160,
+          220
+        ],
+        "line": [
+          255,
+          255,
+          255,
+          230
+        ],
+        "radius": 6,
+        "width": 1,
+        "hue": 285,
+        "chroma": 0.14
+      },
+      "panel_groups": [
+        {
+          "title": "Station",
+          "fields": [
+            [
+              "station",
+              "GHCNh id"
+            ],
+            [
+              "usaf",
+              "USAF id"
+            ],
+            [
+              "years",
+              "Complete years"
+            ],
+            [
+              "fit_years",
+              "Annual maxima fitted"
+            ],
+            [
+              "nist_file",
+              "NIST file used"
+            ],
+            [
+              "standardisation",
+              "Standardisation"
+            ]
+          ]
+        },
+        {
+          "title": "This station, m/s",
+          "fields": [
+            [
+              "gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ],
+            [
+              "gev_xi",
+              "GEV shape (xi)"
+            ]
+          ]
+        },
+        {
+          "title": "Regional pooled curve, m/s",
+          "fields": [
+            [
+              "regional_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "regional_gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "regional_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "regional_gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ]
+          ]
+        }
+      ]
     }
   ],
   "planned": [

@@ -22,7 +22,7 @@ import numpy as np
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from crc_lab.wind.box import FOCUS, haversine_km
+from crc_lab.wind.box import FOCUS, Box, haversine_km
 
 FIRST_YEAR = 2006
 EG_FACTOR = 1 / 1.25
@@ -31,8 +31,8 @@ MATCH_KM = 25.0
 MATCH_TIME = dt.timedelta(hours=1)
 
 
-def reports(events: Path, last_year: int) -> list[dict[str, Any]]:
-    """Thunderstorm wind reports with a point in the focus box, 2006 to ``last_year``."""
+def reports(events: Path, last_year: int, box: Box = FOCUS) -> list[dict[str, Any]]:
+    """Thunderstorm wind reports with a point in ``box`` (the focus box), 2006 to ``last_year``."""
     table = pq.read_table(
         events,
         columns=[
@@ -56,7 +56,7 @@ def reports(events: Path, last_year: int) -> list[dict[str, Any]]:
     out = []
     for row in table.to_pylist():
         lat, lon = row["begin_lat"], row["begin_lon"]
-        if lat is None or lon is None or not FOCUS.contains(lat, lon):
+        if lat is None or lon is None or not box.contains(lat, lon):
             continue
         row["kind"] = row["magnitude_type"] or "none"
         out.append(row)

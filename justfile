@@ -174,6 +174,10 @@ tornado:
 wind-indicative:
     uv run python -m crc_lab.wind.indicative
 
+# Hail page layers for convective wind (gust reports per cell, gust stations) from data/wind; files committed
+wind-site:
+    uv run python -m crc_lab.wind.site_layer
+
 # The decisions document with its charts (after all builds)
 decisions:
     uv run python -m crc_lab.decisions

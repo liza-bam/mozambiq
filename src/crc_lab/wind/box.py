@@ -35,8 +35,26 @@ class Box:
             self.south - degrees, self.north + degrees, self.west - degrees, self.east + degrees
         )
 
+    def centred(self, lat: float, lon: float) -> Box:
+        """A box of this size centred on a point."""
+        half_lat, half_lon = (self.north - self.south) / 2, (self.east - self.west) / 2
+        return Box(lat - half_lat, lat + half_lat, lon - half_lon, lon + half_lon)
+
 
 FOCUS = Box()
+#: Texas bounding box (the statewide run): 25.8-36.5 N, 106.65-93.5 W
+TEXAS = Box(25.8, 36.5, -106.65, -93.5)
+EXTENTS = {"focus": FOCUS, "texas": TEXAS}
+
+
+def parse_extent(text: str) -> Box:
+    """``focus``, ``texas`` or ``south,north,west,east`` in degrees."""
+    if text in EXTENTS:
+        return EXTENTS[text]
+    parts = [float(x) for x in text.split(",")]
+    if len(parts) != 4 or parts[0] >= parts[1] or parts[2] >= parts[3]:
+        raise ValueError(f"extent {text!r}: give focus, texas or south,north,west,east")
+    return Box(*parts)
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

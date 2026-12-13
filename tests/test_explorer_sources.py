@@ -234,7 +234,7 @@ def test_registry_lists_the_sources_layers() -> None:
     for layer in registry["layers"]:
         if layer["kind"] in ("points", "lines"):
             assert layer["file"].startswith(
-                ("data/sources/", "data/assets/", "validation/data/review/")
+                ("data/sources/", "data/assets/", "data/wind/", "validation/data/review/")
             )
             assert layer["licence"] and layer["source"] and layer["caveat"]
     declared = {source["id"] for source in registry["sources"]}
@@ -249,6 +249,8 @@ def test_registry_lists_the_sources_layers() -> None:
         "crc_open",
         "solar_plants",
         "hail_compare",
+        "wind_reports",
+        "wind_stations",
         "jrc_flood",
         "flood_evidence",
     } == declared
@@ -305,7 +307,14 @@ def test_registry_lists_the_sources_layers() -> None:
     groups = {g["id"] for g in registry["groups"]}
     assert groups == {"crc-sdk", "crc-lab"}
     new_here = {s["id"] for s in registry["sources"] if s["origin"] == "crc-lab"}
-    assert new_here == {"storm_events", "storm_curves", "solar_plants", "hail_compare"}
+    assert new_here == {
+        "storm_events",
+        "storm_curves",
+        "solar_plants",
+        "hail_compare",
+        "wind_reports",
+        "wind_stations",
+    }
     for source in registry["sources"]:
         assert source["origin"] in groups
         assert source["status"] in ("loaded", "prototype", "planned")
