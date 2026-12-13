@@ -1,6 +1,7 @@
 # Report B3: plausibility of Brooklyn's own outputs, F6 to F9
 
-Date: 2026-12-12 · branch `validation/stage-b3` · awaiting review
+Date: 2026-12-12 · branch `validation/stage-b3` · awaiting review. Decisions of 2026-12-13 (V12
+decision 6) applied as check version 2: see §7. Sections 1 to 6 describe version 1 as first run.
 
 This is stage B3 of the [validation plan](../../validation/plan-validation-tier.md) (§3, §5; decision 2
 of §7: Brooklyn's own outputs get their own checks).
@@ -162,6 +163,42 @@ loss, 2,413 avoid nothing at H = 0.9 m.
    repository alone, or keep it in the cache?
 4. **Robust z:** drop it for Brooklyn, or screen the loss ratio (EAL / value) instead of dollars? Either
    would be a new version of the check.
+
+## 7. Decisions of 2026-12-13 (check version 2)
+
+Yuri agreed with each proposal of §6 (V12 decision 6). The record now carries `check_version` 2.
+
+1. **FM8 below the floor:** a dry-floodproofed building now takes no damage below its first floor
+   either (main reading "zero"; CH-41, `docs/algorithms.md` §20). F7 was rerun (F6 is not needed:
+   F7 reads F4's depths). Brooklyn at H = 0.9 m, all buildings:
+
+   | | Before | After |
+   | --- | ---: | ---: |
+   | Avoided EAL | $55,223,432 | $77,690,938 |
+   | EAL with the measure (baseline $88,779,473) | $33,556,041 | $11,088,535 |
+   | Avoided EAL, non-residential only | $9,559,389 | $10,134,224 |
+   | Buildings with a benefit (all; non-residential) | 3,776; 823 | 5,836; 1,042 |
+   | Break-even at 7%, 20 y (all) | $585.0 M | $823.1 M |
+   | Break-even per metre of perimeter at 7%, 20 y (all; non-residential) | $569; $457 | $801; $484 |
+   | Screen §3.1: buildings with a loss that avoid nothing | 2,413 | 4 |
+
+   The 2,409 buildings whose every loss lay below the floor now avoid all of it ($9,256,741 of
+   baseline EAL). The 4 left are those overtopped in every storm with a loss (B-3000203,
+   B-3060024, B-3061080, B-3393659). At 0.3 m the avoided EAL goes from $35.40 M to $57.87 M.
+   The sensitivity "hold" is unchanged ($14.35 M at 0.9 m): it keeps the below-floor damage by its
+   definition (CH-34).
+2. **Print precision:** F8 writes `day_indices.csv` with round-trip digits. 2025-08-13 now reads
+   0.08333333333333333, which meets the 1-of-12 attachment as printed. The check's allowance of
+   1e-5 for six printed digits is gone (1e-9 only), and no day relies on print rounding. Every other
+   F8 output is unchanged.
+3. **Event table:** F6's building event table is committed as
+   `site/flood/data/f6/event_losses_buildings_main.parquet` (4.8 MB, the same file B3 read,
+   sha256 `7c0b6a09…`). `risk.metrics` writes this copy beside the cache's, and B3 reads it from
+   the repository.
+4. **Robust z:** dropped for Brooklyn. 82 items are now listed by the screens (6,670 before; 4,179
+   of those were the robust z).
+
+Every invariant still flags nothing.
 
 Models: the checks, the run and this report were written by an Opus 5.5 agent (tokens not visible to
 the agent).

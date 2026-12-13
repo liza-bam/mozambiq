@@ -35534,275 +35534,67 @@ src/flood_lab/facts/; do not edit -->
 <span class="stage">B3</span>
 <span class="badge none">not judged</span>
 </header>
-<div class="conditions"><b>Conditions</b><ul class="cond"><li class="c-none">f7_fill_zero_at_high_end: measured 2413 items, limit screen, no pass mark; |avoided| &lt;= 1e-12 x max(baseline, $1) [P]: not judged (screen: 2413 of 5840 listed for a look.)</li><li class="c-none">f9_scores_from_predictions: measured not stated, limit not checked: not judged (the held-out predictions are not published (they are in the cache, data/cache/flood/f9/predict/eval/, one compressed grid per year, not committed); only the scores and their hit/miss/false-alarm counts are in ...)</li><li class="c-none">top_losses: measured 17 items, limit screen, no pass mark; top 0.1% [P]: not judged (screen: 17 of 16827 listed for a look.)</li><li class="c-none">robust_z_wet: measured 4179 items, limit screen, no pass mark; |z| &gt; 4 [P]: not judged (screen: 4179 of 10639 listed for a look.)</li><li class="c-none">lone_wet: measured 61 items, limit screen, no pass mark; 50 m [P]: not judged (screen: 61 of 10639 listed for a look.)</li></ul><details class="cond"><summary>25 conditions passed</summary><ul class="cond"><li class="c-pass">f6_loss_without_wet_run: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_loss_without_any_storm: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_event_loss_dry_wall: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_loss_at_t_without_depth: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_substation_dry: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_ratio_bounds: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_loss_is_ratio_times_value: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_ratio_monotone_in_depth: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_rarity_order: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_event_sums: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_building_eal: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_year_table: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_exceedance: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_one_in_t: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_avoided_nonnegative: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_avoided_bounds: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_break_even: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_sums: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_monotone_in_height: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_trigger_levels: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_payouts: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_storm_panel: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_day_scores: measured 0 items, limit 0 items: pass</li><li class="c-pass">f9_scores_from_counts: measured 0 items, limit 0 items: pass</li><li class="c-pass">f9_extended_year_table: measured 0 items, limit 0 items: pass</li></ul></details></div>
-<p class="mute small">Record <code>v-brooklyn</code>, written 2026-12-12T17:09:12Z.</p>
-<ul class="notes"><li>F6&#x27;s building event-loss table is read from the cache (not committed) when present.</li><li>Every flagged item in /Users/yuri/work/crc/wt-b3/data/cache/flood/validation/b3/v_brooklyn_flagged.csv (git-ignored).</li><li>An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri&#x27;s.</li></ul>
+<div class="conditions"><b>Conditions</b><ul class="cond"><li class="c-none">f7_fill_zero_at_high_end: measured 4 items, limit screen, no pass mark; |avoided| &lt;= 1e-12 x max(baseline, $1) [P]: not judged (screen: 4 of 5840 listed for a look.)</li><li class="c-none">f9_scores_from_predictions: measured not stated, limit not checked: not judged (the held-out predictions are not published (they are in the cache, data/cache/flood/f9/predict/eval/, one compressed grid per year, not committed); only the scores and their hit/miss/false-alarm counts are in ...)</li><li class="c-none">top_losses: measured 17 items, limit screen, no pass mark; top 0.1% [P]: not judged (screen: 17 of 16827 listed for a look.)</li><li class="c-none">lone_wet: measured 61 items, limit screen, no pass mark; 50 m [P]: not judged (screen: 61 of 10639 listed for a look.)</li></ul><details class="cond"><summary>25 conditions passed</summary><ul class="cond"><li class="c-pass">f6_loss_without_wet_run: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_loss_without_any_storm: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_event_loss_dry_wall: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_loss_at_t_without_depth: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_substation_dry: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_ratio_bounds: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_loss_is_ratio_times_value: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_ratio_monotone_in_depth: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_rarity_order: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_event_sums: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_building_eal: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_year_table: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_exceedance: measured 0 items, limit 0 items: pass</li><li class="c-pass">f6_one_in_t: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_avoided_nonnegative: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_avoided_bounds: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_break_even: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_sums: measured 0 items, limit 0 items: pass</li><li class="c-pass">f7_monotone_in_height: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_trigger_levels: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_payouts: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_storm_panel: measured 0 items, limit 0 items: pass</li><li class="c-pass">f8_day_scores: measured 0 items, limit 0 items: pass</li><li class="c-pass">f9_scores_from_counts: measured 0 items, limit 0 items: pass</li><li class="c-pass">f9_extended_year_table: measured 0 items, limit 0 items: pass</li></ul></details></div>
+<p class="mute small">Record <code>v-brooklyn</code>, written 2026-12-13T05:22:43Z.</p>
+<ul class="notes"><li>Check version 2 (2026-12-13, V12 decision 6): robust z screen dropped for Brooklyn; F6&#x27;s building event-loss table read from its committed copy; F8 day indices compared with round-trip digits; FM8 screen under CH-41.</li><li>Every flagged item in v_brooklyn_flagged.csv, in the --out folder (default data/cache/flood/validation/b3/, git-ignored).</li><li>An invariant must flag nothing; a screen has no pass mark. The judgement is Yuri&#x27;s.</li></ul>
 <p class="caption"><b>Checks.</b> Reads F6 to F9&#x27;s published files as a user would; imports no code that built them.</p>
-<div class="scroll"><table class="data"><thead><tr><th class="l">Check</th><th class="l">Rule</th><th>Value</th><th>Threshold</th><th>Verdict</th><th class="l">Note</th></tr></thead><tbody><tr><td class="l">f6_loss_without_wet_run</td><td class="l">A building in the sums with eal_event_table or eal_point above 0 while runs_read is 0 (no catalogue run brought 0.05 m or more to its walls, BD-6)</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 16827 flagged; 0 flagged. </td></tr><tr><td class="l">f6_loss_without_any_storm</td><td class="l">A building with eal_event_table above 0 and no row in the event-loss table: every storm&#x27;s wall depth below 0.05 m, so it reads as dry in every storm</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 16827 flagged; 0 flagged. </td></tr><tr><td class="l">f6_event_loss_dry_wall</td><td class="l">A row of the building event-loss table with loss above 0 while the depth at the wall (intensity + first-floor height) is under 0.05 m (BD-6), or a row read at the -4 ft clamp (BD-3) on a building whose basement is not Y</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 238833 flagged; 0 flagged; wall depth tolerance 1 mm (heights published to the mm) [P]. </td></tr><tr><td class="l">f6_loss_at_t_without_depth</td><td class="l">loss_{10,100,500}y_point above 0 while depth_{T}y_point is under 0.05 m (BD-6), buildings in the sums and every substation row (four families)</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 50529 flagged; 0 flagged. </td></tr><tr><td class="l">f6_substation_dry</td><td class="l">Substation event rows: depth_used_m equals depth_raw_m when that is 0.05 m or more and 0 below (BD-6); no ratio or loss above 0 where depth_used_m is under 0.05 m</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 2400 flagged; 0 flagged. </td></tr><tr><td class="l">f6_ratio_bounds</td><td class="l">Damage ratios in [0, 1] (building event rows, substation event rows, substation ratio at 1 in T); building EAL and loss at 1 in T between 0 and the building&#x27;s value</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 308589 flagged; 0 flagged; tolerance 1e-12 [P]. </td></tr><tr><td class="l">f6_loss_is_ratio_times_value</td><td class="l">Every event row: loss = damage ratio x the asset&#x27;s mid value (algorithms.md §15)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 241233 flagged; relative 1e-06 + $0.01 [P]. </td></tr><tr><td class="l">f6_ratio_monotone_in_depth</td><td class="l">Per asset (and per curve family for substations), the damage ratio does not fall as the depth read on its curve rises, over the catalogue storms</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 241233 flagged; 0 flagged; tolerance 1e-12 [P]. </td></tr><tr><td class="l">f6_rarity_order</td><td class="l">Per asset, depth, ratio and loss at 1 in 10 &lt;= 1 in 100 &lt;= 1 in 500 (point route; buildings in the sums and every substation family)</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 67404 flagged; 0 flagged. </td></tr><tr><td class="l">f6_event_sums</td><td class="l">Per catalogue year: the buildings&#x27; event losses add to main__buildings, and main__buildings + the family&#x27;s substation losses add to main__&lt;family&gt;</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 750 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f6_building_eal</td><td class="l">Per building in the sums: runs_read + runs_no_loss + runs_failed = the catalogue&#x27;s runs; runs_read = its rows in the event-loss table; eal_event_table = the sum over its rows of loss x the year&#x27;s mass</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 33654 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f6_year_table</td><td class="l">annual_losses.csv: mass = weight_years / M (1,000), masses sum to 1, and every published EAL (metrics.json results, every scenario and family, and buildings) equals the sum over years of loss x mass (the mean of the year-loss table)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 191 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f6_exceedance</td><td class="l">metrics.json exceedance_main, points [loss, P(L &gt; x), P(L &gt;= x)]: loss rising, both probabilities not rising, P(L &gt; x) &lt;= P(L &gt;= x), both recomputed from the year table (main__&lt;family&gt; with its masses)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 251 flagged; probability tolerance 1e-09 [P]. </td></tr><tr><td class="l">f6_one_in_t</td><td class="l">metrics.json loss_by_return_period_main: CRC&#x27;s VaR (smallest loss whose cumulative mass reaches 1 - 1/T) and the tools&#x27; 1 in T (largest x with P(L &gt;= x) &gt;= 1/T), recomputed from the year table</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 72 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_avoided_nonnegative</td><td class="l">Avoided loss &gt;= 0: every FM8 building column (buildings_fm8.csv), every substation measure row (substation_measures.csv) and every year of annual_avoided.csv; a value below 0 by less than 1e-12 of its baseline (at least $1) is rounding, counted apart</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 199137 flagged; below -1e-12 x max(baseline, $1) [P]. </td></tr><tr><td class="l">f7_avoided_bounds</td><td class="l">Avoided &lt;= the baseline (buildings and substations); eal_measure = eal_baseline - avoided_eal and avoided_eal_per_value = avoided_eal / value (substation rows)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 185817 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_break_even</td><td class="l">Break-even = avoided EAL x A(r, L), A = (1 - (1 + r)^-L) / r (algorithms.md §21), with the rates and the lives (main, low, high) stated in f7/metrics.json; FM8 per metre = break-even / perimeter; the annuity factors of fm7_grid</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 1716 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_sums</td><td class="l">FM8 portfolio figures (avoided, non-residential avoided, buildings with a benefit, baseline, perimeter, count) equal the sums over buildings_fm8.csv; the baseline equals F6&#x27;s buildings EAL year by year; annual_avoided x mass equals each published avoided EAL (FM8 portfolio; substations at the mid value)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 290 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_monotone_in_height</td><td class="l">Per building, FM8 avoided does not fall as H rises (0.3 to 0.9 m, each reading); the &#x27;hold&#x27; reading avoids no more than &#x27;zero&#x27; at the same H (it keeps r(0) where &#x27;zero&#x27; gives 0, algorithms.md §20); per substation, family and value, FM1 avoided does not fall from 0.3 to 0.9 m</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 218847 flagged; 1e-12 x max(baseline, $1) (buildings), $0.01 (substations) [P]. </td></tr><tr><td class="l">f7_fill_zero_at_high_end</td><td class="l">The citywide fill question (B2a §2.1) asked of FM8: buildings with a baseline loss whose avoided loss at the highest H (0.9 m, &#x27;zero&#x27; reading) is 0. FM8 leaves the curve below the first floor unchanged (algorithms.md §20), so a building whose every loss is below the floor gains nothing</td><td>2413 items</td><td>screen, no pass mark; |avoided| &lt;= 1e-12 x max(baseline, $1) [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 2413 of 5840 listed for a look.</td></tr><tr><td class="l">f8_trigger_levels</td><td class="l">Each set&#x27;s trigger levels recomputed from its years table (f8/years_&lt;set&gt;.csv, with its weights): attachment = the tools&#x27; level at the stated return period (25 y main, 10 y sensitivity; the smallest positive value if that level is 0), exhaustion = the 100-year level (algorithms.md §31); index (c)&#x27;s attachment is a fixed rule (2 of 12, CH-37), so only its level is recomputed; the share of years with a positive index</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 156 flagged; relative 1e-8 [P]. </td></tr><tr><td class="l">f8_payouts</td><td class="l">Per set and trigger set, payouts recomputed per year from the years table with the stated payout structure (0 below the attachment, 10% of the limit at it, linear to the limit at the exhaustion; algorithms.md §31): frequency of payment, pure premium, and where the set&#x27;s losses are published (F6 main__low; F9 extended.json) the loss-year shares, coverage ratio, overpayment and shortfall. So a payment can occur only in a year whose index meets the attachment</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 348 flagged; relative 1e-7 [P]. basis-risk figures not recomputed for more_years (no year-aligned losses published)</td></tr><tr><td class="l">f8_storm_panel</td><td class="l">The two storm panels (2021-09-01, 2023-09-29; 25-year and 10-year triggers): &#x27;paid&#x27; exactly when the value meets the attachment, the share of the limit by the payout structure, the attachment equal to the solver set&#x27;s trigger</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 16 flagged; share tolerance 1e-8 [P]. </td></tr><tr><td class="l">f8_day_scores</td><td class="l">Scores against the fused label recomputed from f8/day_indices.csv and f8/fused.csv: a flood day is fused P &gt;= 0.5, an index pays when it meets the solver set&#x27;s attachment (algorithms.md §34); days, flood days, days paid, the hit/miss table, precision, recall and PR-AUC; and the two-of-N vote from day_by_source.csv</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 269 flagged; exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 relative (day_indices.csv prints 6 significant digits) [P]. not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative</td></tr><tr><td class="l">f9_scores_from_predictions</td><td class="l">CSI, RMSE and reliability recomputed from the held-out predictions</td><td>–</td><td>not checked</td><td><span class="badge none">not judged</span></td><td class='l mute'>the held-out predictions are not published (they are in the cache, data/cache/flood/f9/predict/eval/, one compressed grid per year, not committed); only the scores and their hit/miss/false-alarm counts are in f9/scores.json</td></tr><tr><td class="l">f9_scores_from_counts</td><td class="l">f9/scores.json, every split: CSI at 0.1 and 0.3 m = hits / (hits + misses + false alarms) from its own published counts; ECE = cell-weighted mean |mean_p - solver wet share| over its published reliability bins (algorithms.md §28). A consistency check of the published scores, not of the predictions</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 15 flagged; 1e-4 (scores printed to 4 decimals) [P]. </td></tr><tr><td class="l">f9_extended_year_table</td><td class="l">f9/extended.json: each set&#x27;s EAL (Nirandjan) = the mean of its year-loss table (annual_totals_low; block masses for the 150 solver years, 1/years otherwise, algorithms.md §29); its exceedance curve rising in loss, falling in probability and equal to the table&#x27;s; the solver years equal F6&#x27;s main__low year by year</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 2208 flagged; relative 1e-09 + $0.01; probability 1e-09 [P]. </td></tr><tr><td class="l">top_losses</td><td class="l">The 0.1% of buildings in the sums with the largest EAL, each with its drivers</td><td>17 items</td><td>screen, no pass mark; top 0.1% [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 17 of 16827 listed for a look.</td></tr><tr><td class="l">robust_z_wet</td><td class="l">Within the study area (one area), buildings in the sums that are wet (runs_read &gt; 0: 0.05 m or more at the walls in some run) whose EAL has a robust z-score (x - median) / (1.4826 MAD) above 4 in size</td><td>4179 items</td><td>screen, no pass mark; |z| &gt; 4 [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 4179 of 10639 listed for a look.</td></tr><tr><td class="l">lone_wet</td><td class="l">A wet building (runs_read &gt; 0) while every other building within 50 m (projected x, y of assets_oed.csv; buildings without a failure) is dry in every run; a wet building with no other building within 50 m is counted, not listed</td><td>61 items</td><td>screen, no pass mark; 50 m [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 61 of 10639 listed for a look.</td></tr></tbody></table></div>
+<div class="scroll"><table class="data"><thead><tr><th class="l">Check</th><th class="l">Rule</th><th>Value</th><th>Threshold</th><th>Verdict</th><th class="l">Note</th></tr></thead><tbody><tr><td class="l">f6_loss_without_wet_run</td><td class="l">A building in the sums with eal_event_table or eal_point above 0 while runs_read is 0 (no catalogue run brought 0.05 m or more to its walls, BD-6)</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 16827 flagged; 0 flagged. </td></tr><tr><td class="l">f6_loss_without_any_storm</td><td class="l">A building with eal_event_table above 0 and no row in the event-loss table: every storm&#x27;s wall depth below 0.05 m, so it reads as dry in every storm</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 16827 flagged; 0 flagged. </td></tr><tr><td class="l">f6_event_loss_dry_wall</td><td class="l">A row of the building event-loss table with loss above 0 while the depth at the wall (intensity + first-floor height) is under 0.05 m (BD-6), or a row read at the -4 ft clamp (BD-3) on a building whose basement is not Y</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 238833 flagged; 0 flagged; wall depth tolerance 1 mm (heights published to the mm) [P]. </td></tr><tr><td class="l">f6_loss_at_t_without_depth</td><td class="l">loss_{10,100,500}y_point above 0 while depth_{T}y_point is under 0.05 m (BD-6), buildings in the sums and every substation row (four families)</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 50529 flagged; 0 flagged. </td></tr><tr><td class="l">f6_substation_dry</td><td class="l">Substation event rows: depth_used_m equals depth_raw_m when that is 0.05 m or more and 0 below (BD-6); no ratio or loss above 0 where depth_used_m is under 0.05 m</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 2400 flagged; 0 flagged. </td></tr><tr><td class="l">f6_ratio_bounds</td><td class="l">Damage ratios in [0, 1] (building event rows, substation event rows, substation ratio at 1 in T); building EAL and loss at 1 in T between 0 and the building&#x27;s value</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 308589 flagged; 0 flagged; tolerance 1e-12 [P]. </td></tr><tr><td class="l">f6_loss_is_ratio_times_value</td><td class="l">Every event row: loss = damage ratio x the asset&#x27;s mid value (algorithms.md §15)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 241233 flagged; relative 1e-06 + $0.01 [P]. </td></tr><tr><td class="l">f6_ratio_monotone_in_depth</td><td class="l">Per asset (and per curve family for substations), the damage ratio does not fall as the depth read on its curve rises, over the catalogue storms</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 241233 flagged; 0 flagged; tolerance 1e-12 [P]. </td></tr><tr><td class="l">f6_rarity_order</td><td class="l">Per asset, depth, ratio and loss at 1 in 10 &lt;= 1 in 100 &lt;= 1 in 500 (point route; buildings in the sums and every substation family)</td><td>0 items</td><td>0 items</td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 67404 flagged; 0 flagged. </td></tr><tr><td class="l">f6_event_sums</td><td class="l">Per catalogue year: the buildings&#x27; event losses add to main__buildings, and main__buildings + the family&#x27;s substation losses add to main__&lt;family&gt;</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 750 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f6_building_eal</td><td class="l">Per building in the sums: runs_read + runs_no_loss + runs_failed = the catalogue&#x27;s runs; runs_read = its rows in the event-loss table; eal_event_table = the sum over its rows of loss x the year&#x27;s mass</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 33654 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f6_year_table</td><td class="l">annual_losses.csv: mass = weight_years / M (1,000), masses sum to 1, and every published EAL (metrics.json results, every scenario and family, and buildings) equals the sum over years of loss x mass (the mean of the year-loss table)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 191 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f6_exceedance</td><td class="l">metrics.json exceedance_main, points [loss, P(L &gt; x), P(L &gt;= x)]: loss rising, both probabilities not rising, P(L &gt; x) &lt;= P(L &gt;= x), both recomputed from the year table (main__&lt;family&gt; with its masses)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 251 flagged; probability tolerance 1e-09 [P]. </td></tr><tr><td class="l">f6_one_in_t</td><td class="l">metrics.json loss_by_return_period_main: CRC&#x27;s VaR (smallest loss whose cumulative mass reaches 1 - 1/T) and the tools&#x27; 1 in T (largest x with P(L &gt;= x) &gt;= 1/T), recomputed from the year table</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 72 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_avoided_nonnegative</td><td class="l">Avoided loss &gt;= 0: every FM8 building column (buildings_fm8.csv), every substation measure row (substation_measures.csv) and every year of annual_avoided.csv; a value below 0 by less than 1e-12 of its baseline (at least $1) is rounding, counted apart</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 199137 flagged; below -1e-12 x max(baseline, $1) [P]. </td></tr><tr><td class="l">f7_avoided_bounds</td><td class="l">Avoided &lt;= the baseline (buildings and substations); eal_measure = eal_baseline - avoided_eal and avoided_eal_per_value = avoided_eal / value (substation rows)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 185817 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_break_even</td><td class="l">Break-even = avoided EAL x A(r, L), A = (1 - (1 + r)^-L) / r (algorithms.md §21), with the rates and the lives (main, low, high) stated in f7/metrics.json; FM8 per metre = break-even / perimeter; the annuity factors of fm7_grid</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 1716 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_sums</td><td class="l">FM8 portfolio figures (avoided, non-residential avoided, buildings with a benefit, baseline, perimeter, count) equal the sums over buildings_fm8.csv; the baseline equals F6&#x27;s buildings EAL year by year; annual_avoided x mass equals each published avoided EAL (FM8 portfolio; substations at the mid value)</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 290 flagged; relative 1e-09 + $0.01 [P]. </td></tr><tr><td class="l">f7_monotone_in_height</td><td class="l">Per building, FM8 avoided does not fall as H rises (0.3 to 0.9 m, each reading); the &#x27;hold&#x27; reading avoids no more than &#x27;zero&#x27; at the same H (it keeps r(0) where &#x27;zero&#x27; gives 0, algorithms.md §20); per substation, family and value, FM1 avoided does not fall from 0.3 to 0.9 m</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 218847 flagged; 1e-12 x max(baseline, $1) (buildings), $0.01 (substations) [P]. </td></tr><tr><td class="l">f7_fill_zero_at_high_end</td><td class="l">The citywide fill question (B2a §2.1) asked of FM8: buildings with a baseline loss whose avoided loss at the highest H (0.9 m, &#x27;zero&#x27; reading) is 0. Since CH-41 (2026-12-13) FM8 seals below the first floor too (algorithms.md §20), so only a building overtopped in every storm with a loss should gain nothing</td><td>4 items</td><td>screen, no pass mark; |avoided| &lt;= 1e-12 x max(baseline, $1) [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 4 of 5840 listed for a look.</td></tr><tr><td class="l">f8_trigger_levels</td><td class="l">Each set&#x27;s trigger levels recomputed from its years table (f8/years_&lt;set&gt;.csv, with its weights): attachment = the tools&#x27; level at the stated return period (25 y main, 10 y sensitivity; the smallest positive value if that level is 0), exhaustion = the 100-year level (algorithms.md §31); index (c)&#x27;s attachment is a fixed rule (2 of 12, CH-37), so only its level is recomputed; the share of years with a positive index</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 156 flagged; relative 1e-8 [P]. </td></tr><tr><td class="l">f8_payouts</td><td class="l">Per set and trigger set, payouts recomputed per year from the years table with the stated payout structure (0 below the attachment, 10% of the limit at it, linear to the limit at the exhaustion; algorithms.md §31): frequency of payment, pure premium, and where the set&#x27;s losses are published (F6 main__low; F9 extended.json) the loss-year shares, coverage ratio, overpayment and shortfall. So a payment can occur only in a year whose index meets the attachment</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 348 flagged; relative 1e-7 [P]. basis-risk figures not recomputed for more_years (no year-aligned losses published)</td></tr><tr><td class="l">f8_storm_panel</td><td class="l">The two storm panels (2021-09-01, 2023-09-29; 25-year and 10-year triggers): &#x27;paid&#x27; exactly when the value meets the attachment, the share of the limit by the payout structure, the attachment equal to the solver set&#x27;s trigger</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 16 flagged; share tolerance 1e-8 [P]. </td></tr><tr><td class="l">f8_day_scores</td><td class="l">Scores against the fused label recomputed from f8/day_indices.csv and f8/fused.csv: a flood day is fused P &gt;= 0.5, an index pays when it meets the solver set&#x27;s attachment (algorithms.md §34); days, flood days, days paid, the hit/miss table, precision, recall and PR-AUC; and the two-of-N vote from day_by_source.csv</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 269 flagged; exact counts; 1e-9 on rates; an index meets its attachment within 1e-9 relative (day_indices.csv prints round-trip digits since 2026-12-13) [P]. not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative</td></tr><tr><td class="l">f9_scores_from_predictions</td><td class="l">CSI, RMSE and reliability recomputed from the held-out predictions</td><td>–</td><td>not checked</td><td><span class="badge none">not judged</span></td><td class='l mute'>the held-out predictions are not published (they are in the cache, data/cache/flood/f9/predict/eval/, one compressed grid per year, not committed); only the scores and their hit/miss/false-alarm counts are in f9/scores.json</td></tr><tr><td class="l">f9_scores_from_counts</td><td class="l">f9/scores.json, every split: CSI at 0.1 and 0.3 m = hits / (hits + misses + false alarms) from its own published counts; ECE = cell-weighted mean |mean_p - solver wet share| over its published reliability bins (algorithms.md §28). A consistency check of the published scores, not of the predictions</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 15 flagged; 1e-4 (scores printed to 4 decimals) [P]. </td></tr><tr><td class="l">f9_extended_year_table</td><td class="l">f9/extended.json: each set&#x27;s EAL (Nirandjan) = the mean of its year-loss table (annual_totals_low; block masses for the 150 solver years, 1/years otherwise, algorithms.md §29); its exceedance curve rising in loss, falling in probability and equal to the table&#x27;s; the solver years equal F6&#x27;s main__low year by year</td><td>0 items</td><td>0 items <span class="proposed">proposed</span></td><td><span class="badge pass">pass</span></td><td class='l mute'>invariant: 0 of 2208 flagged; relative 1e-09 + $0.01; probability 1e-09 [P]. </td></tr><tr><td class="l">top_losses</td><td class="l">The 0.1% of buildings in the sums with the largest EAL, each with its drivers</td><td>17 items</td><td>screen, no pass mark; top 0.1% [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 17 of 16827 listed for a look.</td></tr><tr><td class="l">lone_wet</td><td class="l">A wet building (runs_read &gt; 0) while every other building within 50 m (projected x, y of assets_oed.csv; buildings without a failure) is dry in every run; a wet building with no other building within 50 m is counted, not listed</td><td>61 items</td><td>screen, no pass mark; 50 m [P] <span class="proposed">proposed</span></td><td><span class="badge none">not judged</span></td><td class='l mute'>screen: 61 of 10639 listed for a look.</td></tr></tbody></table></div>
 <p class="caption"><b>Numbers.</b> Reads F6 to F9&#x27;s published files as a user would; imports no code that built them.</p>
-<div class="scroll"><table class="data kv"><thead><tr><th class="l">Number</th><th>Value</th></tr></thead><tbody><tr><td class="l">by_check</td><td>{&quot;f6_building_eal&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 33654, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_event_loss_dry_wall&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 238833, &quot;n_flagged&quot;: 0, &quot;rows_read_at_minus_4ft&quot;: 93384, &quot;smallest_wall_depth_m_not_clamped&quot;: 0.05000019073486328, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_event_sums&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 750, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_exceedance&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 251, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_at_t_without_depth&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 50529, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_is_ratio_times_value&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 241233, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_without_any_storm&quot;: {&quot;buildings_with_rows&quot;: 10639, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 16827, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_without_wet_run&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 16827, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_one_in_t&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 72, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_rarity_order&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 67404, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_ratio_bounds&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 308589, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_ratio_monotone_in_depth&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 241233, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_substation_dry&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 2400, &quot;n_flagged&quot;: 0, &quot;rows_set_dry&quot;: 2012, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_year_table&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 191, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f7_avoided_bounds&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 185817, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_avoided_nonnegative&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;most_negative_usd&quot;: -1.86264514923e-09, &quot;n_examined&quot;: 199137, &quot;n_flagged&quot;: 0, &quot;negative_within_rounding&quot;: 3353, &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_break_even&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;lives&quot;: {&quot;FM1&quot;: [30, 15, 50], &quot;FM2&quot;: [50, 30, 50], &quot;FM8&quot;: [20, 15, 30]}, &quot;n_examined&quot;: 1716, &quot;n_flagged&quot;: 0, &quot;rates&quot;: [0.07, 0.031], &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_fill_zero_at_high_end&quot;: {&quot;avoided_zero_at_top_height_hold_reading&quot;: 2419, &quot;avoided_zero_at_top_height_zero_reading&quot;: 2413, &quot;baseline_eal_of_flagged_usd&quot;: 9328928.570972923, &quot;buildings_with_baseline_loss&quot;: 5840, &quot;flagged_non_residential&quot;: 220, &quot;flagged_with_a_loss_at_or_above_the_floor&quot;: 4, &quot;flagged_with_basement_Y&quot;: 1278, &quot;flagged_with_every_loss_above_the_floor_lies_above_h&quot;: 4, &quot;flagged_with_every_loss_below_the_floor&quot;: 2409, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 5840, &quot;n_flagged&quot;: 2413, &quot;stage&quot;: &quot;F7&quot;, &quot;top_height_m&quot;: 0.9}, &quot;f7_monotone_in_height&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 218847, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_sums&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 290, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F7&quot;}, &quot;f8_day_scores&quot;: {&quot;flood_days_p_ge_0_5&quot;: 9, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 269, &quot;n_flagged&quot;: 0, &quot;paid_only_within_print_rounding&quot;: [&quot;scores_10y|c_sensors|2025-08-13&quot;], &quot;stage&quot;: &quot;F8&quot;}, &quot;f8_payouts&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 348, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f8_storm_panel&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 16, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f8_trigger_levels&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 156, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f9_extended_year_table&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 2208, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F9&quot;}, &quot;f9_scores_from_counts&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 15, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F9&quot;}, &quot;lone_wet&quot;: {&quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 10639, &quot;n_flagged&quot;: 61, &quot;stage&quot;: &quot;F6&quot;, &quot;wet_without_any_building_within_r&quot;: 288}, &quot;robust_z_wet&quot;: {&quot;eal_at_z_4_usd&quot;: 458.40949351385876, &quot;kind&quot;: &quot;screen&quot;, &quot;mad_scaled_usd&quot;: 98.06618883233969, &quot;median_usd&quot;: 66.1447381845, &quot;n_examined&quot;: 10639, &quot;n_flagged&quot;: 4179, &quot;stage&quot;: &quot;F6&quot;, &quot;wet_buildings&quot;: 10639, &quot;wet_with_eal_0&quot;: 4799}, &quot;top_losses&quot;: {&quot;cut_usd&quot;: 580842.473801, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 16827, &quot;n_flagged&quot;: 17, &quot;share_of_buildings_eal&quot;: 0.2386660022792766, &quot;stage&quot;: &quot;F6&quot;}}</td></tr><tr><td class="l">checker_commit</td><td>03f73181bdd0976d9f27d393eed0d66b1b14a821-dirty</td></tr><tr><td class="l">event_table_read</td><td>true</td></tr></tbody></table></div>
+<div class="scroll"><table class="data kv"><thead><tr><th class="l">Number</th><th>Value</th></tr></thead><tbody><tr><td class="l">by_check</td><td>{&quot;f6_building_eal&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 33654, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_event_loss_dry_wall&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 238833, &quot;n_flagged&quot;: 0, &quot;rows_read_at_minus_4ft&quot;: 93384, &quot;smallest_wall_depth_m_not_clamped&quot;: 0.05000019073486328, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_event_sums&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 750, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_exceedance&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 251, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_at_t_without_depth&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 50529, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_is_ratio_times_value&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 241233, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_without_any_storm&quot;: {&quot;buildings_with_rows&quot;: 10639, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 16827, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_loss_without_wet_run&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 16827, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_one_in_t&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 72, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_rarity_order&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 67404, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_ratio_bounds&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 308589, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_ratio_monotone_in_depth&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 241233, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_substation_dry&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 2400, &quot;n_flagged&quot;: 0, &quot;rows_set_dry&quot;: 2012, &quot;stage&quot;: &quot;F6&quot;}, &quot;f6_year_table&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 191, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F6&quot;}, &quot;f7_avoided_bounds&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 185817, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_avoided_nonnegative&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;most_negative_usd&quot;: -1.86264514923e-09, &quot;n_examined&quot;: 199137, &quot;n_flagged&quot;: 0, &quot;negative_within_rounding&quot;: 27, &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_break_even&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;lives&quot;: {&quot;FM1&quot;: [30, 15, 50], &quot;FM2&quot;: [50, 30, 50], &quot;FM8&quot;: [20, 15, 30]}, &quot;n_examined&quot;: 1716, &quot;n_flagged&quot;: 0, &quot;rates&quot;: [0.07, 0.031], &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_fill_zero_at_high_end&quot;: {&quot;avoided_zero_at_top_height_hold_reading&quot;: 2419, &quot;avoided_zero_at_top_height_zero_reading&quot;: 4, &quot;baseline_eal_of_flagged_usd&quot;: 72187.35680513999, &quot;buildings_with_baseline_loss&quot;: 5840, &quot;flagged_non_residential&quot;: 1, &quot;flagged_with_a_loss_at_or_above_the_floor&quot;: 4, &quot;flagged_with_basement_Y&quot;: 2, &quot;flagged_with_every_loss_above_the_floor_lies_above_h&quot;: 4, &quot;flagged_with_every_loss_below_the_floor&quot;: 0, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 5840, &quot;n_flagged&quot;: 4, &quot;stage&quot;: &quot;F7&quot;, &quot;top_height_m&quot;: 0.9}, &quot;f7_monotone_in_height&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 218847, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F7&quot;}, &quot;f7_sums&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 290, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F7&quot;}, &quot;f8_day_scores&quot;: {&quot;flood_days_p_ge_0_5&quot;: 9, &quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 269, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f8_payouts&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 348, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f8_storm_panel&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 16, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f8_trigger_levels&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 156, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F8&quot;}, &quot;f9_extended_year_table&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 2208, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F9&quot;}, &quot;f9_scores_from_counts&quot;: {&quot;kind&quot;: &quot;invariant&quot;, &quot;n_examined&quot;: 15, &quot;n_flagged&quot;: 0, &quot;stage&quot;: &quot;F9&quot;}, &quot;lone_wet&quot;: {&quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 10639, &quot;n_flagged&quot;: 61, &quot;stage&quot;: &quot;F6&quot;, &quot;wet_without_any_building_within_r&quot;: 288}, &quot;top_losses&quot;: {&quot;cut_usd&quot;: 580842.473801, &quot;kind&quot;: &quot;screen&quot;, &quot;n_examined&quot;: 16827, &quot;n_flagged&quot;: 17, &quot;share_of_buildings_eal&quot;: 0.2386660022792766, &quot;stage&quot;: &quot;F6&quot;}}</td></tr><tr><td class="l">check_version</td><td>2</td></tr><tr><td class="l">checker_commit</td><td>5e053b10d7e31c11fe8404307c56690be7f9813a</td></tr><tr><td class="l">event_table_read</td><td>true</td></tr></tbody></table></div>
 <p class="caption"><b>Parameters.</b> Reads F6 to F9&#x27;s published files as a user would; imports no code that built them.</p>
-<div class="scroll"><table class="data"><thead><tr><th class="l">Parameter</th><th>Value</th><th>Tag</th><th class="l">Source</th></tr></thead><tbody><tr><td class="l">dry_threshold_m</td><td>0.05</td><td><span class="tag">[P]</span></td><td class="l mute">loss-rules.md BD-6 (accepted CH-34)</td></tr><tr><td class="l">curve_lowest_point_m</td><td>-1.2192</td><td><span class="tag">[S]</span></td><td class="l mute">loss-rules.md BD-3 (Hazus -4 ft)</td></tr><tr><td class="l">flood_day_p</td><td>0.5</td><td><span class="tag">[P]</span></td><td class="l mute">algorithms.md §34</td></tr><tr><td class="l">payout_share_at_attachment</td><td>0.1</td><td><span class="tag">[P]</span></td><td class="l mute">algorithms.md §31</td></tr><tr><td class="l">rtol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">atol_usd</td><td>0.01</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">ratio_tol</td><td>1e-12</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">loss_rtol</td><td>1e-06</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">ffh_rounding_m</td><td>0.001</td><td><span class="tag">[P]</span></td><td class="l mute">buildings.csv ffh_m in millimetres</td></tr><tr><td class="l">avoided_rtol</td><td>1e-12</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3 (1e-12 rounding)</td></tr><tr><td class="l">prob_atol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">trigger_rtol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">top_share</td><td>0.001</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">robust_z_limit</td><td>4.0</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">mad_scale</td><td>1.4826</td><td><span class="tag">[S]</span></td><td class="l mute">normal-consistency constant of the MAD</td></tr><tr><td class="l">lone_wet_radius_m</td><td>50.0</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr></tbody></table></div>
+<div class="scroll"><table class="data"><thead><tr><th class="l">Parameter</th><th>Value</th><th>Tag</th><th class="l">Source</th></tr></thead><tbody><tr><td class="l">dry_threshold_m</td><td>0.05</td><td><span class="tag">[P]</span></td><td class="l mute">loss-rules.md BD-6 (accepted CH-34)</td></tr><tr><td class="l">curve_lowest_point_m</td><td>-1.2192</td><td><span class="tag">[S]</span></td><td class="l mute">loss-rules.md BD-3 (Hazus -4 ft)</td></tr><tr><td class="l">flood_day_p</td><td>0.5</td><td><span class="tag">[P]</span></td><td class="l mute">algorithms.md §34</td></tr><tr><td class="l">payout_share_at_attachment</td><td>0.1</td><td><span class="tag">[P]</span></td><td class="l mute">algorithms.md §31</td></tr><tr><td class="l">rtol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">atol_usd</td><td>0.01</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">ratio_tol</td><td>1e-12</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">loss_rtol</td><td>1e-06</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">ffh_rounding_m</td><td>0.001</td><td><span class="tag">[P]</span></td><td class="l mute">buildings.csv ffh_m in millimetres</td></tr><tr><td class="l">avoided_rtol</td><td>1e-12</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3 (1e-12 rounding)</td></tr><tr><td class="l">prob_atol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">trigger_rtol</td><td>1e-09</td><td><span class="tag">[P]</span></td><td class="l mute">brief of stage B3</td></tr><tr><td class="l">top_share</td><td>0.001</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr><tr><td class="l">lone_wet_radius_m</td><td>50.0</td><td><span class="tag">[P]</span></td><td class="l mute">plan-validation-tier.md §5.3</td></tr></tbody></table></div>
 <details class="table"><summary>Table <code>examples</code></summary><p class="caption"><b>Table examples.</b> Reads F6 to F9&#x27;s published files as a user would; imports no code that built them.</p><pre>{
  &quot;f7_fill_zero_at_high_end&quot;: [
   {
-   &quot;item&quot;: &quot;B-3059901&quot;,
+   &quot;item&quot;: &quot;B-3000203&quot;,
    &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
    &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.282,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 1.210719347e-11,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 395641.862324,
-    &quot;occupancy&quot;: &quot;RES3A&quot;
+    &quot;_basement&quot;: &quot;N&quot;,
+    &quot;_ffh_m&quot;: 0.608,
+    &quot;_loss_rows_at_or_above_floor&quot;: 32.0,
+    &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
+    &quot;curve_id&quot;: &quot;hazus_struct_643&quot;,
+    &quot;eal_baseline&quot;: 62701.3222448,
+    &quot;occupancy&quot;: &quot;EDU1&quot;
    }
   },
   {
-   &quot;item&quot;: &quot;B-3425049&quot;,
+   &quot;item&quot;: &quot;B-3393659&quot;,
    &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
    &quot;values&quot;: {
     &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.6096,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
+    &quot;_ffh_m&quot;: 0.346,
+    &quot;_loss_rows_at_or_above_floor&quot;: 3.0,
     &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
     &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 287948.861948,
-    &quot;occupancy&quot;: &quot;RES3A&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3425618&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.311,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: -6.053596735e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 280522.04423,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3391206&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.214,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 9.31322574615e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 268560.69316,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3426036&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.6096,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 236759.207533,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3378426&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.076,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: -1.86264514923e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 233747.764614,
-    &quot;occupancy&quot;: &quot;RES3A&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3329928&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.184,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: -2.79396772385e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 199166.178064,
-    &quot;occupancy&quot;: &quot;RES3E&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3329438&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.261,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 186343.156582,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3059538&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.881,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 1.86264514923e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 180746.557313,
-    &quot;occupancy&quot;: &quot;RES3B&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3055137&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 2.141,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 3.72529029846e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 160819.089176,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3425050&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.6096,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 4.65661287308e-13,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 138001.392357,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3251736&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.196,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 1.86264514923e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 134320.484595,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3070393&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.161,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: -4.19095158577e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 100543.946306,
+    &quot;eal_baseline&quot;: 3902.57644927,
     &quot;occupancy&quot;: &quot;RES3D&quot;
    }
   },
   {
-   &quot;item&quot;: &quot;B-3324252&quot;,
+   &quot;item&quot;: &quot;B-3060024&quot;,
    &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
    &quot;values&quot;: {
     &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 1.152,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 9.31322574615e-13,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 97661.0801223,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3424477&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.6096,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
+    &quot;_ffh_m&quot;: -2.936,
+    &quot;_loss_rows_at_or_above_floor&quot;: 17.0,
     &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
     &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 91922.8349513,
-    &quot;occupancy&quot;: &quot;RES3E&quot;
+    &quot;eal_baseline&quot;: 3714.04122202,
+    &quot;occupancy&quot;: &quot;RES3A&quot;
    }
   },
   {
-   &quot;item&quot;: &quot;B-3421592&quot;,
+   &quot;item&quot;: &quot;B-3061080&quot;,
    &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
    &quot;values&quot;: {
     &quot;_basement&quot;: &quot;N&quot;,
-    &quot;_ffh_m&quot;: 0.202,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: -1.86264514923e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;eal_baseline&quot;: 91182.0316926,
-    &quot;occupancy&quot;: &quot;RES3E&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3426082&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.6096,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
+    &quot;_ffh_m&quot;: 1.259,
+    &quot;_loss_rows_at_or_above_floor&quot;: 1.0,
     &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 85631.6009969,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3413974&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.631,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 0.0,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 85348.6558021,
-    &quot;occupancy&quot;: &quot;RES3E&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3421412&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.14,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 3.25962901115e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 76846.2897609,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3058256&quot;,
-   &quot;reason&quot;: &quot;FM8 avoids nothing at the top H&quot;,
-   &quot;values&quot;: {
-    &quot;_basement&quot;: &quot;Y&quot;,
-    &quot;_ffh_m&quot;: 0.941,
-    &quot;_loss_rows_at_or_above_floor&quot;: 0.0,
-    &quot;avoided_FM8_H0.9_zero&quot;: 1.39698386192e-12,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;eal_baseline&quot;: 72158.2608034,
-    &quot;occupancy&quot;: &quot;RES3F&quot;
+    &quot;curve_id&quot;: &quot;hazus_struct_215&quot;,
+    &quot;eal_baseline&quot;: 1869.41688905,
+    &quot;occupancy&quot;: &quot;RES6&quot;
    }
   }
  ],
@@ -36045,348 +35837,6 @@ src/flood_lab/facts/; do not edit -->
     &quot;runs_read&quot;: 33,
     &quot;x&quot;: 588823.37,
     &quot;y&quot;: 4505020.887
-   }
-  }
- ],
- &quot;robust_z_wet&quot;: [
-  {
-   &quot;item&quot;: &quot;B-3424451&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 59234.44971929196,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.931611061096,
-    &quot;eal_event_table&quot;: 5808962.87629,
-    &quot;ffh_m&quot;: 0.002,
-    &quot;loss_100y_point&quot;: 109017058.859,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 42,
-    &quot;value_mid_usd_2026&quot;: 388653931.772,
-    &quot;value_substitute&quot;: true
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3398150&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 15938.404558211732,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.248488426208,
-    &quot;eal_event_table&quot;: 1563084.73583,
-    &quot;ffh_m&quot;: 0.031,
-    &quot;loss_100y_point&quot;: 21367048.4206,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 42,
-    &quot;value_mid_usd_2026&quot;: 135978538.396,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3396741&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 15690.77122638604,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 2.46499061584,
-    &quot;eal_event_table&quot;: 1538800.27875,
-    &quot;ffh_m&quot;: 0.011,
-    &quot;loss_100y_point&quot;: 29279337.5518,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 45,
-    &quot;value_mid_usd_2026&quot;: 67929871.7808,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3048341&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 14714.216687453874,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_475&quot;,
-    &quot;depth_100y_point&quot;: 1.79323816299,
-    &quot;eal_event_table&quot;: 1443033.29693,
-    &quot;ffh_m&quot;: 0.59,
-    &quot;loss_100y_point&quot;: 40986839.2425,
-    &quot;occupancy&quot;: &quot;COM7&quot;,
-    &quot;runs_read&quot;: 42,
-    &quot;value_mid_usd_2026&quot;: 293862355.439,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3424124&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 13540.021933675222,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.423753738403,
-    &quot;eal_event_table&quot;: 1327884.49248,
-    &quot;ffh_m&quot;: 0.084,
-    &quot;loss_100y_point&quot;: 29390402.7485,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 34,
-    &quot;value_mid_usd_2026&quot;: 172558904.701,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3391840&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 11534.3755969315,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.867902755737,
-    &quot;eal_event_table&quot;: 1131198.40009,
-    &quot;ffh_m&quot;: 0.004,
-    &quot;loss_100y_point&quot;: 28540727.4108,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 36,
-    &quot;value_mid_usd_2026&quot;: 103773218.524,
-    &quot;value_substitute&quot;: true
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3062572&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 11024.432653339627,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.0530605316162,
-    &quot;eal_event_table&quot;: 1081190.23909,
-    &quot;ffh_m&quot;: 0.038,
-    &quot;loss_100y_point&quot;: 20797009.5453,
-    &quot;occupancy&quot;: &quot;RES3E&quot;,
-    &quot;runs_read&quot;: 36,
-    &quot;value_mid_usd_2026&quot;: 138191516.456,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3413889&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 9202.663560533967,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.807464599609,
-    &quot;eal_event_table&quot;: 902536.287226,
-    &quot;ffh_m&quot;: 0.11,
-    &quot;loss_100y_point&quot;: 30927962.7003,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 27,
-    &quot;value_mid_usd_2026&quot;: 119575453.424,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3000519&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 8871.133659218189,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_431&quot;,
-    &quot;depth_100y_point&quot;: 0.805852890015,
-    &quot;eal_event_table&quot;: 870024.41332,
-    &quot;ffh_m&quot;: 0.008,
-    &quot;loss_100y_point&quot;: 23911325.1357,
-    &quot;occupancy&quot;: &quot;COM4&quot;,
-    &quot;runs_read&quot;: 41,
-    &quot;value_mid_usd_2026&quot;: 121341772.149,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3000037&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 8029.634555515016,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 1.13064312935,
-    &quot;eal_event_table&quot;: 787501.803314,
-    &quot;ffh_m&quot;: 0.02,
-    &quot;loss_100y_point&quot;: 16293904.7256,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 37,
-    &quot;value_mid_usd_2026&quot;: 56884493.9232,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3058223&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 7378.186683739127,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.552875518799,
-    &quot;eal_event_table&quot;: 723616.793306,
-    &quot;ffh_m&quot;: 0.543,
-    &quot;loss_100y_point&quot;: 31631122.81,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 38,
-    &quot;value_mid_usd_2026&quot;: 210419645.687,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3424177&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 7334.611343778625,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 1.64100146294,
-    &quot;eal_event_table&quot;: 719343.525789,
-    &quot;ffh_m&quot;: 0.081,
-    &quot;loss_100y_point&quot;: 15495078.3211,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 40,
-    &quot;value_mid_usd_2026&quot;: 48326922.7789,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3391186&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 7326.679977359056,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.358878612518,
-    &quot;eal_event_table&quot;: 718565.726912,
-    &quot;ffh_m&quot;: 0.052,
-    &quot;loss_100y_point&quot;: 10663352.9686,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 39,
-    &quot;value_mid_usd_2026&quot;: 66391277.6443,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3255603&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 7243.892371817658,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_467&quot;,
-    &quot;depth_100y_point&quot;: 0.599427223206,
-    &quot;eal_event_table&quot;: 710447.061954,
-    &quot;ffh_m&quot;: 0.102,
-    &quot;loss_100y_point&quot;: 39880382.8685,
-    &quot;occupancy&quot;: &quot;COM5&quot;,
-    &quot;runs_read&quot;: 25,
-    &quot;value_mid_usd_2026&quot;: 362548935.168,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3426897&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 6639.140482056827,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_375&quot;,
-    &quot;depth_100y_point&quot;: 0.434518098831,
-    &quot;eal_event_table&quot;: 651141.348936,
-    &quot;ffh_m&quot;: 0.0762,
-    &quot;loss_100y_point&quot;: 16314193.488,
-    &quot;occupancy&quot;: &quot;COM3&quot;,
-    &quot;runs_read&quot;: 35,
-    &quot;value_mid_usd_2026&quot;: 171246106.503,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3338413&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 6428.332848170451,
-    &quot;basement&quot;: &quot;Y&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_205&quot;,
-    &quot;depth_100y_point&quot;: 1.06018614769,
-    &quot;eal_event_table&quot;: 630468.247704,
-    &quot;ffh_m&quot;: 0.311,
-    &quot;loss_100y_point&quot;: 12051756.9541,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 47,
-    &quot;value_mid_usd_2026&quot;: 56385444.7054,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3398096&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 5922.289180175528,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.765652894974,
-    &quot;eal_event_table&quot;: 580842.473801,
-    &quot;ffh_m&quot;: 0.027,
-    &quot;loss_100y_point&quot;: 13387172.6049,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 37,
-    &quot;value_mid_usd_2026&quot;: 50959527.2246,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3418255&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 5796.249929898026,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.291651725769,
-    &quot;eal_event_table&quot;: 568482.284883,
-    &quot;ffh_m&quot;: -0.133,
-    &quot;loss_100y_point&quot;: 11145948.9272,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 38,
-    &quot;value_mid_usd_2026&quot;: 57044830.7491,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3000265&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 5750.932534382657,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_431&quot;,
-    &quot;depth_100y_point&quot;: 0.821782112122,
-    &quot;eal_event_table&quot;: 564038.180617,
-    &quot;ffh_m&quot;: 0.107,
-    &quot;loss_100y_point&quot;: 18777004.9404,
-    &quot;occupancy&quot;: &quot;COM4&quot;,
-    &quot;runs_read&quot;: 38,
-    &quot;value_mid_usd_2026&quot;: 103909633.791,
-    &quot;value_substitute&quot;: false
-   }
-  },
-  {
-   &quot;item&quot;: &quot;B-3400332&quot;,
-   &quot;reason&quot;: &quot;|z| above 4&quot;,
-   &quot;values&quot;: {
-    &quot;_robust_z&quot;: 5701.98294123382,
-    &quot;basement&quot;: &quot;N&quot;,
-    &quot;curve_id&quot;: &quot;hazus_struct_204&quot;,
-    &quot;depth_100y_point&quot;: 0.624173164368,
-    &quot;eal_event_table&quot;: 559237.880572,
-    &quot;ffh_m&quot;: 0.147,
-    &quot;loss_100y_point&quot;: 13244109.3027,
-    &quot;occupancy&quot;: &quot;RES3F&quot;,
-    &quot;runs_read&quot;: 39,
-    &quot;value_mid_usd_2026&quot;: 62798770.8838,
-    &quot;value_substitute&quot;: false
    }
   }
  ],
@@ -36880,7 +36330,7 @@ src/flood_lab/facts/; do not edit -->
   &quot;id&quot;: &quot;f7_fill_zero_at_high_end&quot;,
   &quot;kind&quot;: &quot;screen&quot;,
   &quot;n_examined&quot;: 5840,
-  &quot;n_flagged&quot;: 2413,
+  &quot;n_flagged&quot;: 4,
   &quot;note&quot;: &quot;&quot;,
   &quot;stage&quot;: &quot;F7&quot;,
   &quot;tag&quot;: &quot;P&quot;,
@@ -36928,7 +36378,7 @@ src/flood_lab/facts/; do not edit -->
   &quot;note&quot;: &quot;not recomputed: scores|groundsource_as_negative, scores_10y|groundsource_as_negative&quot;,
   &quot;stage&quot;: &quot;F8&quot;,
   &quot;tag&quot;: &quot;P&quot;,
-  &quot;threshold&quot;: &quot;exact counts; 1e-9 on rates; an index meets its attachment within 1e-5 relative (day_indices.csv prints 6 significant digits) [P]&quot;
+  &quot;threshold&quot;: &quot;exact counts; 1e-9 on rates; an index meets its attachment within 1e-9 relative (day_indices.csv prints round-trip digits since 2026-12-13) [P]&quot;
  },
  {
   &quot;checked&quot;: false,
@@ -36976,17 +36426,6 @@ src/flood_lab/facts/; do not edit -->
  },
  {
   &quot;checked&quot;: true,
-  &quot;id&quot;: &quot;robust_z_wet&quot;,
-  &quot;kind&quot;: &quot;screen&quot;,
-  &quot;n_examined&quot;: 10639,
-  &quot;n_flagged&quot;: 4179,
-  &quot;note&quot;: &quot;&quot;,
-  &quot;stage&quot;: &quot;F6&quot;,
-  &quot;tag&quot;: &quot;P&quot;,
-  &quot;threshold&quot;: &quot;|z| &gt; 4 [P]&quot;
- },
- {
-  &quot;checked&quot;: true,
   &quot;id&quot;: &quot;lone_wet&quot;,
   &quot;kind&quot;: &quot;screen&quot;,
   &quot;n_examined&quot;: 10639,
@@ -36997,7 +36436,7 @@ src/flood_lab/facts/; do not edit -->
   &quot;threshold&quot;: &quot;50 m [P]&quot;
  }
 ]</pre></details>
-<details class="table"><summary>Inputs</summary><p class="caption"><b>Inputs.</b> Reads F6 to F9&#x27;s published files as a user would; imports no code that built them.</p><div class="scroll"><table class="data"><thead><tr><th class="l">Path</th><th>Bytes</th><th class="l">SHA-256</th></tr></thead><tbody><tr><td class="l">site/flood/data/f6/buildings.csv</td><td>2161395</td><td class="l"><code>d6af26037c8eb30b76860fe27b561ba43c6cf42e4aaec556fd533d4d5efaac15</code></td></tr><tr><td class="l">site/flood/data/f6/substations.csv</td><td>5695</td><td class="l"><code>78cf39b723af2d356c21b53cd85616bcdd4738ce877ed402115aecc32602e4bb</code></td></tr><tr><td class="l">site/flood/data/f6/substation_event_losses.csv</td><td>163373</td><td class="l"><code>ea9e4bc970d4fe93fd4ad13c7220c7d36525e24e6b01abd96f1dd3630a311ead</code></td></tr><tr><td class="l">site/flood/data/f6/annual_losses.csv</td><td>51360</td><td class="l"><code>2f7d9deab4a2af3848c013f5a818c13bc9d0be03fffc1492583f73628b1684bc</code></td></tr><tr><td class="l">site/flood/data/f6/metrics.json</td><td>62560</td><td class="l"><code>a65f7361fb5df44ed7c4b9286719d0ca08adc78db5c0c931652db479a292713a</code></td></tr><tr><td class="l">site/flood/data/assets_oed.csv</td><td>5811602</td><td class="l"><code>1ea90d67871a479ccbc0d6bad05da7c2dd831ebf8d9ea03ed7d254cef10260f1</code></td></tr><tr><td class="l">site/flood/data/f7/buildings_fm8.csv</td><td>2082341</td><td class="l"><code>eef60459f273b0ea59199a484c34d88bb0c62ff65401761eae92fc17b7e84d91</code></td></tr><tr><td class="l">site/flood/data/f7/substation_measures.csv</td><td>39189</td><td class="l"><code>0aeb17ce44be6664b42c0440910cd61356cb52decfaa313900023aef022d945b</code></td></tr><tr><td class="l">site/flood/data/f7/annual_avoided.csv</td><td>66443</td><td class="l"><code>666b217b163870761f9fc2062be6237f43fe1d3e4a6ce905a5e851bbc561b28e</code></td></tr><tr><td class="l">site/flood/data/f7/metrics.json</td><td>113874</td><td class="l"><code>34af3b2089ca9be2272ff4f71871e80eb60671447c7996fe18072023542d89bf</code></td></tr><tr><td class="l">site/flood/data/f8/results.json</td><td>214857</td><td class="l"><code>6800b42aef7aebe02cf1358ed9f21bede12c9603afeb1de2b591fd6dd3db339f</code></td></tr><tr><td class="l">site/flood/data/f8/years_solver.csv</td><td>7855</td><td class="l"><code>dd9e888ae078c548acfa80c045b18beadc3d150e7d1eeb5774fb204dc17e37bc</code></td></tr><tr><td class="l">site/flood/data/f8/years_extended.csv</td><td>53076</td><td class="l"><code>d562b29120c8ab5c79e672ef2356324aabd083ebcffc78c0c21fb548f1c0f07d</code></td></tr><tr><td class="l">site/flood/data/f8/years_more_years.csv</td><td>298007</td><td class="l"><code>07ca499365f9baf3870b3af937202f1f37cda56092a618087e6fdfde8ebba948</code></td></tr><tr><td class="l">site/flood/data/f8/years_emulator_on_runs.csv</td><td>8195</td><td class="l"><code>76b50bb9150f0324249482e9741c284ac21531db674ac8112d88c6a0e9831eef</code></td></tr><tr><td class="l">site/flood/data/f8/day_indices.csv</td><td>13240</td><td class="l"><code>80cd22a96f216d47d20d6e8ded92b3e218834faec99a36a2a59dc57eb1eb7137</code></td></tr><tr><td class="l">site/flood/data/f8/fused.csv</td><td>7152</td><td class="l"><code>b79fd84f8451b38a57393029939ab06ee9084798bbc964c4be91973a5ccf2fef</code></td></tr><tr><td class="l">site/flood/data/f8/day_by_source.csv</td><td>4280</td><td class="l"><code>77298d357ab15ead344c9767cccb0f8e39b212ccce3b4852ed0176a9377d0dfe</code></td></tr><tr><td class="l">site/flood/data/f9/scores.json</td><td>20743</td><td class="l"><code>979866df072d742b7132ce9e1e5aa0d3a93916641be975e02d62d5dcd0a211c6</code></td></tr><tr><td class="l">site/flood/data/f9/extended.json</td><td>356310</td><td class="l"><code>0082d00a4ba92f9f2e3b6234ae2410ad2c236800a9818b5830a4f4b470dd5cfa</code></td></tr><tr><td class="l">data/cache/flood/f6/event_losses_buildings_main.parquet</td><td>4835579</td><td class="l"><code>7c0b6a09d84abac7b7d618d82d76f23824e026718b1767176d12ed8294c84fd1</code></td></tr></tbody></table></div></details>
+<details class="table"><summary>Inputs</summary><p class="caption"><b>Inputs.</b> Reads F6 to F9&#x27;s published files as a user would; imports no code that built them.</p><div class="scroll"><table class="data"><thead><tr><th class="l">Path</th><th>Bytes</th><th class="l">SHA-256</th></tr></thead><tbody><tr><td class="l">site/flood/data/f6/buildings.csv</td><td>2161395</td><td class="l"><code>d6af26037c8eb30b76860fe27b561ba43c6cf42e4aaec556fd533d4d5efaac15</code></td></tr><tr><td class="l">site/flood/data/f6/substations.csv</td><td>5695</td><td class="l"><code>78cf39b723af2d356c21b53cd85616bcdd4738ce877ed402115aecc32602e4bb</code></td></tr><tr><td class="l">site/flood/data/f6/substation_event_losses.csv</td><td>163373</td><td class="l"><code>ea9e4bc970d4fe93fd4ad13c7220c7d36525e24e6b01abd96f1dd3630a311ead</code></td></tr><tr><td class="l">site/flood/data/f6/annual_losses.csv</td><td>51360</td><td class="l"><code>2f7d9deab4a2af3848c013f5a818c13bc9d0be03fffc1492583f73628b1684bc</code></td></tr><tr><td class="l">site/flood/data/f6/metrics.json</td><td>62560</td><td class="l"><code>a65f7361fb5df44ed7c4b9286719d0ca08adc78db5c0c931652db479a292713a</code></td></tr><tr><td class="l">site/flood/data/assets_oed.csv</td><td>5811602</td><td class="l"><code>1ea90d67871a479ccbc0d6bad05da7c2dd831ebf8d9ea03ed7d254cef10260f1</code></td></tr><tr><td class="l">site/flood/data/f7/buildings_fm8.csv</td><td>2141988</td><td class="l"><code>14da2fddcb36ba948d6276cc92aa8e0716ad389e77b705d1142e76bbe4504370</code></td></tr><tr><td class="l">site/flood/data/f7/substation_measures.csv</td><td>39189</td><td class="l"><code>0aeb17ce44be6664b42c0440910cd61356cb52decfaa313900023aef022d945b</code></td></tr><tr><td class="l">site/flood/data/f7/annual_avoided.csv</td><td>66471</td><td class="l"><code>154b6313d7a71c34e8929d629c8d2d3e3ba225caf3922f8133aec6b720c2a69e</code></td></tr><tr><td class="l">site/flood/data/f7/metrics.json</td><td>110334</td><td class="l"><code>01d68622954bf8fc97b09b97729e31dff0bc1f459ca06efe35ec64351f47cd59</code></td></tr><tr><td class="l">site/flood/data/f8/results.json</td><td>214857</td><td class="l"><code>80af1b992804f13e16e71e67faf517db1f312c063df9785cdd0b4b06b5479b76</code></td></tr><tr><td class="l">site/flood/data/f8/years_solver.csv</td><td>7855</td><td class="l"><code>dd9e888ae078c548acfa80c045b18beadc3d150e7d1eeb5774fb204dc17e37bc</code></td></tr><tr><td class="l">site/flood/data/f8/years_extended.csv</td><td>53076</td><td class="l"><code>d562b29120c8ab5c79e672ef2356324aabd083ebcffc78c0c21fb548f1c0f07d</code></td></tr><tr><td class="l">site/flood/data/f8/years_more_years.csv</td><td>298007</td><td class="l"><code>07ca499365f9baf3870b3af937202f1f37cda56092a618087e6fdfde8ebba948</code></td></tr><tr><td class="l">site/flood/data/f8/years_emulator_on_runs.csv</td><td>8195</td><td class="l"><code>76b50bb9150f0324249482e9741c284ac21531db674ac8112d88c6a0e9831eef</code></td></tr><tr><td class="l">site/flood/data/f8/day_indices.csv</td><td>23526</td><td class="l"><code>93b27bdf7e81ba55e281b9463b56d4ec8889f84b819e9c147ad7c4cf84f04bf7</code></td></tr><tr><td class="l">site/flood/data/f8/fused.csv</td><td>7152</td><td class="l"><code>b79fd84f8451b38a57393029939ab06ee9084798bbc964c4be91973a5ccf2fef</code></td></tr><tr><td class="l">site/flood/data/f8/day_by_source.csv</td><td>4280</td><td class="l"><code>77298d357ab15ead344c9767cccb0f8e39b212ccce3b4852ed0176a9377d0dfe</code></td></tr><tr><td class="l">site/flood/data/f9/scores.json</td><td>20743</td><td class="l"><code>979866df072d742b7132ce9e1e5aa0d3a93916641be975e02d62d5dcd0a211c6</code></td></tr><tr><td class="l">site/flood/data/f9/extended.json</td><td>356310</td><td class="l"><code>0082d00a4ba92f9f2e3b6234ae2410ad2c236800a9818b5830a4f4b470dd5cfa</code></td></tr><tr><td class="l">site/flood/data/f6/event_losses_buildings_main.parquet</td><td>4835579</td><td class="l"><code>7c0b6a09d84abac7b7d618d82d76f23824e026718b1767176d12ed8294c84fd1</code></td></tr></tbody></table></div></details>
 <p class="mute small">Software: crc-framework 1.2.0, crc-sdk 1.2.0, python 3.12.11</p>
 </article>
 <article class="card" id="record-v-outcomes">
