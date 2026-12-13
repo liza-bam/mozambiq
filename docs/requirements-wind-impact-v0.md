@@ -211,6 +211,25 @@ Not done in v0. The gust curves are tabulated like the hail curves (`impacts/crc
 fixes how stow state and wind direction enter; the tornado curve needs an event set of swaths (EF zones
 over footprints), which Stage T's crossing model can generate.
 
+## Proposed changes from research run 2 (2026-12-13, not yet applied to the parameters)
+
+Checked in `docs/research/pv-fragility-run2-checked.md`. The machine-readable parameters below are unchanged
+until v0.1; these proposals change ranges and tags, not the code's defaults.
+
+| Parameter | Proposal | Evidence |
+| --- | --- | --- |
+| `theta` stowed 1P 55 / 2P 50 | No published value; keep [P]. The VDE 67 mph (30 m/s) check is a design minimum for hail stow, not a median | none exists; VDE [S] |
+| `theta` flat 1P 40 (30–50) | Read 40 as an upper bound ("below 40 m/s at panel height, 3-s gust"), not a median | Rohr et al. 2015 [S] (was [L]) |
+| `theta` flat 2P 36 (28–45) | Extend the low end to about 21 m/s: two field failures of two-in-portrait trackers at 21 m/s (Oakey 2, Australia) and 22 m/s (Lamar County, Texas); v0 gives about zero damage there | IEA PVPS T13-33 [S]; single events, no denominators |
+| `beta` 0.15 | Keep the value, change the reason: onset happens on all rows at once (Zaracho), so the spread is not a row-position spread | Zaracho [S] |
+| `p_stow` 0.8 | No published fleet rate; keep [P]. Only cases: Sandia passive design stowed only the exterior row at 58 mph | Sandia [S]; "a quarter of rows" not confirmed |
+| `c` 0.55 | No change (run 4: modules 0.40 and structure 0.15 agree with the S&L cost lines; sensitivity 0.45–0.65); cross-check: a derecho with 20% of modules shattered had loss / insured value 0.20, where v0 at 100 mph gives 0.13 (1P) and 0.21 (2P) | Descartes, vendor, undated [S]; v0 figures [I] |
+| Fixed tilt `theta` 60 (50–70) | No change; cross-check: fixed-tilt plants were damaged at 22–28 m/s, below the range | IEA PVPS T13-33 [S] |
+| Tornado `r(EF)` | No published in-swath ratios (confirmed again by run 5 (`docs/research/tx-tornado-fieldhail-run5-checked.md`)); keep 0.02 / 0.15 / 0.40 / 0.80 / 1 / 1 [P]. Plant-level checks: Lake Placid EF2 (130 mph, 300 yd × 2.87 mi) stripped modules in the westernmost quadrant only, "thousands" of 180,000, and the plant ran at about 55% of the fleet capacity factor seven months later; Dunns Bridge I (265 MW, EF1) $16.2M impairment, about 4–6% of value; Desert Sunlight EF0, panels destroyed by blown rocks; 2 of 74 plants in Milton's footprint damaged, both by tornadoes. Next step: overlay NWS damage polygons on plant footprints to get the swath share | [S] runs 2 and 5; Dunns Bridge share [I] |
+
+Also: drop "the studies disagree on whether 0° is the weakest" until the SJTU and ISES papers are read;
+Zaracho and Cárdenas-Rondón both find 0° unstable later than 5–20°, but not immune [S].
+
 ## Known weaknesses and next iteration
 
 - All fragility parameters are [P]; the largest effect is `theta` unstowed and `p_stow` (a flat tracker
