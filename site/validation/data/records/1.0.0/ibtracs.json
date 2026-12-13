@@ -1,0 +1,5685 @@
+{
+ "agencies_assessed": [
+  "USA",
+  "TOKYO",
+  "CMA",
+  "HKO",
+  "NEWDELHI",
+  "REUNION",
+  "BOM",
+  "NADI",
+  "WELLINGTON",
+  "WMO"
+ ],
+ "chart": {
+  "default": "ALL",
+  "select": "File",
+  "series": {
+   "ALL": [
+    [
+     1842,
+     1
+    ],
+    [
+     1845,
+     1
+    ],
+    [
+     1848,
+     7
+    ],
+    [
+     1851,
+     19
+    ],
+    [
+     1852,
+     15
+    ],
+    [
+     1853,
+     15
+    ],
+    [
+     1854,
+     17
+    ],
+    [
+     1855,
+     17
+    ],
+    [
+     1856,
+     14
+    ],
+    [
+     1857,
+     16
+    ],
+    [
+     1858,
+     21
+    ],
+    [
+     1859,
+     31
+    ],
+    [
+     1860,
+     35
+    ],
+    [
+     1861,
+     33
+    ],
+    [
+     1862,
+     29
+    ],
+    [
+     1863,
+     30
+    ],
+    [
+     1864,
+     21
+    ],
+    [
+     1865,
+     22
+    ],
+    [
+     1866,
+     25
+    ],
+    [
+     1867,
+     25
+    ],
+    [
+     1868,
+     17
+    ],
+    [
+     1869,
+     24
+    ],
+    [
+     1870,
+     28
+    ],
+    [
+     1871,
+     22
+    ],
+    [
+     1872,
+     29
+    ],
+    [
+     1873,
+     21
+    ],
+    [
+     1874,
+     19
+    ],
+    [
+     1875,
+     14
+    ],
+    [
+     1876,
+     22
+    ],
+    [
+     1877,
+     36
+    ],
+    [
+     1878,
+     36
+    ],
+    [
+     1879,
+     34
+    ],
+    [
+     1880,
+     34
+    ],
+    [
+     1881,
+     43
+    ],
+    [
+     1882,
+     41
+    ],
+    [
+     1883,
+     34
+    ],
+    [
+     1884,
+     52
+    ],
+    [
+     1885,
+     53
+    ],
+    [
+     1886,
+     53
+    ],
+    [
+     1887,
+     73
+    ],
+    [
+     1888,
+     59
+    ],
+    [
+     1889,
+     41
+    ],
+    [
+     1890,
+     42
+    ],
+    [
+     1891,
+     56
+    ],
+    [
+     1892,
+     65
+    ],
+    [
+     1893,
+     58
+    ],
+    [
+     1894,
+     52
+    ],
+    [
+     1895,
+     51
+    ],
+    [
+     1896,
+     46
+    ],
+    [
+     1897,
+     45
+    ],
+    [
+     1898,
+     68
+    ],
+    [
+     1899,
+     49
+    ],
+    [
+     1900,
+     48
+    ],
+    [
+     1901,
+     45
+    ],
+    [
+     1902,
+     55
+    ],
+    [
+     1903,
+     69
+    ],
+    [
+     1904,
+     42
+    ],
+    [
+     1905,
+     57
+    ],
+    [
+     1906,
+     58
+    ],
+    [
+     1907,
+     65
+    ],
+    [
+     1908,
+     58
+    ],
+    [
+     1909,
+     68
+    ],
+    [
+     1910,
+     53
+    ],
+    [
+     1911,
+     72
+    ],
+    [
+     1912,
+     73
+    ],
+    [
+     1913,
+     63
+    ],
+    [
+     1914,
+     42
+    ],
+    [
+     1915,
+     55
+    ],
+    [
+     1916,
+     70
+    ],
+    [
+     1917,
+     55
+    ],
+    [
+     1918,
+     72
+    ],
+    [
+     1919,
+     52
+    ],
+    [
+     1920,
+     52
+    ],
+    [
+     1921,
+     66
+    ],
+    [
+     1922,
+     75
+    ],
+    [
+     1923,
+     76
+    ],
+    [
+     1924,
+     56
+    ],
+    [
+     1925,
+     63
+    ],
+    [
+     1926,
+     66
+    ],
+    [
+     1927,
+     67
+    ],
+    [
+     1928,
+     73
+    ],
+    [
+     1929,
+     70
+    ],
+    [
+     1930,
+     64
+    ],
+    [
+     1931,
+     64
+    ],
+    [
+     1932,
+     81
+    ],
+    [
+     1933,
+     77
+    ],
+    [
+     1934,
+     79
+    ],
+    [
+     1935,
+     82
+    ],
+    [
+     1936,
+     74
+    ],
+    [
+     1937,
+     66
+    ],
+    [
+     1938,
+     67
+    ],
+    [
+     1939,
+     88
+    ],
+    [
+     1940,
+     83
+    ],
+    [
+     1941,
+     73
+    ],
+    [
+     1942,
+     69
+    ],
+    [
+     1943,
+     83
+    ],
+    [
+     1944,
+     83
+    ],
+    [
+     1945,
+     88
+    ],
+    [
+     1946,
+     82
+    ],
+    [
+     1947,
+     102
+    ],
+    [
+     1948,
+     86
+    ],
+    [
+     1949,
+     106
+    ],
+    [
+     1950,
+     109
+    ],
+    [
+     1951,
+     95
+    ],
+    [
+     1952,
+     101
+    ],
+    [
+     1953,
+     86
+    ],
+    [
+     1954,
+     94
+    ],
+    [
+     1955,
+     97
+    ],
+    [
+     1956,
+     116
+    ],
+    [
+     1957,
+     86
+    ],
+    [
+     1958,
+     115
+    ],
+    [
+     1959,
+     107
+    ],
+    [
+     1960,
+     99
+    ],
+    [
+     1961,
+     126
+    ],
+    [
+     1962,
+     104
+    ],
+    [
+     1963,
+     121
+    ],
+    [
+     1964,
+     121
+    ],
+    [
+     1965,
+     126
+    ],
+    [
+     1966,
+     128
+    ],
+    [
+     1967,
+     135
+    ],
+    [
+     1968,
+     125
+    ],
+    [
+     1969,
+     116
+    ],
+    [
+     1970,
+     143
+    ],
+    [
+     1971,
+     143
+    ],
+    [
+     1972,
+     126
+    ],
+    [
+     1973,
+     124
+    ],
+    [
+     1974,
+     137
+    ],
+    [
+     1975,
+     140
+    ],
+    [
+     1976,
+     117
+    ],
+    [
+     1977,
+     98
+    ],
+    [
+     1978,
+     128
+    ],
+    [
+     1979,
+     105
+    ],
+    [
+     1980,
+     105
+    ],
+    [
+     1981,
+     112
+    ],
+    [
+     1982,
+     117
+    ],
+    [
+     1983,
+     96
+    ],
+    [
+     1984,
+     120
+    ],
+    [
+     1985,
+     128
+    ],
+    [
+     1986,
+     110
+    ],
+    [
+     1987,
+     104
+    ],
+    [
+     1988,
+     110
+    ],
+    [
+     1989,
+     126
+    ],
+    [
+     1990,
+     120
+    ],
+    [
+     1991,
+     94
+    ],
+    [
+     1992,
+     126
+    ],
+    [
+     1993,
+     101
+    ],
+    [
+     1994,
+     113
+    ],
+    [
+     1995,
+     98
+    ],
+    [
+     1996,
+     115
+    ],
+    [
+     1997,
+     112
+    ],
+    [
+     1998,
+     107
+    ],
+    [
+     1999,
+     110
+    ],
+    [
+     2000,
+     110
+    ],
+    [
+     2001,
+     102
+    ],
+    [
+     2002,
+     101
+    ],
+    [
+     2003,
+     105
+    ],
+    [
+     2004,
+     101
+    ],
+    [
+     2005,
+     120
+    ],
+    [
+     2006,
+     98
+    ],
+    [
+     2007,
+     91
+    ],
+    [
+     2008,
+     103
+    ],
+    [
+     2009,
+     100
+    ],
+    [
+     2010,
+     88
+    ],
+    [
+     2011,
+     96
+    ],
+    [
+     2012,
+     92
+    ],
+    [
+     2013,
+     103
+    ],
+    [
+     2014,
+     91
+    ],
+    [
+     2015,
+     109
+    ],
+    [
+     2016,
+     99
+    ],
+    [
+     2017,
+     107
+    ],
+    [
+     2018,
+     114
+    ],
+    [
+     2019,
+     113
+    ],
+    [
+     2020,
+     117
+    ],
+    [
+     2021,
+     111
+    ],
+    [
+     2022,
+     111
+    ],
+    [
+     2023,
+     92
+    ],
+    [
+     2024,
+     101
+    ],
+    [
+     2025,
+     117
+    ],
+    [
+     2026,
+     105
+    ],
+    [
+     2027,
+     4
+    ]
+   ]
+  },
+  "title": "Storms per season",
+  "unit": "storms",
+  "x": "Season"
+ },
+ "checks": [
+  {
+   "category": "fidelity",
+   "check": "address",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The address crc-sdk records for the file it read against the documented address of NOAA's ALL file, which the reference downloads.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "documented": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
+    "framework": [
+     "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    ],
+    "resources_per_read": 1
+   },
+   "run_at": "2026-11-24T23:37:45Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "address"
+   ],
+   "summary": "the documented address",
+   "tier": "verification",
+   "tolerance": {
+    "address": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "bytes",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "SHA-256 of an independent download of NOAA's file against the checksum crc-sdk records for the file it read, for every agency read.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "bytes": 333311392,
+    "framework_sha256": [
+     "sha256:5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff"
+    ],
+    "reference_sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff"
+   },
+   "run_at": "2026-11-24T23:37:45Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "bytes"
+   ],
+   "summary": "333,311,392 bytes; SHA-256 5dab06471138\u2026 on both sides",
+   "tier": "verification",
+   "tolerance": {
+    "bytes": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[USA]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:USA:maximum_sustained_wind": {
+      "agency": "USA",
+      "averaging_duration_seconds": 60
+     },
+     "ibtracs:USA:minimum_central_pressure": {
+      "agency": "USA"
+     }
+    },
+    "declared_units": {
+     "ibtracs:USA:maximum_sustained_wind": "knots",
+     "ibtracs:USA:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:USA:maximum_sustained_wind": {
+      "agency": "USA",
+      "averaging_duration_seconds": 60
+     },
+     "ibtracs:USA:minimum_central_pressure": {
+      "agency": "USA"
+     }
+    },
+    "expected_units": {
+     "ibtracs:USA:maximum_sustained_wind": "knots",
+     "ibtracs:USA:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "USA_PRES": "mb",
+     "USA_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:20:35Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[USA]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:20:35Z",
+   "sample": {
+    "agency": "USA",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[USA]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 884001,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:20:35Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[TOKYO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:TOKYO:maximum_sustained_wind": {
+      "agency": "TOKYO"
+     },
+     "ibtracs:TOKYO:minimum_central_pressure": {
+      "agency": "TOKYO"
+     }
+    },
+    "declared_units": {
+     "ibtracs:TOKYO:maximum_sustained_wind": "knots",
+     "ibtracs:TOKYO:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:TOKYO:maximum_sustained_wind": {
+      "agency": "TOKYO"
+     },
+     "ibtracs:TOKYO:minimum_central_pressure": {
+      "agency": "TOKYO"
+     }
+    },
+    "expected_units": {
+     "ibtracs:TOKYO:maximum_sustained_wind": "knots",
+     "ibtracs:TOKYO:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "TOKYO_PRES": "mb",
+     "TOKYO_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:21:40Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[TOKYO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:21:40Z",
+   "sample": {
+    "agency": "TOKYO",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[TOKYO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1275029,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:21:40Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[CMA]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:CMA:maximum_sustained_wind": {
+      "agency": "CMA"
+     },
+     "ibtracs:CMA:minimum_central_pressure": {
+      "agency": "CMA"
+     }
+    },
+    "declared_units": {
+     "ibtracs:CMA:maximum_sustained_wind": "knots",
+     "ibtracs:CMA:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:CMA:maximum_sustained_wind": {
+      "agency": "CMA"
+     },
+     "ibtracs:CMA:minimum_central_pressure": {
+      "agency": "CMA"
+     }
+    },
+    "expected_units": {
+     "ibtracs:CMA:maximum_sustained_wind": "knots",
+     "ibtracs:CMA:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "CMA_PRES": "mb",
+     "CMA_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:22:45Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[CMA]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:22:45Z",
+   "sample": {
+    "agency": "CMA",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[CMA]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1183352,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:22:45Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[HKO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:HKO:maximum_sustained_wind": {
+      "agency": "HKO"
+     },
+     "ibtracs:HKO:minimum_central_pressure": {
+      "agency": "HKO"
+     }
+    },
+    "declared_units": {
+     "ibtracs:HKO:maximum_sustained_wind": "knots",
+     "ibtracs:HKO:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:HKO:maximum_sustained_wind": {
+      "agency": "HKO"
+     },
+     "ibtracs:HKO:minimum_central_pressure": {
+      "agency": "HKO"
+     }
+    },
+    "expected_units": {
+     "ibtracs:HKO:maximum_sustained_wind": "knots",
+     "ibtracs:HKO:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "HKO_PRES": "mb",
+     "HKO_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:31:17Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[HKO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:31:17Z",
+   "sample": {
+    "agency": "HKO",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[HKO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1288864,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:31:17Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[NEWDELHI]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:NEWDELHI:maximum_sustained_wind": {
+      "agency": "NEWDELHI"
+     },
+     "ibtracs:NEWDELHI:minimum_central_pressure": {
+      "agency": "NEWDELHI"
+     }
+    },
+    "declared_units": {
+     "ibtracs:NEWDELHI:maximum_sustained_wind": "knots",
+     "ibtracs:NEWDELHI:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:NEWDELHI:maximum_sustained_wind": {
+      "agency": "NEWDELHI"
+     },
+     "ibtracs:NEWDELHI:minimum_central_pressure": {
+      "agency": "NEWDELHI"
+     }
+    },
+    "expected_units": {
+     "ibtracs:NEWDELHI:maximum_sustained_wind": "knots",
+     "ibtracs:NEWDELHI:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "NEWDELHI_PRES": "mb",
+     "NEWDELHI_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:32:23Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[NEWDELHI]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:32:23Z",
+   "sample": {
+    "agency": "NEWDELHI",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[NEWDELHI]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1443316,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:32:23Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[REUNION]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:REUNION:maximum_sustained_wind": {
+      "agency": "REUNION"
+     },
+     "ibtracs:REUNION:minimum_central_pressure": {
+      "agency": "REUNION"
+     }
+    },
+    "declared_units": {
+     "ibtracs:REUNION:maximum_sustained_wind": "knots",
+     "ibtracs:REUNION:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:REUNION:maximum_sustained_wind": {
+      "agency": "REUNION"
+     },
+     "ibtracs:REUNION:minimum_central_pressure": {
+      "agency": "REUNION"
+     }
+    },
+    "expected_units": {
+     "ibtracs:REUNION:maximum_sustained_wind": "knots",
+     "ibtracs:REUNION:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "REUNION_PRES": "mb",
+     "REUNION_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:33:27Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[REUNION]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:33:27Z",
+   "sample": {
+    "agency": "REUNION",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[REUNION]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1393474,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:33:27Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[BOM]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:BOM:maximum_sustained_wind": {
+      "agency": "BOM"
+     },
+     "ibtracs:BOM:minimum_central_pressure": {
+      "agency": "BOM"
+     }
+    },
+    "declared_units": {
+     "ibtracs:BOM:maximum_sustained_wind": "knots",
+     "ibtracs:BOM:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:BOM:maximum_sustained_wind": {
+      "agency": "BOM"
+     },
+     "ibtracs:BOM:minimum_central_pressure": {
+      "agency": "BOM"
+     }
+    },
+    "expected_units": {
+     "ibtracs:BOM:maximum_sustained_wind": "knots",
+     "ibtracs:BOM:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "BOM_PRES": "mb",
+     "BOM_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:34:31Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[BOM]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:34:31Z",
+   "sample": {
+    "agency": "BOM",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[BOM]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1364033,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:34:31Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[NADI]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:NADI:maximum_sustained_wind": {
+      "agency": "NADI"
+     },
+     "ibtracs:NADI:minimum_central_pressure": {
+      "agency": "NADI"
+     }
+    },
+    "declared_units": {
+     "ibtracs:NADI:maximum_sustained_wind": "knots",
+     "ibtracs:NADI:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:NADI:maximum_sustained_wind": {
+      "agency": "NADI"
+     },
+     "ibtracs:NADI:minimum_central_pressure": {
+      "agency": "NADI"
+     }
+    },
+    "expected_units": {
+     "ibtracs:NADI:maximum_sustained_wind": "knots",
+     "ibtracs:NADI:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "NADI_PRES": "mb",
+     "NADI_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:35:36Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[NADI]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:35:36Z",
+   "sample": {
+    "agency": "NADI",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[NADI]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1445408,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:35:36Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[WELLINGTON]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:WELLINGTON:maximum_sustained_wind": {
+      "agency": "WELLINGTON"
+     },
+     "ibtracs:WELLINGTON:minimum_central_pressure": {
+      "agency": "WELLINGTON"
+     }
+    },
+    "declared_units": {
+     "ibtracs:WELLINGTON:maximum_sustained_wind": "knots",
+     "ibtracs:WELLINGTON:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:WELLINGTON:maximum_sustained_wind": {
+      "agency": "WELLINGTON"
+     },
+     "ibtracs:WELLINGTON:minimum_central_pressure": {
+      "agency": "WELLINGTON"
+     }
+    },
+    "expected_units": {
+     "ibtracs:WELLINGTON:maximum_sustained_wind": "knots",
+     "ibtracs:WELLINGTON:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "WELLINGTON_PRES": "mb",
+     "WELLINGTON_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:36:41Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[WELLINGTON]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:36:41Z",
+   "sample": {
+    "agency": "WELLINGTON",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[WELLINGTON]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1414631,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:36:41Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "declaration[WMO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The variables crc-sdk declares for the agency against the file: their names, the unit NOAA gives on line 2 for the agency's wind and pressure columns, read through the reference's own table of unit names, and the measurement fields; the output columns and their types against the statement.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "declared_fields": {
+     "ibtracs:WMO:maximum_sustained_wind": {
+      "agency": "WMO"
+     },
+     "ibtracs:WMO:minimum_central_pressure": {
+      "agency": "WMO"
+     }
+    },
+    "declared_units": {
+     "ibtracs:WMO:maximum_sustained_wind": "knots",
+     "ibtracs:WMO:minimum_central_pressure": "hPa"
+    },
+    "expected_fields": {
+     "ibtracs:WMO:maximum_sustained_wind": {
+      "agency": "WMO"
+     },
+     "ibtracs:WMO:minimum_central_pressure": {
+      "agency": "WMO"
+     }
+    },
+    "expected_units": {
+     "ibtracs:WMO:maximum_sustained_wind": "knots",
+     "ibtracs:WMO:minimum_central_pressure": "hPa"
+    },
+    "file_units": {
+     "WMO_PRES": "mb",
+     "WMO_WIND": "kts"
+    },
+    "output_columns": [
+     "variable_id: string",
+     "scenario_id: string",
+     "period_id: string",
+     "support_id: string",
+     "cell_id: uint64",
+     "geometry: binary",
+     "time: string",
+     "value: double",
+     "station_id: string",
+     "group_id: string",
+     "failure: struct<code: string not null, message: string not null>",
+     "coverage: struct<valid: int64 not null, expected: int64 not null, minimum_fraction: double not null>"
+    ],
+    "output_columns_as_stated": true
+   },
+   "run_at": "2026-11-24T23:37:45Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "units",
+    "schema"
+   ],
+   "summary": "declared units hPa, knots; output columns as stated: True",
+   "tier": "verification",
+   "tolerance": {
+    "names, units, fields, columns": "identical"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "fidelity",
+   "check": "values[WMO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "columns_differing": {},
+    "examples": [],
+    "largest_difference": 2.842170943040401e-14,
+    "rows_framework": 1461388,
+    "rows_point_bytes_compared": 1461388,
+    "rows_point_bytes_identical": 760710,
+    "rows_reference": 1461388,
+    "values_compared": 23382208,
+    "values_differing": 0
+   },
+   "run_at": "2026-11-24T23:37:45Z",
+   "sample": {
+    "agency": "WMO",
+    "rows": "all",
+    "selection": "none (the default)"
+   },
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "columns",
+    "trim",
+    "time",
+    "position",
+    "cell",
+    "identifiers",
+    "values",
+    "missing",
+    "rows"
+   ],
+   "summary": "1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14",
+   "tier": "verification",
+   "tolerance": {
+    "numbers": "within 1e-09 (longitude, latitude); others exact",
+    "text": "exact; null equals null only"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  },
+  {
+   "category": "consistency",
+   "check": "provenance[WMO]",
+   "inputs": [
+    {
+     "bytes": 333311392,
+     "etag": "\"13ddeda0-660deb5cbf5df\"",
+     "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+     "retrieved_at": "2026-11-24T23:18:56Z",
+     "role": "reference download",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    },
+    {
+     "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+     "role": "crc-sdk resource",
+     "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+     "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    }
+   ],
+   "method": "The source identity crc-sdk attaches to the output (metadata, report and the schema metadata of the first batch) against the reference download: address, checksum, licence text present, attribution naming NOAA's DOI for v04r01, retrieval time with a time zone, and the release checksum recomputed from the (address, checksum) pair.",
+   "note": "",
+   "outcome": "confirmed",
+   "result": {
+    "attribution": "NOAA NCEI IBTrACS v04r01, doi:10.25921/82ty-9e16",
+    "expected_release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "facts": {
+     "attribution_names_the_doi": true,
+     "batch_metadata_carries_the_resource": true,
+     "licence_present": true,
+     "member_is_the_agency": true,
+     "one_resource": true,
+     "provider_is_ibtracs": true,
+     "release_sha256_recomputed": true,
+     "report_carries_the_source": true,
+     "report_complete_and_valid": true,
+     "resource_sha256_is_the_file": true,
+     "resource_uri_is_the_address": true,
+     "retrieved_at_with_zone": true
+    },
+    "license": "NOAA open-use terms; originator terms may apply",
+    "product": "ibtracs_v04r01_tracks",
+    "release_id": "ibtracs:selected-source-snapshot",
+    "release_sha256": "sha256:77948a12dcab9cc56d75af9da6d370cecd7839994998529721025943d8b1fff4",
+    "report": {
+     "complete": true,
+     "diagnostics": [],
+     "no_data": 1117014,
+     "produced": 1461388,
+     "valid": true
+    },
+    "retrieved_at": "2026-11-24T23:19:31.747584+00:00",
+    "schema_metadata_keys": [
+     "crc.evidence"
+    ]
+   },
+   "run_at": "2026-11-24T23:37:45Z",
+   "sample": {},
+   "schema": "data_source_check/0.1",
+   "source": "ibtracs",
+   "steps": [
+    "provenance"
+   ],
+   "summary": "12 of 12 facts hold",
+   "tier": "verification",
+   "tolerance": {
+    "facts": "all true"
+   },
+   "versions": {
+    "crc-framework": "1.0.0",
+    "crc-sdk": "1.0.0"
+   }
+  }
+ ],
+ "exploration": {
+  "ALL": {
+   "basins": {
+    "EP": 67217,
+    "NA": 127584,
+    "NI": 57926,
+    "SA": 119,
+    "SI": 165133,
+    "SP": 68779,
+    "WP": 243936
+   },
+   "columns": 174,
+   "file": {
+    "bytes": 333311392,
+    "etag": "\"13ddeda0-660deb5cbf5df\"",
+    "last_modified": "Sun, 22 Nov 2026 14:58:29 GMT",
+    "retrieved_at": "2026-11-24T23:18:56Z",
+    "role": "reference download",
+    "sha256": "5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff",
+    "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+   },
+   "first_time": "1842-10-25 03:00:00",
+   "last_time": "2026-11-22 00:00:00",
+   "lat_range": [
+    -68.5,
+    83.0
+   ],
+   "lon_range": [
+    -179.8,
+    266.9
+   ],
+   "missing_by_column": [
+    {
+     "column": "SID",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "SEASON",
+     "missing": 0,
+     "unit": "Year"
+    },
+    {
+     "column": "NUMBER",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "BASIN",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "SUBBASIN",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "NAME",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "ISO_TIME",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "NATURE",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "LAT",
+     "missing": 0,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "LON",
+     "missing": 0,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "WMO_WIND",
+     "missing": 560351,
+     "unit": "kts"
+    },
+    {
+     "column": "WMO_PRES",
+     "missing": 556663,
+     "unit": "mb"
+    },
+    {
+     "column": "WMO_AGENCY",
+     "missing": 498368,
+     "unit": ""
+    },
+    {
+     "column": "TRACK_TYPE",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "DIST2LAND",
+     "missing": 0,
+     "unit": "km"
+    },
+    {
+     "column": "LANDFALL",
+     "missing": 13637,
+     "unit": "km"
+    },
+    {
+     "column": "IFLAG",
+     "missing": 0,
+     "unit": ""
+    },
+    {
+     "column": "USA_AGENCY",
+     "missing": 496399,
+     "unit": ""
+    },
+    {
+     "column": "USA_ATCF_ID",
+     "missing": 257914,
+     "unit": ""
+    },
+    {
+     "column": "USA_LAT",
+     "missing": 261766,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "USA_LON",
+     "missing": 261766,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "USA_RECORD",
+     "missing": 729250,
+     "unit": ""
+    },
+    {
+     "column": "USA_STATUS",
+     "missing": 467124,
+     "unit": ""
+    },
+    {
+     "column": "USA_WIND",
+     "missing": 324517,
+     "unit": "kts"
+    },
+    {
+     "column": "USA_PRES",
+     "missing": 559484,
+     "unit": "mb"
+    },
+    {
+     "column": "USA_SSHS",
+     "missing": 0,
+     "unit": "1"
+    },
+    {
+     "column": "USA_R34_NE",
+     "missing": 653827,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R34_SE",
+     "missing": 653846,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R34_SW",
+     "missing": 653886,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R34_NW",
+     "missing": 653855,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R50_NE",
+     "missing": 691584,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R50_SE",
+     "missing": 691625,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R50_SW",
+     "missing": 691728,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R50_NW",
+     "missing": 691643,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R64_NE",
+     "missing": 706420,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R64_SE",
+     "missing": 706461,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R64_SW",
+     "missing": 706511,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_R64_NW",
+     "missing": 706457,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_POCI",
+     "missing": 613418,
+     "unit": "mb"
+    },
+    {
+     "column": "USA_ROCI",
+     "missing": 613841,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_RMW",
+     "missing": 613810,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_EYE",
+     "missing": 726571,
+     "unit": "nmile"
+    },
+    {
+     "column": "TOKYO_LAT",
+     "missing": 595562,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "TOKYO_LON",
+     "missing": 595562,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "TOKYO_GRADE",
+     "missing": 595562,
+     "unit": "1"
+    },
+    {
+     "column": "TOKYO_WIND",
+     "missing": 679409,
+     "unit": "kts"
+    },
+    {
+     "column": "TOKYO_PRES",
+     "missing": 595620,
+     "unit": "mb"
+    },
+    {
+     "column": "TOKYO_R50_DIR",
+     "missing": 595069,
+     "unit": ""
+    },
+    {
+     "column": "TOKYO_R50_LONG",
+     "missing": 703403,
+     "unit": "nmile"
+    },
+    {
+     "column": "TOKYO_R50_SHORT",
+     "missing": 703419,
+     "unit": "nmile"
+    },
+    {
+     "column": "TOKYO_R30_DIR",
+     "missing": 595069,
+     "unit": ""
+    },
+    {
+     "column": "TOKYO_R30_LONG",
+     "missing": 679409,
+     "unit": "nmile"
+    },
+    {
+     "column": "TOKYO_R30_SHORT",
+     "missing": 679419,
+     "unit": "nmile"
+    },
+    {
+     "column": "TOKYO_LAND",
+     "missing": 659568,
+     "unit": "1"
+    },
+    {
+     "column": "CMA_LAT",
+     "missing": 585654,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "CMA_LON",
+     "missing": 585654,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "CMA_CAT",
+     "missing": 585654,
+     "unit": "1"
+    },
+    {
+     "column": "CMA_WIND",
+     "missing": 597568,
+     "unit": "kts"
+    },
+    {
+     "column": "CMA_PRES",
+     "missing": 585784,
+     "unit": "mb"
+    },
+    {
+     "column": "HKO_LAT",
+     "missing": 644341,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "HKO_LON",
+     "missing": 644341,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "HKO_CAT",
+     "missing": 644341,
+     "unit": ""
+    },
+    {
+     "column": "HKO_WIND",
+     "missing": 644432,
+     "unit": "kts"
+    },
+    {
+     "column": "HKO_PRES",
+     "missing": 644432,
+     "unit": "mb"
+    },
+    {
+     "column": "KMA_LAT",
+     "missing": 717565,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "KMA_LON",
+     "missing": 717565,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "KMA_CAT",
+     "missing": 717565,
+     "unit": ""
+    },
+    {
+     "column": "KMA_WIND",
+     "missing": 717622,
+     "unit": "kts"
+    },
+    {
+     "column": "KMA_PRES",
+     "missing": 717565,
+     "unit": "mb"
+    },
+    {
+     "column": "KMA_R50_DIR",
+     "missing": 724640,
+     "unit": ""
+    },
+    {
+     "column": "KMA_R50_LONG",
+     "missing": 724899,
+     "unit": "nmile"
+    },
+    {
+     "column": "KMA_R50_SHORT",
+     "missing": 725009,
+     "unit": "nmile"
+    },
+    {
+     "column": "KMA_R30_DIR",
+     "missing": 720001,
+     "unit": ""
+    },
+    {
+     "column": "KMA_R30_LONG",
+     "missing": 720243,
+     "unit": "nmile"
+    },
+    {
+     "column": "KMA_R30_SHORT",
+     "missing": 720331,
+     "unit": "nmile"
+    },
+    {
+     "column": "NEWDELHI_LAT",
+     "missing": 719935,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "NEWDELHI_LON",
+     "missing": 719935,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "NEWDELHI_GRADE",
+     "missing": 721136,
+     "unit": ""
+    },
+    {
+     "column": "NEWDELHI_WIND",
+     "missing": 721227,
+     "unit": "kts"
+    },
+    {
+     "column": "NEWDELHI_PRES",
+     "missing": 722089,
+     "unit": "mb"
+    },
+    {
+     "column": "NEWDELHI_CI",
+     "missing": 723375,
+     "unit": "1"
+    },
+    {
+     "column": "NEWDELHI_DP",
+     "missing": 721902,
+     "unit": "mb"
+    },
+    {
+     "column": "NEWDELHI_POCI",
+     "missing": 729809,
+     "unit": "mb"
+    },
+    {
+     "column": "REUNION_LAT",
+     "missing": 644290,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "REUNION_LON",
+     "missing": 644290,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "REUNION_TYPE",
+     "missing": 644290,
+     "unit": ""
+    },
+    {
+     "column": "REUNION_WIND",
+     "missing": 696406,
+     "unit": "kts"
+    },
+    {
+     "column": "REUNION_PRES",
+     "missing": 697068,
+     "unit": "mb"
+    },
+    {
+     "column": "REUNION_TNUM",
+     "missing": 700311,
+     "unit": "1"
+    },
+    {
+     "column": "REUNION_CI",
+     "missing": 717500,
+     "unit": "1"
+    },
+    {
+     "column": "REUNION_RMW",
+     "missing": 723104,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R34_NE",
+     "missing": 724048,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R34_SE",
+     "missing": 724048,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R34_SW",
+     "missing": 724048,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R34_NW",
+     "missing": 724048,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R50_NE",
+     "missing": 725684,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R50_SE",
+     "missing": 725684,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R50_SW",
+     "missing": 725684,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R50_NW",
+     "missing": 725684,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R64_NE",
+     "missing": 730694,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R64_SE",
+     "missing": 730694,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R64_SW",
+     "missing": 730694,
+     "unit": "nmile"
+    },
+    {
+     "column": "REUNION_R64_NW",
+     "missing": 730694,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_LAT",
+     "missing": 659754,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "BOM_LON",
+     "missing": 659754,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "BOM_TYPE",
+     "missing": 688390,
+     "unit": ""
+    },
+    {
+     "column": "BOM_WIND",
+     "missing": 688532,
+     "unit": "kts"
+    },
+    {
+     "column": "BOM_PRES",
+     "missing": 675501,
+     "unit": "mb"
+    },
+    {
+     "column": "BOM_TNUM",
+     "missing": 724157,
+     "unit": "1"
+    },
+    {
+     "column": "BOM_CI",
+     "missing": 711364,
+     "unit": "1"
+    },
+    {
+     "column": "BOM_RMW",
+     "missing": 724601,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R34_NE",
+     "missing": 724655,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R34_SE",
+     "missing": 724386,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R34_SW",
+     "missing": 724094,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R34_NW",
+     "missing": 724440,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R50_NE",
+     "missing": 727920,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R50_SE",
+     "missing": 727867,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R50_SW",
+     "missing": 727815,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R50_NW",
+     "missing": 727930,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R64_NE",
+     "missing": 729553,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R64_SE",
+     "missing": 729555,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R64_SW",
+     "missing": 729572,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_R64_NW",
+     "missing": 729604,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_ROCI",
+     "missing": 705349,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_POCI",
+     "missing": 713904,
+     "unit": "mb"
+    },
+    {
+     "column": "BOM_EYE",
+     "missing": 729159,
+     "unit": "nmile"
+    },
+    {
+     "column": "BOM_POS_METHOD",
+     "missing": 718455,
+     "unit": ""
+    },
+    {
+     "column": "BOM_PRES_METHOD",
+     "missing": 719406,
+     "unit": ""
+    },
+    {
+     "column": "NADI_LAT",
+     "missing": 722163,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "NADI_LON",
+     "missing": 722163,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "NADI_CAT",
+     "missing": 725360,
+     "unit": "1"
+    },
+    {
+     "column": "NADI_WIND",
+     "missing": 722865,
+     "unit": "kts"
+    },
+    {
+     "column": "NADI_PRES",
+     "missing": 722543,
+     "unit": "mb"
+    },
+    {
+     "column": "WELLINGTON_LAT",
+     "missing": 706802,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "WELLINGTON_LON",
+     "missing": 706802,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "WELLINGTON_WIND",
+     "missing": 707222,
+     "unit": "kts"
+    },
+    {
+     "column": "WELLINGTON_PRES",
+     "missing": 707409,
+     "unit": "mb"
+    },
+    {
+     "column": "DS824_LAT",
+     "missing": 541225,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "DS824_LON",
+     "missing": 541225,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "DS824_STAGE",
+     "missing": 541579,
+     "unit": ""
+    },
+    {
+     "column": "DS824_WIND",
+     "missing": 573980,
+     "unit": "kts"
+    },
+    {
+     "column": "DS824_PRES",
+     "missing": 716053,
+     "unit": "mb"
+    },
+    {
+     "column": "TD9636_LAT",
+     "missing": 429198,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "TD9636_LON",
+     "missing": 429198,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "TD9636_STAGE",
+     "missing": 429198,
+     "unit": ""
+    },
+    {
+     "column": "TD9636_WIND",
+     "missing": 632498,
+     "unit": "kts"
+    },
+    {
+     "column": "TD9636_PRES",
+     "missing": 730694,
+     "unit": "mb"
+    },
+    {
+     "column": "TD9635_LAT",
+     "missing": 690266,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "TD9635_LON",
+     "missing": 690266,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "TD9635_WIND",
+     "missing": 690272,
+     "unit": "kts"
+    },
+    {
+     "column": "TD9635_PRES",
+     "missing": 690544,
+     "unit": "mb"
+    },
+    {
+     "column": "TD9635_ROCI",
+     "missing": 690266,
+     "unit": "nmile"
+    },
+    {
+     "column": "NEUMANN_LAT",
+     "missing": 643134,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "NEUMANN_LON",
+     "missing": 643134,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "NEUMANN_CLASS",
+     "missing": 643134,
+     "unit": ""
+    },
+    {
+     "column": "NEUMANN_WIND",
+     "missing": 643149,
+     "unit": "kts"
+    },
+    {
+     "column": "NEUMANN_PRES",
+     "missing": 707597,
+     "unit": "mb"
+    },
+    {
+     "column": "MLC_LAT",
+     "missing": 700223,
+     "unit": "degrees_north"
+    },
+    {
+     "column": "MLC_LON",
+     "missing": 700223,
+     "unit": "degrees_east"
+    },
+    {
+     "column": "MLC_CLASS",
+     "missing": 700225,
+     "unit": ""
+    },
+    {
+     "column": "MLC_WIND",
+     "missing": 700241,
+     "unit": "kts"
+    },
+    {
+     "column": "MLC_PRES",
+     "missing": 730109,
+     "unit": "mb"
+    },
+    {
+     "column": "USA_GUST",
+     "missing": 711371,
+     "unit": "kts"
+    },
+    {
+     "column": "BOM_GUST",
+     "missing": 714705,
+     "unit": "kts"
+    },
+    {
+     "column": "BOM_GUST_PER",
+     "missing": 714705,
+     "unit": "second"
+    },
+    {
+     "column": "REUNION_GUST",
+     "missing": 720781,
+     "unit": "kts"
+    },
+    {
+     "column": "REUNION_GUST_PER",
+     "missing": 720781,
+     "unit": "second"
+    },
+    {
+     "column": "USA_SEAHGT",
+     "missing": 711112,
+     "unit": "ft"
+    },
+    {
+     "column": "USA_SEARAD_NE",
+     "missing": 711773,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_SEARAD_SE",
+     "missing": 713518,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_SEARAD_SW",
+     "missing": 715343,
+     "unit": "nmile"
+    },
+    {
+     "column": "USA_SEARAD_NW",
+     "missing": 713527,
+     "unit": "nmile"
+    },
+    {
+     "column": "STORM_SPEED",
+     "missing": 80,
+     "unit": "kts"
+    },
+    {
+     "column": "STORM_DIR",
+     "missing": 80,
+     "unit": "degrees"
+    }
+   ],
+   "points_by_season": [
+    [
+     1842,
+     65
+    ],
+    [
+     1845,
+     25
+    ],
+    [
+     1848,
+     319
+    ],
+    [
+     1851,
+     801
+    ],
+    [
+     1852,
+     863
+    ],
+    [
+     1853,
+     635
+    ],
+    [
+     1854,
+     670
+    ],
+    [
+     1855,
+     801
+    ],
+    [
+     1856,
+     627
+    ],
+    [
+     1857,
+     777
+    ],
+    [
+     1858,
+     952
+    ],
+    [
+     1859,
+     1325
+    ],
+    [
+     1860,
+     1722
+    ],
+    [
+     1861,
+     1627
+    ],
+    [
+     1862,
+     1197
+    ],
+    [
+     1863,
+     1295
+    ],
+    [
+     1864,
+     995
+    ],
+    [
+     1865,
+     930
+    ],
+    [
+     1866,
+     1132
+    ],
+    [
+     1867,
+     1090
+    ],
+    [
+     1868,
+     848
+    ],
+    [
+     1869,
+     871
+    ],
+    [
+     1870,
+     1510
+    ],
+    [
+     1871,
+     1271
+    ],
+    [
+     1872,
+     1462
+    ],
+    [
+     1873,
+     1168
+    ],
+    [
+     1874,
+     920
+    ],
+    [
+     1875,
+     745
+    ],
+    [
+     1876,
+     989
+    ],
+    [
+     1877,
+     1518
+    ],
+    [
+     1878,
+     1847
+    ],
+    [
+     1879,
+     1538
+    ],
+    [
+     1880,
+     1537
+    ],
+    [
+     1881,
+     1879
+    ],
+    [
+     1882,
+     1557
+    ],
+    [
+     1883,
+     1268
+    ],
+    [
+     1884,
+     2562
+    ],
+    [
+     1885,
+     2477
+    ],
+    [
+     1886,
+     2904
+    ],
+    [
+     1887,
+     3218
+    ],
+    [
+     1888,
+     2277
+    ],
+    [
+     1889,
+     1758
+    ],
+    [
+     1890,
+     1559
+    ],
+    [
+     1891,
+     2637
+    ],
+    [
+     1892,
+     2855
+    ],
+    [
+     1893,
+     2900
+    ],
+    [
+     1894,
+     2213
+    ],
+    [
+     1895,
+     2026
+    ],
+    [
+     1896,
+     2048
+    ],
+    [
+     1897,
+     1732
+    ],
+    [
+     1898,
+     3118
+    ],
+    [
+     1899,
+     2496
+    ],
+    [
+     1900,
+     2386
+    ],
+    [
+     1901,
+     2230
+    ],
+    [
+     1902,
+     2214
+    ],
+    [
+     1903,
+     2786
+    ],
+    [
+     1904,
+     1509
+    ],
+    [
+     1905,
+     2201
+    ],
+    [
+     1906,
+     2437
+    ],
+    [
+     1907,
+     1993
+    ],
+    [
+     1908,
+     2890
+    ],
+    [
+     1909,
+     2742
+    ],
+    [
+     1910,
+     2209
+    ],
+    [
+     1911,
+     3632
+    ],
+    [
+     1912,
+     3346
+    ],
+    [
+     1913,
+     2866
+    ],
+    [
+     1914,
+     1756
+    ],
+    [
+     1915,
+     2505
+    ],
+    [
+     1916,
+     2826
+    ],
+    [
+     1917,
+     2387
+    ],
+    [
+     1918,
+     2799
+    ],
+    [
+     1919,
+     2109
+    ],
+    [
+     1920,
+     2234
+    ],
+    [
+     1921,
+     3250
+    ],
+    [
+     1922,
+     3290
+    ],
+    [
+     1923,
+     3623
+    ],
+    [
+     1924,
+     2362
+    ],
+    [
+     1925,
+     2430
+    ],
+    [
+     1926,
+     3342
+    ],
+    [
+     1927,
+     2785
+    ],
+    [
+     1928,
+     3219
+    ],
+    [
+     1929,
+     2792
+    ],
+    [
+     1930,
+     2715
+    ],
+    [
+     1931,
+     2320
+    ],
+    [
+     1932,
+     3758
+    ],
+    [
+     1933,
+     3798
+    ],
+    [
+     1934,
+     3391
+    ],
+    [
+     1935,
+     4027
+    ],
+    [
+     1936,
+     3168
+    ],
+    [
+     1937,
+     2929
+    ],
+    [
+     1938,
+     3231
+    ],
+    [
+     1939,
+     3970
+    ],
+    [
+     1940,
+     4114
+    ],
+    [
+     1941,
+     3421
+    ],
+    [
+     1942,
+     2806
+    ],
+    [
+     1943,
+     3723
+    ],
+    [
+     1944,
+     3338
+    ],
+    [
+     1945,
+     3804
+    ],
+    [
+     1946,
+     3520
+    ],
+    [
+     1947,
+     3787
+    ],
+    [
+     1948,
+     3386
+    ],
+    [
+     1949,
+     4878
+    ],
+    [
+     1950,
+     5008
+    ],
+    [
+     1951,
+     5205
+    ],
+    [
+     1952,
+     5067
+    ],
+    [
+     1953,
+     4226
+    ],
+    [
+     1954,
+     4273
+    ],
+    [
+     1955,
+     5042
+    ],
+    [
+     1956,
+     5258
+    ],
+    [
+     1957,
+     5022
+    ],
+    [
+     1958,
+     5887
+    ],
+    [
+     1959,
+     5679
+    ],
+    [
+     1960,
+     5748
+    ],
+    [
+     1961,
+     6694
+    ],
+    [
+     1962,
+     5716
+    ],
+    [
+     1963,
+     7142
+    ],
+    [
+     1964,
+     6857
+    ],
+    [
+     1965,
+     6647
+    ],
+    [
+     1966,
+     7110
+    ],
+    [
+     1967,
+     7674
+    ],
+    [
+     1968,
+     7213
+    ],
+    [
+     1969,
+     5946
+    ],
+    [
+     1970,
+     7643
+    ],
+    [
+     1971,
+     8676
+    ],
+    [
+     1972,
+     8601
+    ],
+    [
+     1973,
+     6684
+    ],
+    [
+     1974,
+     7912
+    ],
+    [
+     1975,
+     6617
+    ],
+    [
+     1976,
+     7435
+    ],
+    [
+     1977,
+     5389
+    ],
+    [
+     1978,
+     7617
+    ],
+    [
+     1979,
+     6970
+    ],
+    [
+     1980,
+     6337
+    ],
+    [
+     1981,
+     6495
+    ],
+    [
+     1982,
+     6994
+    ],
+    [
+     1983,
+     5674
+    ],
+    [
+     1984,
+     7392
+    ],
+    [
+     1985,
+     7896
+    ],
+    [
+     1986,
+     6924
+    ],
+    [
+     1987,
+     6257
+    ],
+    [
+     1988,
+     5931
+    ],
+    [
+     1989,
+     7423
+    ],
+    [
+     1990,
+     8090
+    ],
+    [
+     1991,
+     6451
+    ],
+    [
+     1992,
+     8449
+    ],
+    [
+     1993,
+     6993
+    ],
+    [
+     1994,
+     8189
+    ],
+    [
+     1995,
+     6607
+    ],
+    [
+     1996,
+     8496
+    ],
+    [
+     1997,
+     9360
+    ],
+    [
+     1998,
+     6616
+    ],
+    [
+     1999,
+     6298
+    ],
+    [
+     2000,
+     6759
+    ],
+    [
+     2001,
+     5841
+    ],
+    [
+     2002,
+     5873
+    ],
+    [
+     2003,
+     6815
+    ],
+    [
+     2004,
+     6981
+    ],
+    [
+     2005,
+     7160
+    ],
+    [
+     2006,
+     5957
+    ],
+    [
+     2007,
+     5171
+    ],
+    [
+     2008,
+     6219
+    ],
+    [
+     2009,
+     5870
+    ],
+    [
+     2010,
+     5172
+    ],
+    [
+     2011,
+     5610
+    ],
+    [
+     2012,
+     6080
+    ],
+    [
+     2013,
+     6009
+    ],
+    [
+     2014,
+     6217
+    ],
+    [
+     2015,
+     7180
+    ],
+    [
+     2016,
+     6067
+    ],
+    [
+     2017,
+     5681
+    ],
+    [
+     2018,
+     7280
+    ],
+    [
+     2019,
+     7213
+    ],
+    [
+     2020,
+     6230
+    ],
+    [
+     2021,
+     6737
+    ],
+    [
+     2022,
+     6320
+    ],
+    [
+     2023,
+     6626
+    ],
+    [
+     2024,
+     5866
+    ],
+    [
+     2025,
+     6426
+    ],
+    [
+     2026,
+     6584
+    ],
+    [
+     2027,
+     130
+    ]
+   ],
+   "rows": 730694,
+   "rows_with_blank_season": 0,
+   "rows_with_wrong_field_count": 0,
+   "seasons": [
+    1842,
+    2027
+   ],
+   "storms": 13637,
+   "storms_by_season": [
+    [
+     1842,
+     1
+    ],
+    [
+     1845,
+     1
+    ],
+    [
+     1848,
+     7
+    ],
+    [
+     1851,
+     19
+    ],
+    [
+     1852,
+     15
+    ],
+    [
+     1853,
+     15
+    ],
+    [
+     1854,
+     17
+    ],
+    [
+     1855,
+     17
+    ],
+    [
+     1856,
+     14
+    ],
+    [
+     1857,
+     16
+    ],
+    [
+     1858,
+     21
+    ],
+    [
+     1859,
+     31
+    ],
+    [
+     1860,
+     35
+    ],
+    [
+     1861,
+     33
+    ],
+    [
+     1862,
+     29
+    ],
+    [
+     1863,
+     30
+    ],
+    [
+     1864,
+     21
+    ],
+    [
+     1865,
+     22
+    ],
+    [
+     1866,
+     25
+    ],
+    [
+     1867,
+     25
+    ],
+    [
+     1868,
+     17
+    ],
+    [
+     1869,
+     24
+    ],
+    [
+     1870,
+     28
+    ],
+    [
+     1871,
+     22
+    ],
+    [
+     1872,
+     29
+    ],
+    [
+     1873,
+     21
+    ],
+    [
+     1874,
+     19
+    ],
+    [
+     1875,
+     14
+    ],
+    [
+     1876,
+     22
+    ],
+    [
+     1877,
+     36
+    ],
+    [
+     1878,
+     36
+    ],
+    [
+     1879,
+     34
+    ],
+    [
+     1880,
+     34
+    ],
+    [
+     1881,
+     43
+    ],
+    [
+     1882,
+     41
+    ],
+    [
+     1883,
+     34
+    ],
+    [
+     1884,
+     52
+    ],
+    [
+     1885,
+     53
+    ],
+    [
+     1886,
+     53
+    ],
+    [
+     1887,
+     73
+    ],
+    [
+     1888,
+     59
+    ],
+    [
+     1889,
+     41
+    ],
+    [
+     1890,
+     42
+    ],
+    [
+     1891,
+     56
+    ],
+    [
+     1892,
+     65
+    ],
+    [
+     1893,
+     58
+    ],
+    [
+     1894,
+     52
+    ],
+    [
+     1895,
+     51
+    ],
+    [
+     1896,
+     46
+    ],
+    [
+     1897,
+     45
+    ],
+    [
+     1898,
+     68
+    ],
+    [
+     1899,
+     49
+    ],
+    [
+     1900,
+     48
+    ],
+    [
+     1901,
+     45
+    ],
+    [
+     1902,
+     55
+    ],
+    [
+     1903,
+     69
+    ],
+    [
+     1904,
+     42
+    ],
+    [
+     1905,
+     57
+    ],
+    [
+     1906,
+     58
+    ],
+    [
+     1907,
+     65
+    ],
+    [
+     1908,
+     58
+    ],
+    [
+     1909,
+     68
+    ],
+    [
+     1910,
+     53
+    ],
+    [
+     1911,
+     72
+    ],
+    [
+     1912,
+     73
+    ],
+    [
+     1913,
+     63
+    ],
+    [
+     1914,
+     42
+    ],
+    [
+     1915,
+     55
+    ],
+    [
+     1916,
+     70
+    ],
+    [
+     1917,
+     55
+    ],
+    [
+     1918,
+     72
+    ],
+    [
+     1919,
+     52
+    ],
+    [
+     1920,
+     52
+    ],
+    [
+     1921,
+     66
+    ],
+    [
+     1922,
+     75
+    ],
+    [
+     1923,
+     76
+    ],
+    [
+     1924,
+     56
+    ],
+    [
+     1925,
+     63
+    ],
+    [
+     1926,
+     66
+    ],
+    [
+     1927,
+     67
+    ],
+    [
+     1928,
+     73
+    ],
+    [
+     1929,
+     70
+    ],
+    [
+     1930,
+     64
+    ],
+    [
+     1931,
+     64
+    ],
+    [
+     1932,
+     81
+    ],
+    [
+     1933,
+     77
+    ],
+    [
+     1934,
+     79
+    ],
+    [
+     1935,
+     82
+    ],
+    [
+     1936,
+     74
+    ],
+    [
+     1937,
+     66
+    ],
+    [
+     1938,
+     67
+    ],
+    [
+     1939,
+     88
+    ],
+    [
+     1940,
+     83
+    ],
+    [
+     1941,
+     73
+    ],
+    [
+     1942,
+     69
+    ],
+    [
+     1943,
+     83
+    ],
+    [
+     1944,
+     83
+    ],
+    [
+     1945,
+     88
+    ],
+    [
+     1946,
+     82
+    ],
+    [
+     1947,
+     102
+    ],
+    [
+     1948,
+     86
+    ],
+    [
+     1949,
+     106
+    ],
+    [
+     1950,
+     109
+    ],
+    [
+     1951,
+     95
+    ],
+    [
+     1952,
+     101
+    ],
+    [
+     1953,
+     86
+    ],
+    [
+     1954,
+     94
+    ],
+    [
+     1955,
+     97
+    ],
+    [
+     1956,
+     116
+    ],
+    [
+     1957,
+     86
+    ],
+    [
+     1958,
+     115
+    ],
+    [
+     1959,
+     107
+    ],
+    [
+     1960,
+     99
+    ],
+    [
+     1961,
+     126
+    ],
+    [
+     1962,
+     104
+    ],
+    [
+     1963,
+     121
+    ],
+    [
+     1964,
+     121
+    ],
+    [
+     1965,
+     126
+    ],
+    [
+     1966,
+     128
+    ],
+    [
+     1967,
+     135
+    ],
+    [
+     1968,
+     125
+    ],
+    [
+     1969,
+     116
+    ],
+    [
+     1970,
+     143
+    ],
+    [
+     1971,
+     143
+    ],
+    [
+     1972,
+     126
+    ],
+    [
+     1973,
+     124
+    ],
+    [
+     1974,
+     137
+    ],
+    [
+     1975,
+     140
+    ],
+    [
+     1976,
+     117
+    ],
+    [
+     1977,
+     98
+    ],
+    [
+     1978,
+     128
+    ],
+    [
+     1979,
+     105
+    ],
+    [
+     1980,
+     105
+    ],
+    [
+     1981,
+     112
+    ],
+    [
+     1982,
+     117
+    ],
+    [
+     1983,
+     96
+    ],
+    [
+     1984,
+     120
+    ],
+    [
+     1985,
+     128
+    ],
+    [
+     1986,
+     110
+    ],
+    [
+     1987,
+     104
+    ],
+    [
+     1988,
+     110
+    ],
+    [
+     1989,
+     126
+    ],
+    [
+     1990,
+     120
+    ],
+    [
+     1991,
+     94
+    ],
+    [
+     1992,
+     126
+    ],
+    [
+     1993,
+     101
+    ],
+    [
+     1994,
+     113
+    ],
+    [
+     1995,
+     98
+    ],
+    [
+     1996,
+     115
+    ],
+    [
+     1997,
+     112
+    ],
+    [
+     1998,
+     107
+    ],
+    [
+     1999,
+     110
+    ],
+    [
+     2000,
+     110
+    ],
+    [
+     2001,
+     102
+    ],
+    [
+     2002,
+     101
+    ],
+    [
+     2003,
+     105
+    ],
+    [
+     2004,
+     101
+    ],
+    [
+     2005,
+     120
+    ],
+    [
+     2006,
+     98
+    ],
+    [
+     2007,
+     91
+    ],
+    [
+     2008,
+     103
+    ],
+    [
+     2009,
+     100
+    ],
+    [
+     2010,
+     88
+    ],
+    [
+     2011,
+     96
+    ],
+    [
+     2012,
+     92
+    ],
+    [
+     2013,
+     103
+    ],
+    [
+     2014,
+     91
+    ],
+    [
+     2015,
+     109
+    ],
+    [
+     2016,
+     99
+    ],
+    [
+     2017,
+     107
+    ],
+    [
+     2018,
+     114
+    ],
+    [
+     2019,
+     113
+    ],
+    [
+     2020,
+     117
+    ],
+    [
+     2021,
+     111
+    ],
+    [
+     2022,
+     111
+    ],
+    [
+     2023,
+     92
+    ],
+    [
+     2024,
+     101
+    ],
+    [
+     2025,
+     117
+    ],
+    [
+     2026,
+     105
+    ],
+    [
+     2027,
+     4
+    ]
+   ],
+   "track_types": {
+    "PROVISIONAL": 4519,
+    "US-PROVISIONAL": 6353,
+    "US-PROVISIONAL_spur": 25,
+    "main": 710515,
+    "spur-merge": 2871,
+    "spur-other": 1621,
+    "spur-split": 4790
+   },
+   "values_empty_after_trim": 104757823,
+   "values_total": 127140756,
+   "values_with_outer_whitespace": 104757823
+  },
+  "agencies": {
+   "BOM": {
+    "framework_no_data": 1364033,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 55193,
+    "storms_with_a_value": 1090,
+    "wind": 42162
+   },
+   "CMA": {
+    "framework_no_data": 1183352,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 144910,
+    "storms_with_a_value": 2525,
+    "wind": 133126
+   },
+   "HKO": {
+    "framework_no_data": 1288864,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 86262,
+    "storms_with_a_value": 1909,
+    "wind": 86262
+   },
+   "NADI": {
+    "framework_no_data": 1445408,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 8151,
+    "storms_with_a_value": 194,
+    "wind": 7829
+   },
+   "NEWDELHI": {
+    "framework_no_data": 1443316,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 8605,
+    "storms_with_a_value": 405,
+    "wind": 9467
+   },
+   "REUNION": {
+    "framework_no_data": 1393474,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 33626,
+    "storms_with_a_value": 503,
+    "wind": 34288
+   },
+   "TOKYO": {
+    "framework_no_data": 1275029,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 135074,
+    "storms_with_a_value": 1965,
+    "wind": 51285
+   },
+   "USA": {
+    "framework_no_data": 884001,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 171210,
+    "storms_with_a_value": 7336,
+    "wind": 406177
+   },
+   "WELLINGTON": {
+    "framework_no_data": 1414631,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 23285,
+    "storms_with_a_value": 431,
+    "wind": 23472
+   },
+   "WMO": {
+    "framework_no_data": 1117014,
+    "framework_rows": 1461388,
+    "points": 730694,
+    "pressure": 174031,
+    "storms_with_a_value": 7474,
+    "wind": 170343
+   }
+  }
+ },
+ "framework": "crc-sdk",
+ "headline": [
+  [
+   10,
+   "agencies read"
+  ],
+  [
+   233822080,
+   "values compared one by one"
+  ],
+  [
+   0,
+   "values that differ"
+  ],
+  [
+   "32 of 32",
+   "checks confirmed"
+  ],
+  [
+   0,
+   "checks that differ"
+  ]
+ ],
+ "run_at": "2026-11-24T23:38:04Z",
+ "schema": "data_source_check/0.1",
+ "source": "ibtracs",
+ "tables": [
+  {
+   "head": [
+    "File",
+    "Rows",
+    "Storms",
+    "Seasons",
+    "Columns",
+    "Values missing",
+    "Last modified by publisher"
+   ],
+   "note": "Counted from NOAA's ALL file by the reference reader.",
+   "rows": [
+    [
+     "ALL",
+     730694,
+     13637,
+     "1842 to 2027",
+     174,
+     "82.4 %",
+     "Sun, 22 Nov 2026 14:58:29 GMT"
+    ]
+   ],
+   "title": "What is in the publisher's file"
+  },
+  {
+   "head": [
+    "Agency",
+    "Points in the file",
+    "Points with a wind",
+    "Points with a pressure",
+    "Storms with a value",
+    "Rows from crc-sdk",
+    "Rows without a value"
+   ],
+   "note": "Points and values counted from NOAA's file by the reference reader; rows and rows without a value as crc-sdk's report gives them. crc-sdk returns two rows per point of the file for every agency, with or without a value.",
+   "rows": [
+    [
+     "USA",
+     730694,
+     406177,
+     171210,
+     7336,
+     1461388,
+     884001
+    ],
+    [
+     "TOKYO",
+     730694,
+     51285,
+     135074,
+     1965,
+     1461388,
+     1275029
+    ],
+    [
+     "CMA",
+     730694,
+     133126,
+     144910,
+     2525,
+     1461388,
+     1183352
+    ],
+    [
+     "HKO",
+     730694,
+     86262,
+     86262,
+     1909,
+     1461388,
+     1288864
+    ],
+    [
+     "NEWDELHI",
+     730694,
+     9467,
+     8605,
+     405,
+     1461388,
+     1443316
+    ],
+    [
+     "REUNION",
+     730694,
+     34288,
+     33626,
+     503,
+     1461388,
+     1393474
+    ],
+    [
+     "BOM",
+     730694,
+     42162,
+     55193,
+     1090,
+     1461388,
+     1364033
+    ],
+    [
+     "NADI",
+     730694,
+     7829,
+     8151,
+     194,
+     1461388,
+     1445408
+    ],
+    [
+     "WELLINGTON",
+     730694,
+     23472,
+     23285,
+     431,
+     1461388,
+     1414631
+    ],
+    [
+     "WMO",
+     730694,
+     170343,
+     174031,
+     7474,
+     1461388,
+     1117014
+    ]
+   ],
+   "title": "What crc-sdk returns for each agency"
+  }
+ ],
+ "versions": {
+  "crc-framework": "1.0.0",
+  "crc-sdk": "1.0.0"
+ }
+}

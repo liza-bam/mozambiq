@@ -1,6 +1,5 @@
 {
  "areas_assessed": [
-  "glofas-tx",
   "glofas-houston",
   "glofas-austin",
   "glofas-fremont",
@@ -9,483 +8,15 @@
  "checks": [
   {
    "category": "completeness",
-   "check": "area[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested and the positions of its rows.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "pixels_reference": 201757502,
-    "requested_crc_sdk": 201757502,
-    "rows_outside_window": 0,
-    "tiles": [
-     "ID29_N40_W110",
-     "ID30_N30_W110",
-     "ID37_N40_W100",
-     "ID38_N30_W100"
-    ]
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "area"
-   ],
-   "summary": "201,757,502 pixels in the publisher's window, 201,757,502 requested by crc-sdk; 0 rows outside the window",
-   "tier": "verification",
-   "tolerance": {
-    "counts": "identical"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "completeness",
-   "check": "delivered[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "Which pixels get a row. The reference delivers a pixel that has two or more depths none of which is lower than an earlier one, and skips the rest; crc-sdk's rows and its reported counts are compared with that.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "counts_crc_sdk": {
-     "no_data": 0,
-     "produced": 11069311,
-     "requested": 201757502,
-     "skipped": 190688191
-    },
-    "decreasing": 192687,
-    "deliverable": 11069311,
-    "diagnostics": [
-     {
-      "code": "source_no_data",
-      "message": "Skipped 190688191 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
-      "severity": "warning",
-      "stage": "decoding",
-      "support_id": null
-     }
-    ],
-    "dry": 190071292,
-    "equal_depths": 698318,
-    "extra": 0,
-    "fewer_than_four": 517035,
-    "missing": 0,
-    "one_depth": 424212,
-    "pixels": 201757502,
-    "rows": 11069311,
-    "rows_outside_window": 0,
-    "rows_repeated": 0,
-    "skipped_reference": 190688191
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "selection",
-    "skipped-count"
-   ],
-   "summary": "11,069,311 rows for 11,069,311 deliverable pixels; 0 missing, 0 extra; skipped 190,688,191 against 190,688,191 (190,071,292 dry, 424,212 with one depth, 192,687 with a depth that decreases)",
-   "tier": "verification",
-   "tolerance": {
-    "counts": "identical",
-    "pixels": "the same set"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "fidelity",
-   "check": "values[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "For every delivered pixel: crc-sdk's knots against the publisher's depths in order of return period, and its probabilities against 1 - 1/T for the same periods.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "examples": [],
-    "largest_difference": 0.0,
-    "pixels_compared": 11069311,
-    "pixels_differing": 0,
-    "probabilities_differing": 0,
-    "values_compared": 72460914,
-    "values_differing": 0
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "knots",
-    "depths",
-    "nodata"
-   ],
-   "summary": "72,460,914 depths of 11,069,311 pixels compared; 0 depths and 0 probabilities differ",
-   "tier": "verification",
-   "tolerance": {
-    "depths": "identical",
-    "probabilities": "within 1e-12"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "consistency",
-   "check": "cells[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "A seeded sample of rows: cell_id against the H3 cell of resolution 9 that holds the centre of the pixel named by the support_id.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "cells_differing": 0,
-    "examples": [],
-    "rows_checked": 2000,
-    "rows_repeated": 0
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "identifier",
-    "cell"
-   ],
-   "summary": "2,000 rows checked; 0 cells differ; 0 rows repeated",
-   "tier": "verification",
-   "tolerance": {
-    "cells": "identical"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "consistency",
-   "check": "shape[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "The shape of crc-sdk's rows: one quantile curve per row and nothing fitted, the product's variable, and no scenario or period.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "columns": [
-     "variable_id",
-     "scenario_id",
-     "period_id",
-     "support_id",
-     "cell_id",
-     "geometry",
-     "curve",
-     "fit",
-     "failure"
-    ],
-    "curve_kinds": {
-     "quantile_curve": 11069311
-    },
-    "index_resolution": 9,
-    "rows_with_a_failure": 0,
-    "rows_with_a_fit": 0,
-    "variable_ids": [
-     "jrc:glofas:flood_depth"
-    ]
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "no-fit",
-    "labels"
-   ],
-   "summary": "curve kinds {'quantile_curve': 11069311}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
-   "tier": "verification",
-   "tolerance": {
-    "labels": "identical text"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "completeness",
-   "check": "files[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "The addresses crc-sdk records as read against the publisher's README, tile index and the depth file of every return period for every tile the box meets.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "files_crc_sdk": 30,
-    "files_reference": 30,
-    "only_crc_sdk": [],
-    "only_reference": []
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "files"
-   ],
-   "summary": "30 addresses recorded against 30 expected",
-   "tier": "verification",
-   "tolerance": {
-    "addresses": "the same set"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "consistency",
-   "check": "provenance[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "Every file crc-sdk records carries a checksum, a licence, an attribution and a retrieval time; for the files it reads whole (README, tile index) the checksum is compared with the reference's.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "attributions": [
-     "Copernicus Emergency Management Service; European Commission Joint Research Centre"
-    ],
-    "licences": [
-     "ODbL-1.0"
-    ],
-    "raster_checksum_is_of": "crc-sdk's crop of the file, not the publisher's file; it cannot be compared with a checksum of the publisher's file",
-    "raster_resources": 28,
-    "resources": 31,
-    "resources_complete": 31,
-    "whole_files_compared": 2,
-    "whole_files_differing": 0
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "provenance"
-   ],
-   "summary": "31 of 31 recorded files carry all four fields; 0 of 2 whole-file checksums differ; 28 raster checksums are of crc-sdk's crop",
-   "tier": "verification",
-   "tolerance": {
-    "checksums": "identical"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "consistency",
-   "check": "release[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "The release crc-sdk records against the version line of the publisher's README.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "crc_sdk_expects": "2.1.2",
-    "crc_sdk_releases": [
-     "2.1.2",
-     "inventory:2.1.2"
-    ],
-    "readme_version": "2.1.2"
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "release"
-   ],
-   "summary": "README 2.1.2; crc-sdk records 2.1.2, inventory:2.1.2",
-   "tier": "verification",
-   "tolerance": {
-    "version": "identical text"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "consistency",
-   "check": "licence[glofas-tx]",
-   "inputs": [
-    {
-     "bytes": 622103283,
-     "files": 28,
-     "retrieved_at": "2026-11-23T18:55:46Z",
-     "role": "publisher's files",
-     "sha256": "b22f221866c7cd2f90dee87a46c3765b18eef74c11440e2ae99c792217fa027d",
-     "sha256_of": "the list of file names and their sha256",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    },
-    {
-     "read_from": "the publisher",
-     "role": "crc-sdk read",
-     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
-    }
-   ],
-   "method": "The licence crc-sdk records against the licence line of the publisher's README; the publisher's copyright.txt is quoted beside it where there is one.",
-   "note": "",
-   "outcome": "confirmed",
-   "result": {
-    "copyright_txt": "Copyright notice\n------------------\n\n(c) European Union, 1995-2026\n\nThe Commission's reuse policy is implemented by the Commission Decision of 12 December 2011 \non the reuse of Commission documents [1]. Any copyright and/or sui generis right on the dataset \nis licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence [2]. \nReuse is allowed provided appropriate credit is",
-    "crc_sdk": [
-     "ODbL-1.0"
-    ],
-    "readme": "Open Data Commons Open Database License v1.0"
-   },
-   "run_at": "2026-11-25T12:37:21Z",
-   "sample": {},
-   "schema": "data_source_check/0.1",
-   "source": "jrc-flood",
-   "steps": [
-    "licence"
-   ],
-   "summary": "crc-sdk ODbL-1.0; README: Open Data Commons Open Database License v1.0",
-   "tier": "verification",
-   "tolerance": {
-    "licence": "the licence the README names"
-   },
-   "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
-   }
-  },
-  {
-   "category": "completeness",
    "check": "area[glofas-houston]",
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -497,33 +28,35 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
     }
    ],
-   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested and the positions of its rows.",
+   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested plus the number its dry_pixels note gives (since crc-sdk 1.1.0 a dry pixel is not counted as requested), and the positions of its rows.",
    "note": "",
    "outcome": "confirmed",
    "result": {
+    "dry_noted_crc_sdk": 1019627,
+    "dry_reference": 1019627,
     "pixels_reference": 1298281,
-    "requested_crc_sdk": 1298281,
+    "requested_crc_sdk": 278654,
     "rows_outside_window": 0,
     "tiles": [
      "ID37_N40_W100",
      "ID38_N30_W100"
     ]
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
    "steps": [
     "area"
    ],
-   "summary": "1,298,281 pixels in the publisher's window, 1,298,281 requested by crc-sdk; 0 rows outside the window",
+   "summary": "1,298,281 pixels in the publisher's window, 278,654 requested by crc-sdk and 1,019,627 noted dry; 0 rows outside the window",
    "tier": "verification",
    "tolerance": {
     "counts": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -532,8 +65,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -545,40 +81,59 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
     }
    ],
-   "method": "Which pixels get a row. The reference delivers a pixel that has two or more depths none of which is lower than an earlier one, and skips the rest; crc-sdk's rows and its reported counts are compared with that.",
+   "method": "Which pixels get a row. The reference delivers a pixel that has a depth at one or more return periods unless, with the return periods it has no depth for read as 0 m, a depth is lower than the one at a shorter return period; it skips those and gives dry pixels no row. crc-sdk's rows, its skipped count (the decreasing pixels only) and its notes on filled and dry pixels are compared with that.",
    "note": "",
    "outcome": "confirmed",
    "result": {
     "counts_crc_sdk": {
      "no_data": 0,
-     "produced": 252578,
-     "requested": 1298281,
-     "skipped": 1045703
+     "produced": 274664,
+     "requested": 278654,
+     "skipped": 3990
     },
     "decreasing": 3990,
-    "deliverable": 252578,
+    "deliverable": 274664,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 1045703 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 3990 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "91690 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "1019627 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 1019627,
-    "equal_depths": 16983,
+    "equal_depths": 39069,
     "extra": 0,
-    "fewer_than_four": 22646,
+    "fewer_than_four": 44732,
+    "filled": 91690,
     "missing": 0,
+    "notes_crc_sdk": {
+     "dry_pixels": true,
+     "unmapped_depth_as_zero": true
+    },
     "one_depth": 22086,
     "pixels": 1298281,
-    "rows": 252578,
+    "rows": 274664,
     "rows_outside_window": 0,
     "rows_repeated": 0,
-    "skipped_reference": 1045703
+    "skipped_reference": 3990
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -586,15 +141,15 @@
     "selection",
     "skipped-count"
    ],
-   "summary": "252,578 rows for 252,578 deliverable pixels; 0 missing, 0 extra; skipped 1,045,703 against 1,045,703 (1,019,627 dry, 22,086 with one depth, 3,990 with a depth that decreases)",
+   "summary": "274,664 rows for 274,664 deliverable pixels; 0 missing, 0 extra; skipped 3,990 against 3,990 (1,019,627 dry, 3,990 with a depth that decreases); 91,690 delivered with an unmapped return period read as 0 m (22,086 with one depth)",
    "tier": "verification",
    "tolerance": {
     "counts": "identical",
     "pixels": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -603,8 +158,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -622,13 +180,13 @@
    "result": {
     "examples": [],
     "largest_difference": 0.0,
-    "pixels_compared": 252578,
+    "pixels_compared": 274664,
     "pixels_differing": 0,
     "probabilities_differing": 0,
-    "values_compared": 1575372,
+    "values_compared": 1922648,
     "values_differing": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -637,15 +195,15 @@
     "depths",
     "nodata"
    ],
-   "summary": "1,575,372 depths of 252,578 pixels compared; 0 depths and 0 probabilities differ",
+   "summary": "1,922,648 depths of 274,664 pixels compared; 0 depths and 0 probabilities differ",
    "tier": "verification",
    "tolerance": {
     "depths": "identical",
     "probabilities": "within 1e-12"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -654,8 +212,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -673,10 +234,10 @@
    "result": {
     "cells_differing": 0,
     "examples": [],
-    "rows_checked": 603,
+    "rows_checked": 604,
     "rows_repeated": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -684,14 +245,14 @@
     "identifier",
     "cell"
    ],
-   "summary": "603 rows checked; 0 cells differ; 0 rows repeated",
+   "summary": "604 rows checked; 0 cells differ; 0 rows repeated",
    "tier": "verification",
    "tolerance": {
     "cells": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -700,8 +261,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -729,7 +293,7 @@
      "failure"
     ],
     "curve_kinds": {
-     "quantile_curve": 252578
+     "quantile_curve": 274664
     },
     "index_resolution": 9,
     "rows_with_a_failure": 0,
@@ -738,7 +302,7 @@
      "jrc:glofas:flood_depth"
     ]
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -746,14 +310,14 @@
     "no-fit",
     "labels"
    ],
-   "summary": "curve kinds {'quantile_curve': 252578}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
+   "summary": "curve kinds {'quantile_curve': 274664}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -762,8 +326,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -784,7 +351,7 @@
     "only_crc_sdk": [],
     "only_reference": []
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -797,8 +364,8 @@
     "addresses": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -807,8 +374,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -837,7 +407,7 @@
     "whole_files_compared": 2,
     "whole_files_differing": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -850,8 +420,8 @@
     "checksums": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -860,8 +430,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -884,7 +457,7 @@
     ],
     "readme_version": "2.1.2"
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:46Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -897,8 +470,8 @@
     "version": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -907,8 +480,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -930,7 +506,7 @@
     ],
     "readme": "Open Data Commons Open Database License v1.0"
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -943,8 +519,8 @@
     "licence": "the licence the README names"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -953,8 +529,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -966,33 +545,35 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
     }
    ],
-   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested and the positions of its rows.",
+   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested plus the number its dry_pixels note gives (since crc-sdk 1.1.0 a dry pixel is not counted as requested), and the positions of its rows.",
    "note": "",
    "outcome": "confirmed",
    "result": {
+    "dry_noted_crc_sdk": 335707,
+    "dry_reference": 335707,
     "pixels_reference": 361201,
-    "requested_crc_sdk": 361201,
+    "requested_crc_sdk": 25494,
     "rows_outside_window": 0,
     "tiles": [
      "ID37_N40_W100",
      "ID38_N30_W100"
     ]
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
    "steps": [
     "area"
    ],
-   "summary": "361,201 pixels in the publisher's window, 361,201 requested by crc-sdk; 0 rows outside the window",
+   "summary": "361,201 pixels in the publisher's window, 25,494 requested by crc-sdk and 335,707 noted dry; 0 rows outside the window",
    "tier": "verification",
    "tolerance": {
     "counts": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1001,8 +582,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1014,40 +598,59 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
     }
    ],
-   "method": "Which pixels get a row. The reference delivers a pixel that has two or more depths none of which is lower than an earlier one, and skips the rest; crc-sdk's rows and its reported counts are compared with that.",
+   "method": "Which pixels get a row. The reference delivers a pixel that has a depth at one or more return periods unless, with the return periods it has no depth for read as 0 m, a depth is lower than the one at a shorter return period; it skips those and gives dry pixels no row. crc-sdk's rows, its skipped count (the decreasing pixels only) and its notes on filled and dry pixels are compared with that.",
    "note": "",
    "outcome": "confirmed",
    "result": {
     "counts_crc_sdk": {
      "no_data": 0,
-     "produced": 24423,
-     "requested": 361201,
-     "skipped": 336778
+     "produced": 25354,
+     "requested": 25494,
+     "skipped": 140
     },
     "decreasing": 140,
-    "deliverable": 24423,
+    "deliverable": 25354,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 336778 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 140 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "5098 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "335707 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 335707,
-    "equal_depths": 1243,
+    "equal_depths": 2174,
     "extra": 0,
-    "fewer_than_four": 979,
+    "fewer_than_four": 1910,
+    "filled": 5098,
     "missing": 0,
+    "notes_crc_sdk": {
+     "dry_pixels": true,
+     "unmapped_depth_as_zero": true
+    },
     "one_depth": 931,
     "pixels": 361201,
-    "rows": 24423,
+    "rows": 25354,
     "rows_outside_window": 0,
     "rows_repeated": 0,
-    "skipped_reference": 336778
+    "skipped_reference": 140
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1055,15 +658,15 @@
     "selection",
     "skipped-count"
    ],
-   "summary": "24,423 rows for 24,423 deliverable pixels; 0 missing, 0 extra; skipped 336,778 against 336,778 (335,707 dry, 931 with one depth, 140 with a depth that decreases)",
+   "summary": "25,354 rows for 25,354 deliverable pixels; 0 missing, 0 extra; skipped 140 against 140 (335,707 dry, 140 with a depth that decreases); 5,098 delivered with an unmapped return period read as 0 m (931 with one depth)",
    "tier": "verification",
    "tolerance": {
     "counts": "identical",
     "pixels": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1072,8 +675,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1091,13 +697,13 @@
    "result": {
     "examples": [],
     "largest_difference": 0.0,
-    "pixels_compared": 24423,
+    "pixels_compared": 25354,
     "pixels_differing": 0,
     "probabilities_differing": 0,
-    "values_compared": 160917,
+    "values_compared": 177478,
     "values_differing": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1106,15 +712,15 @@
     "depths",
     "nodata"
    ],
-   "summary": "160,917 depths of 24,423 pixels compared; 0 depths and 0 probabilities differ",
+   "summary": "177,478 depths of 25,354 pixels compared; 0 depths and 0 probabilities differ",
    "tier": "verification",
    "tolerance": {
     "depths": "identical",
     "probabilities": "within 1e-12"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1123,8 +729,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1142,10 +751,10 @@
    "result": {
     "cells_differing": 0,
     "examples": [],
-    "rows_checked": 646,
+    "rows_checked": 649,
     "rows_repeated": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1153,14 +762,14 @@
     "identifier",
     "cell"
    ],
-   "summary": "646 rows checked; 0 cells differ; 0 rows repeated",
+   "summary": "649 rows checked; 0 cells differ; 0 rows repeated",
    "tier": "verification",
    "tolerance": {
     "cells": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1169,8 +778,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1198,7 +810,7 @@
      "failure"
     ],
     "curve_kinds": {
-     "quantile_curve": 24423
+     "quantile_curve": 25354
     },
     "index_resolution": 9,
     "rows_with_a_failure": 0,
@@ -1207,7 +819,7 @@
      "jrc:glofas:flood_depth"
     ]
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1215,14 +827,14 @@
     "no-fit",
     "labels"
    ],
-   "summary": "curve kinds {'quantile_curve': 24423}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
+   "summary": "curve kinds {'quantile_curve': 25354}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1231,8 +843,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1253,7 +868,7 @@
     "only_crc_sdk": [],
     "only_reference": []
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1266,8 +881,8 @@
     "addresses": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1276,8 +891,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1306,7 +924,7 @@
     "whole_files_compared": 2,
     "whole_files_differing": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1319,8 +937,8 @@
     "checksums": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1329,8 +947,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1353,7 +974,7 @@
     ],
     "readme_version": "2.1.2"
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1366,8 +987,8 @@
     "version": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1376,8 +997,11 @@
    "inputs": [
     {
      "bytes": 469531701,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 14,
-     "retrieved_at": "2026-11-23T18:55:46Z",
+     "retrieved_at": "2026-12-10T22:28:07Z",
+     "reused_copies": 14,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "f18fdee5375f9819e55eac5acb129d564247c1156a34b587a4331fe0f73ebed4",
      "sha256_of": "the list of file names and their sha256",
@@ -1399,7 +1023,7 @@
     ],
     "readme": "Open Data Commons Open Database License v1.0"
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1412,8 +1036,8 @@
     "licence": "the licence the README names"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1422,8 +1046,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1435,32 +1062,34 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
     }
    ],
-   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested and the positions of its rows.",
+   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested plus the number its dry_pixels note gives (since crc-sdk 1.1.0 a dry pixel is not counted as requested), and the positions of its rows.",
    "note": "",
    "outcome": "confirmed",
    "result": {
+    "dry_noted_crc_sdk": 76398,
+    "dry_reference": 76398,
     "pixels_reference": 87001,
-    "requested_crc_sdk": 87001,
+    "requested_crc_sdk": 10603,
     "rows_outside_window": 0,
     "tiles": [
      "ID18_N40_W130"
     ]
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
    "steps": [
     "area"
    ],
-   "summary": "87,001 pixels in the publisher's window, 87,001 requested by crc-sdk; 0 rows outside the window",
+   "summary": "87,001 pixels in the publisher's window, 10,603 requested by crc-sdk and 76,398 noted dry; 0 rows outside the window",
    "tier": "verification",
    "tolerance": {
     "counts": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1469,8 +1098,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1482,40 +1114,59 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard"
     }
    ],
-   "method": "Which pixels get a row. The reference delivers a pixel that has two or more depths none of which is lower than an earlier one, and skips the rest; crc-sdk's rows and its reported counts are compared with that.",
+   "method": "Which pixels get a row. The reference delivers a pixel that has a depth at one or more return periods unless, with the return periods it has no depth for read as 0 m, a depth is lower than the one at a shorter return period; it skips those and gives dry pixels no row. crc-sdk's rows, its skipped count (the decreasing pixels only) and its notes on filled and dry pixels are compared with that.",
    "note": "",
    "outcome": "confirmed",
    "result": {
     "counts_crc_sdk": {
      "no_data": 0,
-     "produced": 9369,
-     "requested": 87001,
-     "skipped": 77632
+     "produced": 9828,
+     "requested": 10603,
+     "skipped": 775
     },
     "decreasing": 775,
-    "deliverable": 9369,
+    "deliverable": 9828,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 77632 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 775 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "2631 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "76398 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 76398,
-    "equal_depths": 992,
+    "equal_depths": 1451,
     "extra": 0,
-    "fewer_than_four": 508,
+    "fewer_than_four": 967,
+    "filled": 2631,
     "missing": 0,
+    "notes_crc_sdk": {
+     "dry_pixels": true,
+     "unmapped_depth_as_zero": true
+    },
     "one_depth": 459,
     "pixels": 87001,
-    "rows": 9369,
+    "rows": 9828,
     "rows_outside_window": 0,
     "rows_repeated": 0,
-    "skipped_reference": 77632
+    "skipped_reference": 775
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1523,15 +1174,15 @@
     "selection",
     "skipped-count"
    ],
-   "summary": "9,369 rows for 9,369 deliverable pixels; 0 missing, 0 extra; skipped 77,632 against 77,632 (76,398 dry, 459 with one depth, 775 with a depth that decreases)",
+   "summary": "9,828 rows for 9,828 deliverable pixels; 0 missing, 0 extra; skipped 775 against 775 (76,398 dry, 775 with a depth that decreases); 2,631 delivered with an unmapped return period read as 0 m (459 with one depth)",
    "tier": "verification",
    "tolerance": {
     "counts": "identical",
     "pixels": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1540,8 +1191,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1559,13 +1213,13 @@
    "result": {
     "examples": [],
     "largest_difference": 0.0,
-    "pixels_compared": 9369,
+    "pixels_compared": 9828,
     "pixels_differing": 0,
     "probabilities_differing": 0,
-    "values_compared": 60290,
+    "values_compared": 68796,
     "values_differing": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1574,15 +1228,15 @@
     "depths",
     "nodata"
    ],
-   "summary": "60,290 depths of 9,369 pixels compared; 0 depths and 0 probabilities differ",
+   "summary": "68,796 depths of 9,828 pixels compared; 0 depths and 0 probabilities differ",
    "tier": "verification",
    "tolerance": {
     "depths": "identical",
     "probabilities": "within 1e-12"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1591,8 +1245,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1610,10 +1267,10 @@
    "result": {
     "cells_differing": 0,
     "examples": [],
-    "rows_checked": 204,
+    "rows_checked": 201,
     "rows_repeated": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1621,14 +1278,14 @@
     "identifier",
     "cell"
    ],
-   "summary": "204 rows checked; 0 cells differ; 0 rows repeated",
+   "summary": "201 rows checked; 0 cells differ; 0 rows repeated",
    "tier": "verification",
    "tolerance": {
     "cells": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1637,8 +1294,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1666,7 +1326,7 @@
      "failure"
     ],
     "curve_kinds": {
-     "quantile_curve": 9369
+     "quantile_curve": 9828
     },
     "index_resolution": 9,
     "rows_with_a_failure": 0,
@@ -1675,7 +1335,7 @@
      "jrc:glofas:flood_depth"
     ]
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1683,14 +1343,14 @@
     "no-fit",
     "labels"
    ],
-   "summary": "curve kinds {'quantile_curve': 9369}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
+   "summary": "curve kinds {'quantile_curve': 9828}; 0 rows with a fit; variable ['jrc:glofas:flood_depth']",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1699,8 +1359,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1721,7 +1384,7 @@
     "only_crc_sdk": [],
     "only_reference": []
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1734,8 +1397,8 @@
     "addresses": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1744,8 +1407,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1774,7 +1440,7 @@
     "whole_files_compared": 2,
     "whole_files_differing": 0
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1787,8 +1453,8 @@
     "checksums": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1797,8 +1463,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1821,7 +1490,7 @@
     ],
     "readme_version": "2.1.2"
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1834,8 +1503,8 @@
     "version": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1844,8 +1513,11 @@
    "inputs": [
     {
      "bytes": 27676062,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 7,
-     "retrieved_at": "2026-11-23T18:57:36Z",
+     "retrieved_at": "2026-12-10T22:29:55Z",
+     "reused_copies": 7,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "b38896d0338179c206d853c43a927129ae5d2c6f9353458efaa10eac6f947314",
      "sha256_of": "the list of file names and their sha256",
@@ -1867,7 +1539,7 @@
     ],
     "readme": "Open Data Commons Open Database License v1.0"
    },
-   "run_at": "2026-11-25T12:37:21Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1880,8 +1552,8 @@
     "licence": "the licence the README names"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1890,8 +1562,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -1903,32 +1578,34 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard"
     }
    ],
-   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested and the positions of its rows.",
+   "method": "The pixels the publisher's grids hold inside the box (every pixel the box touches) against the number crc-sdk reports as requested plus the number its dry_pixels note gives (since crc-sdk 1.1.0 a dry pixel is not counted as requested), and the positions of its rows.",
    "note": "",
    "outcome": "confirmed",
    "result": {
+    "dry_noted_crc_sdk": 2433343,
+    "dry_reference": 2433343,
     "pixels_reference": 2595241,
-    "requested_crc_sdk": 2595241,
+    "requested_crc_sdk": 161898,
     "rows_outside_window": 0,
     "tiles": [
      "continental"
     ]
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
    "steps": [
     "area"
    ],
-   "summary": "2,595,241 pixels in the publisher's window, 2,595,241 requested by crc-sdk; 0 rows outside the window",
+   "summary": "2,595,241 pixels in the publisher's window, 161,898 requested by crc-sdk and 2,433,343 noted dry; 0 rows outside the window",
    "tier": "verification",
    "tolerance": {
     "counts": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1937,8 +1614,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -1950,40 +1630,59 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard"
     }
    ],
-   "method": "Which pixels get a row. The reference delivers a pixel that has two or more depths none of which is lower than an earlier one, and skips the rest; crc-sdk's rows and its reported counts are compared with that.",
+   "method": "Which pixels get a row. The reference delivers a pixel that has a depth at one or more return periods unless, with the return periods it has no depth for read as 0 m, a depth is lower than the one at a shorter return period; it skips those and gives dry pixels no row. crc-sdk's rows, its skipped count (the decreasing pixels only) and its notes on filled and dry pixels are compared with that.",
    "note": "",
    "outcome": "confirmed",
    "result": {
     "counts_crc_sdk": {
      "no_data": 0,
-     "produced": 154353,
-     "requested": 2595241,
-     "skipped": 2440888
+     "produced": 161168,
+     "requested": 161898,
+     "skipped": 730
     },
     "decreasing": 730,
-    "deliverable": 154353,
+    "deliverable": 161168,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 2440888 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 730 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "38312 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "2433343 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 2433343,
-    "equal_depths": 2928,
+    "equal_depths": 9743,
     "extra": 0,
-    "fewer_than_four": 8351,
+    "fewer_than_four": 15166,
+    "filled": 38312,
     "missing": 0,
+    "notes_crc_sdk": {
+     "dry_pixels": true,
+     "unmapped_depth_as_zero": true
+    },
     "one_depth": 6815,
     "pixels": 2595241,
-    "rows": 154353,
+    "rows": 161168,
     "rows_outside_window": 0,
     "rows_repeated": 0,
-    "skipped_reference": 2440888
+    "skipped_reference": 730
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -1991,15 +1690,15 @@
     "selection",
     "skipped-count"
    ],
-   "summary": "154,353 rows for 154,353 deliverable pixels; 0 missing, 0 extra; skipped 2,440,888 against 2,440,888 (2,433,343 dry, 6,815 with one depth, 730 with a depth that decreases)",
+   "summary": "161,168 rows for 161,168 deliverable pixels; 0 missing, 0 extra; skipped 730 against 730 (2,433,343 dry, 730 with a depth that decreases); 38,312 delivered with an unmapped return period read as 0 m (6,815 with one depth)",
    "tier": "verification",
    "tolerance": {
     "counts": "identical",
     "pixels": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2008,8 +1707,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2027,13 +1729,13 @@
    "result": {
     "examples": [],
     "largest_difference": 0.0,
-    "pixels_compared": 154353,
+    "pixels_compared": 161168,
     "pixels_differing": 0,
     "probabilities_differing": 0,
-    "values_compared": 1276907,
+    "values_compared": 1450512,
     "values_differing": 0
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2042,15 +1744,15 @@
     "depths",
     "nodata"
    ],
-   "summary": "1,276,907 depths of 154,353 pixels compared; 0 depths and 0 probabilities differ",
+   "summary": "1,450,512 depths of 161,168 pixels compared; 0 depths and 0 probabilities differ",
    "tier": "verification",
    "tolerance": {
     "depths": "identical",
     "probabilities": "within 1e-12"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2059,8 +1761,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2081,7 +1786,7 @@
     "rows_checked": 603,
     "rows_repeated": 0
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2095,8 +1800,8 @@
     "cells": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2105,8 +1810,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2134,7 +1842,7 @@
      "failure"
     ],
     "curve_kinds": {
-     "quantile_curve": 154353
+     "quantile_curve": 161168
     },
     "index_resolution": 9,
     "rows_with_a_failure": 0,
@@ -2143,7 +1851,7 @@
      "jrc:efas:flood_depth"
     ]
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2151,14 +1859,14 @@
     "no-fit",
     "labels"
    ],
-   "summary": "curve kinds {'quantile_curve': 154353}; 0 rows with a fit; variable ['jrc:efas:flood_depth']",
+   "summary": "curve kinds {'quantile_curve': 161168}; 0 rows with a fit; variable ['jrc:efas:flood_depth']",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2167,8 +1875,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2189,7 +1900,7 @@
     "only_crc_sdk": [],
     "only_reference": []
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2202,8 +1913,8 @@
     "addresses": "the same set"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2212,8 +1923,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2242,7 +1956,7 @@
     "whole_files_compared": 1,
     "whole_files_differing": 0
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2255,8 +1969,8 @@
     "checksums": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2265,8 +1979,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2289,7 +2006,7 @@
     ],
     "readme_version": "3.1.1"
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:47Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2302,8 +2019,8 @@
     "version": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2312,8 +2029,11 @@
    "inputs": [
     {
      "bytes": 2804642262,
+     "checked_unchanged_at": "2026-12-12T14:58:56Z",
      "files": 9,
-     "retrieved_at": "2026-11-23T19:17:30Z",
+     "retrieved_at": "2026-12-12T05:11:24Z",
+     "reused_copies": 9,
+     "reused_why": "held from an earlier run; the publisher's ETag, Last-Modified and length unchanged at the time given; the bytes checked by SHA-256",
      "role": "publisher's files",
      "sha256": "0ff55fa48a4650a522f16460dccafc1027952c4a561460a1b97ae34e33ad4c8e",
      "sha256_of": "the list of file names and their sha256",
@@ -2335,7 +2055,7 @@
     ],
     "readme": "Open Data Commons Open Database License v1.0"
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:00:49Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2348,8 +2068,8 @@
     "licence": "the licence the README names"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2366,28 +2086,28 @@
    "outcome": "confirmed",
    "result": {
     "rows_differing": 0,
-    "rows_east": 4343,
-    "rows_in_both": 2109,
-    "rows_of_the_whole_box": 9369,
+    "rows_east": 4524,
+    "rows_in_both": 2213,
+    "rows_of_the_whole_box": 9828,
     "rows_only_in_the_two_boxes": 0,
     "rows_only_in_the_whole_box": 0,
-    "rows_west": 7135
+    "rows_west": 7517
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:02:00Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
    "steps": [
     "identifier"
    ],
-   "summary": "2,109 rows in both boxes, 0 differ; the two boxes together against the whole: 0 and 0 rows on one side only",
+   "summary": "2,213 rows in both boxes, 0 differ; the two boxes together against the whole: 0 and 0 rows on one side only",
    "tier": "verification",
    "tolerance": {
     "rows": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2399,7 +2119,7 @@
      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard"
     }
    ],
-   "method": "Ask crc-sdk for a box that lies outside the product's coverage and record what comes back: an error, or no rows.",
+   "method": "Ask crc-sdk for a box that lies outside the product's coverage and record what comes back: an error, or no rows with an area_outside_coverage warning (crc-sdk 1.0.1, pull request #55).",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -2409,28 +2129,36 @@
      "requested": 0,
      "skipped": 0
     },
-    "diagnostics": [],
+    "diagnostics": [
+     {
+      "code": "area_outside_coverage",
+      "message": "The selected area lies outside the efas source extent; no source pixels were read.",
+      "severity": "warning",
+      "stage": "acquisition",
+      "support_id": null
+     }
+    ],
     "error": "",
     "error_type": "",
     "reported_complete": true,
     "reported_valid": true,
     "rows": 0
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:02:25Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
    "steps": [
     "coverage"
    ],
-   "summary": "0 rows, 0 diagnostics, reported complete: True",
+   "summary": "0 rows, 1 diagnostics, reported complete: True",
    "tier": "verification",
    "tolerance": {
-    "behaviour": "no rows and no error"
+    "behaviour": "no rows, no error, the warning"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2448,7 +2176,7 @@
    "result": {
     "read_from_a_local_copy": []
    },
-   "run_at": "2026-11-25T12:37:22Z",
+   "run_at": "2026-12-12T15:02:25Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "jrc-flood",
@@ -2461,58 +2189,13 @@
     "values": "exact equality"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   }
  ],
  "exploration": {
   "areas": [
-   {
-    "area": "glofas-tx",
-    "bounds": [
-     -106.645646,
-     25.837377,
-     -93.508292,
-     36.500704
-    ],
-    "counts_reported": {
-     "no_data": 0,
-     "produced": 11069311,
-     "requested": 201757502,
-     "skipped": 190688191
-    },
-    "dataset": "glofas",
-    "decreasing": 192687,
-    "deliverable": 11069311,
-    "diagnostics": [
-     {
-      "code": "source_no_data",
-      "message": "Skipped 190688191 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
-      "severity": "warning",
-      "stage": "decoding",
-      "support_id": null
-     }
-    ],
-    "dry": 190071292,
-    "equal_depths": 698318,
-    "extra": 0,
-    "fewer_than_four": 517035,
-    "missing": 0,
-    "one_depth": 424212,
-    "pixels": 201757502,
-    "rows": 11069311,
-    "rows_outside_window": 0,
-    "rows_repeated": 0,
-    "tiles": [
-     "ID29_N40_W110",
-     "ID30_N30_W110",
-     "ID37_N40_W100",
-     "ID38_N30_W100"
-    ],
-    "title": "Texas box",
-    "warnings": []
-   },
    {
     "area": "glofas-houston",
     "bounds": [
@@ -2523,30 +2206,45 @@
     ],
     "counts_reported": {
      "no_data": 0,
-     "produced": 252578,
-     "requested": 1298281,
-     "skipped": 1045703
+     "produced": 274664,
+     "requested": 278654,
+     "skipped": 3990
     },
     "dataset": "glofas",
     "decreasing": 3990,
-    "deliverable": 252578,
+    "deliverable": 274664,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 1045703 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 3990 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "91690 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "1019627 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 1019627,
-    "equal_depths": 16983,
+    "equal_depths": 39069,
     "extra": 0,
-    "fewer_than_four": 22646,
+    "fewer_than_four": 44732,
+    "filled": 91690,
     "missing": 0,
     "one_depth": 22086,
     "pixels": 1298281,
-    "rows": 252578,
+    "rows": 274664,
     "rows_outside_window": 0,
     "rows_repeated": 0,
     "tiles": [
@@ -2566,30 +2264,45 @@
     ],
     "counts_reported": {
      "no_data": 0,
-     "produced": 24423,
-     "requested": 361201,
-     "skipped": 336778
+     "produced": 25354,
+     "requested": 25494,
+     "skipped": 140
     },
     "dataset": "glofas",
     "decreasing": 140,
-    "deliverable": 24423,
+    "deliverable": 25354,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 336778 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 140 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "5098 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "335707 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 335707,
-    "equal_depths": 1243,
+    "equal_depths": 2174,
     "extra": 0,
-    "fewer_than_four": 979,
+    "fewer_than_four": 1910,
+    "filled": 5098,
     "missing": 0,
     "one_depth": 931,
     "pixels": 361201,
-    "rows": 24423,
+    "rows": 25354,
     "rows_outside_window": 0,
     "rows_repeated": 0,
     "tiles": [
@@ -2609,30 +2322,45 @@
     ],
     "counts_reported": {
      "no_data": 0,
-     "produced": 9369,
-     "requested": 87001,
-     "skipped": 77632
+     "produced": 9828,
+     "requested": 10603,
+     "skipped": 775
     },
     "dataset": "glofas",
     "decreasing": 775,
-    "deliverable": 9369,
+    "deliverable": 9828,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 77632 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 775 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "2631 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "76398 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 76398,
-    "equal_depths": 992,
+    "equal_depths": 1451,
     "extra": 0,
-    "fewer_than_four": 508,
+    "fewer_than_four": 967,
+    "filled": 2631,
     "missing": 0,
     "one_depth": 459,
     "pixels": 87001,
-    "rows": 9369,
+    "rows": 9828,
     "rows_outside_window": 0,
     "rows_repeated": 0,
     "tiles": [
@@ -2651,30 +2379,45 @@
     ],
     "counts_reported": {
      "no_data": 0,
-     "produced": 154353,
-     "requested": 2595241,
-     "skipped": 2440888
+     "produced": 161168,
+     "requested": 161898,
+     "skipped": 730
     },
     "dataset": "efas",
     "decreasing": 730,
-    "deliverable": 154353,
+    "deliverable": 161168,
     "diagnostics": [
      {
       "code": "source_no_data",
-      "message": "Skipped 2440888 source supports whose values are not a quantile curve: fewer than two valid probability values, or values that decrease as probability rises.",
+      "message": "Skipped 730 flooded pixels whose depth decreases as the return period rises. JRC simulates each return period separately; these pixels are not repaired.",
       "severity": "warning",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "unmapped_depth_as_zero",
+      "message": "38312 flooded pixels have no mapped depth at some return periods. JRC maps depths of at least 0.1 m in nested flood extents, so those return periods are read as 0 m.",
+      "severity": "info",
+      "stage": "decoding",
+      "support_id": null
+     },
+     {
+      "code": "dry_pixels",
+      "message": "2433343 pixels are not flooded at any return period and are not returned.",
+      "severity": "info",
       "stage": "decoding",
       "support_id": null
      }
     ],
     "dry": 2433343,
-    "equal_depths": 2928,
+    "equal_depths": 9743,
     "extra": 0,
-    "fewer_than_four": 8351,
+    "fewer_than_four": 15166,
+    "filled": 38312,
     "missing": 0,
     "one_depth": 6815,
     "pixels": 2595241,
-    "rows": 154353,
+    "rows": 161168,
     "rows_outside_window": 0,
     "rows_repeated": 0,
     "tiles": [
@@ -2780,7 +2523,15 @@
      "requested": 0,
      "skipped": 0
     },
-    "diagnostics": [],
+    "diagnostics": [
+     {
+      "code": "area_outside_coverage",
+      "message": "The selected area lies outside the efas source extent; no source pixels were read.",
+      "severity": "warning",
+      "stage": "acquisition",
+      "support_id": null
+     }
+    ],
     "error": "",
     "error_type": "",
     "rows": 0,
@@ -2790,64 +2541,372 @@
   ],
   "runs": [
    {
-    "area": "glofas-tx",
-    "error": "",
-    "error_type": "",
-    "peak_memory_mb": 5482.9,
-    "read_from": "the publisher",
-    "rows": 11069311,
-    "seconds": 9080.86
-   },
-   {
     "area": "glofas-houston",
     "error": "",
     "error_type": "",
-    "peak_memory_mb": 1070.4,
+    "peak_memory_mb": 1135.6,
     "read_from": "the publisher",
-    "rows": 252578,
-    "seconds": 110.67
+    "rows": 274664,
+    "seconds": 113.84
    },
    {
     "area": "glofas-austin",
     "error": "",
     "error_type": "",
-    "peak_memory_mb": 324.0,
+    "peak_memory_mb": 315.9,
     "read_from": "the publisher",
-    "rows": 24423,
-    "seconds": 53.37
+    "rows": 25354,
+    "seconds": 37.36
    },
    {
     "area": "glofas-fremont",
     "error": "",
     "error_type": "",
-    "peak_memory_mb": 231.5,
+    "peak_memory_mb": 233.5,
     "read_from": "the publisher",
-    "rows": 9369,
-    "seconds": 25.74
+    "rows": 9828,
+    "seconds": 18.25
    },
    {
     "area": "efas-rhine",
     "error": "",
     "error_type": "",
-    "peak_memory_mb": 791.0,
+    "peak_memory_mb": 911.3,
     "read_from": "the publisher",
-    "rows": 154353,
-    "seconds": 137.29
+    "rows": 161168,
+    "seconds": 133.4
    }
   ]
  },
+ "files": [
+  {
+   "bytes": 5073,
+   "etag": "\"13d1-65e575fdc3a41\"",
+   "last_modified": "Wed, 21 Oct 2026 10:40:23 GMT",
+   "retrieved_at": "2026-12-12T15:00:01Z",
+   "sha256": "5082d406ba1e0460374670e3216c816db927116731ee64310dd383eff668cc21",
+   "unchanged_per_head_at": null,
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+  },
+  {
+   "bytes": 3507009,
+   "etag": "\"358341-646380c324d40\"",
+   "last_modified": "Thu, 18 Dec 2025 11:13:17 GMT",
+   "retrieved_at": "2026-12-10T22:29:13Z",
+   "sha256": "23edeba4fe82bfd988c12ebafbb7f101b01c55c6457dfacddb706daf1cf18a38",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP10/ID18_N40_W130_RP10_depth.tif"
+  },
+  {
+   "bytes": 43965852,
+   "etag": "\"29edd9c-646381ce2c340\"",
+   "last_modified": "Thu, 18 Dec 2025 11:17:57 GMT",
+   "retrieved_at": "2026-12-10T22:19:56Z",
+   "sha256": "512a3136136d921581603367b9314aae2bb0bd13c113a1a3a40b757a76b5966e",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP10/ID37_N40_W100_RP10_depth.tif"
+  },
+  {
+   "bytes": 14367458,
+   "etag": "\"db3ae2-646381dd6e740\"",
+   "last_modified": "Thu, 18 Dec 2025 11:18:13 GMT",
+   "retrieved_at": "2026-12-10T22:26:19Z",
+   "sha256": "54acc6f4b18ebd2382b607bc18fee3ed9df29c133d2f146259744a09194122ad",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP10/ID38_N30_W100_RP10_depth.tif"
+  },
+  {
+   "bytes": 4045315,
+   "etag": "\"3dba03-646380c418f80\"",
+   "last_modified": "Thu, 18 Dec 2025 11:13:18 GMT",
+   "retrieved_at": "2026-12-10T22:29:32Z",
+   "sha256": "035960c9c21e24ae7a4a45064a061744a3a67be2b8d07a4a8f6b0016b66624a2",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID18_N40_W130_RP100_depth.tif"
+  },
+  {
+   "bytes": 52248867,
+   "etag": "\"31d4123-64638224f5000\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:28 GMT",
+   "retrieved_at": "2026-12-10T22:24:13Z",
+   "sha256": "e3e2ef05169dd67de41781146b6386a699c55518766054f79c911f5d4bc4046d",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID37_N40_W100_RP100_depth.tif"
+  },
+  {
+   "bytes": 16923565,
+   "etag": "\"1023bad-6463823713ac0\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:47 GMT",
+   "retrieved_at": "2026-12-10T22:27:31Z",
+   "sha256": "f6afbefe3530e961779e8e3b1989b9c9cb2241a15922c907d252a2ea7d2a9a31",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID38_N30_W100_RP100_depth.tif"
+  },
+  {
+   "bytes": 3733264,
+   "etag": "\"38f710-646380c324d40\"",
+   "last_modified": "Thu, 18 Dec 2025 11:13:17 GMT",
+   "retrieved_at": "2026-12-10T22:29:16Z",
+   "sha256": "05e29ae45a74eed8eba65e7c92a7057a67772c8f8da80baa3e62c6b0f6536275",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP20/ID18_N40_W130_RP20_depth.tif"
+  },
+  {
+   "bytes": 47629190,
+   "etag": "\"2d6c386-646381e7ec000\"",
+   "last_modified": "Thu, 18 Dec 2025 11:18:24 GMT",
+   "retrieved_at": "2026-12-10T22:21:23Z",
+   "sha256": "e88f9ca0a0fdd89a26821018a3ae2c34145b6c4a621e29c11cad0c99392b2049",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP20/ID37_N40_W100_RP20_depth.tif"
+  },
+  {
+   "bytes": 15497002,
+   "etag": "\"ec772a-646381f72e400\"",
+   "last_modified": "Thu, 18 Dec 2025 11:18:40 GMT",
+   "retrieved_at": "2026-12-10T22:26:36Z",
+   "sha256": "bb164d54285426d1f83da83007e5df7c327e458be4a1227a23c6549155757c99",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP20/ID38_N30_W100_RP20_depth.tif"
+  },
+  {
+   "bytes": 4158107,
+   "etag": "\"3f729b-646380eb32bc0\"",
+   "last_modified": "Thu, 18 Dec 2025 11:13:59 GMT",
+   "retrieved_at": "2026-12-10T22:29:38Z",
+   "sha256": "ec44407d713353f59274e5cd16b26e5783279208b875249a0ee777324a3f64f2",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP200/ID18_N40_W130_RP200_depth.tif"
+  },
+  {
+   "bytes": 53546340,
+   "etag": "\"3310d64-6463822218940\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:25 GMT",
+   "retrieved_at": "2026-12-10T22:25:11Z",
+   "sha256": "ae08b8304b0ed664f195ab2a6908ed2012003416da680c9b1f3c14d91a0d5f6c",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP200/ID37_N40_W100_RP200_depth.tif"
+  },
+  {
+   "bytes": 17292151,
+   "etag": "\"107db77-64638233431c0\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:43 GMT",
+   "retrieved_at": "2026-12-10T22:27:51Z",
+   "sha256": "f5cc9591161270306c58f389c2e8b2c5e8fedc7e0c0b4a373d021fc744c1c0a1",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP200/ID38_N30_W100_RP200_depth.tif"
+  },
+  {
+   "bytes": 3947736,
+   "etag": "\"3c3cd8-646380c418f80\"",
+   "last_modified": "Thu, 18 Dec 2025 11:13:18 GMT",
+   "retrieved_at": "2026-12-10T22:29:20Z",
+   "sha256": "c62769b94341b4c1fdb45524c60c6813e0870b1a7dbbfa0af92f259ade17bdf2",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP50/ID18_N40_W130_RP50_depth.tif"
+  },
+  {
+   "bytes": 50562568,
+   "etag": "\"3038608-64638212d6540\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:09 GMT",
+   "retrieved_at": "2026-12-10T22:22:24Z",
+   "sha256": "7996b26040b13d664046384c7a5949a5bd880c4873f23a76445c9fa07837e426",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP50/ID37_N40_W100_RP50_depth.tif"
+  },
+  {
+   "bytes": 16441524,
+   "etag": "\"fae0b4-646382230cb80\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:26 GMT",
+   "retrieved_at": "2026-12-10T22:26:53Z",
+   "sha256": "a3c372799a56ba3ea6325ffdbadbda85748b67bfe4714296cd81a4089536a97d",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP50/ID38_N30_W100_RP50_depth.tif"
+  },
+  {
+   "bytes": 4290710,
+   "etag": "\"417896-646261a86b000\"",
+   "last_modified": "Wed, 17 Dec 2025 13:48:48 GMT",
+   "retrieved_at": "2026-12-10T22:29:55Z",
+   "sha256": "5d3e977ef53340509799a5a52fff22f6bdc058f3b47b511eee19404da0195680",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID18_N40_W130_RP500_depth.tif"
+  },
+  {
+   "bytes": 55012621,
+   "etag": "\"3476d0d-6462646281f00\"",
+   "last_modified": "Wed, 17 Dec 2025 14:01:00 GMT",
+   "retrieved_at": "2026-12-10T22:26:06Z",
+   "sha256": "757bf40b6b31d247c954eec5d0d2f68538fce2f81cb3d8e5260bf4e493781da9",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID37_N40_W100_RP500_depth.tif"
+  },
+  {
+   "bytes": 17768163,
+   "etag": "\"10f1ee3-6462648a8fd80\"",
+   "last_modified": "Wed, 17 Dec 2025 14:01:42 GMT",
+   "retrieved_at": "2026-12-10T22:28:07Z",
+   "sha256": "f783fd79571c4a1442be11207f3901a6c4115e69b314dd26344c7adf85e51f2a",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID38_N30_W100_RP500_depth.tif"
+  },
+  {
+   "bytes": 3993921,
+   "etag": "\"3cf141-646380d72bc80\"",
+   "last_modified": "Thu, 18 Dec 2025 11:13:38 GMT",
+   "retrieved_at": "2026-12-10T22:29:28Z",
+   "sha256": "5afd57bc89ec5cfaf1efa9cad3e59087742a81b16d1e038bc6d30dece4cc3b82",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP75/ID18_N40_W130_RP75_depth.tif"
+  },
+  {
+   "bytes": 51564654,
+   "etag": "\"312d06e-64638224f5000\"",
+   "last_modified": "Thu, 18 Dec 2025 11:19:28 GMT",
+   "retrieved_at": "2026-12-10T22:23:29Z",
+   "sha256": "dcdfdf8d2f47ea3eb19f4ddb12d029218eebcbc01cfef57c711b0f181c4fb94d",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP75/ID37_N40_W100_RP75_depth.tif"
+  },
+  {
+   "bytes": 16711746,
+   "etag": "\"ff0042-6463824655ec0\"",
+   "last_modified": "Thu, 18 Dec 2025 11:20:03 GMT",
+   "retrieved_at": "2026-12-10T22:27:15Z",
+   "sha256": "14728a5256a840a3add73c683bcb88211d58bdcc9f160e9e8ef59f2a227e01e1",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP75/ID38_N30_W100_RP75_depth.tif"
+  },
+  {
+   "bytes": 540,
+   "etag": "\"21c-64c460d3bfd35\"",
+   "last_modified": "Thu, 05 Mar 2026 12:26:53 GMT",
+   "retrieved_at": "2026-12-12T15:00:47Z",
+   "sha256": "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2",
+   "unchanged_per_head_at": null,
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/copyright.txt"
+  },
+  {
+   "bytes": 90514,
+   "etag": "\"16192-646285e89f6c0\"",
+   "last_modified": "Wed, 17 Dec 2025 16:30:59 GMT",
+   "retrieved_at": "2026-12-12T15:00:46Z",
+   "sha256": "24509d4fee4623b3c3b78030bdf6c3b75352cd2a3feb559492a12c45648946de",
+   "unchanged_per_head_at": null,
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/tile_extents.geojson"
+  },
+  {
+   "bytes": 323117744,
+   "etag": "\"134262b0-64c4392b33a71\"",
+   "last_modified": "Thu, 05 Mar 2026 09:29:28 GMT",
+   "retrieved_at": "2026-11-17T05:25:26Z",
+   "sha256": "6b7c80b9bda981abb54038455032efd1cf5ec49c8bbed4b1b066cc5c18ed5aa1",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP100_filled_depth.tif"
+  },
+  {
+   "bytes": 272286610,
+   "etag": "\"103ac392-64c2096d835b9\"",
+   "last_modified": "Tue, 03 Mar 2026 15:45:13 GMT",
+   "retrieved_at": "2026-12-10T22:37:14Z",
+   "sha256": "15f86b86c228a065250b05488548d7386ac8e33cec4cba6da93f712f7500f45b",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP10_filled_depth.tif"
+  },
+  {
+   "bytes": 335098080,
+   "etag": "\"13f930e0-64c43ec5a6a46\"",
+   "last_modified": "Thu, 05 Mar 2026 09:54:32 GMT",
+   "retrieved_at": "2026-11-17T05:25:52Z",
+   "sha256": "d32827006bc0ad6620a4c98ecbfab4342e423c58355c6122837ff679fea596f1",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP200_filled_depth.tif"
+  },
+  {
+   "bytes": 293735892,
+   "etag": "\"11820dd4-64c20c868d4e3\"",
+   "last_modified": "Tue, 03 Mar 2026 15:59:05 GMT",
+   "retrieved_at": "2026-12-12T05:11:24Z",
+   "sha256": "1a8f08e93aa1688d2d3d8126ff14921d0037028a4473f107aa5973025f225027",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP20_filled_depth.tif"
+  },
+  {
+   "bytes": 298074166,
+   "etag": "\"11c44036-64c20f012865a\"",
+   "last_modified": "Tue, 03 Mar 2026 16:10:10 GMT",
+   "retrieved_at": "2026-11-17T05:24:05Z",
+   "sha256": "41edfdf1f5422581ff756e7937221574ba09411ffe2c10bcfa951e71ced16367",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP30_filled_depth.tif"
+  },
+  {
+   "bytes": 304739764,
+   "etag": "\"1229f5b4-64c2124801131\"",
+   "last_modified": "Tue, 03 Mar 2026 16:24:50 GMT",
+   "retrieved_at": "2026-11-17T05:24:20Z",
+   "sha256": "215971e2853344c28e0fb20e5da2ef0076480420477e33f36b5f86304a795bbb",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP40_filled_depth.tif"
+  },
+  {
+   "bytes": 349928950,
+   "etag": "\"14db7df6-64c44159791ec\"",
+   "last_modified": "Thu, 05 Mar 2026 10:06:04 GMT",
+   "retrieved_at": "2026-11-17T05:46:18Z",
+   "sha256": "1d69bffd1d0f89dc8316a7a2a33d1df3dc75e247cd89d5444f351609dcbbeda2",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP500_filled_depth.tif"
+  },
+  {
+   "bytes": 309424632,
+   "etag": "\"127171f8-64c216c53a99e\"",
+   "last_modified": "Tue, 03 Mar 2026 16:44:55 GMT",
+   "retrieved_at": "2026-11-17T05:24:43Z",
+   "sha256": "2c6b5b6bc24cc996b450d0ce2fb5a577a44c8f64ae7fa2b49d29b35a713d12c4",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP50_filled_depth.tif"
+  },
+  {
+   "bytes": 318236424,
+   "etag": "\"12f7e708-64c437037244d\"",
+   "last_modified": "Thu, 05 Mar 2026 09:19:49 GMT",
+   "retrieved_at": "2026-11-17T05:25:03Z",
+   "sha256": "54902ede6d507fab220d088604350db86908adaef17feec7d285247a8c2b8375",
+   "unchanged_per_head_at": "2026-12-12T14:58:56Z",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/Europe_RP75_filled_depth.tif"
+  },
+  {
+   "bytes": 4453,
+   "etag": "\"1165-65e575c6a9e88\"",
+   "last_modified": "Wed, 21 Oct 2026 10:39:25 GMT",
+   "retrieved_at": "2026-12-12T15:00:43Z",
+   "sha256": "626aa167f2300a38dc368d9f3426e77bf214c75488f5594a997d6cf54329bd53",
+   "unchanged_per_head_at": null,
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/README.txt"
+  },
+  {
+   "bytes": 540,
+   "etag": "\"21c-64c460d3bfd35\"",
+   "last_modified": "Thu, 05 Mar 2026 12:26:53 GMT",
+   "retrieved_at": "2026-12-12T15:00:49Z",
+   "sha256": "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2",
+   "unchanged_per_head_at": null,
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-EFAS/flood_hazard/copyright.txt"
+  }
+ ],
  "framework": "crc-sdk",
  "headline": [
   [
-   206099226,
+   4341724,
    "pixels read from the publisher's files"
   ],
   [
-   11510034,
+   471014,
    "pixels delivered by crc-sdk"
   ],
   [
-   75534400,
+   3619434,
    "depths compared one by one"
   ],
   [
@@ -2855,7 +2914,7 @@
    "depths that differ"
   ],
   [
-   "48 of 48",
+   "39 of 39",
    "checks confirmed"
   ],
   [
@@ -2869,7 +2928,9 @@
    "glofas"
   ]
  },
- "run_at": "2026-11-25T12:37:22Z",
+ "profile": "full",
+ "profile_covers": "a regression run of Houston, Austin, Fremont, California, Rhine, Bonn to Mainz; the Texas box is read only by an extended run (--profile extended)",
+ "run_at": "2026-12-12T15:02:25Z",
  "schema": "data_source_check/0.1",
  "seed": 20261124,
  "source": "jrc-flood",
@@ -2889,26 +2950,15 @@
    "note": "Counted from the publisher's files by the reference reader. A pixel is delivered when it has two or more depths and none is lower than an earlier one. crc-sdk reports the three other groups as one number.",
    "rows": [
     [
-     "Texas box",
-     "201,757,502",
-     "190,071,292",
-     "424,212",
-     "192,687",
-     "11,069,311",
-     "517,035",
-     "698,318",
-     "190,688,191"
-    ],
-    [
      "Houston",
      "1,298,281",
      "1,019,627",
      "22,086",
      "3,990",
-     "252,578",
-     "22,646",
-     "16,983",
-     "1,045,703"
+     "274,664",
+     "44,732",
+     "39,069",
+     "3,990"
     ],
     [
      "Austin",
@@ -2916,10 +2966,10 @@
      "335,707",
      "931",
      "140",
-     "24,423",
-     "979",
-     "1,243",
-     "336,778"
+     "25,354",
+     "1,910",
+     "2,174",
+     "140"
     ],
     [
      "Fremont, California",
@@ -2927,10 +2977,10 @@
      "76,398",
      "459",
      "775",
-     "9,369",
-     "508",
-     "992",
-     "77,632"
+     "9,828",
+     "967",
+     "1,451",
+     "775"
     ],
     [
      "Rhine, Bonn to Mainz",
@@ -2938,10 +2988,10 @@
      "2,433,343",
      "6,815",
      "730",
-     "154,353",
-     "8,351",
-     "2,928",
-     "2,440,888"
+     "161,168",
+     "15,166",
+     "9,743",
+     "730"
     ]
    ],
    "title": "Pixels by area"
@@ -2958,43 +3008,35 @@
    "note": "Each read ran in a process of its own.",
    "rows": [
     [
-     "Texas box",
-     "the publisher",
-     "11,069,311",
-     "9080.86",
-     "5482.9",
-     ""
-    ],
-    [
      "Houston",
      "the publisher",
-     "252,578",
-     "110.67",
-     "1070.4",
+     "274,664",
+     "113.84",
+     "1135.6",
      ""
     ],
     [
      "Austin",
      "the publisher",
-     "24,423",
-     "53.37",
-     "324.0",
+     "25,354",
+     "37.36",
+     "315.9",
      ""
     ],
     [
      "Fremont, California",
      "the publisher",
-     "9,369",
-     "25.74",
-     "231.5",
+     "9,828",
+     "18.25",
+     "233.5",
      ""
     ],
     [
      "Rhine, Bonn to Mainz",
      "the publisher",
-     "154,353",
-     "137.29",
-     "791.0",
+     "161,168",
+     "133.4",
+     "911.3",
      ""
     ]
    ],
@@ -3013,7 +3055,7 @@
     [
      "Fremont, California (outside EFAS)",
      "0",
-     "0",
+     "1",
      "True",
      ""
     ]
@@ -3022,7 +3064,7 @@
   }
  ],
  "versions": {
-  "crc-framework": "1.0.0",
-  "crc-sdk": "1.0.0"
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0"
  }
 }
