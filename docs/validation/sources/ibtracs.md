@@ -1,6 +1,6 @@
 # IBTrACS tropical cyclone tracks: assessment
 
-Generated from the records of the run of 2026-11-24T23:38:04Z against crc-framework 1.0.0, crc-sdk 1.0.0. **Draft: not yet reviewed.**
+Generated from the records of the run of 2026-12-10T19:51:14Z against crc-framework 1.2.0, crc-sdk 1.2.0. **Draft: not yet reviewed.**
 Do not edit: change the source file or re-run the assessment and rebuild.
 
 - **What the framework adds:** Nothing is added to the values, and no unit is converted. crc-sdk downloads NOAA's file of all storms (ALL), keeps a checksummed copy, and for one agency returns two rows per track point the agency reported: the agency's wind in knots and its pressure in hPa, as numbers, at the agency's own position (WMO: at IBTrACS's combined position), with longitudes moved into -180..180 and an H3 cell. A reported point without a wind or a pressure keeps its row, with no value and a failure code; points the agency did not report are left out (since crc-sdk 1.2.0). Of NOAA's 174 columns seven are read; the season, basin, name and track type are not returned. Licence text, attribution, checksum and retrieval time travel with the output.
@@ -19,24 +19,24 @@ Counted from NOAA's ALL file by the reference reader.
 
 | File | Rows | Storms | Seasons | Columns | Values missing | Last modified by publisher |
 | --- | --- | --- | --- | --- | --- | --- |
-| ALL | 730,694 | 13,637 | 1842 to 2027 | 174 | 82.4 % | Sun, 22 Nov 2026 14:58:29 GMT |
+| ALL | 730,752 | 13,639 | 1842 to 2027 | 174 | 82.4 % | Sun, 06 Dec 2026 14:51:31 GMT |
 
 ### What crc-sdk returns for each agency
 
-Points and values counted from NOAA's file by the reference reader; rows and rows without a value as crc-sdk's report gives them. crc-sdk returns two rows per point of the file for every agency, with or without a value.
+Points and values counted from NOAA's file by the reference reader; rows and rows without a value as crc-sdk's report gives them. crc-sdk returns two rows per point the agency reported (its own latitude; WMO: a responsible agency), with or without a value.
 
-| Agency | Points in the file | Points with a wind | Points with a pressure | Storms with a value | Rows from crc-sdk | Rows without a value |
-| --- | --- | --- | --- | --- | --- | --- |
-| USA | 730,694 | 406,177 | 171,210 | 7,336 | 1,461,388 | 884,001 |
-| TOKYO | 730,694 | 51,285 | 135,074 | 1,965 | 1,461,388 | 1,275,029 |
-| CMA | 730,694 | 133,126 | 144,910 | 2,525 | 1,461,388 | 1,183,352 |
-| HKO | 730,694 | 86,262 | 86,262 | 1,909 | 1,461,388 | 1,288,864 |
-| NEWDELHI | 730,694 | 9,467 | 8,605 | 405 | 1,461,388 | 1,443,316 |
-| REUNION | 730,694 | 34,288 | 33,626 | 503 | 1,461,388 | 1,393,474 |
-| BOM | 730,694 | 42,162 | 55,193 | 1,090 | 1,461,388 | 1,364,033 |
-| NADI | 730,694 | 7,829 | 8,151 | 194 | 1,461,388 | 1,445,408 |
-| WELLINGTON | 730,694 | 23,472 | 23,285 | 431 | 1,461,388 | 1,414,631 |
-| WMO | 730,694 | 170,343 | 174,031 | 7,474 | 1,461,388 | 1,117,014 |
+| Agency | Points in the file | Points the agency reported | Reported points not at the combined position | Points with a wind | Points with a pressure | Storms with a value | Rows from crc-sdk | Rows without a value |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| USA | 730,752 | 468,986 | 209,377 | 406,235 | 171,268 | 7,338 | 937,972 | 360,469 |
+| TOKYO | 730,752 | 135,132 | 103,684 | 51,285 | 135,074 | 1,965 | 270,264 | 83,905 |
+| CMA | 730,752 | 145,040 | 107,167 | 133,126 | 144,910 | 2,525 | 290,080 | 12,044 |
+| HKO | 730,752 | 86,353 | 72,438 | 86,262 | 86,262 | 1,909 | 172,706 | 182 |
+| NEWDELHI | 730,752 | 10,759 | 6,328 | 9,467 | 8,605 | 405 | 21,518 | 3,446 |
+| REUNION | 730,752 | 86,404 | 48,107 | 34,288 | 33,626 | 503 | 172,808 | 104,894 |
+| BOM | 730,752 | 70,940 | 50,912 | 42,162 | 55,193 | 1,090 | 141,880 | 44,525 |
+| NADI | 730,752 | 8,531 | 6,399 | 7,829 | 8,151 | 194 | 17,062 | 1,082 |
+| WELLINGTON | 730,752 | 23,892 | 17,255 | 23,472 | 23,285 | 431 | 47,784 | 1,027 |
+| WMO | 730,752 | 232,326 | 0 | 170,343 | 174,031 | 7,474 | 464,652 | 120,278 |
 
 Assessed by default: no selection, each agency read in full. Since crc-sdk 1.2.0 (pull request #97, answer to our issues #93 and #94, findings CRC-028-IBT and CRC-029-IBT) an agency returns only the points it reported, at its own position (`<AGENCY>_LAT`, `<AGENCY>_LON`); WMO, which has no position column of its own, returns the points with a responsible agency in WMO_AGENCY at the combined LAT and LON. Up to 1.1.0 every point of the file was returned for every agency, at the combined position. Times are ISO_TIME with a T and no zone designator; NOAA's times are UTC. Where a track crosses the date line NOAA's longitudes exceed 180 (combined LON up to 266.9; agency columns up to 255.0 for CMA in the file of 2026-11-11); crc-sdk moves them into -180..180. It does so by arithmetic on every longitude, so for many points the delivered longitude is not the number nearest to NOAA's decimal value but differs from it by at most 3e-14 degrees; the identifier, which hashes the position, then cannot be rebuilt from NOAA's text. In NOAA's file SEASON runs to 2027 because southern-hemisphere seasons are labelled by their second year; crc-sdk does not return it.
 
@@ -76,7 +76,7 @@ SHA-256 of an independent download of NOAA's file against the checksum crc-sdk r
 
 | Check | Outcome | Result |
 | --- | --- | --- |
-| bytes | confirmed | 333,311,392 bytes; SHA-256 5dab06471138… on both sides |
+| bytes | confirmed | 333,337,961 bytes; SHA-256 6dbc6be62280… on both sides |
 
 ### declaration
 
@@ -97,20 +97,37 @@ The variables crc-sdk declares for the agency against the file: their names, the
 
 ### values
 
-Every data row of NOAA's file, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB. Steps: columns, trim, time, position, cell, identifiers, values, missing, rows. Tolerance: numbers: within 1e-09 (longitude, latitude); others exact; text: exact; null equals null only.
+Every point of NOAA's file the agency reported, read with Python's csv module, turned into the two rows the statement describes (wind, then pressure, at the agency's own position; WMO at the combined position), against every row crc-sdk yields, in order, field by field. The point is decoded from crc-sdk's WKB; the part of support_id after '@' is checked against the SHA-256 of that WKB. Steps: columns, trim, time, position, cell, identifiers, values, missing, rows. Tolerance: numbers: within 1e-09 (longitude, latitude); others exact; text: exact; null equals null only.
 
 | Check | Outcome | Result |
 | --- | --- | --- |
-| values[USA] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[TOKYO] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[CMA] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[HKO] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[NEWDELHI] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[REUNION] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[BOM] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[NADI] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[WELLINGTON] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
-| values[WMO] | confirmed | 1,461,388 rows against 1,461,388; 23,382,208 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[USA] | confirmed | 937,972 rows against 937,972; 15,007,552 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[TOKYO] | confirmed | 270,264 rows against 270,264; 4,324,224 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[CMA] | confirmed | 290,080 rows against 290,080; 4,641,280 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[HKO] | confirmed | 172,706 rows against 172,706; 2,763,296 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[NEWDELHI] | confirmed | 21,518 rows against 21,518; 344,288 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[REUNION] | confirmed | 172,808 rows against 172,808; 2,764,928 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[BOM] | confirmed | 141,880 rows against 141,880; 2,270,080 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[NADI] | confirmed | 17,062 rows against 17,062; 272,992 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[WELLINGTON] | confirmed | 47,784 rows against 47,784; 764,544 values compared, 0 differ; largest numeric difference 2.8e-14 |
+| values[WMO] | confirmed | 464,652 rows against 464,652; 7,434,432 values compared, 0 differ; largest numeric difference 2.8e-14 |
+
+### selection
+
+Whether leaving out the points the agency did not report drops any value: every wind and pressure value NOAA's file gives in the agency's columns, counted by the reference reader, must lie on a point the agency reported (its own latitude, or for WMO a responsible agency in WMO_AGENCY). Steps: rows. Tolerance: values off reported points: none.
+
+| Check | Outcome | Result |
+| --- | --- | --- |
+| selection[USA] | confirmed | 468,986 of 730,752 points reported; 0 values off them |
+| selection[TOKYO] | confirmed | 135,132 of 730,752 points reported; 0 values off them |
+| selection[CMA] | confirmed | 145,040 of 730,752 points reported; 0 values off them |
+| selection[HKO] | confirmed | 86,353 of 730,752 points reported; 0 values off them |
+| selection[NEWDELHI] | confirmed | 10,759 of 730,752 points reported; 0 values off them |
+| selection[REUNION] | confirmed | 86,404 of 730,752 points reported; 0 values off them |
+| selection[BOM] | confirmed | 70,940 of 730,752 points reported; 0 values off them |
+| selection[NADI] | confirmed | 8,531 of 730,752 points reported; 0 values off them |
+| selection[WELLINGTON] | confirmed | 23,892 of 730,752 points reported; 0 values off them |
+| selection[WMO] | confirmed | 232,326 of 730,752 points reported; 0 values off them |
 
 ### provenance
 
@@ -133,8 +150,8 @@ The source identity crc-sdk attaches to the output (metadata, report and the sch
 
 | Role | File | SHA-256 | Retrieved |
 | --- | --- | --- | --- |
-| reference download | ibtracs.ALL.list.v04r01.csv | 5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff | 2026-11-24T23:18:56Z |
-| crc-sdk resource | ibtracs.ALL.list.v04r01.csv | 5dab0647113845f594bdf60f8d9b22af244da50010b272043341568c0125edff | 2026-11-24T23:19:31.747584+00:00 |
+| reference download | ibtracs.ALL.list.v04r01.csv | 6dbc6be622801f2481de69b92ce01d0e56807e4afd30a6d61000990a621ec518 | 2026-12-10T19:46:30Z |
+| crc-sdk resource | ibtracs.ALL.list.v04r01.csv | 6dbc6be622801f2481de69b92ce01d0e56807e4afd30a6d61000990a621ec518 | 2026-12-10T19:47:06.620017+00:00 |
 
 ## Findings
 
@@ -150,6 +167,6 @@ Details are in [the inventory](../inventory.md#findings).
 
 ## What this does not cover
 
-- A `confirmed` outcome holds for these files, these options and crc-framework 1.0.0, crc-sdk 1.0.0.
+- A `confirmed` outcome holds for these files, these options and crc-framework 1.2.0, crc-sdk 1.2.0.
 - Verification says nothing about whether the publisher's values are right.
 - Validation (fitness for a stated use) is not assessed.

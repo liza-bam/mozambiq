@@ -1,0 +1,132 @@
+# Implementation plan v2: Texas hail and convective wind for solar plants
+
+Date: 2026-12-13 · draft for Yuri's review · requirements: `docs/requirements-hail-wind-v2.md` (IDs R, V, W,
+T, J, CA, M) · supersedes the stage tables of `docs/plan-wind-radar-components.md`, whose reasoning and
+decisions still hold where not changed here.
+
+## What the research changed
+
+The review (`docs/research/deep-research/tx-hail-wind-methods-review-2026-12-13.md`) agrees with the plan's
+direction (radar plus reports, transposed swaths, stow as a case) and changes six things:
+
+| # | Change | Where |
+| --- | --- | --- |
+| 1 | MRMS MESH is Witt's formula, built to over-forecast; the conversion becomes a **quantile** relation fitted with Kopp et al.'s mechanics (population mask, 4 km neighbourhoods, skill by size class) | R1–R5 |
+| 2 | The radar record is **three eras**; frequency from MRMS only, older eras enlarge the swath library; GridRad-Severe event days give era offsets | R6, R7 |
+| 3 | No published hail transposition exists: validation (R10) is part of the stage, not an afterthought | R9, R10 |
+| 4 | Hail damage moves to **v1**: inelastic correction, wind-driven impact angle, `p_stow` as three factors | V1–V7 |
+| 5 | Gust **intensity from measured station gusts** (Lombardo separation); Storm Events estimated gusts (~90%) give occurrence only | W1–W5 |
+| 6 | Tornado tracks from the **EF era** only (widths jumped 40–68% in 2007), with EF sub-swaths across the path | T1–T3 |
+
+What it did not answer: plant cost breakdown, repair times, measure costs and insurance pricing (questions
+15–18), tornado damage at PV plants (6) and field-versus-lab breakage (8, in part). Stages CA and M wait
+for research run 4 (`/Users/yuri/work/crc/handoff-2026-12-12/research-prompts-tx-hail-wind.md`).
+
+## Constraint: disk
+
+6.4 GB free on 2026-12-13 (not 12 GB). GridRad-Severe MESH is 30.5 GB [L]; the MYRORSS size for the box is
+unknown. No archive is downloaded in full: every radar step reads the box only, streams and keeps the
+cut-out, and measures size first. Downloads that do not fit need an external disk or a cloud machine
+(decision R-c).
+
+## Stages and order
+
+```
+S0 checks (no downloads) ──► R radar ───────────────┐
+                         └─► W wind + T tornado ─┐   ├─► J joint hail–wind ─► V1 hail damage v1 ─► report 8
+                                                 └───┘
+research run 4 ─────────────────────────────────────────────────────────────► CA components ─► M measures
+```
+
+Each stage ends with a report in `docs/reports/` and a stop for review. Merges at Yuri's go.
+
+### S0 · Checks before building (no large downloads)
+
+| Step | What | Done when | Model |
+| --- | --- | --- | --- |
+| S0.1 | Read at source every [L] that sets a parameter: Witt MESH in MRMS (release notes), Kopp 2024 mask and neighbourhood, Wendt & Jirak 2021 filters, Edwards et al. 2018 (1.25), Edwards, Brooks & Cohn 2021 (widths), kWh SRA 2025 (inelastic, Fort Bend). Write a checked note `docs/research/tx-hail-wind-checked.md` in the form of `framework-comparison.md` §10 | each parameter row says held / in part / not held, with page or section | Sonnet (reading), main session (review) |
+| S0.2 | Archive inventory: MYRORSS layout and the size of the box 1998–2011 (`aws s3 ls --no-sign-request noaa-oar-myrorss-pds`); MRMS start dates on AWS and Iowa State; GridRad-Severe MESH (Zenodo 13887225): can the box be cut without the full 30.5 GB; hourly GridRad MESH 1995–2017 (Murillo, Homeyer & Allen 2021): hosted or not | a table of archive, years, format, bytes for the box, access | Haiku |
+| S0.3 | Station inventory: ASOS stations in and near the box with peak gusts and present-weather (thunderstorm) codes in GHCNh, years covered; NIST extreme wind database stations overlapping | a station table with counts | Haiku |
+| S0.4 | SPC tornado database schema, the box's 2007–2025 tracks, width and length fields | a short schema note and counts | Haiku |
+| S0.5 | Lightning for R3: what open lightning data exist (GOES GLM from 2018; NLDN is not open) | one paragraph and a proposal | Haiku |
+
+About 1–2 hours of agent time; report `docs/reports/7a-hail-wind-checks.md`.
+
+### R · Radar hail (one Opus agent, worktree `wt-radar`)
+
+| Step | What | Done when |
+| --- | --- | --- |
+| R.1 | Population mask on H3 (r8 ≈ 0.7 km²) from census blocks: ≥100/km², dilation, minimum area [P] | mask layer and its area in the box |
+| R.2 | Pairs: MRMS daily MESH swaths (2019/20 onward) and Storm Events hail reports in the mask, 4 km max-upscaled, time window, 127 mm cap, lightning if S0.5 allows | pair table with counts by size class |
+| R.3 | Quantile conversion MESH → observed size, with CSI/HSS/FAR by class; held-out years | conversion table and skill table |
+| R.4 | Swath catalogue: MRMS, then MYRORSS for the box if S0.2 shows it fits; era quantile mapping via GridRad-Severe overlaps if obtainable | catalogue with era column; offsets table |
+| R.5 | Environmental filter (Yuri's R4): refit at swath scale in the mask, weight every swath | filter skill on held-out years; weights |
+| R.6 | Transposed event set (`EventSet`) with orientation kept and within-swath perturbation; domain sensitivity | event set; sensitivity table |
+| R.7 | Validation R10 at plant points | three comparisons, each with its limits |
+
+Code: `src/crc_lab/radar/` (`popmask.py`, `pairs.py`, `convert.py`, `myrorss.py`, `envfilter.py`, `events.py`).
+Report `docs/reports/7-radar-hail.md`. Estimate: half a day to a day of agent time, more if MYRORSS needs a
+download that does not fit.
+
+### W · Convective wind and T · tornado (one Opus agent, worktree `wt-wind`, in parallel with R)
+
+| Step | What | Done when |
+| --- | --- | --- |
+| W.1 | Station gust series from GHCNh, Lombardo separation, 3-s/10-m standardisation | separated series per station, with counts |
+| W.2 | GEV and Gumbel fits through crc-framework; NIST check | curves with both families; check table |
+| W.3 | Storm Events gusts: MG for the spatial pattern; EG for occurrence, ×1/1.25 where a magnitude is used | a map layer and a comparison |
+| T.1 | EF-era tracks onto H3; rating-conditional Weibull widths and lengths; EF sub-swaths [P] | per-plant crossing probability by EF |
+| W.4 | Wind damage spec `docs/requirements-wind-impact-v0.md`: tracker by stow state (critical speed [P] with a range, by type), fixed racking, modules; tornado by EF [P] | spec with tags and test vectors |
+
+Code: `src/crc_lab/wind/` (new), `src/crc_lab/tornado/` (new), `impacts/wind_curves.py`, `wind_v0.json`.
+Report `docs/reports/7w-wind-tornado.md`. Estimate: 3–5 hours of agent time.
+
+### J and V · joint hail–wind, then hail damage v1 (Opus, after R and W merge)
+
+| Step | What |
+| --- | --- |
+| J.1 | Joint (MESH, gust) events: swaths matched to station gusts ±30 min, ~20 km |
+| J.2 | Stow rule cases (hail first, wind first); Fort Bend check of 67 mph in hail stow |
+| V.1 | `pv_plant_hail_v1`: glass classes, energy (momentum as sensitivity), inelastic correction, impact angle from the joint event, `p_stow` as three factors; test vectors; v0 comparison |
+| V.2 | Loss per plant on the transposed event set, v0 and v1 side by side; report 8 |
+
+Estimate: 3–4 hours of agent time.
+
+### CA and M (after research run 4)
+
+As in `docs/plan-wind-radar-components.md` §C and §M, with `p_stow`'s three factors as the reliability
+measure. Estimate: 4–6 hours of agent time.
+
+## Decisions for Yuri
+
+Answers the review suggests are marked "proposed". Items from the review page (`plan-wind-radar-components.md`)
+are listed with their original letter.
+
+**Radar**
+- R-a (old A1–A3): conversion as quantiles fitted in populated cells; MYRORSS used for the swath library,
+  not for frequency; radar as a fourth basis beside the three report-based ones. **Proposed: yes to all.**
+- R-b: transposed swaths in place of 25 km pooling. **Proposed: yes** (with R10 validation, since no
+  published method exists).
+- R-c: downloads that do not fit in 6.4 GB (GridRad-Severe MESH 30.5 GB; MYRORSS unknown): external disk,
+  a cloud machine, or skip the era offsets. **Proposed: decide after S0.2 measures the box's size.**
+- R-d: lightning confirmation: GOES GLM (from 2018, covers the MRMS era), or skip. **Proposed: GLM if
+  S0.5 finds it practical, else skip and say so.**
+- R-e: daytime-only pairs (Kopp) although ~40% of significant hail in MESH falls at night (Wendt & Jirak).
+  **Proposed: daytime only for calibration pairs; all hours for the hazard.**
+- R-f (your R4, R5): environmental filter as a weight; GridRad for 2012–2017 if hosted. **Proposed: yes,
+  as you wrote.**
+- R-g: MRMS as a candidate CRC source in `local/upstream-review.md`. **Proposed: later, after R.**
+
+**Wind and tornado**
+- W-a: 3-second gust at 10 m, open terrain. **Proposed: yes** (the review supports it).
+- T-a (old W2): tornado years. **Proposed: 2007 onward (EF era) for the fit, 1995–2006 as a sensitivity**
+  (the review shows widths are not comparable across 2007).
+- J-a (old W3): build the stow conflict now. **Proposed: yes, after R and W**, with the VDE hail-first rule
+  and the 67 mph check; tracker curves stay [P].
+
+**Hail damage**
+- V-a: move to `pv_plant_hail_v1` (inelastic correction, impact angle, three-factor `p_stow`), keeping v0 for
+  comparison. **Proposed: yes.**
+
+**Research**
+- Send run 4 (questions 15–18) and, optionally, a short follow-up on questions 6 and 8.

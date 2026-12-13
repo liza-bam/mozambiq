@@ -1,6 +1,6 @@
 # NASA NEX-GDDP-CMIP6 projections: assessment
 
-Generated from the records of the run of 2026-11-24T23:57:52Z against crc-framework 1.0.0, crc-sdk 1.0.0. **Draft: not yet reviewed.**
+Generated from the records of the run of 2026-12-10T19:47:56Z against crc-framework 1.2.0, crc-sdk 1.2.0. **Draft: not yet reviewed.**
 Do not edit: change the source file or re-run the assessment and rebuild.
 
 - **What the framework adds:** From NASA's daily files crc-sdk makes one row per grid cell of a box and year: the largest one-day or five-day rainfall, or the hottest or the coldest day, after converting units. It reads the newest file version NASA lists for each year, keeps a cell's value only when every day (every five-day window) of the year is present, and gives a cell without a value a row with the reason. Nothing is fitted. What it acquired is kept in its own cache when one is given.
@@ -47,12 +47,6 @@ Annual values from each other version already downloaded against the version crc
 
 | Recipe | Scenario | Year | Version | Against | Cells | Cells that differ | Largest difference |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| rx1day | historical | 2014 | 1.0 | 2.0 | 2,158 | 15 | 0.081 |
-| rx1day | historical | 2014 | 1.1 | 2.0 | 2,158 | 0 | 0 |
-| txx | historical | 2014 | 1.0 | 2.0 | 2,158 | 0 | 0 |
-| rx1day | ssp585 | 2050 | 1.0 | 2.0 | 2,158 | 42 | 0.843 |
-| rx1day | ssp585 | 2050 | 1.1 | 2.0 | 2,158 | 0 | 0 |
-| txx | ssp585 | 2050 | 1.0 | 2.0 | 2,158 | 0 | 0 |
 
 Assessed on one model and member (ACCESS-CM2, r1i1p1f1), the Texas box, 2014 of the historical run and 2050 of ssp585: the sample of the run on crc-sdk 0.11.2 (2,332 grid cells, 2,158 on land), whose records are kept under records/0.11.2/. crc-sdk 1.0 reads NASA's version 2.0 files for this sample where 0.11 read version 1.0 by default, so the values differ between the two runs by what NASA changed between the versions (the exploration tables show by how much). crc-sdk 1.0 takes no file version, no grid label and, by default, requires every day of the year; `Coverage.minimum_fraction` and `observations()` were not assessed. Scenario, model and member are free text in 1.0 and are not read by the detector. Each result is one model and one member, not an ensemble. Ocean cells carry no value. The licence written in the files (`cmip6_license`) differs by file while NASA states the archive is CC0.
 
@@ -113,18 +107,18 @@ Every grid cell of the box: the annual value, its coverage (days or five-day win
 
 ### labels
 
-The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time. Steps: labels, provenance, licence. Tolerance: labels: identical text; numbers: identical.
+The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time. Steps: labels, provenance, licence. Tolerance: labels: identical text; numbers: identical.
 
 | Check | Outcome | Result |
 | --- | --- | --- |
-| labels[rx1day historical 2014] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0 |
-| labels[rx5day historical 2014] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0 |
-| labels[txx historical 2014] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0 |
-| labels[tnn historical 2014] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0 |
-| labels[rx1day ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0 |
-| labels[rx5day ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0 |
-| labels[txx ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0 |
-| labels[tnn ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0 |
+| labels[rx1day historical 2014] | confirmed | 0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0 |
+| labels[rx5day historical 2014] | confirmed | 0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0 |
+| labels[txx historical 2014] | confirmed | 0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0 |
+| labels[tnn historical 2014] | confirmed | 0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0 |
+| labels[rx1day ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0 |
+| labels[rx5day ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0 |
+| labels[txx ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0 |
+| labels[tnn ssp585 2050] | confirmed | 0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0 |
 
 ### identity
 
@@ -143,7 +137,7 @@ The identity the file states in its own attributes (cmip6_source_id, variant_lab
 
 ### year-without-file
 
-Ask crc-sdk for rx1day historical 2015, a year NASA has no file for: crc-sdk must return one row per grid cell of the box (the cells of the nearest year's file) with no value, 0 days present and the failure incomplete_year. Steps: year-without-file. Tolerance: numbers: within 1e-09; order: identical.
+Ask crc-sdk for rx1day historical 2015, a year NASA has no file for: crc-sdk must return one row per grid cell of the box (the cells of the nearest year's file) with no value, 0 days present and the failure incomplete_year, and a source_year_unavailable warning (crc-sdk 1.0.1, pull request #56). Steps: year-without-file. Tolerance: numbers: within 1e-09; order: identical.
 
 | Check | Outcome | Result |
 | --- | --- | --- |
@@ -151,11 +145,11 @@ Ask crc-sdk for rx1day historical 2015, a year NASA has no file for: crc-sdk mus
 
 ### calendar
 
-Ask crc-sdk for BCC-CSM2-MR rx1day historical 2014. The reference reads the calendar of that model's first file (its header only, by range requests). crc-sdk must refuse exactly when the calendar is not Gregorian (standard, gregorian, proleptic_gregorian). Steps: calendar. Tolerance: behaviour: refused if and only if not Gregorian.
+Ask crc-sdk for BCC-CSM2-MR rx1day historical 2014. The reference reads the calendar of that model's first file (its header only, by range requests). crc-sdk must read the series, with rows, when the calendar is one CF names (Gregorian, 365-day, 366-day, 360-day, Julian), and refuse it otherwise. Steps: calendar. Tolerance: behaviour: read if and only if a CF calendar.
 
 | Check | Outcome | Result |
 | --- | --- | --- |
-| calendar[BCC-CSM2-MR rx1day historical 2014] | confirmed | calendar 365_day; crc-sdk refuses: ValidationError: NEX source does not use its published Gregorian calendar |
+| calendar[BCC-CSM2-MR rx1day historical 2014] | confirmed | calendar 365_day; crc-sdk reads |
 
 ### versions-served
 
@@ -169,22 +163,22 @@ For each variable and year assessed, the file versions NASA lists (the reference
 
 | Role | File | SHA-256 | Retrieved |
 | --- | --- | --- | --- |
-| reference download | pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc | f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9 | 2026-11-24T23:38:52Z |
+| reference download | pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc | f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9 | 2026-12-10T19:46:32Z |
 | crc-sdk answer (range requests) | pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc |  |  |
 | publisher listing |  |  |  |
-| reference download | tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc | 52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4 | 2026-11-24T23:38:52Z |
+| reference download | tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc | 52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4 | 2026-12-10T19:46:32Z |
 | crc-sdk answer (range requests) | tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc |  |  |
 | publisher listing |  |  |  |
-| reference download | tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc | e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad | 2026-11-24T23:38:52Z |
+| reference download | tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc | e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad | 2026-12-10T19:46:32Z |
 | crc-sdk answer (range requests) | tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc |  |  |
 | publisher listing |  |  |  |
-| reference download | pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc | d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11 | 2026-11-24T23:38:52Z |
+| reference download | pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc | d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11 | 2026-12-10T19:46:32Z |
 | crc-sdk answer (range requests) | pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc |  |  |
 | publisher listing |  |  |  |
-| reference download | tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc | a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6 | 2026-11-24T23:39:37Z |
+| reference download | tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc | a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6 | 2026-12-10T19:47:06Z |
 | crc-sdk answer (range requests) | tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc |  |  |
 | publisher listing |  |  |  |
-| reference download | tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc | 94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719 | 2026-11-24T23:39:56Z |
+| reference download | tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc | 94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719 | 2026-12-10T19:47:12Z |
 | crc-sdk answer (range requests) | tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc |  |  |
 | publisher listing |  |  |  |
 | crc-sdk answer | pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc |  |  |
@@ -209,6 +203,6 @@ Details are in [the inventory](../inventory.md#findings).
 
 ## What this does not cover
 
-- A `confirmed` outcome holds for these files, these options and crc-framework 1.0.0, crc-sdk 1.0.0.
+- A `confirmed` outcome holds for these files, these options and crc-framework 1.2.0, crc-sdk 1.2.0.
 - Verification says nothing about whether the publisher's values are right.
 - Validation (fitness for a stated use) is not assessed.

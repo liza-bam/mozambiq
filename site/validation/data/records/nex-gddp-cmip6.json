@@ -8,7 +8,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -38,7 +38,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:30Z",
+   "run_at": "2026-12-10T19:47:30Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -53,8 +53,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -65,7 +65,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -87,16 +87,16 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
     "rows_reference": 2332,
-    "transport_retries": 1,
+    "transport_retries": 0,
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -125,8 +125,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -137,7 +137,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -152,7 +152,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -187,8 +187,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY 4.0",
+    "license_attribute_in_file": "CC-BY 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -201,7 +201,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:33:47.252848+00:00",
+    "retrieved_at": "2026-12-10T19:42:49.469565+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": 0.0,
@@ -210,7 +210,7 @@
      "target_unit": "mm/day"
     }
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -219,15 +219,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -238,7 +238,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -274,7 +274,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -287,8 +287,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -299,7 +299,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -329,7 +329,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -344,8 +344,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -356,7 +356,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -378,7 +378,7 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
@@ -387,7 +387,7 @@
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -416,8 +416,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -428,7 +428,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -443,7 +443,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -478,8 +478,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY 4.0",
+    "license_attribute_in_file": "CC-BY 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -500,7 +500,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:33:47.252848+00:00",
+    "retrieved_at": "2026-12-10T19:42:49.469565+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": 0.0,
@@ -509,7 +509,7 @@
      "target_unit": "mm/day"
     }
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -518,15 +518,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -537,7 +537,7 @@
      "bytes": 219047564,
      "etag": "\"19d4be4fa9c5362f7b0c6abd0b7cbdb3-27\"",
      "last_modified": "Tue, 01 Jul 2025 19:26:53 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "f25615bd38744b10c669004367c14a7e0d9eb25abbf02481878d3f302018a8e9",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -573,7 +573,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -586,8 +586,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -598,7 +598,7 @@
      "bytes": 247566057,
      "etag": "\"6a6fe30661a080ac056d8919050ea5aa-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:45:55 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -627,7 +627,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:33Z",
+   "run_at": "2026-12-10T19:47:33Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -642,8 +642,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -654,7 +654,7 @@
      "bytes": 247566057,
      "etag": "\"6a6fe30661a080ac056d8919050ea5aa-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:45:55 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -676,16 +676,16 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
     "rows_reference": 2332,
-    "transport_retries": 1,
+    "transport_retries": 0,
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:36Z",
+   "run_at": "2026-12-10T19:47:36Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -714,8 +714,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -726,7 +726,7 @@
      "bytes": 247566057,
      "etag": "\"6a6fe30661a080ac056d8919050ea5aa-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:45:55 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -741,7 +741,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -776,8 +776,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY-SA 4.0",
+    "license_attribute_in_file": "CC-BY-SA 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -785,7 +785,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:33:35.348350+00:00",
+    "retrieved_at": "2026-12-10T19:43:14.318506+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": -273.15,
@@ -794,7 +794,7 @@
      "target_unit": "degC"
     }
    },
-   "run_at": "2026-11-24T23:40:36Z",
+   "run_at": "2026-12-10T19:47:36Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -803,15 +803,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -822,7 +822,7 @@
      "bytes": 247566057,
      "etag": "\"6a6fe30661a080ac056d8919050ea5aa-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:45:55 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "52d22c87cb4e5f8f801b5a646e9c8f355c2aeb460ac2afd8dc285d6a036baaf4",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -858,7 +858,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:36Z",
+   "run_at": "2026-12-10T19:47:36Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -871,8 +871,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -883,7 +883,7 @@
      "bytes": 247342173,
      "etag": "\"71445d6f2b6d9c65c97459f41e737241-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:49:16 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -912,7 +912,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:36Z",
+   "run_at": "2026-12-10T19:47:36Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -927,8 +927,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -939,7 +939,7 @@
      "bytes": 247342173,
      "etag": "\"71445d6f2b6d9c65c97459f41e737241-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:49:16 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -961,16 +961,16 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
     "rows_reference": 2332,
-    "transport_retries": 1,
+    "transport_retries": 0,
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:39Z",
+   "run_at": "2026-12-10T19:47:39Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -999,8 +999,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1011,7 +1011,7 @@
      "bytes": 247342173,
      "etag": "\"71445d6f2b6d9c65c97459f41e737241-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:49:16 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -1026,7 +1026,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -1061,8 +1061,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY-SA 4.0",
+    "license_attribute_in_file": "CC-BY-SA 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -1070,7 +1070,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:34:18.839957+00:00",
+    "retrieved_at": "2026-12-10T19:43:14.686912+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": -273.15,
@@ -1079,7 +1079,7 @@
      "target_unit": "degC"
     }
    },
-   "run_at": "2026-11-24T23:40:39Z",
+   "run_at": "2026-12-10T19:47:39Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1088,15 +1088,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1107,7 +1107,7 @@
      "bytes": 247342173,
      "etag": "\"71445d6f2b6d9c65c97459f41e737241-30\"",
      "last_modified": "Tue, 01 Jul 2025 19:49:16 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "e82705ee34cb7870c3a24ef7bf179bfbd5c1d944aacdb3a682048e78c8ee23ad",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -1143,7 +1143,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:39Z",
+   "run_at": "2026-12-10T19:47:39Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1156,8 +1156,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1168,7 +1168,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1198,7 +1198,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:39Z",
+   "run_at": "2026-12-10T19:47:39Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1213,8 +1213,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1225,7 +1225,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1247,16 +1247,16 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
     "rows_reference": 2332,
-    "transport_retries": 1,
+    "transport_retries": 0,
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:42Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -1285,8 +1285,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1297,7 +1297,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1312,7 +1312,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -1347,8 +1347,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY 4.0",
+    "license_attribute_in_file": "CC-BY 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -1361,7 +1361,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:33:40.697480+00:00",
+    "retrieved_at": "2026-12-10T19:42:53.064048+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": 0.0,
@@ -1370,7 +1370,7 @@
      "target_unit": "mm/day"
     }
    },
-   "run_at": "2026-11-24T23:40:42Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1379,15 +1379,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1398,7 +1398,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1434,7 +1434,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:42Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1447,8 +1447,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1459,7 +1459,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1489,7 +1489,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:42Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1504,8 +1504,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1516,7 +1516,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1538,7 +1538,7 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
@@ -1547,7 +1547,7 @@
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:43Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -1576,8 +1576,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1588,7 +1588,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1603,7 +1603,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -1638,8 +1638,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY 4.0",
+    "license_attribute_in_file": "CC-BY 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -1660,7 +1660,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:33:40.697480+00:00",
+    "retrieved_at": "2026-12-10T19:42:53.064048+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": 0.0,
@@ -1669,7 +1669,7 @@
      "target_unit": "mm/day"
     }
    },
-   "run_at": "2026-11-24T23:40:43Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1678,15 +1678,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY 4.0; `license` in the file: CC-BY 4.0; cmip6_license in the file: CC-BY 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1697,7 +1697,7 @@
      "bytes": 218402972,
      "etag": "\"56152489ebe19295b10d7e1f1f316ee2-27\"",
      "last_modified": "Tue, 01 Jul 2025 22:15:28 GMT",
-     "retrieved_at": "2026-11-24T23:38:52Z",
+     "retrieved_at": "2026-12-10T19:46:32Z",
      "role": "reference download",
      "sha256": "d9d43693f8bd53238792bc05f9c2ee4b529d675a457cf311fbe269d9697adb11",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/pr/pr_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1733,7 +1733,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:43Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1746,8 +1746,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1758,7 +1758,7 @@
      "bytes": 247537726,
      "etag": "\"da945bd5165f43b340754e219c0f0a16-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:39:34 GMT",
-     "retrieved_at": "2026-11-24T23:39:37Z",
+     "retrieved_at": "2026-12-10T19:47:06Z",
      "role": "reference download",
      "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1787,7 +1787,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:43Z",
+   "run_at": "2026-12-10T19:47:42Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1802,8 +1802,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1814,7 +1814,7 @@
      "bytes": 247537726,
      "etag": "\"da945bd5165f43b340754e219c0f0a16-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:39:34 GMT",
-     "retrieved_at": "2026-11-24T23:39:37Z",
+     "retrieved_at": "2026-12-10T19:47:06Z",
      "role": "reference download",
      "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1836,7 +1836,7 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
@@ -1845,7 +1845,7 @@
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:40:46Z",
+   "run_at": "2026-12-10T19:47:45Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -1874,8 +1874,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1886,7 +1886,7 @@
      "bytes": 247537726,
      "etag": "\"da945bd5165f43b340754e219c0f0a16-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:39:34 GMT",
-     "retrieved_at": "2026-11-24T23:39:37Z",
+     "retrieved_at": "2026-12-10T19:47:06Z",
      "role": "reference download",
      "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -1901,7 +1901,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -1936,8 +1936,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY-SA 4.0",
+    "license_attribute_in_file": "CC-BY-SA 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -1945,7 +1945,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:38:39.662714+00:00",
+    "retrieved_at": "2026-12-10T19:46:21.819639+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": -273.15,
@@ -1954,7 +1954,7 @@
      "target_unit": "degC"
     }
    },
-   "run_at": "2026-11-24T23:40:46Z",
+   "run_at": "2026-12-10T19:47:45Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -1963,15 +1963,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -1982,7 +1982,7 @@
      "bytes": 247537726,
      "etag": "\"da945bd5165f43b340754e219c0f0a16-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:39:34 GMT",
-     "retrieved_at": "2026-11-24T23:39:37Z",
+     "retrieved_at": "2026-12-10T19:47:06Z",
      "role": "reference download",
      "sha256": "a2e3361bbe6ff70ce20ff01563e1e0a921243bdca23d77fdc39eba424c06f1d6",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmax/tasmax_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -2018,7 +2018,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:40:46Z",
+   "run_at": "2026-12-10T19:47:45Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -2031,8 +2031,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2043,7 +2043,7 @@
      "bytes": 249079502,
      "etag": "\"7c33aae291d203c56532d0886b5d2852-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:44:09 GMT",
-     "retrieved_at": "2026-11-24T23:39:56Z",
+     "retrieved_at": "2026-12-10T19:47:12Z",
      "role": "reference download",
      "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -2072,7 +2072,7 @@
      "2.0"
     ]
    },
-   "run_at": "2026-11-24T23:40:46Z",
+   "run_at": "2026-12-10T19:47:45Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -2087,8 +2087,8 @@
     "file": "identical address"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2099,7 +2099,7 @@
      "bytes": 249079502,
      "etag": "\"7c33aae291d203c56532d0886b5d2852-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:44:09 GMT",
-     "retrieved_at": "2026-11-24T23:39:56Z",
+     "retrieved_at": "2026-12-10T19:47:12Z",
      "role": "reference download",
      "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -2121,7 +2121,7 @@
     "cells_in_box": 2332,
     "cells_with_a_value": 2158,
     "columns_differing": {},
-    "crc_sdk_path": "/Users/yuri/work/crc/crc-lab/.venv/lib/python3.12/site-packages/crc_sdk",
+    "crc_sdk_path": "/Users/yuri/work/crc/wt-val12/.venv/lib/python3.12/site-packages/crc_sdk",
     "examples": [],
     "largest_difference": 0.0,
     "rows_framework": 2332,
@@ -2130,7 +2130,7 @@
     "values_compared": 25652,
     "values_differing": 0
    },
-   "run_at": "2026-11-24T23:57:41Z",
+   "run_at": "2026-12-10T19:47:48Z",
    "sample": {
     "bounds": [
      -106.645646,
@@ -2159,8 +2159,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2171,7 +2171,7 @@
      "bytes": 249079502,
      "etag": "\"7c33aae291d203c56532d0886b5d2852-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:44:09 GMT",
-     "retrieved_at": "2026-11-24T23:39:56Z",
+     "retrieved_at": "2026-12-10T19:47:12Z",
      "role": "reference download",
      "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -2186,7 +2186,7 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/?list-type=2&prefix=NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/"
     }
    ],
-   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, the attribution, and a retrieval time.",
+   "method": "The labels crc-sdk puts on its result against the request and the file's own attributes: variable, unit, scenario, model, member, release, calendar, the unit conversion and the annual reduction recorded in the provenance (with its coverage rule), the licence on the file's resource against the file's global `license` attribute, else `licence`, else `cmip6_license`, the attribution, and a retrieval time.",
    "note": "",
    "outcome": "confirmed",
    "result": {
@@ -2221,8 +2221,8 @@
      "incomplete_year"
     ],
     "labels_wrong": {},
-    "licence_on_resource": null,
-    "license_attribute_in_file": null,
+    "licence_on_resource": "CC-BY-SA 4.0",
+    "license_attribute_in_file": "CC-BY-SA 4.0",
     "reductions": [
      {
       "coverage_fraction": 1.0,
@@ -2230,7 +2230,7 @@
       "window": null
      }
     ],
-    "retrieved_at": "2026-11-24T23:38:48.162549+00:00",
+    "retrieved_at": "2026-12-10T19:46:28.583552+00:00",
     "row_labels_wrong": {},
     "unit_conversion": {
      "offset": -273.15,
@@ -2239,7 +2239,7 @@
      "target_unit": "degC"
     }
    },
-   "run_at": "2026-11-24T23:57:41Z",
+   "run_at": "2026-12-10T19:47:48Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -2248,15 +2248,15 @@
     "provenance",
     "licence"
    ],
-   "summary": "0 labels wrong; licence on the resource: None; `license` in the file: None; cmip6_license in the file: CC-BY-SA 4.0",
+   "summary": "0 labels wrong; licence on the resource: CC-BY-SA 4.0; `license` in the file: CC-BY-SA 4.0; cmip6_license in the file: CC-BY-SA 4.0",
    "tier": "verification",
    "tolerance": {
     "labels": "identical text",
     "numbers": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2267,7 +2267,7 @@
      "bytes": 249079502,
      "etag": "\"7c33aae291d203c56532d0886b5d2852-30\"",
      "last_modified": "Tue, 01 Jul 2025 22:44:09 GMT",
-     "retrieved_at": "2026-11-24T23:39:56Z",
+     "retrieved_at": "2026-12-10T19:47:12Z",
      "role": "reference download",
      "sha256": "94f997bf63ecca03aa758ea7c7893fa662f3eb822c0696d858c2622037c73719",
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/ssp585/r1i1p1f1/tasmin/tasmin_day_ACCESS-CM2_ssp585_r1i1p1f1_gn_2050_v2.0.nc"
@@ -2303,7 +2303,7 @@
      "file": "2.0"
     }
    },
-   "run_at": "2026-11-24T23:57:41Z",
+   "run_at": "2026-12-10T19:47:48Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -2316,8 +2316,8 @@
     "identity": "identical text"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2329,12 +2329,16 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
     }
    ],
-   "method": "Ask crc-sdk for rx1day historical 2015, a year NASA has no file for: crc-sdk must return one row per grid cell of the box (the cells of the nearest year's file) with no value, 0 days present and the failure incomplete_year.",
+   "method": "Ask crc-sdk for rx1day historical 2015, a year NASA has no file for: crc-sdk must return one row per grid cell of the box (the cells of the nearest year's file) with no value, 0 days present and the failure incomplete_year, and a source_year_unavailable warning (crc-sdk 1.0.1, pull request #56).",
    "note": "",
    "outcome": "confirmed",
    "result": {
     "columns_differing": {},
     "crc_sdk_error": "",
+    "diagnostics": [
+     "source_year_unavailable",
+     "incomplete_year"
+    ],
     "examples": [],
     "files_read_by_crc_sdk": [
      "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/ACCESS-CM2/historical/r1i1p1f1/pr/pr_day_ACCESS-CM2_historical_r1i1p1f1_gn_2014_v2.0.nc"
@@ -2347,7 +2351,7 @@
     "values_differing": 0,
     "year_listed": false
    },
-   "run_at": "2026-11-24T23:57:41Z",
+   "run_at": "2026-12-10T19:47:48Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -2361,8 +2365,8 @@
     "order": "identical"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2374,30 +2378,30 @@
      "url": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/BCC-CSM2-MR/historical/r1i1p1f1/pr/pr_day_BCC-CSM2-MR_historical_r1i1p1f1_gn_1950_v2.0.nc"
     }
    ],
-   "method": "Ask crc-sdk for BCC-CSM2-MR rx1day historical 2014. The reference reads the calendar of that model's first file (its header only, by range requests). crc-sdk must refuse exactly when the calendar is not Gregorian (standard, gregorian, proleptic_gregorian).",
+   "method": "Ask crc-sdk for BCC-CSM2-MR rx1day historical 2014. The reference reads the calendar of that model's first file (its header only, by range requests). crc-sdk must read the series, with rows, when the calendar is one CF names (Gregorian, 365-day, 366-day, 360-day, Julian), and refuse it otherwise.",
    "note": "",
    "outcome": "confirmed",
    "result": {
     "calendar_in_file": "365_day",
-    "crc_sdk_error": "ValidationError: NEX source does not use its published Gregorian calendar",
-    "crc_sdk_refuses": true,
-    "rows_returned": 0
+    "crc_sdk_error": ": ",
+    "crc_sdk_refuses": false,
+    "rows_returned": 2332
    },
-   "run_at": "2026-11-24T23:57:52Z",
+   "run_at": "2026-12-10T19:47:56Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
    "steps": [
     "calendar"
    ],
-   "summary": "calendar 365_day; crc-sdk refuses: ValidationError: NEX source does not use its published Gregorian calendar",
+   "summary": "calendar 365_day; crc-sdk reads",
    "tier": "verification",
    "tolerance": {
-    "behaviour": "refused if and only if not Gregorian"
+    "behaviour": "read if and only if a CF calendar"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   },
   {
@@ -2550,7 +2554,7 @@
      }
     ]
    },
-   "run_at": "2026-11-24T23:57:52Z",
+   "run_at": "2026-12-10T19:47:56Z",
    "sample": {},
    "schema": "data_source_check/0.1",
    "source": "nex-gddp-cmip6",
@@ -2563,8 +2567,8 @@
     "versions": "every version served can be requested"
    },
    "versions": {
-    "crc-framework": "1.0.0",
-    "crc-sdk": "1.0.0"
+    "crc-framework": "1.2.0",
+    "crc-sdk": "1.2.0"
    }
   }
  ],
@@ -2683,74 +2687,7 @@
     "units_in_file": "K"
    }
   ],
-  "version_differences": [
-   {
-    "against": "2.0",
-    "cells": 2158,
-    "cells_differing": 15,
-    "cells_only_in_one": 0,
-    "largest_difference": 0.08104713633656502,
-    "recipe": "rx1day",
-    "scenario": "historical",
-    "version": "1.0",
-    "year": 2014
-   },
-   {
-    "against": "2.0",
-    "cells": 2158,
-    "cells_differing": 0,
-    "cells_only_in_one": 0,
-    "largest_difference": 0.0,
-    "recipe": "rx1day",
-    "scenario": "historical",
-    "version": "1.1",
-    "year": 2014
-   },
-   {
-    "against": "2.0",
-    "cells": 2158,
-    "cells_differing": 0,
-    "cells_only_in_one": 0,
-    "largest_difference": 0.0,
-    "recipe": "txx",
-    "scenario": "historical",
-    "version": "1.0",
-    "year": 2014
-   },
-   {
-    "against": "2.0",
-    "cells": 2158,
-    "cells_differing": 42,
-    "cells_only_in_one": 0,
-    "largest_difference": 0.8431758731603622,
-    "recipe": "rx1day",
-    "scenario": "ssp585",
-    "version": "1.0",
-    "year": 2050
-   },
-   {
-    "against": "2.0",
-    "cells": 2158,
-    "cells_differing": 0,
-    "cells_only_in_one": 0,
-    "largest_difference": 0.0,
-    "recipe": "rx1day",
-    "scenario": "ssp585",
-    "version": "1.1",
-    "year": 2050
-   },
-   {
-    "against": "2.0",
-    "cells": 2158,
-    "cells_differing": 0,
-    "cells_only_in_one": 0,
-    "largest_difference": 0.0,
-    "recipe": "txx",
-    "scenario": "ssp585",
-    "version": "1.0",
-    "year": 2050
-   }
-  ],
+  "version_differences": [],
   "versions_served": [
    {
     "scenario": "historical",
@@ -2837,7 +2774,7 @@
    "annual_minimum_daily_minimum_temperature"
   ]
  },
- "run_at": "2026-11-24T23:57:52Z",
+ "run_at": "2026-12-10T19:47:56Z",
  "schema": "data_source_check/0.1",
  "selection": {
   "bounds": [
@@ -3054,73 +2991,12 @@
     "Largest difference"
    ],
    "note": "Annual values from each other version already downloaded against the version crc-sdk 1.0 reads, in the box (reference reader only; crc-sdk is not involved). crc-sdk 0.11 read version 1.0 by default.",
-   "rows": [
-    [
-     "rx1day",
-     "historical",
-     "2014",
-     "1.0",
-     "2.0",
-     2158,
-     15,
-     "0.081"
-    ],
-    [
-     "rx1day",
-     "historical",
-     "2014",
-     "1.1",
-     "2.0",
-     2158,
-     0,
-     "0"
-    ],
-    [
-     "txx",
-     "historical",
-     "2014",
-     "1.0",
-     "2.0",
-     2158,
-     0,
-     "0"
-    ],
-    [
-     "rx1day",
-     "ssp585",
-     "2050",
-     "1.0",
-     "2.0",
-     2158,
-     42,
-     "0.843"
-    ],
-    [
-     "rx1day",
-     "ssp585",
-     "2050",
-     "1.1",
-     "2.0",
-     2158,
-     0,
-     "0"
-    ],
-    [
-     "txx",
-     "ssp585",
-     "2050",
-     "1.0",
-     "2.0",
-     2158,
-     0,
-     "0"
-    ]
-   ],
+   "rows": [],
    "title": "Do the file versions give different annual values?"
   }
  ],
  "versions": {
-  "crc-framework": "1.0.0",
-  "crc-sdk": "1.0.0"
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0"
  }
 }

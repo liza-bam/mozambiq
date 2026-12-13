@@ -1230,7 +1230,7 @@
   ],
   "unclaimed_symbols": []
  },
- "generated": "2026-12-13T05:30:48Z",
+ "generated": "2026-12-13T05:38:34Z",
  "schema": "data_source_check/0.1",
  "sources": [
   {
@@ -1529,6 +1529,10 @@
    "original": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv",
    "previous": [
     {
+     "crc_sdk": "1.0.0",
+     "records": "records/1.0.0/ibtracs.json"
+    },
+    {
      "crc_sdk": "0.11.2",
      "records": "records/0.11.2/ibtracs.json"
     }
@@ -1819,6 +1823,10 @@
    "original": "https://noaa-ghcnh-pds.s3.amazonaws.com/hourly/access/by-year",
    "previous": [
     {
+     "crc_sdk": "1.0.0",
+     "records": "records/1.0.0/ghcnh.json"
+    },
+    {
      "crc_sdk": "0.11.2",
      "records": "records/0.11.2/ghcnh.json"
     }
@@ -2090,7 +2098,7 @@
    "id": "jrc-flood",
    "kind": "pass-through",
    "monitoring": {},
-   "notes": "Assessed at crc-sdk 1.0.0 on the default path, where nothing is fitted. The explicit fit, `fit(QuantileFit(...))`, is not assessed yet. The review maps and the comparisons with FEMA zones, USGS gauges and Harvey marks were made from crc-sdk 0.11 output and are shown with the previous version. On 2026-11-24 the publisher's server did not answer, so crc-sdk read the copy of the publisher's files held from 2026-11-17 and 2026-11-23; its own downloads were not exercised.",
+   "notes": "Assessed at crc-sdk 1.0.0 on the default path, where nothing is fitted. Re-run on crc-sdk 1.2.0 on 2026-12-12 as a regression test of four small boxes (Houston, Austin, Fremont, Rhine; report V10), accepted on 2026-12-13; the Texas box is read only by an extended run and was last read on crc-sdk 1.0.0, whose records are kept as the previous version. The explicit fit, `fit(QuantileFit(...))`, is not assessed yet. The review maps and the comparisons with FEMA zones, USGS gauges and Harvey marks were made from crc-sdk 0.11 output and are shown with the previous version. On 2026-11-24 the publisher's server did not answer, so crc-sdk read the copy of the publisher's files held from 2026-11-17 and 2026-11-23; its own downloads were not exercised.",
    "options": {
     "product": [
      "efas",
@@ -2099,6 +2107,10 @@
    },
    "original": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard and CEMS-EFAS/flood_hazard",
    "previous": [
+    {
+     "crc_sdk": "1.0.0",
+     "records": "records/1.0.0/jrc-flood.json"
+    },
     {
      "crc_sdk": "0.11.2",
      "records": "records/0.11.2/jrc-flood.json"
@@ -2266,6 +2278,10 @@
    },
    "original": "https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6",
    "previous": [
+    {
+     "crc_sdk": "1.0.0",
+     "records": "records/1.0.0/nex-gddp-cmip6.json"
+    },
     {
      "crc_sdk": "0.11.2",
      "records": "records/0.11.2/nex-gddp-cmip6.json"

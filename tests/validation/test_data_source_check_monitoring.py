@@ -293,8 +293,9 @@ def test_a_rerun_is_staged_and_not_published(
     monkeypatch.setattr(monitor, "STAGING", tmp_path / "staging")
     ask = lambda url: {"status": 200, "etag": '"other"'}  # noqa: E731  every file changed
     report = monitor.run(rerun=True, page_data=page, docs=tmp_path / "docs", ask=ask)
-    # IBTrACS's file is declared rewritten in place: a new copy alone does not re-run it
-    assert [call[0] for call in calls] == ["ghcnh", "nex-gddp-cmip6"]
+    # IBTrACS's file is declared rewritten in place: a new copy alone does not re-run it. JRC flood
+    # is watched since its 1.2.0 records list the publisher's files (the 1.0.0 run read held copies)
+    assert [call[0] for call in calls] == ["ghcnh", "jrc-flood", "nex-gddp-cmip6"]
     assert all(live and str(tmp_path / "staging") in str(where) and "staging" in str(cache)
                for _, live, where, cache in calls)  # fmt: skip
     assert all(len(diff["newly_differing"]) == 1 for diff in report["reruns"])
@@ -317,7 +318,7 @@ def test_a_source_that_fails_is_reported_and_the_others_still_run(
     ask = lambda url: {"status": 200, "etag": '"other"'}  # noqa: E731  every file changed
     report = monitor.run(rerun=True, page_data=page, docs=tmp_path / "docs", ask=ask)
     by_source = {entry["source"]: entry for entry in report["reruns"]}
-    assert list(by_source) == ["ghcnh", "nex-gddp-cmip6"]
+    assert list(by_source) == ["ghcnh", "jrc-flood", "nex-gddp-cmip6"]
     assert "TimeoutError" in by_source["ghcnh"]["failed"]
     assert "failed" not in by_source["nex-gddp-cmip6"]
     text = (tmp_path / "docs" / "monitoring.md").read_text()
