@@ -178,6 +178,10 @@ wind-indicative:
 wind-site:
     uv run python -m crc_lab.wind.site_layer
 
+# Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
+study-area:
+    uv run python -m crc_lab.study_area
+
 # The decisions document with its charts (after all builds)
 decisions:
     uv run python -m crc_lab.decisions

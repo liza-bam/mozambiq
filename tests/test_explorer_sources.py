@@ -252,6 +252,7 @@ def test_registry_lists_the_sources_layers() -> None:
         "wind_reports",
         "wind_stations",
         "gust_regions",
+        "study_area",
         "jrc_flood",
         "flood_evidence",
     } == declared
@@ -316,6 +317,7 @@ def test_registry_lists_the_sources_layers() -> None:
         "wind_reports",
         "wind_stations",
         "gust_regions",
+        "study_area",
     }
     for source in registry["sources"]:
         assert source["origin"] in groups

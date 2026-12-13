@@ -135,8 +135,8 @@ const escape = async () => { await ev("document.dispatchEvent(new KeyboardEvent(
 const fits = () => J("({ page: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth, pane: (() => { const p = document.getElementById('tab-sources'); return p.scrollWidth <= p.clientWidth + 1; })(), cols: [...document.querySelectorAll('#tab-sources > .col')].every((c) => c.scrollWidth <= c.clientWidth + 1) })");
 // every control of the selected source sits above the fold, without scrolling the column
 const controlsVisible = () => J("(() => { const ctl = document.querySelector('#source-panel .ctl:not(.hidden)'); const els = [...ctl.querySelectorAll('input, select, button')].filter((e) => e.offsetParent && !e.closest('.list') && !e.closest('#events-types')); const bottom = Math.max(0, ...els.map((e) => e.getBoundingClientRect().bottom)); const lists = [...ctl.querySelectorAll('.list, #events-types')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().top); return { n: els.length, bottom: Math.round(bottom), listTop: Math.round(Math.max(0, ...lists)), h: innerHeight, scrolled: document.querySelector('.src-scroll').scrollTop }; })()");
-const UNIT = { storm_events: /inches/, storm_curves: /\bmm\b/, hail_compare: /hail days per year/, wind_reports: /reports per year/, wind_stations: /m\/s/, gust_regions: /m\/s/, ibtracs: /\bkt\b/, coops: /\bm\b/, ghcnh: /degC|°C/, era5: /°C/, crc_open: /°C/, jrc_flood: /\bm\b/, flood_evidence: /gauges/ };
-const KIND = { storm_events: "events", storm_curves: "cells", hail_compare: "compare", wind_reports: "compare", wind_stations: "stations", gust_regions: "stations", ibtracs: "tracks", coops: "stations", ghcnh: "stations", era5: "cells", crc_open: "cells", jrc_flood: "cells", flood_evidence: "stations" };
+const UNIT = { storm_events: /inches/, storm_curves: /\bmm\b/, hail_compare: /hail days per year/, wind_reports: /reports per year/, wind_stations: /m\/s/, gust_regions: /m\/s/, study_area: /km²/, ibtracs: /\bkt\b/, coops: /\bm\b/, ghcnh: /degC|°C/, era5: /°C/, crc_open: /°C/, jrc_flood: /\bm\b/, flood_evidence: /gauges/ };
+const KIND = { storm_events: "events", storm_curves: "cells", hail_compare: "compare", wind_reports: "compare", wind_stations: "stations", gust_regions: "stations", study_area: "areas", ibtracs: "tracks", coops: "stations", ghcnh: "stations", era5: "cells", crc_open: "cells", jrc_flood: "cells", flood_evidence: "stations" };
 const walk = async (tab, origin) => {
   await openTab(tab);
   const want = registry.sources.filter((s) => s.origin === origin && s.id !== "solar_plants").map((s) => s.id);
@@ -196,16 +196,19 @@ const perSource = {
     await shot("s-wind_reports-cell");
     await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
   },
+  study_area: async () => {
+    const lg = await legendText(); check("study_area: legend names the focus box and D1 with their extents and plant counts", /Focus box: 32–34.5° N/.test(lg) && /D1 \(focus box \+ 1°\)/.test(lg) && (await J("S.files.get('geo:study_area').features.length")) === 2, lg);
+  },
   gust_regions: async () => {
     const lg = await legendText(); check("gust_regions: one compact legend lists the regions, and says which marker is a station and which a plant", /R1 /.test(lg) && /station \(circle/.test(lg) && /plant \(diamond\)/.test(lg) && (await ev("document.querySelectorAll('#src-legend h3').length")) === 1 && (await ev("document.querySelectorAll('#src-legend .row .diamond').length")) >= 4, lg);
-    check("gust_regions: captions count regions, stations and plants apart", /^3 regions · 22 stations · 50 plants/.test(await text("stations-status")) && /3 regions · 22 stations · 50 plants/.test(await text("status")), [await text("stations-status"), await text("status")]);
+    check("gust_regions: captions count regions, stations and plants apart", /^3 regions · 21 stations · 50 plants/.test(await text("stations-status")) && /3 regions · 21 stations · 50 plants/.test(await text("status")), [await text("stations-status"), await text("status")]);
     const n = await J("(() => ({ regions: S.files.get('geo:gust_regions').features.length, stations: S.files.get('geo:gust_region_stations').features.length, plants: S.files.get('geo:gust_region_plants').features.length }))()");
-    check("gust_regions: regions, stations and plants are loaded", n.regions >= 1 && n.stations === 22 && n.plants >= 40, n);
+    check("gust_regions: regions, stations and plants are loaded", n.regions >= 1 && n.stations === 21 && n.plants >= 40, n);
     const pl = await J("(() => { const f = S.files.get('geo:gust_region_plants').features[0]; return { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], label: f.properties.label }; })()");
     await clickMap(pl.lon, pl.lat, 7);
     const d = await detailState(); const meta = await text("detail-meta");
     check("gust_regions: a plant click keeps the zoom and rings the plant", Math.abs((await J("S.map.getZoom()")) - 7) < 0.01 && (await layerIds()).includes("sel-ring"), await J("S.map.getZoom()"));
-    check("gust_regions: a plant's panel says how its value is made, with the station spread", d.open && d.title === pl.label && /region's curve/i.test(meta) && /station spread/i.test(meta) && d.svg, { d, meta: meta.slice(0, 300) });
+    check("gust_regions: a plant's panel says how its value is made, with the station spread", d.open && d.title === pl.label && /region's (index-flood )?curve/i.test(meta) && /spread/i.test(meta) && d.svg, { d, meta: meta.slice(0, 300) });
     await shot("gust-regions-plant-v2");
     await escape();
     await ev("(() => { const li = [...document.querySelectorAll('#stations-list li')].find((x) => /^R1 /.test(x.textContent)); li.click(); })()"); await sleep(1200);

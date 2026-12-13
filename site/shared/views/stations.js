@@ -54,6 +54,11 @@ export function geoHover(l, feature) {
 export function geoLegend(l, data) {
   const s = l.style || {};
   if (s.legend === "none") return null;
+  if (s.legend === "areas") return { // outlines named by their own colour (Study area: focus box and D1)
+    title: l.title, unit: `${data.features.length} ${s.noun || "areas"}`,
+    rows: data.features.map((f) => ({ swatches: [{ color: rgbCss(f.properties.color), shape: "box" }], label: f.properties.label, n: f.properties.plants_inside })),
+    foot: `Number: solar plants inside. ${data.features.map((f) => `${f.properties.label}: ${f.properties.extent}, ${f.properties.area_km2} km²`).join("; ")}. Click an outline for what it is used for. ${l.source}.`,
+  };
   if (s.legend === "regions") { // one compact block: per region its outline, station and plant colours
     const vals = data.features.map(headline).filter(Boolean).map((h) => h.value);
     return {

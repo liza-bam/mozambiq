@@ -251,6 +251,21 @@
         "3-s gust at 10 m, open terrain, thunderstorm annual maxima."
       ],
       "origin": "crc-lab"
+    },
+    {
+      "id": "study_area",
+      "title": "Study area",
+      "provider": "crc-lab, from the v2 plan's decisions (focus box R-c and domain D1 for requirement R9, 2026-12-13)",
+      "short": "Where the detailed hail, wind and tornado work runs: the focus box and D1 around it.",
+      "returns": "Two outlines: the focus box (plant-level radar hail, wind and tornado work) and D1, the focus box grown by 1\u00b0 on every side (the area within which radar hail swaths are moved to build the simulated years). Each panel gives the extent, area, the plants inside and their value, and what the box is used for.",
+      "coverage": "Focus box 32\u201334.5\u00b0 N, 96\u2013101\u00b0 W; D1 31\u201335.5\u00b0 N, 95\u2013102\u00b0 W",
+      "licence": "crc-lab; plant counts from the EIA plant list used on the Risk tab",
+      "status": "prototype",
+      "caveats": [
+        "The boxes are choices of the plan [D] 2026-12-13, not natural boundaries. A statewide run with 3\u20135 bands of similar radar hail frequency is planned.",
+        "Plants and values are counted from the Risk tab's plant list (EIA, 250 plants of 20 MW or more)."
+      ],
+      "origin": "crc-lab"
     }
   ],
   "layers": [
@@ -3725,6 +3740,63 @@
             [
               "asset_id",
               "Asset id"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "study_area",
+      "kind": "points",
+      "title": "Study area: focus box and D1",
+      "file": "data/assets/study_area.geojson",
+      "source_id": "study_area",
+      "source": "crc-lab v2 plan (focus box R-c, D1 for R9; decided 2026-12-13), plants from EIA via the Risk tab",
+      "licence": "crc-lab; EIA data are U.S. government works",
+      "caveat": "The focus box holds the plants of the radar, wind and tornado results; D1 is where radar hail footprints are moved to build 10,000 simulated years. Choices of the plan [D] 2026-12-13.",
+      "style": {
+        "line": [
+          60,
+          60,
+          60,
+          255
+        ],
+        "width": 2.5,
+        "noun": "areas",
+        "legend": "areas"
+      },
+      "panel_groups": [
+        {
+          "title": "Area",
+          "fields": [
+            [
+              "extent",
+              "Extent"
+            ],
+            [
+              "area_km2",
+              "Area, km\u00b2"
+            ],
+            [
+              "plants_inside",
+              "Solar plants inside (20 MW or more)"
+            ],
+            [
+              "plant_value",
+              "Their value"
+            ]
+          ]
+        },
+        {
+          "title": "Used for",
+          "fields": [
+            [
+              "used_for",
+              "Work"
+            ],
+            [
+              "basis",
+              "Decided in"
             ]
           ]
         }
