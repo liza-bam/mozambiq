@@ -30,3 +30,13 @@ def test_mostly_censored_stations_are_left_out_and_failed_fits_give_no_level() -
     gumbel = {"family": "gumbel", "n": 22, "levels": {"rp50": 31.24}}
     assert _lv(failed, "rp50") is None and _lv(gumbel, "rp50") == 31.2
     assert _station_curve({"gev": failed, "gumbel": gumbel})[0] == "gumbel"
+
+
+def test_weibull_fit_recovers_from_a_low_likelihood_crc_optimum() -> None:
+    from crc_lab.tornado.crossing import fit_weibull
+
+    # 15 EF1 widths near Laredo, whole yards in metres: crc-framework 1.2.0 returns shape 0.19
+    widths = [91.44, 64.008, 45.72, 402.336, 91.44, 182.88, 91.44, 457.2, 137.16]
+    widths += [502.92, 594.36, 45.72, 91.44, 182.88, 365.76]
+    fit = fit_weibull(widths)
+    assert 1.2 < fit.shape < 1.35 and 200 < fit.mean < 260

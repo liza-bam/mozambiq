@@ -37,6 +37,7 @@ from typing import Any
 
 import crc_framework as cf
 import numpy as np
+from scipy import stats
 
 from crc_lab.tornado.spc import Track
 from crc_lab.wind.box import FOCUS, Box
@@ -46,6 +47,8 @@ CLASSES = ("EF0", "EF1", "EF2", "EF3+")
 POOL_GROW_DEG = 2.0
 #: fewest tracks for a width or length Weibull
 MIN_TRACKS = 5
+#: log-likelihood margin by which scipy's Weibull must beat crc-framework's to replace it
+LOGLIK_TOL = 0.01
 #: [P] EFU (-9, no damage indicator found) counted as EF0: a plant is itself a damage indicator
 EFU_AS = 0
 EF_FIRST = dt.date(2007, 2, 1)
@@ -137,6 +140,8 @@ class WeibullFit:
     n: int
     zeros_dropped: int
     ks_pvalue: float | None
+    #: "crc-framework", or "scipy" where crc-framework 1.2.0 stopped at a lower likelihood
+    fitted_by: str = "crc-framework"
 
     @property
     def mean(self) -> float:
@@ -150,27 +155,53 @@ class WeibullFit:
             "n": self.n,
             "zeros_dropped": self.zeros_dropped,
             "ks_pvalue": self.ks_pvalue,
+            "fitted_by": self.fitted_by,
         }
 
 
 def fit_weibull(values: Sequence[float]) -> WeibullFit:
-    """Two-parameter Weibull (location fixed at 0) by maximum likelihood in crc-framework."""
+    """Two-parameter Weibull (location fixed at 0) by maximum likelihood in crc-framework.
+
+    Checked against scipy's maximum-likelihood fit: crc-framework 1.2.0 can report convergence at a
+    point of clearly lower likelihood (2026-12-13: shape 0.19 instead of 1.27 for 15 widths in
+    whole yards; exact values given in metres trigger it, rounded ones do not). Where scipy's
+    log-likelihood is higher by more than ``LOGLIK_TOL``, or crc-framework fails, scipy's
+    parameters are used and ``fitted_by`` says so.
+    """
     positive = np.asarray([v for v in values if v > 0], dtype=np.float64)
-    result = cf.fit_samples(
-        positive,
-        cf.SampleFit(
-            family=cf.DistributionFamily.WEIBULL_MINIMUM,
-            constraints=cf.FitConstraints(minimum_value=0.0),
-        ),
-    )
-    data = result.distribution._data  # parametric: location, scale, shape
-    attempt = result.record.attempts[result.record.selected_attempt]
+    ref_shape, _, ref_scale = stats.weibull_min.fit(positive, floc=0)
+    ref_ll = float(stats.weibull_min.logpdf(positive, ref_shape, 0, ref_scale).sum())
+    try:
+        result = cf.fit_samples(
+            positive,
+            cf.SampleFit(
+                family=cf.DistributionFamily.WEIBULL_MINIMUM,
+                constraints=cf.FitConstraints(minimum_value=0.0),
+            ),
+        )
+    except cf.FitError:
+        result = None
+    if result is not None:
+        data = result.distribution._data  # parametric: location, scale, shape
+        shape, scale = float(data["shape"]), float(data["scale"])
+        ll = float(stats.weibull_min.logpdf(positive, shape, 0, scale).sum())
+        if ll >= ref_ll - LOGLIK_TOL:
+            attempt = result.record.attempts[result.record.selected_attempt]
+            return WeibullFit(
+                scale=scale,
+                shape=shape,
+                n=len(positive),
+                zeros_dropped=len(values) - len(positive),
+                ks_pvalue=getattr(attempt.diagnostic, "ks_pvalue", None),
+            )
+    ks = stats.kstest(positive, "weibull_min", args=(ref_shape, 0, ref_scale)).pvalue
     return WeibullFit(
-        scale=float(data["scale"]),
-        shape=float(data["shape"]),
+        scale=float(ref_scale),
+        shape=float(ref_shape),
         n=len(positive),
         zeros_dropped=len(values) - len(positive),
-        ks_pvalue=getattr(attempt.diagnostic, "ks_pvalue", None),
+        ks_pvalue=float(ks),
+        fitted_by="scipy",
     )
 
 
@@ -237,25 +268,36 @@ def build_models(
             and region.contains(t.slat, t.slon)
             and klass(rating(t)) == name
         ]
-        # [P] 2026-12-13: with fewer than MIN_TRACKS in the region (statewide runs, sparse corners),
-        # the width and length Weibulls come from the same class in a larger box (grown by 2, then
-        # 4 degrees); the rate and the max-rating shares still come from the region's own tracks.
-        shaped, shapes_from = chosen, None
-        for grow in (POOL_GROW_DEG, 2 * POOL_GROW_DEG):
-            if len(shaped) >= MIN_TRACKS:
-                break
-            larger = box.grown(grow)
-            shaped = [
-                t
-                for t in tracks
-                if first <= t.date <= last
-                and larger.contains(t.slat, t.slon)
-                and klass(rating(t)) == name
-            ]
-            shapes_from = f"box grown by {grow:g} deg ({len(shaped)} tracks)"
-        enough = len(shaped) >= MIN_TRACKS
-        width = fit_weibull([t.width_m for t in shaped]) if enough else None
-        length = fit_weibull([t.length_km for t in shaped]) if enough else None
+        # [P] 2026-12-13: with fewer than MIN_TRACKS in the region, or a Weibull that does not
+        # converge (statewide runs, sparse corners), the width and length Weibulls come from the same
+        # class in a larger box (grown by 2, then 4 degrees); the rate and the max-rating shares
+        # still come from the region's own tracks.
+        width = length = None
+        shapes_from = None
+        for grow in (0.0, POOL_GROW_DEG, 2 * POOL_GROW_DEG):
+            if grow == 0.0:
+                shaped = chosen
+            else:
+                larger = box.grown(grow)
+                shaped = [
+                    t
+                    for t in tracks
+                    if first <= t.date <= last
+                    and larger.contains(t.slat, t.slon)
+                    and klass(rating(t)) == name
+                ]
+                shapes_from = f"box grown by {grow:g} deg ({len(shaped)} tracks)"
+            if len(shaped) < MIN_TRACKS:
+                continue
+            try:
+                width = fit_weibull([t.width_m for t in shaped])
+                length = fit_weibull([t.length_km for t in shaped])
+            except cf.FitError:
+                width = length = None
+                continue
+            break
+        if width is None:
+            shapes_from = None
         models[name] = ClassModel(
             name=name,
             region="box grown by 2 deg" if region is wide else "focus box",
