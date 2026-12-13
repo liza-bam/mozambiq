@@ -36,12 +36,12 @@ Every number and rule carries one tag, as in the hail impact spec v0:
 
 | ID | Requirement | Tag and source |
 | --- | --- | --- |
-| R1 | Treat MRMS `MESH` as the Witt et al. (1998) formula, an upper-quantile index of hail size, not as observed size. Confirm against MRMS release notes before R2; if MRMS changed formula, the era table (R6) records it | [L] review §A2 (Wendt & Jirak 2021 statement; no later change notice found) |
-| R2 | Fit the MESH-to-observed-size conversion only in **populated cells**: population ≥100 per km² at ~1 km, a 3 km dilation, contiguous areas ≥ a minimum size, after Kopp et al. 2024. The minimum area (200 km² in Switzerland) is a placeholder for Texas | rule [L] review §A1; area [P] |
-| R3 | Pair radar and reports only within a time window and a 4 km max-upscaled neighbourhood; cap MESH at 127 mm; confirm with lightning within 40 km and 1 h where lightning data exist | [L] review §A1 (Kopp 2024; Wendt & Jirak 2021). Lightning source: see decision R-d |
+| R1 | Treat MRMS `MESH` as the Witt et al. (1998) formula, an upper-quantile index of hail size, not as observed size: in use as of Wendt & Jirak 2021, and no change found since in the NSSL code-update pages v11.5.4–v12.3.1 (builds v12.2.1–v12.2.5 not read). If a change turns up, the era table (R6) records it | [S] in part, `docs/research/tx-hail-wind-checked.md` #1 |
+| R2 | Fit the MESH-to-observed-size conversion only in **populated cells**: population >100 inhabitants per 1 km cell, a 3 km dilation, contiguous areas ≥ a minimum size, after Kopp et al. 2024 (AMT 17, 4529–4552). The minimum area (200 km² in Switzerland) is a placeholder for Texas | rule [S] checked #3; area [P] |
+| R3 | Pair radar and reports only within a time window and a 4 km max-upscaled neighbourhood; cap MESH at 127 mm; confirm with lightning within 40 km and 1 h where lightning data exist | [S] checked #2, #3. Lightning source: see decision R-d |
 | R4 | The conversion is a **conditional distribution** (quantiles of observed size given MESH), not a mean fit. Its skill is reported as CSI, HSS and FAR by size class, with counts | [L] review §A1, §B7 |
 | R5 | In rural cells, reports never tune radar frequency; they only check that the converted size distribution is plausible | [L] review §A1 |
-| R6 | Keep three eras apart: MYRORSS 1998–2011 (single-polarisation, RUC environments); a 2012–2019 gap; MRMS from 2020 (AWS archive from 2020-10-14; Iowa State `MESH_Max_1440min` from 2019-09-28). Quantile-map each era to MRMS before pooling. Event **frequency** comes from MRMS only; MYRORSS and GridRad enlarge the swath **library** (shapes, sizes, orientations) | [L] review §A3; archive start dates [L], to verify |
+| R6 | Keep three eras apart: MYRORSS 1998–2011 (single-polarisation, RUC environments); a 2012–2019 gap; MRMS from 2020 (AWS archive from 2020-10-14, the day MRMS v12.0 began; Iowa State `MESH_Max_1440min` from 2019-09-28, checked #9). Quantile-map each era to MRMS before pooling. Event **frequency** comes from MRMS only; MYRORSS and GridRad enlarge the swath **library** (shapes, sizes, orientations) | [L] review §A3; archive start dates [L], to verify |
 | R7 | Estimate era offsets from overlaps with GridRad-Severe MESH (event days 2010–2023): with MYRORSS in 2010–2011 and with MRMS in 2020–2023, at 25 mm and 50 mm. GridRad-Severe keeps only report-selected severe days, so it is used for offsets, never for frequency | [L] review §A3 |
 | R8 | Environmental filter (plan R4, Yuri 2026-12-13): a discriminant on precipitable water and 0–6 km shear, refitted at swath scale in populated cells, applied to every swath as a weight, never a hard drop | [D 2026-12-13] as a proposal; supporting evidence [L] review §A1 (Ridder et al. 2024: MESH bias depends on environment) |
 | R9 | Stochastic event set by **transposing measured daily swaths** within a domain that is homogeneous in MRMS severe-MESH frequency. Keep the observed orientation distribution (mostly SW→NE); add within-swath random perturbation of MESH. Test sensitivity to the domain's extent | [L] review §A4. The review found no published hail transposition, so the method is ours and is validated by R10 |
@@ -56,20 +56,20 @@ v1 replaces `pv_plant_hail_v0` (`docs/requirements-hail-impact-v0.md`); v0 stays
 | ID | Requirement | Tag and source |
 | --- | --- | --- |
 | V1 | Breakage probability is a function of the **effective normal impact** (energy, with momentum as a sensitivity) for each glass class: 2.0/2.0 mm glass-glass, 3.2 mm glass-backsheet, 3.2/2.0 mm glass-glass, 4.0 mm | classes [L] review §A5; the v0 Kiwa PVEL tables stay as the lab base |
-| V2 | An **inelastic correction** on stowed modules: the elastic ½mv²cos²θ model underestimates delivered energy (up to 69% at 75°), and breakage for 7.5 cm hail rises by up to 48% | [L] review §A5 (kWh / GroundWork, SRA 2025; non-peer-reviewed) |
+| V2 | An **inelastic correction** on stowed modules: the elastic ½mv²cos²θ model underestimates delivered energy (up to 69% at 75°), and breakage for 7.5 cm hail rises by up to 48 **percentage points** (36% to 84% in their example) | [S] checked #7 (kWh / GroundWork, SRA 2025; non-peer-reviewed) |
 | V3 | **Wind-driven impact angle**: hail drifts with the gust, so the angle on a stowed module depends on the gust and on the wind direction relative to the stow face. Needs the joint hail–gust event (J1) | [L] review §A5, §A6 |
 | V4 | `p_stow` = P(alert issued) × P(lead time ≥ rotation time) × P(actuation succeeds). Each factor is [P] with a range; actuation failure gets a prior, not 1.0 | structure [L] review §A5; values [P]. Fort Bend: warning ~1.5 h ahead; rows left flat by a motor fault broke [L] |
 | V5 | Default glass class by plant vintage, as in v0; 3.2/2.0 glass-glass withstands ~1.7× the energy of 3.2 mm glass-backsheet | rule [I]; ratio [L] review §A5 |
-| V6 | Cross-checks, not fits: hail ≥60 mm gives "consistent" damage to modern modules (Perry et al. 2025); Fort Bend sites at 52° stow with 2.0/2.0 glass-glass were undamaged up to 75 mm MESH | [L] review §A5 |
+| V6 | Cross-checks, not fits: hail ≥60 mm gives "consistent" damage to modern modules (Perry et al. 2025, [L]); Fort Bend sites A and B at 52° stow with 2.0/2.0 glass-glass were undamaged up to 75 mm MESH; site C (75–100 mm) had minor damage from flying debris and a known tracker motor issue | Fort Bend [S] checked #7 |
 | V7 | Test vectors as in v0, for v1, including: v1 equals v0 when the inelastic correction is off, the wind is calm and `p_stow` is 0.8 | [I] |
 
 ## W · Convective wind
 
 | ID | Requirement | Tag and source |
 | --- | --- | --- |
-| W1 | Gust **intensity** comes from measured station gusts (ASOS through GHCNh, validated in the source project), separated into thunderstorm and non-thunderstorm peaks after Lombardo et al. 2009 (thunderstorm flags; independence ≥0.5 day thunderstorm, ≥4 days synoptic) | [L] review §A6 |
-| W2 | Common basis: 3-second gust at 10 m in open terrain (ASCE 7). ASOS 5-second gusts are converted with the Durst curve; exposure and height corrections are recorded per station | basis [D pending, decision W-a]; method [L] review §A6 |
-| W3 | Storm Events gusts: measured gusts (MG) check the spatial pattern; estimated gusts (EG, ~90% of reports) give **occurrence only**, with magnitude scaled by 1/1.25 when a magnitude is needed | [L] review §A6 (Edwards, Allen & Carbin 2018; Agdas et al. 2012) |
+| W1 | Gust **intensity** comes from measured station gusts (ASOS through GHCNh, validated in the source project), separated into thunderstorm and non-thunderstorm peaks as in the NIST extreme wind database (thunderstorm flags; independence ≥0.5 day thunderstorm, ≥4 days synoptic). Lombardo et al. 2009 give the method but call their windows examples, not recommendations | [S] in part, checked #6: the values are on the NIST database page |
+| W2 | Common basis: 3-second gust at 10 m in open terrain (ASCE 7). ASOS 5-second gusts are converted with the Durst curve (factor 1.03 in open terrain, NIST page); exposure and height corrections are recorded per station | basis [D pending, decision W-a]; method [S] checked #6 |
+| W3 | Storm Events gusts: measured gusts (MG) check the spatial pattern; estimated gusts (EG, ~90% of reports) give **occurrence only**, with magnitude scaled by 1/1.25 when a magnitude is needed | [S] checked #4 (135,240 of 150,423 estimated; 1.25 from Agdas et al. 2012) |
 | W4 | Fit GEV and Gumbel to the separated thunderstorm series and report both; the review cites shape ≈ −0.1, so Gumbel is conservative | [L] review §A6 |
 | W5 | Check the station-based curves against the NIST extreme wind database where its stations overlap | [L] review §B6 |
 
@@ -77,7 +77,7 @@ v1 replaces `pv_plant_hail_v0` (`docs/requirements-hail-impact-v0.md`); v0 stays
 
 | ID | Requirement | Tag and source |
 | --- | --- | --- |
-| T1 | Tracks from the SPC database, EF era (2007 onward) for the fit; 1995–2006 only as a sensitivity. Widths rose 40–68% by rating at the F→EF switch, so earlier years are not pooled | [L] review §A6 (Edwards, Brooks & Cohn 2021); period [D pending, decision T-a] |
+| T1 | Tracks from the SPC database, EF era (2007 onward) for the fit; 1995–2006 only as a sensitivity. Widths rose 40–68% by rating at the F→EF switch, so earlier years are not pooled | [S] checked #5 (widths also kept growing within the EF era); period [D pending, decision T-a] |
 | T2 | Path width and length are drawn from rating-conditional Weibull distributions; each path is split into EF sub-swaths across its width (inner core at the maximum rating, outer zones lower) | [L] review §A6; sub-swath widths [P]: no North-Central Texas climatology exists |
 | T3 | Per plant: yearly probability that a path crosses the array footprint, by EF | [I] |
 
@@ -88,7 +88,7 @@ v1 replaces `pv_plant_hail_v0` (`docs/requirements-hail-impact-v0.md`); v0 stays
 | J1 | Joint (MESH, gust) events: MRMS swaths matched to ASOS gusts within ±30 min and ~20 km | [L] review §A6 |
 | J2 | Stow rule as a case: hail first (VDE memo: stow to the nearest maximum tilt, avoid crossing 0° ahead of a fast front) or wind first | [L] review §A6 |
 | J3 | Damage given (hail, gust, stow angle, wind direction, critical wind speed at that tilt). Tracker critical wind speeds are design-specific and the studies conflict on flat stow, so the tracker curve is [P] with a range, by tracker type | [L] review §A6 |
-| J4 | Check: at Fort Bend, a tracker in hail stow needs to withstand 67 mph (with a safety factor) to resist 55–65 mm hail | [L] review §A6 (Previtali, VDE Americas, pv magazine 2025) |
+| J4 | Check, not a parameter: in a Fort Bend County co-probability example, a tracker in hail stow needs to withstand 67 mph (with a safety factor) to resist 55–65 mm hail | [S] checked #8 (Previtali, VDE Americas, 22 Jan 2025) |
 
 ## CA · Plant as components, and M · measures
 

@@ -50,7 +50,7 @@ Each stage ends with a report in `docs/reports/` and a stop for review. Merges a
 | S0.4 | SPC tornado database schema, the box's 2007–2025 tracks, width and length fields | a short schema note and counts | Haiku |
 | S0.5 | Lightning for R3: what open lightning data exist (GOES GLM from 2018; NLDN is not open) | one paragraph and a proposal | Haiku |
 
-About 1–2 hours of agent time; report `docs/reports/7a-hail-wind-checks.md`.
+Done 2026-12-13: report `docs/reports/7a-hail-wind-checks.md`.
 
 ### R · Radar hail (one Opus agent, worktree `wt-radar`)
 
@@ -107,10 +107,11 @@ are listed with their original letter.
   not for frequency; radar as a fourth basis beside the three report-based ones. **Proposed: yes to all.**
 - R-b: transposed swaths in place of 25 km pooling. **Proposed: yes** (with R10 validation, since no
   published method exists).
-- R-c: downloads that do not fit in 6.4 GB (GridRad-Severe MESH 30.5 GB; MYRORSS unknown): external disk,
-  a cloud machine, or skip the era offsets. **Proposed: decide after S0.2 measures the box's size.**
-- R-d: lightning confirmation: GOES GLM (from 2018, covers the MRMS era), or skip. **Proposed: GLM if
-  S0.5 finds it practical, else skip and say so.**
+- R-c: downloads. After S0 (report 7a): **Proposed: stream and cut MYRORSS (~24 GB over the network, megabytes
+  on disk) and MRMS; GridRad-Severe overlap years one tar at a time (≤4.15 GB each); no 2012–2017 fill, since
+  the hourly GridRad MESH is not hosted.**
+- R-d: lightning confirmation. After S0: GOES GLM is ~1.6 GB a day full-disk and NLDN is not open.
+  **Proposed: skip, and say so in the data card.**
 - R-e: daytime-only pairs (Kopp) although ~40% of significant hail in MESH falls at night (Wendt & Jirak).
   **Proposed: daytime only for calibration pairs; all hours for the hazard.**
 - R-f (your R4, R5): environmental filter as a weight; GridRad for 2012–2017 if hosted. **Proposed: yes,
@@ -120,7 +121,8 @@ are listed with their original letter.
 **Wind and tornado**
 - W-a: 3-second gust at 10 m, open terrain. **Proposed: yes** (the review supports it).
 - T-a (old W2): tornado years. **Proposed: 2007 onward (EF era) for the fit, 1995–2006 as a sensitivity**
-  (the review shows widths are not comparable across 2007).
+  (widths are not comparable across 2007). The box has 719 EF-era tracks but only 30 at EF3–EF4: pool a wider
+  North Texas region for those ratings [P].
 - J-a (old W3): build the stow conflict now. **Proposed: yes, after R and W**, with the VDE hail-first rule
   and the 67 mph check; tracker curves stay [P].
 
