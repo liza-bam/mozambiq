@@ -1,6 +1,6 @@
 # Deep Research reports, as received
 
-Reports Yuri ran in Claude Deep Research on 2026-11-29, kept unedited so the checked notes can cite them.
+Reports Yuri ran in Claude Deep Research (2026-11-29, 2026-12-13), kept unedited so the checked notes can cite them.
 They are leads, not sources: a statement counts only once it has been opened at its cited source and
 entered in the checked note beside it.
 
@@ -10,6 +10,7 @@ entered in the checked note beside it.
 | `parametric-flood-survey-2026-11-29.md` | Parametric flood insurance: software, triggers, basis risk, covers, regulation | `../parametric-insurance-prior-art.md` (merged 2026-11-29; §8 lists 55 statements checked at the source: 39 held, 15 held in part, 1 not held; 23 more could not be checked; combined count with the third report in the note's header) |
 | `parametric-flood-academic-followup-2026-11-29.md` | The same, with emphasis on academic papers 2020 to 2026 and the urban pluvial gap | `../parametric-insurance-prior-art.md` (merged 2026-11-29; §8 lists 55 statements checked at the source: 39 held, 15 held in part, 1 not held; 23 more could not be checked; combined count with the third report in the note's header) |
 | `parametric-flood-verified-reference-2026-11-29.md` | Parametric flood insurance frameworks 2020 to 2026, a verified reference built with 12 downloaded papers as input | `../parametric-insurance-prior-art.md` (merged 2026-11-29 against the 12 downloaded papers; §8b lists 64 statements checked: 56 held, 7 held in part, 1 not held; combined count in the note's header: 117 checked, 95 held, 20 in part, 2 not held) |
+| `tx-hail-wind-methods-review-2026-12-13.md` | Hail and convective-wind risk for Texas utility-scale PV: methods and data 2020–2026, mapped to the plan's research questions 1–14 (15–18 only in part) | not yet: the statements that set a parameter are checked in Stage 0 of `../../implementation-plan-hail-wind-v2.md` |
 
 Papers downloaded for reading are not kept in the repository (copyright); they go in `local/papers/`,
 which is git-ignored.

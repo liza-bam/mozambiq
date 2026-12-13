@@ -4,6 +4,10 @@ Date: 2026-12-12, updated the same evening with an environmental swath filter (R
 published as a private page (link in the session) · nothing is built yet beyond
 Stage P (the port to crc-sdk 1.2.0, report `docs/reports/u6-hail-explorer-1.2.0.md`).
 
+> 2026-12-13: after the Deep Research review, the stages are restated as requirements
+> (`docs/requirements-hail-wind-v2.md`) and an implementation plan (`docs/implementation-plan-hail-wind-v2.md`).
+> This page keeps the reasoning; where the two differ, the v2 documents hold.
+
 ## Conclusion
 
 After the port, four stages follow. Each runs first in one hail-belt **focus box at 32–34.5°N, 96–101°W**, then
