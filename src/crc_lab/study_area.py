@@ -1,10 +1,12 @@
 """``python -m crc_lab.study_area``: the study-area outlines on the hail page (Hail evidence tab).
 
-Two boxes, both from the v2 plan: the focus box (decision R-c, 2026-12-13), where the radar hail,
-thunderstorm wind and tornado work runs at plant level, and D1, the focus box grown by 1 degree on
-every side, the domain within which radar hail swaths are transposed (requirement R9, decided
-2026-12-13). Plants and their value inside each box are counted from the Risk tab's plants file
-(``site/data/assets/plants.json``), so they follow the build that made it. Writes
+Three boxes. The study area is northern Texas, with the Panhandle, Odessa and Waco (decision R-c
+revised 2026-12-13): the radar hail, thunderstorm wind and tornado results are reported for its
+plants. D1 is the study area grown by 1 degree on every side, the domain within which radar hail
+swaths are transposed (requirement R9). The pilot box is the former focus box, where the first
+results were built (decision R-c, 2026-12-13, before the revision). Plants and their value
+inside each box are counted from the Risk tab's plants file (``site/data/assets/plants.json``),
+so they follow the build that made it. Writes
 ``site/data/assets/study_area.geojson``.
 """
 
@@ -14,7 +16,7 @@ import json
 from pathlib import Path
 
 from crc_lab.radar import daytime
-from crc_lab.wind.box import FOCUS, Box
+from crc_lab.wind.box import FOCUS, NORTH_TX, Box
 from lab_common.io import write_json_atomic
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,24 +24,33 @@ SITE = ROOT / "site"
 OUT = SITE / "data" / "assets" / "study_area.geojson"
 PLANTS = SITE / "data" / "assets" / "plants.json"
 
-D1 = FOCUS.grown(1.0)
+STUDY = NORTH_TX
+D1 = STUDY.grown(1.0)
 
 AREAS = (
     (
-        "Focus box",
-        FOCUS,
+        "Study area: northern Texas",
+        STUDY,
         [194, 65, 12],
-        "Plant-level work of the v2 plan: radar hail event set and loss, thunderstorm wind by "
-        "climate region, tornado path crossings",
-        "decision R-c, 2026-12-13",
+        "Plant-level results of the v2 plan: radar hail event set and loss, thunderstorm wind by "
+        "climate region, tornado path crossings. Takes in the Panhandle, Odessa and Waco",
+        "decision R-c revised 2026-12-13 (was the pilot box)",
     ),
     (
-        "D1 (focus box + 1°)",
+        "D1 (study area + 1°)",
         D1,
         [20, 33, 61],
         "Domain within which measured radar hail swaths are moved to build the 10,000 simulated "
         "years; also the radar calibration area",
         "requirement R9, domains decided 2026-12-13",
+    ),
+    (
+        "Pilot box",
+        FOCUS,
+        [120, 120, 120],
+        "Where the first radar hail, wind and tornado results were built and checked; they are "
+        "rebuilt for the study area",
+        "decision R-c, 2026-12-13 (the focus box until the revision)",
     ),
 )
 

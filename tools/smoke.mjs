@@ -197,7 +197,7 @@ const perSource = {
     await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
   },
   study_area: async () => {
-    const lg = await legendText(); check("study_area: legend names the focus box and D1 with their extents and plant counts", /Focus box: 32–34.5° N/.test(lg) && /D1 \(focus box \+ 1°\)/.test(lg) && (await J("S.files.get('geo:study_area').features.length")) === 2, lg);
+    const lg = await legendText(); check("study_area: legend names the study area, D1 and the pilot box with their extents and plant counts", /Study area: northern Texas: 31–36.5° N/.test(lg) && /D1 \(study area \+ 1°\)/.test(lg) && /Pilot box/.test(lg) && (await J("S.files.get('geo:study_area').features.length")) === 3, lg);
   },
   gust_regions: async () => {
     const lg = await legendText(); check("gust_regions: one compact legend lists the regions, and says which marker is a station and which a plant", /R1 /.test(lg) && /station \(circle/.test(lg) && /plant \(diamond\)/.test(lg) && (await ev("document.querySelectorAll('#src-legend h3').length")) === 1 && (await ev("document.querySelectorAll('#src-legend .row .diamond').length")) >= 4, lg);

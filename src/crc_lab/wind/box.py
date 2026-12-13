@@ -42,18 +42,21 @@ class Box:
 
 
 FOCUS = Box()
+#: Northern Texas, the study area from 2026-12-13 (Panhandle, Odessa, Waco; decision R-c revised):
+#: 31-36.5 N, 103.1-93.5 W. FOCUS stays as the pilot box the first results were built in.
+NORTH_TX = Box(31.0, 36.5, -103.1, -93.5)
 #: Texas bounding box (the statewide run): 25.8-36.5 N, 106.65-93.5 W
 TEXAS = Box(25.8, 36.5, -106.65, -93.5)
-EXTENTS = {"focus": FOCUS, "texas": TEXAS}
+EXTENTS = {"focus": FOCUS, "north": NORTH_TX, "texas": TEXAS}
 
 
 def parse_extent(text: str) -> Box:
-    """``focus``, ``texas`` or ``south,north,west,east`` in degrees."""
+    """``focus``, ``north``, ``texas`` or ``south,north,west,east`` in degrees."""
     if text in EXTENTS:
         return EXTENTS[text]
     parts = [float(x) for x in text.split(",")]
     if len(parts) != 4 or parts[0] >= parts[1] or parts[2] >= parts[3]:
-        raise ValueError(f"extent {text!r}: give focus, texas or south,north,west,east")
+        raise ValueError(f"extent {text!r}: give focus, north, texas or south,north,west,east")
     return Box(*parts)
 
 

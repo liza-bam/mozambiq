@@ -104,6 +104,7 @@ measure. Estimate: 4–6 hours of agent time.
 | ID | Answer |
 | --- | --- |
 | R-a, R-b, R-c, R-e, R-f, W-a, T-a, J-a, V-a | Agreed as proposed. R-c: every new stage starts in the focus box (32–34.5°N, 96–101°W), statewide after |
+| R-c revised (2026-12-13, Yuri) | The study area for severe convective storms is northern Texas, with the Panhandle, Odessa and Waco: 31–36.5°N, 93.5–103.1°W (146 plants, $30.3 B of 250 plants, $45.2 B). Data are pulled statewide (radar `--box texas`, wind and tornado `--extent texas`), results are reported for the study area (`--extent north`). The former focus box stays as the pilot box. D1 becomes the study area + 1° (30–37.5°N, 92.5–104.1°W) |
 | R-g | Agreed: MRMS as a CRC candidate later, after Stage R |
 | R-d | Changed: look for **processed lightning data**, academic sources allowed (the study is not a commercial product). Stage R starts without lightning and adds it if a usable source is found |
 | CA, M | Wait for research run 4 and the follow-up on questions 6 and 8 (both agreed) |
