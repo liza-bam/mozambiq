@@ -103,7 +103,7 @@ def test_crossing_rates_empirical_by_hand() -> None:
     tracks = [_track(2, 10.0, 300.0), _track(0, 2.0, 50.0)]
     models = cx.build_models(tracks, dt.date(2010, 1, 1), dt.date(2010, 12, 31), pool_ef3=False)
     r = 1.0
-    rates = cx.crossing_rates(models, r, method="empirical")
+    rates = cx.crossing_rates(models, r, method="empirical", along="max", width="equal")
     area = models["EF2"].area_km2
     years = models["EF2"].years
     ef2 = [cx.hit_area_km2(r, 10.0, 0.3 * cx.zone_fraction(2, k)) for k in range(5)]
@@ -114,6 +114,43 @@ def test_crossing_rates_empirical_by_hand() -> None:
     assert probs[0] > probs[1] > probs[2] > 0 and probs[3] == 0
     full = cx.crossing_rates(models, r, method="empirical", full_width=True)
     assert full[2] > rates[2] and full[0] == pytest.approx(rates[0])
+
+
+def test_along_path_shares_are_table_3_19() -> None:
+    for m, row in enumerate(cx.ALONG_PATH):
+        assert len(row) == m + 1 and sum(row) == pytest.approx(1.0, abs=1e-3)
+    assert cx.along_shares(2, "max") == (0.0, 0.0, 1.0)
+    # an EF2 track: 49.1% of the length at EF2, 80.1% at EF1 or more, all of it at EF0 or more
+    assert cx.band(2, 2, width="full")[0] == pytest.approx(0.491)
+    assert cx.band(2, 1, width="full")[0] == pytest.approx(0.801)
+    assert cx.band(2, 0) == pytest.approx((1.0, 1.0))
+    assert cx.band(2, 3) == (0.0, 0.0)
+
+
+def test_width_shares_table_3_22() -> None:
+    # the zone at the segment's own rating is Table 3-22; full width at EF0; linear between [P]
+    assert cx.width_share(5, 5, 5) == pytest.approx(0.128)
+    assert cx.width_share(2, 2, 2) == pytest.approx(0.322)
+    assert cx.width_share(2, 2, 1) == pytest.approx(1 - 0.5 * (1 - 0.322))
+    assert cx.width_share(3, 1, 1) == pytest.approx(0.551)
+    assert cx.width_share(3, 1, 0) == 1.0 and cx.width_share(3, 1, 2) == 0.0
+    assert cx.width_share(2, 2, 1, "equal") == pytest.approx(2 / 3)
+    # the EF2 band of an EF2 track: 49.1% of the length, 32.2% of that width
+    length, area = cx.band(2, 2)
+    assert (length, area) == pytest.approx((0.491, 0.491 * 0.322))
+
+
+def test_along_path_lowers_the_strong_crossings_only() -> None:
+    tracks = [_track(2, 10.0, 300.0), _track(0, 2.0, 50.0)]
+    models = cx.build_models(tracks, dt.date(2010, 1, 1), dt.date(2010, 12, 31), pool_ef3=False)
+    path = cx.crossing_rates(models, 1.0, method="empirical")
+    whole = cx.crossing_rates(models, 1.0, method="empirical", along="max", width="equal")
+    assert path[0] == pytest.approx(whole[0])
+    assert path[1] < whole[1] and path[2] < whole[2]
+    by_hand = cx.hit_area_km2(1.0, 4.91, 0.3 * 0.322) / (
+        models["EF2"].area_km2 * models["EF2"].years
+    )
+    assert path[2] == pytest.approx(by_hand)
 
 
 def test_ef3_pooling_uses_the_wider_region() -> None:

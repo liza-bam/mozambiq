@@ -269,3 +269,58 @@ def test_nist_reader(tmp_path: Path) -> None:
     assert station.annual_maxima("T") == {2005: pytest.approx(61 * nist.MPH_MS)}
     assert station.rows[0]["time"] == dt.datetime(2005, 6, 1, 12, 0)
     assert station.annual_maxima("NT") == {}
+
+
+def test_parse_extent_and_centred_box() -> None:
+    from crc_lab.wind.box import FOCUS, TEXAS, parse_extent
+
+    assert parse_extent("focus") == FOCUS and parse_extent("texas") == TEXAS
+    assert parse_extent("30,31,-100,-99").north == 31.0
+    with pytest.raises(ValueError):
+        parse_extent("31,30,-100,-99")
+    c = FOCUS.centred(30.0, -98.0)
+    assert c.north - c.south == pytest.approx(2.5) and c.east - c.west == pytest.approx(5.0)
+    assert c.contains(30.0, -98.0) and TEXAS.contains(31.0, -99.0)
+
+
+def test_site_layer_payloads() -> None:
+    from crc_lab.wind import site_layer
+
+    layer = {
+        "built_at": "x",
+        "years": [2006, 2025],
+        "resolution": 5,
+        "cells": [
+            {"cell": "b", "MG": 2, "EG": 0, "MG_max": 30.0, "MG_per_year": 0.1, "EG_per_year": 0.0},
+            {"cell": "a", "MG": 0, "EG": 4, "MG_max": None, "MG_per_year": 0.0, "EG_per_year": 0.2},
+        ],
+    }
+    cells = site_layer.cells_payload(layer)
+    assert cells["cells"] == ["a", "b"]
+    assert cells["sources"]["EG"]["values"] == [0.2, 0.0]
+    assert cells["extra"]["values"] == [None, 30.0]
+    assert "unobserved" in cells["notes"] and "occurrence only" in cells["notes"]
+    fit = {"n": 20, "xi": -0.1, "levels": {f"rp{t}": float(t) for t in (2, 5, 10, 20, 50, 100)}}
+    summary = {
+        "qualifying": ["S1"],
+        "regional_pooled_T": {"gev": fit, "gumbel": fit},
+        "stations": [
+            {
+                "id": "S1",
+                "name": "ONE AP",
+                "latitude": 33.0,
+                "longitude": -98.0,
+                "fits_T": {"gev": fit, "gumbel": fit},
+            },
+            {"id": "S2", "name": "TWO AP", "latitude": 33.0, "longitude": -98.0},
+        ],
+    }
+    geo = site_layer.stations_payload(summary)
+    assert len(geo["features"]) == 1
+    props = geo["features"][0]["properties"]
+    assert (
+        props["label"] == "One Ap"
+        and props["gev_rp50"] == 50.0
+        and props["regional_gev_rp50"] == 50.0
+    )
+    assert props["curve"]["return_periods"][-1] == 50

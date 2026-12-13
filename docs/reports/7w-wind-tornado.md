@@ -163,6 +163,9 @@ values because its EF0 tracks are shorter and narrower (widths rose at the F→E
 sub-swath rule matters most at EF3 (+35% if the full width carried the maximum rating). Per plant:
 `data/tornado/plant_crossing.parquet`.
 
+*Since 2026-12-13 the default spreads each path's strength along its length (§11, NIST TN 2242); the
+table above is the first model, kept as the sensitivity `whole_length_*`.*
+
 ## 6. W.4 Wind damage spec v0
 
 `docs/requirements-wind-impact-v0.md`, `impacts/wind_curves.py`, `wind_v0.json`, 16 tests on the vectors.
@@ -309,3 +312,107 @@ three stations' damage ratios [P]); it rests on placeholders and only shows how 
 | Whitesboro Solar | Mckinney Muni Ap (55) | 39.0 / 35.8 / 34.4 | 40.9 / 37.7 / 36.6 | 42.1 / 36.6 / 33.8 | 45.1 / 38.8 / 35.6 | -3.2, -4.6 | -5.5, -8.3 | 0.53 / 0.29 / 0.15 | 0.80 / 0.35 / 0.13 | >50 km |
 | Whitesboro Solar II | Mckinney Muni Ap (56) | 39.0 / 35.8 / 34.4 | 40.9 / 37.7 / 36.6 | 42.1 / 36.6 / 33.8 | 45.1 / 38.8 / 35.6 | -3.2, -4.6 | -5.5, -8.3 | 0.53 / 0.29 / 0.15 | 0.80 / 0.35 / 0.13 | >50 km |
 | Whitewright Solar | Mckinney Muni Ap (41) | 39.0 / 36.4 / 34.4 | 40.9 / 39.1 / 36.6 | 42.1 / 35.3 / 33.8 | 45.1 / 37.4 / 35.6 | -2.6, -4.6 | -6.8, -8.3 | 0.53 / 0.31 / 0.15 | 0.80 / 0.24 / 0.13 | — |
+
+## 11. Tornado strength along the path (NIST TN 2242)
+
+The first model (§5) rated the whole length of a path at its maximum rating. NIST TN 2242 measured how
+the rating varies along a path: within an EF-m path, a share p(m, j) of the length is at local rating
+j ≤ m ([S] TN 2242 Table 3-19 p.127; means over 181 tornadoes, mostly pre-1981 damage maps, the local
+rating being the maximum across the width; the report calls them slightly conservative; not regional,
+so applied unchanged). An EF2 path, for example, is EF2 over 49.1% of its length, EF1 over 31.0% and
+EF0 over 19.9%; an EF3 path is EF3 over a third of it.
+
+Across the width, in a segment of local rating j the whole width is at least EF0 and the width at j
+itself is the mean maximum-damage width fraction of [S] TN 2242 Table 3-22 p.135 (for example 0.322
+in an EF2 path's EF2 segments, 0.282 in an EF3 path's EF3 segments); between them the width falls
+linearly with k [P] (the table gives no widths for the lower zones). The parts of a path at EF k or
+more are treated as one band of the same length and area [P]: TN 2242 gives no order along the path,
+and the peak is usually near the middle. Not used: the mean-to-maximum path width ratios of TN 2242
+§3.5.3 (0.97 to 0.66 for EF0 to EF5). Rule in `docs/algorithms.md` §40; code `crossing.band`.
+
+**Default and sensitivities, yearly probability that a path crosses the footprint, 50 plants:**
+
+| At least | TN 2242 (default) median | range | Whole length at max rating (first model) | TN 2242 along, equal zones across | Full width and length | Empirical tracks | Box-only EF3+ | 1995–2006 tracks | Default ÷ whole length, median (range) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EF0 | 3.1e-03 | 5.7e-04 – 1.0e-02 | 3.1e-03 | 3.1e-03 | 3.1e-03 | 3.2e-03 | 3.3e-03 | 2.4e-03 | 1.00 (1.00–1.00) |
+| EF1 | 1.4e-03 | 2.8e-04 – 4.4e-03 | 1.8e-03 | 1.4e-03 | 2.0e-03 | 1.5e-03 | 1.6e-03 | 1.1e-03 | 0.78 (0.76–0.81) |
+| EF2 | 5.4e-04 | 1.1e-04 – 1.6e-03 | 8.9e-04 | 5.4e-04 | 1.0e-03 | 5.8e-04 | 6.5e-04 | 4.1e-04 | 0.61 (0.58–0.66) |
+| EF3 | 1.7e-04 | 3.4e-05 – 5.1e-04 | 4.4e-04 | 1.7e-04 | 6.0e-04 | 2.0e-04 | 2.4e-04 | 1.5e-04 | 0.39 (0.38–0.44) |
+| EF4 | 2.1e-05 | 3.4e-06 – 6.6e-05 | 7.2e-05 | 2.1e-05 | 1.0e-04 | 3.7e-05 | 3.2e-05 | 1.9e-05 | 0.29 (0.27–0.34) |
+
+What it does:
+
+- P(≥EF0) is unchanged: every path is at least EF0 over its whole length and width.
+- P(≥EF k) falls with k: to about 0.78 of the first model at EF1, 0.61 at EF2, 0.39 at EF3 and 0.29
+  at EF4. Most of the drop comes from the length: an EF3+ path is at EF3 or more over only 33% (EF3
+  paths), 45% (EF4) or 57% (EF5) of its length, and the footprint term 2 r L dominates the hit area for
+  plants of a few km².
+- The width rule hardly matters here: Table 3-22 and equal zones give the same medians to two digits
+  (5.4e-4 at EF2, 1.7e-4 at EF3), because the plants are wider than most rated zones.
+- The spread between plants is still footprint size (rate density uniform over the box [P]).
+- Indicative tornado damage, upper bound (share of the footprint 1, W.4): median 0.047% a year (range
+  0.009–0.14%), down from 0.073% (0.014–0.20%) with the whole length at the maximum rating
+  (`data/wind/indicative_loss.json`). §6 quotes the first model.
+
+**Per plant (default), largest P(≥EF3) first:**
+
+| Plant | Footprint km² | P(≥EF1) | P(≥EF2) | P(≥EF3) | P(≥EF4) | P(≥EF3), whole length |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hecate Energy Longhorn Solar LLC | 14.98 | 4.4e-03 | 1.6e-03 | 5.1e-04 | 6.6e-05 | 1.2e-03 |
+| Sequoia 1 | 9.25 | 3.2e-03 | 1.2e-03 | 3.8e-04 | 4.9e-05 | 9.1e-04 |
+| Millers Branch Solar | 8.76 | 3.1e-03 | 1.2e-03 | 3.7e-04 | 4.7e-05 | 8.8e-04 |
+| Fagus Solar Park | 7.64 | 2.9e-03 | 1.1e-03 | 3.4e-04 | 4.3e-05 | 8.2e-04 |
+| Lumina II Solar Project | 7.53 | 2.9e-03 | 1.1e-03 | 3.4e-04 | 4.3e-05 | 8.2e-04 |
+| Lumina Solar Project | 7.05 | 2.7e-03 | 1.0e-03 | 3.3e-04 | 4.1e-05 | 7.9e-04 |
+| ANSON Solar Center, LLC | 6.35 | 2.6e-03 | 9.6e-04 | 3.1e-04 | 3.9e-05 | 7.5e-04 |
+| Texas Solar Nova 1 | 6.13 | 2.5e-03 | 9.5e-04 | 3.0e-04 | 3.8e-05 | 7.4e-04 |
+| OCI Alamo 7 LLC | 6.12 | 2.5e-03 | 9.4e-04 | 3.0e-04 | 3.8e-05 | 7.4e-04 |
+| Roaring Springs, LLC | 5.76 | 2.4e-03 | 9.1e-04 | 2.9e-04 | 3.7e-05 | 7.1e-04 |
+| Noble Solar | 5.63 | 2.4e-03 | 9.0e-04 | 2.9e-04 | 3.6e-05 | 7.1e-04 |
+| Holstein 1 Solar Farm | 4.95 | 2.2e-03 | 8.4e-04 | 2.7e-04 | 3.4e-05 | 6.6e-04 |
+| Misae Solar | 4.93 | 2.2e-03 | 8.4e-04 | 2.7e-04 | 3.3e-05 | 6.6e-04 |
+| Kaufman Solar | 4.61 | 2.2e-03 | 8.1e-04 | 2.6e-04 | 3.2e-05 | 6.4e-04 |
+| Fence Post Solar Hybrid Project, LLC | 4.49 | 2.1e-03 | 8.0e-04 | 2.6e-04 | 3.2e-05 | 6.3e-04 |
+| Porter Solar, LLC (TX) | 3.96 | 2.0e-03 | 7.5e-04 | 2.4e-04 | 3.0e-05 | 5.9e-04 |
+| Gaia Hybrid | 3.52 | 1.9e-03 | 7.0e-04 | 2.3e-04 | 2.8e-05 | 5.6e-04 |
+| Compadre Solar | 3.46 | 1.8e-03 | 6.9e-04 | 2.2e-04 | 2.7e-05 | 5.6e-04 |
+| Lily Solar Hybrid | 3.15 | 1.7e-03 | 6.6e-04 | 2.1e-04 | 2.6e-05 | 5.3e-04 |
+| Briar Creek Solar 1 | 3.12 | 1.7e-03 | 6.6e-04 | 2.1e-04 | 2.6e-05 | 5.3e-04 |
+| BPL Files Solar | 2.87 | 1.7e-03 | 6.3e-04 | 2.0e-04 | 2.5e-05 | 5.1e-04 |
+| Elm Branch Solar 1 | 2.84 | 1.7e-03 | 6.3e-04 | 2.0e-04 | 2.5e-05 | 5.1e-04 |
+| Coniglio Solar | 2.56 | 1.6e-03 | 6.0e-04 | 1.9e-04 | 2.3e-05 | 4.8e-04 |
+| Three W Solar | 2.56 | 1.6e-03 | 6.0e-04 | 1.9e-04 | 2.3e-05 | 4.8e-04 |
+| Midpoint Solar, LLC | 2.25 | 1.5e-03 | 5.6e-04 | 1.8e-04 | 2.2e-05 | 4.6e-04 |
+| Azure Sky Solar | 2.01 | 1.4e-03 | 5.3e-04 | 1.7e-04 | 2.0e-05 | 4.3e-04 |
+| G.S.E. One LLC | 1.87 | 1.3e-03 | 5.1e-04 | 1.6e-04 | 2.0e-05 | 4.2e-04 |
+| Ellis Solar LLC | 1.59 | 1.2e-03 | 4.7e-04 | 1.5e-04 | 1.8e-05 | 3.9e-04 |
+| BT Cooke Solar, LLC | 1.22 | 1.1e-03 | 4.2e-04 | 1.3e-04 | 1.6e-05 | 3.5e-04 |
+| BT Signal Ranch | 0.90 | 9.4e-04 | 3.7e-04 | 1.2e-04 | 1.4e-05 | 3.0e-04 |
+| Whitewright Solar | 0.30 | 6.0e-04 | 2.4e-04 | 7.5e-05 | 8.4e-06 | 2.0e-04 |
+| Leon Solar | 0.30 | 6.0e-04 | 2.4e-04 | 7.5e-05 | 8.4e-06 | 2.0e-04 |
+| TPE Erath Solar, LLC | 0.29 | 5.9e-04 | 2.3e-04 | 7.4e-05 | 8.2e-06 | 1.9e-04 |
+| Sterling Solar (TX) | 0.28 | 5.9e-04 | 2.3e-04 | 7.3e-05 | 8.2e-06 | 1.9e-04 |
+| TPE Whitney Solar, LLC | 0.25 | 5.6e-04 | 2.2e-04 | 7.0e-05 | 7.8e-06 | 1.8e-04 |
+| Malakoff Solar Project | 0.23 | 5.5e-04 | 2.1e-04 | 6.8e-05 | 7.5e-06 | 1.8e-04 |
+| Highway 56 Solar | 0.16 | 4.8e-04 | 1.9e-04 | 6.0e-05 | 6.5e-06 | 1.6e-04 |
+| Whitesboro Solar | 0.15 | 4.8e-04 | 1.9e-04 | 5.9e-05 | 6.4e-06 | 1.6e-04 |
+| Whitesboro Solar II | 0.15 | 4.7e-04 | 1.9e-04 | 5.9e-05 | 6.4e-06 | 1.6e-04 |
+| West Moore Solar II | 0.14 | 4.7e-04 | 1.8e-04 | 5.8e-05 | 6.3e-06 | 1.5e-04 |
+| Walnut Springs Solar | 0.14 | 4.7e-04 | 1.8e-04 | 5.8e-05 | 6.3e-06 | 1.5e-04 |
+| North Gainesville Solar | 0.10 | 4.2e-04 | 1.7e-04 | 5.2e-05 | 5.6e-06 | 1.4e-04 |
+| Toyota HQ Plan | 0.05 | 3.5e-04 | 1.4e-04 | 4.4e-05 | 4.6e-06 | 1.1e-04 |
+| BKV-BPP Ponder Solar | 0.05 | 3.4e-04 | 1.4e-04 | 4.2e-05 | 4.4e-06 | 1.1e-04 |
+| TX Sunnyvale 367 Long Creek Road Solar | 0.05 | 3.4e-04 | 1.4e-04 | 4.2e-05 | 4.4e-06 | 1.1e-04 |
+| TX Fort Worth 5200 Gold Spike Drive | 0.04 | 3.3e-04 | 1.3e-04 | 4.1e-05 | 4.2e-06 | 1.1e-04 |
+| CoServ Community Solar Station | 0.03 | 3.2e-04 | 1.3e-04 | 4.0e-05 | 4.1e-06 | 1.0e-04 |
+| Lone Wolfe Phase One | 0.03 | 3.0e-04 | 1.2e-04 | 3.7e-05 | 3.8e-06 | 9.7e-05 |
+| Verizon Hidden Ridge Solar Project | 0.02 | 2.9e-04 | 1.2e-04 | 3.6e-05 | 3.6e-06 | 9.4e-05 |
+| IKEA Grand Prairie Rooftop PV System | 0.02 | 2.8e-04 | 1.1e-04 | 3.4e-05 | 3.4e-06 | 8.9e-05 |
+
+
+**Statewide run (tonight, not started).** Both builds take an extent: `python -m crc_lab.tornado.build
+--extent texas --centred` gives each plant a focus-sized box centred on it (centre rounded to 0.25°,
+EF3+ from that box grown by 2°, as decided); `python -m crc_lab.wind.build --extent texas --fetch`
+takes the stations within 50 km of Texas and the reports inside it. For wind the regional curve then
+pools every Texas station, which mixes climates (coast, Panhandle, west): a per-region pooling is a
+choice for Yuri before the statewide numbers are read. `--extent` also takes `south,north,west,east`.

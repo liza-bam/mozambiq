@@ -7,14 +7,22 @@ Model (docs/algorithms.md, "Tornado crossing probability"):
   ``c`` (EF0 with EFU, EF1, EF2 from the focus box; EF3+ from a wider region [P]).
 - A track is a rectangle of length ``L`` and width ``W`` (SPC's maximum damage width) in any
   direction; a plant's footprint is a disc of the plant's area, radius ``r`` [P].
-- A track of maximum rating ``m`` is split across its width into ``m + 1`` equal zones: the
-  central ``(m - k + 1) / (m + 1)`` of the width is rated at least EF``k`` [P] (inner core at the
-  maximum rating, outer zones lower; no North-Central Texas climatology exists, T2).
+- Along the path (default since 2026-12-13): a track of maximum rating ``m`` has a share
+  ``p(m, j)`` of its length at local rating ``j <= m`` (NIST TN 2242 Table 3-19, PLIV means over
+  181 tornadoes) [S]. Sensitivity ``along="max"``: the whole length at ``m`` (the first model).
+- Across the width: in a segment of local rating ``j`` the whole path width is rated at least EF0;
+  the width at ``j`` itself is ``MDW/PW(m, j)`` of the path width (TN 2242 Table 3-22) [S], and the
+  width at ``0 < k < j`` is interpolated linearly in ``k`` between 1 and that value [P]. Sensitivity
+  ``width="equal"``: ``j + 1`` equal zones, the central ``(j - k + 1) / (j + 1)`` at least EF``k``
+  [P]; ``width="full"``: the whole width at the local rating.
+- The parts of a path at EF``k`` or more are treated as one band [P] (TN 2242 gives no order along
+  the path; the peak is usually near the middle): length ``L_k = L sum_{j>=k} p(m, j)`` and the
+  same area as the parts, ``A_k = L W sum_{j>=k} p(m, j) w(m, j, k)``.
 - The set of start points from which a band of width ``w`` and length ``L`` touches the disc has
   area ``pi r^2 + L w + 2 r (L + w)`` (the Minkowski sum of a disc and a rectangle, any
   orientation), so the yearly rate of a crossing at EF``k`` or more is
-  ``sum_c rate_c E[pi r^2 + L w_k + 2 r (L + w_k)]`` with ``w_k = f(m, k) W``, and the yearly
-  probability is ``1 - exp(-rate)`` (Poisson).
+  ``sum_c rate_c E[pi r^2 + A_k + 2 r (L_k + A_k / L_k)]`` and the yearly probability is
+  ``1 - exp(-rate)`` (Poisson).
 - ``E[L W]`` is taken as ``E[L] E[W]`` from the Weibull fits (independence [P]); the empirical
   version averages over the tracks themselves and keeps their correlation (reported beside it).
 """
@@ -53,10 +61,67 @@ def klass(m: int) -> str:
 
 
 def zone_fraction(m: int, k: int) -> float:
-    """[P] Share of the width rated at least EF``k`` in a track of maximum rating ``m``."""
+    """[P] Equal zones: share of the width rated at least EF``k`` where the local rating is ``m``."""
     if k > m:
         return 0.0
     return (m - k + 1) / (m + 1)
+
+
+#: [S] TN 2242 Table 3-19 p.127 (PLIV): mean share of path length at local rating j (columns 0..m)
+#: for a tornado of maximum rating m (rows 0..5); means over 181 tornadoes, mostly pre-1981 damage
+#: maps, local rating = maximum across the width; the report calls them slightly conservative.
+ALONG_PATH = (
+    (1.000,),
+    (0.380, 0.620),
+    (0.199, 0.310, 0.491),
+    (0.092, 0.260, 0.315, 0.333),
+    (0.134, 0.166, 0.252, 0.213, 0.235),
+    (0.056, 0.124, 0.248, 0.194, 0.188, 0.190),
+)
+#: [S] TN 2242 Table 3-22 p.135: mean maximum-damage width over local path width, for a tornado of
+#: rating m (rows 1..5) and a segment of local rating j (columns 1..m); 243 tornadoes, 671 transects.
+MAX_DAMAGE_WIDTH = {
+    1: (0.513,),
+    2: (0.571, 0.322),
+    3: (0.551, 0.382, 0.282),
+    4: (0.611, 0.451, 0.386, 0.231),
+    5: (0.686, 0.490, 0.322, 0.197, 0.128),
+}
+ALONG = ("tn2242", "max")
+WIDTH = ("tn2242", "equal", "full")
+
+
+def along_shares(m: int, along: str = "tn2242") -> tuple[float, ...]:
+    """Share of the length at each local rating 0..m."""
+    if along == "max":
+        return tuple(1.0 if j == m else 0.0 for j in range(m + 1))
+    if along != "tn2242":
+        raise ValueError(f"along: {along!r}")
+    return ALONG_PATH[min(m, 5)]
+
+
+def width_share(m: int, j: int, k: int, width: str = "tn2242") -> float:
+    """Share of the path width rated at least EF``k`` in a segment of local rating ``j`` (track max ``m``)."""
+    if k > j:
+        return 0.0
+    if k == 0 or width == "full":
+        return 1.0
+    if width == "equal":
+        return zone_fraction(j, k)
+    if width != "tn2242":
+        raise ValueError(f"width: {width!r}")
+    top = MAX_DAMAGE_WIDTH[min(m, 5)][j - 1]
+    return 1.0 - (k / j) * (
+        1.0 - top
+    )  # [P] linear between the full width (k = 0) and Table 3-22 (k = j)
+
+
+def band(m: int, k: int, along: str = "tn2242", width: str = "tn2242") -> tuple[float, float]:
+    """(length share, area share) of a track of maximum rating ``m`` rated at least EF``k``."""
+    shares = along_shares(m, along)
+    length = sum(shares[j] for j in range(k, m + 1))
+    area = sum(shares[j] * width_share(m, j, k, width) for j in range(k, m + 1))
+    return length, area
 
 
 def years_between(first: dt.date, last: dt.date) -> float:
@@ -188,14 +253,34 @@ def hit_area_km2(radius_km: float, length_km: float, width_km: float) -> float:
     return math.pi * radius_km**2 + length_km * width_km + 2 * radius_km * (length_km + width_km)
 
 
+def hit_area_band_km2(
+    radius_km: float, length_km: float, width_km: float, length_share: float, area_share: float
+) -> float:
+    """Hit area of the part of a track at EF k or more, as one band of the same length and area [P]."""
+    if length_share <= 0 or area_share <= 0:
+        return 0.0
+    band_length = length_share * length_km
+    band_width = area_share * width_km / length_share
+    return hit_area_km2(radius_km, band_length, band_width)
+
+
 def crossing_rates(
     models: dict[str, ClassModel],
     radius_km: float,
     *,
     method: str = "weibull",
     full_width: bool = False,
+    along: str = "tn2242",
+    width: str = "tn2242",
 ) -> list[float]:
-    """Yearly rate of a crossing at EF``k`` or more, k = 0..4 (``method`` weibull or empirical)."""
+    """Yearly rate of a crossing at EF``k`` or more, k = 0..4 (``method`` weibull or empirical).
+
+    ``along`` is ``tn2242`` (Table 3-19 shares of the length) or ``max`` (the whole length at the
+    maximum rating); ``width`` is ``tn2242`` (Table 3-22), ``equal`` or ``full``. ``full_width``
+    is the earlier upper bound: the whole length and width at the maximum rating.
+    """
+    if full_width:
+        along, width = "max", "full"
     rates = [0.0] * 5
     for model in models.values():
         if not model.tracks:
@@ -204,24 +289,18 @@ def crossing_rates(
             total = 0.0
             if method == "empirical":
                 for t in model.tracks:
-                    m = rating(t)
-                    f = 1.0 if (full_width and k <= m) else zone_fraction(m, k)
-                    total += hit_area_km2(radius_km, t.length_km, f * t.width_m / 1000.0)
+                    ls, ws = band(rating(t), k, along, width)
+                    total += hit_area_band_km2(radius_km, t.length_km, t.width_m / 1000.0, ls, ws)
                 total /= len(model.tracks)
             else:
                 if model.width is None or model.length is None:
                     raise ValueError(f"{model.name}: no Weibull fit")
                 mean_l, mean_w = model.length.mean, model.width.mean / 1000.0
                 for m, share in model.max_rating_shares().items():
-                    f = 1.0 if (full_width and k <= m) else zone_fraction(m, k)
-                    if f <= 0:
-                        continue
-                    area = (
-                        math.pi * radius_km**2
-                        + f * mean_l * mean_w
-                        + 2 * radius_km * (mean_l + f * mean_w)
+                    # linear in L and W for a fixed m, so the expectation uses E[L] and E[W]
+                    total += share * hit_area_band_km2(
+                        radius_km, mean_l, mean_w, *band(m, k, along, width)
                     )
-                    total += share * area
             rates[k] += model.rate_per_km2 * total
     return rates
 

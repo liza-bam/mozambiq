@@ -898,17 +898,34 @@ thunderstorm peaks of 50 kt or more against reports within 25 km and 1 h.
     regions    EF0-EF2 from the focus box; EF3+ from the box grown by 2 degrees [P]
     rate_c     tracks of class c / (region area x years)
     L, W       Weibull (location 0) fits of length and width per class, crc-framework MLE
-    sub-swaths a track of maximum rating m: the central (m - k + 1)/(m + 1) of its width is >= EF k [P]
-    hit area   pi r^2 + L w_k + 2 r (L + w_k)       footprint a disc of radius r [P], any direction
+    along      a track of maximum rating m has a share p(m, j) of its length at local rating j <= m
+               [S] NIST TN 2242 Table 3-19 p.127 (PLIV means, 181 tornadoes; local rating = maximum
+               across the width; "slightly conservative"; not regional, applied unchanged)
+    across     in a segment of local rating j: the whole width >= EF0; the width at j itself is
+               MDW/PW(m, j) [S] TN 2242 Table 3-22 p.135; for 0 < k < j, w = 1 - (k/j)(1 - MDW/PW) [P]
+    band_k     the parts >= EF k as one band [P] (no order along the path is given; the peak is
+               usually near the middle): L_k = L sum_{j>=k} p(m,j), A_k = L W sum_{j>=k} p(m,j) w(m,j,k)
+    hit area   pi r^2 + A_k + 2 r (L_k + A_k / L_k)    footprint a disc of radius r [P], any direction
     rate_k     sum_c rate_c E[hit area], E[L W] = E[L] E[W] (independence [P])
     P_k        1 - exp(-rate_k)
 
 The hit area is the Minkowski sum of the disc and the path rectangle (a Monte Carlo test checks it).
-Variants reported beside the main one: empirical (mean over the tracks themselves), full width at the
-maximum rating, EF3+ from the box only, 1995–2006 tracks.
+Variants reported beside the main one: the whole length at the maximum rating with equal zones across
+the width (the first model, before 2026-12-13: `whole_length_*`), TN 2242 along the path with equal
+zones across the width (`equal_zones_*`: the central (j - k + 1)/(j + 1) of a segment's width is
+>= EF k [P]), empirical (mean over the tracks themselves), full width and length at the maximum rating
+(`full_width_*`, an upper bound), EF3+ from the box only, 1995–2006 tracks. Not used: the mean to
+maximum path width ratios of TN 2242 §3.5.3 (0.97 to 0.66 for EF0 to EF5); SPC's width is taken as
+the path width everywhere along it.
 
-**Weakness.** Uniform rate over the box; straight paths; rating constant along the path (only the
-across-path zones vary); widths still grew within the EF era.
+Extent: `--extent focus|texas|S,N,W,E` picks the plants (and, for the wind build, the stations
+within 50 km and the reports); `--centred` gives each plant a focus-sized box centred on it (centre
+rounded to 0.25°, EF3+ from that box grown by 2°), for the statewide run.
+
+**Weakness.** Uniform rate over the box; straight paths; the along-path shares are means from mostly
+pre-1981 damage maps (148 of 181 from the 1974 outbreak), with large spread per tornado (SD 0.1 to
+0.3); the parts >= EF k may in fact be split along the path, which would add end terms; widths still
+grew within the EF era.
 
 **Code:** `src/crc_lab/tornado/spc.py`, `crossing.py`, `build.py`.
 

@@ -17,7 +17,7 @@ import pyarrow.parquet as pq
 
 from crc_lab.wind import fit, ghcnh, nist, separate
 from crc_lab.wind import storm_events as se
-from crc_lab.wind.box import FOCUS, versions
+from crc_lab.wind.box import FOCUS, Box, parse_extent, versions
 from lab_common.io import write_json_atomic
 
 
@@ -46,9 +46,9 @@ def _write_parquet(rows: list[dict[str, Any]], path: Path) -> None:
     tmp.replace(path)
 
 
-def plants_in_box(path: Path) -> list[dict[str, Any]]:
+def plants_in_box(path: Path, box: Box = FOCUS) -> list[dict[str, Any]]:
     table = pq.read_table(path, columns=["asset_id", "name", "latitude", "longitude"])
-    return [r for r in table.to_pylist() if FOCUS.contains(r["latitude"], r["longitude"])]
+    return [r for r in table.to_pylist() if box.contains(r["latitude"], r["longitude"])]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -59,9 +59,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--assets", type=Path, default=Path("data/assets/solar_tx.parquet"))
     parser.add_argument("--out", type=Path, default=Path("data/wind"))
     parser.add_argument("--fetch", action="store_true", help="download missing station files")
+    parser.add_argument(
+        "--extent",
+        default="focus",
+        help="focus (default), texas, or south,north,west,east: plants, stations within 50 km and reports",
+    )
     args = parser.parse_args(argv)
+    box = parse_extent(args.extent)
 
-    stations = ghcnh.parse_station_list(ghcnh.station_list(args.cache).open())
+    stations = ghcnh.parse_station_list(ghcnh.station_list(args.cache).open(), box)
     if args.fetch:
         ghcnh.fetch_all(args.cache, stations)
     history = nist.isd_history(args.nist_cache)
@@ -177,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     pooled = [r["T_ms"] for r in am_rows if any(r["station"] == q["station"] for q in qualifying)]
     regional = fit.fit_both(pooled)
     plants = []
-    for plant in plants_in_box(args.assets):
+    for plant in plants_in_box(args.assets, box):
         row = dict(plant)
         for family in fit.FAMILIES:
             for rp in ("rp50", "rp100"):
@@ -188,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
         plants.append(row)
 
     last_year = ghcnh.LAST_YEAR
-    reports = se.reports(args.events, last_year)
+    reports = se.reports(args.events, last_year, box)
     years = last_year - se.FIRST_YEAR + 1
     se_summary = se.summary(reports)
     layer = se.cell_layer(reports, years)
@@ -211,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
     write_json_atomic(
         args.out / "storm_events_gusts_layer.card.json",
         {
-            "name": "Storm Events thunderstorm wind reports in the focus box, MG and EG per H3 r5 cell",
+            "name": f"Storm Events thunderstorm wind reports in the box ({args.extent}), MG and EG per H3 r5 cell",
             "built_at": built,
             "source": {
                 "table": str(args.events),
@@ -223,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
             "coverage": {
                 "years": [se.FIRST_YEAR, last_year],
                 "cells": len(layer),
-                "box": FOCUS.__dict__,
+                "box": box.__dict__,
             },
             "known_biases": [
                 "Report-based: an empty cell may be unobserved, not calm. Reports follow people and roads.",
@@ -240,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
     summary = {
         "built_at": built,
         "versions": versions(),
-        "box": FOCUS.__dict__,
+        "box": box.__dict__,
         "stations_considered": len(stations),
         "stations": summaries,
         "qualifying": [q["station"] for q in qualifying],
@@ -271,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def card(summary: dict[str, Any]) -> dict[str, Any]:
     return {
-        "name": "Station peak gusts, focus box + 50 km, separated thunderstorm / non-thunderstorm",
+        "name": f"Station peak gusts, box {summary['box']} + 50 km, separated thunderstorm / non-thunderstorm",
         "built_at": summary["built_at"],
         "source": {
             "provider": "NOAA NCEI",
