@@ -929,6 +929,119 @@ grew within the EF era.
 
 **Code:** `src/crc_lab/tornado/spc.py`, `crossing.py`, `build.py`.
 
+## 41. Population mask for radar-report pairs (Stage R)
+
+**For:** pairing radar and reports only where hail that falls is likely to be reported (R2).
+
+**Rule.** After Kopp et al. (2024, §2.3): GHS-POP 2020 1 km cells with more than 100 people, dilated by a
+3 × 3 km window, 8-connected areas of at least 200 km² kept, inside Texas. On H3: a resolution-8 cell is in the
+mask when its centre is; a pairing unit (resolution 6, about 36 km²) when at least half its resolution-8
+children are.
+
+**Parameters:** 100 people [S]; 3 km [S]; 200 km² [P] (Kopp's Swiss value; 50 km² as a sensitivity); half the
+children [P].
+
+**Weakness.** GHS-POP is a modelled grid; its 2020 epoch stands for 2020–2025. Reports outside Texas carry no
+time in the event table, so the Oklahoma part of the box is left out.
+
+**Code:** `src/crc_lab/radar/popmask.py`.
+
+## 42. Radar-report pairs, daytime
+
+**For:** the sample on which MESH is converted to observed size (R3).
+
+**Rule.** One pair per (convective day, masked unit). Radar: the largest daytime (12:00–03:00 UTC) MESH of the
+0.01° pixels centred in the unit, from MRMS `MESH_Max_60min`; MESH above 127 mm removed. Reports: the largest
+Storm Events hail size whose begin point is in the unit and whose begin time is 12:00–03:15 UTC. Days: those on
+which a masked unit has daytime MESH ≥ 19 mm or a daytime report.
+
+**Parameters:** unit resolution 6 [P] (Kopp's 4 × 4 km has no H3 match; resolution 7 is a sensitivity); 127 mm
+cap [S]; daytime window [P] (Kopp's 06–21 UTC moved to Texas local time). Lightning confirmation: none (hook
+`pairs.lightning_ok`).
+
+**Weakness.** Correct negatives depend on which days count as active. Storm Events sizes are rounded to coins
+and balls.
+
+**Code:** `src/crc_lab/radar/daytime.py`, `pairs.py`.
+
+## 43. MESH to observed size: quantiles and skill
+
+**For:** the hail size the damage curves take (observed diameter), from MESH, an upper-quantile index (R1, R4).
+
+**Rule.** log D_q = a_q + b_q log MESH for q = 0.1, 0.25, 0.5, 0.75, 0.9, fitted by linear quantile regression
+on the pairs with MESH ≥ 19 mm and a report; quantiles re-sorted at each MESH so they never cross; a size at
+probability u interpolates linearly between levels and stays flat outside 0.1–0.9. Skill per size class T
+(1, 1.5, 2, 2.5 in): a unit-day is a radar "yes" when the converted median reaches T, or (baseline) when raw MESH
+reaches T, or when MESH reaches the CSI-best threshold of the training years; CSI, HSS, FAR, POD over all
+active unit-days, each year scored with a fit on the other years.
+
+**Weakness.** The fit is conditional on a report: it describes reported sizes given MESH. How often MESH has no
+report is a separate column (p_report), not part of the conversion; frequency stays with the radar (R5).
+
+**Code:** `src/crc_lab/radar/convert.py`.
+
+## 44. Swath catalogue, eras and era mapping
+
+**For:** a library of measured hail footprints (shape, size, orientation) for transposition (R6, R11).
+
+**Rule.** On each convective-day maximum (MRMS 2019-09-28 on, MYRORSS 1998–2011), 8-connected areas of MESH
+≥ 19 mm (after the 127 mm cap) with at least 4 pixels; anchor = rounded centroid pixel; orientation and
+length/width from the principal axes of the pixel cloud (4 standard deviations). Every pixel carries its range
+to the nearest WSR-88D and the 0.5° beam height (4/3 earth radius). MYRORSS pixel MESH is quantile-mapped to
+MRMS on swaths centred in domain D1; GridRad-Severe overlaps (2010–2011, 2020–2023) give area ratios at 25 and
+50 mm and a bridged map as a check (R7).
+
+**Parameters:** 4 pixels [P]; climatological era map [P] (assumes the same hail climate in both periods).
+
+**Weakness.** A daily maximum merges storms that touch; the radar list is today's network.
+
+**Code:** `src/crc_lab/radar/swaths.py`, `myrorss.py`, `mrms_isu.py`, `gridrad.py`.
+
+## 45. Environmental filter as a weight
+
+**For:** giving swaths in hail-unfavourable environments less weight, without dropping any (R8).
+
+**Rule.** NARR precipitable water and |V500 − V10m| at 21 UTC of the convective day's first date, nearest point
+to the swath centroid. Logistic model of "confirmed" (a report that day in one of the swath's masked units) on
+both, fitted on MRMS swaths that touch the mask. Weight = predicted probability ÷ its mean over MRMS swaths in
+D1, so the mean MRMS weight is 1 and frequency is unchanged. Skill: leave-one-year-out AUC and Brier skill.
+
+**Weakness.** "Confirmed" mixes hail at the ground with someone reporting it; one time per day.
+
+**Code:** `src/crc_lab/radar/envfilter.py`.
+
+## 46. Transposed event set
+
+**For:** hail events at plant points from measured swaths, replacing the 25 km report pooling (R9).
+
+**Rule.** Rate ρ = MRMS swaths centred in domain D / (MRMS years × area of D) × (mean MRMS swath area / weighted mean library swath area), so that the area at ≥ 19 mm per km² per year is MRMS's whatever the mix of shapes and weights. Each synthetic year places a
+Poisson(ρ |T|) number of library swaths, anchor uniform on whole pixels of T = focus box + 1°, orientation
+kept; the library swath is drawn with probability ∝ its weight. MESH × exp(0.1 z_swath + 0.1 z_pixel), capped
+at 127 mm, then converted at one u ~ U(0,1) per event. A plant is the pixels centred in the disc of its array
+area, each a component with an equal share of value. Event set: `crc_event_loss.EventSet.synthetic_years`
+(equal weights), loss: `EventLossTable.from_intensities` with `pv_plant_hail_v0`, annual: aggregate per
+component, added per plant, capped at the plant's value.
+
+**Parameters:** D1 default, D0 and D2 as sensitivity; 10,000 years [P]; perturbation σ 0.1 and 0.1 [P]; one u
+per event [P].
+
+**Weakness.** No published hail transposition exists; homogeneity of D is assumed and tested only by the
+domain sensitivity. Frequency rests on 6.2 MRMS years.
+
+**Code:** `src/crc_lab/radar/events.py`, `stage_r.py`.
+
+## 47. Validation of the event set (R10)
+
+**Rule.** (a) At each plant: event-set rate of perturbed MESH ≥ 25, 38, 51 mm against MRMS days per year at
+the same pixels. (b) The Dallas 0.25° cell: return levels of the annual maximum converted size against Das &
+Allen (2024). (c) 30 masked units: event-set rate of converted size ≥ 1 and 2 in against report days per year
+(1996–2025 and 2019–2025) and raw MRMS days.
+
+**Weakness.** (a) compares the set with its own input period; (b) is a report-based GEV with a different
+cell and period; (c) reports undercount even in the mask.
+
+**Code:** `src/crc_lab/radar/stage_r.py`.
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |
@@ -944,3 +1057,5 @@ grew within the EF era.
 | Gust at a plant | 3 nearest qualifying stations | as the stations |
 | Tornado rate EF0–EF2 | focus box (about 129,000 km²) | 2007–2025 |
 | Tornado rate EF3+ | focus box grown by 2° | 2007–2025 |
+| Stage R conversion (MESH to size) | H3 resolution 6 units in the population mask, focus box | daytime, 2020-10-15 to 2025 |
+| Stage R event rate | domain D1 (focus box + 1°) | MRMS 2019-09-28 to 2025 |

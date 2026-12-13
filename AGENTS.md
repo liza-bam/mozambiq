@@ -56,7 +56,7 @@ of module paths further down this file predate the move where they name `crc_sdk
 ## Projects in this repository
 
 crc-lab holds separate projects. Each has its own package and page; `tests/test_projects.py` keeps the
-packages apart (`crc_lab` and `crc_data_explorer` may import `lab_common` only; `data_source_check` imports
+packages apart (`crc_lab` may import `lab_common` and, since Stage R, `crc_event_loss`; `crc_data_explorer` may import `lab_common` only; `data_source_check` imports
 none of them).
 
 - **Texas hail risk**: package `src/crc_lab/`, page `site/hail/`, check `just site-hail`.
