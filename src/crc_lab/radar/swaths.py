@@ -63,6 +63,24 @@ class Catalogue:
     days: dict[str, list[dt.date]]  # days read per era
 
 
+SITES_URL = "https://www.ncei.noaa.gov/access/homr/file/nexrad-stations.txt"
+
+
+def fetch_sites(path: Path) -> Path:
+    """Download the WSR-88D list once."""
+    import os
+    import tempfile
+    import urllib.request
+
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".part")
+        os.close(fd)
+        urllib.request.urlretrieve(SITES_URL, tmp)
+        os.replace(tmp, path)
+    return path
+
+
 def nexrad_sites(path: Path) -> pd.DataFrame:
     """WSR-88D sites (lat, lon, elevation m) from NCEI HOMR's fixed-width list."""
     rows = []

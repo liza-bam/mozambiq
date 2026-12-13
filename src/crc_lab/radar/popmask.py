@@ -191,9 +191,40 @@ def write(doc: dict[str, object], path: Path) -> None:
     write_json_atomic(path, doc)
 
 
+def fetch(cache: Path) -> list[str]:
+    """Download and unpack the four GHS-POP tiles (about 3 MB each) once; return their SHA-256."""
+    import hashlib
+    import os
+    import tempfile
+    import urllib.request
+    import zipfile
+
+    folder = cache / FOLDER
+    folder.mkdir(parents=True, exist_ok=True)
+    digests = []
+    for tile in TILES:
+        target = folder / f"{tile}.zip"
+        if not target.exists():
+            fd, tmp = tempfile.mkstemp(dir=folder, suffix=".part")
+            os.close(fd)
+            urllib.request.urlretrieve(
+                f"{SOURCE['url']}GHS_POP_E2020_GLOBE_R2023A_54009_1000_V1_0_{tile}.zip", tmp
+            )
+            os.replace(tmp, target)
+        with zipfile.ZipFile(target) as z:
+            z.extractall(folder / tile, members=[n for n in z.namelist() if n.endswith(".tif")])
+        digests.append(f"{tile}.zip {hashlib.sha256(target.read_bytes()).hexdigest()}")
+    return digests
+
+
 if __name__ == "__main__":
+    import sys
+
     from crc_lab.radar.daytime import FOCUS
 
+    if "--fetch" in sys.argv:
+        print("\n".join(fetch(Path("data/cache"))))
+        raise SystemExit(0)
     for a in (MIN_AREA_KM2, 50.0):
         d = build(Path("data/cache"), FOCUS, a)
         print(

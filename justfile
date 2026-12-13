@@ -130,6 +130,22 @@ radar:
     uv run python -m crc_lab.radar.build
     uv run python -m crc_lab.radar.compare_cells
 
+# Stage R pulls (report 7): population tiles, MYRORSS 1998-2011 stream-and-cut (hours; resumable), MRMS from
+# Iowa State 2019-09-28 to 2020-10-13, daytime MESH for the pairs, NARR environment, GridRad-Severe overlap years
+radar-r-pull:
+    uv run python -m crc_lab.radar.popmask --fetch
+    uv run python -m crc_lab.radar.myrorss
+    uv run --extra radar python -m crc_lab.radar.mrms_isu
+    uv run --extra radar python -m crc_lab.radar.daytime
+    uv run python -m crc_lab.radar.envfilter --first 2019 --last 2025
+    uv run python -m crc_lab.radar.envfilter --first 1997 --last 2011
+    uv run python -m crc_lab.radar.gridrad
+
+# Stage R build (report 7): mask, pairs, conversion and skill, swath catalogue, environment weights, transposed
+# event set, loss per plant through crc_event_loss, validation R10, data cards (after radar-r-pull and impacts)
+radar-r:
+    uv run python -m crc_lab.radar.stage_r
+
 # Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar)
 impacts:
     uv run python -m crc_lab.impacts.build

@@ -192,6 +192,7 @@ def simulate(
     seed: int,
     conv: Conversion,
     u_fixed: float | None = None,
+    sigmas: tuple[float, float] = (SIGMA_SWATH, SIGMA_PIXEL),
     batch: int = 200_000,
 ) -> Simulation:
     rng = np.random.default_rng(seed)

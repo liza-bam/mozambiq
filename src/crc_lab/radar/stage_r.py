@@ -24,13 +24,23 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from crc_lab.radar import analysis, cards, convert, envfilter, events, pairs, popmask, swaths
+from crc_lab.radar import (
+    analysis,
+    cards,
+    convert,
+    envfilter,
+    events,
+    gridrad,
+    pairs,
+    popmask,
+    swaths,
+)
 from crc_lab.radar.daytime import FOCUS
 from lab_common.texas import write_json_atomic
 
 OUT = Path("data/assets/radar_r")
 SUMMARY = Path("docs/reports/7-radar-hail.data.json")
-YEARS = 2000  # synthetic years [P]
+YEARS = 10000  # synthetic years [P]
 SEED = 1
 THRESHOLDS_MESH = (25.0, 38.0, 51.0)
 THRESHOLDS_SIZE = (25.4, 50.8)
@@ -106,7 +116,7 @@ def step_convert(p: pd.DataFrame, results: dict[str, Any]) -> convert.Conversion
 
 
 def step_catalogue(root: Path, results: dict[str, Any]) -> swaths.Catalogue:
-    sites = swaths.nexrad_sites(root / "data/cache/nexrad/nexrad-stations.txt")
+    sites = swaths.nexrad_sites(swaths.fetch_sites(root / "data/cache/nexrad/nexrad-stations.txt"))
     cat = swaths.build(root, sites)
     results["eras"] = swaths.era_table(cat, "D1")
     results["era_map"] = swaths.era_map(cat, "D1")
@@ -133,6 +143,8 @@ def step_catalogue(root: Path, results: dict[str, Any]) -> swaths.Catalogue:
         "beam_m_p90": round(float(np.quantile(cat.beam_m, 0.9)), 0),
         "radars": int(len(sites)),
     }
+    if (root / "data/cache/gridrad-severe/days").exists():
+        results["era_offsets"] = gridrad.era_offsets(root, swaths.DOMAINS["D1"])
     # domain homogeneity: MRMS swath-pixel area >= 29 mm per km² per year in the focus box and in the rings
     results["domains"] = domain_check(cat)
     return cat
@@ -249,7 +261,7 @@ def step_env(
     return w
 
 
-def plant_table(root: Path) -> pd.DataFrame:
+def plant_table(root: Path) -> tuple[pd.DataFrame, dict]:
     import pyarrow.parquet as pq
 
     from crc_lab.impacts import crc_adapter
@@ -280,9 +292,7 @@ def plant_table(root: Path) -> pd.DataFrame:
                 "impact": name,
             }
         )
-    df = pd.DataFrame(out)
-    df.attrs["impacts"] = impacts
-    return df
+    return pd.DataFrame(out), impacts
 
 
 def build_targets(
@@ -388,6 +398,7 @@ def run_sim(
     u_fixed=None,
     seed=SEED,
     years=YEARS,
+    sigmas=(events.SIGMA_SWATH, events.SIGMA_PIXEL),
 ):
     lib = events.library(
         cat,
@@ -398,7 +409,9 @@ def run_sim(
         mrms_years=mrms_years,
     )
     t0 = time.time()
-    sim = events.simulate(lib, targets, grid, years=years, seed=seed, conv=conv, u_fixed=u_fixed)
+    sim = events.simulate(
+        lib, targets, grid, years=years, seed=seed, conv=conv, u_fixed=u_fixed, sigmas=sigmas
+    )
     return lib, sim, time.time() - t0
 
 
@@ -434,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
     swaths.write(cat, root / OUT)
 
     grid = analysis.grid_of(analysis.day_files(root / "data/cache/mrms")[0])
-    plants = plant_table(root)
+    plants, impacts = plant_table(root)
     targets = build_targets(root, plants, units, grid)
     mrms_years = sum(len(cat.days[e]) for e in swaths.MRMS_ERAS) / 365.25
     t = time.time()
@@ -461,7 +474,7 @@ def main(argv: list[str] | None = None) -> int:
         sim,
         targets,
         plants,
-        plants.attrs["impacts"],
+        impacts,
         label="stage-r-radar-v0",
         description=description,
         provenance={
@@ -590,12 +603,21 @@ def main(argv: list[str] | None = None) -> int:
             ("Conversion at the median (u = 0.5)", {"u_fixed": 0.5}),
             ("Conversion at u = 0.9", {"u_fixed": 0.9}),
             ("Another seed", {"seed": SEED + 1}),
+            ("No within-swath perturbation", {"sigmas": (0.0, 0.0)}),
         ]
+        if results.get("era_offsets", {}).get("bridged_map"):
+            cases.append(
+                (
+                    "Era map bridged through GridRad-Severe",
+                    {"era_tab": results["era_offsets"]["bridged_map"]},
+                )
+            )
         for name, kw in cases:
             t = time.time()
+            kw = dict(kw)
             lib2, sim2, _ = run_sim(
                 cat,
-                results["era_map"],
+                kw.pop("era_tab", results["era_map"]),
                 weights,
                 targets,
                 grid,
@@ -608,7 +630,7 @@ def main(argv: list[str] | None = None) -> int:
                 sim2,
                 targets,
                 plants,
-                plants.attrs["impacts"],
+                impacts,
                 label="sens",
                 description=name,
                 provenance={"case": name},
