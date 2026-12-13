@@ -438,3 +438,73 @@ Two crc-lab sources in `site/layers.json`, built from `data/wind/` by `just wind
 
 Checks: `just site-hail` (8 layers), `node tools/smoke.mjs <dir> <url> 1440 900 --no-demo` with new
 checks for both sources.
+
+## 13. Gust regions (climate divisions, Hosking–Wallis check)
+
+Yuri's decision of 2026-12-13: the regional gust curve pools stations by climate region, each plant
+takes its own region's curve, and the stations' values are the spread beside it. Rule in
+`docs/algorithms.md` §38: NOAA climate divisions [S], merged until each holds 3 or more qualifying
+stations and 60 or more station-years [P], the neighbour picked by the lowest Hosking–Wallis H1 of the
+union [P]; a region's curve pools the raw annual maxima of its stations [P]; index-flood scaling is
+reported as a sensitivity.
+
+**Why divisions, not clusters.** Divisions are published, can be looked up by a client, follow the
+climate gradients of Texas and do not move when a station is added. Clusters on the stations'
+annual-maximum statistics would follow sampling noise in 20–26-year records. H1 is used to choose a
+neighbour and to report homogeneity.
+
+**The 22 focus-box stations.** Together: H1 2.15, "definitely heterogeneous" (no station discordant).
+By division: TX-03 North Central 13 stations, H1 1.37; TX-02 Low Rolling Plains 4, H1 1.20; OK-07
+Southwest 4, H1 0.21; OK-06 East Central 1 (McAlester, 26 years), too small. McAlester's division
+touches no group, so it joins the nearest one, TX-03 (H1 of the union 1.21). One plant stands in TX-04
+East Texas, which holds no station; that division joins R1, the nearest region.
+
+| Region | Divisions | Stations | Station-years | H1 (reading) | Pooled GEV 50 / 100 | Pooled Gumbel 50 / 100 | Station GEV 50, min–max (median) | Index flood GEV / Gumbel 50 | Plants |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | TX-03 North Central + OK-06 East Central (+ TX-04 East Texas for one plant) | 14 | 353 | 1.22 (possibly heterogeneous) | 36.5 / 38.1 | 39.4 / 42.2 | 31.4–42.4 (35.9) | 35.4 / 38.5 | 38 |
+| R2 | TX-02 Low Rolling Plains | 4 | 96 | 1.34 (possibly heterogeneous) | 40.8 / 42.4 | 46.4 / 49.9 | 31.7–43.6 (40.8) | 39.7 / 46.2 | 12 |
+| R3 | OK-07 Southwest | 4 | 82 | 0.20 (acceptably homogeneous) | 43.5 / 46.1 | 44.9 / 48.0 | 31.6–44.5 (39.3) | 38.1 / 40.5 | 0 |
+
+m/s, 3-s gust at 10 m, open terrain, thunderstorm annual maxima. Against the single pool of all 22
+(GEV 50-year 39.0), a plant's GEV 50-year changes by −2.5 (R1) or +1.8 (R2) m/s. Against the 3-station
+distance-weighted value of §10, region minus IDW is median +0.7 (range −5.0 to +5.3) for GEV and
++2.8 (−6.2 to +8.4) for Gumbel at 50 years.
+
+What to read from it:
+
+- R1, the Dallas–Fort Worth area, has the lower curve; R2, the Rolling Plains (Abilene, Wichita Falls,
+  Childress), the higher one. The 12 R2 plants include the 7 Childress-driven plants of §10.
+- Pooling raw values mixes the station means (23.6 to 37.5 m/s): it widens the pooled distribution.
+  That is why R3's pooled GEV is above every station but one, and why R2's Gumbel 50-year (46.4) is
+  well above its stations' Gumbel median (40.9; range 35.1–53.0). The index-flood sensitivity removes that part: R3 drops from 43.5
+  to 38.1. Which of the two the statewide run uses is a choice for Yuri; this report does not pick one.
+- [L] Altus AFB USW00013902 (USAF 723520) has a mean annual maximum of 37.5 m/s, the highest of the
+  22 by 6 m/s: its NIST height gives a factor 1.145 (about 3.8 m) and its raw peaks reach 66–74 kt
+  most years. It lies in R3, which holds no plant, so it changes no plant value here. Check its
+  anemometer history before the statewide run.
+- Discordancy is computed from 7 stations up (with N stations, D cannot pass (N − 1)/3). In R1 none is
+  above 3 (largest Corsicana 2.67, Terrell 2.31).
+
+**On the map.** The hail page's Hail evidence tab has a source "Gust regions" with three layers:
+region outlines (one colour each, lightly filled), the 22 stations coloured by region, and the 50
+plants coloured by region. A region's panel gives its divisions, stations, station-years, H1, the
+pooled GEV and Gumbel at 50 and 100 years, the station spread and the index-flood sensitivity. A
+station's panel gives its own values beside its region's. A plant's panel says how its value is made:
+the region's curve, the station spread beside it and the 3-station value for comparison. Files:
+`site/data/wind/gust_regions.geojson`, `gust_region_stations.geojson`, `gust_region_plants.geojson`
+(`just wind-site`).
+
+**Statewide run (tonight, not started).** The build uses the regions at every extent:
+
+    cd /Users/yuri/work/crc/wt-wind && caffeinate -i uv run python -m crc_lab.wind.build --extent texas --fetch > /tmp/wind-texas.log 2>&1 && uv run python -m crc_lab.wind.site_layer
+
+- Stations: 459 GHCNh stations within 50 km of the Texas bounding box (391 USW, 40 USI, 22 USA,
+  6 USM). 87 are cached; 372 are new.
+- Size: the cache holds 4.1 MB per station after compaction (87 stations, 346 MB), so about 1.5 GB
+  more, 1.9 GB in all. 6.6 GB were free at 09:30.
+- Time: the focus fetch took about 6 minutes for 87 stations with 8 workers; 372 stations would take
+  about 25–30 minutes if NOAA answers as fast, and up to an hour or two with retries. Parsing, separation
+  and fits: under 30 minutes. Regions and H1: seconds.
+- The tornado build needs no fetch: `uv run python -m crc_lab.tornado.build --extent texas --centred`
+  (minutes).
+

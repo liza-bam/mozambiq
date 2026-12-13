@@ -16,6 +16,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from crc_lab.wind import fit, ghcnh, nist, separate
+from crc_lab.wind import regions as gust_regions
 from crc_lab.wind import storm_events as se
 from crc_lab.wind.box import FOCUS, Box, parse_extent, versions
 from lab_common.io import write_json_atomic
@@ -59,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--assets", type=Path, default=Path("data/assets/solar_tx.parquet"))
     parser.add_argument("--out", type=Path, default=Path("data/wind"))
     parser.add_argument("--fetch", action="store_true", help="download missing station files")
+    parser.add_argument("--climdiv-cache", type=Path, default=Path("data/cache/climdiv"))
     parser.add_argument(
         "--extent",
         default="focus",
@@ -267,6 +269,14 @@ def main(argv: list[str] | None = None) -> int:
             "corroborate_share": separate.CORROBORATE_SHARE,
         },
     }
+    # gust regions (docs/algorithms.md §38): each plant takes its region's pooled curve
+    samples = {
+        q["station"]: [
+            r["T_ms"] for r in am_rows if r["station"] == q["station"] and r["T_ms"] is not None
+        ]
+        for q in qualifying
+    }
+    gust_regions.apply(summary, samples, args.climdiv_cache)
     write_json_atomic(args.out / "summary.json", summary, indent=1, default=str)
     write_json_atomic(args.out / "station_gusts.card.json", card(summary), indent=1, default=str)
     print(f"qualifying stations: {len(qualifying)}; pooled years {len(pooled)}")

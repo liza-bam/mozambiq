@@ -7,13 +7,17 @@ export async function loadGeo(l) {
   if (!state.files.has(key)) state.files.set(key, await fetchJSON(l.file));
   return state.files.get(key);
 }
-const keyOf = (l, f) => `${l.id}:${(f.properties || {}).label || f.geometry.coordinates.join(",")}`;
+// a feature that is not a point (a region outline) names its own centre for the ring, the list and the panel
+const at = (f) => (f.geometry.type === "Point" ? f.geometry.coordinates : (f.properties || {}).centre);
+const keyOf = (l, f) => `${l.id}:${(f.properties || {}).label || at(f).join(",")}`;
+// a feature may carry its own colour (stations and plants coloured by region); outlines are filled lightly
+const own = (f, alpha) => { const c = (f.properties || {}).color; return c ? [c[0], c[1], c[2], f.geometry.type === "Point" ? 230 : alpha] : null; };
 export function geoLayer(l, data) {
   const s = l.style || {};
   return new GeoJsonLayer({
     id: `geo:${l.id}`, data, pickable: true, autoHighlight: true, highlightColor: [11, 11, 11, 60],
     pointType: "circle", pointRadiusUnits: "pixels", getPointRadius: s.radius || 5,
-    getFillColor: s.fill || [42, 120, 214, 200], getLineColor: s.line || [255, 255, 255, 220],
+    getFillColor: (f) => own(f, 40) || s.fill || [42, 120, 214, 200], getLineColor: (f) => (f.geometry.type === "Point" ? null : own(f, 255)) || s.line || [255, 255, 255, 220],
     lineWidthUnits: "pixels", getLineWidth: s.width || 1, lineWidthMinPixels: s.width || 1,
     stroked: true, filled: true,
     onClick: (info) => { showFeature(l, info.object); return true; },
@@ -30,14 +34,16 @@ export function geoHover(l, feature) {
   return `<b>${esc(p.label || l.title)}</b>${h ? `<br>${fmt(h.value)} ${esc(h.unit)} <span>· 1 in ${h.rp} years</span>` : ""}<br><span>${esc(l.title)}</span>`;
 }
 export function geoLegend(l, data) {
-  const s = l.style || {}; const hs = data.features.map(headline).filter(Boolean); const section = { title: l.title, unit: `${data.features.length} stations`, rows: [{ color: rgbCss(s.fill || [42, 120, 214]), label: "station; click for its levels", n: data.features.length }] };
+  const s = l.style || {}; const hs = data.features.map(headline).filter(Boolean); const section = { title: l.title, unit: `${data.features.length} ${s.noun || "stations"}`, rows: [{ color: rgbCss(s.fill || [42, 120, 214]), label: "station; click for its levels", n: data.features.length }] };
+  if (s.legend_by_feature) section.rows = data.features.map((f) => ({ color: rgbCss(f.properties.color), shape: f.geometry.type === "Point" ? undefined : "box", label: f.properties.label }));
+  else if (s.legend_label) section.rows[0].label = s.legend_label;
   if (hs.length) {
     const vals = hs.map((h) => h.value); const rps = [...new Set(hs.map((h) => h.rp))];
     section.unit = hs[0].unit;
     // the record behind the levels, where the file states it per station (CO-OPS trend period)
     const years = data.features.flatMap((f) => String((f.properties || {}).trend_period || "").match(/\d{4}/g) || []).map(Number);
     if (years.length) section.unit += ` · station records ${Math.min(...years)}–${Math.max(...years)}`;
-    section.foot = `1-in-${rps.length === 1 ? rps[0] : "100"}-year level across ${hs.length} stations: ${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))} ${hs[0].unit}. ${l.source}.`;
+    section.foot = `1-in-${rps.length === 1 ? rps[0] : "100"}-year level across ${hs.length} ${s.noun || "stations"}: ${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))} ${hs[0].unit}. ${l.source}.`;
   } else section.foot = `${l.source}.`;
   return section;
 }
@@ -51,7 +57,7 @@ export function buildStationsList() {
       const li = document.createElement("li"); const p = f.properties || {}; const h = headline(f);
       li.className = state.pick && state.pick.key === keyOf(l, f) ? "sel" : "";
       li.innerHTML = `<span>${esc(p.label || l.title)}</span><span class="mute num">${h ? `${fmt(h.value)}` : ""}</span>`;
-      li.onclick = () => { state.map.jumpTo({ center: f.geometry.coordinates, zoom: Math.max(state.map.getZoom(), 7) }); showFeature(l, f); };
+      li.onclick = () => { state.map.jumpTo({ center: at(f), zoom: Math.max(state.map.getZoom(), 7) }); showFeature(l, f); };
       list.append(li);
     }
   }
@@ -61,11 +67,11 @@ export function buildStationsList() {
 }
 export function showFeature(l, feature) {
   const p = feature.properties || {}; state.selected = null;
-  state.pick = { kind: "point", position: feature.geometry.coordinates, key: keyOf(l, feature) };
+  state.pick = { kind: "point", position: at(feature), key: keyOf(l, feature) };
   openDetail(p.label ? `${p.label}` : l.title, l.title);
-  const skip = new Set(["curve", "label"]); const h = headline(feature);
+  const skip = new Set(["curve", "label", "color", "centre"]); const h = headline(feature);
   const head = h ? [[`1 in ${h.rp} years`, `<span class="big">${fmt(h.value)}</span> <small>${esc(h.unit)}</small>`]] : [];
-  const where = [["Location", latLon(feature.geometry.coordinates[1], feature.geometry.coordinates[0])]];
+  const where = [[feature.geometry.type === "Point" ? "Location" : "Centre", latLon(at(feature)[1], at(feature)[0])]];
   if (Array.isArray(l.panel_groups)) { // grouping is declared on the layer in layers.json
     const cell = (v, f) => (f === "percent" ? `${(100 * v).toFixed(v < 0.01 ? 3 : 2)}%` : f === "percent0" ? `${(100 * v).toFixed(0)}%` : typeof v === "boolean" ? (v ? "yes" : "no") : String(v));
     const rows = [...head, ...where, "Source", ["Layer", esc(l.title)], ["From", esc(l.source)]];

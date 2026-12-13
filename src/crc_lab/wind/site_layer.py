@@ -119,12 +119,23 @@ def card(summary: dict, layer: dict) -> dict:
     return {
         "name": "Convective wind on the hail page: Storm Events gust reports per cell and gust stations",
         "built_at": layer["built_at"],
-        "files": ["cells.json", "stations.geojson"],
+        "files": [
+            "cells.json",
+            "stations.geojson",
+            "gust_regions.geojson",
+            "gust_region_stations.geojson",
+            "gust_region_plants.geojson",
+        ],
         "sources": [
             {
                 "what": "Thunderstorm wind reports (MG, EG), NOAA NCEI Storm Events Database",
                 "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
                 "card": "data/wind/storm_events_gusts_layer.card.json",
+            },
+            {
+                "what": "Climate divisions (nClimDiv boundaries), NOAA NCEI",
+                "url": "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/CONUS_CLIMATE_DIVISIONS.shp.zip",
+                "card": "data/cache/climdiv/CONUS_CLIMATE_DIVISIONS.shp.json",
             },
             {
                 "what": "Hourly station records (METAR peak wind remarks), NOAA GHCNh",
@@ -152,8 +163,155 @@ def card(summary: dict, layer: dict) -> dict:
             "stations without a NIST file assume 10 m [P].",
             "A station curve stands for its own site; the regional curve pools all 22 stations "
             "(report 7w §10 compares the two at every plant).",
+            "Gust regions: NOAA climate divisions merged until each holds 3 or more qualifying stations and "
+            "60 or more station-years [P], the neighbour chosen by the lowest Hosking-Wallis H1 [P]; a region's "
+            "curve pools the raw annual maxima of its stations (no index-flood scaling) [P] (docs/algorithms.md §38).",
         ],
         "versions": summary["versions"],
+    }
+
+
+#: one colour per region, in region order (R1 holds the most station-years)
+REGION_COLOURS = (
+    [42, 120, 214],
+    [235, 104, 52],
+    [27, 160, 110],
+    [190, 80, 160],
+    [150, 120, 30],
+    [90, 90, 200],
+    [200, 60, 60],
+    [40, 150, 170],
+)
+
+
+def _levels(fits: dict) -> dict:
+    return {
+        f"{family}_{rp}": _r(fits[family]["levels"][rp], 1)
+        for family in ("gev", "gumbel")
+        for rp in ("rp50", "rp100")
+    }
+
+
+def _spread(region: dict, level: str) -> str:
+    s = region["station_spread"].get(level)
+    return f"{s['min']:.1f} to {s['max']:.1f} (median {s['median']:.1f})" if s else "–"
+
+
+def regions_payloads(summary: dict) -> dict[str, dict]:
+    """The Gust regions layer: region outlines, stations coloured by region, plants linked to their region."""
+    result = summary["regions"]
+    names = {s["station"]: s["name"].title() for s in summary["stations"]}
+    by_station = {s["station"]: s for s in summary["stations"]}
+    colour = {
+        r["id"]: REGION_COLOURS[i % len(REGION_COLOURS)] for i, r in enumerate(result["regions"])
+    }
+    plants_in = {
+        r["id"]: sum(1 for v in result["plant_region"].values() if v == r["id"])
+        for r in result["regions"]
+    }
+    from shapely.geometry import shape
+
+    regions, stations, plants = [], [], []
+    for r in result["regions"]:
+        geom = shape(r["geometry"])
+        centre = geom.representative_point()
+        het = r["heterogeneity"]
+        lv = _levels(r["fits_T"])
+        props = {
+            "label": f"{r['id']} {r['name']}",
+            "region": r["id"],
+            "color": colour[r["id"]],
+            "centre": [round(centre.x, 4), round(centre.y, 4)],
+            "divisions": ", ".join(r["divisions"]),
+            "attached_divisions": ", ".join(r["attached_divisions"]) or None,
+            "stations_in_region": ", ".join(names[s] for s in r["stations"]),
+            "station_count": len(r["stations"]),
+            "station_years": r["station_years"],
+            "plants_in_region": plants_in[r["id"]],
+            "H1": None if het.get("H1") is None else round(het["H1"], 2),
+            "homogeneity": het.get("verdict"),
+            "flags": "; ".join(r["flags"]) or None,
+            **{f"region_{k}": v for k, v in lv.items()},
+            "index_flood_gev_rp50": _r(r["index_flood"]["gev_rp50"], 1),
+            "index_flood_gumbel_rp50": _r(r["index_flood"]["gumbel_rp50"], 1),
+            "spread_gev_rp50": _spread(r, "gev_rp50"),
+            "spread_gev_rp100": _spread(r, "gev_rp100"),
+            "spread_gumbel_rp50": _spread(r, "gumbel_rp50"),
+            "spread_gumbel_rp100": _spread(r, "gumbel_rp100"),
+            "curve": {
+                "return_periods": list(RPS),
+                "values": [_r(r["fits_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
+                "unit": "m/s",
+                "note": f"GEV fitted to the {r['station_years']} pooled thunderstorm annual maxima of the region's {len(r['stations'])} stations (crc-framework).",
+            },
+        }
+        regions.append({"type": "Feature", "geometry": r["geometry"], "properties": props})
+        for sid in r["stations"]:
+            st = by_station[sid]
+            d = r["discordancy"].get(sid)
+            stations.append(
+                {
+                    "type": "Feature",
+                    "geometry": {"type": "Point", "coordinates": [st["longitude"], st["latitude"]]},
+                    "properties": {
+                        "label": f"{names[sid]} ({sid})",
+                        "region": f"{r['id']} {r['name']}",
+                        "color": colour[r["id"]],
+                        "division": st.get("division"),
+                        "fit_years": st["fits_T"]["gev"]["n"],
+                        "station_gev_rp50": _r(st["fits_T"]["gev"]["levels"]["rp50"], 1),
+                        "station_gev_rp100": _r(st["fits_T"]["gev"]["levels"]["rp100"], 1),
+                        "station_gumbel_rp50": _r(st["fits_T"]["gumbel"]["levels"]["rp50"], 1),
+                        "station_gumbel_rp100": _r(st["fits_T"]["gumbel"]["levels"]["rp100"], 1),
+                        **{f"region_{k}": v for k, v in lv.items()},
+                        "discordancy": None if d is None else round(d, 2),
+                        "curve": {
+                            "return_periods": list(RPS),
+                            "values": [_r(st["fits_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
+                            "unit": "m/s",
+                            "note": "This station's own GEV; the region's curve is in the panel beside it.",
+                        },
+                    },
+                }
+            )
+    for pl in summary["plants"]:
+        r = next(x for x in result["regions"] if x["id"] == pl["region"])
+        lv = _levels(r["fits_T"])
+        plants.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [pl["longitude"], pl["latitude"]]},
+                "properties": {
+                    "label": pl["name"],
+                    "asset_id": pl["asset_id"],
+                    "region": f"{r['id']} {r['name']}",
+                    "color": colour[r["id"]],
+                    "how": (
+                        f"The plant takes its region's curve: GEV and Gumbel fitted to the {r['station_years']} pooled "
+                        f"thunderstorm annual maxima of the {len(r['stations'])} stations in {r['id']}. The stations' own "
+                        "values give the spread beside it; the 3-station distance-weighted value is for comparison only."
+                    ),
+                    **{f"region_{k}": v for k, v in lv.items()},
+                    "spread_gev_rp50": _spread(r, "gev_rp50"),
+                    "spread_gumbel_rp50": _spread(r, "gumbel_rp50"),
+                    "idw_gev_rp50": _r(pl.get("T_gev_rp50"), 1),
+                    "idw_gumbel_rp50": _r(pl.get("T_gumbel_rp50"), 1),
+                    "curve": {
+                        "return_periods": list(RPS),
+                        "values": [_r(r["fits_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
+                        "unit": "m/s",
+                        "note": f"The region's GEV ({r['id']}).",
+                    },
+                },
+            }
+        )
+    plants.sort(key=lambda f: f["properties"]["label"])
+    stations.sort(key=lambda f: f["properties"]["label"])
+    fc = lambda features: {"type": "FeatureCollection", "features": features}  # noqa: E731
+    return {
+        "gust_regions.geojson": fc(regions),
+        "gust_region_stations.geojson": fc(stations),
+        "gust_region_plants.geojson": fc(plants),
     }
 
 
@@ -168,6 +326,9 @@ def main(argv: list[str] | None = None) -> int:
     write_json_atomic(args.site / "cells.json", cells_payload(layer))
     write_json_atomic(args.site / "stations.geojson", stations_payload(summary))
     write_json_atomic(args.site / "card.json", card(summary, layer))
+    if "regions" in summary:
+        for name, payload in regions_payloads(summary).items():
+            write_json_atomic(args.site / name, payload)
     print(f"wrote {args.site}: {len(layer['cells'])} cells, {len(summary['qualifying'])} stations")
     return 0
 

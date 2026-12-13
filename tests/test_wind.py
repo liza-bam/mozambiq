@@ -324,3 +324,69 @@ def test_site_layer_payloads() -> None:
         and props["regional_gev_rp50"] == 50.0
     )
     assert props["curve"]["return_periods"][-1] == 50
+
+
+def test_lmoment_ratios_and_heterogeneity() -> None:
+    import numpy as np
+
+    from crc_lab.wind import lmoments as lm
+
+    mean, lcv, t3, t4 = lm.ratios([1.0, 2.0, 3.0, 4.0, 5.0])
+    assert mean == 3.0 and lcv == pytest.approx(1.0 / 3.0) and t3 == pytest.approx(0.0, abs=1e-12)
+    # the kappa with h = 0 is the GEV; k = 0 is the Gumbel: L-skewness 0.1699, L-kurtosis 0.1504
+    _, _, g3, g4 = lm.kappa_lmoments(1e-12, 1e-12)
+    assert g3 == pytest.approx(0.1699, abs=1e-3) and g4 == pytest.approx(0.1504, abs=1e-3)
+    k, h = lm.fit_kappa(g3, g4)
+    assert abs(k) < 1e-3 and abs(h) < 1e-3
+    rng = np.random.default_rng(1)
+    same = [25 + 3 * rng.gumbel(size=25) for _ in range(8)]
+    mixed = [25 + s * rng.gumbel(size=25) for s in (0.5, 1, 2, 4, 6, 8, 10, 12)]
+    assert lm.heterogeneity(same, nsim=200)["H1"] < 2 < lm.heterogeneity(mixed, nsim=200)["H1"]
+    assert len(lm.discordancy(same)) == 8
+
+
+def test_regions_merge_small_divisions_into_a_neighbour() -> None:
+    import geopandas as gpd
+    import numpy as np
+    from shapely.geometry import box as rect
+
+    from crc_lab.wind import regions
+
+    divisions = gpd.GeoDataFrame(
+        {
+            "division": ["A", "B", "C"],
+            "label": ["XX-01 A", "XX-02 B", "XX-03 C"],
+            "ST_ABBRV": ["XX"] * 3,
+        },
+        geometry=[rect(-100, 32, -99, 33), rect(-99, 32, -98, 33), rect(-97, 32, -96, 33)],
+        crs=4326,
+    )
+    rng = np.random.default_rng(2)
+    stations, samples = [], {}
+    for i, (lon, n) in enumerate([(-99.5, 3), (-98.5, 1), (-96.5, 3)]):
+        for j in range(n):
+            sid = f"S{i}{j}"
+            stations.append(
+                {
+                    "station": sid,
+                    "latitude": 32.5,
+                    "longitude": lon + 0.01 * j,
+                    "T_gev_rp50": 30.0 + j,
+                    "T_gev_rp100": 31.0 + j,
+                }
+            )
+            samples[sid] = list(25 + 3 * rng.gumbel(size=20))
+    plants = [{"asset_id": "p1", "latitude": 32.5, "longitude": -97.5}]  # outside every division
+    out = regions.build(stations, samples, plants, divisions, nsim=50)
+    assert len(out["regions"]) == 2
+    assert (
+        out["station_region"]["S10"] == out["station_region"]["S00"]
+    )  # B (1 station) joined its neighbour A
+    assert out["merges"][0]["neighbours"] == "touching"
+    assert all(r["station_years"] >= 60 and len(r["stations"]) >= 3 for r in out["regions"])
+    region = next(r for r in out["regions"] if r["id"] == out["plant_region"]["p1"])
+    assert (
+        region["fits_T"]["gev"]["levels"]["rp50"] > 0
+        and region["station_spread"]["gev_rp50"]["min"] == 30.0
+    )
+    assert set(region["index_flood"]) >= {"index_ms", "gev_rp50", "gumbel_rp100"}

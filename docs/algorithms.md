@@ -874,7 +874,38 @@ mostly to 2010–2012): our annual maxima against NIST's for the same station an
 **Weakness.** 20–26 years per station: the 100-year level is an extrapolation and the GEV shape is poorly
 determined; Gumbel and GEV can differ by several m/s at 100 years.
 
-**Code:** `src/crc_lab/wind/fit.py`, `build.py`.
+**Gust regions (since 2026-12-13; Yuri's decision for the statewide run).** One Texas-wide pool would mix
+climates, so the regional curve pools stations by climate region and each plant takes its own region's
+curve, with the stations' own values beside it as the spread.
+
+    start      NOAA NCEI climate divisions (nClimDiv boundaries, 344 in CONUS) [S]; a qualifying station
+               belongs to the division it stands in (any state), a plant to the division it stands in
+    merge      a division with < 3 qualifying stations or < 60 station-years [P] joins, smallest first,
+               a group that shares a boundary with it (else the nearest group), the one whose union has
+               the lowest Hosking-Wallis H1 [P]; repeat until none is small
+    plants     a plant whose division holds no group joins the nearest group; its division is added
+               to that region's outline [P]
+    curve      GEV and Gumbel (crc-framework, as above) on the pooled raw thunderstorm annual maxima of
+               the region's stations (no index-flood scaling) [P]
+    spread     min, median, max of the stations' own 50- and 100-year levels in the region
+    check      Hosking-Wallis H1 per region (L-CV, 500 kappa simulations; < 1 acceptably homogeneous,
+               1-2 possibly, >= 2 definitely heterogeneous) and discordancy D_i (> 3 flagged); flagged,
+               not acted on
+
+Why climate divisions and not clusters. Divisions are an outside, published partition that a client
+can look up, they follow the climate gradients of Texas (High Plains, Rolling Plains, North Central,
+East Texas, the coast, the south), and they stay the same when a station is added. Clusters of stations
+by their annual-maximum statistics would be fitted to 20-26-year samples whose L-moments are noisy
+(a 50-year level per station already scatters by several m/s, report 7w §10): the boundaries would move
+with sampling noise and draw a region around an odd station. H1 is still used, but only to choose
+between neighbours when a division is too small and to report how homogeneous each region is. In the
+focus box the 22 stations together give H1 2.15 (definitely heterogeneous by the Hosking-Wallis
+reading); split by division none is above 1.4 (report 7w §13).
+
+Code: `src/crc_lab/wind/regions.py` (rule; `python -m crc_lab.wind.regions` re-applies it to a built
+summary), `lmoments.py` (L-moments, kappa, H1, D); the wind build calls it.
+
+**Code:** `src/crc_lab/wind/fit.py`, `build.py`, `regions.py`, `lmoments.py`.
 
 ## 39. Storm Events gusts: measured against estimated (Stage W.3)
 
@@ -1054,7 +1085,8 @@ cell and period; (c) reports undercount even in the mask.
 | Radar hail days at a plant | 25 km around the plant | October 2020 to 2025 |
 | Radar hail days per cell | cell (253 km²) | October 2020 to 2025 |
 | Thunderstorm gust curve per station | one station (point) | 20–26 complete years, 2000–2025 |
-| Gust at a plant | 3 nearest qualifying stations | as the stations |
+| Gust at a plant (regions, default since 2026-12-13) | the plant's gust region: pooled annual maxima of its stations (§38) | as the stations |
+| Gust at a plant (comparison) | 3 nearest qualifying stations | as the stations |
 | Tornado rate EF0–EF2 | focus box (about 129,000 km²) | 2007–2025 |
 | Tornado rate EF3+ | focus box grown by 2° | 2007–2025 |
 | Stage R conversion (MESH to size) | H3 resolution 6 units in the population mask, focus box | daytime, 2020-10-15 to 2025 |

@@ -234,6 +234,22 @@
         "Stations without a NIST file are assumed to measure at 10 m [P]."
       ],
       "origin": "crc-lab"
+    },
+    {
+      "id": "gust_regions",
+      "title": "Gust regions",
+      "provider": "NOAA NCEI climate divisions merged by crc-lab (Hosking-Wallis H1), thunderstorm gust curves from NOAA GHCNh stations fitted with crc-framework",
+      "short": "Which climate region each gust station and plant belongs to, and how a plant's gust curve is made.",
+      "returns": "Region outlines with the pooled thunderstorm gust curve (GEV and Gumbel, 50 and 100 years) and the stations in it; stations coloured by region with their own values; plants coloured by region with the region's curve, the station spread beside it and how the value is formed. Data card: data/wind/card.json.",
+      "coverage": "The focus box (32\u201334.5\u00b0 N, 96\u2013101\u00b0 W) and stations within 50 km of it, complete years 2000\u20132025",
+      "licence": "U.S. government works (NOAA NCEI); attribution requested",
+      "status": "prototype",
+      "caveats": [
+        "Regions are NOAA climate divisions merged until each holds 3 or more qualifying stations and 60 or more station-years [P]; the neighbour is the one whose union is most homogeneous (Hosking-Wallis H1) [P].",
+        "A region's curve pools the raw annual maxima of its stations (no index-flood scaling) [P]; the stations' own values are the spread around it.",
+        "3-s gust at 10 m, open terrain, thunderstorm annual maxima."
+      ],
+      "origin": "crc-lab"
     }
   ],
   "layers": [
@@ -3399,6 +3415,299 @@
             [
               "regional_gumbel_rp100",
               "Gumbel, 1 in 100 years"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gust_regions",
+      "kind": "points",
+      "title": "Gust regions, pooled 1 in 50 years",
+      "file": "data/wind/gust_regions.geojson",
+      "source_id": "gust_regions",
+      "source": "NOAA NCEI climate divisions and GHCNh hourly records 2000\u20132025, regions and fits by crc-lab with crc-framework",
+      "licence": "U.S. government works; attribution requested",
+      "caveat": "A region is one or more NOAA climate divisions [S] merged by crc-lab rules [P]. Its curve pools the raw thunderstorm annual maxima of its stations [P]; the spread is the stations' own values.",
+      "style": {
+        "line": [
+          60,
+          60,
+          60,
+          255
+        ],
+        "width": 2,
+        "hue": 285,
+        "chroma": 0.14,
+        "legend_by_feature": true,
+        "noun": "regions"
+      },
+      "panel_groups": [
+        {
+          "title": "Region",
+          "fields": [
+            [
+              "divisions",
+              "Climate divisions"
+            ],
+            [
+              "attached_divisions",
+              "Divisions added for plants"
+            ],
+            [
+              "station_count",
+              "Stations"
+            ],
+            [
+              "station_years",
+              "Station-years pooled"
+            ],
+            [
+              "plants_in_region",
+              "Plants"
+            ],
+            [
+              "stations_in_region",
+              "Stations in it"
+            ],
+            [
+              "H1",
+              "Hosking-Wallis H1"
+            ],
+            [
+              "homogeneity",
+              "Reading of H1"
+            ],
+            [
+              "flags",
+              "Flags"
+            ]
+          ]
+        },
+        {
+          "title": "Region curve, m/s",
+          "fields": [
+            [
+              "region_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "region_gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "region_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "region_gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ]
+          ]
+        },
+        {
+          "title": "Station spread, m/s",
+          "fields": [
+            [
+              "spread_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "spread_gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "spread_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "spread_gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ]
+          ]
+        },
+        {
+          "title": "Sensitivity: index flood (growth curve x mean station mean), m/s",
+          "fields": [
+            [
+              "index_flood_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "index_flood_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gust_region_stations",
+      "kind": "points",
+      "title": "Gust stations by region",
+      "file": "data/wind/gust_region_stations.geojson",
+      "source_id": "gust_regions",
+      "source": "NOAA NCEI climate divisions and GHCNh hourly records 2000\u20132025, regions and fits by crc-lab with crc-framework",
+      "licence": "U.S. government works; attribution requested",
+      "caveat": "Each station's own GEV thunderstorm curve; its colour is its region.",
+      "style": {
+        "line": [
+          255,
+          255,
+          255,
+          230
+        ],
+        "radius": 6,
+        "width": 1,
+        "hue": 285,
+        "chroma": 0.14,
+        "legend_label": "station, coloured by its region"
+      },
+      "panel_groups": [
+        {
+          "title": "Station",
+          "fields": [
+            [
+              "region",
+              "Region"
+            ],
+            [
+              "division",
+              "Climate division"
+            ],
+            [
+              "fit_years",
+              "Annual maxima fitted"
+            ],
+            [
+              "discordancy",
+              "Hosking-Wallis discordancy D"
+            ]
+          ]
+        },
+        {
+          "title": "This station, m/s",
+          "fields": [
+            [
+              "station_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "station_gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "station_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "station_gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ]
+          ]
+        },
+        {
+          "title": "Its region's curve, m/s",
+          "fields": [
+            [
+              "region_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "region_gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "region_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "region_gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gust_region_plants",
+      "kind": "points",
+      "title": "Plants by gust region",
+      "file": "data/wind/gust_region_plants.geojson",
+      "source_id": "gust_regions",
+      "source": "NOAA NCEI climate divisions and GHCNh hourly records 2000\u20132025, regions and fits by crc-lab with crc-framework",
+      "licence": "U.S. government works; attribution requested",
+      "caveat": "A plant takes its region's curve; the stations' own values are the spread beside it.",
+      "style": {
+        "line": [
+          20,
+          20,
+          20,
+          230
+        ],
+        "radius": 4,
+        "width": 1,
+        "hue": 285,
+        "chroma": 0.14,
+        "legend_label": "solar plant, coloured by its region"
+      },
+      "panel_groups": [
+        {
+          "title": "How the plant's value is made",
+          "fields": [
+            [
+              "region",
+              "Region"
+            ],
+            [
+              "how",
+              "Rule"
+            ]
+          ]
+        },
+        {
+          "title": "Region curve at the plant, m/s",
+          "fields": [
+            [
+              "region_gev_rp50",
+              "GEV, 1 in 50 years"
+            ],
+            [
+              "region_gev_rp100",
+              "GEV, 1 in 100 years"
+            ],
+            [
+              "region_gumbel_rp50",
+              "Gumbel, 1 in 50 years"
+            ],
+            [
+              "region_gumbel_rp100",
+              "Gumbel, 1 in 100 years"
+            ]
+          ]
+        },
+        {
+          "title": "Beside it, m/s",
+          "fields": [
+            [
+              "spread_gev_rp50",
+              "Station spread, GEV 1 in 50 years"
+            ],
+            [
+              "spread_gumbel_rp50",
+              "Station spread, Gumbel 1 in 50 years"
+            ],
+            [
+              "idw_gev_rp50",
+              "3 nearest stations, GEV 1 in 50 years (comparison)"
+            ],
+            [
+              "idw_gumbel_rp50",
+              "3 nearest stations, Gumbel 1 in 50 years (comparison)"
+            ],
+            [
+              "asset_id",
+              "Asset id"
             ]
           ]
         }
