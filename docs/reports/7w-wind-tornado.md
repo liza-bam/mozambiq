@@ -193,17 +193,19 @@ over the box; length and width independent. Damage side: every fragility and rat
 1. Plant gust: regional pooled curve or station IDW as the default? (proposed: regional, IDW as spread)
 2. EF3+ pooling region: box + 2° includes central Oklahoma (two EF5s). A Texas-only "North Texas" polygon is
    the alternative; the box-only variant raises P(≥EF3) by about a third.
-3. **ASOS gust definition [L]** (new research run, `tx-wind-run1-2026-12-13.md`, being checked): 5-s discrete
-   average (cup) before the sonic anemometer, 3-s running average after (NWS TIN 02-30A, 2003, installs
-   by station). This build already breaks each station at NIST's sonic date (16 stations; ×1.03 before,
-   ×1.0 after); the other 6 take ×1.03 throughout (at most 3% high after their install).
-   NIST also quotes ×1.065 as a theoretical alternative [S]; ×1.03 is used.
-4. **ASOS QC "Test 10" [L]** (Cook 2023, 2024): from 2013 it culled the peak in about 10% of convective
-   events, now 0.23–0.33% (about 1 kn on the 50-year value); Cook's floor sets a station's 50-year value no
-   lower than its neighbours' mean. Not applied; candidate sensitivity.
-5. **EG treatment [L]**: Edwards et al. 2018 suggest bulk research drop in-situ EGs below 73 mph or multiply by
-   0.8; no regional factor is published. Consistent with W3 here (EG for occurrence, ÷1.25 where a magnitude
-   is used).
+3. **ASOS gust definition** [S, TIN 02-30A, 10 Mar 2003, checked by the coordinator's reader]: 5-s
+   average before the sonic anemometer, 3-s running average after. The notice gives no install dates, so
+   each station's break is taken from station metadata: NIST's sonic date for 16 stations (×1.03 before,
+   ×1.0 after); the other 6 have no stated date and take ×1.03 throughout (at most 3% high after their
+   install) — their break dates are open. Durst ×1.03 [S] is the factor used; NIST's 1.065 comes from a
+   theoretical formulation, not the Durst curve, and is not used.
+4. **ASOS QC culling** [S, Cook 2023]: about 10% of the false-positive culls remove the peak, and the events
+   affected are about 0.23–0.76%. The NWS IFWS QC primer says 0.33% of good data is lost, Cook says 0.033%:
+   unresolved. Small effect; Cook's neighbour floor (a station's 50-year value no lower than its neighbours'
+   mean) is a candidate sensitivity, not applied.
+5. **EG treatment** [S, Edwards et al. 2018]: for bulk research, drop in-situ EGs below 73 mph or multiply all
+   estimates by 0.8; no regional factor is published. Consistent with W3 here (EG for occurrence, ÷1.25 =
+   ×0.8 where a magnitude is used).
 6. Tornado widths: SPC recorded mean width before 1995 and maximum width from 1995 [L]; the EF-era fit
    (2007 on) avoids that break, and the 1995–2006 sensitivity is on maximum widths too.
 7. Along-path rating variation is not modelled (conservative). NUREG/CR-4461 gives intensity-by-area
@@ -217,6 +219,7 @@ over the box; length and width independent. Damage side: every fragility and rat
 ## 9. Commits and checks
 
 Commits on `hail/stage-wt`: Stage T (tracks, Weibulls, crossing), W.4 (spec, curves, vectors), Stage W
-(stations, separation, NIST, fits, Storm Events), report and docs. CI: see the final commit message.
+(stations, separation, NIST, fits, Storm Events), report and docs. `just regen` changed only the
+inventory date stamp (put back); `set -o pipefail && bash tools/ci.sh` passed on 2026-12-13.
 
 Model: all work in this stage by Opus 5.5 (one agent; token count not reported by the tool).
