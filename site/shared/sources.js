@@ -150,7 +150,7 @@ const EMPTY_HINT = {
   tracks: "Pick a storm in the list or on the map. Its track is emphasised, its wind extent is shaded, and the time bar under the map plays it with the storm reports of those days near its track.",
   "points-binary": "Click a report on the map, or switch on the date window and click a mark on the timeline. The report is ringed on the map.",
   "h3-cells": "Click a cell for its curve: the values at every return period, as crc-sdk evaluated them. The cell is outlined on the map.",
-  "h3-compare": "Click a cell to see hail days per year from all four sources side by side. The cell is outlined on the map.",
+  "h3-compare": "Click a cell to see its values from every source side by side. The cell is outlined on the map.",
   points: "Pick a station in the list or on the map for its published levels or fitted curve. The station is ringed on the map.",
 };
 

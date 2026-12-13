@@ -416,3 +416,25 @@ EF3+ from that box grown by 2°, as decided); `python -m crc_lab.wind.build --ex
 takes the stations within 50 km of Texas and the reports inside it. For wind the regional curve then
 pools every Texas station, which mixes climates (coast, Panhandle, west): a per-region pooling is a
 choice for Yuri before the statewide numbers are read. `--extent` also takes `south,north,west,east`.
+
+## 12. Wind on the hail page (Hail evidence)
+
+Two crc-lab sources in `site/layers.json`, built from `data/wind/` by `just wind-site`
+(`src/crc_lab/wind/site_layer.py`; files committed under `site/data/wind/`, data card
+`site/data/wind/card.json`):
+
+- **Thunderstorm gust reports per cell** (`wind_reports`, kind `h3-compare`): measured (MG) and
+  estimated (EG) thunderstorm gust reports per year in each of the 363 H3 r5 cells of the focus box,
+  2006–2025, one at a time, swiped or as a ratio; a cell's panel adds the largest measured gust. The
+  source, layer caveat and cell panel say: regional screening (a cell is about 253 km²), an empty
+  cell may be unobserved, estimated gusts give occurrence only. The comparison view of the hail
+  sources was generalised for it (layer-keyed state, optional reporting rate, a named extra value).
+- **Thunderstorm gust stations** (`wind_stations`, kind `points`): the 22 qualifying stations, each
+  with its GEV thunderstorm curve to 1 in 50 years (the number shown in the list and on hover); the
+  panel gives the station's GEV and Gumbel 50- and 100-year gusts beside the regional pooled ones
+  (39.0 / 40.9 GEV, 42.1 / 45.1 Gumbel). Two GHCNh ids are named ALTUS AFB (USW00003981, USAF
+  723528; USW00013902, USAF 723520; about 40 km apart, different annual maxima): labelled with their
+  ids.
+
+Checks: `just site-hail` (8 layers), `node tools/smoke.mjs <dir> <url> 1440 900 --no-demo` with new
+checks for both sources.

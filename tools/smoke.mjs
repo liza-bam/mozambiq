@@ -135,8 +135,8 @@ const escape = async () => { await ev("document.dispatchEvent(new KeyboardEvent(
 const fits = () => J("({ page: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth, pane: (() => { const p = document.getElementById('tab-sources'); return p.scrollWidth <= p.clientWidth + 1; })(), cols: [...document.querySelectorAll('#tab-sources > .col')].every((c) => c.scrollWidth <= c.clientWidth + 1) })");
 // every control of the selected source sits above the fold, without scrolling the column
 const controlsVisible = () => J("(() => { const ctl = document.querySelector('#source-panel .ctl:not(.hidden)'); const els = [...ctl.querySelectorAll('input, select, button')].filter((e) => e.offsetParent && !e.closest('.list') && !e.closest('#events-types')); const bottom = Math.max(0, ...els.map((e) => e.getBoundingClientRect().bottom)); const lists = [...ctl.querySelectorAll('.list, #events-types')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().top); return { n: els.length, bottom: Math.round(bottom), listTop: Math.round(Math.max(0, ...lists)), h: innerHeight, scrolled: document.querySelector('.src-scroll').scrollTop }; })()");
-const UNIT = { storm_events: /inches/, storm_curves: /\bmm\b/, hail_compare: /hail days per year/, ibtracs: /\bkt\b/, coops: /\bm\b/, ghcnh: /degC|°C/, era5: /°C/, crc_open: /°C/, jrc_flood: /\bm\b/, flood_evidence: /gauges/ };
-const KIND = { storm_events: "events", storm_curves: "cells", hail_compare: "compare", ibtracs: "tracks", coops: "stations", ghcnh: "stations", era5: "cells", crc_open: "cells", jrc_flood: "cells", flood_evidence: "stations" };
+const UNIT = { storm_events: /inches/, storm_curves: /\bmm\b/, hail_compare: /hail days per year/, wind_reports: /reports per year/, wind_stations: /m\/s/, ibtracs: /\bkt\b/, coops: /\bm\b/, ghcnh: /degC|°C/, era5: /°C/, crc_open: /°C/, jrc_flood: /\bm\b/, flood_evidence: /gauges/ };
+const KIND = { storm_events: "events", storm_curves: "cells", hail_compare: "compare", wind_reports: "compare", wind_stations: "stations", ibtracs: "tracks", coops: "stations", ghcnh: "stations", era5: "cells", crc_open: "cells", jrc_flood: "cells", flood_evidence: "stations" };
 const walk = async (tab, origin) => {
   await openTab(tab);
   const want = registry.sources.filter((s) => s.origin === origin && s.id !== "solar_plants").map((s) => s.id);
@@ -184,6 +184,20 @@ const stationClick = async (id) => {
   await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
 };
 const perSource = {
+  wind_reports: async () => {
+    const lg = await legendText(); check("wind_reports: legend opens on measured gusts per year", /Measured gusts/.test(lg) && /2006–2025/.test(lg), lg);
+    const cell = await J("(() => { const c = S.cmp; const v = c.data.sources.MG.values; let best = 0; v.forEach((x, i) => { if (x > v[best]) best = i; }); const [lat, lon] = h3.cellToLatLng(c.data.cells[best]); return { cell: c.data.cells[best], lat, lon }; })()");
+    const hover = await clickMap(cell.lon, cell.lat);
+    check("wind_reports: hover readout lists measured and estimated gusts with the unit", hover.shown && /reports per year/.test(hover.text) && /Estimated/.test(hover.text), hover);
+    const d = await detailState(); const meta = await text("detail-meta");
+    check("wind_reports: cell click fills the detail column with the largest measured gust", d.open && d.table === 3 && (await ev("document.querySelectorAll('#chart .bar').length")) === 2 && meta.includes(cell.cell) && /Largest measured gust/i.test(meta) && !/reporting rate/i.test(meta), { d, meta });
+    check("wind_reports: the caveat says screening, unobserved and occurrence only", /Regional screening/.test(await text("detail-foot")) && /unobserved/.test(await text("detail-foot")) && /occurrence only/.test(await text("detail-foot")));
+    await shot("s-wind_reports-cell");
+    await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
+  },
+  wind_stations: async () => {
+    await stationClick("wind_stations");
+  },
   storm_events: async () => {
     const lg = await legendText(); check("storm_events: legend lists the report types with counts", /Hail, inches [\d,]+/.test(lg) && /Thunderstorm Wind, knots [\d,]+/.test(lg), lg);
     await setValue("events-from", 2023);
