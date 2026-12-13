@@ -45,7 +45,7 @@
    "value": 10
   }
  ],
- "created_at": "2026-12-01T12:07:46Z",
+ "created_at": "2026-12-13T05:21:06Z",
  "figures": [
   "docs/flood/figures/f8/storm_indices.png",
   "docs/flood/figures/f8/strip_2016_2025.png",
@@ -63,7 +63,7 @@
   {
    "bytes": 214857,
    "path": "site/flood/data/f8/results.json",
-   "sha256": "6800b42aef7aebe02cf1358ed9f21bede12c9603afeb1de2b591fd6dd3db339f",
+   "sha256": "80af1b992804f13e16e71e67faf517db1f312c063df9785cdd0b4b06b5479b76",
    "url": ""
   },
   {
@@ -318,8 +318,8 @@
  "passed": true,
  "schema": "flood_lab/0.1",
  "software": {
-  "crc-framework": "1.1.0",
-  "crc-sdk": "1.1.0",
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
   "python": "3.12.11"
  },
  "stage": "F8",

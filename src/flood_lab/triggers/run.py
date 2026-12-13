@@ -439,7 +439,9 @@ def run(root: Path | None = None) -> dict:
     write_text_atomic(
         OUT / "day_rain.csv", daily.loc["2016-01-01":"2025-12-30"].to_csv(float_format="%.4g")
     )
-    write_text_atomic(OUT / "day_indices.csv", di.to_csv(float_format="%.6g"))
+    # shortest round-trip digits (V12 decision 6, 2026-12-13): the published table decides by
+    # itself whether a day meets an attachment (B3 §2: 2025-08-13 at 1 of 12 sensors)
+    write_text_atomic(OUT / "day_indices.csv", di.to_csv())
     write_text_atomic(OUT / "day_by_source.csv", table.to_csv(float_format="%.6g"))
     write_text_atomic(OUT / "fused.csv", fused.to_csv(float_format="%.6g"))
     results = {
