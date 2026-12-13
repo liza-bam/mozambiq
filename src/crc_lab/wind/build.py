@@ -32,6 +32,28 @@ DEFAULT_EXCLUDE = {
 }
 
 
+#: [D proposed 2026-12-13, awaiting Yuri] a station whose thunderstorm annual maxima are censored at the
+#: 25-kt floor in more than this share of its complete years is left out: its remarks rarely or never
+#: carry a peak wind, so the floor stands in for unmeasured gusts and would pull its region's index
+#: down. No station of the pilot box comes near it (largest share 0.04); statewide it drops four.
+#: ``--keep-censored`` keeps them.
+MAX_CENSORED_SHARE = 0.5
+
+
+def censored_exclusions(summaries: list[dict], limit: float = MAX_CENSORED_SHARE) -> dict[str, str]:
+    """Station id to reason for stations whose thunderstorm maxima are mostly at the reporting floor."""
+    out = {}
+    for e in summaries:
+        years = e.get("complete_years") or 0
+        if "fits_T" in e and years and e["T_censored_years"] / years > limit:
+            out[e["station"]] = (
+                f"{e['T_censored_years']} of {years} thunderstorm annual maxima censored at the 25-kt "
+                f"reporting floor (more than {limit:.0%}): peak-wind remarks rarely or never reported "
+                "[D proposed 2026-12-13]"
+            )
+    return out
+
+
 def exclusions(extra: list[str], use_default: bool = True) -> dict[str, str]:
     """Station id to reason: the default list (unless switched off) plus ``--exclude`` ids."""
     out = dict(DEFAULT_EXCLUDE) if use_default else {}
@@ -91,6 +113,11 @@ def main(argv: list[str] | None = None) -> int:
         "--no-default-exclude",
         action="store_true",
         help="keep the stations of the default exclusion list in the fits and pools",
+    )
+    parser.add_argument(
+        "--keep-censored",
+        action="store_true",
+        help=f"keep stations with more than {MAX_CENSORED_SHARE:.0%} of thunderstorm maxima at the floor",
     )
     parser.add_argument(
         "--extent",
@@ -213,6 +240,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{s.id} {s.name}: {entry.get('complete_years')} years, {entry.get('peaks')} peaks")
 
     excluded = exclusions(args.exclude, not args.no_default_exclude)
+    if not args.keep_censored:
+        for sid, why in censored_exclusions(summaries).items():
+            excluded.setdefault(sid, why)
     for e in summaries:
         if e["station"] in excluded:
             e["excluded"] = excluded[e["station"]]

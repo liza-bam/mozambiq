@@ -28,6 +28,16 @@ def _r(value: float | None, digits: int = 2) -> float | None:
     return None if value is None else round(float(value), digits)
 
 
+def _lv(fit: dict, rp: str, digits: int = 1) -> float | None:
+    """A return level of a fit, or None when crc-framework's fit failed (the summary keeps why)."""
+    return _r(fit.get("levels", {}).get(rp), digits)
+
+
+def _station_curve(fits: dict) -> tuple[str, dict]:
+    """The family drawn as a station's own curve: GEV, or Gumbel where the GEV fit failed."""
+    return ("gev", fits["gev"]) if "levels" in fits["gev"] else ("gumbel", fits["gumbel"])
+
+
 def cells_payload(layer: dict) -> dict:
     first, last = layer["years"]
     cells = sorted(layer["cells"], key=lambda c: c["cell"])
@@ -74,6 +84,7 @@ def stations_payload(summary: dict) -> dict:
             continue
         gev = s["fits_T"]["gev"]
         gum = s["fits_T"]["gumbel"]
+        family, own = _station_curve(s["fits_T"])
         props = {
             # two GHCNh ids carry the name ALTUS AFB (USAF 723528 and 723520, about 40 km apart, different records)
             "label": s["name"].title() + (f" ({s['id']})" if names.count(s["name"]) > 1 else ""),
@@ -82,11 +93,11 @@ def stations_payload(summary: dict) -> dict:
             "complete_years": s.get("complete_years"),
             "years": f"{s.get('complete_first')}–{s.get('complete_last')}",
             "fit_years": gev["n"],
-            "gev_rp50": _r(gev["levels"]["rp50"], 1),
-            "gev_rp100": _r(gev["levels"]["rp100"], 1),
-            "gumbel_rp50": _r(gum["levels"]["rp50"], 1),
-            "gumbel_rp100": _r(gum["levels"]["rp100"], 1),
-            "gev_xi": _r(gev["xi"], 3),
+            "gev_rp50": _lv(gev, "rp50"),
+            "gev_rp100": _lv(gev, "rp100"),
+            "gumbel_rp50": _lv(gum, "rp50"),
+            "gumbel_rp100": _lv(gum, "rp100"),
+            "gev_xi": _r(gev.get("xi"), 3),
             "regional_gev_rp50": _r(regional["gev"]["levels"]["rp50"], 1),
             "regional_gev_rp100": _r(regional["gev"]["levels"]["rp100"], 1),
             "regional_gumbel_rp50": _r(regional["gumbel"]["levels"]["rp50"], 1),
@@ -95,10 +106,11 @@ def stations_payload(summary: dict) -> dict:
             "standardisation": s.get("standardisation"),
             "curve": {
                 "return_periods": list(RPS),
-                "values": [_r(gev["levels"][f"rp{t}"], 2) for t in RPS],
+                "values": [_lv(own, f"rp{t}", 2) for t in RPS],
                 "unit": "m/s",
                 "note": (
-                    f"GEV fitted to {gev['n']} thunderstorm annual maxima (3-s gust, 10 m, open terrain), "
+                    f"{family.upper() if family == 'gev' else 'Gumbel (the GEV fit failed)'} fitted to "
+                    f"{own['n']} thunderstorm annual maxima (3-s gust, 10 m, open terrain), "
                     "crc-framework; the panel also gives Gumbel and the regional pooled curve."
                 ),
             },
@@ -270,17 +282,20 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
                         "fit": bounds[r["id"]],
                         "division": st.get("division"),
                         "fit_years": st["fits_T"]["gev"]["n"],
-                        "station_gev_rp50": _r(st["fits_T"]["gev"]["levels"]["rp50"], 1),
-                        "station_gev_rp100": _r(st["fits_T"]["gev"]["levels"]["rp100"], 1),
-                        "station_gumbel_rp50": _r(st["fits_T"]["gumbel"]["levels"]["rp50"], 1),
-                        "station_gumbel_rp100": _r(st["fits_T"]["gumbel"]["levels"]["rp100"], 1),
+                        "station_gev_rp50": _lv(st["fits_T"]["gev"], "rp50"),
+                        "station_gev_rp100": _lv(st["fits_T"]["gev"], "rp100"),
+                        "station_gumbel_rp50": _lv(st["fits_T"]["gumbel"], "rp50"),
+                        "station_gumbel_rp100": _lv(st["fits_T"]["gumbel"], "rp100"),
                         **{f"region_{k}": v for k, v in lv.items()},
                         "discordancy": None if d is None else round(d, 2),
                         "curve": {
                             "return_periods": list(RPS),
-                            "values": [_r(st["fits_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
+                            "values": [
+                                _lv(_station_curve(st["fits_T"])[1], f"rp{t}", 2) for t in RPS
+                            ],
                             "unit": "m/s",
-                            "note": "This station's own GEV; the region's curve is in the panel beside it.",
+                            "note": "This station's own GEV (Gumbel where the GEV fit failed); the "
+                            "region's curve is in the panel beside it.",
                         },
                     },
                 }
