@@ -40,14 +40,28 @@ observations support.
 2. **Radius:** decided 2026-12-13: 10 m stays, as a stated placeholder [P]. It is measured from the
    point in the City's table (rule M-1), not from the footprint; a footprint-based search is a
    candidate for later.
-3. **GHCNh 61.0 °C:** draft a finding for `local/upstream-review.md`?
-4. **New outcome word:** B1 added `reported` to the record vocabulary, for screens and comparisons in
-   the validation tier only. Accept it?
-5. **Placeholders:** B1's step thresholds per GHCNh element were chosen before the first run and are
-   [P]. Review them.
-6. **B3:**
-   - Should FM8 also avoid below-floor damage?
-   - Print F8's day indices with more digits?
-   - Commit F6's building event table (4.8 MB)?
-   - Drop the robust z for Brooklyn?
-7. **Release:** rebuild flood-nyc-v0.2 with the decided changes (rounding, data card sentences)?
+3. **GHCNh 61.0 °C:** decided 2026-12-13: drafted as CRC-043-GHC (proposed) in
+   `local/upstream-review.md` (git-ignored; backup `upstream-review.md.bak-20261213`), worded as
+   documented, observed, consequence. The report of 2016-10-21T22:35 at USW00000230 (Austin Executive
+   Airport) carries NOAA's quality code 5 and lies inside crc-sdk's range of −93.2 to 61.8 °C. Not
+   entered in `findings.toml`, nothing sent; it waits for his review there.
+4. **New outcome word:** decided 2026-12-13: `reported` is accepted into the record vocabulary,
+   for the validation tier's screens and comparisons only. Stated in `method.md` §2 (outcome table),
+   `core/records.py` (`OUTCOMES`), plan §7 and V11's reading notes; the validation page shows it
+   like "not checked".
+5. **Placeholders:** decided 2026-12-13: B1's GHCNh step thresholds (10 °C for temperature and dew
+   point, 10 hPa for sea-level pressure, between reports at most 3 h apart) are reviewed and accepted as
+   a start. They stay [P]. Noted in the plan's §4 table, in `validation_tier/checks.py` and in V11.
+6. **B3:** decided 2026-12-13, all four as proposed (B3 report §7, check version 2):
+   - FM8 now also avoids a sealed building's below-floor damage (main reading "zero"; CH-41,
+     `algorithms.md` §20). F7 was rerun; F6 was not needed. Of the 2,409 buildings that gained nothing,
+     all 2,409 now gain. Brooklyn's avoided EAL at 0.9 m went from $55.22 M to $77.69 M, and buildings
+     with a benefit from 3,776 to 5,836. The citywide `dfp3ft` columns change with it (decision 7).
+   - F8's day indices are printed with round-trip digits; 2025-08-13 is decided by the table itself.
+   - F6's building event table is committed (`site/flood/data/f6/`, 4.8 MB), and B3 reads it there.
+   - The robust z screen is dropped for Brooklyn; the record carries `check_version` 2.
+7. **Release:** decided 2026-12-13: flood-nyc-v0.2 is built (rounding, data card sentences, the rain
+   sentence of decision 1, FM8 of decision 6) into `data/release/flood-nyc-v0.2/` (git-ignored). The
+   citywide map's data is made from it. City rain and storm-tide totals are unchanged; only the
+   dry-floodproofing columns move. Not published: the command and the links to move afterwards are in
+   `docs/flood/release-notes/flood-nyc-v0.2.md`.
