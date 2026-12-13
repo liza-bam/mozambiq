@@ -74,6 +74,8 @@ def _copy_atomic(src: Path, dst: Path) -> None:
     tmp = dst.with_name(dst.name + ".part")
     tmp.write_bytes(src.read_bytes())
     tmp.replace(dst)
+
+
 RETURN_PERIODS = (10, 100, 500)
 LEVELS = tuple(1 - 1 / t for t in RETURN_PERIODS)
 #: FR8: bootstrap resamples and seed [P]
