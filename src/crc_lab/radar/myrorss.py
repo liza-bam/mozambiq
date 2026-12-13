@@ -3,8 +3,9 @@
 
 MYRORSS (Multi-Year Reanalysis of Remotely Sensed Storms, NSSL / NCEI) reprocessed the WSR-88D
 archive with the WDSS-II algorithms of its time: single-polarisation radars and RUC model
-environments. Its MESH is the Witt et al. (1998) formula on the 0.01 degree CONUS grid, one sparse
-netCDF (gzipped) per volume, about every 5 minutes, ~296 files a day.
+environments. Its MESH is assumed to be the Witt et al. (1998) formula, like operational MRMS: no
+source read states it (run 3 check #55; open item in report 7). One sparse netCDF (gzipped) per
+volume on the 0.01 degree CONUS grid, about every 5 minutes, ~296 files a day.
 
 A day folder ``YYYY/MM/DD`` holds the volumes from about 11:35 UTC on that date to about 12:08 UTC
 on the next: a convective day. Only files with a time in [D 12:00, D+1 12:00) UTC are read (the

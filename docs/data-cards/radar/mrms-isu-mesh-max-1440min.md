@@ -12,3 +12,4 @@ Known biases and limits:
 
 - Window shifted by up to 60 minutes on some days (irregular file times).
 - Before MRMS v12.0 (2020-10-14); MESH formula unchanged as far as the release notes say (checked #1).
+- Retention risk: the Iowa Environmental Mesonet announced on 2026-08-09 that it is scaling back its MRMS archive and may reprocess it (run 3 check #65; still listed on 2026-12-13). The cached daily cuts under `data/cache/mrms-isu/` and their manifest are kept so that a rebuild does not depend on the server; they cannot be fetched again if the archive goes.

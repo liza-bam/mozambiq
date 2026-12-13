@@ -971,10 +971,12 @@ report is a separate column (p_report), not part of the conversion; frequency st
 ≥ 19 mm (after the 127 mm cap) with at least 4 pixels; anchor = rounded centroid pixel; orientation and
 length/width from the principal axes of the pixel cloud (4 standard deviations). Every pixel carries its range
 to the nearest WSR-88D and the 0.5° beam height (4/3 earth radius). MYRORSS pixel MESH is quantile-mapped to
-MRMS on swaths centred in domain D1; GridRad-Severe overlaps (2010–2011, 2020–2023) give area ratios at 25 and
-50 mm and a bridged map as a check (R7).
+MRMS on swaths centred in domain D1. Since Stage R2 (decision of 2026-12-13) the main map is bridged through
+GridRad-Severe: MYRORSS quantiles → GridRad 2010–2011 → GridRad 2020–2023 → MRMS, on the overlap days; the
+climatological map (same hail climate assumed in both periods) is the sensitivity. The overlaps also give area
+ratios at 25 and 50 mm (R7). MYRORSS MESH is assumed to be the Witt formula (no source states it).
 
-**Parameters:** 4 pixels [P]; climatological era map [P] (assumes the same hail climate in both periods).
+**Parameters:** 4 pixels [P]; bridged era map (decided), climatological as sensitivity.
 
 **Weakness.** A daily maximum merges storms that touch; the radar list is today's network.
 
@@ -1025,6 +1027,29 @@ cell and period; (c) reports undercount even in the mask.
 
 **Code:** `src/crc_lab/radar/stage_r.py`.
 
+## 48. Lightning confirmation of the calibration pairs (R3, Stage R2)
+
+**For:** removing MESH that no lightning supports (non-meteorological echo, artefacts) before pairing with
+reports, as Wendt & Jirak 2021 did.
+
+**Rule.** A daytime MESH pixel (≥ 19 mm, ≤ 127 mm) keeps its value only if the MRMS NLDN cloud-to-ground density
+is positive within 40 km of it in the hour in which the pixel reached its daytime maximum (the hour ending at the
+valid time of the hourly `MESH_Max_60min` file that holds it). The hour's lightning is the union of the twelve
+trailing 5-min fields at :05 … :00. Distance: Euclidean distance transform on the 0.01° grid with 1.11 km by
+0.93 km cells (33.25°N). Pixels that fail drop below 19 mm; unit-days and reports stay, so with and without
+lightning the same unit-days are scored. Hours before the NLDN grids start (2020-10-14 21:14 UTC) keep their pixels.
+
+**Night check (R13).** Night MESH of a unit = largest 24-hour MESH among its pixels whose 24-hour value exceeds
+the daytime value; paired with reports at 03:15–12:00 UTC; the conversion is refitted on those pairs when there
+are at least 30 [P].
+
+**Parameters:** 40 km and same hour [S] (Wendt & Jirak 2021); 5-min product, trailing window (measured).
+
+**Weakness.** Real-time NLDN ingest, not Vaisala's QC archive; CG only; flat-grid distance; no lightning for
+MYRORSS or the Iowa State year (they are not in the pairs).
+
+**Code:** `src/crc_lab/radar/lightning.py`, `pairs.py` (`lightning_ok`, `night_pairs`).
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |
@@ -1040,5 +1065,5 @@ cell and period; (c) reports undercount even in the mask.
 | Gust at a plant | 3 nearest qualifying stations | as the stations |
 | Tornado rate EF0–EF2 | focus box (about 129,000 km²) | 2007–2025 |
 | Tornado rate EF3+ | focus box grown by 2° | 2007–2025 |
-| Stage R conversion (MESH to size) | H3 resolution 6 units in the population mask, focus box | daytime, 2020-10-15 to 2025 |
+| Stage R conversion (MESH to size) | H3 resolution 6 units in the population mask, focus box; MESH pixels confirmed by lightning within 40 km | daytime, 2020-10-15 to 2025; lightning in the pixel's hour |
 | Stage R event rate | domain D1 (focus box + 1°) | MRMS 2019-09-28 to 2025 |

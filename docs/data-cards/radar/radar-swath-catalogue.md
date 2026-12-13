@@ -11,4 +11,5 @@ Known biases and limits:
 
 - Frequency from 6.2 years of MRMS: short; the event set inherits that sampling error.
 - Transposition assumes a homogeneous domain; see the domain sensitivity in report 7.
+- MYRORSS MESH is mapped to MRMS with the bridged through GridRad-Severe (decision of 2026-12-13) quantile map. The freezing levels behind each archive's MESH come from different models: RUC (MYRORSS), MERRA-2 (GridRad-Severe) and MRMS's own analyses (RAP, later HRRR: [L]) (run 3 check, conflict 4).
 - Every converted size is a quantile of reported size given MESH: it inherits the reports' size biases (coins and balls, rounding).

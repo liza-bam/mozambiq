@@ -187,11 +187,17 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=Path, default=Path("data/cache/mrms-daytime"))
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument(
+        "--box",
+        choices=("focus", "texas"),
+        default="focus",
+        help="days with MESH >= 19 mm in the focus box (default) or anywhere in the Texas box mrms.BOX",
+    )
     a = parser.parse_args()
     import socket
 
     socket.setdefaulttimeout(60)  # a stalled connection must fail, not hang a worker
-    days = candidate_days(a.daily)
+    days = candidate_days(a.daily, FOCUS if a.box == "focus" else mrms.BOX)
     if a.limit:
         days = days[: a.limit]
     print(json.dumps(fetch_days(days, a.cache, workers=a.workers)))

@@ -32,6 +32,17 @@ def _manifest(path: Path) -> dict[str, Any]:
     return {"counts": counts, "first": first, "last": last, "bytes": nbytes}
 
 
+def _nldn(root: Path) -> str:
+    path = root / "data/cache/nldn/manifest.json"
+    if not path.exists():
+        return "not fetched"
+    m = json.loads(path.read_text())
+    return (
+        f"{m['days']} days, {m['hours']} hours, {m['files']} files read, {m['missing_files']} missing on the server, "
+        f"{m['bytes'] / 1e6:.0f} MB over the network, {m['seconds'] / 60:.0f} min with 8 threads"
+    )
+
+
 def _card(title: str, rows: list[tuple[str, str]], notes: list[str]) -> str:
     out = [f"# Data card: {title}", "", "| Field | Value |", "| --- | --- |"]
     out += [f"| {k} | {v} |" for k, v in rows]
@@ -73,7 +84,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                 ),
                 (
                     "Era",
-                    "single-polarisation WSR-88D, WDSS-II, RUC environments (R6); MESH by Witt et al. 1998",
+                    "single-polarisation WSR-88D, WDSS-II, RUC environments (R6); MESH assumed to be the Witt et al. (1998) formula: no source read states it (run 3 check #55), open item in report 7",
                 ),
                 ("Days read", str(eras.get("myrorss", {}).get("days_read", "n/a"))),
             ],
@@ -81,7 +92,8 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                 "MESH is an upper-quantile index of hail size, not observed size (R1).",
                 "The grid corner (55.005 N, -130.005) is taken as the first pixel centre, which places the pixels on the MRMS centres; if it were the outer edge, the pixels are 0.005 degree off.",
                 "Reprocessed with the algorithms and environments of its time; its MESH distribution differs from MRMS (era table in report 7). It is used only for the swath library, after quantile mapping, never for frequency.",
-                "A day folder with no MESH files is a gap, not a hail-free day; it is not counted as read.",
+                "A day folder with no MESH files is a gap, not a hail-free day; it is not counted as read. The 120 empty folders are the nine dates the OSF wiki lists as missing (19980613, 19990116, 19990127, 19990829, 19991001, 20000101, 20000504, 20020417, 20040106; folder dates, labelled one day later here) and the 111 label days 1998-01-02 to 1998-04-22 before the archive starts (run 3 check #57).",
+                "Eight day folders fail to decode on every try (some files unreadable) and are gaps, accepted by Yuri on 2026-12-13: 2003-05-10, 2004-06-07, 2006-07-06, 2007-06-04, 2007-06-10, 2007-10-19, 2008-07-27, 2009-10-13 (label dates).",
             ],
         ),
         "mrms-isu-mesh-max-1440min.md": _card(
@@ -111,6 +123,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
             [
                 "Window shifted by up to 60 minutes on some days (irregular file times).",
                 "Before MRMS v12.0 (2020-10-14); MESH formula unchanged as far as the release notes say (checked #1).",
+                "Retention risk: the Iowa Environmental Mesonet announced on 2026-08-09 that it is scaling back its MRMS archive and may reprocess it (run 3 check #65; still listed on 2026-12-13). The cached daily cuts under `data/cache/mrms-isu/` and their manifest are kept so that a rebuild does not depend on the server; they cannot be fetched again if the archive goes.",
             ],
         ),
         "mrms-daytime-mesh.md": _card(
@@ -180,6 +193,34 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                 "32 km grid, 3-hourly: an environment, not a storm; one time per day (21 UTC of the first date) [P]."
             ],
         ),
+        "nldn-lightning.md": _card(
+            "MRMS NLDN cloud-to-ground lightning density, 5-min, hours of the calibration pairs",
+            [
+                (
+                    "Source",
+                    "NOAA Open Data, AWS `noaa-mrms-pds`, `CONUS/NLDN_CG_005min_AvgDensity_00.00/` (MRMS gridding of Vaisala NLDN CG flashes; flashes per min per km², 0.01 degree CONUS grid)",
+                ),
+                ("Fetched", f"2026-12-13 ({_nldn(root)})"),
+                (
+                    "Licence",
+                    "NOAA open data (NODD): open to the public and can be used as desired; cite NLDN (Vaisala) and MRMS",
+                ),
+                (
+                    "Coverage",
+                    "product from 2020-10-14 21:14 UTC; fetched only for the hours (12 files each, :05 to :00) in which a focus-box pixel has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; cut to 31.4-35.1 N, 101.6-95.4 W (focus box + 0.6 degree); only flashed cells kept",
+                ),
+                (
+                    "Use",
+                    "R3 lightning rule for the calibration pairs: a MESH pixel counts only with a CG flash within 40 km in the hour of its maximum [S] (Wendt & Jirak 2021)",
+                ),
+            ],
+            [
+                "MRMS's real-time NLDN ingest, not Vaisala's quality-controlled archive: flashes that NLDN later reclassifies or relocates are as received.",
+                "Cloud-to-ground only (no intra-cloud), as Wendt & Jirak used; no polarity.",
+                "Window convention measured, not documented: the 5-min field at t is the mean of the 1-min fields t-4 ... t (correlation 0.996 on 2024-05-16 22:00 UTC); the grib message says only 'instant'.",
+                "Hours before the product starts (the first hours of 2020-10-15) have no data; pixels there are kept.",
+            ],
+        ),
         "nexrad-sites.md": _card(
             "WSR-88D sites (NCEI HOMR list)",
             [
@@ -221,6 +262,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
             [
                 "Frequency from 6.2 years of MRMS: short; the event set inherits that sampling error.",
                 "Transposition assumes a homogeneous domain; see the domain sensitivity in report 7.",
+                f"MYRORSS MESH is mapped to MRMS with the {results.get('era_map_used', 'n/a')} quantile map. The freezing levels behind each archive's MESH come from different models: RUC (MYRORSS), MERRA-2 (GridRad-Severe) and MRMS's own analyses (RAP, later HRRR: [L]) (run 3 check, conflict 4).",
                 "Every converted size is a quantile of reported size given MESH: it inherits the reports' size biases (coins and balls, rounding).",
             ],
         ),

@@ -15,8 +15,10 @@ report size in it.
 * Reports: NOAA Storm Events hail (Texas table), point = begin point, time = begin time (UTC),
   daytime when 12:00 <= t < 03:15 UTC (Kopp: reports to 21:15 local) [P adapted]. Convective day:
   the day ending at 12 UTC after the report.
-* Lightning (R3, decision R-d): no processed lightning source yet. ``lightning_ok`` takes an
-  optional mask of (day, unit) pairs with lightning within 40 km and 1 hour; ``None`` keeps all.
+* Lightning (R3, decision R-d): optional. With a ``lightning.Lightning`` reader, ``lightning_ok``
+  keeps a daytime MESH pixel only if a CG flash fell within 40 km of it in the hour of its daytime
+  maximum [S] (Wendt & Jirak 2021); other pixels drop below 19 mm. Unit-days stay in the table
+  (their reports too); a unit whose MESH pixels all fail becomes "below 19 mm". ``None`` keeps all.
 * Days: every day from 2020-10-15 to 2025-12-31 on which a masked unit has daytime MESH >= 19 mm or a
   daytime report (the "active days"); correct negatives are counted on those days only [P].
 """
@@ -69,9 +71,17 @@ def pixel_units(
 
 
 def radar_by_unit(
-    daytime_cache: Path, units: np.ndarray, box: tuple[float, float, float, float], res: int
+    daytime_cache: Path,
+    units: np.ndarray,
+    box: tuple[float, float, float, float],
+    res: int,
+    lightning=None,
 ) -> pd.DataFrame:
-    """Daytime MESH maximum per (day, unit) for units in ``units`` (>= 19 mm only)."""
+    """Daytime MESH maximum per (day, unit) for units in ``units`` (>= 19 mm only).
+
+    Also returns, in ``df.attrs["lightning"]``, the masked pixels with MESH >= 19 mm before and after
+    the lightning rule.
+    """
     files = analysis.day_files(daytime_cache)
     grid = analysis.grid_of(files[0])
     rows, cols, cells = pixel_units(grid, box, res)
@@ -80,14 +90,20 @@ def radar_by_unit(
     lookup = np.full(grid["shape"], -1, dtype=np.int64)
     lookup[rows, cols] = pix_unit
     out = []
+    before = after = 0
     for path in files:
         day = dt.datetime.strptime(path.stem, "%Y%m%d").date()
         if not (FIRST_DAY <= day <= LAST_DAY):
             continue
         with np.load(path) as z:
             r, c, v = z["rows"].astype(np.int64), z["cols"].astype(np.int64), z["tenths"] / 10.0
+            h = z["hour_index"]
         u = lookup[r, c]
         keep = (u >= 0) & (v <= CAP_MM)
+        before += int(keep.sum())
+        if lightning is not None and keep.any():
+            keep[keep] = lightning_ok(lightning, day, grid, r[keep], c[keep], h[keep])
+        after += int(keep.sum())
         if not keep.any():
             out.append(
                 pd.DataFrame({"day": [day], "unit": [-1], "mesh_mm": [np.nan]})
@@ -98,6 +114,7 @@ def radar_by_unit(
         hit = np.flatnonzero(best > 0)
         out.append(pd.DataFrame({"day": day, "unit": hit, "mesh_mm": best[hit]}))
     df = pd.concat(out, ignore_index=True)
+    df.attrs["lightning"] = {"pixels_before": before, "pixels_after": after}
     return df
 
 
@@ -128,14 +145,13 @@ def reports_by_unit(events: Path, units: np.ndarray, res: int) -> pd.DataFrame:
     return t
 
 
-def lightning_ok(pairs: pd.DataFrame, lightning: set[tuple[dt.date, int]] | None) -> pd.Series:
-    """R3 hook: True where lightning confirms the pair (or when no lightning mask is given)."""
+def lightning_ok(
+    lightning, day: dt.date, grid: dict, rows: np.ndarray, cols: np.ndarray, hours: np.ndarray
+) -> np.ndarray:
+    """R3: True for MESH pixels confirmed by lightning (40 km, same hour); all True without a reader."""
     if lightning is None:
-        return pd.Series(True, index=pairs.index)
-    return pd.Series(
-        [(d, int(u)) in lightning for d, u in zip(pairs["day"], pairs["unit_id"], strict=True)],
-        index=pairs.index,
-    )
+        return np.ones(len(rows), dtype=bool)
+    return lightning.confirmed(day, grid, rows, cols, hours)
 
 
 def build(
@@ -145,10 +161,14 @@ def build(
     box: tuple[float, float, float, float],
     res: int,
     *,
-    lightning: set[tuple[dt.date, int]] | None = None,
+    lightning=None,
 ) -> tuple[pd.DataFrame, dict[str, object]]:
-    """The pair table over active days x masked units: radar (0 if < 19 mm) and report maximum."""
-    radar = radar_by_unit(daytime_cache, units, box, res)
+    """The pair table over active days x masked units: radar (0 if < 19 mm) and report maximum.
+
+    Active days are those of the table without lightning, so that with and without lightning the
+    same unit-days are scored."""
+    radar = radar_by_unit(daytime_cache, units, box, res, lightning)
+    radar_all = radar if lightning is None else radar_by_unit(daytime_cache, units, box, res)
     rep = reports_by_unit(events, units, res)
     day_rep = rep[rep["daytime"]]
     agg = (
@@ -156,7 +176,7 @@ def build(
         .agg(report_mm=("hail_size_mm", "max"), n_reports=("hail_size_mm", "size"))
         .reset_index()
     )
-    active = sorted(set(radar.loc[radar["unit"] >= 0, "day"]) | set(agg["day"]))
+    active = sorted(set(radar_all.loc[radar_all["unit"] >= 0, "day"]) | set(agg["day"]))
     grid = pd.MultiIndex.from_product([active, range(len(units))], names=["day", "unit"]).to_frame(
         index=False
     )
@@ -168,7 +188,6 @@ def build(
     pairs["n_reports"] = pairs["n_reports"].fillna(0).astype(int)
     pairs["unit_id"] = units[pairs["unit"].to_numpy()].astype(np.uint64)
     pairs["year"] = [d.year for d in pairs["day"]]
-    pairs = pairs[lightning_ok(pairs, lightning)]
     info = {
         "active_days": len(active),
         "units": len(units),
@@ -176,9 +195,15 @@ def build(
         "reports_in_mask_all_hours": int(len(rep)),
         "reports_in_mask_daytime": int(len(day_rep)),
         "reports_in_mask_night": int((~rep["daytime"]).sum()),
-        "lightning": "not applied (no processed lightning source; decision R-d)"
+        "lightning": "not applied"
         if lightning is None
-        else "applied",
+        else {
+            "rule": "CG flash within 40 km in the hour of the pixel's daytime maximum",
+            "mesh_pixels_before": radar.attrs["lightning"]["pixels_before"],
+            "mesh_pixels_after": radar.attrs["lightning"]["pixels_after"],
+            "days_without_lightning_file": sorted(set(lightning.missing_days)),
+            "pixels_kept_before_nldn_start": lightning.kept_without_data,
+        },
         "resolution": res,
     }
     return pairs.drop(columns=["unit"]), info
@@ -203,3 +228,69 @@ def counts_by_class(pairs: pd.DataFrame) -> list[dict[str, object]]:
             }
         )
     return out
+
+
+def night_pairs(
+    daily_cache: Path,
+    daytime_cache: Path,
+    events: Path,
+    units: np.ndarray,
+    box: tuple[float, float, float, float],
+    res: int,
+) -> tuple[pd.DataFrame, dict[str, object]]:
+    """R13 night check: (day, unit) with night MESH >= 19 mm and a night report.
+
+    Night MESH of a unit: the largest 24-hour MESH (``mrms.py``, 12 to 12 UTC) among its pixels whose
+    24-hour value exceeds their daytime value (``daytime.py``), i.e. pixels whose maximum fell outside
+    12:00-03:00 UTC. It is a lower bound on the unit's night maximum (a pixel whose night peak was
+    below its day peak is not seen). Night report: begin time 03:15-12:00 UTC. Same mask, units,
+    cap and period as the daytime pairs; days with no daytime file have no pixel >= 19 mm in the
+    focus box by day, so every pixel above 19 mm on them is a night pixel.
+    """
+    files = {p.stem: p for p in analysis.day_files(daily_cache)}
+    dfiles = {p.stem: p for p in analysis.day_files(daytime_cache)}
+    grid = analysis.grid_of(next(iter(files.values())))
+    rows, cols, cells = pixel_units(grid, box, res)
+    index = {int(u): i for i, u in enumerate(units)}
+    lookup = np.full(grid["shape"], -1, dtype=np.int64)
+    lookup[rows, cols] = [index.get(int(c), -1) for c in cells]
+    out = []
+    for stem, path in sorted(files.items()):
+        day = dt.datetime.strptime(stem, "%Y%m%d").date()
+        if not (FIRST_DAY <= day <= LAST_DAY):
+            continue
+        with np.load(path) as z:
+            r, c, v = z["rows"].astype(np.int64), z["cols"].astype(np.int64), z["tenths"] / 10.0
+        u = lookup[r, c] if len(r) else np.zeros(0, np.int64)
+        keep = (u >= 0) & (v <= CAP_MM)
+        if not keep.any():
+            continue
+        day_v = np.zeros(grid["shape"], dtype=np.float32)
+        if stem in dfiles:
+            with np.load(dfiles[stem]) as z:
+                day_v[z["rows"].astype(np.int64), z["cols"].astype(np.int64)] = z["tenths"] / 10.0
+        night = keep & (v > day_v[r, c] + 0.05)
+        if not night.any():
+            continue
+        best = np.zeros(len(units))
+        np.maximum.at(best, u[night], v[night])
+        hit = np.flatnonzero(best > 0)
+        out.append(pd.DataFrame({"day": day, "unit": hit, "mesh_mm": best[hit]}))
+    radar = pd.concat(out, ignore_index=True)
+    rep = reports_by_unit(events, units, res)
+    nrep = (
+        rep[~rep["daytime"]]
+        .groupby(["day", "unit"])
+        .agg(report_mm=("hail_size_mm", "max"))
+        .reset_index()
+    )
+    both = radar.merge(nrep, on=["day", "unit"], how="inner")
+    info = {
+        "unit_days_with_night_mesh": len(radar),
+        "unit_days_with_night_report": len(nrep),
+        "night_report_with_night_mesh": len(both),
+        "night_report_without_night_mesh_ge19": int(
+            len(nrep) - len(nrep.merge(radar, on=["day", "unit"], how="inner"))
+        ),
+    }
+    return both, info

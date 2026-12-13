@@ -141,10 +141,21 @@ radar-r-pull:
     uv run python -m crc_lab.radar.envfilter --first 1997 --last 2011
     uv run python -m crc_lab.radar.gridrad
 
+# Stage R statewide re-pulls (decision of 2026-12-13, run at night): daytime MRMS on days with MESH >= 19 mm
+# anywhere in Texas, GridRad-Severe cut to Texas. MYRORSS, Iowa State, AWS daily and NARR already cover Texas.
+radar-r-pull-texas:
+    uv run --extra radar python -m crc_lab.radar.daytime --box texas --workers 4
+    uv run python -m crc_lab.radar.gridrad --box texas
+
+# Stage R lightning (R3): NLDN CG density for the hours of the calibration pairs (~25 min, ~25 MB)
+radar-r-lightning:
+    uv run --extra radar python -m crc_lab.radar.lightning --workers 8
+
 # Stage R build (report 7): mask, pairs, conversion and skill, swath catalogue, environment weights, transposed
 # event set, loss per plant through crc_event_loss, validation R10, data cards (after radar-r-pull and impacts)
 radar-r:
     uv run python -m crc_lab.radar.stage_r
+    uv run python -m crc_lab.radar.report7
 
 # Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar)
 impacts:
