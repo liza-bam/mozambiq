@@ -504,7 +504,9 @@ the region's curve, the station spread beside it and the 3-station value for com
   more, 1.9 GB in all. 6.6 GB were free at 09:30.
 - Time: the focus fetch took about 6 minutes for 87 stations with 8 workers; 372 stations would take
   about 25–30 minutes if NOAA answers as fast, and up to an hour or two with retries. Parsing, separation
-  and fits: under 30 minutes. Regions and H1: seconds.
+  and fits: the focus build (87 stations, with regions) took 2 min 15 s on 2026-12-13, so about
+  12 minutes for 459. Regions and H1: seconds. The rebuilt focus summary gave the same regions and
+  byte-identical site files.
 - The tornado build needs no fetch: `uv run python -m crc_lab.tornado.build --extent texas --centred`
   (minutes).
 
