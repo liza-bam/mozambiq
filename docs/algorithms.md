@@ -830,7 +830,89 @@ MRMS input is taken from AORC.
 
 **Code:** `src/flood_lab/triggers/rain_check.py`.
 
-## 37. Population mask for radar-report pairs (Stage R)
+## 37. Station gusts: separation and standardisation (Stage W.1)
+
+**For:** a measured thunderstorm gust record per station, on one basis (3-s gust, 10 m, open terrain).
+
+**Input.** NOAA GHCNh per-station, per-year Parquet files, read directly (crc-sdk 1.2.0's `GHCNh` offers
+temperature indicators only). The raw METAR (`REM`) is parsed for the peak-wind remark `PK WND
+dddff/(hh)mm` (highest 5-s wind since the last routine report, reported from 25 kt) and for thunderstorm
+marks.
+
+**Rules.**
+
+    peaks         = PK WND remarks, one per (peak time, speed); > 110 kt dropped (NIST);
+                    > 50 kt kept only if a sustained wind >= 0.4 x peak is reported within 1 h [P]
+    thunder marks = report times with TS/VCTS in the body or present-weather codes, and TSB/TSE times
+    class         = T if a mark lies within 1.5 h of the peak (NIST page), else NT
+    independent   = per class, runs closer than 0.5 d (T) or 4 d (NT) keep their largest peak (NIST page)
+    complete year = >= 90% of days with a routine report and most reports automated (AO1/AO2) [P]
+    3-s gust      = 5-s peak x 1.03 (Durst, open terrain) before the sonic switch, x 1.0 after,
+                    x (10/h)^(1/9.5) for an anemometer at height h (NIST eq. 1), where a NIST file gives
+                    the dates and heights; elsewhere x 1.03 every year and 10 m assumed [P]
+    annual maximum per class; a complete year without a peak is entered at the 25-kt floor and flagged
+
+**Weakness.** A point record misses downbursts a few km away; automated lightning detection changed how
+often TS is reported; the corroboration rule is ours, standing in for NIST's manual check.
+
+**Code:** `src/crc_lab/wind/ghcnh.py`, `metar.py`, `separate.py`, `nist.py`.
+
+## 38. Gust curves: GEV and Gumbel per station, at plants (Stage W.2)
+
+**For:** 50- and 100-year thunderstorm gusts at stations and plants.
+
+**Rule.** Stations with at least 15 complete years [P]: `crc_framework.fit_samples` with
+`SampleFit(family=GENERALIZED_EXTREME_VALUE | GUMBEL_RIGHT)`, maximum likelihood, on the annual maximum
+thunderstorm gust. Both families are reported. crc-framework's GEV `shape` is scipy's `c`; the
+climatological `xi = -shape`. Regional curve: all qualifying stations' annual maxima pooled (station-year
+pooling). At a plant: inverse-distance-squared mean of the return level at the 3 nearest qualifying
+stations [P].
+
+**Check (W5).** NIST's standardized database (station files with thunderstorm flags and annual maxima,
+mostly to 2010–2012): our annual maxima against NIST's for the same station and year.
+
+**Weakness.** 20–26 years per station: the 100-year level is an extrapolation and the GEV shape is poorly
+determined; Gumbel and GEV can differ by several m/s at 100 years.
+
+**Code:** `src/crc_lab/wind/fit.py`, `build.py`.
+
+## 39. Storm Events gusts: measured against estimated (Stage W.3)
+
+**For:** the spatial check of station curves and the occurrence of severe gusts.
+
+**Rule.** Thunderstorm wind reports with a point in the focus box, 2006 on (the MG/EG flag). MG gives the
+spatial pattern; EG counts as occurrence; an EG magnitude, where used, is divided by 1.25 (Edwards, Allen &
+Carbin 2018). Cell layer: per H3 r5 cell, MG and EG reports per year and the largest MG. Matching: station
+thunderstorm peaks of 50 kt or more against reports within 25 km and 1 h.
+
+**Code:** `src/crc_lab/wind/storm_events.py`.
+
+## 40. Tornado crossing probability (Stage T.1)
+
+**For:** the yearly probability that a tornado path crosses a plant's footprint at EF k or more.
+
+**Rule.**
+
+    tracks     SPC whole tracks, start point in the region; EF era 2007-02-01 to 2025 (fit),
+               1995 to 2007-01-31 (sensitivity); EFU counted as EF0 [P]
+    regions    EF0-EF2 from the focus box; EF3+ from the box grown by 2 degrees [P]
+    rate_c     tracks of class c / (region area x years)
+    L, W       Weibull (location 0) fits of length and width per class, crc-framework MLE
+    sub-swaths a track of maximum rating m: the central (m - k + 1)/(m + 1) of its width is >= EF k [P]
+    hit area   pi r^2 + L w_k + 2 r (L + w_k)       footprint a disc of radius r [P], any direction
+    rate_k     sum_c rate_c E[hit area], E[L W] = E[L] E[W] (independence [P])
+    P_k        1 - exp(-rate_k)
+
+The hit area is the Minkowski sum of the disc and the path rectangle (a Monte Carlo test checks it).
+Variants reported beside the main one: empirical (mean over the tracks themselves), full width at the
+maximum rating, EF3+ from the box only, 1995–2006 tracks.
+
+**Weakness.** Uniform rate over the box; straight paths; rating constant along the path (only the
+across-path zones vary); widths still grew within the EF era.
+
+**Code:** `src/crc_lab/tornado/spc.py`, `crossing.py`, `build.py`.
+
+## 41. Population mask for radar-report pairs (Stage R)
 
 **For:** pairing radar and reports only where hail that falls is likely to be reported (R2).
 
@@ -847,7 +929,7 @@ time in the event table, so the Oklahoma part of the box is left out.
 
 **Code:** `src/crc_lab/radar/popmask.py`.
 
-## 38. Radar-report pairs, daytime
+## 42. Radar-report pairs, daytime
 
 **For:** the sample on which MESH is converted to observed size (R3).
 
@@ -865,7 +947,7 @@ and balls.
 
 **Code:** `src/crc_lab/radar/daytime.py`, `pairs.py`.
 
-## 39. MESH to observed size: quantiles and skill
+## 43. MESH to observed size: quantiles and skill
 
 **For:** the hail size the damage curves take (observed diameter), from MESH, an upper-quantile index (R1, R4).
 
@@ -881,7 +963,7 @@ report is a separate column (p_report), not part of the conversion; frequency st
 
 **Code:** `src/crc_lab/radar/convert.py`.
 
-## 40. Swath catalogue, eras and era mapping
+## 44. Swath catalogue, eras and era mapping
 
 **For:** a library of measured hail footprints (shape, size, orientation) for transposition (R6, R11).
 
@@ -898,7 +980,7 @@ MRMS on swaths centred in domain D1; GridRad-Severe overlaps (2010–2011, 2020�
 
 **Code:** `src/crc_lab/radar/swaths.py`, `myrorss.py`, `mrms_isu.py`, `gridrad.py`.
 
-## 41. Environmental filter as a weight
+## 45. Environmental filter as a weight
 
 **For:** giving swaths in hail-unfavourable environments less weight, without dropping any (R8).
 
@@ -911,7 +993,7 @@ D1, so the mean MRMS weight is 1 and frequency is unchanged. Skill: leave-one-ye
 
 **Code:** `src/crc_lab/radar/envfilter.py`.
 
-## 42. Transposed event set
+## 46. Transposed event set
 
 **For:** hail events at plant points from measured swaths, replacing the 25 km report pooling (R9).
 
@@ -931,7 +1013,7 @@ domain sensitivity. Frequency rests on 6.2 MRMS years.
 
 **Code:** `src/crc_lab/radar/events.py`, `stage_r.py`.
 
-## 43. Validation of the event set (R10)
+## 47. Validation of the event set (R10)
 
 **Rule.** (a) At each plant: event-set rate of perturbed MESH ≥ 25, 38, 51 mm against MRMS days per year at
 the same pixels. (b) The Dallas 0.25° cell: return levels of the annual maximum converted size against Das &
@@ -954,5 +1036,9 @@ cell and period; (c) reports undercount even in the mask.
 | Corrected rate, per region | one region (about 12,000 km²) | 1996–2025 |
 | Radar hail days at a plant | 25 km around the plant | October 2020 to 2025 |
 | Radar hail days per cell | cell (253 km²) | October 2020 to 2025 |
+| Thunderstorm gust curve per station | one station (point) | 20–26 complete years, 2000–2025 |
+| Gust at a plant | 3 nearest qualifying stations | as the stations |
+| Tornado rate EF0–EF2 | focus box (about 129,000 km²) | 2007–2025 |
+| Tornado rate EF3+ | focus box grown by 2° | 2007–2025 |
 | Stage R conversion (MESH to size) | H3 resolution 6 units in the population mask, focus box | daytime, 2020-10-15 to 2025 |
 | Stage R event rate | domain D1 (focus box + 1°) | MRMS 2019-09-28 to 2025 |

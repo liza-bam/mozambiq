@@ -1,0 +1,313 @@
+# ruff: noqa: E501  (long strings and docstrings read better on one line)
+"""``python -m crc_lab.wind.build [--fetch]``: station gusts (W.1), fits (W.2), Storm Events (W.3).
+
+Without ``--fetch`` only the cached station files are read (``data/cache/ghcnh-gusts/``).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+from typing import Any
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from crc_lab.wind import fit, ghcnh, nist, separate
+from crc_lab.wind import storm_events as se
+from crc_lab.wind.box import FOCUS, versions
+from lab_common.io import write_json_atomic
+
+
+def _factor(station: nist.NistStation | None):
+    """5-s speed to the 3-s, 10 m standard at a time: NIST's sonic date and heights if known."""
+    if station is None:
+        return separate.durst_everywhere, "1.03 every year, 10 m assumed [P]"
+    sonic = station.date("Changed to Sonic")
+
+    def factor(when: dt.datetime) -> float:
+        durst = 1.0 if (sonic and when.date() >= sonic) else separate.DURST_5S_TO_3S
+        height = station.height_m(when.date())
+        lift = (10.0 / height) ** (1 / 9.5) if height and abs(height - 10.0) > 0.5 else 1.0
+        return durst * lift
+
+    return (
+        factor,
+        f"NIST file {station.usaf}: 1.03 before sonic switch {sonic}, then 1.0; heights from NIST",
+    )
+
+
+def _write_parquet(rows: list[dict[str, Any]], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".parquet.part")
+    pq.write_table(pa.Table.from_pylist(rows), tmp)
+    tmp.replace(path)
+
+
+def plants_in_box(path: Path) -> list[dict[str, Any]]:
+    table = pq.read_table(path, columns=["asset_id", "name", "latitude", "longitude"])
+    return [r for r in table.to_pylist() if FOCUS.contains(r["latitude"], r["longitude"])]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", type=Path, default=Path("data/cache/ghcnh-gusts"))
+    parser.add_argument("--nist-cache", type=Path, default=Path("data/cache/nist-extreme-wind"))
+    parser.add_argument("--events", type=Path, default=Path("data/storm-events/events.parquet"))
+    parser.add_argument("--assets", type=Path, default=Path("data/assets/solar_tx.parquet"))
+    parser.add_argument("--out", type=Path, default=Path("data/wind"))
+    parser.add_argument("--fetch", action="store_true", help="download missing station files")
+    args = parser.parse_args(argv)
+
+    stations = ghcnh.parse_station_list(ghcnh.station_list(args.cache).open())
+    if args.fetch:
+        ghcnh.fetch_all(args.cache, stations)
+    history = nist.isd_history(args.nist_cache)
+
+    summaries: list[dict[str, Any]] = []
+    am_rows: list[dict[str, Any]] = []
+    peak_rows: list[dict[str, Any]] = []
+    flagged: list[dict[str, Any]] = []
+    nist_rows: list[dict[str, Any]] = []
+    for s in stations:
+        path = ghcnh.station_path(args.cache, s.id)
+        if not path.exists():
+            continue
+        manifest = json.loads(path.with_suffix(".manifest.json").read_text())
+        entry = s.as_dict() | {
+            "station": s.id,
+            "years_present": len(manifest["years_present"]),
+            "first_year": min(manifest["years_present"], default=None),
+            "last_year": max(manifest["years_present"], default=None),
+            "rows": manifest["rows"],
+        }
+        usaf = nist.usaf_for(history, s.id[-5:]) if s.id.startswith("USW") else None
+        nist_station = nist.fetch_station(args.nist_cache, usaf) if usaf else None
+        factor, factor_note = _factor(nist_station)
+        entry |= {
+            "usaf": usaf,
+            "nist_file": nist_station is not None,
+            "standardisation": factor_note,
+        }
+        if manifest["rows"] == 0:
+            summaries.append(entry)
+            continue
+        peaks = separate.extract(ghcnh.read_station(args.cache, s.id), factor)
+        independent = separate.independent(peaks)
+        keys = {(p["time"], p["speed_kt"]) for cls in independent.values() for p in cls}
+        for p in peaks.peaks:
+            peak_rows.append(
+                {
+                    "station": s.id,
+                    "time": p["time"],
+                    "speed_kt": p["speed_kt"],
+                    "direction_deg": p["direction_deg"],
+                    "class": p["class"],
+                    "independent": (p["time"], p["speed_kt"]) in keys,
+                    "factor": p["factor"],
+                    "gust_3s_ms": p["gust_3s_ms"],
+                }
+            )
+        for p in peaks.flagged:
+            flagged.append(
+                {"station": s.id, **{k: p[k] for k in ("time", "speed_kt", "class", "metar")}}
+            )
+        rows = separate.annual_maxima(peaks)
+        am_rows.extend(rows)
+        complete = [y for y, q in peaks.years.items() if q["complete"]]
+        entry |= {
+            "complete_years": len(complete),
+            "complete_first": min(complete, default=None),
+            "complete_last": max(complete, default=None),
+            "peaks": len(peaks.peaks),
+            "peaks_T": sum(p["class"] == "T" for p in peaks.peaks),
+            "peaks_NT": sum(p["class"] == "NT" for p in peaks.peaks),
+            "independent_T": len(independent["T"]),
+            "independent_NT": len(independent["NT"]),
+            "thunder_marks": peaks.marks,
+            "dropped_over_110kt": peaks.dropped_high,
+            "dropped_uncorroborated": len(peaks.dropped_uncorroborated),
+            "dropped_uncorroborated_T": sum(
+                "TS" in d["metar"] for d in peaks.dropped_uncorroborated
+            ),
+            "flagged_over_60kt": len(peaks.flagged),
+            "years_with_peaks": len({p["time"].year for p in peaks.peaks}),
+            "T_censored_years": sum(r["T_censored"] for r in rows),
+        }
+        if len(rows) >= fit.MIN_YEARS:
+            entry["fits_T"] = fit.fit_both([r["T_ms"] for r in rows])
+            entry["fits_ALL"] = fit.fit_both([r["ALL_ms"] for r in rows])
+            entry["fits_NT"] = fit.fit_both([r["NT_ms"] for r in rows])
+            for family in fit.FAMILIES:
+                levels = entry["fits_T"][family].get("levels", {})
+                entry[f"T_{family}_rp50"] = levels.get("rp50")
+                entry[f"T_{family}_rp100"] = levels.get("rp100")
+        if nist_station is not None:
+            ours = {r["year"]: r for r in rows}
+            for cls in ("T", "NT", "ALL"):
+                theirs = nist_station.annual_maxima(cls)
+                for year, value in theirs.items():
+                    if year in ours:
+                        nist_rows.append(
+                            {
+                                "station": s.id,
+                                "usaf": usaf,
+                                "class": cls,
+                                "year": year,
+                                "nist_ms": value,
+                                "ours_ms": ours[year][f"{cls}_ms"],
+                            }
+                        )
+            theirs_t = nist_station.annual_maxima("T")
+            asos = nist_station.date("Changed to ASOS")
+            t_after = [v for y, v in theirs_t.items() if asos and y > asos.year]
+            entry["nist"] = {
+                "asos": str(asos),
+                "sonic": str(nist_station.date("Changed to Sonic")),
+                "last_peak": str(nist_station.rows[-1]["time"]) if nist_station.rows else None,
+                "T_years_after_asos": len(t_after),
+                "fits_T_after_asos": fit.fit_both(t_after) if len(t_after) >= 10 else None,
+            }
+        summaries.append(entry)
+        print(f"{s.id} {s.name}: {entry.get('complete_years')} years, {entry.get('peaks')} peaks")
+
+    qualifying = [e for e in summaries if "fits_T" in e]
+    pooled = [r["T_ms"] for r in am_rows if any(r["station"] == q["station"] for q in qualifying)]
+    regional = fit.fit_both(pooled)
+    plants = []
+    for plant in plants_in_box(args.assets):
+        row = dict(plant)
+        for family in fit.FAMILIES:
+            for rp in ("rp50", "rp100"):
+                got = fit.idw(plant["latitude"], plant["longitude"], qualifying, f"T_{family}_{rp}")
+                row[f"T_{family}_{rp}"] = got["value"]
+                row["stations"] = got["stations"]
+                row["distances_km"] = got.get("distances_km")
+        plants.append(row)
+
+    last_year = ghcnh.LAST_YEAR
+    reports = se.reports(args.events, last_year)
+    years = last_year - se.FIRST_YEAR + 1
+    se_summary = se.summary(reports)
+    layer = se.cell_layer(reports, years)
+    matches = se.match_station_peaks(
+        reports, qualifying, [p for p in peak_rows if p["class"] == "T" and p["independent"]]
+    )
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    _write_parquet(am_rows, args.out / "annual_maxima.parquet")
+    _write_parquet(peak_rows, args.out / "peaks.parquet")
+    _write_parquet(plants, args.out / "plants_gust.parquet")
+    _write_parquet(nist_rows, args.out / "nist_check.parquet")
+    built = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    write_json_atomic(
+        args.out / "storm_events_gusts_layer.json",
+        {"built_at": built, "years": [se.FIRST_YEAR, last_year], "resolution": 5, "cells": layer},
+        indent=1,
+    )
+    events_card = json.loads(args.events.with_suffix(".card.json").read_text())
+    write_json_atomic(
+        args.out / "storm_events_gusts_layer.card.json",
+        {
+            "name": "Storm Events thunderstorm wind reports in the focus box, MG and EG per H3 r5 cell",
+            "built_at": built,
+            "source": {
+                "table": str(args.events),
+                "retrieved_at": events_card.get("retrieved_at"),
+                "url": events_card.get("source_url"),
+            },
+            "licence": events_card.get("licence"),
+            "attribution": events_card.get("attribution"),
+            "coverage": {
+                "years": [se.FIRST_YEAR, last_year],
+                "cells": len(layer),
+                "box": FOCUS.__dict__,
+            },
+            "known_biases": [
+                "Report-based: an empty cell may be unobserved, not calm. Reports follow people and roads.",
+                "MG reports in the box are mostly the same airport anemometers as the stations "
+                "(see the station matches in data/wind/summary.json).",
+                "EG magnitudes are human estimates; divide by 1.25 where a magnitude is used.",
+                "Regional screening: a cell is about 253 km².",
+            ],
+            "versions": versions(),
+        },
+        indent=1,
+        default=str,
+    )
+    summary = {
+        "built_at": built,
+        "versions": versions(),
+        "box": FOCUS.__dict__,
+        "stations_considered": len(stations),
+        "stations": summaries,
+        "qualifying": [q["station"] for q in qualifying],
+        "regional_pooled_T": regional,
+        "plants": plants,
+        "storm_events": se_summary | {"station_matches": matches, "cells": len(layer)},
+        "flagged_over_60kt": flagged,
+        "rules": {
+            "window_h": separate.WINDOW.total_seconds() / 3600,
+            "independence_days": {
+                k: v.total_seconds() / 86400 for k, v in separate.INDEPENDENCE.items()
+            },
+            "durst": separate.DURST_5S_TO_3S,
+            "complete_day_share": separate.COMPLETE_DAY_SHARE,
+            "min_years": fit.MIN_YEARS,
+            "nearest": fit.NEAREST,
+            "corroborate_above_kt": separate.CORROBORATE_ABOVE_KT,
+            "corroborate_share": separate.CORROBORATE_SHARE,
+        },
+    }
+    write_json_atomic(args.out / "summary.json", summary, indent=1, default=str)
+    write_json_atomic(args.out / "station_gusts.card.json", card(summary), indent=1, default=str)
+    print(f"qualifying stations: {len(qualifying)}; pooled years {len(pooled)}")
+    for family, f in regional.items():
+        print(family, f.get("levels"), f.get("xi"))
+    return 0
+
+
+def card(summary: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "name": "Station peak gusts, focus box + 50 km, separated thunderstorm / non-thunderstorm",
+        "built_at": summary["built_at"],
+        "source": {
+            "provider": "NOAA NCEI",
+            "product": "GHCNh (hourly), per-station per-year Parquet files, read directly",
+            "url_pattern": ghcnh.ROOT + "/<year>/parquet/GHCNh_<station>_<year>.parquet",
+            "documentation": ghcnh.DOCUMENTATION,
+            "station_list": ghcnh.STATION_LIST,
+            "checksums": "one manifest per station in data/cache/ghcnh-gusts/stations/*.manifest.json "
+            "(URL, retrieval time, bytes, ETag, SHA-256 of every file read)",
+            "why_not_crc_sdk": "crc-sdk 1.2.0's GHCNh provider offers two annual temperature indicators "
+            "only; no wind, gust, present weather or remarks",
+            "check": {"provider": "NIST", "page": nist.PAGE, "isd_history": nist.ISD_HISTORY},
+        },
+        "licence": ghcnh.LICENCE,
+        "attribution": ghcnh.ATTRIBUTION,
+        "coverage": {
+            "stations_considered": summary["stations_considered"],
+            "stations_with_files": sum(1 for s in summary["stations"] if s.get("rows")),
+            "qualifying_stations": len(summary["qualifying"]),
+            "years": [ghcnh.FIRST_YEAR, ghcnh.LAST_YEAR],
+        },
+        "unit": "m/s, 3-second gust at 10 m, open terrain (standardised)",
+        "rules": summary["rules"],
+        "known_biases": [
+            "Peak-wind remarks start at 25 kt; lower annual maxima are censored at that floor.",
+            "A thunderstorm mark is TS or VCTS at the station or a TSB/TSE time within 1.5 h; automated "
+            "stations detect lightning (ALDARS), so late years may flag more thunderstorms than early ones.",
+            "Sonic-anemometer dates and heights are known only for stations with a NIST file; elsewhere "
+            "1.03 is applied to every year and 10 m is assumed.",
+            "Exposure (roughness) is assumed open at every station; airports are mostly open.",
+            "Point measurements: a downburst a few km from a station is missed, so station maxima "
+            "understate the areal maximum over a region.",
+        ],
+        "versions": summary["versions"],
+    }
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

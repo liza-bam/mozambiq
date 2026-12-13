@@ -314,4 +314,4 @@ just radar-r-pull   # hours the first time, resumable; needs the radar extra
 just radar-r        # 9 minutes here; writes data/assets/radar_r/, this report's data file and the data cards
 ```
 
-Code: `src/crc_lab/radar/` (`popmask`, `daytime`, `pairs`, `convert`, `myrorss`, `mrms_isu`, `gridrad`, `swaths`, `envfilter`, `events`, `stage_r`, `cards`); tests `tests/test_radar_stage_r.py`; algorithms 37–43 in `docs/algorithms.md`; cards in `docs/data-cards/radar/`.
+Code: `src/crc_lab/radar/` (`popmask`, `daytime`, `pairs`, `convert`, `myrorss`, `mrms_isu`, `gridrad`, `swaths`, `envfilter`, `events`, `stage_r`, `cards`); tests `tests/test_radar_stage_r.py`; algorithms 41–47 in `docs/algorithms.md`; cards in `docs/data-cards/radar/`.

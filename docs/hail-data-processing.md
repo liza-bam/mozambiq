@@ -158,7 +158,7 @@ Code: `src/crc_lab/assets/eia.py`, `solar.py`, `value.py`.
 
 Code: `src/crc_lab/radar/` (`popmask`, `daytime`, `pairs`, `convert`, `myrorss`, `mrms_isu`, `gridrad`,
 `swaths`, `envfilter`, `events`, `stage_r`). Report: [reports/7-radar-hail.md](reports/7-radar-hail.md).
-Algorithms 37–43 in [algorithms.md](algorithms.md). First in the focus box 32–34.5°N, 96–101°W (50 plants).
+Algorithms 41–47 in [algorithms.md](algorithms.md). First in the focus box 32–34.5°N, 96–101°W (50 plants).
 
 1. **Mask.** Where people live densely (GHS-POP 2020), reports are likely when hail falls: only there are
    radar and reports paired (Kopp et al. 2024's rule on H3).

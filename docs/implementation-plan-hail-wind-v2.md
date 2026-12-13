@@ -72,14 +72,16 @@ download that does not fit.
 
 | Step | What | Done when |
 | --- | --- | --- |
-| W.1 | Station gust series from GHCNh, Lombardo separation, 3-s/10-m standardisation | separated series per station, with counts |
-| W.2 | GEV and Gumbel fits through crc-framework; NIST check | curves with both families; check table |
-| W.3 | Storm Events gusts: MG for the spatial pattern; EG for occurrence, ×1/1.25 where a magnitude is used | a map layer and a comparison |
-| T.1 | EF-era tracks onto H3; rating-conditional Weibull widths and lengths; EF sub-swaths [P] | per-plant crossing probability by EF |
+| W.1 | Station gust series from GHCNh, Lombardo separation, 3-s/10-m standardisation with a per-station break at the sonic sensor install (×1.03 before it); QC test, years before 2014 against after 2017 | separated series per station, with counts and break dates |
+| W.2 | GEV and Gumbel fits through crc-framework; NIST check, Simiu et al. 2003 as a first rough check; Cook's neighbour floor as a sensitivity | curves with both families; check table |
+| W.3 | Storm Events gusts: MG for the spatial pattern; EG for occurrence, ×1/1.25 where a magnitude is used; 73 mph cut as a sensitivity; Texas EG/MG ratio from our own data | a map layer and a comparison |
+| T.1 | EF-era tracks onto H3; rating-conditional Weibull widths and lengths; EF sub-swaths [P]; Wurman radar diameters as an upper-bound sensitivity | per-plant crossing probability by EF |
 | W.4 | Wind damage spec `docs/requirements-wind-impact-v0.md`: tracker by stow state (critical speed [P] with a range, by type), fixed racking, modules; tornado by EF [P] | spec with tags and test vectors |
 
 Code: `src/crc_lab/wind/` (new), `src/crc_lab/tornado/` (new), `impacts/wind_curves.py`, `wind_v0.json`.
 Report `docs/reports/7w-wind-tornado.md`. Estimate: 3–5 hours of agent time.
+
+Research run 1 (re-run, checked 2026-12-13 in `docs/research/tx-wind-run1-checked.md`) added the rows' new parts. To read by hand (PDFs of 103 MB and 42 MB): NIST TN 2242 (Tables 3-11, 3-19, 3-22: region 407, within-path intensity, width ratios) and NIST SP 500-301 (Table 7-3); until then their values stay [L].
 
 ### J and V · joint hail–wind, then hail damage v1 (Opus, after R and W merge)
 

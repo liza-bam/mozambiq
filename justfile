@@ -151,6 +151,18 @@ impacts:
     uv run python -m crc_lab.impacts.build
     uv run python -m crc_lab.risk_layer
 
+# Stage W: station gusts from GHCNh (network on first run; ~350 MB cache), NIST check, fits, Storm Events MG/EG
+wind:
+    uv run python -m crc_lab.wind.build --fetch
+
+# Stage T: SPC tornado tracks (9 MB, cached), Weibull widths and lengths, crossing probability per plant
+tornado:
+    uv run python -m crc_lab.tornado.build
+
+# Indicative yearly damage ratio from the v0 wind curves (after wind and tornado)
+wind-indicative:
+    uv run python -m crc_lab.wind.indicative
+
 # The decisions document with its charts (after all builds)
 decisions:
     uv run python -m crc_lab.decisions
