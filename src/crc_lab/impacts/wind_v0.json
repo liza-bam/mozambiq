@@ -1,0 +1,88 @@
+{
+  "schema": "wind-impact-curves/v0",
+  "as_of": "2026-12-13",
+  "hazard_input": {
+    "name": "gust_3s_10m_open_ms",
+    "unit": "m/s",
+    "definition": "peak 3-second gust at 10 m over open terrain (ASCE 7 basis, decision W-a)",
+    "source_v0": "station thunderstorm gust curves of Stage W (docs/reports/7w-wind-tornado.md)"
+  },
+  "tornado_input": {
+    "name": "ef_rating_at_footprint",
+    "unit": "EF scale step 0 to 5",
+    "definition": "the highest EF sub-swath rating that covers the share of the footprint considered"
+  },
+  "curves": {
+    "pv_tracker_wind_v0": {
+      "asset": "solar_plant_single_axis_tracker",
+      "output": "damage_ratio",
+      "form": "stow_mixture_of_lognormal_cdf",
+      "native_metric": "3-second gust at 10 m, open terrain",
+      "calibration_region": "none (engineering placeholder)",
+      "confidence": "placeholder: critical wind speeds are design-specific and the studies conflict on flat stow",
+      "source": "placeholders, with leads from the methods review section A6 (CPP Wind 2015; Enshaei et al. 2023; ISES SWC 2025; SJTU 2024)",
+      "tracker_types": {
+        "1P": {
+          "stowed": {"theta_ms": 55.0, "range_ms": [45.0, 70.0]},
+          "unstowed": {"theta_ms": 40.0, "range_ms": [30.0, 50.0]}
+        },
+        "2P": {
+          "stowed": {"theta_ms": 50.0, "range_ms": [40.0, 65.0]},
+          "unstowed": {"theta_ms": 36.0, "range_ms": [28.0, 45.0]}
+        }
+      },
+      "defaults": {
+        "tracker_type": "1P",
+        "beta": 0.15,
+        "p_stow": 0.8,
+        "consequence_share": 0.55
+      },
+      "placeholders": [
+        "theta_ms and range_ms for every tracker type and stow state",
+        "beta (spread of critical wind speed across rows)",
+        "p_stow (tracker reaches wind stow before the peak gust)",
+        "consequence_share (modules 0.40 as in hail v0, plus structure and drives 0.15)"
+      ]
+    },
+    "pv_fixed_wind_v0": {
+      "asset": "solar_plant_fixed_tilt",
+      "output": "damage_ratio",
+      "form": "lognormal_cdf",
+      "native_metric": "3-second gust at 10 m, open terrain",
+      "calibration_region": "none (engineering placeholder)",
+      "confidence": "placeholder: median capacity set above an assumed design wind speed",
+      "source": "placeholder",
+      "theta_ms": 60.0,
+      "range_ms": [50.0, 70.0],
+      "beta": 0.15,
+      "consequence_share": 0.55,
+      "placeholders": ["theta_ms", "range_ms", "beta", "consequence_share"]
+    },
+    "pv_plant_tornado_v0": {
+      "asset": "solar_plant",
+      "output": "damage_ratio",
+      "form": "step_by_ef_times_footprint_share",
+      "native_metric": "EF rating of the sub-swath over the footprint",
+      "calibration_region": "none (no PV tornado damage data found, research question 6)",
+      "confidence": "placeholder",
+      "source": "EF gust ranges: SPC, https://www.spc.noaa.gov/faq/tornado/ef-scale.html; damage ratios: placeholders",
+      "ef_gust_3s_mph": {
+        "0": [65, 85],
+        "1": [86, 110],
+        "2": [111, 135],
+        "3": [136, 165],
+        "4": [166, 200],
+        "5": [201, null]
+      },
+      "ef_damage_ratio": {
+        "0": 0.02,
+        "1": 0.15,
+        "2": 0.4,
+        "3": 0.8,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "placeholders": ["ef_damage_ratio for every rating"]
+    }
+  }
+}
