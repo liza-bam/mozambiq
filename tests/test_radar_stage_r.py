@@ -109,10 +109,56 @@ def test_report_day_and_daytime():
     assert list(pairs.is_daytime(s)) == [False, True, True, False]
 
 
-def test_lightning_hook_keeps_all_without_a_mask():
-    p = pd.DataFrame({"day": [dt.date(2023, 6, 1)] * 2, "unit_id": [1, 2]})
-    assert pairs.lightning_ok(p, None).all()
-    assert list(pairs.lightning_ok(p, {(dt.date(2023, 6, 1), 2)})) == [False, True]
+def test_lightning_hook_keeps_all_without_a_reader():
+    r = np.array([1, 2])
+    assert pairs.lightning_ok(None, dt.date(2023, 6, 1), {}, r, r, r).all()
+
+
+def _flash_cache(tmp_path, day, lat, lon, hour):
+    from crc_lab.radar import lightning
+
+    rs, cs = lightning._crop_slices()
+    lat0 = lightning.CONUS_LAT0 - lightning.CONUS_D * rs.start
+    lon0 = lightning.CONUS_LON0 + lightning.CONUS_D * cs.start
+    i, j = round((lat0 - lat) / 0.01), round((lon - lon0) / 0.01)
+    folder = tmp_path / "days" / f"{day:%Y}"
+    folder.mkdir(parents=True)
+    np.savez(
+        folder / f"{day:%Y%m%d}.npz",
+        rows=np.array([i], np.uint16),
+        cols=np.array([j], np.uint16),
+        hour_index=np.array([hour], np.uint8),
+        hours_fetched=np.array([hour], np.uint8),
+        crop_lat0=lat0,
+        crop_lon0=lon0,
+        n_files=12,
+        n_missing=0,
+    )
+
+
+def test_lightning_rule_40_km_same_hour(tmp_path):
+    from crc_lab.radar import lightning
+
+    day = dt.date(2023, 6, 1)
+    _flash_cache(tmp_path, day, 33.0, -98.0, 5)
+    grid = {"lat0": 36.995, "lon0": -106.995, "dlat": -0.01, "dlon": 0.01, "shape": (1150, 1400)}
+    # pixels: 30 km north (same hour), 50 km north (same hour), 30 km north (other hour)
+    lats = np.array([33.0 + 30 / 111.2, 33.0 + 50 / 111.2, 33.0 + 30 / 111.2])
+    rows = np.rint((lats - grid["lat0"]) / grid["dlat"]).astype(int)
+    cols = np.full(3, int(round((-98.0 - grid["lon0"]) / grid["dlon"])))
+    ok = lightning.Lightning(tmp_path).confirmed(day, grid, rows, cols, np.array([5, 5, 6]))
+    assert list(ok) == [True, False, False]
+
+
+def test_lightning_keeps_pixels_before_the_product_starts(tmp_path):
+    from crc_lab.radar import lightning
+
+    day = dt.date(2020, 10, 15)  # hour index 0 ends 2020-10-14 13:00 UTC, before 21:14
+    _flash_cache(tmp_path, day, 33.0, -98.0, 10)
+    grid = {"lat0": 36.995, "lon0": -106.995, "dlat": -0.01, "dlon": 0.01, "shape": (1150, 1400)}
+    reader = lightning.Lightning(tmp_path)
+    ok = reader.confirmed(day, grid, np.array([400]), np.array([899]), np.array([0]))
+    assert ok.all() and reader.kept_without_data == 1
 
 
 def test_population_mask_rule():

@@ -31,6 +31,7 @@ from crc_lab.radar import (
     envfilter,
     events,
     gridrad,
+    lightning,
     pairs,
     popmask,
     swaths,
@@ -52,6 +53,7 @@ DALLAS_CELL = (
     33.0,
 )  # the 0.25 degree cell holding Dallas [P: cell edges assumed on quarter degrees]
 VALIDATION_UNITS = 30
+NIGHT_MIN_PAIRS = 30  # [P] fewest night pairs for a quantile fit
 
 
 def units_for(cache: Path, res: int, min_area: float) -> np.ndarray:
@@ -73,10 +75,18 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
     events_path = root / "data/storm-events/events.parquet"
     out = {}
     main = None
-    for res, area in ((6, popmask.MIN_AREA_KM2), (6, 50.0), (7, popmask.MIN_AREA_KM2)):
+    nldn = cache / "nldn"
+    use_lightning = (nldn / "days").exists()
+    variants = [(6, popmask.MIN_AREA_KM2, True), (6, 50.0, True), (7, popmask.MIN_AREA_KM2, True)]
+    if use_lightning:
+        variants.append((6, popmask.MIN_AREA_KM2, False))
+    for res, area, with_l in variants:
         units, doc = units_for(cache, res, area)
-        p, info = pairs.build(root / "data/cache/mrms-daytime", events_path, units, FOCUS, res)
-        key = f"r{res}_min{int(area)}"
+        reader = lightning.Lightning(nldn) if (use_lightning and with_l) else None
+        p, info = pairs.build(
+            root / "data/cache/mrms-daytime", events_path, units, FOCUS, res, lightning=reader
+        )
+        key = f"r{res}_min{int(area)}" + ("" if with_l else "_no_lightning")
         out[key] = {
             "info": info,
             "mask_area_km2": doc["area_mask_km2"],
@@ -85,7 +95,10 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
             ),
             "counts": pairs.counts_by_class(p),
         }
-        if res == 6 and area == popmask.MIN_AREA_KM2:
+        if not with_l:
+            out[key]["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
+            out[key]["conversion"] = conversion_summary(p)
+        elif res == 6 and area == popmask.MIN_AREA_KM2:
             main = p
             results["mask"] = {
                 k: v for k, v in doc.items() if not isinstance(v, list) or k == "box"
@@ -97,6 +110,89 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
     main.to_parquet(OUT / "pairs.parquet", index=False)
     write_json_atomic(OUT / "popmask.json", mask_doc)
     return main
+
+
+def conversion_summary(p: pd.DataFrame) -> dict[str, Any]:
+    """Pairs used and fitted quantiles at reference MESH values (for comparisons)."""
+    hits = p[(p["mesh_mm"] >= 19) & (p["report_mm"] > 0)]
+    conv = convert.Conversion.fit(hits["mesh_mm"].to_numpy(), hits["report_mm"].to_numpy())
+    return {
+        "pairs": len(hits),
+        "size_at_mesh": {
+            f"{m:g}": [round(float(x), 1) for x in conv.quantiles(np.array([m]))[0]]
+            for m in (25, 38, 51, 64, 76, 102, 127)
+        },
+    }
+
+
+# Measured 2026-12-13 for the statewide pull estimates (report 7 §13.4):
+HOURLY_FILE_BYTES = (
+    44_651,
+    121_539,
+)  # mean size of MESH_Max_60min files, S3 listing of 2024-01-16 and 2023-06-24
+FOCUS_DAYTIME_PULL_HOURS = (
+    1.5  # wall time of the focus-box daytime pull (579 days, one restart after a stall)
+)
+
+
+def step_pull_facts(root: Path, results: dict[str, Any]) -> None:
+    """Lightning pull summary and the bases of the statewide pull estimates (from the caches)."""
+    from crc_lab.radar import daytime, mrms
+
+    cache = root / "data/cache"
+    man = cache / "nldn/manifest.json"
+    if man.exists():
+        m = json.loads(man.read_text())
+        kept = sum(p.stat().st_size for p in (cache / "nldn/days").rglob("*.npz"))
+        results["lightning_pull"] = {
+            k: v for k, v in m.items() if k not in ("source", "errors")
+        } | {
+            "errors": len(m.get("errors", [])),
+            "kept_mb": round(kept / 1e6, 1),
+        }
+    focus = daytime.candidate_days(cache / "mrms", daytime.FOCUS)
+    texas = daytime.candidate_days(cache / "mrms", mrms.BOX)
+
+    def area(b: tuple[float, float, float, float]) -> float:
+        return (b[2] - b[0]) * (b[3] - b[1]) * np.cos(np.radians(0.5 * (b[1] + b[3])))
+
+    done = sorted((cache / "gridrad-severe").glob("*.done"))
+    results["statewide_pulls"] = {
+        "focus_days": len(focus),
+        "texas_days": len(texas),
+        "new_days": len(set(texas) - set(focus)),
+        "hourly_file_bytes_low": HOURLY_FILE_BYTES[0],
+        "hourly_file_bytes_high": HOURLY_FILE_BYTES[1],
+        "focus_pull_hours": FOCUS_DAYTIME_PULL_HOURS,
+        "daytime_cache_mb": round(
+            sum(p.stat().st_size for p in (cache / "mrms-daytime/days").rglob("*.npz")) / 1e6, 1
+        ),
+        "gridrad_focus_pull": [json.loads(p.read_text()) for p in done],
+        "gridrad_cache_mb": round(
+            sum(p.stat().st_size for p in (cache / "gridrad-severe/days").rglob("*.npz")) / 1e6, 1
+        ),
+        "texas_area_ratio": round(area(mrms.BOX) / area(swaths.WINDOW), 3),
+    }
+
+
+def step_night(root: Path, results: dict[str, Any]) -> None:
+    """R13 night check: conversion fitted on night pairs, beside the daytime fit."""
+    units, _ = units_for(root / "data/cache", 6, popmask.MIN_AREA_KM2)
+    both, info = pairs.night_pairs(
+        root / "data/cache/mrms",
+        root / "data/cache/mrms-daytime",
+        root / "data/storm-events/events.parquet",
+        units,
+        FOCUS,
+        6,
+    )
+    info["min_pairs_for_a_fit"] = NIGHT_MIN_PAIRS
+    if len(both) >= NIGHT_MIN_PAIRS:
+        info |= conversion_summary(both.assign(mesh_mm=both["mesh_mm"]))
+        info["median_ratio_report_to_mesh"] = round(
+            float(np.median(both["report_mm"] / both["mesh_mm"])), 3
+        )
+    results["night_check"] = info
 
 
 def step_convert(p: pd.DataFrame, results: dict[str, Any]) -> convert.Conversion:
@@ -443,6 +539,10 @@ def main(argv: list[str] | None = None) -> int:
     conv = step_convert(p, results)
     timings["conversion_and_skill"] = time.time() - t
     t = time.time()
+    step_night(root, results)
+    step_pull_facts(root, results)
+    timings["night_check"] = time.time() - t
+    t = time.time()
     cat = step_catalogue(root, results)
     timings["catalogue"] = time.time() - t
     units, _ = units_for(root / "data/cache", popmask.RES_UNIT, popmask.MIN_AREA_KM2)
@@ -456,8 +556,13 @@ def main(argv: list[str] | None = None) -> int:
     targets = build_targets(root, plants, units, grid)
     mrms_years = sum(len(cat.days[e]) for e in swaths.MRMS_ERAS) / 365.25
     t = time.time()
+    bridged = results.get("era_offsets", {}).get("bridged_map")
+    era_main = bridged or results["era_map"]
+    results["era_map_used"] = (
+        "bridged through GridRad-Severe (decision of 2026-12-13)" if bridged else "climatological"
+    )
     lib, sim, sim_s = run_sim(
-        cat, results["era_map"], weights, targets, grid, conv, mrms_years, years=a.years
+        cat, era_main, weights, targets, grid, conv, mrms_years, years=a.years
     )
     timings["simulation"] = sim_s
     results["event_set"] = {
@@ -610,11 +715,11 @@ def main(argv: list[str] | None = None) -> int:
             ("Another seed", {"seed": SEED + 1}),
             ("No within-swath perturbation", {"sigmas": (0.0, 0.0)}),
         ]
-        if results.get("era_offsets", {}).get("bridged_map"):
+        if bridged:
             cases.append(
                 (
-                    "Era map bridged through GridRad-Severe",
-                    {"era_tab": results["era_offsets"]["bridged_map"]},
+                    "Era map climatological (quantiles, same climate)",
+                    {"era_tab": results["era_map"]},
                 )
             )
         for name, kw in cases:
@@ -622,7 +727,7 @@ def main(argv: list[str] | None = None) -> int:
             kw = dict(kw)
             lib2, sim2, _ = run_sim(
                 cat,
-                kw.pop("era_tab", results["era_map"]),
+                kw.pop("era_tab", era_main),
                 weights,
                 targets,
                 grid,

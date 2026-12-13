@@ -6,7 +6,7 @@ so it serves for offsets between eras; each day's file covers that day's event d
 not reach the window (such a day is stored empty, and counts as "not covered", not as hail-free), never for frequency (R7). Its Zenodo record holds one tar per
 year (1.5-4.15 GB) of daily netCDF-4 files: 5-minute fields from 12 UTC to 12 UTC of ``SHI``,
 ``MESH75`` and ``MESH95`` (Murillo & Homeyer 2019) on a 1/48 degree grid. The operational MESH is
-Witt et al.'s 2.54 SHI^0.5 (checked #1, from an NWS slide; Witt 1998 not opened), so the Witt MESH
+Witt et al.'s 2.54 SHI^0.5 ([S] Murillo & Homeyer 2019 eq. 6, run 3 check #4; Witt 1998 not opened), so the Witt MESH
 of GridRad is computed here from the daily maximum SHI; GridRad's own MESH75 is kept beside it.
 
 The tar is read as a stream (``tarfile`` mode ``r|*``): each day is decoded in memory, cut to the
@@ -77,7 +77,9 @@ def reduce_day(
     }
 
 
-def pull_year(year: int, cache: Path) -> dict[str, object]:
+def pull_year(
+    year: int, cache: Path, window: tuple[float, float, float, float] = swaths.WINDOW
+) -> dict[str, object]:
     done = cache / f"{year}.done"
     if done.exists():
         return json.loads(done.read_text())
@@ -97,7 +99,7 @@ def pull_year(year: int, cache: Path) -> dict[str, object]:
                 nbytes += len(data)
                 if out.exists():
                     continue
-                cut = reduce_day(data)
+                cut = reduce_day(data, window)
                 out.parent.mkdir(parents=True, exist_ok=True)
                 fd, tmp = tempfile.mkstemp(dir=out.parent, suffix=".part.npz")
                 os.close(fd)
@@ -124,12 +126,24 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=Path("data/cache/gridrad-severe"))
+    parser.add_argument("--cache", type=Path, default=None)
     parser.add_argument("--years", type=int, nargs="*", default=list(YEARS))
+    parser.add_argument(
+        "--box",
+        choices=("focus", "texas"),
+        default="focus",
+        help="cut to swaths.WINDOW (focus box + 3 degrees, default) or to the Texas box mrms.BOX",
+    )
     a = parser.parse_args()
-    a.cache.mkdir(parents=True, exist_ok=True)
+    from crc_lab.radar import mrms
+
+    cache = a.cache or Path(
+        "data/cache/gridrad-severe" if a.box == "focus" else "data/cache/gridrad-severe-texas"
+    )
+    window = swaths.WINDOW if a.box == "focus" else mrms.BOX
+    cache.mkdir(parents=True, exist_ok=True)
     for y in a.years:
-        print(json.dumps(pull_year(y, a.cache)), flush=True)
+        print(json.dumps(pull_year(y, cache, window)), flush=True)
 
 
 # ---- era offsets (R7) ------------------------------------------------------------------------

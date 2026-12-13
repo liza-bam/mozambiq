@@ -110,6 +110,19 @@ measure. Estimate: 4–6 hours of agent time.
 | W-b | Gust regions: the index flood (Hosking-Wallis) is the main pooling within a region, raw pooling the sensitivity; a plant takes its region's index (record-length-weighted mean of the station means). `docs/algorithms.md` §38, report 7w §15 |
 | W-c | Altus AFB USW00013902 left out of the gust fits and pools by default (step in 2007, report 7w §14); `--exclude` adds, `--no-default-exclude` overrides. Report 7w §15 |
 
+After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
+
+| ID | Answer |
+| --- | --- |
+| R2-u | Size conversion: keep one uniform draw of u per event as the main case; report the range (median u 0.30×, u = 0.9 3.85× the loss). No code change |
+| R2-domain | Keep D1 in the focus box. Statewide (design only, built later): domains are 3–5 bands of similar radar severe-hail frequency (MRMS swaths or pixels ≥ 29 mm per km² per year), each with a buffer; a plant's swaths are transposed within its own band only |
+| R2-era | The GridRad-Severe-bridged quantile map is the main MYRORSS→MRMS era map; the climatological quantile map becomes the sensitivity |
+| R2-pulls | Statewide re-pulls run at night, not during the day: `just radar-r-pull-texas` (daytime MRMS on days with MESH ≥ 19 mm anywhere in Texas; GridRad-Severe cut to Texas). Commands, size and time in report 7 §13 |
+| R-d (revised) | Lightning built: MRMS NLDN CG density (`noaa-mrms-pds`, 5-min product, from 2020-10-14), Wendt & Jirak's rule (CG flash within 40 km in the same hour) on the calibration pairs; real-time NLDN ingest, not Vaisala's QC archive |
+| R2-ok | Accepted as they are: Oklahoma-strip reports stay out (no times outside Texas); the eight undecodable MYRORSS days stay gaps (listed in the card) |
+| R13 (new, proposed by the run 3 check) | Night check: about 40% of significant MESH falls at night against 30% of reports, and the Fort Bend hail fell at 07:30–08:30 UTC; the conversion is fitted on night pairs as a sensitivity (report 7 §13) |
+| R6 (open) | MYRORSS MESH = Witt formula is an assumption without a source (run 3 #55); test proposed in report 7 §11 |
+
 ## Decisions for Yuri
 
 Answers the review suggests are marked "proposed". Items from the review page (`plan-wind-radar-components.md`)
