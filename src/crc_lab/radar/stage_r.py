@@ -314,8 +314,11 @@ def build_targets(
 
 def empirical_mrms(root: Path, targets: events.Targets, grid: dict) -> tuple[pd.DataFrame, float]:
     """Days per year with raw MESH >= t at each target, MRMS 2019-09-28 to 2025-12-31."""
+    prow, pcol, pstart, pentries = targets.positions()
     lut = np.full(grid["shape"], -1, dtype=np.int64)
-    lut[targets.rows, targets.cols] = targets.target
+    lut[prow, pcol] = np.arange(len(prow))
+    entry_pos = np.empty(len(pentries), dtype=np.int64)
+    entry_pos[pentries] = np.repeat(np.arange(len(prow)), np.diff(pstart))
     n_t = len(targets.names)
     counts = {t: np.zeros(n_t) for t in THRESHOLDS_MESH + THRESHOLDS_SIZE}
     n_days = 0
@@ -331,8 +334,10 @@ def empirical_mrms(root: Path, targets: events.Targets, grid: dict) -> tuple[pd.
             ok = (t >= 0) & (v <= swaths.CAP_MM)
             if not ok.any():
                 continue
+            at_pos = np.zeros(len(prow))
+            np.maximum.at(at_pos, t[ok], v[ok])
             best = np.zeros(n_t)
-            np.maximum.at(best, t[ok], v[ok])
+            np.maximum.at(best, targets.target, at_pos[entry_pos])
             for th in counts:
                 counts[th] += best >= th
     years = n_days / 365.25

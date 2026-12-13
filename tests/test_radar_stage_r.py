@@ -223,3 +223,25 @@ def test_loss_through_crc_event_loss():
     assert len(ev.event_ids) == len(sim.events)
     assert per_plant["plant-a"]["eal_usd"] <= per_plant["plant-a"]["eal_usd_uncapped"] + 1e-9
     assert math.isfinite(per_plant["plant-a"]["eal_usd"]) and per_plant["plant-a"]["eal_usd"] > 0
+
+
+def test_perturbation_off_keeps_mesh():
+    grid, lib, targets = _tiny_world()
+    conv = convert.Conversion({q: (0.0, 1.0) for q in convert.LEVELS}, 1)
+    sim = events.simulate(lib, targets, grid, years=300, seed=9, conv=conv, sigmas=(0.0, 0.0))
+    assert np.allclose(sim.hits["mesh_mm"], 50.0)
+
+
+def test_overlapping_targets_both_get_hits():
+    grid, lib, _ = _tiny_world()
+    rr, cc = events.disc_pixels(33.0, -98.0, 0.5, grid)
+    targets = events.make_targets(
+        [
+            ("plant-a", "plant", rr, cc),
+            ("cell", "cell", np.concatenate([rr, rr + 1]), np.concatenate([cc, cc])),
+        ]
+    )
+    conv = convert.Conversion({q: (0.0, 1.0) for q in convert.LEVELS}, 1)
+    sim = events.simulate(lib, targets, grid, years=2000, seed=10, conv=conv)
+    per = sim.hits.groupby("target")["placement"].nunique()
+    assert per.get(0, 0) > 0 and per.get(1, 0) >= per.get(0, 0)

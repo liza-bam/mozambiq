@@ -56,6 +56,15 @@ class Targets:
     target: np.ndarray  # index into names per pixel
     meta: dict[str, dict] = field(default_factory=dict)
 
+    def positions(self) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        """Distinct pixel positions (rows, cols), and for each position the target pixels on it
+        (CSR: ``start`` into ``entries``). Targets may overlap (a plant inside a unit)."""
+        key = self.rows * 4096 + self.cols
+        uniq, inverse = np.unique(key, return_inverse=True)
+        order = np.argsort(inverse, kind="stable")
+        start = np.concatenate([[0], np.cumsum(np.bincount(inverse, minlength=len(uniq)))])
+        return uniq // 4096, uniq % 4096, start, order
+
 
 def disc_pixels(
     lat: float, lon: float, area_km2: float, grid: dict
@@ -225,8 +234,9 @@ def simulate(
     total = int(counts.sum())
     year_of = np.repeat(np.arange(years), counts)
     # lookup grid of target pixels
+    prow, pcol, pstart, pentries = targets.positions()
     lut = np.full(grid["shape"], -1, dtype=np.int64)
-    lut[targets.rows, targets.cols] = np.arange(len(targets.rows))
+    lut[prow, pcol] = np.arange(len(prow))
     lens = np.diff(lib.start)
     ev_rows, hit_rows = [], []
     for b0 in range(0, total, batch):
@@ -251,18 +261,23 @@ def simulate(
         z_sw = rng.standard_normal(n)
         u = rng.random(n) if u_fixed is None else np.full(n, u_fixed)
         mesh = lib.mesh[pix[hit]] * np.exp(
-            SIGMA_SWATH * z_sw[placed] + SIGMA_PIXEL * rng.standard_normal(len(placed))
+            sigmas[0] * z_sw[placed] + sigmas[1] * rng.standard_normal(len(placed))
         )
         mesh = np.minimum(mesh, CAP_MM)
         size = conv.size(mesh, u[placed])
         gid = b0 + placed
+        # expand each hit position to every target pixel on it
+        pos = tp[hit]
+        k = pstart[pos + 1] - pstart[pos]
+        idx = np.repeat(np.arange(len(pos)), k)
+        within = np.arange(k.sum()) - np.repeat(np.cumsum(k) - k, k)
         hit_rows.append(
             pd.DataFrame(
                 {
-                    "placement": gid,
-                    "pixel": tp[hit],
-                    "mesh_mm": mesh.astype(np.float32),
-                    "size_mm": size.astype(np.float32),
+                    "placement": gid[idx],
+                    "pixel": pentries[pstart[pos][idx] + within],
+                    "mesh_mm": mesh.astype(np.float32)[idx],
+                    "size_mm": size.astype(np.float32)[idx],
                 }
             )
         )
