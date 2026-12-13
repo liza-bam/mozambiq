@@ -44,6 +44,8 @@ from crc_lab.wind.box import FOCUS, Box
 CLASSES = ("EF0", "EF1", "EF2", "EF3+")
 #: [P] the wider North Texas region pooled for EF3+ (decision T-a): the focus box grown by 2 degrees
 POOL_GROW_DEG = 2.0
+#: fewest tracks for a width or length Weibull
+MIN_TRACKS = 5
 #: [P] EFU (-9, no damage indicator found) counted as EF0: a plant is itself a damage indicator
 EFU_AS = 0
 EF_FIRST = dt.date(2007, 2, 1)
@@ -181,6 +183,8 @@ class ClassModel:
     tracks: list[Track]
     width: WeibullFit | None
     length: WeibullFit | None
+    #: where the width and length Weibulls come from, when not from ``region`` (too few tracks)
+    shapes_from: str | None = None
 
     @property
     def rate_per_km2(self) -> float:
@@ -209,6 +213,7 @@ class ClassModel:
             "length_km_mean": float(np.mean(lengths)) if lengths else None,
             "width_weibull": self.width.as_dict() if self.width else None,
             "length_weibull": self.length.as_dict() if self.length else None,
+            "shapes_from": self.shapes_from,
         }
 
 
@@ -232,8 +237,25 @@ def build_models(
             and region.contains(t.slat, t.slon)
             and klass(rating(t)) == name
         ]
-        width = fit_weibull([t.width_m for t in chosen]) if len(chosen) >= 5 else None
-        length = fit_weibull([t.length_km for t in chosen]) if len(chosen) >= 5 else None
+        # [P] 2026-12-13: with fewer than MIN_TRACKS in the region (statewide runs, sparse corners),
+        # the width and length Weibulls come from the same class in a larger box (grown by 2, then
+        # 4 degrees); the rate and the max-rating shares still come from the region's own tracks.
+        shaped, shapes_from = chosen, None
+        for grow in (POOL_GROW_DEG, 2 * POOL_GROW_DEG):
+            if len(shaped) >= MIN_TRACKS:
+                break
+            larger = box.grown(grow)
+            shaped = [
+                t
+                for t in tracks
+                if first <= t.date <= last
+                and larger.contains(t.slat, t.slon)
+                and klass(rating(t)) == name
+            ]
+            shapes_from = f"box grown by {grow:g} deg ({len(shaped)} tracks)"
+        enough = len(shaped) >= MIN_TRACKS
+        width = fit_weibull([t.width_m for t in shaped]) if enough else None
+        length = fit_weibull([t.length_km for t in shaped]) if enough else None
         models[name] = ClassModel(
             name=name,
             region="box grown by 2 deg" if region is wide else "focus box",
@@ -242,6 +264,7 @@ def build_models(
             tracks=chosen,
             width=width,
             length=length,
+            shapes_from=shapes_from,
         )
     return models
 
