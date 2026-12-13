@@ -223,3 +223,89 @@ Commits on `hail/stage-wt`: Stage T (tracks, Weibulls, crossing), W.4 (spec, cur
 inventory date stamp (put back); `set -o pipefail && bash tools/ci.sh` passed on 2026-12-13.
 
 Model: all work in this stage by Opus 5.5 (one agent; token count not reported by the tool).
+
+## 10. Regional or station curve per plant
+
+Added 2026-12-13 on `hail/wind-next` at Yuri's request; no default is chosen. `python -m crc_lab.wind.compare`
+writes `data/wind/plant_gust_compare.parquet`. For each of the 50 plants: (a) the regional pooled curve,
+(b) the inverse-distance-squared mean of the 3 nearest qualifying stations (the Stage W plant value), (c) the
+single nearest qualifying station. Gusts are 3-s at 10 m, m/s. Damage is the indicative yearly damage
+ratio of a 1P tracker plant (v0 curve at defaults, one event a year; for (b) the same weighted mean of the
+three stations' damage ratios [P]); it rests on placeholders and only shows how the choice propagates.
+
+**Summary.**
+
+- (a) is the same everywhere: 39.0 / 40.9 m/s (GEV 50 / 100), 42.1 / 45.1 (Gumbel); damage 0.53% (GEV),
+  0.80% (Gumbel) a year.
+- (b) and (c) are lower than (a) at most plants: GEV 50-year b − a median −2.5 m/s (range −6.5 to +4.5),
+  c − a median −1.6 (−7.3 to +4.6); Gumbel 50-year b − a median −4.4 (−9.6 to +10.5), c − a −6.2 (−10.7
+  to +10.9). 43 of 50 plants are lower under (b) with GEV, 46 with Gumbel. The pooled sample holds every
+  station's worst years, so it sits above most single stations.
+- |b − a| exceeds 3 m/s (GEV 50) at 22 plants; |c − a| at 30.
+- Damage: median ratio to (a) is 0.83 (b) and 0.68 (c) with GEV, 0.60 and 0.29 with Gumbel; averaged over
+  the 50 plants (b) gives 94% (GEV) and 77% (Gumbel) of (a). Because damage depends on the upper tail, a
+  few m/s change it by a factor of 2–4 at single plants.
+- **Childress-driven plants (7):** Fagus Solar Park, Misae Solar, Roaring Springs, Texas Solar Nova 1, Lone
+  Wolfe Phase One, Lumina, Lumina II (Childress among the 3 nearest). The first four reach Gumbel 50-year
+  44–53 m/s and damage 1.5–2.9% a year under (b) or (c), against 42.1 and 0.80% regional. Childress's
+  Gumbel is pulled up by one 89-kt squall (2009-07-30).
+- **Nearest qualifying station over 50 km (18 plants):** Azure Sky (Abilene Rgnl, 65 km), BPL Files
+  (Arlington, 52), Coniglio (McKinney, 54), G.S.E. One (McKinney, 53), Lone Wolfe Phase One (Dyess, 82),
+  Lumina II (Dyess, 98), Lumina (Dyess, 119), Midpoint (Waco, 56), Millers Branch (Abilene Rgnl, 91),
+  North Gainesville (Denton, 50), OCI Alamo 7 (Abilene Rgnl, 67), Roaring Springs (Childress, 83), TPE
+  Erath (Mineral Wells, 59), TPE Whitney (Waco, 58), Texas Solar Nova 1 (Childress, 139), Walnut Springs
+  (Waco, 72), Whitesboro and Whitesboro II (McKinney, 55, 56). For these, (b) and (c) describe another
+  place; the AWOS stations nearer to them do not report peak wind.
+
+| Plant | Nearest station (km) | GEV 50: a / b / c | GEV 100: a / b / c | Gumbel 50: a / b / c | Gumbel 100: a / b / c | b−a, c−a (GEV 50) | b−a, c−a (Gumbel 50) | Damage %/yr GEV a / b / c | Damage %/yr Gumbel a / b / c | Flags |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ANSON Solar Center, LLC | Abilene Dyess Afb (41) | 39.0 / 36.0 / 39.0 | 40.9 / 37.1 / 40.3 | 42.1 / 38.4 / 40.8 | 45.1 / 40.4 / 42.8 | -3.0, -0.0 | -3.6, -1.3 | 0.53 / 0.58 / 0.95 | 0.80 / 0.70 / 1.07 | — |
+| Azure Sky Solar | Abilene Rgnl Ap (65) | 39.0 / 35.5 / 31.7 | 40.9 / 36.6 / 32.4 | 42.1 / 38.0 / 35.1 | 45.1 / 40.0 / 37.1 | -3.5, -7.3 | -4.1, -6.9 | 0.53 / 0.50 / 0.08 | 0.80 / 0.61 / 0.20 | >50 km |
+| BKV-BPP Ponder Solar | Denton Municpal Ap (8) | 39.0 / 38.1 / 39.0 | 40.9 / 40.0 / 40.9 | 42.1 / 39.7 / 40.7 | 45.1 / 42.3 / 43.4 | -0.9, -0.0 | -2.4, -1.4 | 0.53 / 0.49 / 0.54 | 0.80 / 0.59 / 0.67 | — |
+| BPL Files Solar | Arlington Muni Ap (52) | 39.0 / 34.4 / 33.3 | 40.9 / 36.3 / 34.7 | 42.1 / 36.9 / 35.2 | 45.1 / 39.4 / 37.4 | -4.7, -5.7 | -5.2, -6.8 | 0.53 / 0.21 / 0.11 | 0.80 / 0.30 / 0.19 | >50 km |
+| BT Cooke Solar, LLC | Denton Municpal Ap (38) | 39.0 / 36.6 / 39.0 | 40.9 / 38.4 / 40.9 | 42.1 / 37.9 / 40.7 | 45.1 / 40.3 / 43.4 | -2.4, -0.0 | -4.1, -1.4 | 0.53 / 0.37 / 0.54 | 0.80 / 0.45 / 0.67 | — |
+| BT Signal Ranch | Terrell Muni Ap (35) | 39.0 / 33.9 / 31.7 | 40.9 / 36.3 / 33.3 | 42.1 / 32.7 / 31.4 | 45.1 / 34.4 / 32.8 | -5.1, -7.3 | -9.3, -10.7 | 0.53 / 0.18 / 0.06 | 0.80 / 0.10 / 0.06 | — |
+| Briar Creek Solar 1 | Corsicana Campbell Fld (17) | 39.0 / 39.1 / 39.9 | 40.9 / 43.6 / 44.7 | 42.1 / 35.3 / 35.2 | 45.1 / 37.3 / 37.2 | +0.1, +0.9 | -6.8, -6.9 | 0.53 / 0.50 / 0.54 | 0.80 / 0.21 / 0.20 | — |
+| CoServ Community Solar Station | Denton Municpal Ap (22) | 39.0 / 38.6 / 39.0 | 40.9 / 40.9 / 40.9 | 42.1 / 39.0 / 40.7 | 45.1 / 41.5 / 43.4 | -0.5, -0.0 | -3.1, -1.4 | 0.53 / 0.51 / 0.54 | 0.80 / 0.55 / 0.67 | — |
+| Compadre Solar | Denton Municpal Ap (29) | 39.0 / 37.9 / 39.0 | 40.9 / 39.9 / 40.9 | 42.1 / 39.1 / 40.7 | 45.1 / 41.6 / 43.4 | -1.1, -0.0 | -3.0, -1.4 | 0.53 / 0.48 / 0.54 | 0.80 / 0.55 / 0.67 | — |
+| Coniglio Solar | Mckinney Muni Ap (54) | 39.0 / 35.2 / 34.4 | 40.9 / 37.9 / 36.6 | 42.1 / 33.6 / 33.8 | 45.1 / 35.4 / 35.6 | -3.9, -4.6 | -8.4, -8.3 | 0.53 / 0.24 / 0.15 | 0.80 / 0.13 / 0.13 | >50 km |
+| Ellis Solar LLC | Arlington Muni Ap (22) | 39.0 / 33.8 / 33.3 | 40.9 / 35.5 / 34.7 | 42.1 / 37.0 / 35.2 | 45.1 / 39.5 / 37.4 | -5.2, -5.7 | -5.1, -6.8 | 0.53 / 0.18 / 0.11 | 0.80 / 0.30 / 0.19 | — |
+| Elm Branch Solar 1 | Corsicana Campbell Fld (37) | 39.0 / 36.3 / 39.9 | 40.9 / 39.2 / 44.7 | 42.1 / 36.5 / 35.2 | 45.1 / 38.9 / 37.2 | -2.7, +0.9 | -5.5, -6.9 | 0.53 / 0.33 / 0.54 | 0.80 / 0.28 / 0.20 | — |
+| Fagus Solar Park | Childress Muni Ap (23) | 39.0 / 43.5 / 43.6 | 40.9 / 45.1 / 45.1 | 42.1 / 51.7 / 53.0 | 45.1 / 55.9 / 57.6 | +4.4, +4.6 | +9.6, +10.9 | 0.53 / 1.70 / 1.54 | 0.80 / 2.91 / 2.93 | Childress |
+| Fence Post Solar Hybrid Project, LLC | Corsicana Campbell Fld (14) | 39.0 / 39.4 / 39.9 | 40.9 / 44.0 / 44.7 | 42.1 / 35.2 / 35.2 | 45.1 / 37.1 / 37.2 | +0.4, +0.9 | -6.9, -6.9 | 0.53 / 0.51 / 0.54 | 0.80 / 0.20 / 0.20 | — |
+| G.S.E. One LLC | Mckinney Muni Ap (53) | 39.0 / 35.3 / 34.4 | 40.9 / 38.0 / 36.6 | 42.1 / 33.7 / 33.8 | 45.1 / 35.5 / 35.6 | -3.8, -4.6 | -8.4, -8.3 | 0.53 / 0.24 / 0.15 | 0.80 / 0.13 / 0.13 | >50 km |
+| Gaia Hybrid | Corsicana Campbell Fld (24) | 39.0 / 38.3 / 39.9 | 40.9 / 42.5 / 44.7 | 42.1 / 35.0 / 35.2 | 45.1 / 37.0 / 37.2 | -0.7, +0.9 | -7.0, -6.9 | 0.53 / 0.45 / 0.54 | 0.80 / 0.20 / 0.20 | — |
+| Hecate Energy Longhorn Solar LLC | Mineral Wells Ap (39) | 39.0 / 38.2 / 37.4 | 40.9 / 40.1 / 39.5 | 42.1 / 39.8 / 38.3 | 45.1 / 42.5 / 40.7 | -0.8, -1.6 | -2.2, -3.7 | 0.53 / 0.49 / 0.36 | 0.80 / 0.63 / 0.42 | — |
+| Highway 56 Solar | Mckinney Muni Ap (49) | 39.0 / 37.1 / 34.4 | 40.9 / 39.5 / 36.6 | 42.1 / 36.8 / 33.8 | 45.1 / 38.9 / 35.6 | -1.9, -4.6 | -5.3, -8.3 | 0.53 / 0.39 / 0.15 | 0.80 / 0.37 / 0.13 | — |
+| Holstein 1 Solar Farm | Abilene Dyess Afb (49) | 39.0 / 36.1 / 39.0 | 40.9 / 37.1 / 40.3 | 42.1 / 38.5 / 40.8 | 45.1 / 40.4 / 42.8 | -3.0, -0.0 | -3.6, -1.3 | 0.53 / 0.59 / 0.95 | 0.80 / 0.71 / 1.07 | — |
+| IKEA Grand Prairie Rooftop PV System | Arlington Muni Ap (8) | 39.0 / 33.6 / 33.3 | 40.9 / 35.0 / 34.7 | 42.1 / 36.6 / 35.2 | 45.1 / 39.0 / 37.4 | -5.4, -5.7 | -5.5, -6.8 | 0.53 / 0.16 / 0.11 | 0.80 / 0.29 / 0.19 | — |
+| Kaufman Solar | Terrell Muni Ap (20) | 39.0 / 32.5 / 31.7 | 40.9 / 34.3 / 33.3 | 42.1 / 32.5 / 31.4 | 45.1 / 34.2 / 32.8 | -6.5, -7.3 | -9.6, -10.7 | 0.53 / 0.11 / 0.06 | 0.80 / 0.11 / 0.06 | — |
+| Leon Solar | Mckinney Muni Ap (33) | 39.0 / 34.9 / 34.4 | 40.9 / 37.5 / 36.6 | 42.1 / 33.5 / 33.8 | 45.1 / 35.3 / 35.6 | -4.1, -4.6 | -8.5, -8.3 | 0.53 / 0.22 / 0.15 | 0.80 / 0.13 / 0.13 | — |
+| Lily Solar Hybrid | Terrell Muni Ap (26) | 39.0 / 33.3 / 31.7 | 40.9 / 35.4 / 33.3 | 42.1 / 34.0 / 31.4 | 45.1 / 36.0 / 32.8 | -5.7, -7.3 | -8.0, -10.7 | 0.53 / 0.17 / 0.06 | 0.80 / 0.18 / 0.06 | — |
+| Lone Wolfe Phase One | Abilene Dyess Afb (82) | 39.0 / 36.5 / 39.0 | 40.9 / 37.6 / 40.3 | 42.1 / 39.5 / 40.8 | 45.1 / 41.6 / 42.8 | -2.5, -0.0 | -2.6, -1.3 | 0.53 / 0.66 / 0.95 | 0.80 / 0.87 / 1.07 | Childress, >50 km |
+| Lumina II Solar Project | Abilene Dyess Afb (98) | 39.0 / 37.0 / 39.0 | 40.9 / 38.1 / 40.3 | 42.1 / 40.5 / 40.8 | 45.1 / 42.9 / 42.8 | -2.0, -0.0 | -1.5, -1.3 | 0.53 / 0.72 / 0.95 | 0.80 / 1.03 / 1.07 | Childress, >50 km |
+| Lumina Solar Project | Abilene Dyess Afb (119) | 39.0 / 37.3 / 39.0 | 40.9 / 38.5 / 40.3 | 42.1 / 41.2 / 40.8 | 45.1 / 43.7 / 42.8 | -1.7, -0.0 | -0.8, -1.3 | 0.53 / 0.76 / 0.95 | 0.80 / 1.13 / 1.07 | Childress, >50 km |
+| Malakoff Solar Project | Corsicana Campbell Fld (40) | 39.0 / 36.9 / 39.9 | 40.9 / 40.5 / 44.7 | 42.1 / 34.8 / 35.2 | 45.1 / 36.8 / 37.2 | -2.1, +0.9 | -7.3, -6.9 | 0.53 / 0.37 / 0.54 | 0.80 / 0.20 / 0.20 | — |
+| Midpoint Solar, LLC | Waco Rgnl Ap (56) | 39.0 / 35.8 / 34.2 | 40.9 / 36.9 / 35.1 | 42.1 / 39.5 / 38.5 | 45.1 / 42.1 / 41.0 | -3.3, -4.8 | -2.6, -3.6 | 0.53 / 0.41 / 0.19 | 0.80 / 0.67 / 0.42 | >50 km |
+| Millers Branch Solar | Abilene Rgnl Ap (91) | 39.0 / 36.7 / 31.7 | 40.9 / 38.1 / 32.4 | 42.1 / 38.5 / 35.1 | 45.1 / 40.6 / 37.1 | -2.3, -7.3 | -3.5, -6.9 | 0.53 / 0.63 / 0.08 | 0.80 / 0.70 / 0.20 | >50 km |
+| Misae Solar | Childress Muni Ap (13) | 39.0 / 43.5 / 43.6 | 40.9 / 45.1 / 45.1 | 42.1 / 52.6 / 53.0 | 45.1 / 57.1 / 57.6 | +4.5, +4.6 | +10.5, +10.9 | 0.53 / 1.59 / 1.54 | 0.80 / 2.92 / 2.93 | Childress |
+| Noble Solar | Denton Municpal Ap (17) | 39.0 / 38.1 / 39.0 | 40.9 / 40.1 / 40.9 | 42.1 / 39.5 / 40.7 | 45.1 / 42.1 / 43.4 | -0.9, -0.0 | -2.5, -1.4 | 0.53 / 0.49 / 0.54 | 0.80 / 0.58 / 0.67 | — |
+| North Gainesville Solar | Denton Municpal Ap (50) | 39.0 / 36.2 / 39.0 | 40.9 / 38.1 / 40.9 | 42.1 / 37.4 / 40.7 | 45.1 / 39.8 / 43.4 | -2.8, -0.0 | -4.6, -1.4 | 0.53 / 0.34 / 0.54 | 0.80 / 0.41 / 0.67 | >50 km |
+| OCI Alamo 7 LLC | Abilene Rgnl Ap (67) | 39.0 / 35.5 / 31.7 | 40.9 / 36.6 / 32.4 | 42.1 / 38.0 / 35.1 | 45.1 / 40.0 / 37.1 | -3.5, -7.3 | -4.1, -6.9 | 0.53 / 0.50 / 0.08 | 0.80 / 0.61 / 0.20 | >50 km |
+| Porter Solar, LLC (TX) | Denton Municpal Ap (19) | 39.0 / 37.4 / 39.0 | 40.9 / 39.2 / 40.9 | 42.1 / 39.3 / 40.7 | 45.1 / 41.9 / 43.4 | -1.6, -0.0 | -2.8, -1.4 | 0.53 / 0.43 / 0.54 | 0.80 / 0.56 / 0.67 | — |
+| Roaring Springs, LLC | Childress Muni Ap (83) | 39.0 / 43.2 / 43.6 | 40.9 / 45.0 / 45.1 | 42.1 / 49.5 / 53.0 | 45.1 / 53.3 / 57.6 | +4.2, +4.6 | +7.5, +10.9 | 0.53 / 1.84 / 1.54 | 0.80 / 2.80 / 2.93 | Childress, >50 km |
+| Sequoia 1 | Abilene Rgnl Ap (49) | 39.0 / 34.7 / 31.7 | 40.9 / 35.8 / 32.4 | 42.1 / 37.3 / 35.1 | 45.1 / 39.3 / 37.1 | -4.3, -7.3 | -4.7, -6.9 | 0.53 / 0.39 / 0.08 | 0.80 / 0.51 / 0.20 | — |
+| Sterling Solar (TX) | Mckinney Muni Ap (39) | 39.0 / 34.8 / 34.4 | 40.9 / 37.5 / 36.6 | 42.1 / 33.4 / 33.8 | 45.1 / 35.2 / 35.6 | -4.2, -4.6 | -8.6, -8.3 | 0.53 / 0.22 / 0.15 | 0.80 / 0.13 / 0.13 | — |
+| TPE Erath Solar, LLC | Mineral Wells Ap (59) | 39.0 / 38.7 / 37.4 | 40.9 / 40.5 / 39.5 | 42.1 / 40.8 / 38.3 | 45.1 / 43.6 / 40.7 | -0.3, -1.6 | -1.2, -3.7 | 0.53 / 0.58 / 0.36 | 0.80 / 0.77 / 0.42 | >50 km |
+| TPE Whitney Solar, LLC | Waco Rgnl Ap (58) | 39.0 / 35.9 / 34.2 | 40.9 / 37.0 / 35.1 | 42.1 / 39.7 / 38.5 | 45.1 / 42.4 / 41.0 | -3.2, -4.8 | -2.3, -3.6 | 0.53 / 0.42 / 0.19 | 0.80 / 0.69 / 0.42 | >50 km |
+| TX Fort Worth 5200 Gold Spike Drive | Ft Worth Meacham Fld (2) | 39.0 / 38.7 / 38.7 | 40.9 / 40.7 / 40.7 | 42.1 / 41.1 / 41.1 | 45.1 / 44.1 / 44.1 | -0.3, -0.3 | -0.9, -1.0 | 0.53 / 0.49 / 0.48 | 0.80 / 0.68 / 0.66 | — |
+| TX Sunnyvale 367 Long Creek Road Solar | Dallas Faa Ap (26) | 39.0 / 35.8 / 42.4 | 40.9 / 38.7 / 48.3 | 42.1 / 35.9 / 36.4 | 45.1 / 38.2 / 38.5 | -3.3, +3.4 | -6.2, -5.7 | 0.53 / 0.33 / 0.75 | 0.80 / 0.27 / 0.27 | — |
+| Texas Solar Nova 1 | Childress Muni Ap (139) | 39.0 / 38.6 / 43.6 | 40.9 / 39.8 / 45.1 | 42.1 / 43.7 / 53.0 | 45.1 / 46.6 / 57.6 | -0.4, +4.6 | +1.6, +10.9 | 0.53 / 0.92 / 1.54 | 0.80 / 1.51 / 2.93 | Childress, >50 km |
+| Three W Solar | Waco Rgnl Ap (46) | 39.0 / 35.1 / 34.2 | 40.9 / 36.9 / 35.1 | 42.1 / 37.0 / 38.5 | 45.1 / 39.4 / 41.0 | -3.9, -4.8 | -5.0, -3.6 | 0.53 / 0.24 / 0.19 | 0.80 / 0.32 / 0.42 | — |
+| Toyota HQ Plan | Mckinney Muni Ap (26) | 39.0 / 39.5 / 34.4 | 40.9 / 43.4 / 36.6 | 42.1 / 36.4 / 33.8 | 45.1 / 38.4 / 35.6 | +0.4, -4.6 | -5.7, -8.3 | 0.53 / 0.57 / 0.15 | 0.80 / 0.32 / 0.13 | — |
+| Verizon Hidden Ridge Solar Project | Dal-Ftw Wscmo Ap (7) | 39.0 / 41.5 / 42.1 | 40.9 / 45.7 / 45.9 | 42.1 / 38.5 / 39.2 | 45.1 / 40.8 / 41.4 | +2.5, +3.1 | -3.5, -2.9 | 0.53 / 0.78 / 0.85 | 0.80 / 0.50 / 0.59 | — |
+| Walnut Springs Solar | Waco Rgnl Ap (72) | 39.0 / 37.4 / 34.2 | 40.9 / 38.8 / 35.1 | 42.1 / 40.9 / 38.5 | 45.1 / 43.7 / 41.0 | -1.6, -4.8 | -1.1, -3.6 | 0.53 / 0.54 / 0.19 | 0.80 / 0.81 / 0.42 | >50 km |
+| West Moore Solar II | Mckinney Muni Ap (49) | 39.0 / 37.0 / 34.4 | 40.9 / 39.4 / 36.6 | 42.1 / 36.6 / 33.8 | 45.1 / 38.7 / 35.6 | -2.1, -4.6 | -5.5, -8.3 | 0.53 / 0.38 / 0.15 | 0.80 / 0.35 / 0.13 | — |
+| Whitesboro Solar | Mckinney Muni Ap (55) | 39.0 / 35.8 / 34.4 | 40.9 / 37.7 / 36.6 | 42.1 / 36.6 / 33.8 | 45.1 / 38.8 / 35.6 | -3.2, -4.6 | -5.5, -8.3 | 0.53 / 0.29 / 0.15 | 0.80 / 0.35 / 0.13 | >50 km |
+| Whitesboro Solar II | Mckinney Muni Ap (56) | 39.0 / 35.8 / 34.4 | 40.9 / 37.7 / 36.6 | 42.1 / 36.6 / 33.8 | 45.1 / 38.8 / 35.6 | -3.2, -4.6 | -5.5, -8.3 | 0.53 / 0.29 / 0.15 | 0.80 / 0.35 / 0.13 | >50 km |
+| Whitewright Solar | Mckinney Muni Ap (41) | 39.0 / 36.4 / 34.4 | 40.9 / 39.1 / 36.6 | 42.1 / 35.3 / 33.8 | 45.1 / 37.4 / 35.6 | -2.6, -4.6 | -6.8, -8.3 | 0.53 / 0.31 / 0.15 | 0.80 / 0.24 / 0.13 | — |
