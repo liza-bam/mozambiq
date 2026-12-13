@@ -22,7 +22,8 @@ SOURCE_KINDS = (
 )
 TIERS = (1, 2, 3)
 #: Outcome of one transformation step or one check. "reported": a validation-tier screen or
-#: comparison ran and gives counts and a list for a look; it has no pass mark (plan §3).
+#: comparison ran and gives counts and a list for a look; it has no pass mark (plan §3). Added by
+#: B1, accepted into the vocabulary by Yuri on 2026-12-13 (V12 decision 4; method.md §2).
 OUTCOMES = ("confirmed", "differs", "not checked", "not applicable", "reported")
 #: Progress of each assessment tier for a source.
 TIER_STATUS = ("not assessed", "in progress", "assessed", "not possible")

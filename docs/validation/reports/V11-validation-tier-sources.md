@@ -8,10 +8,13 @@ How to read it:
 
 - An **invariant** must flag nothing: "confirmed" means it flagged nothing among what it examined,
   "differs" means it flagged something, to be fixed or explained.
-- A **screen** lists what deserves a look; "reported" carries its counts and has no pass mark.
+- A **screen** lists what deserves a look; "reported" carries its counts and has no pass mark
+  (an outcome of the validation tier only, accepted by Yuri on 13 December 2026; method §2).
 - A **comparison** carries numbers beside outside evidence, with no pass mark.
 - Thresholds are tagged [S] (from a cited source) or [P] (a placeholder, accepted as a start on
-  12 December 2026). No check says a source is valid; the judgement is Yuri's (plan §3).
+  12 December 2026; GHCNh's step thresholds per element, set before the first run, reviewed and
+  accepted as a start on 13 December 2026). No check says a source is valid; the judgement is
+  Yuri's (plan §3).
 - Causes are not established by these checks; where the text names one, it says "likely".
 
 ## JRC flood maps (GloFAS, EFAS) (`jrc-flood`)

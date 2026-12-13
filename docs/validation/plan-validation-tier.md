@@ -84,7 +84,7 @@ method says.
 | | Jump in `tasmax` from one day to the next | screen | [P] 25 °C |
 | | One model far from the others at a cell and year (robust z-score of the annual maximum) | screen | [P] above 4 |
 | GHCNh | Values outside range | invariant | [S] WMO practice per element |
-| | Step from one report to the next | screen | [P] per element |
+| | Step from one report to the next | screen | [P] per element: 10 °C (temperature, dew point), 10 hPa (sea-level pressure) between reports at most 3 h apart; set before the first run, reviewed and accepted as a start on 2026-12-13 |
 | | A stuck sensor: the same value repeated for many hours | screen | [P] 24 hours, temperature |
 | | A station's annual maximum far above its neighbours' in the same year | screen | [P] robust z-score above 4 among stations within 100 km |
 | IBTrACS | Movement between two fixes implying an impossible speed | screen | [P] 120 km/h |
@@ -198,6 +198,13 @@ cheapest to check, because the table is already on disk.
    - If an invariant flags buildings in v0.1, the list is published in the B2a report beside v0.1,
      and no new release is built without his go.
    - The judgement "fit for use" is written per output.
+
+### Decisions of 13 December 2026 (V12 decisions 4 and 5)
+
+4. **Outcome word.** `reported`, added by B1, is accepted into the record vocabulary for the
+   validation tier's screens and comparisons only (`method.md` §2, `core/records.py` `OUTCOMES`).
+5. **GHCNh step thresholds.** Set by B1 before its first run, reviewed and accepted as a start. They
+   stay [P] (§4 table, `validation_tier/checks.py`).
 
 ### The questions as asked
 

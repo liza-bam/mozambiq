@@ -47,8 +47,10 @@ STUCK_HOURS = 24.0
 NEIGHBOUR_KM = 100.0
 IBTRACS_SPEED_KMH = 120.0
 IBTRACS_AGENCY_KM = 200.0
-# --- [P] set by the drafting agent on 12 December 2026, before the first run: the plan leaves
-# the per-element step values and the counts below open
+# --- [P] set by the drafting agent on 12 December 2026, before the first run: the plan left
+# the per-element step values open. GHCNH_STEP and GAP_HOURS reviewed and accepted as a start by
+# Yuri on 13 December 2026 (V12 decision 5); they stay [P], and a change is a new version of the
+# check (plan §7). The counts below are still the drafting agent's, not reviewed.
 GHCNH_STEP = {"temperature": 10.0, "dew_point_temperature": 10.0, "sea_level_pressure": 10.0}
 GAP_HOURS = 3.0  # two reports further apart than this are not consecutive (step, stuck sensor)
 MIN_NEIGHBOURS = 3  # a robust z needs this many other stations

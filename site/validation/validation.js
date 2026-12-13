@@ -146,7 +146,7 @@ function renderGaps(data) {
 }
 
 const fmt = (n) => (typeof n === "number" ? n.toLocaleString("en-US") : String(n ?? ""));
-const OUT_CLASS = { "confirmed": "ok", "differs": "bad", "not checked": "none", "not applicable": "none" };
+const OUT_CLASS = { "confirmed": "ok", "differs": "bad", "not checked": "none", "not applicable": "none", "reported": "none" };
 const outcome = (value) => el("span", { class: `out ${OUT_CLASS[value] || "none"}`, text: value });
 const table = (head, rows, cls = "") => el("div", { class: "scroll" }, el("table", { class: `data plain ${cls}` },
   el("thead", {}, el("tr", {}, ...head.map((h, i) => el("th", { class: i === 0 ? "l" : "", text: h })))),
