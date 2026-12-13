@@ -78,6 +78,22 @@ def candidate_days(
     return out
 
 
+def _retrieve(url: str, path: str, tries: int = 4) -> None:
+    """``urlretrieve`` with retries on connection errors (a 404 is raised at once)."""
+    import time
+
+    for attempt in range(tries):
+        try:
+            urllib.request.urlretrieve(url, path)
+            return
+        except urllib.error.HTTPError:
+            raise
+        except OSError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(3 * 2**attempt)
+
+
 def fetch_day(day: dt.date, cache: Path) -> dict[str, object]:
     out = cache / "days" / f"{day:%Y}" / f"{day:%Y%m%d}.npz"
     if out.exists():
@@ -95,7 +111,7 @@ def fetch_day(day: dt.date, cache: Path) -> dict[str, object]:
             for minutes in (0, 2, 4):
                 t = when + dt.timedelta(minutes=minutes)
                 try:
-                    urllib.request.urlretrieve(url_for(t), tmp)
+                    _retrieve(url_for(t), tmp)
                     got = t
                     break
                 except urllib.error.HTTPError:
@@ -172,6 +188,9 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--limit", type=int, default=0)
     a = parser.parse_args()
+    import socket
+
+    socket.setdefaulttimeout(60)  # a stalled connection must fail, not hang a worker
     days = candidate_days(a.daily)
     if a.limit:
         days = days[: a.limit]
