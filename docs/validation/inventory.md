@@ -1,6 +1,6 @@
 # Inventory: crc-sdk sources
 
-Generated 2026-12-12 by `python -m data_source_check.build` against crc-framework 1.2.0, crc-sdk 1.2.0.
+Generated 2026-12-13 by `python -m data_source_check.build` against crc-framework 1.2.0, crc-sdk 1.2.0.
 Do not edit: change the files under `src/data_source_check/sources/` and rebuild.
 
 ## Sources

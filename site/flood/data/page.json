@@ -1798,7 +1798,7 @@
     "verdict": "not judged"
    },
    {
-    "checks": 30,
+    "checks": 29,
     "id": "v-brooklyn",
     "stage": "B3",
     "title": "Plausibility of Brooklyn's own outputs F6 to F9 (B3)",
