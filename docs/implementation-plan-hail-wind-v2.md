@@ -97,6 +97,15 @@ Estimate: 3–4 hours of agent time.
 As in `docs/plan-wind-radar-components.md` §C and §M, with `p_stow`'s three factors as the reliability
 measure. Estimate: 4–6 hours of agent time.
 
+## Decisions taken (Yuri, 2026-12-13, on the review page)
+
+| ID | Answer |
+| --- | --- |
+| R-a, R-b, R-c, R-e, R-f, W-a, T-a, J-a, V-a | Agreed as proposed. R-c: every new stage starts in the focus box (32–34.5°N, 96–101°W), statewide after |
+| R-g | Agreed: MRMS as a CRC candidate later, after Stage R |
+| R-d | Changed: look for **processed lightning data**, academic sources allowed (the study is not a commercial product). Stage R starts without lightning and adds it if a usable source is found |
+| CA, M | Wait for research run 4 and the follow-up on questions 6 and 8 (both agreed) |
+
 ## Decisions for Yuri
 
 Answers the review suggests are marked "proposed". Items from the review page (`plan-wind-radar-components.md`)
