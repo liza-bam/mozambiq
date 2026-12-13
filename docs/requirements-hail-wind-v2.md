@@ -94,8 +94,8 @@ v1 replaces `pv_plant_hail_v0` (`docs/requirements-hail-impact-v0.md`); v0 stays
 
 ## CA · Plant as components, and M · measures
 
-Unchanged from `docs/plan-wind-radar-components.md` §C and §M until research run 4 (questions 15–18)
-returns. The review adds only:
+As in `docs/plan-wind-radar-components.md` §C and §M, with the values research run 4 (questions 15–18,
+checked 2026-12-13) supplied below. The earlier review added:
 - kWh Analytics SRA 2025: hail is 6% of loss incidents and 73% of loss dollars; insurer histories average
   ~4 years [L];
 - conflicting claim-share figures in the press (not to be mixed) [L].
