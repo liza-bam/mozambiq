@@ -4,7 +4,8 @@
 Method (R9; ours, validated by R10):
 
 1. **Frequency** from MRMS only (R6): rho_D = MRMS swaths centred in the domain D / (MRMS years x area
-   of D), swaths per km² per year. D is homogeneous in severe-MESH frequency by assumption; the
+   of D), swaths per km² per year, times (mean MRMS swath area / weighted mean library swath area), so
+   that the hail area at >= 19 mm per km² per year is MRMS's whatever the library mix. D is homogeneous in severe-MESH frequency by assumption; the
    domain sensitivity (D0 = focus box, D1 = +1 degree, D2 = +2 degrees) tests it.
 2. **Placement**: in each synthetic year, a Poisson number (mean rho_D x |T|) of swaths is placed with
    their anchor (rounded centroid pixel) uniform over the target region T = focus box + 1 degree,
@@ -161,15 +162,21 @@ def library(
         * 111.32
         * math.cos(math.radians((box[1] + box[3]) / 2))
     )
-    n_mrms = int((sw[f"in_{domain}"] & sw["era"].isin(sw_mod.MRMS_ERAS)).sum())
+    mrms_in = (sw[f"in_{domain}"] & sw["era"].isin(sw_mod.MRMS_ERAS)).to_numpy()
+    n_mrms = int(mrms_in.sum())
+    prob = w / w.sum()
+    # Frequency from MRMS only (R6), as hail area: the swath rate is scaled so that the expected
+    # area at >= 19 mm per km² per year equals MRMS's, whatever the library's mix of shapes and weights.
+    mean_mrms = float(np.diff(cat.start)[mrms_in].mean())
+    mean_lib = float((prob * lens).sum())
     return Library(
         sw.iloc[idx].reset_index(drop=True),
         np.concatenate([[0], np.cumsum(lens)]),
         cat.drow[pix],
         cat.dcol[pix],
         mesh,
-        w / w.sum(),
-        n_mrms / (mrms_years * area),
+        prob,
+        n_mrms / (mrms_years * area) * mean_mrms / mean_lib,
         domain,
     )
 

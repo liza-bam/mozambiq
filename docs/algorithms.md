@@ -854,7 +854,7 @@ time in the event table, so the Oklahoma part of the box is left out.
 **Rule.** One pair per (convective day, masked unit). Radar: the largest daytime (12:00–03:00 UTC) MESH of the
 0.01° pixels centred in the unit, from MRMS `MESH_Max_60min`; MESH above 127 mm removed. Reports: the largest
 Storm Events hail size whose begin point is in the unit and whose begin time is 12:00–03:15 UTC. Days: those on
-which the focus box has daytime MESH ≥ 19 mm or a daytime report in a masked unit.
+which a masked unit has daytime MESH ≥ 19 mm or a daytime report.
 
 **Parameters:** unit resolution 6 [P] (Kopp's 4 × 4 km has no H3 match; resolution 7 is a sensitivity); 127 mm
 cap [S]; daytime window [P] (Kopp's 06–21 UTC moved to Texas local time). Lightning confirmation: none (hook
@@ -915,7 +915,7 @@ D1, so the mean MRMS weight is 1 and frequency is unchanged. Skill: leave-one-ye
 
 **For:** hail events at plant points from measured swaths, replacing the 25 km report pooling (R9).
 
-**Rule.** Rate ρ = MRMS swaths centred in domain D / (MRMS years × area of D). Each synthetic year places a
+**Rule.** Rate ρ = MRMS swaths centred in domain D / (MRMS years × area of D) × (mean MRMS swath area / weighted mean library swath area), so that the area at ≥ 19 mm per km² per year is MRMS's whatever the mix of shapes and weights. Each synthetic year places a
 Poisson(ρ |T|) number of library swaths, anchor uniform on whole pixels of T = focus box + 1°, orientation
 kept; the library swath is drawn with probability ∝ its weight. MESH × exp(0.1 z_swath + 0.1 z_pixel), capped
 at 127 mm, then converted at one u ~ U(0,1) per event. A plant is the pixels centred in the disc of its array

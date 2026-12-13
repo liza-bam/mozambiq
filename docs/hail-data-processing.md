@@ -154,11 +154,33 @@ Code: `src/crc_lab/assets/eia.py`, `solar.py`, `value.py`.
   source of each plant's position is stored.
 - **Value:** AC capacity × NREL's benchmark capital cost for utility solar (2024: 1,300.56 $/kW).
 
+## 9. Radar hail event set (Stage R, 2026-12-13)
+
+Code: `src/crc_lab/radar/` (`popmask`, `daytime`, `pairs`, `convert`, `myrorss`, `mrms_isu`, `gridrad`,
+`swaths`, `envfilter`, `events`, `stage_r`). Report: [reports/7-radar-hail.md](reports/7-radar-hail.md).
+Algorithms 37–43 in [algorithms.md](algorithms.md). First in the focus box 32–34.5°N, 96–101°W (50 plants).
+
+1. **Mask.** Where people live densely (GHS-POP 2020), reports are likely when hail falls: only there are
+   radar and reports paired (Kopp et al. 2024's rule on H3).
+2. **Pairs and conversion.** Daytime MESH and daytime reports per H3 unit and day give the conditional
+   quantiles of reported size given MESH (MESH itself is built to over-forecast).
+3. **Swaths.** Daily MESH from MRMS (2019-09-28 on, two archives) and MYRORSS (1998–2011, streamed and cut)
+   gives connected swaths with era, orientation, range from the radar and beam height.
+4. **Weight.** An environmental weight (NARR precipitable water and shear) for every swath, mean 1.
+5. **Event set.** Swaths are placed at random over the focus box and its surroundings at the MRMS rate,
+   orientation kept, MESH perturbed and converted to size; each placed swath that reaches a plant is an event
+   of a `crc_event_loss` event set, and the v0 plant curve gives the loss.
+6. **Validation.** Against MRMS days at the plants, Das & Allen's Dallas return level, and reports in populated
+   cells.
+
+What it replaces: the 25 km² report footprint and the report circle of step 3, for the box's plants, as a
+fourth basis beside the three report-based ones (decision R-a).
+
 ## What is not done
 
 - No loss yet: damage curves (Phase 5) turn these hail numbers into a damage ratio and dollars.
 - Radar and reports are compared, not merged into one estimate.
-- Gridded radar for 1998–2011 exists and is not pulled; 2012–2019 exists only as signatures or raw volumes.
+- Gridded radar for 2012–2019 exists only as signatures or raw volumes (MYRORSS 1998–2011 is pulled since Stage R).
 - The thunderstorm-gust curve follows steps 1 and 2 only.
 
 ## Rebuilding
@@ -169,5 +191,7 @@ just curves            # step 2
 just reporting-bias    # step 4
 just assets            # steps 3 and 8 (run again after radar to refresh the plant layer)
 just radar             # steps 5, 6 and 7 (needs the radar extra; hours of download the first time)
+just radar-r-pull      # step 9 pulls (MYRORSS: hours, network only; resumable)
+just radar-r           # step 9 build (after impacts)
 just decisions         # the decisions document and charts
 ```

@@ -17,9 +17,8 @@ report size in it.
   the day ending at 12 UTC after the report.
 * Lightning (R3, decision R-d): no processed lightning source yet. ``lightning_ok`` takes an
   optional mask of (day, unit) pairs with lightning within 40 km and 1 hour; ``None`` keeps all.
-* Days: every day from 2020-10-15 to 2025-12-31 on which the focus box has daytime MESH >= 19 mm or a
-  daytime report in a masked unit (the "active days"); correct negatives are counted on those days
-  only [P].
+* Days: every day from 2020-10-15 to 2025-12-31 on which a masked unit has daytime MESH >= 19 mm or a
+  daytime report (the "active days"); correct negatives are counted on those days only [P].
 """
 
 from __future__ import annotations
