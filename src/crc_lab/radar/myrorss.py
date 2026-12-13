@@ -120,7 +120,7 @@ def decode(raw: bytes) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         x = np.asarray(f.variables["pixel_x"].data, dtype=np.int32)
         y = np.asarray(f.variables["pixel_y"].data, dtype=np.int32)
         n = np.asarray(f.variables["pixel_count"].data, dtype=np.int32)
-    keep = mm >= mrms.KEEP_MM
+    keep = np.isfinite(mm) & (mm >= mrms.KEEP_MM) & (mm < 6000.0)  # inf and absurd values are not hail
     mm, x, y, n = mm[keep], x[keep], y[keep], n[keep]
     if (n > 1).any():
         rep = np.maximum(n, 1)
