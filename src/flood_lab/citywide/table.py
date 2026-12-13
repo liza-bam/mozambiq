@@ -57,6 +57,10 @@ COAST_NOTE = (
     "water to travel; MC-3); waves are left out, so in zone VE it can understate damage."
 )
 ADD_NOTE = "Rain and storm tide are separate estimates; do not add them."
+RAIN_NOTE = (
+    "The rain figure is exposure to mapped stormwater flooding: where the City's maps put water "
+    "near buildings. Its dollars are an upper-range screening estimate, not an expected loss (V12)."
+)
 
 SCEN = [engine.STEM[s] for s in engine.SCENARIOS]
 
@@ -384,7 +388,7 @@ def metadata(
             "crc-framework": version("crc-framework"),
             "pinned": PINNED,
         },
-        "labels": [LABEL, TAIL_NOTE, VALUE_NOTE, COAST_NOTE, ADD_NOTE],
+        "labels": [LABEL, TAIL_NOTE, VALUE_NOTE, COAST_NOTE, ADD_NOTE, RAIN_NOTE],
         "rules": {
             "loss_rules": "docs/flood/loss-rules.md BD-1 to BD-6",
             "page_rules": "page_mine M-1 to M-4, page_mine_coastal MC-1 to MC-5",

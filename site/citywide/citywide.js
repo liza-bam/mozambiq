@@ -36,7 +36,7 @@
 
   // ---------- what colours the map ----------
   const METRICS = [
-    { id: "rain", name: "Rain loss a year", unit: money },
+    { id: "rain", name: "Rain exposure, $ a year (upper-range)", unit: money },
     { id: "share", name: "Per $1,000 of value", unit: (v) => (v == null ? "–" : `$${v.toFixed(2)}`) },
     { id: "wet", name: "Buildings wet, moderate storm", unit: int },
     { id: "fill", name: "Basement fill break-even", unit: money },
@@ -54,8 +54,8 @@
     }
   }
   const TITLES = {
-    rain: () => `Rain loss a year, ${state.range === "high" ? "high" : "low"} end, ${state.freq === "a14" ? "NOAA Atlas 14" : "City"} frequencies`,
-    share: () => `Rain loss a year per $1,000 of building value, ${state.range} end`,
+    rain: () => `Exposure to mapped stormwater flooding, $ a year (upper-range screening estimate), ${state.range === "high" ? "high" : "low"} end, ${state.freq === "a14" ? "NOAA Atlas 14" : "City"} frequencies`,
+    share: () => `Rain exposure a year per $1,000 of building value, ${state.range} end`,
     wet: () => "Buildings wet in the City's moderate storm, current sea level",
     fill: () => "Basement fill: median break-even cost per home",
     fema: () => "Buildings in FEMA's preliminary 1% annual-chance area",
@@ -73,7 +73,7 @@
   const T = M.totals_usd, N = M.counts;
   $("lede").textContent = `${int(N.buildings)} buildings in a mapped rain or storm-tide area of the city, in ${ntas.filter((p) => p.buildings > 0).length} neighbourhoods, from the release ${M.release}. Choose what colours the map on the left; click a neighbourhood, or zoom in and click a building.`;
   $("kpis").innerHTML = [
-    [`${money(T.rain_eal_low_usd)}–${money(T.rain_eal_high_usd)}`, "rain loss a year, whole city (City frequencies)"],
+    [`${money(T.rain_eal_low_usd)}–${money(T.rain_eal_high_usd)}`, "exposure to mapped stormwater flooding, $ a year, whole city (upper-range, City frequencies)"],
     [int(N.buildings), "buildings, one row each in the table"],
     [money(N.fill_median_usd), `median break-even of basement fill over ${int(N.fill_homes)} homes`],
   ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
@@ -125,7 +125,7 @@
     $("detail").innerHTML = `<div class="sec">
       <h2>${esc(p.name)}</h2><p class="sub">${esc(p.borough)} · ${esc(p.nta)} · ${int(p.buildings)} buildings in the table</p>
       <div class="big">
-        <div><div class="v">${money(p.rain_low)}–${money(p.rain_high)}</div><div class="l">rain loss a year, City frequencies</div></div>
+        <div><div class="v">${money(p.rain_low)}–${money(p.rain_high)}</div><div class="l">rain exposure, $ a year (upper-range), City frequencies</div></div>
         <div><div class="v">${money(p.rain_low_a14)}–${money(p.rain_high_a14)}</div><div class="l">with NOAA Atlas 14 frequencies</div></div>
         <div><div class="v">${p.share_low == null ? "–" : `$${p.share_low.toFixed(2)}–$${p.share_high.toFixed(2)}`}</div><div class="l">a year per $1,000 of building value</div></div>
         <div><div class="v">${money(p.fill_median)}</div><div class="l">median basement-fill break-even over ${int(p.fill_n)} homes</div></div>
@@ -148,7 +148,7 @@
       <button type="button" class="back" id="back">← ${esc(p ? p.name : "Neighbourhood")}</button>
       <h2>Building ${esc(b.bin)}</h2><p class="sub">${esc(GROUP_NAMES[M.groups[b.g]] || "")} · BIN ${esc(b.bin)}</p>
       <div class="big">
-        <div><div class="v">${b.rl == null ? "–" : `${money(b.rl)}–${money(b.rh)}`}</div><div class="l">rain loss a year, City frequencies</div></div>
+        <div><div class="v">${b.rl == null ? "–" : `${money(b.rl)}–${money(b.rh)}`}</div><div class="l">rain exposure, $ a year (upper-range), City frequencies</div></div>
         <div><div class="v">${money(b.fb)}</div><div class="l">basement-fill break-even${b.fb == null ? " (fill does not avoid rain loss here, or does not apply)" : ""}</div></div>
       </div>
       <dl class="facts">

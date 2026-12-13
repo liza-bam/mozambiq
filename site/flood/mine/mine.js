@@ -274,7 +274,7 @@
     $("tier").className = `tier${detailed ? " detailed" : ""}`;
     $("tier").innerHTML = !state.bin ? "No flood data: the building has no usable BIN."
       : detailed ? `Detailed model available: this building is in the Brooklyn waterfront study area. <a href="../analyse/">Open the detailed analysis ↗</a>`
-      : "Screening estimate from the city's stormwater flood maps";
+      : "Screening estimate of exposure to the city's mapped stormwater flooding. The dollars below are an upper-range estimate, not an expected loss.";
     $("depths").innerHTML = META.scenarios.map((s, k) => {
       const c = rec ? rec.c[k] : 0, t = rec && rec.t ? rec.t[k] === 1 : false;
       const label = !state.bin ? NA : c === 0 ? "No flooding mapped" : esc(META.labels[String(c)]);

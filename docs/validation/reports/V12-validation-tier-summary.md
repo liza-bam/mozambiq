@@ -33,9 +33,13 @@ observations support.
 
 ## Decisions for Yuri
 
-1. **Rain wording:** how to present the citywide rain figure given B4. For example, call it "exposure
-   to mapped stormwater flooding", and keep the dollar figure as an upper-range screening estimate.
-2. **Radius:** keep 10 m as a stated placeholder, now that 5 m and 10 m rank observations alike?
+1. **Rain wording:** decided 2026-12-13: the citywide rain figure is "exposure to mapped stormwater
+   flooding", and its dollars are an upper-range screening estimate, not an expected loss. Applied to
+   the citywide map, the My building page and the release data card builder (the release itself is
+   rebuilt under decision 7).
+2. **Radius:** decided 2026-12-13: 10 m stays, as a stated placeholder [P]. It is measured from the
+   point in the City's table (rule M-1), not from the footprint; a footprint-based search is a
+   candidate for later.
 3. **GHCNh 61.0 °C:** draft a finding for `local/upstream-review.md`?
 4. **New outcome word:** B1 added `reported` to the record vocabulary, for screens and comparisons in
    the validation tier only. Accept it?
