@@ -8,10 +8,9 @@
   const LIB_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css";
   const STYLE = "https://tiles.openfreemap.org/styles/positron";
   const TILES = "../flood/data/mine/map/";
-  // the published release (download links): stays flood-nyc-v0.1 until v0.2 is published on GitHub,
-  // then both lines move to v0.2 (docs/flood/release-notes/flood-nyc-v0.2.md, "When it is published")
-  const RELEASE = "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.1";
-  const CARD = "https://github.com/shlyakh/crc-lab/releases/download/flood-nyc-v0.1/DATA_CARD.md";
+  // the published release (download links)
+  const RELEASE = "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.2";
+  const CARD = "https://github.com/shlyakh/crc-lab/releases/download/flood-nyc-v0.2/DATA_CARD.md";
   const COLAB = "https://colab.research.google.com/github/shlyakh/crc-lab/blob/main/docs/flood/notebooks/flood_nyc_start.ipynb";
   const HOW = "https://github.com/shlyakh/crc-lab/blob/main/src/flood_lab/page_citywide.py";
   const B_ZOOM = 14, T_ZOOM = 15, MODERATE = 1; // scenario 1 of the tiles: Moderate Flood, current sea levels

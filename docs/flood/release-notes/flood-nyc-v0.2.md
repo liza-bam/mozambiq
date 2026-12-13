@@ -64,7 +64,7 @@ gh release create flood-nyc-v0.2 \
 
 ## When it is published
 
-These still point at flood-nyc-v0.1 on purpose, so that the live links work until v0.2 exists; move
+Published on GitHub on 2026-12-13 (https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.2); the links below moved to v0.2 the same day. Before that, they pointed at flood-nyc-v0.1 on purpose, so that the live links work until v0.2 exists; move
 them to v0.2 in one commit after `gh release create`:
 
 - `site/citywide/citywide.js`: `RELEASE` and `CARD` (download links of the map page);

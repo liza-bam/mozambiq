@@ -32,7 +32,7 @@
       pages: [
         { name: "City map", href: "citywide/" },
         { name: "My building", href: "flood/mine/" },
-        { name: "Building table", href: "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.1" },
+        { name: "Building table", href: "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.2" },
       ],
     },
   ];
