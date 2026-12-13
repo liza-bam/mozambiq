@@ -390,3 +390,11 @@ def test_regions_merge_small_divisions_into_a_neighbour() -> None:
         and region["station_spread"]["gev_rp50"]["min"] == 30.0
     )
     assert set(region["index_flood"]) >= {"index_ms", "gev_rp50", "gumbel_rp100"}
+    assert not any("mean annual maximum" in f for r in out["regions"] for f in r["flags"])
+    samples["S00"] = [
+        v * 1.5 for v in samples["S00"]
+    ]  # a station 50% above its neighbours is flagged
+    flagged = regions.build(stations, samples, plants, divisions, nsim=50)
+    assert any(
+        f.startswith("S00: mean annual maximum") for r in flagged["regions"] for f in r["flags"]
+    )

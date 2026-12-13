@@ -304,7 +304,7 @@ async function render() {
         legend.push(() => compareLegend(l));
       } else if (l.kind === "points" || l.kind === "lines") {
         const data = await loadGeo(l); if (token !== rendering) return; layers.push(geoLayer(l, data));
-        if (own) { count = `${data.features.length} stations`; legend.push(() => geoLegend(l, data)); } else also.push({ color: rgbCss((l.style && l.style.fill) || [42, 120, 214]), label: l.title, n: data.features.length });
+        if (own) { const n = `${data.features.length} ${(l.style && l.style.noun) || "stations"}`; count = count && l.kind === "points" ? `${count} · ${n}` : n; const sec = geoLegend(l, data); if (sec) legend.push(() => sec); } else also.push({ color: rgbCss((l.style && l.style.fill) || [42, 120, 214]), label: l.title, n: data.features.length });
       }
       if (fetched === started) fetched = performance.now();
     }

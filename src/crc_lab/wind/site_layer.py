@@ -211,6 +211,9 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
     }
     from shapely.geometry import shape
 
+    bounds = {
+        r["id"]: [round(v, 3) for v in shape(r["geometry"]).bounds] for r in result["regions"]
+    }
     regions, stations, plants = [], [], []
     for r in result["regions"]:
         geom = shape(r["geometry"])
@@ -222,6 +225,7 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
             "region": r["id"],
             "color": colour[r["id"]],
             "centre": [round(centre.x, 4), round(centre.y, 4)],
+            "bounds": bounds[r["id"]],
             "divisions": ", ".join(r["divisions"]),
             "attached_divisions": ", ".join(r["attached_divisions"]) or None,
             "stations_in_region": ", ".join(names[s] for s in r["stations"]),
@@ -257,6 +261,7 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
                         "label": f"{names[sid]} ({sid})",
                         "region": f"{r['id']} {r['name']}",
                         "color": colour[r["id"]],
+                        "fit": bounds[r["id"]],
                         "division": st.get("division"),
                         "fit_years": st["fits_T"]["gev"]["n"],
                         "station_gev_rp50": _r(st["fits_T"]["gev"]["levels"]["rp50"], 1),
@@ -286,6 +291,7 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
                     "asset_id": pl["asset_id"],
                     "region": f"{r['id']} {r['name']}",
                     "color": colour[r["id"]],
+                    "fit": bounds[r["id"]],
                     "how": (
                         f"The plant takes its region's curve: GEV and Gumbel fitted to the {r['station_years']} pooled "
                         f"thunderstorm annual maxima of the {len(r['stations'])} stations in {r['id']}. The stations' own "

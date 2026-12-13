@@ -47,6 +47,8 @@ URL = "https://www.ncei.noaa.gov/pub/data/cirs/climdiv/CONUS_CLIMATE_DIVISIONS.s
 #: [P] smallest group that stands as a region of its own
 MIN_STATIONS = 3
 MIN_YEARS = 60
+#: [P] flag a station whose mean annual maximum is this far from its region's (share)
+OUTLIER_SHARE = 0.2
 #: an equal-area projection for distances and touching (CONUS Albers)
 EQUAL_AREA = 5070
 TOUCH_M = 1000.0
@@ -207,6 +209,13 @@ def build(
         # record-length-weighted mean of the station means; removes the spread of station means
         means = {sid: statistics.fmean(samples[sid]) for sid in ids}
         index = sum(means[sid] * len(samples[sid]) for sid in ids) / len(pooled)
+        # [P] a station whose mean annual maximum is 20% or more from the region's is flagged (not acted on):
+        # a sensor or reporting change shows here first (Altus AFB, report 7w §14)
+        outliers = {
+            sid: means[sid] / index
+            for sid in ids
+            if len(ids) > 1 and abs(means[sid] / index - 1) >= OUTLIER_SHARE
+        }
         growth = fit.fit_both([v / means[sid] for sid in ids for v in samples[sid]])
         index_flood = {
             "index_ms": index,
@@ -245,6 +254,10 @@ def build(
                     f"{s}: discordant (D {d:.2f})"
                     for s, d in zip(ids, disc, strict=True)
                     if d is not None and d > 3
+                ]
+                + [
+                    f"{s}: mean annual maximum {ratio:.2f} x the region's"
+                    for s, ratio in sorted(outliers.items())
                 ],
                 "geometry": mapping(outline.simplify(SIMPLIFY_DEG, preserve_topology=True)),
                 "_key": key,

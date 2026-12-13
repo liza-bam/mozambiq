@@ -510,3 +510,41 @@ the region's curve, the station spread beside it and the 3-station value for com
 - The tornado build needs no fetch: `uv run python -m crc_lab.tornado.build --extent texas --centred`
   (minutes).
 
+## 14. Altus AFB (USW00013902): checked against NIST and ISD history
+
+**What the records say.**
+
+- ISD history: USAF 723520 / WBAN 13902 is ALTUS AFB AIRPORT (KLTS), 34.650 N, 99.267 W, 1943 to
+  2025. The other station GHCNh names "ALTUS AFB", USW00003981, is USAF 723528 / WBAN 03981, FREDERICK
+  MUNICIPAL AIRPT (KFDR), 34.353 N, 98.988 W: GHCNh's name for it is wrong, and the map label keeps the
+  GHCNh name with its id.
+- NIST station matrix 723520 (last modified 2025-09-19): anemometer heights 26, 30, 26, 11, 13, 30 and
+  12 ft, the last change 1988-01-15 (Excel serial 32157), so 12 ft (3.66 m) from 1988; no ASOS or sonic
+  date. Our height factor is (10/3.66)^(1/9.5) = 1.111, and with Durst ×1.03 the factor is 1.145 in
+  every year.
+- NIST's own thunderstorm annual maxima for 723520: mean 26.3 m/s over 1973–2006 (34 years, 2001 the
+  only year above 37), then 35.9, 35.2, 42.4 and 34.4 m/s for 2007–2010. Ours for 2007–2010 are about
+  3% higher (NIST applies no Durst factor where it has no sonic date; we do).
+- Our raw peaks (all classes, kt): yearly maximum 42–54 kt in 2000–2006, then 55–74 kt in every year
+  2007–2025. The neighbours did not change: Frederick (40 km) 47–74 kt with no step, Lawton and Fort Sill
+  likewise. In the same years (2011–2025) Altus's thunderstorm annual maxima are 1.05 to 1.82 times Frederick's,
+  median 1.39.
+
+**Reading.** A step up of about 40% in 2007 at one station, not at its neighbours and not in its NIST
+metadata, points to a change of sensor, siting or reporting at the base that the metadata do not
+record [I] (the base's automated observing system may have been replaced around then; not checked). The
+1988 height of 12 ft may also no longer hold; if the sensor now stands at 10 m, the factor 1.111 is too
+high by 11%. Either way the 2007–2025 record is not comparable with the region's.
+
+**Recommendation for tonight: exclude USW00013902 from the fits and pools** with the new option
+`--exclude USW00013902` (recorded in the summary as `excluded`). This is a data-quality exclusion of one
+station, not a change to the pooling rule. It affects only R3 (Southwest Oklahoma), which holds no plant:
+R3 keeps 3 stations and 63 station-years, its pooled GEV 50-year falls from 43.5 to 36.4 m/s (Gumbel
+44.9 to 38.7), and H1 goes from 0.20 to −1.31. R1, R2 and every plant value are unchanged. The decision
+is Yuri's; the committed build does not exclude it by default.
+
+**A check for the statewide run.** The regions now flag (and do not act on) any station whose mean
+annual maximum is 20% or more from its region's record-length-weighted mean [P]. In the focus box only
+USW00013902 is flagged (1.26 × R3's). The statewide summary will list every such station under each
+region's `flags`; they should be looked at before the statewide numbers are read.
+

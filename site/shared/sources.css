@@ -102,6 +102,8 @@
 #src-legend .row .dot { width: 9px; height: 9px; }
 #src-legend .row .line { width: 16px; height: 3px; flex: none; }
 #src-legend .row .box { width: 12px; height: 9px; flex: none; box-shadow: 0 0 0 .5px var(--rule-2); }
+#src-legend .row .diamond { width: 8px; height: 8px; flex: none; transform: rotate(45deg); margin: 0 2px; box-shadow: 0 0 0 .5px var(--ink); }
+#src-legend .row span + span:not(.n) { margin-left: 3px; }
 #src-legend .row .n { padding-left: var(--s2); }
 #src-coords { z-index: 5; right: 44px; bottom: 11px; }
 #src-hover { z-index: 6; transform: none; margin: 12px 0 0 12px; }

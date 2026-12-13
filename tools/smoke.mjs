@@ -197,19 +197,23 @@ const perSource = {
     await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
   },
   gust_regions: async () => {
-    const lg = await legendText(); check("gust_regions: legend lists the regions by colour", /R1 /.test(lg) && /regions/.test(lg), lg);
+    const lg = await legendText(); check("gust_regions: one compact legend lists the regions, and says which marker is a station and which a plant", /R1 /.test(lg) && /station \(circle/.test(lg) && /plant \(diamond\)/.test(lg) && (await ev("document.querySelectorAll('#src-legend h3').length")) === 1 && (await ev("document.querySelectorAll('#src-legend .row .diamond').length")) >= 4, lg);
+    check("gust_regions: captions count regions, stations and plants apart", /^3 regions · 22 stations · 50 plants/.test(await text("stations-status")) && /3 regions · 22 stations · 50 plants/.test(await text("status")), [await text("stations-status"), await text("status")]);
     const n = await J("(() => ({ regions: S.files.get('geo:gust_regions').features.length, stations: S.files.get('geo:gust_region_stations').features.length, plants: S.files.get('geo:gust_region_plants').features.length }))()");
     check("gust_regions: regions, stations and plants are loaded", n.regions >= 1 && n.stations === 22 && n.plants >= 40, n);
     const pl = await J("(() => { const f = S.files.get('geo:gust_region_plants').features[0]; return { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], label: f.properties.label }; })()");
-    await clickMap(pl.lon, pl.lat, 11);
+    await clickMap(pl.lon, pl.lat, 7);
     const d = await detailState(); const meta = await text("detail-meta");
+    check("gust_regions: a plant click keeps the zoom and rings the plant", Math.abs((await J("S.map.getZoom()")) - 7) < 0.01 && (await layerIds()).includes("sel-ring"), await J("S.map.getZoom()"));
     check("gust_regions: a plant's panel says how its value is made, with the station spread", d.open && d.title === pl.label && /region's curve/i.test(meta) && /station spread/i.test(meta) && d.svg, { d, meta: meta.slice(0, 300) });
-    await shot("s-gust_regions-plant");
+    await shot("gust-regions-plant-v2");
     await escape();
     await ev("(() => { const li = [...document.querySelectorAll('#stations-list li')].find((x) => /^R1 /.test(x.textContent)); li.click(); })()"); await sleep(1200);
     const r = await detailState(); const rm = await text("detail-meta");
+    const z = await J("S.map.getZoom()"); const bb = await J("(() => { const b = S.map.getBounds(); return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; })()");
+    check("gust_regions: picking a region fits the map to its outline", z > 5 && z < 8 && bb[0] < -97 && bb[2] > -96, { z, bb });
     check("gust_regions: a region's panel gives its pooled curve, stations and spread", r.open && /^R1 /.test(r.title) && /Hosking-Wallis H1/i.test(rm) && /Stations in it/i.test(rm) && /Station spread/i.test(rm), { r, rm: rm.slice(0, 300) });
-    await shot("s-gust_regions-region");
+    await shot("gust-regions-region-v2");
     await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
   },
   wind_stations: async () => {

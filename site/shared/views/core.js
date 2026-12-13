@@ -153,7 +153,7 @@ export function highlightLayers() {
 }
 
 // ---------- legend on the map ----------
-// sections: { title, unit, ramps: [{ label, css, ticks: [text] }], rows: [{ color, shape: "dot" | "line" | "band" | "box", label, n }], foot }
+// sections: { title, unit, ramps: [{ label, css, ticks: [text] }], rows: [{ color, shape: "dot" | "line" | "band" | "box" | "diamond", label, n, swatches: [{ color, shape }] }], foot }
 export function renderLegend(sections) {
   const tick = (t, i, n) => `<span style="left:${((i / (n - 1)) * 100).toFixed(1)}%" class="${i === 0 ? "first" : i === n - 1 ? "last" : ""}">${esc(t)}</span>`;
   $("src-legend").innerHTML = sections.filter(Boolean).map((s) => [
@@ -161,7 +161,7 @@ export function renderLegend(sections) {
     s.tag || "",
     s.unit ? `<div class="unit">${esc(s.unit)}</div>` : "",
     ...(s.ramps || []).map((r) => `${r.label ? `<div class="ramp-label">${esc(r.label)}</div>` : ""}<div class="ramp"><div class="bar" style="background:${r.css}"></div><div class="ticks num">${r.ticks.map((t, i) => tick(t, i, r.ticks.length)).join("")}</div></div>`),
-    ...(s.rows || []).map((r) => `<div class="row"><span class="${r.shape || "dot"}" style="${(r.shape || "").startsWith("ring") ? "border-color" : "background"}:${r.color}"></span>${esc(r.label)}${r.n !== undefined && r.n !== null ? `<span class="n num">${esc(typeof r.n === "number" ? r.n.toLocaleString("en-US") : r.n)}</span>` : ""}</div>`),
+    ...(s.rows || []).map((r) => `<div class="row">${(r.swatches || [r]).map((w) => `<span class="${w.shape || "dot"}" style="${(w.shape || "").startsWith("ring") ? "border-color" : "background"}:${w.color}"></span>`).join("")}${esc(r.label)}${r.n !== undefined && r.n !== null ? `<span class="n num">${esc(typeof r.n === "number" ? r.n.toLocaleString("en-US") : r.n)}</span>` : ""}</div>`),
     s.foot ? `<div class="foot">${esc(s.foot)}</div>` : "",
   ].join("")).join('<div class="sep"></div>');
   document.body.dataset.legend = $("src-legend").innerText.replace(/\s+/g, " ").slice(0, 400);

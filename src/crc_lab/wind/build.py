@@ -62,6 +62,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fetch", action="store_true", help="download missing station files")
     parser.add_argument("--climdiv-cache", type=Path, default=Path("data/cache/climdiv"))
     parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="GHCNH_ID",
+        help="leave a station out of the fits and pools (data quality; recorded in the summary)",
+    )
+    parser.add_argument(
         "--extent",
         default="focus",
         help="focus (default), texas, or south,north,west,east: plants, stations within 50 km and reports",
@@ -181,7 +188,10 @@ def main(argv: list[str] | None = None) -> int:
         summaries.append(entry)
         print(f"{s.id} {s.name}: {entry.get('complete_years')} years, {entry.get('peaks')} peaks")
 
-    qualifying = [e for e in summaries if "fits_T" in e]
+    for e in summaries:
+        if e["station"] in args.exclude:
+            e["excluded"] = "left out with --exclude (data quality, report 7w §13)"
+    qualifying = [e for e in summaries if "fits_T" in e and "excluded" not in e]
     pooled = [r["T_ms"] for r in am_rows if any(r["station"] == q["station"] for q in qualifying)]
     regional = fit.fit_both(pooled)
     plants = []

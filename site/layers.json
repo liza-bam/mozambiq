@@ -3439,8 +3439,9 @@
         "width": 2,
         "hue": 285,
         "chroma": 0.14,
-        "legend_by_feature": true,
-        "noun": "regions"
+        "noun": "regions",
+        "legend": "regions",
+        "records": "2000\u20132025"
       },
       "panel_groups": [
         {
@@ -3558,10 +3559,11 @@
           230
         ],
         "radius": 6,
-        "width": 1,
+        "width": 2,
         "hue": 285,
         "chroma": 0.14,
-        "legend_label": "station, coloured by its region"
+        "legend": "none",
+        "noun": "stations"
       },
       "panel_groups": [
         {
@@ -3645,11 +3647,13 @@
           20,
           230
         ],
-        "radius": 4,
+        "radius": 5,
         "width": 1,
         "hue": 285,
         "chroma": 0.14,
-        "legend_label": "solar plant, coloured by its region"
+        "legend": "none",
+        "noun": "plants",
+        "marker": "diamond"
       },
       "panel_groups": [
         {
