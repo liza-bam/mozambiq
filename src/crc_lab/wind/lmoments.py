@@ -59,6 +59,8 @@ def kappa_lmoments(k: float, h: float) -> tuple[float, float, float, float]:
     l2 = 2 * b[1] - b[0]
     l3 = 6 * b[2] - 6 * b[1] + b[0]
     l4 = 20 * b[3] - 30 * b[2] + 12 * b[1] - b[0]
+    if not (np.isfinite(l2) and l2 > 0):  # shapes with no spread on the quadrature grid
+        return b[0], l2, float("nan"), float("nan")
     return b[0], l2, l3 / l2, l4 / l2
 
 
@@ -67,6 +69,8 @@ def fit_kappa(t3: float, t4: float) -> tuple[float, float]:
 
     def residual(p: np.ndarray) -> list[float]:
         _, _, a, b = kappa_lmoments(float(p[0]), float(p[1]))
+        if not (np.isfinite(a) and np.isfinite(b)):
+            return [1e3, 1e3]  # outside the valid shapes: steer the solver back
         return [a - t3, b - t4]
 
     for start in ((0.1, -0.5), (0.1, 0.1), (-0.1, 0.5), (0.2, -0.9), (0.3, 0.5)):
