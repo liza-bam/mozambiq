@@ -226,11 +226,11 @@
       "provider": "NOAA GHCNh hourly records (METAR peak wind remarks), thunderstorm gusts separated and fitted by crc-lab (Stage W) with crc-framework",
       "short": "The 22 airport stations in and near the focus box with 15 or more complete years, each with its 1-in-50-year thunderstorm gust.",
       "returns": "Per station, the thunderstorm gust curve (GEV, 3-s gust at 10 m, open terrain), the Gumbel levels and the regional pooled levels for comparison. Data card: data/wind/card.json.",
-      "coverage": "22 stations, complete years 2000\u20132025 (531 station-years)",
+      "coverage": "21 stations, complete years 2000\u20132025 (512 station-years; Altus AFB USW00013902 left out)",
       "licence": "U.S. government work; NOAA asks for attribution",
       "status": "prototype",
       "caveats": [
-        "A station curve stands for its own site; the regional curve pools all 22 stations. Report 7w \u00a710 compares the two at every plant.",
+        "A station curve stands for its own site; the single regional curve pools all 21 stations (Altus AFB USW00013902 left out [D] 2026-12-13). Report 7w \u00a710 compares the two at every plant.",
         "Stations without a NIST file are assumed to measure at 10 m [P]."
       ],
       "origin": "crc-lab"
@@ -240,13 +240,14 @@
       "title": "Gust regions",
       "provider": "NOAA NCEI climate divisions merged by crc-lab (Hosking-Wallis H1), thunderstorm gust curves from NOAA GHCNh stations fitted with crc-framework",
       "short": "Which climate region each gust station and plant belongs to, and how a plant's gust curve is made.",
-      "returns": "Region outlines with the pooled thunderstorm gust curve (GEV and Gumbel, 50 and 100 years) and the stations in it; stations coloured by region with their own values; plants coloured by region with the region's curve, the station spread beside it and how the value is formed. Data card: data/wind/card.json.",
+      "returns": "Region outlines with the region's thunderstorm gust curve (index flood; GEV and Gumbel, 50 and 100 years), the raw pool as a sensitivity and the stations in it; stations coloured by region with their own values; plants coloured by region with the region's curve, the station spread beside it and how the value is formed. Data card: data/wind/card.json.",
       "coverage": "The focus box (32\u201334.5\u00b0 N, 96\u2013101\u00b0 W) and stations within 50 km of it, complete years 2000\u20132025",
       "licence": "U.S. government works (NOAA NCEI); attribution requested",
       "status": "prototype",
       "caveats": [
         "Regions are NOAA climate divisions merged until each holds 3 or more qualifying stations and 60 or more station-years [P]; the neighbour is the one whose union is most homogeneous (Hosking-Wallis H1) [P].",
-        "A region's curve pools the raw annual maxima of its stations (no index-flood scaling) [P]; the stations' own values are the spread around it.",
+        "A region's curve is the index flood [D] 2026-12-13: the growth curve fitted to each station's annual maxima divided by its own mean, times the region's index (the record-length-weighted mean of the station means), which is also the index a plant takes. The raw pool is shown as a sensitivity; the stations' own values are the spread around it.",
+        "Altus AFB (USW00013902) is left out of the fits and pools by default: its gusts step up by about 40% from 2007 (report 7w \u00a714) [D] 2026-12-13.",
         "3-s gust at 10 m, open terrain, thunderstorm annual maxima."
       ],
       "origin": "crc-lab"
@@ -3323,7 +3324,7 @@
       "file": "data/wind/stations.geojson",
       "source": "NOAA GHCNh hourly records 2000\u20132025, fitted by crc-lab with crc-framework",
       "licence": "U.S. government work; attribution requested",
-      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. The regional value pools all 22 stations; a station value stands for its own site.",
+      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. The regional value pools all 21 stations (Altus AFB USW00013902 left out); a station value stands for its own site.",
       "style": {
         "fill": [
           123,
@@ -3423,12 +3424,12 @@
     {
       "id": "gust_regions",
       "kind": "points",
-      "title": "Gust regions, pooled 1 in 50 years",
+      "title": "Gust regions, 1 in 50 years (index flood)",
       "file": "data/wind/gust_regions.geojson",
       "source_id": "gust_regions",
       "source": "NOAA NCEI climate divisions and GHCNh hourly records 2000\u20132025, regions and fits by crc-lab with crc-framework",
       "licence": "U.S. government works; attribution requested",
-      "caveat": "A region is one or more NOAA climate divisions [S] merged by crc-lab rules [P]. Its curve pools the raw thunderstorm annual maxima of its stations [P]; the spread is the stations' own values.",
+      "caveat": "A region is one or more NOAA climate divisions [S] merged by crc-lab rules [P]. Its curve is the index flood of its stations' thunderstorm annual maxima [D] 2026-12-13; the raw pool is the sensitivity; the spread is the stations' own values.",
       "style": {
         "line": [
           60,
@@ -3486,7 +3487,7 @@
           ]
         },
         {
-          "title": "Region curve, m/s",
+          "title": "Region curve (index flood), m/s",
           "fields": [
             [
               "region_gev_rp50",
@@ -3503,6 +3504,10 @@
             [
               "region_gumbel_rp100",
               "Gumbel, 1 in 100 years"
+            ],
+            [
+              "index_ms",
+              "Index: mean of the station means"
             ]
           ]
         },
@@ -3528,14 +3533,14 @@
           ]
         },
         {
-          "title": "Sensitivity: index flood (growth curve x mean station mean), m/s",
+          "title": "Sensitivity: raw values pooled, m/s",
           "fields": [
             [
-              "index_flood_gev_rp50",
+              "raw_gev_rp50",
               "GEV, 1 in 50 years"
             ],
             [
-              "index_flood_gumbel_rp50",
+              "raw_gumbel_rp50",
               "Gumbel, 1 in 50 years"
             ]
           ]
@@ -3609,7 +3614,7 @@
           ]
         },
         {
-          "title": "Its region's curve, m/s",
+          "title": "Its region's curve (index flood), m/s",
           "fields": [
             [
               "region_gev_rp50",
@@ -3639,7 +3644,7 @@
       "source_id": "gust_regions",
       "source": "NOAA NCEI climate divisions and GHCNh hourly records 2000\u20132025, regions and fits by crc-lab with crc-framework",
       "licence": "U.S. government works; attribution requested",
-      "caveat": "A plant takes its region's curve; the stations' own values are the spread beside it.",
+      "caveat": "A plant takes its region's index-flood curve (the region's index, as it has no station); the stations' own values are the spread beside it.",
       "style": {
         "line": [
           20,
@@ -3670,7 +3675,7 @@
           ]
         },
         {
-          "title": "Region curve at the plant, m/s",
+          "title": "Region curve at the plant (index flood), m/s",
           "fields": [
             [
               "region_gev_rp50",
@@ -3700,6 +3705,14 @@
             [
               "spread_gumbel_rp50",
               "Station spread, Gumbel 1 in 50 years"
+            ],
+            [
+              "raw_gev_rp50",
+              "Raw pool, GEV 1 in 50 years (sensitivity)"
+            ],
+            [
+              "raw_gumbel_rp50",
+              "Raw pool, Gumbel 1 in 50 years (sensitivity)"
             ],
             [
               "idw_gev_rp50",

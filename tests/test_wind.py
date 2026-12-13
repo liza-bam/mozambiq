@@ -386,10 +386,21 @@ def test_regions_merge_small_divisions_into_a_neighbour() -> None:
     assert all(r["station_years"] >= 60 and len(r["stations"]) >= 3 for r in out["regions"])
     region = next(r for r in out["regions"] if r["id"] == out["plant_region"]["p1"])
     assert (
-        region["fits_T"]["gev"]["levels"]["rp50"] > 0
+        region["curve_T"]["gev"]["levels"]["rp50"] > 0
         and region["station_spread"]["gev_rp50"]["min"] == 30.0
     )
-    assert set(region["index_flood"]) >= {"index_ms", "gev_rp50", "gumbel_rp100"}
+    # main curve: index flood [D] 2026-12-13; the plant's index is the region's, the mean of the pool
+    pooled = [v for sid in region["stations"] for v in samples[sid]]
+    index = region["index_flood"]["index_ms"]
+    assert index == pytest.approx(sum(pooled) / len(pooled))
+    for family in ("gev", "gumbel"):
+        growth = region["index_flood"]["growth_T"][family]["levels"]
+        assert region["curve_T"][family]["levels"]["rp50"] == pytest.approx(growth["rp50"] * index)
+    # raw pooling stays as the sensitivity
+    assert region["raw_pooled_T"]["gev"]["n"] == len(pooled)
+    fields = regions.plant_fields({"asset_id": "p1"}, out)
+    assert fields["R_gev_rp50"] == region["curve_T"]["gev"]["levels"]["rp50"]
+    assert fields["R_raw_gev_rp50"] == region["raw_pooled_T"]["gev"]["levels"]["rp50"]
     assert not any("mean annual maximum" in f for r in out["regions"] for f in r["flags"])
     samples["S00"] = [
         v * 1.5 for v in samples["S00"]
@@ -398,3 +409,14 @@ def test_regions_merge_small_divisions_into_a_neighbour() -> None:
     assert any(
         f.startswith("S00: mean annual maximum") for r in flagged["regions"] for f in r["flags"]
     )
+
+
+def test_default_exclusion_drops_altus_and_stays_overridable() -> None:
+    from crc_lab.wind import build
+
+    assert "USW00013902" in build.DEFAULT_EXCLUDE
+    assert "[D] 2026-12-13" in build.DEFAULT_EXCLUDE["USW00013902"]
+    both = build.exclusions(["USW00099999"])
+    assert set(both) == {"USW00013902", "USW00099999"}
+    assert build.exclusions([], use_default=False) == {}
+    assert set(build.exclusions(["USW00013902"], use_default=False)) == {"USW00013902"}

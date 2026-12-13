@@ -11,9 +11,12 @@ Rule (docs/algorithms.md §38, "Gust regions"):
    choosing the neighbour whose union has the lowest Hosking–Wallis H1 [P]. Repeat until none is small.
 3. A plant whose division holds no group joins the nearest group, and its division is added to that
    region's outline [P].
-4. A region's curve is GEV and Gumbel fitted to the pooled thunderstorm annual maxima of its stations
-   (the raw values, as the earlier single pool; no index-flood scaling) [P]. A plant takes its
-   region's curve; the stations' own 50- and 100-year values give the spread beside it.
+4. A region's curve is the index flood (Hosking–Wallis) [D] decided 2026-12-13: GEV and Gumbel fitted
+   to the pooled growth values x / (station mean annual maximum), times the region's index. A plant has
+   no station of its own, so its index is the region's: the record-length-weighted mean of the station
+   means, which equals the mean of all pooled values [D] 2026-12-13. A plant takes its region's curve;
+   the stations' own 50- and 100-year values give the spread beside it. The raw pool (GEV and Gumbel on
+   the raw values, the main curve before 2026-12-13) is kept as the sensitivity.
 
 H1 and the discordancy D_i are reported per region; H1 >= 2 or D_i > 3 is flagged, not acted on.
 
@@ -53,6 +56,11 @@ OUTLIER_SHARE = 0.2
 EQUAL_AREA = 5070
 TOUCH_M = 1000.0
 SIMPLIFY_DEG = 0.01
+#: [D] 2026-12-13: a plant's index (it has no station of its own) is its region's
+INDEX_RULE = (
+    "region index = record-length-weighted mean of the station means (= mean of all pooled annual maxima); "
+    "a plant takes its region's index [D] 2026-12-13"
+)
 LEVELS = tuple(f"{family}_{rp}" for family in fit.FAMILIES for rp in ("rp50", "rp100"))
 
 
@@ -205,8 +213,9 @@ def build(
                 if values
                 else None
             )
-        # sensitivity: index flood (Hosking-Wallis), the growth curve of x / station mean times the
-        # record-length-weighted mean of the station means; removes the spread of station means
+        # main curve [D] 2026-12-13: index flood (Hosking-Wallis), the growth curve of x / station mean
+        # times the region's index; removes the spread of station means. A plant has no station, so its
+        # index is the region's: the record-length-weighted mean of the station means (= mean of the pool)
         means = {sid: statistics.fmean(samples[sid]) for sid in ids}
         index = sum(means[sid] * len(samples[sid]) for sid in ids) / len(pooled)
         # [P] a station whose mean annual maximum is 20% or more from the region's is flagged (not acted on):
@@ -217,14 +226,18 @@ def build(
             if len(ids) > 1 and abs(means[sid] / index - 1) >= OUTLIER_SHARE
         }
         growth = fit.fit_both([v / means[sid] for sid in ids for v in samples[sid]])
-        index_flood = {
-            "index_ms": index,
-            **{
-                f"{family}_{rp}": growth[family]["levels"][rp] * index
-                for family in fit.FAMILIES
-                for rp in ("rp50", "rp100")
-            },
+        curve = {
+            family: {
+                "family": family,
+                "method": "index flood",
+                "n": growth[family]["n"],
+                "index_ms": index,
+                "levels": {rp: g * index for rp, g in growth[family].get("levels", {}).items()},
+            }
+            | ({"failed": growth[family]["failed"]} if "failed" in growth[family] else {})
+            for family in fit.FAMILIES
         }
+        raw = fit.fit_both(pooled)
         region_id = f"R{n}"
         outline = unary_union(
             [
@@ -240,9 +253,16 @@ def build(
                 "attached_divisions": [label[d] for d in g["attached"]],
                 "stations": ids,
                 "station_years": len(pooled),
-                "fits_T": fit.fit_both(pooled),
+                "pooling": "index flood",
+                "curve_T": curve,
+                "index_flood": {
+                    "index_ms": index,
+                    "index_rule": INDEX_RULE,
+                    "station_means_ms": means,
+                    "growth_T": growth,
+                },
+                "raw_pooled_T": raw,
                 "station_spread": spread,
-                "index_flood": index_flood,
                 "heterogeneity": het,
                 "discordancy": dict(zip(ids, disc, strict=True)),
                 "flags": (
@@ -266,6 +286,8 @@ def build(
     rename = {r.pop("_key"): r["id"] for r in regions}
     return {
         "method": "NOAA climate divisions merged until each holds enough stations; Hosking-Wallis H1 picks the neighbour",
+        "pooling": "index flood (main, [D] 2026-12-13); raw pooled values as the sensitivity",
+        "index_rule": INDEX_RULE,
         "min_stations": min_stations,
         "min_station_years": min_years,
         "nsim": nsim,
@@ -284,7 +306,8 @@ def plant_fields(plant: dict[str, Any], result: dict[str, Any]) -> dict[str, Any
     out: dict[str, Any] = {"region": region["id"], "region_name": region["name"]}
     for family in fit.FAMILIES:
         for rp in ("rp50", "rp100"):
-            out[f"R_{family}_{rp}"] = region["fits_T"][family]["levels"][rp]
+            out[f"R_{family}_{rp}"] = region["curve_T"][family]["levels"][rp]
+            out[f"R_raw_{family}_{rp}"] = region["raw_pooled_T"][family]["levels"][rp]
             spread = region["station_spread"][f"{family}_{rp}"]
             out[f"R_{family}_{rp}_station_min"] = spread["min"] if spread else None
             out[f"R_{family}_{rp}_station_max"] = spread["max"] if spread else None
@@ -334,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
             "H1",
             het.get("H1") and round(het["H1"], 2),
             het.get("verdict"),
-            f"GEV50 {r['fits_T']['gev']['levels']['rp50']:.1f}",
+            f"GEV50 {r['curve_T']['gev']['levels']['rp50']:.1f} (raw {r['raw_pooled_T']['gev']['levels']['rp50']:.1f})",
             r["flags"],
         )
     for m in summary["regions"]["merges"]:

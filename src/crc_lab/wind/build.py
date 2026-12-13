@@ -21,6 +21,24 @@ from crc_lab.wind import storm_events as se
 from crc_lab.wind.box import FOCUS, Box, parse_extent, versions
 from lab_common.io import write_json_atomic
 
+#: [D] 2026-12-13: stations left out of the fits and pools by default, with the reason. ``--exclude``
+#: adds to this list; ``--no-default-exclude`` empties it.
+DEFAULT_EXCLUDE = {
+    "USW00013902": (
+        "Altus AFB (USAF 723520): step up of about 40% in the peak gusts from 2007, not at its neighbours "
+        "and not in its NIST metadata; 2007-2025 not comparable with the region (report 7w §14) "
+        "[D] 2026-12-13"
+    ),
+}
+
+
+def exclusions(extra: list[str], use_default: bool = True) -> dict[str, str]:
+    """Station id to reason: the default list (unless switched off) plus ``--exclude`` ids."""
+    out = dict(DEFAULT_EXCLUDE) if use_default else {}
+    for sid in extra:
+        out.setdefault(sid, "left out with --exclude (data quality)")
+    return out
+
 
 def _factor(station: nist.NistStation | None):
     """5-s speed to the 3-s, 10 m standard at a time: NIST's sonic date and heights if known."""
@@ -66,7 +84,13 @@ def main(argv: list[str] | None = None) -> int:
         action="append",
         default=[],
         metavar="GHCNH_ID",
-        help="leave a station out of the fits and pools (data quality; recorded in the summary)",
+        help="leave a station out of the fits and pools (data quality; recorded in the summary), "
+        "in addition to the default list (USW00013902 Altus AFB)",
+    )
+    parser.add_argument(
+        "--no-default-exclude",
+        action="store_true",
+        help="keep the stations of the default exclusion list in the fits and pools",
     )
     parser.add_argument(
         "--extent",
@@ -188,9 +212,10 @@ def main(argv: list[str] | None = None) -> int:
         summaries.append(entry)
         print(f"{s.id} {s.name}: {entry.get('complete_years')} years, {entry.get('peaks')} peaks")
 
+    excluded = exclusions(args.exclude, not args.no_default_exclude)
     for e in summaries:
-        if e["station"] in args.exclude:
-            e["excluded"] = "left out with --exclude (data quality, report 7w §13)"
+        if e["station"] in excluded:
+            e["excluded"] = excluded[e["station"]]
     qualifying = [e for e in summaries if "fits_T" in e and "excluded" not in e]
     pooled = [r["T_ms"] for r in am_rows if any(r["station"] == q["station"] for q in qualifying)]
     regional = fit.fit_both(pooled)
@@ -262,6 +287,7 @@ def main(argv: list[str] | None = None) -> int:
         "stations_considered": len(stations),
         "stations": summaries,
         "qualifying": [q["station"] for q in qualifying],
+        "excluded": {e["station"]: e["excluded"] for e in summaries if "excluded" in e},
         "regional_pooled_T": regional,
         "plants": plants,
         "storm_events": se_summary | {"station_matches": matches, "cells": len(layer)},
@@ -279,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
             "corroborate_share": separate.CORROBORATE_SHARE,
         },
     }
-    # gust regions (docs/algorithms.md §38): each plant takes its region's pooled curve
+    # gust regions (docs/algorithms.md §38): each plant takes its region's index-flood curve
     samples = {
         q["station"]: [
             r["T_ms"] for r in am_rows if r["station"] == q["station"] and r["T_ms"] is not None

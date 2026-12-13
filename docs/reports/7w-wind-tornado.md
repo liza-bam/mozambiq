@@ -541,10 +541,66 @@ high by 11%. Either way the 2007–2025 record is not comparable with the region
 station, not a change to the pooling rule. It affects only R3 (Southwest Oklahoma), which holds no plant:
 R3 keeps 3 stations and 63 station-years, its pooled GEV 50-year falls from 43.5 to 36.4 m/s (Gumbel
 44.9 to 38.7), and H1 goes from 0.20 to −1.31. R1, R2 and every plant value are unchanged. The decision
-is Yuri's; the committed build does not exclude it by default.
+is Yuri's; the committed build does not exclude it by default. (Superseded: excluded by default
+since 2026-12-13, §15.)
 
 **A check for the statewide run.** The regions now flag (and do not act on) any station whose mean
 annual maximum is 20% or more from its region's record-length-weighted mean [P]. In the focus box only
 USW00013902 is flagged (1.26 × R3's). The statewide summary will list every such station under each
 region's `flags`; they should be looked at before the statewide numbers are read.
 
+
+## 15. Index flood as the main curve; Altus AFB left out (decided 2026-12-13)
+
+Yuri's decisions of 2026-12-13:
+
+1. **Index flood is the main pooling within a region [D] 2026-12-13.** A region's curve is GEV and
+   Gumbel (crc-framework) fitted to the pooled growth values x / (station mean annual maximum), times
+   the region's index. Raw pooling (GEV and Gumbel on the raw values, the main curve of §13) is kept,
+   computed beside it, as the sensitivity.
+2. **The plant's index [D] 2026-12-13.** A plant has no station of its own. The sensitivity code of §13
+   already defined the index as the record-length-weighted mean of the station means, which equals the
+   mean of all the region's pooled annual maxima; a plant takes that region index. So every plant in a
+   region has the same curve, as before.
+3. **Altus AFB USW00013902 is left out by default [D] 2026-12-13** (the step of §14). The default list
+   with its reason is `DEFAULT_EXCLUDE` in `src/crc_lab/wind/build.py`; `--exclude <id>` adds to it,
+   `--no-default-exclude` empties it. The summary lists it under `excluded`.
+
+Rebuilt the same way as before (focus box, cached files, no fetch):
+`uv run python -m crc_lab.wind.build`, then `uv run python -m crc_lab.wind.site_layer`. 21 qualifying
+stations, 512 station-years (531 before the exclusion). The regions and their stations are the same as
+in §13 except that R3 loses Altus; H1 is unchanged for R1 (1.22) and R2 (1.34), R3 goes from 0.20 to
+−1.31; the mean-share flag is now empty everywhere.
+
+| Region | Stations | Station-years | Index (m/s) | Index flood GEV 50 / 100 | Index flood Gumbel 50 / 100 | Raw pool GEV 50 / 100 (sensitivity) | Raw pool Gumbel 50 / 100 (sensitivity) | Plants |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 TX-03 North Central + OK-06 East Central | 14 | 353 | 26.0 | **35.4** / 36.8 | **38.5** / 41.1 | 36.5 / 38.1 | 39.4 / 42.2 | 38 |
+| R2 TX-02 Low Rolling Plains | 4 | 96 | 29.2 | **39.7** / 41.0 | **46.2** / 49.6 | 40.8 / 42.4 | 46.4 / 49.9 | 12 |
+| R3 OK-07 Southwest | 3 | 63 | 27.5 | **35.7** / 37.0 | **37.9** / 40.1 | 36.4 / 37.8 | 38.7 / 41.0 | 0 |
+
+m/s, 3-s gust at 10 m, open terrain, thunderstorm annual maxima. Index = record-length-weighted mean of
+the station means. The station spread is as in §13 for R1 and R2; for R3 without Altus it is GEV 50-year
+31.6–39.8 (median 38.7), Gumbel 36.5–40.0 (37.0).
+
+**What changed at the 50 plants.** All 50 change, because every plant takes the index-flood curve in
+place of the raw pool; no plant changes region.
+
+- GEV 50-year: −1.1 m/s at every plant (R1 −1.10, R2 −1.13); median −1.10, range −1.13 to −1.10.
+- GEV 100-year: −1.4 (R1 −1.38, R2 −1.37).
+- Gumbel 50-year: R1 −0.88, R2 −0.19; median −0.88, range −0.88 to −0.19.
+- Gumbel 100-year: R1 −1.06, R2 −0.27.
+- The raw-pool sensitivity at each plant is exactly the old main value (the Altus exclusion touches
+  only R3, which holds no plant).
+- Against the 3-station distance-weighted value of §10, region minus IDW at 50 years is now median −0.4
+  (range −6.1 to +4.2) for GEV and +2.0 (−6.5 to +8.2) for Gumbel.
+
+**Other numbers moved by the exclusion.** The single pool over all stations (§3, §10) is now
+37.8 / 39.5 m/s (GEV 50 / 100; 39.0 / 40.9 before) and 41.1 / 44.1 (Gumbel; 42.1 / 45.1 before). Two
+R2 plants had Altus among their 3 nearest stations; their distance-weighted values (comparison only)
+moved: Fagus Solar Park GEV 50-year 43.5 to 43.4 (Gumbel 51.7 to 51.9), Roaring Springs 43.2 to 42.4
+(Gumbel 49.5 to 48.9). The tables of §3 and §10 above keep their numbers of the day and are not
+rewritten.
+
+On the map: the region panel shows the index-flood curve with its index and the raw pool as the
+sensitivity; the plant panel says how the value is made and gives the raw pool beside it; Altus is no
+longer drawn among the gust stations.

@@ -107,6 +107,8 @@ measure. Estimate: 4–6 hours of agent time.
 | R-g | Agreed: MRMS as a CRC candidate later, after Stage R |
 | R-d | Changed: look for **processed lightning data**, academic sources allowed (the study is not a commercial product). Stage R starts without lightning and adds it if a usable source is found |
 | CA, M | Wait for research run 4 and the follow-up on questions 6 and 8 (both agreed) |
+| W-b | Gust regions: the index flood (Hosking-Wallis) is the main pooling within a region, raw pooling the sensitivity; a plant takes its region's index (record-length-weighted mean of the station means). `docs/algorithms.md` §38, report 7w §15 |
+| W-c | Altus AFB USW00013902 left out of the gust fits and pools by default (step in 2007, report 7w §14); `--exclude` adds, `--no-default-exclude` overrides. Report 7w §15 |
 
 ## Decisions for Yuri
 

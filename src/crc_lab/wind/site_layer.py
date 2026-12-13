@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""Hail page layers for convective wind: Storm Events gust reports per cell and the 22 gust stations.
+"""Hail page layers for convective wind: Storm Events gust reports per cell and the qualifying gust stations.
 
 Reads the outputs of ``python -m crc_lab.wind.build`` (``data/wind/summary.json`` and
 ``data/wind/storm_events_gusts_layer.json``) and writes, under ``site/data/wind/``:
@@ -161,11 +161,16 @@ def card(summary: dict, layer: dict) -> dict:
             "Station gusts are 3-s gusts at 10 m in open terrain after the standardisation in "
             "docs/algorithms.md §38 (Durst ×1.03 before the sonic sensor, height factor from the NIST files); "
             "stations without a NIST file assume 10 m [P].",
-            "A station curve stands for its own site; the regional curve pools all 22 stations "
-            "(report 7w §10 compares the two at every plant).",
+            f"A station curve stands for its own site; the single regional curve pools all {len(summary['qualifying'])} "
+            "stations (report 7w §10 compares the two at every plant).",
+            *(
+                f"Excluded from the fits and pools: {sid}: {why}"
+                for sid, why in summary.get("excluded", {}).items()
+            ),
             "Gust regions: NOAA climate divisions merged until each holds 3 or more qualifying stations and "
             "60 or more station-years [P], the neighbour chosen by the lowest Hosking-Wallis H1 [P]; a region's "
-            "curve pools the raw annual maxima of its stations (no index-flood scaling) [P] (docs/algorithms.md §38).",
+            "curve is the index flood (growth curve of x / station mean times the region's index, the record-length-"
+            "weighted mean of the station means) [D] 2026-12-13; the raw pool is the sensitivity (docs/algorithms.md §38).",
         ],
         "versions": summary["versions"],
     }
@@ -219,7 +224,7 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
         geom = shape(r["geometry"])
         centre = geom.representative_point()
         het = r["heterogeneity"]
-        lv = _levels(r["fits_T"])
+        lv = _levels(r["curve_T"])
         props = {
             "label": f"{r['id']} {r['name']}",
             "region": r["id"],
@@ -236,17 +241,18 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
             "homogeneity": het.get("verdict"),
             "flags": "; ".join(r["flags"]) or None,
             **{f"region_{k}": v for k, v in lv.items()},
-            "index_flood_gev_rp50": _r(r["index_flood"]["gev_rp50"], 1),
-            "index_flood_gumbel_rp50": _r(r["index_flood"]["gumbel_rp50"], 1),
+            "index_ms": _r(r["index_flood"]["index_ms"], 1),
+            "raw_gev_rp50": _r(r["raw_pooled_T"]["gev"]["levels"]["rp50"], 1),
+            "raw_gumbel_rp50": _r(r["raw_pooled_T"]["gumbel"]["levels"]["rp50"], 1),
             "spread_gev_rp50": _spread(r, "gev_rp50"),
             "spread_gev_rp100": _spread(r, "gev_rp100"),
             "spread_gumbel_rp50": _spread(r, "gumbel_rp50"),
             "spread_gumbel_rp100": _spread(r, "gumbel_rp100"),
             "curve": {
                 "return_periods": list(RPS),
-                "values": [_r(r["fits_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
+                "values": [_r(r["curve_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
                 "unit": "m/s",
-                "note": f"GEV fitted to the {r['station_years']} pooled thunderstorm annual maxima of the region's {len(r['stations'])} stations (crc-framework).",
+                "note": f"Index flood: GEV (crc-framework) fitted to the {r['station_years']} pooled thunderstorm annual maxima of the region's {len(r['stations'])} stations, each divided by its station's mean, times the region's index {r['index_flood']['index_ms']:.1f} m/s.",
             },
         }
         regions.append({"type": "Feature", "geometry": r["geometry"], "properties": props})
@@ -281,7 +287,7 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
             )
     for pl in summary["plants"]:
         r = next(x for x in result["regions"] if x["id"] == pl["region"])
-        lv = _levels(r["fits_T"])
+        lv = _levels(r["curve_T"])
         plants.append(
             {
                 "type": "Feature",
@@ -293,20 +299,25 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
                     "color": colour[r["id"]],
                     "fit": bounds[r["id"]],
                     "how": (
-                        f"The plant takes its region's curve: GEV and Gumbel fitted to the {r['station_years']} pooled "
-                        f"thunderstorm annual maxima of the {len(r['stations'])} stations in {r['id']}. The stations' own "
-                        "values give the spread beside it; the 3-station distance-weighted value is for comparison only."
+                        f"The plant takes its region's index-flood curve: GEV and Gumbel fitted to the {r['station_years']} "
+                        f"thunderstorm annual maxima of the {len(r['stations'])} stations in {r['id']}, each divided by its "
+                        f"station's mean, times the region's index {r['index_flood']['index_ms']:.1f} m/s (the plant has no "
+                        "station, so it takes the region's index: the record-length-weighted mean of the station means). "
+                        "The stations' own values give the spread beside it; the raw pool and the 3-station "
+                        "distance-weighted value are for comparison only."
                     ),
                     **{f"region_{k}": v for k, v in lv.items()},
                     "spread_gev_rp50": _spread(r, "gev_rp50"),
                     "spread_gumbel_rp50": _spread(r, "gumbel_rp50"),
+                    "raw_gev_rp50": _r(r["raw_pooled_T"]["gev"]["levels"]["rp50"], 1),
+                    "raw_gumbel_rp50": _r(r["raw_pooled_T"]["gumbel"]["levels"]["rp50"], 1),
                     "idw_gev_rp50": _r(pl.get("T_gev_rp50"), 1),
                     "idw_gumbel_rp50": _r(pl.get("T_gumbel_rp50"), 1),
                     "curve": {
                         "return_periods": list(RPS),
-                        "values": [_r(r["fits_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
+                        "values": [_r(r["curve_T"]["gev"]["levels"][f"rp{t}"], 2) for t in RPS],
                         "unit": "m/s",
-                        "note": f"The region's GEV ({r['id']}).",
+                        "note": f"The region's index-flood GEV ({r['id']}).",
                     },
                 },
             }

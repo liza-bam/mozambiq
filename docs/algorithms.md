@@ -885,8 +885,17 @@ curve, with the stations' own values beside it as the spread.
                the lowest Hosking-Wallis H1 [P]; repeat until none is small
     plants     a plant whose division holds no group joins the nearest group; its division is added
                to that region's outline [P]
-    curve      GEV and Gumbel (crc-framework, as above) on the pooled raw thunderstorm annual maxima of
-               the region's stations (no index-flood scaling) [P]
+    exclude    stations on the default list are left out of every fit and pool: USW00013902 Altus AFB
+               (step of about 40% in 2007, report 7w §14) [D] 2026-12-13; --exclude adds,
+               --no-default-exclude empties the list
+    curve      index flood (Hosking-Wallis) [D] 2026-12-13: g_ij = x_ij / m_i with m_i the mean of
+               station i's thunderstorm annual maxima; GEV and Gumbel (crc-framework, as above) fitted
+               to all g_ij of the region; level(T) = growth(T) x index
+    index      the region's index = sum_i n_i m_i / sum_i n_i (record-length-weighted mean of the
+               station means = mean of all pooled values); a plant has no station of its own and takes
+               its region's index [D] 2026-12-13, so all plants of a region share one curve
+    sensitivity GEV and Gumbel on the pooled raw values (the main curve until 2026-12-13); kept in
+               the summary (raw_pooled_T) and in the plant fields (R_raw_*)
     spread     min, median, max of the stations' own 50- and 100-year levels in the region
     check      Hosking-Wallis H1 per region (L-CV, 500 kappa simulations; < 1 acceptably homogeneous,
                1-2 possibly, >= 2 definitely heterogeneous) and discordancy D_i (> 3 flagged); flagged,
@@ -901,6 +910,13 @@ with sampling noise and draw a region around an odd station. H1 is still used, b
 between neighbours when a division is too small and to report how homogeneous each region is. In the
 focus box the 22 stations together give H1 2.15 (definitely heterogeneous by the Hosking-Wallis
 reading); split by division none is above 1.4 (report 7w §13).
+
+Why index flood. Pooling raw values mixes the station means (23.6 to 31.1 m/s in the focus box after
+the exclusion) and so widens the pooled distribution: the raw pool lies above most of a region's
+stations. Dividing by each station's mean removes that part and keeps the shape the stations share;
+in the focus box it lowers the 50-year GEV by about 1.1 m/s in R1 and R2 (report 7w §15).
+Weakness: the plant's index is the region's mean, so a plant near a windier or calmer station than the
+region's average does not see that; the stations' spread beside the curve shows how large it can be.
 
 Code: `src/crc_lab/wind/regions.py` (rule; `python -m crc_lab.wind.regions` re-applies it to a built
 summary), `lmoments.py` (L-moments, kappa, H1, D); the wind build calls it.
