@@ -453,8 +453,9 @@ and `building_table`, given the modified impacts). A step is two knots 1 mm apar
     FM1 raise by h (substations):   r*(d) = r(d − h), 0 where d < h
     FM2 wall of height H:           r*(d) = 0 for d ≤ H; r(d) once overtopped (step H → H + 1 mm)
     FM8 floodproofing to H (buildings, x = depth above first floor):
-        x < 0 unchanged;  0 ≤ x ≤ H: 0 ("zero", main, as CH-32 is written) or r(0) ("hold", sensitivity);
-        x > H + 1 mm: r(x).  Steps at −1 mm → 0 ("zero") and H → H + 1 mm.
+        "zero" (main):        x ≤ H: 0, below the first floor included (CH-41); x > H + 1 mm: r(x)
+        "hold" (sensitivity): x < 0 unchanged; 0 ≤ x ≤ H: r(0); x > H + 1 mm: r(x)
+        Step H → H + 1 mm; "hold" also −1 mm → 0.
 
 A zero height returns the baseline (FM1, FM8 exactly; FM2 adds a knot on the baseline line).
 
@@ -462,8 +463,10 @@ A zero height returns the baseline (FM1, FM8 exactly; FM2 adds a knot on the bas
 FM8's non-residential scope: Hazus classes outside RES1–RES6 (**placeholder** reading of NFIP TB 3).
 
 **Weakness.** A raise moves the whole site's equipment; a wall is perfect until overtopped (no seepage,
-no failure); FM8 "zero" drops the curve at the first floor (not monotone), "hold" keeps the floor-level
-damage: the two differ by a factor of about 4 in avoided loss.
+no failure); FM8 "zero" seals the building from the curve's lowest depth (−4 ft with a basement) to H,
+so a sealed building takes no below-floor damage (decided 2026-12-13, CH-41; until then the part below
+the floor was kept, and 2,409 Brooklyn buildings with a loss gained nothing from FM8, B3 §3.1); "hold"
+keeps the below-floor and the floor-level damage, a sensitivity.
 
 **Code:** `src/flood_lab/risk/measures.py`, `src/flood_lab/risk/f7_run.py` (`impacts_for`).
 

@@ -695,8 +695,8 @@ def captions(page: dict[str, Any]) -> dict[str, str]:
         "loss_curves": (
             "Exceedance of a year's loss, before and after: the lead substation and the second "
             "site under the selected raise, and the study area's buildings under dry floodproofing "
-            f"{page['portfolio']['height_m']:g} m [P] (FM8, reading 'zero': no damage up to the "
-            "sealed height; 'hold' is a sensitivity). "
+            f"{page['portfolio']['height_m']:g} m [P] (FM8, reading 'zero': no damage below the "
+            "first floor or up to the sealed height; 'hold' is a sensitivity). "
             "Limit: mid values [P]; buildings "
             f"left out of the sums are named in F6 ({page['portfolio']['left_out']}); {storms}."
         ),

@@ -13,10 +13,12 @@ is assumed (``f7-assumptions.md``). Costs for display are in ``MEASURE_COSTS`` (
   FM8, reading "zero"), non-residential buildings (``risk.measures.non_residential``). Life
   ``LIVES["FM8"]`` [P].
 
-FM8 "zero" drops the curve at the first floor, so a deeper class can read less damage than a
-shallower one; for the per-year integration the measure's damage is carried forward over
-severity as a running maximum [P] (agreed, D-20; ``measure_<m>_damage_carried`` marks where
-that changed a value): the deeper flood does at least the shallower one's damage.
+A measure's curve need not be monotone (FM8 "zero" dropped the curve at the first floor until
+2026-12-13; since CH-41 it seals below the floor too and is monotone where the baseline is), so a
+deeper class could read less damage than a shallower one; for the per-year integration the
+measure's damage is carried forward over severity as a running maximum [P] (agreed, D-20;
+``measure_<m>_damage_carried`` marks where that changed a value): the deeper flood does at least
+the shallower one's damage.
 
 Rain uses the baseline frequencies (``engine.BASELINE``); storm tide is computed separately on the
 central level and never added to rain (requirements section 3).

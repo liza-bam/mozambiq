@@ -309,7 +309,8 @@ def captions(sub: dict[str, Any], bld: dict[str, Any]) -> dict[str, str]:
             + "A building with a basement whose water stays below the curve's start (−4 ft) is "
             "read at that point instead (BD-3, a placeholder rule [P]). Dry below "
             f"{bld['dry_threshold_m']:g} m (BD-6) [P]. Ghost line: dry floodproofing "
-            f"{bld['floodproof_m']:g} m above the first floor [P] (FM8). Limit: schematic, not to "
+            f"{bld['floodproof_m']:g} m above the first floor [P] (FM8; sealed below the floor "
+            "too, CH-41). Limit: schematic, not to "
             "scale (heights below 0.5 m are stretched); not the real site's layout."
         ),
     }
@@ -669,7 +670,8 @@ def draw_building(b: dict[str, Any]):
         fontsize=SMALL,
         color=WARN,
     )
-    # dry floodproofing: sealed from the first floor up to H above it (FM8), a ghost line
+    # dry floodproofing: sealed up to H above the first floor, below the floor too (FM8, CH-41),
+    # a ghost line from the floor up
     xg = x1 + 0.08
     ax.plot(
         [xg, xg], [y(ffh), y(ffh + fp)], color=INK2, lw=3.5, ls=(0, (1.5, 1.5)), alpha=0.6, zorder=5
