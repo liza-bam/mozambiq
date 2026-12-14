@@ -54,6 +54,57 @@ def _card(title: str, rows: list[tuple[str, str]], notes: list[str]) -> str:
     return "\n".join(out) + "\n"
 
 
+def _fetched(root: Path) -> str:
+    """Date of the NLDN manifest (written when the pull ends)."""
+    import datetime as dt
+
+    from crc_lab.radar import lightning
+
+    path = root / lightning.CACHE / "manifest.json"
+    return (
+        dt.date.fromtimestamp(path.stat().st_mtime).isoformat() if path.exists() else "not fetched"
+    )
+
+
+def _glm(root: Path) -> str | None:
+    from crc_lab.radar import glm
+
+    path = root / glm.CACHE / "manifest.json"
+    if not path.exists():
+        return None
+    m = json.loads(path.read_text())
+    return _card(
+        "GOES GLM lightning flashes (Level 2 LCFA), hours of the calibration pairs",
+        [
+            (
+                "Source",
+                f"NOAA Open Data, AWS {', '.join('`' + b + '`' for b in glm.BUCKETS)}, `{glm.PRODUCT}/YYYY/DDD/HH/` (20-s files, full disk)",
+            ),
+            (
+                "Fetched",
+                f"{m['fetched']} ({m['days']} days, {m['hours']} hours, {m['files']:,} files, {m['bytes'] / 1e9:.1f} GB streamed and dropped, "
+                f"satellites {', '.join(m['satellites'])}, {m['hours_without_files']} hours without files, {m['seconds'] / 60:.0f} min)",
+            ),
+            ("Licence", glm.SOURCE["licence"]),
+            ("Citation", glm.SOURCE["citation"]),
+            (
+                "Coverage",
+                f"only the hours in which a pixel of a masked pairing unit of the {area.LABEL} has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; flashes with quality flag 0 inside {_crop()}, on the 0.01 degree grid of the NLDN cache; only flashed cells kept",
+            ),
+            (
+                "Use",
+                "R3 lightning rule, second source beside NLDN (report 8 §2b): a flash within 40 km in the hour of the pixel's maximum",
+            ),
+        ],
+        [
+            "Total lightning (in-cloud and cloud-to-ground) seen from orbit; NLDN counts cloud-to-ground only.",
+            "Detection efficiency below NLDN's and storm-dependent (reported low for small, dim flashes in West Texas); the rule needs only one flash within 40 km in an hour, so it is less sensitive to this than a flash count.",
+            "Flash positions as navigated by the GLM ground system (lightning ellipsoid); no parallax correction here.",
+            "GOES-16 until its folders end in April 2025, then GOES-19 (tried in that order for each hour).",
+        ],
+    )
+
+
 def _crop() -> str:
     from crc_lab.radar import lightning
 
@@ -210,7 +261,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                     "Source",
                     "NOAA Open Data, AWS `noaa-mrms-pds`, `CONUS/NLDN_CG_005min_AvgDensity_00.00/` (MRMS gridding of Vaisala NLDN CG flashes; flashes per min per km², 0.01 degree CONUS grid)",
                 ),
-                ("Fetched", f"2026-12-13 ({_nldn(root)})"),
+                ("Fetched", f"{_fetched(root)} ({_nldn(root)})"),
                 (
                     "Licence",
                     "NOAA open data (NODD): open to the public and can be used as desired; cite NLDN (Vaisala) and MRMS",
@@ -278,6 +329,9 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
         ),
     }
     paths = []
+    glm_card = _glm(root)
+    if glm_card:
+        cards["glm-lightning.md"] = glm_card
     for name, text in cards.items():
         p = folder / name
         write_text_atomic(p, text)
