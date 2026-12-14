@@ -39,6 +39,17 @@ DEFAULT_EXCLUDE = {
 #: ``--keep-censored`` keeps them.
 MAX_CENSORED_SHARE = 0.5
 
+#: [D] 2026-12-14 (Yuri): a thunderstorm annual maximum censored at the 25-kt floor is a year without
+#: peak-wind remarks, not a calm year (neighbour check, docs/reports/7w-censored-years.md): it is left
+#: out of the station's sample, the regions' samples and the pool. A station then needs
+#: ``fit.MIN_YEARS`` years with a measured peak. ``--censored-at-floor`` restores the floor values and
+#: rule W-d (``MAX_CENSORED_SHARE``).
+
+
+def t_values(rows: list[dict], at_floor: bool = False) -> list[float]:
+    """A station's thunderstorm annual maxima: measured years only, or with the floor values."""
+    return [r["T_ms"] for r in rows if r["T_ms"] is not None and (at_floor or not r["T_censored"])]
+
 
 def censored_exclusions(summaries: list[dict], limit: float = MAX_CENSORED_SHARE) -> dict[str, str]:
     """Station id to reason for stations whose thunderstorm maxima are mostly at the reporting floor."""
@@ -115,9 +126,14 @@ def main(argv: list[str] | None = None) -> int:
         help="keep the stations of the default exclusion list in the fits and pools",
     )
     parser.add_argument(
+        "--censored-at-floor",
+        action="store_true",
+        help="keep censored years at the 25-kt floor (before 2026-12-14) and apply rule W-d",
+    )
+    parser.add_argument(
         "--keep-censored",
         action="store_true",
-        help=f"keep stations with more than {MAX_CENSORED_SHARE:.0%} of thunderstorm maxima at the floor",
+        help=f"with --censored-at-floor: keep stations with more than {MAX_CENSORED_SHARE:.0%} of maxima at the floor",
     )
     parser.add_argument(
         "--extent",
@@ -202,8 +218,15 @@ def main(argv: list[str] | None = None) -> int:
             "years_with_peaks": len({p["time"].year for p in peaks.peaks}),
             "T_censored_years": sum(r["T_censored"] for r in rows),
         }
-        if len(rows) >= fit.MIN_YEARS:
-            entry["fits_T"] = fit.fit_both([r["T_ms"] for r in rows])
+        t_sample = t_values(rows, args.censored_at_floor)
+        entry["T_sample_years"] = len(t_sample)
+        if len(rows) >= fit.MIN_YEARS and len(t_sample) < fit.MIN_YEARS:
+            entry["excluded"] = (
+                f"{len(t_sample)} years with a measured thunderstorm peak (fewer than {fit.MIN_YEARS}); "
+                f"{entry['T_censored_years']} censored at the 25-kt floor left out [D] 2026-12-14"
+            )
+        if len(t_sample) >= fit.MIN_YEARS:
+            entry["fits_T"] = fit.fit_both(t_sample)
             entry["fits_ALL"] = fit.fit_both([r["ALL_ms"] for r in rows])
             entry["fits_NT"] = fit.fit_both([r["NT_ms"] for r in rows])
             for family in fit.FAMILIES:
@@ -240,14 +263,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{s.id} {s.name}: {entry.get('complete_years')} years, {entry.get('peaks')} peaks")
 
     excluded = exclusions(args.exclude, not args.no_default_exclude)
-    if not args.keep_censored:
+    if args.censored_at_floor and not args.keep_censored:
         for sid, why in censored_exclusions(summaries).items():
             excluded.setdefault(sid, why)
     for e in summaries:
         if e["station"] in excluded:
             e["excluded"] = excluded[e["station"]]
     qualifying = [e for e in summaries if "fits_T" in e and "excluded" not in e]
-    pooled = [r["T_ms"] for r in am_rows if any(r["station"] == q["station"] for q in qualifying)]
+    ids = {q["station"] for q in qualifying}
+    pooled = t_values([r for r in am_rows if r["station"] in ids], args.censored_at_floor)
     regional = fit.fit_both(pooled)
     plants = []
     for plant in plants_in_box(args.assets, box):
@@ -323,6 +347,11 @@ def main(argv: list[str] | None = None) -> int:
         "storm_events": se_summary | {"station_matches": matches, "cells": len(layer)},
         "flagged_over_60kt": flagged,
         "rules": {
+            "censored_years": (
+                "at the 25-kt floor, rule W-d (stations above half censored left out)"
+                if args.censored_at_floor
+                else "left out of samples and pools (a year without peak-wind remarks) [D] 2026-12-14"
+            ),
             "window_h": separate.WINDOW.total_seconds() / 3600,
             "independence_days": {
                 k: v.total_seconds() / 86400 for k, v in separate.INDEPENDENCE.items()
@@ -337,9 +366,9 @@ def main(argv: list[str] | None = None) -> int:
     }
     # gust regions (docs/algorithms.md §38): each plant takes its region's index-flood curve
     samples = {
-        q["station"]: [
-            r["T_ms"] for r in am_rows if r["station"] == q["station"] and r["T_ms"] is not None
-        ]
+        q["station"]: t_values(
+            [r for r in am_rows if r["station"] == q["station"]], args.censored_at_floor
+        )
         for q in qualifying
     }
     gust_regions.apply(summary, samples, args.climdiv_cache)

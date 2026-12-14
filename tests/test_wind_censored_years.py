@@ -35,3 +35,15 @@ def test_neighbour_check_reads_the_neighbour_in_censored_years():
     assert row["neighbour"] == "B" and row["years_censored_here_only"] == 10
     assert row["neighbour_median_in_those_years_ms"] == 28.0
     assert row["median_ratio_both_measured"] == round(30.0 / 28.0, 2)
+
+
+def test_build_leaves_censored_years_out_of_the_sample():
+    from crc_lab.wind.build import t_values
+
+    rows = [
+        {"T_ms": 13.25, "T_censored": True},
+        {"T_ms": 30.0, "T_censored": False},
+        {"T_ms": None, "T_censored": False},
+    ]
+    assert t_values(rows) == [30.0]
+    assert t_values(rows, at_floor=True) == [13.25, 30.0]

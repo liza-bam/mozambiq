@@ -95,15 +95,20 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
     nldn = root / lightning.CACHE
     glm_cache = root / glm.CACHE
     use_lightning = (nldn / "days").exists()
+    have_glm = (glm_cache / "days").exists()
+    # [D] 2026-12-14 (Yuri): GOES GLM (open NODD terms) is the main lightning source where its cache
+    # exists; NLDN is kept as a comparison (report 8 §2b). The pilot box has no GLM pull: NLDN.
+    main_source = "glm" if have_glm else "nldn"
+    results["lightning_main"] = main_source
     variants = [
-        (6, popmask.MIN_AREA_KM2, "nldn"),
-        (6, 50.0, "nldn"),
-        (7, popmask.MIN_AREA_KM2, "nldn"),
+        (6, popmask.MIN_AREA_KM2, main_source),
+        (6, 50.0, main_source),
+        (7, popmask.MIN_AREA_KM2, main_source),
     ]
-    if use_lightning:
+    if use_lightning or have_glm:
         variants.append((6, popmask.MIN_AREA_KM2, None))
-    if (glm_cache / "days").exists():
-        variants.append((6, popmask.MIN_AREA_KM2, "glm"))
+    if have_glm and use_lightning:
+        variants.append((6, popmask.MIN_AREA_KM2, "nldn"))
     for res, min_area, source in variants:
         units, doc = units_for(cache, res, min_area)
         reader = None
@@ -114,7 +119,11 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
         p, info = pairs.build(
             root / "data/cache/mrms-daytime", events_path, units, FOCUS, res, lightning=reader
         )
-        suffix = {"nldn": "", None: "_no_lightning", "glm": "_glm"}[source]
+        suffix = (
+            ""
+            if source == main_source
+            else {None: "_no_lightning", "nldn": "_nldn", "glm": "_glm"}[source]
+        )
         key = f"r{res}_min{int(min_area)}" + suffix
         out[key] = {
             "info": info,
@@ -124,7 +133,7 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
             ),
             "counts": pairs.counts_by_class(p),
         }
-        if source != "nldn":
+        if source != main_source:
             out[key]["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
             out[key]["conversion"] = conversion_summary(p)
             COMPARE_PAIRS[source or "none"] = p
@@ -952,6 +961,9 @@ def main(argv: list[str] | None = None) -> int:
             root / OUT / "plant_loss_bands.parquet", index=False
         )
         timings["bands"] = time.time() - t
+        # [D] 2026-12-14 (Yuri): in the study area each plant's loss is its band's (R9 homogeneity);
+        # the one-domain event set stays as the comparison and as the basis of R10 and the sensitivities
+        results["loss_main"] = "bands"
 
     # sensitivity
     if not a.quick:
@@ -969,6 +981,7 @@ def main(argv: list[str] | None = None) -> int:
         for name_, key_ in (
             ("none", "Conversion without the lightning rule"),
             ("glm", "Conversion with GOES GLM lightning"),
+            ("nldn", "Conversion with NLDN lightning"),
         ):
             q = COMPARE_PAIRS.get(name_)
             if q is not None:

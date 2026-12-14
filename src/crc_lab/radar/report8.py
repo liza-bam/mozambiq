@@ -46,6 +46,18 @@ def main(root: Path = Path(".")) -> Path:
     bands = d.get("bands")
     sens = {s["case"]: s for s in d.get("sensitivity", [])}
     value = loss["portfolio_value_usd"]
+    one_total = loss["radar_eal_usd"]
+    by_bands = d.get("loss_main") == "bands" and bands
+    if by_bands:
+        bpp0 = pd.DataFrame(bands["per_plant"]).set_index("asset_id")
+        pp = pp.assign(
+            one_domain_eal_usd=pp["radar_eal_usd"],
+            radar_eal_usd=[bpp0.loc[a, "radar_eal_usd"] for a in pp["asset_id"]],
+        )
+    main_total = float(pp["radar_eal_usd"].sum())
+    lmain = d.get("lightning_main", "nldn")
+    lname = {"glm": "GOES GLM", "nldn": "NLDN"}
+    lother = "nldn" if lmain == "glm" else "glm"
 
     w("# Report 8: radar hail in the northern-Texas study area (Stage R, study area)")
     w("")
@@ -64,8 +76,9 @@ def main(root: Path = Path(".")) -> Path:
     w("## In short")
     w("")
     w(
-        f"- **Loss (one domain, R9 as written).** The transposed radar event set gives the {len(pp)} plants an expected "
-        f"annual loss of {m(loss['radar_eal_usd'])} ({pct(loss['radar_eal_usd'] / value)} of value) with `pv_plant_hail_v0`, "
+        f"- **Loss ({'bands of longitude, decision of 2026-12-14' if by_bands else 'one domain, R9 as written'}).** The transposed "
+        f"radar event set gives the {len(pp)} plants an expected annual loss of {m(main_total)} ({pct(main_total / value)} of value) "
+        f"with `pv_plant_hail_v0`{f' (one domain D1: {m(one_total)})' if by_bands else ''}, "
         f"against {m(loss['reports_eal_usd'])} from reports as reported, {m(loss['reports_corrected_eal_usd'])} bias-corrected "
         f"(local) and {m(loss['reports_regional_eal_usd'])} bias-corrected (regional)."
     )
@@ -85,19 +98,23 @@ def main(root: Path = Path(".")) -> Path:
             if r.get("ratio_to_one_domain")
         )
         w(
-            f"- **Bands (sensitivity, [P] edges).** Transposing each plant's swaths within its own band of longitude "
-            f"(+{bands['buffer_deg']:g}° buffer) gives {m(bands['radar_eal_usd'])} in all, "
-            f"{bands['radar_eal_usd'] / loss['radar_eal_usd']:.2f}× the one-domain loss; by band {parts} (§5). "
-            "Which to use is Yuri's decision (§9)."
+            f"- **Bands ({'main, ' if by_bands else 'sensitivity, '}[P] edges).** Each plant's swaths are transposed within its own band of "
+            f"longitude (+{bands['buffer_deg']:g}° buffer): {m(bands['radar_eal_usd'])} in all, "
+            f"{bands['radar_eal_usd'] / one_total:.2f}× the one-domain loss; by band {parts} (§5)."
+            + (
+                " Decided by Yuri on 2026-12-14."
+                if by_bands
+                else " Which to use is Yuri's decision (§9)."
+            )
         )
     ag = d.get("lightning_agreement")
     if ag:
-        g = sens.get("Conversion with GOES GLM lightning")
+        g = sens.get(f"Conversion with {lname[lother]} lightning")
         w(
-            f"- **Lightning, two sources.** NLDN and GOES GLM agree on {ag['agreement']:.2%} of the {ag['pixels']:,} masked MESH "
-            "pixels (§2b)"
+            f"- **Lightning, two sources; {lname[lmain]} is main.** NLDN and GOES GLM agree on {ag['agreement']:.2%} of the "
+            f"{ag['pixels']:,} masked MESH pixels (§2b)"
             + (
-                f"; fitting the conversion with GLM instead of NLDN gives {g['ratio_to_main']:.3f}× the main loss."
+                f"; fitting the conversion with {lname[lother]} instead gives {g['ratio_to_main']:.3f}× the one-domain loss."
                 if g
                 else "."
             )
@@ -219,9 +236,9 @@ def main(root: Path = Path(".")) -> Path:
         w("")
         w("Conversion (hail size at MESH, quantiles 10, 25, 50, 75, 90%) by lightning rule:")
         w("")
-        w("| MESH (mm) | NLDN (main) | GLM | No rule |")
+        w(f"| MESH (mm) | {lname[lmain]} (main) | {lname[lother]} | No rule |")
         w("| --- | --- | --- | --- |")
-        cg = d["pairs"].get("r6_min200_glm", {}).get("conversion", {}).get("size_at_mesh", {})
+        cg = d["pairs"].get(f"r6_min200_{lother}", {}).get("conversion", {}).get("size_at_mesh", {})
         cn = (
             d["pairs"]
             .get("r6_min200_no_lightning", {})
@@ -240,7 +257,7 @@ def main(root: Path = Path(".")) -> Path:
             w(
                 "Loss: "
                 + "; ".join(
-                    f"{s['case'].lower()} {m(s['radar_eal_usd'])} ({s['ratio_to_main']:.3f}× the main)"
+                    f"{s['case'][0].lower() + s['case'][1:]} {m(s['radar_eal_usd'])} ({s['ratio_to_main']:.3f}× the one-domain run)"
                     for s in sens_l
                 )
                 + "."
@@ -356,19 +373,29 @@ def main(root: Path = Path(".")) -> Path:
     )
     w("Ten largest radar EALs:")
     w("")
-    w(
-        "| Plant | Value | Radar EAL (one domain) | Radar EAL (bands) | Reports EAL (corrected, regional) |"
-    )
-    w("| --- | --- | --- | --- | --- |")
-    for r in top.itertuples():
-        bb = (
-            m(bpp.loc[r.asset_id, "radar_eal_usd"])
-            if bpp is not None and r.asset_id in bpp.index
-            else "—"
-        )
+    if by_bands:
         w(
-            f"| {r.name} | {m(r.value_usd)} | {m(r.radar_eal_usd)} | {bb} | {m(r.reports_regional_eal_usd)} |"
+            "| Plant | Value | Radar EAL (bands, main) | Radar EAL (one domain) | Reports EAL (corrected, regional) |"
         )
+        w("| --- | --- | --- | --- | --- |")
+        for r in top.itertuples():
+            w(
+                f"| {r.name} | {m(r.value_usd)} | {m(r.radar_eal_usd)} | {m(r.one_domain_eal_usd)} | {m(r.reports_regional_eal_usd)} |"
+            )
+    else:
+        w(
+            "| Plant | Value | Radar EAL (one domain) | Radar EAL (bands) | Reports EAL (corrected, regional) |"
+        )
+        w("| --- | --- | --- | --- | --- |")
+        for r in top.itertuples():
+            bb = (
+                m(bpp.loc[r.asset_id, "radar_eal_usd"])
+                if bpp is not None and r.asset_id in bpp.index
+                else "—"
+            )
+            w(
+                f"| {r.name} | {m(r.value_usd)} | {m(r.radar_eal_usd)} | {bb} | {m(r.reports_regional_eal_usd)} |"
+            )
     w("")
     if pilot:
         pl = pd.DataFrame(pilot["loss"]["per_plant"])[["asset_id", "radar_eal_usd"]]
@@ -421,7 +448,12 @@ def main(root: Path = Path(".")) -> Path:
         w("## 8. Sensitivity")
         w("")
         w(
-            "| Case | Swaths per 1000 km² per year | Radar EAL | Ratio to main | Plant ratio p10, p50, p90 |"
+            "Each case changes one choice of the one-domain run (D1) and is compared with it; the bands (§5) are compared "
+            "with it the same way."
+        )
+        w("")
+        w(
+            "| Case | Swaths per 1000 km² per year | Radar EAL | Ratio to one domain | Plant ratio p10, p50, p90 |"
         )
         w("| --- | --- | --- | --- | --- |")
         for s in d["sensitivity"]:
@@ -431,38 +463,60 @@ def main(root: Path = Path(".")) -> Path:
             )
         w("")
 
-    # 9. Questions
-    w("## 9. For Yuri")
-    w("")
-    w(
-        "1. **One domain or bands.** R9 as revised on 2026-12-13 says D1 = study area + 1°, and also that the domain must be "
-        "homogeneous in MRMS severe-MESH frequency. §3 shows it is not. Options: (a) keep one domain (as built, main "
-        "figures); (b) the three bands of §5 as main; (c) bands by smoothed frequency (the statewide design R2-domain), not "
-        "by straight longitude edges. My proposal: (b) now, (c) when the statewide work starts."
-    )
-    w(
-        "2. **Band edges** are mine ([P]): 99°W and 96°W, read off the 1° profile. A different cut moves plants near an edge."
-    )
-    w(
-        "3. **Site.** Radar results are not on the site (report 7 is not either). A per-plant radar EAL layer would follow the "
-        "choice in question 1."
-    )
-    w("")
-    if ag:
-        sl = {x["case"]: x for x in d.get("sensitivity", [])}
-        g, none = (
-            sl.get("Conversion with GOES GLM lightning"),
-            sl.get("Conversion without the lightning rule"),
+    # 9. Decisions and questions
+    if by_bands:
+        w("## 9. Decisions (Yuri, 2026-12-14) and open points")
+        w("")
+        w(
+            "1. **Bands of longitude are main** in the study area (§5): the area is not homogeneous in MRMS severe-MESH "
+            "frequency (§3), which R9 requires of a domain. One domain D1 stays as the comparison, the basis of R10 and of "
+            "the sensitivities. Statewide, bands by smoothed frequency (R2-domain) remain the design."
         )
         w(
-            f"4. **Lightning source.** NLDN and GLM disagree on {ag['nldn_only'] + ag['glm_only']:,} of {ag['pixels']:,} pixels; "
-            f"the rule itself removes {ag['neither'] + ag['glm_only']:,} ({(ag['neither'] + ag['glm_only']) / ag['pixels']:.1%}) and "
-            + (f"moves the loss by {abs(none['ratio_to_main'] - 1):.1%}. " if none else "")
-            + "Options: keep NLDN as main (as built); make GLM main (open NODD terms, `docs/data-sources-licences.md`); or drop "
-            "the rule. My proposal: GLM as main for anything that may become commercial, NLDN kept as the check while it is "
-            "available."
+            f"2. **{lname[lmain]} is the main lightning source** for R3 (§2b), "
+            + (
+                "open NODD terms (`docs/data-sources-licences.md`); NLDN is kept as the check."
+                if lmain == "glm"
+                else "as built."
+            )
         )
-    w("")
+        w(
+            "3. Open: the band edges are mine ([P]: 99°W and 96°W, read off the 1° profile); a different cut moves plants "
+            "near an edge. Radar results are not on the site (report 7 is not either)."
+        )
+        w("")
+    else:
+        w("## 9. For Yuri")
+        w("")
+        w(
+            "1. **One domain or bands.** R9 as revised on 2026-12-13 says D1 = study area + 1°, and also that the domain must be "
+            "homogeneous in MRMS severe-MESH frequency. §3 shows it is not. Options: (a) keep one domain (as built, main "
+            "figures); (b) the three bands of §5 as main; (c) bands by smoothed frequency (the statewide design R2-domain), not "
+            "by straight longitude edges. My proposal: (b) now, (c) when the statewide work starts."
+        )
+        w(
+            "2. **Band edges** are mine ([P]): 99°W and 96°W, read off the 1° profile. A different cut moves plants near an edge."
+        )
+        w(
+            "3. **Site.** Radar results are not on the site (report 7 is not either). A per-plant radar EAL layer would follow the "
+            "choice in question 1."
+        )
+        w("")
+        if ag:
+            sl = {x["case"]: x for x in d.get("sensitivity", [])}
+            g, none = (
+                sl.get("Conversion with GOES GLM lightning"),
+                sl.get("Conversion without the lightning rule"),
+            )
+            w(
+                f"4. **Lightning source.** NLDN and GLM disagree on {ag['nldn_only'] + ag['glm_only']:,} of {ag['pixels']:,} pixels; "
+                f"the rule itself removes {ag['neither'] + ag['glm_only']:,} ({(ag['neither'] + ag['glm_only']) / ag['pixels']:.1%}) and "
+                + (f"moves the loss by {abs(none['ratio_to_main'] - 1):.1%}. " if none else "")
+                + "Options: keep NLDN as main (as built); make GLM main (open NODD terms, `docs/data-sources-licences.md`); or drop "
+                "the rule. My proposal: GLM as main for anything that may become commercial, NLDN kept as the check while it is "
+                "available."
+            )
+        w("")
     w("## 10. Rebuild")
     w("")
     w("```sh")
