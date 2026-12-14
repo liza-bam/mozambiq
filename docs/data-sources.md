@@ -4,6 +4,8 @@ Started 2026-11-10. One row per source this project uses, has probed, or is cons
 `AGENTS.md` applies: a figure counts only once it has been checked against a download made from this repo.
 "Checked" below says what was actually run; anything else is a lead, not a fact.
 
+Licences and commercial use of the sources in use, and the open question on NLDN lightning: `docs/data-sources-licences.md` (2026-12-14).
+
 Status: **in use** (built into a pipeline here) · **probed** (read from this repo, not built in) ·
 **candidate** (from research, not yet read from here) · **not usable** (with the reason).
 
