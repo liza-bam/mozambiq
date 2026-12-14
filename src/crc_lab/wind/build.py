@@ -38,6 +38,9 @@ DEFAULT_EXCLUDE = {
 #: down. No station of the pilot box comes near it (largest share 0.04); statewide it drops four.
 #: ``--keep-censored`` keeps them.
 MAX_CENSORED_SHARE = 0.5
+#: [D] 2026-12-14 (Yuri): a station with this many measured thunderstorm years, but fewer than
+#: ``fit.MIN_YEARS``, joins its region's pooled curve without a curve of its own
+MIN_REGION_YEARS = 10
 
 #: [D] 2026-12-14 (Yuri): a thunderstorm annual maximum censored at the 25-kt floor is a year without
 #: peak-wind remarks, not a calm year (neighbour check, docs/reports/7w-censored-years.md): it is left
@@ -221,10 +224,16 @@ def main(argv: list[str] | None = None) -> int:
         t_sample = t_values(rows, args.censored_at_floor)
         entry["T_sample_years"] = len(t_sample)
         if len(rows) >= fit.MIN_YEARS and len(t_sample) < fit.MIN_YEARS:
-            entry["excluded"] = (
+            why = (
                 f"{len(t_sample)} years with a measured thunderstorm peak (fewer than {fit.MIN_YEARS}); "
                 f"{entry['T_censored_years']} censored at the 25-kt floor left out [D] 2026-12-14"
             )
+            if len(t_sample) >= MIN_REGION_YEARS and not args.censored_at_floor:
+                entry["region_only"] = (
+                    why + f": in its region's pool only (at least {MIN_REGION_YEARS})"
+                )
+            else:
+                entry["excluded"] = why
         if len(t_sample) >= fit.MIN_YEARS:
             entry["fits_T"] = fit.fit_both(t_sample)
             entry["fits_ALL"] = fit.fit_both([r["ALL_ms"] for r in rows])
@@ -270,7 +279,11 @@ def main(argv: list[str] | None = None) -> int:
         if e["station"] in excluded:
             e["excluded"] = excluded[e["station"]]
     qualifying = [e for e in summaries if "fits_T" in e and "excluded" not in e]
-    ids = {q["station"] for q in qualifying}
+    region_only = [
+        e for e in summaries if "region_only" in e and "excluded" not in e and "fits_T" not in e
+    ]
+    pooled_stations = qualifying + region_only
+    ids = {q["station"] for q in pooled_stations}
     pooled = t_values([r for r in am_rows if r["station"] in ids], args.censored_at_floor)
     regional = fit.fit_both(pooled)
     plants = []
@@ -341,6 +354,8 @@ def main(argv: list[str] | None = None) -> int:
         "stations_considered": len(stations),
         "stations": summaries,
         "qualifying": [q["station"] for q in qualifying],
+        "region_only": [q["station"] for q in region_only],
+        "pooled_stations": [q["station"] for q in pooled_stations],
         "excluded": {e["station"]: e["excluded"] for e in summaries if "excluded" in e},
         "regional_pooled_T": regional,
         "plants": plants,
@@ -369,7 +384,7 @@ def main(argv: list[str] | None = None) -> int:
         q["station"]: t_values(
             [r for r in am_rows if r["station"] == q["station"]], args.censored_at_floor
         )
-        for q in qualifying
+        for q in pooled_stations
     }
     gust_regions.apply(summary, samples, args.climdiv_cache)
     write_json_atomic(args.out / "summary.json", summary, indent=1, default=str)

@@ -271,6 +271,7 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
         for sid in r["stations"]:
             st = by_station[sid]
             d = r["discordancy"].get(sid)
+            own = st.get("fits_T")  # none for a station in its region's pool only (W-e)
             stations.append(
                 {
                     "type": "Feature",
@@ -281,22 +282,23 @@ def regions_payloads(summary: dict) -> dict[str, dict]:
                         "color": colour[r["id"]],
                         "fit": bounds[r["id"]],
                         "division": st.get("division"),
-                        "fit_years": st["fits_T"]["gev"]["n"],
-                        "station_gev_rp50": _lv(st["fits_T"]["gev"], "rp50"),
-                        "station_gev_rp100": _lv(st["fits_T"]["gev"], "rp100"),
-                        "station_gumbel_rp50": _lv(st["fits_T"]["gumbel"], "rp50"),
-                        "station_gumbel_rp100": _lv(st["fits_T"]["gumbel"], "rp100"),
+                        "fit_years": own["gev"]["n"] if own else st.get("T_sample_years"),
+                        "pool_only": None if own else st.get("region_only"),
+                        "station_gev_rp50": _lv(own["gev"], "rp50") if own else None,
+                        "station_gev_rp100": _lv(own["gev"], "rp100") if own else None,
+                        "station_gumbel_rp50": _lv(own["gumbel"], "rp50") if own else None,
+                        "station_gumbel_rp100": _lv(own["gumbel"], "rp100") if own else None,
                         **{f"region_{k}": v for k, v in lv.items()},
                         "discordancy": None if d is None else round(d, 2),
                         "curve": {
                             "return_periods": list(RPS),
-                            "values": [
-                                _lv(_station_curve(st["fits_T"])[1], f"rp{t}", 2) for t in RPS
-                            ],
+                            "values": [_lv(_station_curve(own)[1], f"rp{t}", 2) for t in RPS],
                             "unit": "m/s",
                             "note": "This station's own GEV (Gumbel where the GEV fit failed); the "
                             "region's curve is in the panel beside it.",
-                        },
+                        }
+                        if own
+                        else None,
                     },
                 }
             )

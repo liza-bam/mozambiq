@@ -47,3 +47,24 @@ def test_build_leaves_censored_years_out_of_the_sample():
     ]
     assert t_values(rows) == [30.0]
     assert t_values(rows, at_floor=True) == [13.25, 30.0]
+
+
+def test_region_samples_leave_censored_years_out(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from crc_lab.wind.regions import samples_from
+
+    path = tmp_path / "am.parquet"
+    pq.write_table(
+        pa.table(
+            {
+                "station": ["A", "A", "A", "B"],
+                "T_ms": [13.25, 30.0, None, 25.0],
+                "T_censored": [True, False, False, False],
+            }
+        ),
+        path,
+    )
+    assert samples_from(path, ["A"]) == {"A": [30.0]}
+    assert samples_from(path, ["A"], at_floor=True) == {"A": [13.25, 30.0]}

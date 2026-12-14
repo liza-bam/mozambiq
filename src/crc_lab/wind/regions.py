@@ -316,7 +316,8 @@ def plant_fields(plant: dict[str, Any], result: dict[str, Any]) -> dict[str, Any
 
 def apply(summary: dict[str, Any], samples: dict[str, list[float]], cache: Path) -> dict[str, Any]:
     """Add ``regions`` to a wind summary and the region curve to each plant (in place)."""
-    qualifying = [s for s in summary["stations"] if s["station"] in set(summary["qualifying"])]
+    pooled = set(summary.get("pooled_stations", summary["qualifying"]))
+    qualifying = [s for s in summary["stations"] if s["station"] in pooled]
     divisions = read_divisions(fetch(cache))
     result = build(qualifying, samples, summary["plants"], divisions)
     summary["regions"] = result
@@ -329,11 +330,18 @@ def apply(summary: dict[str, Any], samples: dict[str, list[float]], cache: Path)
     return summary
 
 
-def samples_from(path: Path, stations: list[str]) -> dict[str, list[float]]:
-    table = pq.read_table(path, columns=["station", "T_ms"]).to_pylist()
+def samples_from(
+    path: Path, stations: list[str], *, at_floor: bool = False
+) -> dict[str, list[float]]:
+    """Thunderstorm annual maxima per station; censored years left out unless ``at_floor`` (W-e)."""
+    table = pq.read_table(path, columns=["station", "T_ms", "T_censored"]).to_pylist()
     out: dict[str, list[float]] = {s: [] for s in stations}
     for row in table:
-        if row["station"] in out and row["T_ms"] is not None:
+        if (
+            row["station"] in out
+            and row["T_ms"] is not None
+            and (at_floor or not row["T_censored"])
+        ):
             out[row["station"]].append(row["T_ms"])
     return out
 
@@ -344,7 +352,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cache", type=Path, default=Path("data/cache/climdiv"))
     args = parser.parse_args(argv)
     summary = json.loads((args.wind / "summary.json").read_text())
-    samples = samples_from(args.wind / "annual_maxima.parquet", summary["qualifying"])
+    samples = samples_from(
+        args.wind / "annual_maxima.parquet",
+        summary.get("pooled_stations", summary["qualifying"]),
+        at_floor=summary["rules"].get("censored_years", "").startswith("at the"),
+    )
     apply(summary, samples, args.cache)
     write_json_atomic(args.wind / "summary.json", summary, indent=1, default=str)
     for r in summary["regions"]["regions"]:

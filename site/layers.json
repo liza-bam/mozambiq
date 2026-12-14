@@ -224,13 +224,13 @@
       "id": "wind_stations",
       "title": "Thunderstorm gust stations",
       "provider": "NOAA GHCNh hourly records (METAR peak wind remarks), thunderstorm gusts separated and fitted by crc-lab (Stage W) with crc-framework",
-      "short": "The 113 airport stations in and within 50 km of Texas with 15 or more complete years, each with its 1-in-50-year thunderstorm gust.",
+      "short": "The 108 airport stations in and within 50 km of Texas with 15 or more years with a measured thunderstorm peak, each with its 1-in-50-year thunderstorm gust.",
       "returns": "Per station, the thunderstorm gust curve (GEV, 3-s gust at 10 m, open terrain), the Gumbel levels and the regional pooled levels for comparison. Data card: data/wind/card.json.",
-      "coverage": "113 stations, complete years 2000\u20132025 (statewide run of 2026-12-13; Altus AFB USW00013902 and 4 stations whose thunderstorm maxima are mostly at the 25-kt reporting floor left out)",
+      "coverage": "108 stations with their own curve, complete years 2000\u20132025 (statewide run of 2026-12-14; years with no thunderstorm peak remark are missing, not set at the 25-kt floor [D] 2026-12-14; 5 stations with 10 to 14 measured years only in their region's pool; Altus AFB USW00013902 and 4 stations with almost no peak remarks left out)",
       "licence": "U.S. government work; NOAA asks for attribution",
       "status": "prototype",
       "caveats": [
-        "A station curve stands for its own site; the regional curves pool the stations of each climate region (Altus AFB USW00013902 and 4 mostly censored stations left out [D] 2026-12-13).",
+        "A station curve stands for its own site; the regional curves pool the stations of each climate region (5 stations with 10 to 14 measured years in the pools only; Altus AFB USW00013902 and 4 stations with almost no peak remarks left out [D] 2026-12-14).",
         "Stations without a NIST file are assumed to measure at 10 m [P]."
       ],
       "origin": "crc-lab"
@@ -241,13 +241,14 @@
       "provider": "NOAA NCEI climate divisions merged by crc-lab (Hosking-Wallis H1), thunderstorm gust curves from NOAA GHCNh stations fitted with crc-framework",
       "short": "Which climate region each gust station and plant belongs to, and how a plant's gust curve is made.",
       "returns": "Region outlines with the region's thunderstorm gust curve (index flood; GEV and Gumbel, 50 and 100 years), the raw pool as a sensitivity and the stations in it; stations coloured by region with their own values; plants coloured by region with the region's curve, the station spread beside it and how the value is formed. Data card: data/wind/card.json.",
-      "coverage": "Texas and stations within 50 km of it (statewide run of 2026-12-13): 18 regions from NOAA climate divisions, 113 stations, 250 plants; complete years 2000\u20132025",
+      "coverage": "Texas and stations within 50 km of it (statewide run of 2026-12-14): 17 regions from NOAA climate divisions, 113 stations (108 with their own curve, 5 in the pools only), 250 plants; complete years 2000\u20132025",
       "licence": "U.S. government works (NOAA NCEI); attribution requested",
       "status": "prototype",
       "caveats": [
         "Regions are NOAA climate divisions merged until each holds 3 or more qualifying stations and 60 or more station-years [P]; the neighbour is the one whose union is most homogeneous (Hosking-Wallis H1) [P].",
         "A region's curve is the index flood [D] 2026-12-13: the growth curve fitted to each station's annual maxima divided by its own mean, times the region's index (the record-length-weighted mean of the station means), which is also the index a plant takes. The raw pool is shown as a sensitivity; the stations' own values are the spread around it.",
         "Altus AFB (USW00013902) is left out of the fits and pools by default: its gusts step up by about 40% from 2007 (report 7w \u00a714) [D] 2026-12-13.",
+        "Years with no thunderstorm peak remark (remarks start at 25 kt) are missing, not set at the floor [D] 2026-12-14; a station needs 15 measured years for its own curve and 10 to join its region's pool.",
         "3-s gust at 10 m, open terrain, thunderstorm annual maxima."
       ],
       "origin": "crc-lab"
@@ -3356,7 +3357,7 @@
       "file": "data/wind/stations.geojson",
       "source": "NOAA GHCNh hourly records 2000\u20132025, fitted by crc-lab with crc-framework",
       "licence": "U.S. government work; attribution requested",
-      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. Regional values pool the stations of each climate region (Altus AFB USW00013902 and 4 mostly censored stations left out); a station value stands for its own site.",
+      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. Regional values pool the stations of each climate region (Altus AFB USW00013902 and 4 stations with almost no peak remarks left out; years with no peak remark missing); a station value stands for its own site.",
       "style": {
         "fill": [
           123,
@@ -3587,7 +3588,7 @@
       "source_id": "gust_regions",
       "source": "NOAA NCEI climate divisions and GHCNh hourly records 2000\u20132025, regions and fits by crc-lab with crc-framework",
       "licence": "U.S. government works; attribution requested",
-      "caveat": "Each station's own GEV thunderstorm curve; its colour is its region.",
+      "caveat": "Each station's own GEV thunderstorm curve; its colour is its region. A station with 10 to 14 measured years is in its region's pool without a curve of its own (W-e, 2026-12-14).",
       "style": {
         "line": [
           255,
@@ -3617,6 +3618,10 @@
             [
               "fit_years",
               "Annual maxima fitted"
+            ],
+            [
+              "pool_only",
+              "No own curve"
             ],
             [
               "discordancy",

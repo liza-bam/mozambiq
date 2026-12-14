@@ -933,8 +933,10 @@ start.
 Censored years (decision of 2026-12-14, `docs/reports/7w-censored-years.md`): a thunderstorm annual maximum
 at the 25-kt floor is a year without peak-wind remarks, not a calm year (in such years the nearest station's
 median maximum is at least 24 m/s). It is left out of the station's sample, the regions' samples and the pool;
-a station needs 15 years with a measured peak, and the half-censored station rule above applies only with
-`--censored-at-floor`. Statewide this removed the heterogeneity of Edwards Plateau (H1 10.8) and of the New
+a station needs 15 years with a measured peak for a curve of its own, and the half-censored station rule above
+applies only with `--censored-at-floor`. A station with 10 to 14 measured years (`MIN_REGION_YEARS`; five
+statewide: Junction, Del Rio, Clayton, Raton, Rogers) joins its region's sample and index without a curve of its
+own (decision of 2026-12-14); Edwards Plateau then pools 5 stations, 1 in 50 years 35.6 m/s. Statewide this removed the heterogeneity of Edwards Plateau (H1 10.8) and of the New
 Mexico regions.
 
 **Code:** `src/crc_lab/wind/fit.py`, `build.py`, `regions.py`, `lmoments.py`.
