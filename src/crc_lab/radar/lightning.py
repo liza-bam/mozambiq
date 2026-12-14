@@ -39,7 +39,7 @@ from pathlib import Path
 
 import numpy as np
 
-from crc_lab.radar import analysis, daytime, pairs
+from crc_lab.radar import analysis, area, daytime, pairs
 
 BASE = "https://noaa-mrms-pds.s3.amazonaws.com/CONUS"
 PRODUCT = "NLDN_CG_005min_AvgDensity_00.00"
@@ -55,6 +55,8 @@ CROP = (
 )
 # MRMS CONUS grid (from the files): 7000 x 3500 cells, first centre 54.995 N, 129.995 W, 0.01 degree
 CONUS_LAT0, CONUS_LON0, CONUS_D = 54.995, -129.995, 0.01
+#: files are cut to ``CROP``, so each area keeps its own cache
+CACHE = f"data/cache/nldn{area.SUFFIX.replace('_', '-')}"
 
 SOURCE = {
     "bucket": "noaa-mrms-pds",
@@ -311,8 +313,4 @@ if __name__ == "__main__":
     a = ap.parse_args()
     dc = a.root / "data/cache/mrms-daytime"
     days = sorted(needed_hours(dc))[: a.first] if a.first else None
-    print(
-        json.dumps(
-            fetch(dc, a.root / "data/cache/nldn", workers=a.workers, days=days), default=str
-        )[:2000]
-    )
+    print(json.dumps(fetch(dc, a.root / CACHE, workers=a.workers, days=days), default=str)[:2000])

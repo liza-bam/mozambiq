@@ -11,9 +11,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+from crc_lab.radar import area
 from lab_common.io import write_text_atomic
 
-FOLDER = Path("docs/data-cards/radar")
+FOLDER = Path(f"docs/data-cards/radar{area.SUFFIX.replace('_', '-')}")
 
 
 def _manifest(path: Path) -> dict[str, Any]:
@@ -33,7 +34,9 @@ def _manifest(path: Path) -> dict[str, Any]:
 
 
 def _nldn(root: Path) -> str:
-    path = root / "data/cache/nldn/manifest.json"
+    from crc_lab.radar import lightning
+
+    path = root / lightning.CACHE / "manifest.json"
     if not path.exists():
         return "not fetched"
     m = json.loads(path.read_text())
@@ -49,6 +52,13 @@ def _card(title: str, rows: list[tuple[str, str]], notes: list[str]) -> str:
     if notes:
         out += ["", "Known biases and limits:", ""] + [f"- {n}" for n in notes]
     return "\n".join(out) + "\n"
+
+
+def _crop() -> str:
+    from crc_lab.radar import lightning
+
+    c = lightning.CROP
+    return f"{c[1]:g}-{c[3]:g} N, {-c[2]:g}-{-c[0]:g} W"
 
 
 def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
@@ -137,7 +147,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                 ("Licence", "NOAA open data, no restrictions"),
                 (
                     "Coverage",
-                    "only days whose 24-hour file has MESH >= 19 mm in the focus box 32-34.5 N, 96-101 W; stored for the Texas box, >= 19 mm",
+                    f"only days whose 24-hour file has MESH >= 19 mm in the {area.LABEL} (the pilot box pull of 2026-12-13, then the Texas box pull of the same night); stored for the Texas box, >= 19 mm",
                 ),
                 (
                     "Use",
@@ -160,7 +170,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                     + " (Mollweide ESRI:54009); SHA-256 of the zips in the Stage R report",
                 ),
                 ("Licence", popmask.SOURCE["licence"]),
-                ("Coverage", "global tiles; used over the focus box"),
+                ("Coverage", f"global tiles; used over the {area.LABEL}"),
                 (
                     "Mask (R2)",
                     f"> {popmask.MIN_PEOPLE:g} people per 1 km cell, 3 x 3 km dilation, contiguous >= {popmask.MIN_AREA_KM2:g} km² [P], Texas only; area {results.get('mask', {}).get('area_mask_km2', 'n/a')} km² of {results.get('mask', {}).get('area_box_texas_km2', 'n/a')} km² of Texas in the box",
@@ -207,7 +217,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                 ),
                 (
                     "Coverage",
-                    "product from 2020-10-14 21:14 UTC; fetched only for the hours (12 files each, :05 to :00) in which a focus-box pixel has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; cut to 31.4-35.1 N, 101.6-95.4 W (focus box + 0.6 degree); only flashed cells kept",
+                    f"product from 2020-10-14 21:14 UTC; fetched only for the hours (12 files each, :05 to :00) in which a pixel of the {area.LABEL} has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; cut to {_crop()} (that box + 0.6 degree); only flashed cells kept",
                 ),
                 (
                     "Use",

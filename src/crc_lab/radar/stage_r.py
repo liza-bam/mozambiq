@@ -1,5 +1,9 @@
 # ruff: noqa: E501
-"""``python -m crc_lab.radar.stage_r``: Stage R (radar hail) in the focus box, steps R.1-R.7.
+"""``python -m crc_lab.radar.stage_r``: Stage R (radar hail) in the core box, steps R.1-R.7.
+
+The core box is the pilot box by default and the northern-Texas study area with
+``CRC_RADAR_AREA=north`` (``area.py``); the study area writes to ``data/assets/radar_r_north/``,
+``docs/reports/8-radar-hail-north.data.json`` and ``docs/data-cards/radar-north/``.
 
 Reads the caches pulled by ``myrorss``, ``mrms`` / ``mrms_isu``, ``daytime`` and ``envfilter``,
 the population tiles, the Storm Events table and the plant table; writes
@@ -26,6 +30,7 @@ import pandas as pd
 
 from crc_lab.radar import (
     analysis,
+    area,
     cards,
     convert,
     envfilter,
@@ -39,8 +44,12 @@ from crc_lab.radar import (
 from crc_lab.radar.daytime import FOCUS
 from lab_common.texas import write_json_atomic
 
-OUT = Path("data/assets/radar_r")
-SUMMARY = Path("docs/reports/7-radar-hail.data.json")
+OUT = Path(f"data/assets/radar_r{area.SUFFIX}")
+SUMMARY = Path(
+    "docs/reports/7-radar-hail.data.json"
+    if area.NAME == "focus"
+    else f"docs/reports/8-radar-hail-{area.NAME}.data.json"
+)
 YEARS = 10000  # synthetic years [P]
 SEED = 1
 THRESHOLDS_MESH = (25.0, 38.0, 51.0)
@@ -75,18 +84,18 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
     events_path = root / "data/storm-events/events.parquet"
     out = {}
     main = None
-    nldn = cache / "nldn"
+    nldn = root / lightning.CACHE
     use_lightning = (nldn / "days").exists()
     variants = [(6, popmask.MIN_AREA_KM2, True), (6, 50.0, True), (7, popmask.MIN_AREA_KM2, True)]
     if use_lightning:
         variants.append((6, popmask.MIN_AREA_KM2, False))
-    for res, area, with_l in variants:
-        units, doc = units_for(cache, res, area)
+    for res, min_area, with_l in variants:
+        units, doc = units_for(cache, res, min_area)
         reader = lightning.Lightning(nldn) if (use_lightning and with_l) else None
         p, info = pairs.build(
             root / "data/cache/mrms-daytime", events_path, units, FOCUS, res, lightning=reader
         )
-        key = f"r{res}_min{int(area)}" + ("" if with_l else "_no_lightning")
+        key = f"r{res}_min{int(min_area)}" + ("" if with_l else "_no_lightning")
         out[key] = {
             "info": info,
             "mask_area_km2": doc["area_mask_km2"],
@@ -98,7 +107,7 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
         if not with_l:
             out[key]["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
             out[key]["conversion"] = conversion_summary(p)
-        elif res == 6 and area == popmask.MIN_AREA_KM2:
+        elif res == 6 and min_area == popmask.MIN_AREA_KM2:
             main = p
             results["mask"] = {
                 k: v for k, v in doc.items() if not isinstance(v, list) or k == "box"
@@ -140,10 +149,10 @@ def step_pull_facts(root: Path, results: dict[str, Any]) -> None:
     from crc_lab.radar import daytime, mrms
 
     cache = root / "data/cache"
-    man = cache / "nldn/manifest.json"
+    man = root / lightning.CACHE / "manifest.json"
     if man.exists():
         m = json.loads(man.read_text())
-        kept = sum(p.stat().st_size for p in (cache / "nldn/days").rglob("*.npz"))
+        kept = sum(p.stat().st_size for p in (root / lightning.CACHE / "days").rglob("*.npz"))
         results["lightning_pull"] = {
             k: v for k, v in m.items() if k not in ("source", "errors")
         } | {
@@ -494,6 +503,7 @@ def run_sim(
     mrms_years,
     *,
     domain="D1",
+    core="D0",
     use_myrorss=True,
     use_weights=True,
     u_fixed=None,
@@ -511,9 +521,164 @@ def run_sim(
     )
     t0 = time.time()
     sim = events.simulate(
-        lib, targets, grid, years=years, seed=seed, conv=conv, u_fixed=u_fixed, sigmas=sigmas
+        lib,
+        targets,
+        grid,
+        years=years,
+        seed=seed,
+        conv=conv,
+        u_fixed=u_fixed,
+        sigmas=sigmas,
+        core=core,
     )
     return lib, sim, time.time() - t0
+
+
+#: [P] band edges (longitude, west to east) for the study area: from the MRMS profile of pixels
+#: >= 29 mm per km² per year by 1 degree of longitude in 31-36.5 N (``hail_profile``, 2026-12-14):
+#: about 0.22-0.28 west of 99 W, 0.19-0.24 from 99 to 96 W, about 0.10 east of 96 W
+BAND_EDGES = (-103.1, -99.0, -96.0, -93.5)
+BAND_BUFFER_DEG = 1.0  # as D1 around the core box (R9)
+
+
+def bands() -> dict[str, tuple[float, float, float, float]]:
+    """Core box of each band (only for the study area; the pilot box is one domain)."""
+    if area.NAME == "focus":
+        return {}
+    lat0, lat1 = area.CORE[1], area.CORE[3]
+    return {
+        f"B{i + 1}": (BAND_EDGES[i], lat0, BAND_EDGES[i + 1], lat1)
+        for i in range(len(BAND_EDGES) - 1)
+    }
+
+
+def hail_profile(root: Path) -> dict[str, Any]:
+    """MRMS pixels >= 29 mm per km² per year, by 1 degree of longitude (core latitudes) and by
+    half a degree of latitude (core longitudes); the basis of the homogeneity check and the bands."""
+    files = [
+        p
+        for folder in ("data/cache/mrms-isu", "data/cache/mrms")
+        for p in analysis.day_files(root / folder)
+        if folder.endswith("isu")
+        or dt.datetime.strptime(p.stem, "%Y%m%d").date() >= dt.date(2020, 10, 14)
+    ]
+    g = analysis.grid_of(files[0])
+    count = np.zeros(g["shape"], np.int32)
+    for path in files:
+        with np.load(path) as z:
+            r, c, v = z["rows"].astype(np.int64), z["cols"].astype(np.int64), z["tenths"] / 10.0
+        k = (v >= 29) & (v <= swaths.CAP_MM)
+        count[r[k], c[k]] += 1
+    years = len(files) / 365.25
+    lat = g["lat0"] + g["dlat"] * np.arange(g["shape"][0])
+    lon = g["lon0"] + g["dlon"] * np.arange(g["shape"][1])
+    px_km2 = 110.57 * abs(g["dlat"]) * 111.32 * abs(g["dlon"]) * np.cos(np.radians(lat))
+    rate = count / years / px_km2[:, None]
+    b = area.CORE
+    in_lat = (lat >= b[1]) & (lat <= b[3])
+    in_lon = (lon >= b[0]) & (lon <= b[2])
+    by_lon = []
+    for w in np.arange(math.floor(b[0]), math.ceil(b[2]), 1.0):
+        cols = in_lon & (lon >= w) & (lon < w + 1)
+        if cols.any():
+            by_lon.append(
+                {
+                    "lon_from": float(w),
+                    "lon_to": float(w + 1),
+                    "rate": round(float(rate[np.ix_(in_lat, cols)].mean()), 4),
+                }
+            )
+    by_lat = []
+    for s in np.arange(b[1], b[3], 0.5):
+        rows = (lat >= s) & (lat < s + 0.5)
+        by_lat.append(
+            {
+                "lat_from": float(s),
+                "lat_to": float(s + 0.5),
+                "rate": round(float(rate[np.ix_(rows, in_lon)].mean()), 4),
+            }
+        )
+    return {
+        "measure": "MRMS pixels with daily MESH >= 29 mm (<= 127 mm) per km² per year, MRMS eras",
+        "years": round(years, 3),
+        "by_longitude": by_lon,
+        "by_latitude": by_lat,
+    }
+
+
+def run_bands(
+    cat, era_tab, weights, grid, conv, mrms_years, plants, impacts, years, base: pd.DataFrame
+) -> dict[str, Any]:
+    """Each plant's swaths transposed within its own band (band + ``BAND_BUFFER_DEG``)."""
+    sw = cat.swaths
+    out: dict[str, Any] = {
+        "edges_lon": list(BAND_EDGES),
+        "buffer_deg": BAND_BUFFER_DEG,
+        "basis": "[P] edges from hail_profile (MRMS pixels >= 29 mm per km² per year by 1 degree of longitude)",
+        "bands": [],
+    }
+    per_plant = []
+    for name, core in bands().items():
+        dom = area.grown(core, BAND_BUFFER_DEG)
+        swaths.DOMAINS[f"{name}_D0"] = core
+        swaths.DOMAINS[f"{name}_D1"] = dom
+        sw[f"in_{name}_D1"] = sw["lon"].between(dom[0], dom[2]) & sw["lat"].between(dom[1], dom[3])
+        last = core[2] == BAND_EDGES[-1]
+        sub = plants[
+            (plants["longitude"] >= core[0])
+            & ((plants["longitude"] <= core[2]) if last else (plants["longitude"] < core[2]))
+        ]
+        row: dict[str, Any] = {
+            "band": name,
+            "core": list(core),
+            "domain": list(dom),
+            "plants": len(sub),
+        }
+        if len(sub):
+            parts = [
+                (
+                    r.asset_id,
+                    "plant",
+                    *events.disc_pixels(r.latitude, r.longitude, r.area_km2, grid),
+                )
+                for r in sub.itertuples()
+            ]
+            tg = events.make_targets(parts)
+            t = time.time()
+            lib, sim, _ = run_sim(
+                cat, era_tab, weights, tg, grid, conv, mrms_years,
+                domain=f"{name}_D1", core=f"{name}_D0", years=years,
+            )  # fmt: skip
+            _, _, _, pp = events.loss(
+                sim, tg, sub, impacts, label=f"bands-{name}", description=f"band {name}",
+                provenance={"band": name},
+            )  # fmt: skip
+            eal = {a: pp[a]["eal_usd"] for a in sub["asset_id"]}
+            one = base.set_index("asset_id").loc[list(sub["asset_id"]), "radar_eal_usd"]
+            row |= {
+                "library_swaths": int(len(lib.anchor)),
+                "rho_per_1000km2_year": round(lib.rho * 1000, 4),
+                "value_usd": float(sub["value_usd"].sum()),
+                "radar_eal_usd": float(sum(eal.values())),
+                "one_domain_eal_usd": float(one.sum()),
+                "ratio_to_one_domain": round(float(sum(eal.values()) / one.sum()), 3)
+                if one.sum()
+                else None,
+                "seconds": round(time.time() - t, 1),
+            }
+            for a in sub["asset_id"]:
+                per_plant.append(
+                    {
+                        "asset_id": a,
+                        "band": name,
+                        "radar_eal_usd": eal[a],
+                        "radar_loss_1_in_100_usd": pp[a]["loss_1_in_100_usd"],
+                    }
+                )
+        out["bands"].append(row)
+    out["radar_eal_usd"] = float(sum(r.get("radar_eal_usd", 0.0) for r in out["bands"]))
+    out["per_plant"] = per_plant
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -527,6 +692,9 @@ def main(argv: list[str] | None = None) -> int:
     results: dict[str, Any] = {
         "built": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "focus_box": list(FOCUS),
+        "area": area.NAME,
+        "area_label": area.LABEL,
+        "domain_boxes": {k: list(v) for k, v in swaths.DOMAINS.items()},
         "crc_framework": version("crc-framework"),
         "crc_sdk": version("crc-sdk"),
     }
@@ -579,7 +747,7 @@ def main(argv: list[str] | None = None) -> int:
         "plant_pixels": int(sum(1 for k in targets.target if targets.kinds[k] == "plant")),
     }
     t = time.time()
-    description = f"Transposed radar hail swaths, focus box 32-34.5 N 96-101 W, domain D1, {a.years} synthetic years (Stage R)"
+    description = f"Transposed radar hail swaths, {area.LABEL}, domain D1, {a.years} synthetic years (Stage R)"
     ev, elt, annual, per_plant = events.loss(
         sim,
         targets,
@@ -702,12 +870,23 @@ def main(argv: list[str] | None = None) -> int:
         },
     }
 
+    if bands():
+        t = time.time()
+        results["hail_profile"] = hail_profile(root)
+        results["bands"] = run_bands(
+            cat, era_main, weights, grid, conv, mrms_years, plants, impacts, a.years, pp
+        )
+        pd.DataFrame(results["bands"]["per_plant"]).to_parquet(
+            root / OUT / "plant_loss_bands.parquet", index=False
+        )
+        timings["bands"] = time.time() - t
+
     # sensitivity
     if not a.quick:
         sens = []
         cases = [
-            ("D0 (focus box only)", {"domain": "D0"}),
-            ("D2 (focus box + 2 degrees)", {"domain": "D2"}),
+            ("D0 (core box only)", {"domain": "D0"}),
+            ("D2 (core box + 2 degrees)", {"domain": "D2"}),
             ("MRMS swaths only (no MYRORSS)", {"use_myrorss": False}),
             ("No environmental weight", {"use_weights": False}),
             ("Conversion at the median (u = 0.5)", {"u_fixed": 0.5}),

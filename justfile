@@ -157,6 +157,15 @@ radar-r:
     uv run python -m crc_lab.radar.stage_r
     uv run python -m crc_lab.radar.report7
 
+# Stage R in the northern-Texas study area (after radar-r-pull-texas and radar-r-lightning-north): report 8
+radar-r-north:
+    CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r
+    CRC_RADAR_AREA=north uv run python -m crc_lab.radar.report8
+
+# NLDN lightning for the study area's calibration hours (its own cache, data/cache/nldn-north)
+radar-r-lightning-north:
+    CRC_RADAR_AREA=north uv run python -m crc_lab.radar.lightning --workers 8
+
 # Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar)
 impacts:
     uv run python -m crc_lab.impacts.build

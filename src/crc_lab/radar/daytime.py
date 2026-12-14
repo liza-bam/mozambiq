@@ -32,11 +32,12 @@ from pathlib import Path
 
 import numpy as np
 
-from crc_lab.radar import analysis, mrms
+from crc_lab.radar import analysis, area, mrms
 
 PRODUCT = "MESH_Max_60min_00.50"
 HOURS = (13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3)  # valid times, UTC
-FOCUS = (-101.0, 32.0, -96.0, 34.5)  # lon_min, lat_min, lon_max, lat_max (decision R-c)
+FOCUS = area.CORE  # lon_min, lat_min, lon_max, lat_max: the pilot box (decision R-c) or, with
+# CRC_RADAR_AREA=north, the northern-Texas study area (``area.py``)
 
 
 def valid_times(day: dt.date) -> list[dt.datetime]:

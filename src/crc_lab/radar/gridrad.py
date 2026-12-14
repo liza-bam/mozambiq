@@ -29,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-from crc_lab.radar import swaths
+from crc_lab.radar import area, swaths
 
 RECORD = "https://zenodo.org/api/records/13887225/files/{year}.tar/content"
 YEARS = (2010, 2011, 2020, 2021, 2022, 2023)  # overlaps with MYRORSS and with MRMS
@@ -190,7 +190,12 @@ def era_offsets(root: Path, box: tuple[float, float, float, float]) -> dict[str,
     over the common days, and their ratio. The era offset of MYRORSS against MRMS at a threshold is
     the ratio of the two ratios, GridRad being the common reference.
     """
-    gdir = root / "data/cache/gridrad-severe/days"
+    # the pilot box keeps its own pull (cut to its window); other areas read the Texas pull (mrms.BOX)
+    gdir = root / (
+        "data/cache/gridrad-severe/days"
+        if area.NAME == "focus"
+        else "data/cache/gridrad-severe-texas/days"
+    )
     gdays = {p.stem: p for p in gdir.glob("*/*.npz")}
     pairs_ = {
         "myrorss": (root / "data/cache/myrorss/days", range(2010, 2013)),

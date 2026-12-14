@@ -25,19 +25,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from crc_lab.radar import analysis, daytime
+from crc_lab.radar import analysis, area, daytime
 
 CAP_MM = 127.0
 KEEP_MM = 19.0
 MIN_PIXELS = 4  # [P] about 4 km²; isolated pixels are mostly noise and carry no shape
 FOCUS = daytime.FOCUS
+#: domains: the core box and it grown by 1 and 2 degrees, clipped to the radar caches' box
+#: (``area.clip``; for the pilot box the clip changes nothing)
 DOMAINS = {
     "D0": FOCUS,
-    "D1": (FOCUS[0] - 1, FOCUS[1] - 1, FOCUS[2] + 1, FOCUS[3] + 1),
-    "D2": (FOCUS[0] - 2, FOCUS[1] - 2, FOCUS[2] + 2, FOCUS[3] + 2),
+    "D1": area.grown(FOCUS, 1.0),
+    "D2": area.grown(FOCUS, 2.0),
 }
 #: extraction window: D2 plus 1 degree, so swaths centred in D2 are rarely cut by the window edge
-WINDOW = (FOCUS[0] - 3, FOCUS[1] - 3, FOCUS[2] + 3, min(FOCUS[3] + 3, 37.0))
+WINDOW = area.grown(FOCUS, 3.0)
 ERAS = {
     "myrorss": "data/cache/myrorss",
     "mrms_isu": "data/cache/mrms-isu",
