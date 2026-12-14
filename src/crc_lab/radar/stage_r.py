@@ -79,23 +79,43 @@ def units_for(cache: Path, res: int, min_area: float) -> np.ndarray:
     return cells[inside], doc
 
 
+#: pair tables of the comparison variants (lightning source), for the sensitivity runs
+COMPARE_PAIRS: dict[str, pd.DataFrame] = {}
+
+
 def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
+    """Calibration pairs. Main: NLDN lightning (R3). Comparisons: no lightning rule and, when its
+    cache exists, GOES GLM as the lightning source (``glm.py``)."""
+    from crc_lab.radar import glm
+
     cache = root / "data/cache"
     events_path = root / "data/storm-events/events.parquet"
     out = {}
     main = None
     nldn = root / lightning.CACHE
+    glm_cache = root / glm.CACHE
     use_lightning = (nldn / "days").exists()
-    variants = [(6, popmask.MIN_AREA_KM2, True), (6, 50.0, True), (7, popmask.MIN_AREA_KM2, True)]
+    variants = [
+        (6, popmask.MIN_AREA_KM2, "nldn"),
+        (6, 50.0, "nldn"),
+        (7, popmask.MIN_AREA_KM2, "nldn"),
+    ]
     if use_lightning:
-        variants.append((6, popmask.MIN_AREA_KM2, False))
-    for res, min_area, with_l in variants:
+        variants.append((6, popmask.MIN_AREA_KM2, None))
+    if (glm_cache / "days").exists():
+        variants.append((6, popmask.MIN_AREA_KM2, "glm"))
+    for res, min_area, source in variants:
         units, doc = units_for(cache, res, min_area)
-        reader = lightning.Lightning(nldn) if (use_lightning and with_l) else None
+        reader = None
+        if source == "nldn" and use_lightning:
+            reader = lightning.Lightning(nldn)
+        elif source == "glm":
+            reader = lightning.Lightning(glm_cache)
         p, info = pairs.build(
             root / "data/cache/mrms-daytime", events_path, units, FOCUS, res, lightning=reader
         )
-        key = f"r{res}_min{int(min_area)}" + ("" if with_l else "_no_lightning")
+        suffix = {"nldn": "", None: "_no_lightning", "glm": "_glm"}[source]
+        key = f"r{res}_min{int(min_area)}" + suffix
         out[key] = {
             "info": info,
             "mask_area_km2": doc["area_mask_km2"],
@@ -104,9 +124,10 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
             ),
             "counts": pairs.counts_by_class(p),
         }
-        if not with_l:
+        if source != "nldn":
             out[key]["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
             out[key]["conversion"] = conversion_summary(p)
+            COMPARE_PAIRS[source or "none"] = p
         elif res == 6 and min_area == popmask.MIN_AREA_KM2:
             main = p
             results["mask"] = {
@@ -116,9 +137,60 @@ def step_pairs(root: Path, results: dict[str, Any]) -> pd.DataFrame:
         else:
             out[key]["skill"] = convert.skill(p, pairs.SIZE_CLASSES_MM)
     results["pairs"] = out
+    if (glm_cache / "days").exists() and use_lightning:
+        units, _ = units_for(cache, 6, popmask.MIN_AREA_KM2)
+        results["lightning_agreement"] = lightning_agreement(root, units, nldn, glm_cache)
+        man = glm_cache / "manifest.json"
+        if man.exists():
+            m = json.loads(man.read_text())
+            results["glm_pull"] = {k: v for k, v in m.items() if k not in ("source", "errors")} | {
+                "errors": len(m.get("errors", []))
+            }
     main.to_parquet(OUT / "pairs.parquet", index=False)
     write_json_atomic(OUT / "popmask.json", mask_doc)
     return main
+
+
+def lightning_agreement(root: Path, units: np.ndarray, nldn: Path, glm_cache: Path) -> dict:
+    """Masked daytime MESH pixels >= 19 mm: confirmed by NLDN, by GLM, by both, by neither."""
+    a, b = lightning.Lightning(nldn), lightning.Lightning(glm_cache)
+    files = analysis.day_files(root / "data/cache/mrms-daytime")
+    grid = analysis.grid_of(files[0])
+    rows, cols, cells = pairs.pixel_units(grid, FOCUS, popmask.RES_UNIT)
+    unit_set = {int(u) for u in units}
+    masked = np.zeros(grid["shape"], bool)
+    masked[rows, cols] = [int(c) in unit_set for c in cells]
+    n = {"both": 0, "nldn_only": 0, "glm_only": 0, "neither": 0}
+    by_year: dict[int, dict[str, int]] = {}
+    for path in files:
+        day = dt.datetime.strptime(path.stem, "%Y%m%d").date()
+        if not (pairs.FIRST_DAY <= day <= pairs.LAST_DAY):
+            continue
+        with np.load(path) as z:
+            r, c, v = z["rows"].astype(np.int64), z["cols"].astype(np.int64), z["tenths"] / 10.0
+            h = z["hour_index"]
+        k = masked[r, c] & (v <= swaths.CAP_MM)
+        if not k.any():
+            continue
+        x = a.confirmed(day, grid, r[k], c[k], h[k])
+        y = b.confirmed(day, grid, r[k], c[k], h[k])
+        y_counts = by_year.setdefault(day.year, {"pixels": 0, "nldn": 0, "glm": 0})
+        y_counts["pixels"] += int(k.sum())
+        y_counts["nldn"] += int(x.sum())
+        y_counts["glm"] += int(y.sum())
+        n["both"] += int((x & y).sum())
+        n["nldn_only"] += int((x & ~y).sum())
+        n["glm_only"] += int((~x & y).sum())
+        n["neither"] += int((~x & ~y).sum())
+    total = sum(n.values())
+    return n | {
+        "pixels": total,
+        "agreement": round((n["both"] + n["neither"]) / total, 4) if total else None,
+        "by_year": by_year,
+        "nldn_days_missing": len(set(a.missing_days)),
+        "glm_days_missing": len(set(b.missing_days)),
+        "radius_km": lightning.RADIUS_KM,
+    }
 
 
 def conversion_summary(p: pd.DataFrame) -> dict[str, Any]:
@@ -894,6 +966,23 @@ def main(argv: list[str] | None = None) -> int:
             ("Another seed", {"seed": SEED + 1}),
             ("No within-swath perturbation", {"sigmas": (0.0, 0.0)}),
         ]
+        for name_, key_ in (
+            ("none", "Conversion without the lightning rule"),
+            ("glm", "Conversion with GOES GLM lightning"),
+        ):
+            q = COMPARE_PAIRS.get(name_)
+            if q is not None:
+                hits = q[(q["mesh_mm"] >= 19) & (q["report_mm"] > 0)]
+                cases.append(
+                    (
+                        key_,
+                        {
+                            "conv": convert.Conversion.fit(
+                                hits["mesh_mm"].to_numpy(), hits["report_mm"].to_numpy()
+                            )
+                        },
+                    )
+                )
         if bridged:
             cases.append(
                 (
@@ -910,7 +999,7 @@ def main(argv: list[str] | None = None) -> int:
                 weights,
                 targets,
                 grid,
-                conv,
+                kw.pop("conv", conv),
                 mrms_years,
                 years=a.years,
                 **kw,

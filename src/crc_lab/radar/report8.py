@@ -90,6 +90,18 @@ def main(root: Path = Path(".")) -> Path:
             f"{bands['radar_eal_usd'] / loss['radar_eal_usd']:.2f}× the one-domain loss; by band {parts} (§5). "
             "Which to use is Yuri's decision (§9)."
         )
+    ag = d.get("lightning_agreement")
+    if ag:
+        g = sens.get("Conversion with GOES GLM lightning")
+        w(
+            f"- **Lightning, two sources.** NLDN and GOES GLM agree on {ag['agreement']:.1%} of the {ag['pixels']:,} masked MESH "
+            "pixels (§2b)"
+            + (
+                f"; fitting the conversion with GLM instead of NLDN gives {g['ratio_to_main']:.3f}× the main loss."
+                if g
+                else "."
+            )
+        )
     if pilot:
         pl = pd.DataFrame(pilot["loss"]["per_plant"])[["asset_id", "radar_eal_usd"]]
         both = pl.merge(
@@ -165,6 +177,75 @@ def main(root: Path = Path(".")) -> Path:
             f"Skill for 1-inch hail at the best threshold (held-out years): CSI {r['CSI']:.2f}, HSS {r['HSS']:.2f}, FAR {r['FAR']:.2f}."
         )
         w("")
+
+    # 2b. Lightning sources
+    ag = d.get("lightning_agreement")
+    if ag:
+        w("### 2b. Lightning: NLDN (MRMS) against GOES GLM")
+        w("")
+        w(
+            "Why a second source: the NLDN density comes from Vaisala's network, whose raw data are restricted to NOAA; "
+            "GLM is a NOAA instrument under the open NODD terms (`docs/data-sources-licences.md`). Same rule for both: a "
+            f"flash within {ag['radius_km']:g} km in the hour of the pixel's daytime maximum. GLM sees total lightning from "
+            "orbit; NLDN sees cloud-to-ground strokes from the ground."
+        )
+        w("")
+        gp = d.get("glm_pull")
+        if gp:
+            w(
+                f"GLM pull: {gp['days']} days, {gp['hours']} hours (only the hours of masked pairing units), {gp['files']:,} files, "
+                f"{gp['bytes'] / 1e9:.1f} GB streamed, satellites {', '.join(gp['satellites'])}, {gp['hours_without_files']} hours without "
+                f"files, {gp['errors']} days with errors, {gp['seconds'] / 60:.0f} min."
+            )
+            w("")
+        t = ag["pixels"]
+        w("| Masked MESH pixels ≥ 19 mm | Pixels | Share |")
+        w("| --- | --- | --- |")
+        for k, label in (
+            ("both", "confirmed by both"),
+            ("nldn_only", "by NLDN only"),
+            ("glm_only", "by GLM only"),
+            ("neither", "by neither"),
+        ):
+            w(f"| {label} | {ag[k]:,} | {ag[k] / t:.1%} |")
+        w(f"| all | {t:,} | agreement {ag['agreement']:.1%} |")
+        w("")
+        w("By year (pixels kept by each rule):")
+        w("")
+        w("| Year | Pixels | NLDN | GLM |")
+        w("| --- | --- | --- | --- |")
+        for y, r in sorted(ag["by_year"].items()):
+            w(f"| {y} | {r['pixels']:,} | {r['nldn']:,} | {r['glm']:,} |")
+        w("")
+        w("Conversion (hail size at MESH, quantiles 10, 25, 50, 75, 90%) by lightning rule:")
+        w("")
+        w("| MESH (mm) | NLDN (main) | GLM | No rule |")
+        w("| --- | --- | --- | --- |")
+        cg = d["pairs"].get("r6_min200_glm", {}).get("conversion", {}).get("size_at_mesh", {})
+        cn = (
+            d["pairs"]
+            .get("r6_min200_no_lightning", {})
+            .get("conversion", {})
+            .get("size_at_mesh", {})
+        )
+
+        def j(x):
+            return ", ".join(f"{y:g}" for y in x) if x else "—"
+
+        for k, v in d["conversion"]["size_at_mesh"].items():
+            w(f"| {k} | {j(v)} | {j(cg.get(k))} | {j(cn.get(k))} |")
+        w("")
+        sens_l = [s for s in d.get("sensitivity", []) if "lightning" in s["case"]]
+        if sens_l:
+            w(
+                "Loss: "
+                + "; ".join(
+                    f"{s['case'].lower()} {m(s['radar_eal_usd'])} ({s['ratio_to_main']:.3f}× the main)"
+                    for s in sens_l
+                )
+                + "."
+            )
+            w("")
 
     # 3. Homogeneity
     w("## 3. Is one domain homogeneous? (R9)")
