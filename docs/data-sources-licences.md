@@ -21,7 +21,9 @@ enter the hazard, the event set or the loss directly.
 
 **How much it matters (pilot box, report 7 §13).** The rule removed 450 of 30,444 masked MESH pixels ≥ 19 mm
 (1.5%), none in a unit-day with a report; the conversion from MESH to hail size is the same with and without it
-(438 pairs either way). The study-area figure will be in report 8 §2 after the run of 2026-12-14.
+(438 pairs either way). In the study area (report 8 §2b) it removes 714 of 48,085 pixels (1.5%) and moves the radar loss by 0.1%.
+
+**Second source built and compared (2026-12-14).** GOES-16/19 GLM flashes for the 778 hours the study-area pairs test (`src/crc_lab/radar/glm.py`; 139,772 files, 74 GB streamed, 51 min, nothing kept but the flashed cells). With the same rule, GLM and NLDN agree on 99.96% of the 48,085 pixels (21 pixels confirmed by GLM only, none by NLDN only); the conversion is the same to 0.1 mm and the loss differs by 0.1% (report 8 §2b, §8). GLM can replace NLDN for R3 without changing the results.
 
 **What the terms say.**
 
@@ -47,16 +49,15 @@ Vaisala confirms**. Three places could settle it:
 | Option | Licence | Fit for R3 | Cost to adopt |
 | --- | --- | --- | --- |
 | Drop the rule | none needed | In the pilot it changed nothing measurable (above) | none; a flag in `stage_r` |
-| GOES-16 GLM L2 flashes (`noaa-goes16`, NODD) | NODD open terms (same text as MRMS); data.gov lists CC0 | Total lightning (in-cloud plus ground), not cloud-to-ground only. Detection efficiency in West Texas storms is reported as low, under 20% for small, dim flashes (GOES-R GLM science meeting, Clayton 2020; not read here). Adequate as an "any lightning within 40 km in the hour" test, less so as a flash count | many small files (20-s granules, full disk); gridding to 0.01°, hours of pull for the pair hours only |
+| GOES-16/19 GLM L2 flashes (`noaa-goes16`, `noaa-goes19`, NODD); **built, see above** | NODD open terms (same text as MRMS); data.gov lists CC0 | Total lightning (in-cloud plus ground), not cloud-to-ground only. Detection efficiency in West Texas storms is reported as low, under 20% for small, dim flashes (GOES-R GLM science meeting, Clayton 2020; not read here). Adequate as an "any lightning within 40 km in the hour" test, less so as a flash count | many small files (20-s granules, full disk); gridding to 0.01°, hours of pull for the pair hours only |
 | NASA GHRC gridded GLM (DOI 10.5067/GLM/GRID/DATA101) | licence not stated on the record; NASA data are normally open; ask `support-ghrc@earthdata.nasa.gov` | as GLM | smaller than gridding L2 ourselves |
 | Vaisala NLDN or GLD360 archive, commercial | contract; terms not public | the best match (it is the same network) | price on request |
 | Earth Networks ENTLN | commercial; terms not found | total lightning | price on request; API history said to be 24 months |
 | WWLLN | University of Washington copyright, "available at nominal cost", research cadence | lower detection efficiency over the U.S. | licence needed for commercial use |
 | Blitzortung | CC BY-SA 4.0 but "may not represent commercial interests"; use for "risk analysis" not allowed | — | not usable |
 
-**Proposal.** Keep NLDN in the research build, and add a switch that runs R3 on GOES GLM, or turns the rule off,
-so the effect can be shown side by side. If the study-area run also shows a negligible effect, drop the rule
-from a commercial build and keep GLM as the check.
+**Proposal.** Make GLM the main lightning source for anything that may become commercial (open NODD terms,
+same results), and keep NLDN as the check while its status is unclear. Yuri's decision (report 8 §9, question 4).
 
 ## Other sources the pipelines use
 

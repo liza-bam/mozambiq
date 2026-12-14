@@ -94,7 +94,7 @@ def main(root: Path = Path(".")) -> Path:
     if ag:
         g = sens.get("Conversion with GOES GLM lightning")
         w(
-            f"- **Lightning, two sources.** NLDN and GOES GLM agree on {ag['agreement']:.1%} of the {ag['pixels']:,} masked MESH "
+            f"- **Lightning, two sources.** NLDN and GOES GLM agree on {ag['agreement']:.2%} of the {ag['pixels']:,} masked MESH "
             "pixels (§2b)"
             + (
                 f"; fitting the conversion with GLM instead of NLDN gives {g['ratio_to_main']:.3f}× the main loss."
@@ -208,7 +208,7 @@ def main(root: Path = Path(".")) -> Path:
             ("neither", "by neither"),
         ):
             w(f"| {label} | {ag[k]:,} | {ag[k] / t:.1%} |")
-        w(f"| all | {t:,} | agreement {ag['agreement']:.1%} |")
+        w(f"| all | {t:,} | agreement {ag['agreement']:.2%} |")
         w("")
         w("By year (pixels kept by each rule):")
         w("")
@@ -447,6 +447,21 @@ def main(root: Path = Path(".")) -> Path:
         "3. **Site.** Radar results are not on the site (report 7 is not either). A per-plant radar EAL layer would follow the "
         "choice in question 1."
     )
+    w("")
+    if ag:
+        sl = {x["case"]: x for x in d.get("sensitivity", [])}
+        g, none = (
+            sl.get("Conversion with GOES GLM lightning"),
+            sl.get("Conversion without the lightning rule"),
+        )
+        w(
+            f"4. **Lightning source.** NLDN and GLM disagree on {ag['nldn_only'] + ag['glm_only']:,} of {ag['pixels']:,} pixels; "
+            f"the rule itself removes {ag['neither'] + ag['glm_only']:,} ({(ag['neither'] + ag['glm_only']) / ag['pixels']:.1%}) and "
+            + (f"moves the loss by {abs(none['ratio_to_main'] - 1):.1%}. " if none else "")
+            + "Options: keep NLDN as main (as built); make GLM main (open NODD terms, `docs/data-sources-licences.md`); or drop "
+            "the rule. My proposal: GLM as main for anything that may become commercial, NLDN kept as the check while it is "
+            "available."
+        )
     w("")
     w("## 10. Rebuild")
     w("")
