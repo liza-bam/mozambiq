@@ -850,7 +850,8 @@ marks.
     3-s gust      = 5-s peak x 1.03 (Durst, open terrain) before the sonic switch, x 1.0 after,
                     x (10/h)^(1/9.5) for an anemometer at height h (NIST eq. 1), where a NIST file gives
                     the dates and heights; elsewhere x 1.03 every year and 10 m assumed [P]
-    annual maximum per class; a complete year without a peak is entered at the 25-kt floor and flagged
+    annual maximum per class; a complete year without a peak is entered at the 25-kt floor and flagged;
+                    since 2026-12-14 a flagged thunderstorm year is left out of the fits and pools
 
 **Weakness.** A point record misses downbursts a few km away; automated lightning detection changed how
 often TS is reported; the corroboration rule is ours, standing in for NIST's manual check.
@@ -928,6 +929,13 @@ peak wind, so the floor would stand in for unmeasured gusts and pull the region'
 crc-framework's GEV fit of one station fails (statewide 6 stations), the map draws its Gumbel. The
 kappa fit inside H1 treats shapes with no spread on its quadrature grid as a miss and tries the next
 start.
+
+Censored years (decision of 2026-12-14, `docs/reports/7w-censored-years.md`): a thunderstorm annual maximum
+at the 25-kt floor is a year without peak-wind remarks, not a calm year (in such years the nearest station's
+median maximum is at least 24 m/s). It is left out of the station's sample, the regions' samples and the pool;
+a station needs 15 years with a measured peak, and the half-censored station rule above applies only with
+`--censored-at-floor`. Statewide this removed the heterogeneity of Edwards Plateau (H1 10.8) and of the New
+Mexico regions.
 
 **Code:** `src/crc_lab/wind/fit.py`, `build.py`, `regions.py`, `lmoments.py`.
 
@@ -1134,6 +1142,11 @@ are at least 30 [P].
 
 **Weakness.** Real-time NLDN ingest, not Vaisala's QC archive; CG only; flat-grid distance; no lightning for
 MYRORSS or the Iowa State year (they are not in the pairs).
+
+**Second source, main in the study area (decision of 2026-12-14).** GOES-16/19 GLM flashes (quality flag 0) for the
+hours the pairs test, on the same crop grid (`glm.py`); same rule. NLDN's raw data are restricted to NOAA
+(`docs/data-sources-licences.md`), GLM's are open. In the study area the two agree on 99.96% of the masked pixels
+and the loss differs by 0.1% (report 8 §2b); NLDN is kept as the comparison. The pilot box (report 7) uses NLDN.
 
 **Code:** `src/crc_lab/radar/lightning.py`, `pairs.py` (`lightning_ok`, `night_pairs`).
 

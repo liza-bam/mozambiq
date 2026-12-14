@@ -112,6 +112,7 @@ measure. Estimate: 4–6 hours of agent time.
 | W-b | Gust regions: the index flood (Hosking-Wallis) is the main pooling within a region, raw pooling the sensitivity; a plant takes its region's index (record-length-weighted mean of the station means). `docs/algorithms.md` §38, report 7w §15 |
 | W-c | Altus AFB USW00013902 left out of the gust fits and pools by default (step in 2007, report 7w §14); `--exclude` adds, `--no-default-exclude` overrides. Report 7w §15 |
 | W-d (2026-12-13, Yuri) | A station whose thunderstorm annual maxima sit at the 25-kt reporting floor in more than half its complete years is left out of the fits and pools by default (statewide: 4 of 117; none in the pilot box, largest share 0.04); `--keep-censored` overrides |
+| W-e (2026-12-14, Yuri) | Thunderstorm annual maxima censored at the 25-kt floor are left out of samples and pools (years without peak-wind remarks; `docs/reports/7w-censored-years.md`); W-d applies only with `--censored-at-floor` |
 
 After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
 
@@ -122,6 +123,7 @@ After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
 | R2-era | The GridRad-Severe-bridged quantile map is the main MYRORSS→MRMS era map; the climatological quantile map becomes the sensitivity |
 | R2-pulls | Statewide re-pulls run at night, not during the day: `just radar-r-pull-texas` (daytime MRMS on days with MESH ≥ 19 mm anywhere in Texas; GridRad-Severe cut to Texas). Commands, size and time in report 7 §13 |
 | R-d (revised) | Lightning built: MRMS NLDN CG density (`noaa-mrms-pds`, 5-min product, from 2020-10-14), Wendt & Jirak's rule (CG flash within 40 km in the same hour) on the calibration pairs; real-time NLDN ingest, not Vaisala's QC archive |
+| R-h (2026-12-14, Yuri) | Study area: bands of longitude are the main radar loss (edges 99°W and 96°W [P], 1° buffer; report 8 §5), one domain D1 the comparison; GOES GLM is the main lightning source for R3, NLDN the comparison (report 8 §2b; licences in `docs/data-sources-licences.md`) |
 | R2-ok | Accepted as they are: Oklahoma-strip reports stay out (no times outside Texas); the eight undecodable MYRORSS days stay gaps (listed in the card) |
 | R13 (new, proposed by the run 3 check) | Night check: about 40% of significant MESH falls at night against 30% of reports, and the Fort Bend hail fell at 07:30–08:30 UTC; the conversion is fitted on night pairs as a sensitivity (report 7 §13) |
 | R6 (open) | MYRORSS MESH = Witt formula is an assumption without a source (run 3 #55); test proposed in report 7 §11 |
