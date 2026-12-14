@@ -253,6 +253,23 @@
       "origin": "crc-lab"
     },
     {
+      "id": "tornado",
+      "title": "Tornado crossing per plant",
+      "provider": "NOAA/NWS Storm Prediction Center tornado tracks (1950-2025 actual tornadoes), crossing probability per plant by crc-lab (Stage T.1), Weibull widths and lengths with crc-framework",
+      "short": "The yearly chance that a tornado path crosses each of the 250 solar plants, by rating EF0 to EF4.",
+      "returns": "Per plant, the yearly probability that a tornado path rated EF0 or more ... EF4 or more crosses its footprint, also as 1 in N years, with the empirical value (mean over the tracks) beside it. Data card: data/tornado/card.json.",
+      "coverage": "250 plants in Texas (statewide run, a box centred on each plant), EF-era tracks 2007\u20132025; SPC file fetched 2026-12-13",
+      "licence": "U.S. government work; NOAA asks for attribution",
+      "status": "prototype",
+      "caveats": [
+        "Regional screening: the rate is uniform over a pilot-box-sized box centred on each plant, not a value for the plant's own ground.",
+        "Ratings come from damage: a tornado over open land is rated low or EFU (counted as EF0 [P]).",
+        "How much of a path is at each rating follows NIST TN 2242 means [S], applied unchanged to Texas; the parts at EF k or more are treated as one band [P].",
+        "The footprint is a disc of the plant's area [P]."
+      ],
+      "origin": "crc-lab"
+    },
+    {
       "id": "study_area",
       "title": "Study area",
       "provider": "crc-lab, from the v2 plan's decisions (study area R-c, revised 2026-12-13 to northern Texas; domain D1 for requirement R9)",
@@ -3736,6 +3753,118 @@
             [
               "idw_gumbel_rp50",
               "3 nearest stations, Gumbel 1 in 50 years (comparison)"
+            ],
+            [
+              "asset_id",
+              "Asset id"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tornado_plants",
+      "source_id": "tornado",
+      "kind": "points",
+      "title": "Tornado crossing, EF2 or stronger (regional screening)",
+      "file": "data/tornado/plants.geojson",
+      "source": "NOAA/NWS SPC tornado tracks 2007\u20132025, crossing probability by crc-lab",
+      "licence": "U.S. government work; attribution requested",
+      "caveat": "Regional screening: rate and track sizes from a box centred on the plant, SPC tracks 2007\u20132025. Placeholders [P]: EFU as EF0, the parts at EF k or more as one band, footprint a disc. The empirical value (mean over the tracks) is the sensitivity beside the Weibull value.",
+      "style": {
+        "line": [
+          20,
+          20,
+          20,
+          200
+        ],
+        "radius": 5,
+        "width": 1,
+        "hue": 250,
+        "chroma": 0.14,
+        "noun": "plants",
+        "legend": "classes",
+        "pick": "The number is EF2 or stronger, 1 in N years. Pick a plant for EF0 to EF4."
+      },
+      "empty": "Click a plant for the yearly chance that a tornado path crosses it, EF0 to EF4, with the empirical value beside it. The plant is ringed on the map.",
+      "panel_groups": [
+        {
+          "title": "Chance a year that a path crosses the plant (Weibull widths and lengths)",
+          "fields": [
+            [
+              "ef0",
+              "EF0 or stronger"
+            ],
+            [
+              "ef1",
+              "EF1 or stronger"
+            ],
+            [
+              "ef2",
+              "EF2 or stronger"
+            ],
+            [
+              "ef3",
+              "EF3 or stronger"
+            ],
+            [
+              "ef4",
+              "EF4 or stronger"
+            ]
+          ]
+        },
+        {
+          "title": "Beside it: empirical (mean over the tracks themselves)",
+          "fields": [
+            [
+              "empirical_ef0",
+              "EF0 or stronger"
+            ],
+            [
+              "empirical_ef1",
+              "EF1 or stronger"
+            ],
+            [
+              "empirical_ef2",
+              "EF2 or stronger"
+            ],
+            [
+              "empirical_ef3",
+              "EF3 or stronger"
+            ],
+            [
+              "empirical_ef4",
+              "EF4 or stronger"
+            ]
+          ]
+        },
+        {
+          "title": "Other sensitivities, EF2 or stronger",
+          "fields": [
+            [
+              "f_era_ef2",
+              "F-era tracks, 1995\u20132006"
+            ],
+            [
+              "full_width_ef2",
+              "Full width at the maximum rating (upper bound)"
+            ]
+          ]
+        },
+        {
+          "title": "Plant",
+          "fields": [
+            [
+              "radius_km",
+              "Footprint radius, km (disc of the plant's area)"
+            ],
+            [
+              "area_source",
+              "Area from"
+            ],
+            [
+              "box_centre",
+              "Centre of its box, \u00b0 N, \u00b0 E"
             ],
             [
               "asset_id",

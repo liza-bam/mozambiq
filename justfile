@@ -178,6 +178,10 @@ wind-indicative:
 wind-site:
     uv run python -m crc_lab.wind.site_layer
 
+# Tornado crossing per plant on the hail page (site/data/tornado/ and its registry entries; after `just tornado --extent texas --centred`)
+tornado-site:
+    uv run python -m crc_lab.tornado.site_layer
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area

@@ -76,6 +76,7 @@ download that does not fit.
 | W.2 | GEV and Gumbel fits through crc-framework; NIST check, Simiu et al. 2003 as a first rough check; Cook's neighbour floor as a sensitivity | curves with both families; check table |
 | W.3 | Storm Events gusts: MG for the spatial pattern; EG for occurrence, ×1/1.25 where a magnitude is used; 73 mph cut as a sensitivity; Texas EG/MG ratio from our own data | a map layer and a comparison |
 | T.1 | EF-era tracks onto H3; rating-conditional Weibull widths and lengths; EF sub-swaths [P]; Wurman radar diameters as an upper-bound sensitivity | per-plant crossing probability by EF |
+| T.1b | Statewide tornado layer on the hail page (Hail evidence): per plant P(≥EF0)…P(≥EF4) with the empirical value beside it, data card, registry entries generated (`just tornado-site`, branch `hail/tornado-layer`, 2026-12-14) | layer, card and smoke check |
 | W.4 | Wind damage spec `docs/requirements-wind-impact-v0.md`: tracker by stow state (critical speed [P] with a range, by type), fixed racking, modules; tornado by EF [P] | spec with tags and test vectors |
 
 Code: `src/crc_lab/wind/` (new), `src/crc_lab/tornado/` (new), `impacts/wind_curves.py`, `wind_v0.json`.

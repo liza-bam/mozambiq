@@ -49,7 +49,7 @@ function headline(feature) {
 }
 export function geoHover(l, feature) {
   const p = feature.properties || {}; const h = headline(feature);
-  return `<b>${esc(p.label || l.title)}</b>${h ? `<br>${fmt(h.value)} ${esc(h.unit)} <span>· 1 in ${h.rp} years</span>` : ""}<br><span>${esc(l.title)}</span>`;
+  return `<b>${esc(p.label || l.title)}</b>${h ? `<br>${fmt(h.value)} ${esc(h.unit)} <span>· 1 in ${h.rp} years</span>` : p.hover ? `<br>${esc(p.hover)}` : ""}<br><span>${esc(l.title)}</span>`;
 }
 export function geoLegend(l, data) {
   const s = l.style || {};
@@ -59,15 +59,20 @@ export function geoLegend(l, data) {
     rows: data.features.map((f) => ({ swatches: [{ color: rgbCss(f.properties.color), shape: "box" }], label: f.properties.label, n: f.properties.plants_inside })),
     foot: `Number: solar plants inside. ${data.features.map((f) => `${f.properties.label}: ${f.properties.extent}, ${f.properties.area_km2} km²`).join("; ")}. Click an outline for what it is used for. ${l.source}.`,
   };
-  if (s.legend === "regions") { // one compact block: per region its outline, station and plant colours
+  if (s.legend === "regions") { // one compact block: a key row for the three markers, then the regions in two columns, one swatch each
     const vals = data.features.map(headline).filter(Boolean).map((h) => h.value);
     return {
-      title: l.title, unit: `m/s${s.records ? ` · station records ${s.records}` : ""}`,
-      rows: [{ swatches: [{ color: "#bbb", shape: "box" }], label: "region outline" }, { swatches: [{ color: "#888", shape: "dot" }], label: "station (circle, white ring)" }, { swatches: [{ color: "#888", shape: "diamond" }], label: "plant (diamond)" }]
-        .concat(data.features.map((f) => { const c = rgbCss(f.properties.color); const h = headline(f); return { swatches: [{ color: c, shape: "box" }, { color: c, shape: "dot" }, { color: c, shape: "diamond" }], label: (() => { const d = String(f.properties.divisions || "").split(", "); return `${f.properties.region} ${d[0]}${d.length > 1 ? ` + ${d.length - 1} more` : ""}`; })(), n: h ? fmt(h.value) : null }; })),
-      foot: `Number: the region's pooled 1-in-${headline(data.features[0]) ? headline(data.features[0]).rp : 50}-year gust (GEV), ${vals.length ? `${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))} m/s` : ""}. Click a region, station or plant for its panel.`,
+      title: l.title, unit: `m/s${s.records ? ` · station records ${s.records}` : ""}`, wide: true,
+      keys: [{ swatches: [{ color: "#bbb", shape: "box" }], label: "region outline" }, { swatches: [{ color: "#888", shape: "dot" }], label: "station (circle)" }, { swatches: [{ color: "#888", shape: "diamond" }], label: "plant (diamond)" }],
+      grid: data.features.map((f) => { const h = headline(f); const d = String(f.properties.divisions || "").split(", "); return { swatches: [{ color: rgbCss(f.properties.color), shape: "box" }], label: `${f.properties.region} ${d[0].replace(/^([A-Z]{2})-\d+ /, "$1 ")}${d.length > 1 ? `\u00a0+${d.length - 1}` : ""}`, n: h ? fmt(h.value) : null }; }),
+      foot: `Number: the region's pooled 1-in-${headline(data.features[0]) ? headline(data.features[0]).rp : 50}-year gust (GEV), ${vals.length ? `${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))} m/s` : ""}. Label: the region's first climate division, +n more. Click for the panel.`,
     };
   }
+  if (s.legend === "classes") return { // colour classes written by the generator into the file's legend member (Tornado crossing)
+    title: l.title, unit: data.legend.unit,
+    rows: data.legend.classes.map((c) => ({ color: rgbCss(c.color), label: c.label, n: c.n })),
+    foot: data.legend.foot,
+  };
   const hs = data.features.map(headline).filter(Boolean); const section = { title: l.title, unit: `${data.features.length} ${s.noun || "stations"}`, rows: [{ color: rgbCss(s.fill || [42, 120, 214]), label: "station; click for its levels", n: data.features.length }] };
   if (hs.length) {
     const vals = hs.map((h) => h.value); const rps = [...new Set(hs.map((h) => h.rp))];
@@ -88,7 +93,7 @@ export function buildStationsList() {
       count++;
       const li = document.createElement("li"); const p = f.properties || {}; const h = headline(f);
       li.className = state.pick && state.pick.key === keyOf(l, f) ? "sel" : "";
-      li.innerHTML = `<span>${esc(p.label || l.title)}</span><span class="mute num">${h ? `${fmt(h.value)}` : ""}</span>`;
+      li.innerHTML = `<span>${esc(p.label || l.title)}</span><span class="mute num">${h ? `${fmt(h.value)}` : esc(p.short || "")}</span>`;
       li.onclick = () => { fitTo(f, false); showFeature(l, f); };
       list.append(li);
     }
@@ -96,7 +101,8 @@ export function buildStationsList() {
   list.scrollTop = top;
   const any = own.map((l) => state.files.get(`geo:${l.id}`)).filter(Boolean).flatMap((d) => d.features).map(headline).find(Boolean);
   const counts = own.map((l) => [l, state.files.get(`geo:${l.id}`)]).filter(([, d]) => d).map(([l, d]) => `${d.features.length} ${(l.style || {}).noun || "stations"}`).join(" · ");
-  $("stations-status").textContent = `${counts || `${count} stations`}${any ? `; the number is the 1-in-${any.rp}-year level, ${any.unit}` : ""}. Pick one for its levels or curve.`;
+  const pick = own.map((l) => (l.style || {}).pick).find(Boolean);
+  $("stations-status").textContent = `${counts || `${count} stations`}${any ? `; the number is the 1-in-${any.rp}-year level, ${any.unit}` : ""}. ${pick || "Pick one for its levels or curve."}`;
 }
 export function showFeature(l, feature) {
   const p = feature.properties || {}; state.selected = null;

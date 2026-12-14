@@ -1,0 +1,82 @@
+{
+ "name": "Tornado crossing probability per plant on the hail page (Stage T.1)",
+ "built_at": "2026-12-13T22:18:36+00:00",
+ "files": [
+  "plants.geojson"
+ ],
+ "source": {
+  "what": "Actual tornadoes 1950-2025, NOAA/NWS Storm Prediction Center Severe Weather Database",
+  "url": "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv",
+  "schema": "https://www.spc.noaa.gov/wcm/data/SPC_severe_database_description.pdf",
+  "retrieved_at": "2026-12-13T22:14:12Z",
+  "bytes": 9023445,
+  "sha256": "2b2679ead1920ab96eaa390baeb41aeeaeef49d067f613dfcc5e233403b82d76",
+  "etag": "\"89afd5-650398ac74cb8\"",
+  "last_modified": "Fri, 24 Apr 2026 19:12:11 GMT",
+  "card": "data/tornado/plant_crossing.card.json"
+ },
+ "licence": "NOAA data: public domain (U.S. Government work); NOAA asks for attribution",
+ "attribution": "NOAA/NWS Storm Prediction Center, Severe Weather Database (tornadoes)",
+ "coverage": {
+  "extent": "texas",
+  "centred": true,
+  "plants": 250,
+  "fitted_tracks": "2007\u20132025",
+  "tracks": {
+   "2007-2025": {
+    "total": 3990,
+    "by_rating": {
+     "EF0": 1905,
+     "EF1": 1233,
+     "EF2": 326,
+     "EF3": 89,
+     "EF4": 16,
+     "EF5": 2,
+     "unknown": 419
+    }
+   },
+   "1995-2006": {
+    "total": 2639,
+    "by_rating": {
+     "F0": 1844,
+     "F1": 558,
+     "F2": 171,
+     "F3": 53,
+     "F4": 9,
+     "F5": 2,
+     "unknown": 2
+    }
+   }
+  }
+ },
+ "derived": "per plant in the box (texas, centred boxes): yearly probability that a tornado path crosses the footprint at EF k or more (data/tornado/plant_crossing.parquet)",
+ "known_biases": [
+  "Regional screening: the rate is uniform over a box of the pilot box's size centred on each plant (centre rounded to 0.25 degrees; EF3+ from that box grown by 2 degrees), not a value for the plant's own ground.",
+  "Fitted to the EF-era tracks (2007\u20132025); the F-era tracks (1995-2006) are a sensitivity: F ratings and widths differ from EF ones, so the two eras are not pooled.",
+  "Ratings come from damage: a tornado over open land with no damage indicators is rated low or EFU (-9); a solar plant is itself a damage indicator.",
+  "Widths jumped 40-68% by rating at the F to EF switch (2007) and kept growing within the EF era (Edwards, Brooks & Cohn 2021): widths are not stationary.",
+  "Width is the maximum damage width along the path, not a mean.",
+  "Tracks are straight lines from start to end; curved paths are not represented.",
+  "Rating is the maximum along the path; the rating varies along and across it.",
+  "length at each local rating: NIST TN 2242 Table 3-19 means [S], applied unchanged to Texas",
+  "width at the segment's own rating: NIST TN 2242 Table 3-22 means [S]; lower zones linear in k [P]",
+  "the parts of a path at EF k or more treated as one band [P]",
+  "EF3+ pooled over the focus box grown by 2 degrees [P]",
+  "EFU counted as EF0 [P]",
+  "footprint as a disc of the plant area [P]",
+  "uniform rate density over the box [P]",
+  "length and width independent in the Weibull expectation [P]"
+ ],
+ "weibull_check": {
+  "rule": "Each width and length Weibull fitted by crc-framework is checked against scipy's maximum-likelihood fit (location 0); where scipy's log-likelihood is higher by more than 0.01, or crc-framework fails, scipy's parameters are used (docs/algorithms.md \u00a740).",
+  "box_wide_fits_by_fitter": {
+   "crc-framework": 24
+  },
+  "per_plant_boxes": "the fitter of each centred box's fits is not kept in data/tornado; docs/algorithms.md \u00a740 gives the statewide count"
+ },
+ "sensitivities_shown": "empirical (mean over the tracks themselves) for every rating; for EF2: F-era tracks and the full width at the maximum rating (an upper bound)",
+ "versions": {
+  "crc-sdk": "1.2.0",
+  "crc-framework": "1.2.0"
+ }
+}

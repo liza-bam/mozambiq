@@ -26,6 +26,8 @@ site/data/*
 !site/data/assets/
 # convective wind layers, built from data/wind by `just wind-site` (the station pulls are too heavy for CI)
 !site/data/wind/
+# tornado crossing per plant, built from data/tornado by `just tornado-site` (the SPC fit runs locally)
+!site/data/tornado/
 # frozen build made with crc-sdk 0.11.2 (see site/data/README.md); generated again once the explorer and
 # hail projects are ported to crc-sdk 1.0
 !site/data/README.md

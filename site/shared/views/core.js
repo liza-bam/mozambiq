@@ -153,15 +153,20 @@ export function highlightLayers() {
 }
 
 // ---------- legend on the map ----------
-// sections: { title, unit, ramps: [{ label, css, ticks: [text] }], rows: [{ color, shape: "dot" | "line" | "band" | "box" | "diamond", label, n, swatches: [{ color, shape }] }], foot }
+// sections: { title, unit, wide, ramps: [{ label, css, ticks: [text] }], keys: [rows], grid: [rows], rows: [{ color, shape: "dot" | "line" | "band" | "box" | "diamond", label, n, swatches: [{ color, shape }] }], foot }
+// rows: one per line; keys: rows on one wrapping line; grid: rows in two columns whose labels may wrap (many short entries, e.g. 18 gust regions); wide: a wider legend
+const row = (r) => `<div class="row">${(r.swatches || [r]).map((w) => `<span class="${w.shape || "dot"}" style="${(w.shape || "").startsWith("ring") ? "border-color" : "background"}:${w.color}"></span>`).join("")}<span class="lb">${esc(r.label)}</span>${r.n !== undefined && r.n !== null ? `<span class="n num">${esc(typeof r.n === "number" ? r.n.toLocaleString("en-US") : r.n)}</span>` : ""}</div>`;
 export function renderLegend(sections) {
+  $("src-legend").classList.toggle("wide", sections.some((s) => s && s.wide));
   const tick = (t, i, n) => `<span style="left:${((i / (n - 1)) * 100).toFixed(1)}%" class="${i === 0 ? "first" : i === n - 1 ? "last" : ""}">${esc(t)}</span>`;
   $("src-legend").innerHTML = sections.filter(Boolean).map((s) => [
     s.title ? `<h3>${esc(s.title)}</h3>` : "",
     s.tag || "",
     s.unit ? `<div class="unit">${esc(s.unit)}</div>` : "",
     ...(s.ramps || []).map((r) => `${r.label ? `<div class="ramp-label">${esc(r.label)}</div>` : ""}<div class="ramp"><div class="bar" style="background:${r.css}"></div><div class="ticks num">${r.ticks.map((t, i) => tick(t, i, r.ticks.length)).join("")}</div></div>`),
-    ...(s.rows || []).map((r) => `<div class="row">${(r.swatches || [r]).map((w) => `<span class="${w.shape || "dot"}" style="${(w.shape || "").startsWith("ring") ? "border-color" : "background"}:${w.color}"></span>`).join("")}${esc(r.label)}${r.n !== undefined && r.n !== null ? `<span class="n num">${esc(typeof r.n === "number" ? r.n.toLocaleString("en-US") : r.n)}</span>` : ""}</div>`),
+    s.keys ? `<div class="keys">${s.keys.map(row).join("")}</div>` : "",
+    ...(s.rows || []).map(row),
+    s.grid ? `<div class="grid">${s.grid.map(row).join("")}</div>` : "",
     s.foot ? `<div class="foot">${esc(s.foot)}</div>` : "",
   ].join("")).join('<div class="sep"></div>');
   document.body.dataset.legend = $("src-legend").innerText.replace(/\s+/g, " ").slice(0, 400);

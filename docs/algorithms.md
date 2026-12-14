@@ -990,7 +990,14 @@ pre-1981 damage maps (148 of 181 from the 1974 outbreak), with large spread per 
 0.3); the parts >= EF k may in fact be split along the path, which would add end terms; widths still
 grew within the EF era.
 
-**Code:** `src/crc_lab/tornado/spc.py`, `crossing.py`, `build.py`.
+On the hail page (Hail evidence, "Tornado crossing per plant"): `just tornado-site`
+(`src/crc_lab/tornado/site_layer.py`) reads the statewide centred run in `data/tornado/` and writes
+`site/data/tornado/plants.geojson` (per plant P_k for k = 0..4 as a yearly chance and as 1 in N years,
+the empirical value beside it, F-era and full-width EF2 sensitivities; points coloured by P_2 in five
+classes, the quintiles over the plants), `site/data/tornado/card.json` and the registry entries
+`tornado` and `tornado_plants` in `site/layers.json`, with counts and period read from the inputs.
+
+**Code:** `src/crc_lab/tornado/spc.py`, `crossing.py`, `build.py`, `site_layer.py`.
 
 ## 41. Population mask for radar-report pairs (Stage R)
 

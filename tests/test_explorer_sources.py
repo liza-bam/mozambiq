@@ -234,7 +234,13 @@ def test_registry_lists_the_sources_layers() -> None:
     for layer in registry["layers"]:
         if layer["kind"] in ("points", "lines"):
             assert layer["file"].startswith(
-                ("data/sources/", "data/assets/", "data/wind/", "validation/data/review/")
+                (
+                    "data/sources/",
+                    "data/assets/",
+                    "data/wind/",
+                    "data/tornado/",
+                    "validation/data/review/",
+                )
             )
             assert layer["licence"] and layer["source"] and layer["caveat"]
     declared = {source["id"] for source in registry["sources"]}
@@ -252,6 +258,7 @@ def test_registry_lists_the_sources_layers() -> None:
         "wind_reports",
         "wind_stations",
         "gust_regions",
+        "tornado",
         "study_area",
         "jrc_flood",
         "flood_evidence",
@@ -317,6 +324,7 @@ def test_registry_lists_the_sources_layers() -> None:
         "wind_reports",
         "wind_stations",
         "gust_regions",
+        "tornado",
         "study_area",
     }
     for source in registry["sources"]:

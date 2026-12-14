@@ -200,7 +200,7 @@ function buildSourcePanel() {
   const s = sourceById(state.source); const kind = kindOf(state.source);
   $("src-title").textContent = s.title; $("src-sub").textContent = s.provider;
   $("source-blurb").innerHTML = `<b>${esc(s.title)}</b> · ${esc(s.provider)}. ${esc(s.returns)} <span>Coverage: ${esc(s.coverage)}. Licence: ${esc(s.licence)}.</span>`;
-  $("src-empty-text").textContent = kind === "h3-cells" && provenanceId(layerById(state.hazard)) !== "crc-sdk" && state.tags ? "Click a cell for its values at every return period. This layer is not crc-sdk's output; its tag says where it comes from. The cell is outlined on the map." : (kind === "h3-compare" && compareLayerOf(state.source).empty) || EMPTY_HINT[kind]; // a layer may name its own
+  $("src-empty-text").textContent = kind === "h3-cells" && provenanceId(layerById(state.hazard)) !== "crc-sdk" && state.tags ? "Click a cell for its values at every return period. This layer is not crc-sdk's output; its tag says where it comes from. The cell is outlined on the map." : (kind === "h3-compare" && compareLayerOf(state.source).empty) || (kind === "points" && (layersOfSource(state.source).find((l) => l.empty) || {}).empty) || EMPTY_HINT[kind]; // a layer may name its own
   const show = { tracks: "ctl-ibtracs", "points-binary": "ctl-storm_events", "h3-compare": "ctl-compare", "h3-cells": "ctl-cells", points: "ctl-stations" }[kind];
   for (const el of document.querySelectorAll("#source-panel .ctl")) el.classList.toggle("hidden", el.id !== show);
   if (kind === "tracks") buildTracksControls();
