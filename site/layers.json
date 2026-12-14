@@ -208,9 +208,9 @@
       "id": "wind_reports",
       "title": "Thunderstorm gust reports per cell",
       "provider": "NOAA NCEI Storm Events reports (measured and estimated thunderstorm gusts), counted per cell by crc-lab (Stage W)",
-      "short": "Measured and estimated thunderstorm gust reports per year in each cell of the North Texas focus box, 2006\u20132025.",
+      "short": "Measured and estimated thunderstorm gust reports per year in each cell of Texas, 2006\u20132025.",
       "returns": "Per H3 resolution-5 cell, measured gust (MG) and estimated gust (EG) reports per year, and the largest measured gust. Data card: data/wind/card.json.",
-      "coverage": "363 cells in the focus box (32\u201334.5\u00b0 N, 96\u2013101\u00b0 W), reports 2006\u20132025",
+      "coverage": "1,852 cells in Texas (statewide run of 2026-12-13), reports 2006\u20132025",
       "licence": "U.S. government work; NOAA asks for attribution",
       "status": "prototype",
       "caveats": [
@@ -224,13 +224,13 @@
       "id": "wind_stations",
       "title": "Thunderstorm gust stations",
       "provider": "NOAA GHCNh hourly records (METAR peak wind remarks), thunderstorm gusts separated and fitted by crc-lab (Stage W) with crc-framework",
-      "short": "The 22 airport stations in and near the focus box with 15 or more complete years, each with its 1-in-50-year thunderstorm gust.",
+      "short": "The 113 airport stations in and within 50 km of Texas with 15 or more complete years, each with its 1-in-50-year thunderstorm gust.",
       "returns": "Per station, the thunderstorm gust curve (GEV, 3-s gust at 10 m, open terrain), the Gumbel levels and the regional pooled levels for comparison. Data card: data/wind/card.json.",
-      "coverage": "21 stations, complete years 2000\u20132025 (512 station-years; Altus AFB USW00013902 left out)",
+      "coverage": "113 stations, complete years 2000\u20132025 (statewide run of 2026-12-13; Altus AFB USW00013902 and 4 stations whose thunderstorm maxima are mostly at the 25-kt reporting floor left out)",
       "licence": "U.S. government work; NOAA asks for attribution",
       "status": "prototype",
       "caveats": [
-        "A station curve stands for its own site; the single regional curve pools all 21 stations (Altus AFB USW00013902 left out [D] 2026-12-13). Report 7w \u00a710 compares the two at every plant.",
+        "A station curve stands for its own site; the regional curves pool the stations of each climate region (Altus AFB USW00013902 and 4 mostly censored stations left out [D] 2026-12-13).",
         "Stations without a NIST file are assumed to measure at 10 m [P]."
       ],
       "origin": "crc-lab"
@@ -241,7 +241,7 @@
       "provider": "NOAA NCEI climate divisions merged by crc-lab (Hosking-Wallis H1), thunderstorm gust curves from NOAA GHCNh stations fitted with crc-framework",
       "short": "Which climate region each gust station and plant belongs to, and how a plant's gust curve is made.",
       "returns": "Region outlines with the region's thunderstorm gust curve (index flood; GEV and Gumbel, 50 and 100 years), the raw pool as a sensitivity and the stations in it; stations coloured by region with their own values; plants coloured by region with the region's curve, the station spread beside it and how the value is formed. Data card: data/wind/card.json.",
-      "coverage": "The focus box (32\u201334.5\u00b0 N, 96\u2013101\u00b0 W) and stations within 50 km of it, complete years 2000\u20132025",
+      "coverage": "Texas and stations within 50 km of it (statewide run of 2026-12-13): 18 regions from NOAA climate divisions, 113 stations, 250 plants; complete years 2000\u20132025",
       "licence": "U.S. government works (NOAA NCEI); attribution requested",
       "status": "prototype",
       "caveats": [
@@ -3339,7 +3339,7 @@
       "file": "data/wind/stations.geojson",
       "source": "NOAA GHCNh hourly records 2000\u20132025, fitted by crc-lab with crc-framework",
       "licence": "U.S. government work; attribution requested",
-      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. The regional value pools all 21 stations (Altus AFB USW00013902 left out); a station value stands for its own site.",
+      "caveat": "3-s gust at 10 m, open terrain, thunderstorm annual maxima. Regional values pool the stations of each climate region (Altus AFB USW00013902 and 4 mostly censored stations left out); a station value stands for its own site.",
       "style": {
         "fill": [
           123,

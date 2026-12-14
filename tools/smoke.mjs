@@ -201,9 +201,10 @@ const perSource = {
   },
   gust_regions: async () => {
     const lg = await legendText(); check("gust_regions: one compact legend lists the regions, and says which marker is a station and which a plant", /R1 /.test(lg) && /station \(circle/.test(lg) && /plant \(diamond\)/.test(lg) && (await ev("document.querySelectorAll('#src-legend h3').length")) === 1 && (await ev("document.querySelectorAll('#src-legend .row .diamond').length")) >= 4, lg);
-    check("gust_regions: captions count regions, stations and plants apart", /^3 regions · 21 stations · 50 plants/.test(await text("stations-status")) && /3 regions · 21 stations · 50 plants/.test(await text("status")), [await text("stations-status"), await text("status")]);
     const n = await J("(() => ({ regions: S.files.get('geo:gust_regions').features.length, stations: S.files.get('geo:gust_region_stations').features.length, plants: S.files.get('geo:gust_region_plants').features.length }))()");
-    check("gust_regions: regions, stations and plants are loaded", n.regions >= 1 && n.stations === 21 && n.plants >= 40, n);
+    const cap = `${n.regions} regions · ${n.stations} stations · ${n.plants} plants`;
+    check("gust_regions: captions count regions, stations and plants apart", (await text("stations-status")).startsWith(cap) && (await text("status")).includes(cap), [cap, await text("stations-status"), await text("status")]);
+    check("gust_regions: regions, stations and plants are loaded", n.regions >= 1 && n.stations >= 21 && n.plants >= 40, n);
     const pl = await J("(() => { const f = S.files.get('geo:gust_region_plants').features[0]; return { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], label: f.properties.label }; })()");
     await clickMap(pl.lon, pl.lat, 7);
     const d = await detailState(); const meta = await text("detail-meta");

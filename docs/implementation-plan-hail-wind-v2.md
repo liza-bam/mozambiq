@@ -110,6 +110,7 @@ measure. Estimate: 4–6 hours of agent time.
 | CA, M | Wait for research run 4 and the follow-up on questions 6 and 8 (both agreed) |
 | W-b | Gust regions: the index flood (Hosking-Wallis) is the main pooling within a region, raw pooling the sensitivity; a plant takes its region's index (record-length-weighted mean of the station means). `docs/algorithms.md` §38, report 7w §15 |
 | W-c | Altus AFB USW00013902 left out of the gust fits and pools by default (step in 2007, report 7w §14); `--exclude` adds, `--no-default-exclude` overrides. Report 7w §15 |
+| W-d (2026-12-13, Yuri) | A station whose thunderstorm annual maxima sit at the 25-kt reporting floor in more than half its complete years is left out of the fits and pools by default (statewide: 4 of 117; none in the pilot box, largest share 0.04); `--keep-censored` overrides |
 
 After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
 

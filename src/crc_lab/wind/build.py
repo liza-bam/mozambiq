@@ -32,7 +32,7 @@ DEFAULT_EXCLUDE = {
 }
 
 
-#: [D proposed 2026-12-13, awaiting Yuri] a station whose thunderstorm annual maxima are censored at the
+#: [D] 2026-12-13 (Yuri accepted the proposal the same day): a station whose thunderstorm annual maxima are censored at the
 #: 25-kt floor in more than this share of its complete years is left out: its remarks rarely or never
 #: carry a peak wind, so the floor stands in for unmeasured gusts and would pull its region's index
 #: down. No station of the pilot box comes near it (largest share 0.04); statewide it drops four.
@@ -49,7 +49,7 @@ def censored_exclusions(summaries: list[dict], limit: float = MAX_CENSORED_SHARE
             out[e["station"]] = (
                 f"{e['T_censored_years']} of {years} thunderstorm annual maxima censored at the 25-kt "
                 f"reporting floor (more than {limit:.0%}): peak-wind remarks rarely or never reported "
-                "[D proposed 2026-12-13]"
+                "[D] 2026-12-13"
             )
     return out
 

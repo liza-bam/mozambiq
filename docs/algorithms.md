@@ -921,6 +921,14 @@ region's average does not see that; the stations' spread beside the curve shows 
 Code: `src/crc_lab/wind/regions.py` (rule; `python -m crc_lab.wind.regions` re-applies it to a built
 summary), `lmoments.py` (L-moments, kappa, H1, D); the wind build calls it.
 
+Stations left out (2026-12-13): Altus AFB (step in 2007), and any station whose thunderstorm annual
+maxima sit at the 25-kt reporting floor in more than half its complete years (`MAX_CENSORED_SHARE`
+0.5; statewide 4 of 117, two of them entirely at the floor): their remarks rarely or never carry a
+peak wind, so the floor would stand in for unmeasured gusts and pull the region's index down. Where
+crc-framework's GEV fit of one station fails (statewide 6 stations), the map draws its Gumbel. The
+kappa fit inside H1 treats shapes with no spread on its quadrature grid as a miss and tries the next
+start.
+
 **Code:** `src/crc_lab/wind/fit.py`, `build.py`, `regions.py`, `lmoments.py`.
 
 ## 39. Storm Events gusts: measured against estimated (Stage W.3)
@@ -968,6 +976,14 @@ the path width everywhere along it.
 Extent: `--extent focus|texas|S,N,W,E` picks the plants (and, for the wind build, the stations
 within 50 km and the reports); `--centred` gives each plant a focus-sized box centred on it (centre
 rounded to 0.25°, EF3+ from that box grown by 2°), for the statewide run.
+
+Weibull fits (2026-12-13): each width and length Weibull from crc-framework is checked against
+scipy's maximum-likelihood fit (location 0); where scipy's log-likelihood is higher by more than
+0.01 its parameters are used (`fitted_by`). crc-framework 1.2.0 can report convergence at a point of
+clearly lower likelihood (shape 0.19 instead of 1.27 for 15 widths in whole yards): 573 of 4,080
+statewide fits, and in the pilot box the EF3+ length (mean 24.9 against 25.9 km; pilot crossing
+probabilities +0.4 to +3.9%). A class with fewer than 5 tracks in a plant's box, or whose fit fails,
+takes its Weibulls from the box grown by 2, then 4 degrees; its rate and rating shares stay local.
 
 **Weakness.** Uniform rate over the box; straight paths; the along-path shares are means from mostly
 pre-1981 damage maps (148 of 181 from the 1974 outbreak), with large spread per tornado (SD 0.1 to
