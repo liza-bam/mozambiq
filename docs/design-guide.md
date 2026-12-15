@@ -87,6 +87,14 @@ The pattern, first built for Brooklyn flood (`site/flood/analyse/`) and the one 
 - Section headings are real headings, not small uppercase labels. Uppercase labels are for field and column labels.
 - Explain a tag where it appears (a `title` on [P], [I], [S]), not only in a key on another page.
 
+## 5a. Dates on map sources
+
+- Each map source in `site/layers.json` carries `added` (its data first committed) and `updated` (its data last
+  changed), as `YYYY-MM-DD`. `just stamp-updated` (`tools/stamp_updated.py`) writes both from git; run it before
+  committing new map data. A page manifest of its own (`site/citywide/`, a new page) uses the same two keys.
+- The map viewer shows them in plain words: "updated 15 Dec" in the source list's grey line, and "Data added
+  13 Dec 2026, updated 15 Dec 2026." at the end of the source's blurb (en-GB day, short month, year, UTC).
+
 ## 6. Checks before a design change is done
 
 - `just ci` passes (tests, lint, the four `check_site` modules).

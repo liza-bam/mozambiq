@@ -239,6 +239,7 @@ def test_registry_lists_the_sources_layers() -> None:
                     "data/assets/",
                     "data/wind/",
                     "data/tornado/",
+                    "data/joint/",
                     "validation/data/review/",
                 )
             )
@@ -259,6 +260,7 @@ def test_registry_lists_the_sources_layers() -> None:
         "wind_stations",
         "gust_regions",
         "tornado",
+        "joint",
         "study_area",
         "jrc_flood",
         "flood_evidence",
@@ -325,6 +327,7 @@ def test_registry_lists_the_sources_layers() -> None:
         "wind_stations",
         "gust_regions",
         "tornado",
+        "joint",
         "study_area",
     }
     for source in registry["sources"]:

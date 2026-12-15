@@ -195,6 +195,14 @@ tornado-site:
 joint:
     uv run python -m crc_lab.joint.build
 
+# Stage J layer on the hail page: hail with strong wind per gust station (site/data/joint/, registry entries)
+joint-site:
+    uv run python -m crc_lab.joint.site_layer
+
+# Date each map source in site/layers.json by the last change of its data files (git; run before committing new map data)
+stamp-updated *flags:
+    uv run python tools/stamp_updated.py {{flags}}
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area

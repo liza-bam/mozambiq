@@ -135,13 +135,15 @@ const escape = async () => { await ev("document.dispatchEvent(new KeyboardEvent(
 const fits = () => J("({ page: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth, pane: (() => { const p = document.getElementById('tab-sources'); return p.scrollWidth <= p.clientWidth + 1; })(), cols: [...document.querySelectorAll('#tab-sources > .col')].every((c) => c.scrollWidth <= c.clientWidth + 1) })");
 // every control of the selected source sits above the fold, without scrolling the column
 const controlsVisible = () => J("(() => { const ctl = document.querySelector('#source-panel .ctl:not(.hidden)'); const els = [...ctl.querySelectorAll('input, select, button')].filter((e) => e.offsetParent && !e.closest('.list') && !e.closest('#events-types')); const bottom = Math.max(0, ...els.map((e) => e.getBoundingClientRect().bottom)); const lists = [...ctl.querySelectorAll('.list, #events-types')].filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().top); return { n: els.length, bottom: Math.round(bottom), listTop: Math.round(Math.max(0, ...lists)), h: innerHeight, scrolled: document.querySelector('.src-scroll').scrollTop }; })()");
-const UNIT = { storm_events: /inches/, storm_curves: /\bmm\b/, hail_compare: /hail days per year/, wind_reports: /reports per year/, wind_stations: /m\/s/, gust_regions: /m\/s/, tornado: /a year/, study_area: /km²/, ibtracs: /\bkt\b/, coops: /\bm\b/, ghcnh: /degC|°C/, era5: /°C/, crc_open: /°C/, jrc_flood: /\bm\b/, flood_evidence: /gauges/ };
-const KIND = { storm_events: "events", storm_curves: "cells", hail_compare: "compare", wind_reports: "compare", wind_stations: "stations", gust_regions: "stations", tornado: "stations", study_area: "areas", ibtracs: "tracks", coops: "stations", ghcnh: "stations", era5: "cells", crc_open: "cells", jrc_flood: "cells", flood_evidence: "stations" };
+const UNIT = { storm_events: /inches/, storm_curves: /\bmm\b/, hail_compare: /hail days per year/, wind_reports: /reports per year/, wind_stations: /m\/s/, gust_regions: /m\/s/, tornado: /a year/, joint: /events a year/, study_area: /km²/, ibtracs: /\bkt\b/, coops: /\bm\b/, ghcnh: /degC|°C/, era5: /°C/, crc_open: /°C/, jrc_flood: /\bm\b/, flood_evidence: /gauges/ };
+const KIND = { storm_events: "events", storm_curves: "cells", hail_compare: "compare", wind_reports: "compare", wind_stations: "stations", gust_regions: "stations", tornado: "stations", joint: "stations", study_area: "areas", ibtracs: "tracks", coops: "stations", ghcnh: "stations", era5: "cells", crc_open: "cells", jrc_flood: "cells", flood_evidence: "stations" };
 const walk = async (tab, origin) => {
   await openTab(tab);
   const want = registry.sources.filter((s) => s.origin === origin && s.id !== "solar_plants").map((s) => s.id);
   const rows = await J("[...document.querySelectorAll('#sources .src-row')].map((b) => b.dataset.id)");
-  check(`${tab}: picker lists the ${want.length} sources of ${origin}, one line each, plants left out`, rows.join() === want.join() && (await J("[...document.querySelectorAll('#sources .src-row')].every((b) => b.offsetHeight <= 32 && /loaded|prototype/.test(b.querySelector('.m').textContent))")), rows);
+  check(`${tab}: picker lists the ${want.length} sources of ${origin}, one line each, plants left out`, rows.join() === want.join() && (await J("[...document.querySelectorAll('#sources .src-row')].every((b) => b.offsetHeight <= 32 && /loaded|prototype|draft/.test(b.querySelector('.m').textContent))")), rows);
+  // dates: every source that carries "updated" in the registry shows it in its row (site/layers.json, tools/stamp_updated.py)
+  check(`${tab}: a dated source's row says when its data was updated`, await J("[...document.querySelectorAll('#sources .src-row')].every((b) => { const s = S.registry.sources.find((x) => x.id === b.dataset.id); return !s.updated || /updated \\d{1,2} [A-Z][a-z]{2}/.test(b.querySelector('.m').textContent); })"));
   check(`${tab}: one source is marked as selected`, (await ev("document.querySelectorAll('#sources .src-row[aria-selected=\"true\"]').length")) === 1 && want.includes((await data()).source), (await data()).source);
   for (const id of want) {
     const before = messages.length; await pickSource(id); const d = await data();
@@ -221,6 +223,19 @@ const perSource = {
     check("gust_regions: picking a region fits the map to its outline", z > 5 && z < 8 && bb[0] < -97 && bb[2] > -96, { z, bb });
     check("gust_regions: a region's panel gives its pooled curve, stations and spread", r.open && /^R1 /.test(r.title) && /Hosking-Wallis H1/i.test(rm) && /Stations in it/i.test(rm) && /Station spread/i.test(rm), { r, rm: rm.slice(0, 300) });
     await shot("gust-regions-region-v2");
+    await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
+  },
+  joint: async () => {
+    // counts and years are read from the loaded file, not typed here
+    const t = await J("(() => { const d = S.files.get('geo:joint_stations'); const f = d.features[0]; return { n: d.features.length, inClasses: d.legend.classes.reduce((a, c) => a + c.n, 0), lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], label: f.properties.label, hail: f.properties.hail_per_year }; })()");
+    const lg = await legendText();
+    check("joint: legend counts the stations, one row per colour class", lg.includes(`${t.n} gust stations`) && t.inClasses === t.n && (await ev("document.querySelectorAll('#src-legend .row').length")) === (await J("S.files.get('geo:joint_stations').legend.classes.length")), { lg, t });
+    check("joint: the blurb says when the data was added and updated", /Data added \d{1,2} [A-Z][a-z]{2} \d{4}/.test(await text("source-blurb")), await text("source-blurb"));
+    const hover = await clickMap(t.lon, t.lat, 8);
+    check("joint: hover names the station", hover.shown && hover.text.includes(t.label), hover);
+    const d = await detailState(); const meta = await text("detail-meta");
+    check("joint: a station's panel gives the hail days and the wind-first and hail-first shares", d.open && d.title === t.label && /wind first/i.test(meta) && /hail first/i.test(meta) && meta.includes(t.hail), { d, meta: meta.slice(0, 400) });
+    await shot("s-joint-station");
     await escape(); await ev("document.getElementById('src-reset').click()"); await sleep(900);
   },
   tornado: async () => {

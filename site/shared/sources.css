@@ -19,6 +19,8 @@
 #tab-sources .src-row .t { font-size: var(--f-m); line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 #tab-sources .src-row[aria-selected="true"] .t { font-weight: 600; }
 #tab-sources .src-row .m { margin-left: auto; flex: none; font-size: var(--f-xs); color: var(--mute); white-space: nowrap; }
+/* when the source's data last changed (site/layers.json "updated"); the full dates are in its title and under the source's title */
+#tab-sources .src-row .upd { font-variant-numeric: tabular-nums; }
 
 /* controls */
 #tab-sources .sec-head, #tab-sources .sub-head { display: flex; align-items: baseline; gap: var(--s2); padding: var(--s2) var(--s3) var(--s1); }

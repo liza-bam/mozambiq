@@ -160,6 +160,12 @@ function licenceShort(text) {
   const cc = text.match(/^CC0[-\d.]*|^CC BY(?:-[A-Z]+)* [\d.]+/); if (cc) return cc[0];
   return /U\.S\. government/.test(text) ? "US Gov work" : text.split(/[;(]/)[0].trim();
 }
+// when a source's data was added and last changed (site/layers.json "added", "updated", YYYY-MM-DD; tools/stamp_updated.py)
+const dayText = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export function datesText(s) {
+  const parts = [s.added && `added ${dayText(s.added)}`, s.updated && s.updated !== s.added && `updated ${dayText(s.updated)}`].filter(Boolean);
+  return parts.length ? `Data ${parts.join(", ")}` : "";
+}
 function buildSourceList() {
   const g = state.registry.groups.find((x) => x.id === state.origin);
   $("src-group").textContent = g.title; $("src-group").title = g.blurb;
@@ -170,7 +176,7 @@ function buildSourceList() {
     b.title = `${s.short} Licence: ${s.licence}`;
     // where the source's layers come from: one small mark per provenance among its layers of this region
     const marks = state.tags ? [...new Set(layersOfSource(s.id).filter(inRegion).map(provenanceId))].map((id) => (state.registry.provenances || {})[id]).filter(Boolean).map((p) => `<i class="pdot" style="--c:${p.color}" title="${esc(p.title)}"></i>`).join("") : "";
-    b.innerHTML = `<span class="t">${esc(s.title)}</span><span class="m">${marks}${esc(s.status)}<span class="lic"> · ${esc(licenceShort(s.licence))}</span></span>`;
+    b.innerHTML = `<span class="t">${esc(s.title)}</span><span class="m">${marks}${esc(s.status)}${s.updated ? `<span class="upd" title="${esc(datesText(s))}"> · updated ${esc(dayText(s.updated).replace(/ \d{4}$/, ""))}</span>` : ""}<span class="lic"> · ${esc(licenceShort(s.licence))}</span></span>`;
     b.onclick = () => selectSource(s.id);
     box.append(b);
   }
@@ -199,7 +205,7 @@ const kindOf = (id) => (id === "ibtracs" ? "tracks" : id === "storm_events" ? "p
 function buildSourcePanel() {
   const s = sourceById(state.source); const kind = kindOf(state.source);
   $("src-title").textContent = s.title; $("src-sub").textContent = s.provider;
-  $("source-blurb").innerHTML = `<b>${esc(s.title)}</b> · ${esc(s.provider)}. ${esc(s.returns)} <span>Coverage: ${esc(s.coverage)}. Licence: ${esc(s.licence)}.</span>`;
+  $("source-blurb").innerHTML = `<b>${esc(s.title)}</b> · ${esc(s.provider)}. ${esc(s.returns)} <span>Coverage: ${esc(s.coverage)}. Licence: ${esc(s.licence)}.${datesText(s) ? ` <span class="dates">${esc(datesText(s))}.</span>` : ""}</span>`;
   $("src-empty-text").textContent = kind === "h3-cells" && provenanceId(layerById(state.hazard)) !== "crc-sdk" && state.tags ? "Click a cell for its values at every return period. This layer is not crc-sdk's output; its tag says where it comes from. The cell is outlined on the map." : (kind === "h3-compare" && compareLayerOf(state.source).empty) || (kind === "points" && (layersOfSource(state.source).find((l) => l.empty) || {}).empty) || EMPTY_HINT[kind]; // a layer may name its own
   const show = { tracks: "ctl-ibtracs", "points-binary": "ctl-storm_events", "h3-compare": "ctl-compare", "h3-cells": "ctl-cells", points: "ctl-stations" }[kind];
   for (const el of document.querySelectorAll("#source-panel .ctl")) el.classList.toggle("hidden", el.id !== show);

@@ -121,6 +121,8 @@ none of them).
   look in minutes (names that are gone, offline tests, quick staged re-runs), and `docs/upstream-updates.md`
   is the checklist that follows, including what happens to each finding.
 - Every dataset gets a data card: source, date fetched, licence, coverage, known biases.
+- Map sources carry `added` and `updated` dates in `site/layers.json`: run `just stamp-updated` before committing new map
+  data (design guide §5a).
 - Curves built from storm reports say so: an empty cell may be unobserved.
 - Label cell-level results "regional screening" (a cell is about 253 km²).
 - Licences: crc-* code is AGPL-3.0-or-later; CRC Open data is CC BY-NC 4.0 (non-commercial, with attribution);

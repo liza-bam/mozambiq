@@ -56,7 +56,8 @@
         "Agency winds differ in averaging period (WMO 10-minute, US 1-minute) and are missing for older storms; the wind_source field says which was used.",
         "Tracks are clipped to a Gulf box, so Atlantic origins are cut off."
       ],
-      "origin": "crc-sdk"
+      "origin": "crc-sdk",
+      "updated": "2026-11-10"
     },
     {
       "id": "coops",
@@ -67,7 +68,8 @@
       "coverage": "The 9 of 39 Texas water-level stations that publish the product.",
       "licence": "U.S. government work; attribution requested (NOAA CO-OPS)",
       "status": "prototype",
-      "origin": "crc-sdk"
+      "origin": "crc-sdk",
+      "updated": "2026-11-10"
     },
     {
       "id": "ghcnh",
@@ -78,7 +80,8 @@
       "coverage": "Texas airport (USW) stations with at least 15 valid years in 2000\u20132024; 8 so far.",
       "licence": "CC0-1.0 per the AWS registry; attribution requested (NOAA GHCNh)",
       "status": "prototype",
-      "origin": "crc-sdk"
+      "origin": "crc-sdk",
+      "updated": "2026-11-10"
     },
     {
       "id": "era5",
@@ -89,7 +92,8 @@
       "coverage": "Texas and surroundings, 1,439 land cells of about 1,770 km\u00b2.",
       "licence": "CC BY 4.0; contains modified Copernicus Climate Change Service information",
       "status": "prototype",
-      "origin": "crc-sdk"
+      "origin": "crc-sdk",
+      "updated": "2026-11-10"
     },
     {
       "id": "jrc_flood",
@@ -112,7 +116,9 @@
         "Pixels flooded in JRC's map get no curve from crc-sdk when they have fewer than four depths, equal depths or a decreasing depth (11.6 to 25.8% of flooded pixels in these areas, finding CRC-014-JRC); Show: Findings shows where.",
         "At 10 to 50 years a fitted curve can show water where JRC's map is dry, or a depth below zero (finding CRC-015-JRC).",
         "The assessment of this source is a draft: docs/validation/reports/V8.1-jrc-flood-verification.md."
-      ]
+      ],
+      "updated": "2026-11-17",
+      "added": "2026-11-17"
     },
     {
       "id": "flood_evidence",
@@ -128,7 +134,9 @@
         "This source is outside evidence for the river flood maps, not an output of crc-sdk. It is listed here so that it can be shown over the flood layers (Also show).",
         "A gauge stage is a height above the gauge's datum, not a depth over land; a mark's height above ground is at one point, a map pixel is about 90 m.",
         "The numbers and their limits are in docs/validation/reports/V8.3-jrc-flood-outside-evidence.md. They carry no verdict."
-      ]
+      ],
+      "updated": "2026-11-17",
+      "added": "2026-11-17"
     },
     {
       "id": "crc_open",
@@ -143,7 +151,9 @@
         "High-emissions case (SSP5-8.5), not a forecast. One pathway, pooled model ensemble, no historical baseline in the release.",
         "Regional screening: a value is the curve for a whole cell (about 253 km\u00b2 at resolution 5), not any site in it."
       ],
-      "origin": "crc-sdk"
+      "origin": "crc-sdk",
+      "updated": "2026-12-12",
+      "added": "2026-11-24"
     },
     {
       "id": "storm_events",
@@ -154,7 +164,9 @@
       "coverage": "Texas, 1950\u20132026 (tornado only before 1955; hail and wind from 1955; all types from 1996).",
       "licence": "U.S. government work; attribution requested",
       "status": "loaded",
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-11-24",
+      "added": "2026-11-24"
     },
     {
       "id": "storm_curves",
@@ -169,7 +181,9 @@
         "Built from storm reports, not measurements: reports follow people and roads, so an empty or low cell may be unobserved rather than calm.",
         "Regional screening: a value is the curve for a whole cell (about 253 km\u00b2)."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-11-24",
+      "added": "2026-11-24"
     },
     {
       "id": "solar_plants",
@@ -185,7 +199,9 @@
         "The annual chance of hail at the plant rests on a placeholder: the area hit per report (25 km\u00b2) has no source.",
         "Value is a national benchmark cost per kW times capacity, not the plant's own cost or insured value."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-12-12",
+      "added": "2026-11-10"
     },
     {
       "id": "hail_compare",
@@ -202,7 +218,9 @@
         "Radar hail signatures come from single radars, scan by scan; their coverage and algorithm changed over the years, and early years carry missing values.",
         "A hail day is counted per cell of about 253 km\u00b2, so every record is a regional figure, not a point value."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-11-10",
+      "added": "2026-11-10"
     },
     {
       "id": "wind_reports",
@@ -218,7 +236,9 @@
         "Built from storm reports: an empty cell may be unobserved rather than calm. Reports follow people and roads.",
         "Estimated gusts give occurrence only: their speeds are human estimates and are not used as values."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-12-13",
+      "added": "2026-12-13"
     },
     {
       "id": "wind_stations",
@@ -234,7 +254,9 @@
         "Stations without a NIST file are assumed to measure at 10 m [P].",
         "A thunderstorm peak of 50 kt or more whose report names no thunderstorm or precipitation, with no peak of 30 kt or more at another station within 150 km and 2 h, goes to a review list instead of the sample [D] 2026-12-14 (report 7m; 26 peaks at 14 stations statewide)."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-12-15",
+      "added": "2026-12-13"
     },
     {
       "id": "gust_regions",
@@ -253,7 +275,9 @@
         "3-s gust at 10 m, open terrain, thunderstorm annual maxima.",
         "A thunderstorm peak of 50 kt or more whose report names no thunderstorm or precipitation, with no peak of 30 kt or more at another station within 150 km and 2 h, goes to a review list instead of the sample [D] 2026-12-14 (report 7m; 26 peaks at 14 stations statewide)."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-12-15",
+      "added": "2026-12-13"
     },
     {
       "id": "tornado",
@@ -270,6 +294,26 @@
         "How much of a path is at each rating follows NIST TN 2242 means [S], applied unchanged to Texas; the parts at EF k or more are treated as one band [P].",
         "The footprint is a disc of the plant's area [P]."
       ],
+      "origin": "crc-lab",
+      "updated": "2026-12-14",
+      "added": "2026-12-14"
+    },
+    {
+      "id": "joint",
+      "title": "Hail with strong wind (stow conflict)",
+      "provider": "NOAA MRMS and MYRORSS radar hail size (MESH) swaths and NOAA GHCNh peak-wind remarks, matched by crc-lab (Stage J, report 9)",
+      "short": "How often hail near each of the 84 gust stations of northern Texas comes with a gust strong enough to matter for tracker stow.",
+      "returns": "Per station, per year: days with radar hail within 20 km, and of those the days with a thunderstorm gust at or above 30 and 37.3 mph (wind-stow triggers), 67 mph (VDE's hail-stow check) and 40 m/s; and the shares of hail days over each, MRMS era. Data card: data/joint/card.json; report 9.",
+      "coverage": "84 gust stations in the study area 31\u201336.5\u00b0N, 93.5\u2013103.1\u00b0W; rates over the full MRMS years 2021\u20132025, years with peak-wind remarks only",
+      "licence": "U.S. government works (NOAA); attribution requested",
+      "status": "prototype",
+      "added": "2026-12-15",
+      "updated": "2026-12-15",
+      "caveats": [
+        "Regional screening: a gust is measured at the station; a downburst a few km away is missed, so shares above a threshold are lower bounds for a plant.",
+        "Matched by convective day (12 to 12 UTC): outside the timed MRMS daytime events the gust may come from another storm the same day.",
+        "Thresholds and station gusts are taken as the same quantity, a 3-second gust at 10 m [P]."
+      ],
       "origin": "crc-lab"
     },
     {
@@ -285,7 +329,9 @@
         "The boxes are choices of the plan [D] 2026-12-13, not natural boundaries; the study area was widened from the pilot box to northern Texas the same day. Radar, wind and tornado data are pulled for all of Texas; results shown on other layers are still those of the pilot box until they are rebuilt.",
         "Plants and values are counted from the Risk tab's plant list (EIA, 250 plants of 20 MW or more)."
       ],
-      "origin": "crc-lab"
+      "origin": "crc-lab",
+      "updated": "2026-12-13",
+      "added": "2026-12-13"
     }
   ],
   "layers": [
@@ -3876,6 +3922,109 @@
             [
               "asset_id",
               "Asset id"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joint_stations",
+      "source_id": "joint",
+      "kind": "points",
+      "title": "Hail with a gust of 37.3 mph or more, days a year (regional screening)",
+      "file": "data/joint/stations.geojson",
+      "source": "NOAA MRMS radar hail and GHCNh peak-wind remarks, MRMS 2021\u20132025, matched by crc-lab",
+      "licence": "U.S. government works; attribution requested",
+      "caveat": "Draft (report 9). Hail-stow day: MESH 19 mm or more within 20 km [P]. Wind first: the tracker leaves hail stow at its wind trigger (30 to 37.3 mph, Sandia's modelled strategies [S]). Hail first: the conflict is a gust above what the tracker holds in hail stow (VDE's 67 mph check [S]).",
+      "style": {
+        "line": [
+          20,
+          20,
+          20,
+          200
+        ],
+        "radius": 6,
+        "width": 1,
+        "hue": 250,
+        "chroma": 0.14,
+        "noun": "stations",
+        "legend": "classes",
+        "pick": "The number is days a year with hail and a gust of 37.3 mph or more. Pick a station for the rest."
+      },
+      "empty": "Click a station: how often hail within 20 km comes with a gust that would take a tracker out of hail stow, or test it in hail stow.",
+      "panel_groups": [
+        {
+          "title": "Days a year, 2021\u20132025",
+          "fields": [
+            [
+              "hail_per_year",
+              "Hail within 20 km (MESH \u2265 19 mm)"
+            ],
+            [
+              "wind_trigger_low_per_year",
+              "\u2026 and a gust \u2265 13.4 m/s (30 mph)"
+            ],
+            [
+              "wind_trigger_high_per_year",
+              "\u2026 and a gust \u2265 16.7 m/s (37.3 mph)"
+            ],
+            [
+              "vde_hail_stow_per_year",
+              "\u2026 and a gust \u2265 30 m/s (67 mph)"
+            ],
+            [
+              "rohr_flat_per_year",
+              "\u2026 and a gust \u2265 40 m/s"
+            ]
+          ]
+        },
+        {
+          "title": "Share of hail days, MRMS era (from 2019)",
+          "fields": [
+            [
+              "wind_trigger_low_share",
+              "Wind first: leaves hail stow at 30 mph"
+            ],
+            [
+              "wind_trigger_high_share",
+              "Wind first: leaves hail stow at 37.3 mph"
+            ],
+            [
+              "vde_hail_stow_share",
+              "Hail first: gust \u2265 67 mph in hail stow"
+            ],
+            [
+              "rohr_flat_share",
+              "Gust \u2265 40 m/s"
+            ]
+          ]
+        },
+        {
+          "title": "Station",
+          "fields": [
+            [
+              "station",
+              "GHCNh id"
+            ],
+            [
+              "station_years",
+              "Years with remarks, 2021\u20132025"
+            ],
+            [
+              "events_mrms",
+              "Hail days, MRMS era"
+            ],
+            [
+              "events_all_eras",
+              "Hail days, 1998\u20132025"
+            ],
+            [
+              "largest_gust",
+              "Largest gust on a hail day, MRMS era"
+            ],
+            [
+              "class",
+              "Colour class"
             ]
           ]
         }

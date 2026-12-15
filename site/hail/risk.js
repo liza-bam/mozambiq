@@ -39,7 +39,9 @@ export async function initRisk(dataUrl, address, onChange) {
   if (address.minmw !== undefined && [0, 5, 20, 50, 100].includes(Number(address.minmw))) S.minMW = Number(address.minmw);
   $("min-mw").value = String(S.minMW);
   $("min-mw").onchange = () => { S.minMW = Number($("min-mw").value); refresh(); };
-  $("build").textContent = `data built ${data.built_at.slice(0, 10)}`;
+  // the Risk tab's own build date; each map source under Hail evidence shows its own "added" and "updated" dates
+  $("build").textContent = `Risk data built ${new Date(data.built_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`;
+  $("build").title = "When the Risk tab's plant table was built. Each map source under Hail evidence shows when its data was added and updated.";
 
   $("measure").innerHTML = data.measures.map((m) => `<option value="${m.id}">${esc(m.label)} (${esc(m.unit)})</option>`).join("");
   $("measure").value = S.measure.id;

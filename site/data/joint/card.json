@@ -1,0 +1,85 @@
+{
+ "name": "Hail with strong wind per gust station on the hail page (Stage J)",
+ "built_at": "2026-12-15T12:29:44+00:00",
+ "files": [
+  "stations.geojson"
+ ],
+ "source": {
+  "what": "Radar hail swaths of the study-area Stage R catalogue (NOAA MRMS, MYRORSS) and thunderstorm gusts of the statewide wind build (NOAA GHCNh peak-wind remarks)",
+  "wind_card": "site/data/wind/card.json",
+  "wind_built_at": "2026-12-15T10:49:20+00:00",
+  "report": "docs/reports/9-joint-hail-wind.md"
+ },
+ "licence": "U.S. government works (NOAA); attribution requested",
+ "coverage": {
+  "stations": 84,
+  "rate_years": [
+   2021,
+   2025
+  ],
+  "events": {
+   "all": 14956,
+   "by_era": {
+    "myrorss": 10350,
+    "mrms_aws": 3853,
+    "mrms_isu": 753
+   },
+   "by_gust_state": {
+    "peak": 5717,
+    "not_measured": 5604,
+    "below_floor": 3635
+   },
+   "by_timing_mrms_aws": {
+    "no_gust_peak": 1771,
+    "coincident": 1024,
+    "gust_outside_daytime": 694,
+    "apart": 328,
+    "no_daytime_mesh": 36
+   }
+  }
+ },
+ "parameters": {
+  "radius_km": 20.0,
+  "window_min": 30.0,
+  "mesh_bins": [
+   "19-29",
+   "29-45",
+   "45-55",
+   "55-65",
+   "65+"
+  ],
+  "thresholds": {
+   "wind_trigger_low": {
+    "ms": 13.4,
+    "label": "30 mph: sensor wind-stow trigger, low end (Sandia)",
+    "tag": "[S] run 2 #16"
+   },
+   "wind_trigger_high": {
+    "ms": 16.7,
+    "label": "37.3 mph: sensor wind-stow trigger, high end (Sandia)",
+    "tag": "[S] run 2 #16"
+   },
+   "vde_hail_stow": {
+    "ms": 30.0,
+    "label": "67 mph: VDE's design check in hail stow",
+    "tag": "[S] run 2 #47"
+   },
+   "rohr_flat": {
+    "ms": 40.0,
+    "label": "40 m/s: Rohr et al., galloping when stowed flat (upper bound)",
+    "tag": "[S] run 2 #1"
+   }
+  },
+  "floor_ms": 13.2
+ },
+ "known_biases": [
+  "Point gusts miss downbursts between stations: exceedance shares are lower bounds for a plant.",
+  "Day-level matching outside the timed MRMS daytime events.",
+  "A 20-km disc (about 1,257 km\u00b2) is far larger than a plant: rates are of storms near a point.",
+  "Stations with fewer than 3 years of peak-wind remarks in 2021\u20132025 get no colour class [P]."
+ ],
+ "versions": {
+  "crc-sdk": "1.2.0",
+  "crc-framework": "1.2.0"
+ }
+}
