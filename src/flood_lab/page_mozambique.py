@@ -1,0 +1,837 @@
+"""Data of the Mozambique river flood page (site/mozambique/): JRC flood depth as map images.
+
+    uv run --extra flood python -m flood_lab.page_mozambique
+
+Reads the publisher's JRC tiles held in the cache (``data/cache/flood/mozambique/jrc/``, the three
+tiles that meet the country, seven return periods and the permanent-water masks), COD-AB's ADM0
+and ADM1 (``flood_lab.mozambique.boundary``, cached copy) and the stage M1 record
+``site/flood/tests/records/m1.json``; writes under ``site/mozambique/data/``:
+
+- ``country_rp<T>.png``: flood depth over the whole country at about 1 km, one per return period;
+- ``chokwe_rp<T>.png``: flood depth at full resolution (3 arc-seconds, about 90 m) over the box
+  ``CHOKWE`` (Chókwè and Guijá);
+- ``country_water.png``, ``chokwe_water.png``: the publisher's permanent water bodies;
+- ``provinces.geojson``: the 11 provinces' outlines, simplified for display, and a label point each;
+- ``layers.json``: the page's manifest of sources and layers (not ``site/layers.json``);
+- ``meta.json``: every number the page states, the disclaimer, the limitations and a reference
+  value the tests and the smoke test reproduce through the page.
+
+Transformation statement:
+
+1. Mosaic. The tiles share one grid of 3 arc-seconds (checked: same pixel size, edges meet), so a
+   pixel has one global column and row. A pixel with no tile, nodata or a non-finite value has no
+   depth (``jrc_maps.as_depths``). A pixel counts when its centre lies inside ADM0 (the M1 rule).
+2. Country images: cells of ``CELL`` x ``CELL`` pixels (about 1 km), aligned to multiples of
+   ``CELL`` from the grid's origin. A cell takes the largest depth of its pixels inside ADM0; a cell
+   with no such pixel is transparent. Chókwè images: every pixel the box touches, one image pixel
+   each.
+3. Depth classes are the publisher's (README F02): under 1 m, 1 to under 3 m, 3 to under 10 m,
+   10 m and over. Palette index 0 is transparent, 1 to 4 the classes, coloured ``--c1`` to ``--c4``
+   read from ``site/shared/tokens.css``.
+4. Permanent water: a mask pixel counts when its value is finite, not nodata and not 0 (the M1
+   rule). A 1 km cell is drawn as water when at least ``WATER_SHARE`` of its pixels are mask pixels
+   inside ADM0; at 90 m every such pixel is drawn. Colour ``--mute``.
+5. Web Mercator rows. MapLibre stretches an image linearly between its corners in Web Mercator,
+   so rows are written evenly spaced in Mercator y; each output row repeats the grid row its centre
+   falls in, with enough rows that none is skipped. ``row_repeats`` in the manifest says how many
+   output rows each grid row got; the corners are the grid's own edges.
+6. Numbers: wet pixels inside ADM0 per return period, counted here, must equal the M1 record's
+   ``reader_country.with_depth`` (else the build stops). Areas in km² sum the pixels' areas on a
+   sphere of radius ``EARTH_RADIUS_KM``. The reference value is the number of wet 1 km cells at
+   100 years.
+7. Province outlines: ``shapely.coverage_simplify`` with tolerance ``SIMPLIFY_DEG`` (shared edges
+   stay shared), coordinates rounded to ``DECIMALS``.
+8. Dates per source: ``added`` is the day its first data file was first committed, ``updated``
+   the day any of its data files last changed; today (UTC) when a file is new or differs from
+   the last commit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import struct
+import subprocess
+import time
+import zlib
+from collections.abc import Iterable, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from lab_common.io import write_text_atomic
+
+from . import paths
+from .mozambique import boundary as moz_boundary
+from .mozambique import jrc_files
+from .reference.jrc_maps import PERIODS, Tiff, as_depths, depth_name
+
+OUT = paths.ROOT / "site" / "mozambique" / "data"
+TOKENS = paths.ROOT / "site" / "shared" / "tokens.css"
+RECORD = paths.RECORDS / "m1.json"
+TILES = ("ID152_S10_E30", "ID153_S20_E30", "ID163_S10_E40")
+#: pixels of 3 arc-seconds per side of a country cell (about 1 km)
+CELL = 11
+#: Chókwè and Guijá (west, south, east, north)
+CHOKWE = (32.5, -25.0, 33.5, -24.0)
+#: the publisher's class edges in metres (README F02)
+EDGES = (1.0, 3.0, 10.0)
+CLASS_LABELS = ("under 1 m", "1 to 3 m", "3 to 10 m", "over 10 m")
+CLASS_TOKENS = ("--c1", "--c2", "--c3", "--c4")
+WATER_TOKEN = "--mute"
+#: share of a country cell's pixels in the permanent-water mask for the cell to show as water
+WATER_SHARE = 0.5
+SIMPLIFY_DEG = 0.005
+DECIMALS = 4
+EARTH_RADIUS_KM = 6371.0088
+#: rows of cells read at a time
+STRIP_CELLS = 24
+DEFAULT_PERIOD = 100
+GITHUB = "https://github.com/shlyakh/crc-lab/blob/main"
+
+DISCLAIMER = (
+    "Independent screening study using public data. Not an official flood hazard map and not "
+    "endorsed by any Mozambican authority."
+)
+#: requirements §11, the ones that apply to this layer, in plain words
+LIMITATIONS = (
+    "The published maps assume no flood protection: dikes and levees are not in them.",
+    "They cover rivers draining 500 km² or more; flooding from smaller streams and from rain "
+    "falling on the spot is not shown.",
+    "The JRC maps are built on the GloFAS v4.0 river-flow reanalysis; later stages of this study "
+    "use v5.0, so their flows will differ from those behind this map.",
+    "The JRC's README gives the licence as the Open Database License 1.0; its copyright "
+    "statement gives CC BY 4.0. The two differ; both ask for credit.",
+    "Country images show the deepest of about 120 pixels in each 1 km cell, so they "
+    "overstate the wet area at that scale; the Chókwè and Guijá view shows every 90 m pixel.",
+)
+
+
+# ---------------------------------------------------------------------------- PNG
+def _chunk(kind: bytes, data: bytes) -> bytes:
+    body = kind + data
+    return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+
+def png_indexed(index: np.ndarray, palette: Sequence[tuple[int, int, int, int]]) -> bytes:
+    """An indexed PNG (bit depth 1, 2, 4 or 8, the smallest that holds the palette)."""
+    if not 1 <= len(palette) <= 256:
+        raise ValueError("palette of 1 to 256 colours")
+    depth = next(d for d in (1, 2, 4, 8) if len(palette) <= 1 << d)
+    height, width = index.shape
+    data = index.astype(np.uint8)
+    if depth < 8:
+        per = 8 // depth
+        pad = (-width) % per
+        data = np.pad(data, ((0, 0), (0, pad)))
+        groups = data.reshape(height, -1, per)
+        shifts = np.array([8 - depth * (k + 1) for k in range(per)], dtype=np.uint8)
+        data = np.bitwise_or.reduce(groups << shifts, axis=2).astype(np.uint8)
+    rows = []
+    previous = None
+    for row in data:
+        raw = row.tobytes()
+        # filter 2 (Up) turns a repeated row into zeros; filter 0 otherwise
+        rows.append(b"\x02" + bytes(len(raw)) if raw == previous else b"\x00" + raw)
+        previous = raw
+    header = struct.pack(">IIBBBBB", width, height, depth, 3, 0, 0, 0)
+    plte = b"".join(bytes(c[:3]) for c in palette)
+    trns = bytes(c[3] for c in palette)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + _chunk(b"IHDR", header)
+        + _chunk(b"PLTE", plte)
+        + _chunk(b"tRNS", trns)
+        + _chunk(b"IDAT", zlib.compress(b"".join(rows), 9))
+        + _chunk(b"IEND", b"")
+    )
+
+
+def png_size(data: bytes) -> tuple[int, int]:
+    """Width and height from a PNG's header."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    return struct.unpack(">II", data[16:24])
+
+
+def png_palette(data: bytes) -> list[tuple[int, int, int, int]]:
+    """The palette of an indexed PNG with its alpha."""
+    at, plte, trns = 8, b"", b""
+    while at < len(data):
+        (length,) = struct.unpack(">I", data[at : at + 4])
+        kind = data[at + 4 : at + 8]
+        body = data[at + 8 : at + 8 + length]
+        if kind == b"PLTE":
+            plte = body
+        elif kind == b"tRNS":
+            trns = body
+        at += 12 + length
+    n = len(plte) // 3
+    return [
+        (plte[3 * k], plte[3 * k + 1], plte[3 * k + 2], trns[k] if k < len(trns) else 255)
+        for k in range(n)
+    ]
+
+
+def png_read(data: bytes) -> np.ndarray:
+    """Palette indices of an indexed PNG this module wrote (filters None and Up only)."""
+    width, height = png_size(data)
+    depth = data[24]
+    at, idat = 8, b""
+    while at < len(data):
+        (length,) = struct.unpack(">I", data[at : at + 4])
+        if data[at + 4 : at + 8] == b"IDAT":
+            idat += data[at + 8 : at + 8 + length]
+        at += 12 + length
+    raw = np.frombuffer(zlib.decompress(idat), dtype=np.uint8)
+    stride = (width * depth + 7) // 8
+    rows = raw.reshape(height, stride + 1)
+    out = np.empty((height, stride), dtype=np.uint8)
+    for i in range(height):
+        kind = rows[i, 0]
+        if kind == 0:
+            out[i] = rows[i, 1:]
+        elif kind == 2:
+            out[i] = rows[i, 1:] + (out[i - 1] if i else 0)
+        else:
+            raise ValueError(f"PNG filter {kind} is not one this module writes")
+    bits = np.unpackbits(out, axis=1)[:, : width * depth].reshape(height, width, depth)
+    weights = (1 << np.arange(depth - 1, -1, -1)).astype(np.uint8)
+    return (bits * weights).sum(axis=2).astype(np.uint8)
+
+
+# ---------------------------------------------------------------------------- tokens
+def token_colours(text: str, names: Iterable[str]) -> dict[str, str]:
+    out = {}
+    for name in names:
+        found = re.search(rf"{re.escape(name)}\s*:\s*(#[0-9a-fA-F]{{6}})\b", text)
+        if not found:
+            raise ValueError(f"token {name} not found in tokens.css")
+        out[name] = found.group(1).lower()
+    return out
+
+
+def rgb(hex_colour: str) -> tuple[int, int, int]:
+    return tuple(int(hex_colour[k : k + 2], 16) for k in (1, 3, 5))  # type: ignore[return-value]
+
+
+# ---------------------------------------------------------------------------- classes, rows
+def classify(depth: np.ndarray) -> np.ndarray:
+    """Palette index per depth: 0 no depth (NaN), 1 to 4 the publisher's classes."""
+    out = np.zeros(depth.shape, dtype=np.uint8)
+    wet = ~np.isnan(depth)
+    d = np.where(wet, depth, 0.0)
+    out[wet] = 1 + sum((d[wet] >= e).astype(np.uint8) for e in EDGES)
+    return out
+
+
+def mercator_y(lat: float | np.ndarray) -> Any:
+    return np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
+
+
+def row_repeats(north: float, row_deg: float, rows: int) -> list[int]:
+    """How many output rows each grid row gets so that output rows are evenly spaced in Web
+    Mercator y and none is skipped (statement step 5)."""
+    south = north - rows * row_deg
+    near_equator = min(abs(north), abs(south)) if north * south > 0 else 0.0
+    step = math.radians(row_deg) / math.cos(math.radians(near_equator))
+    y_n, y_s = float(mercator_y(north)), float(mercator_y(south))
+    count = math.ceil((y_n - y_s) / step)
+    centres = y_n - (np.arange(count) + 0.5) * (y_n - y_s) / count
+    lat = np.degrees(2 * np.arctan(np.exp(centres)) - np.pi / 2)
+    source = np.clip(np.floor((north - lat) / row_deg).astype(int), 0, rows - 1)
+    repeats = np.bincount(source, minlength=rows)
+    if (repeats == 0).any() or (repeats > 9).any():
+        raise ValueError("a grid row got no output row, or more than 9")
+    return [int(r) for r in repeats]
+
+
+def expand_rows(grid: np.ndarray, repeats: Sequence[int]) -> np.ndarray:
+    return np.repeat(grid, repeats, axis=0)
+
+
+# ---------------------------------------------------------------------------- the mosaic
+class Mosaic:
+    """The tiles' common grid: global column and row of every pixel (statement step 1)."""
+
+    def __init__(self, root: Path, tiles: Sequence[str] = TILES) -> None:
+        self.depth: dict[str, list[Tiff]] = {}
+        self.water: dict[str, Tiff] = {}
+        for tile in tiles:
+            self.depth[tile] = [Tiff(root / depth_name(tile, p)) for p in PERIODS]
+            self.water[tile] = Tiff(root / "Permanent_WaterBodies" / f"{tile}_permanent_water.tif")
+        first = self.depth[tiles[0]][0]
+        self.dx, self.dy = first.dx, first.dy
+        self.left = min(s[0].left for s in self.depth.values())
+        self.top = max(s[0].top for s in self.depth.values())
+        self.offset: dict[str, tuple[int, int]] = {}
+        for tile, stack in self.depth.items():
+            for t in [*stack, self.water[tile]]:
+                if not (math.isclose(t.dx, self.dx, abs_tol=1e-12) and t.same_grid(stack[0])):
+                    raise ValueError(f"{t.path.name}: not on the common grid")
+            col = (stack[0].left - self.left) / self.dx
+            row = (self.top - stack[0].top) / self.dy
+            if abs(col - round(col)) > 1e-3 or abs(row - round(row)) > 1e-3:
+                raise ValueError(f"{tile}: edges do not fall on the common grid")
+            self.offset[tile] = (round(col), round(row))
+
+    def close(self) -> None:
+        for stack in self.depth.values():
+            for t in stack:
+                t.close()
+        for t in self.water.values():
+            t.close()
+
+    def col(self, lon: float) -> float:
+        return (lon - self.left) / self.dx
+
+    def row(self, lat: float) -> float:
+        return (self.top - lat) / self.dy
+
+    def read(self, c0: int, r0: int, c1: int, r1: int) -> tuple[np.ndarray, np.ndarray]:
+        """Depths (period, row, col; NaN without a depth) and the water mask of a window."""
+        depths = np.full((len(PERIODS), r1 - r0, c1 - c0), np.nan, dtype=np.float32)
+        water = np.zeros((r1 - r0, c1 - c0), dtype=bool)
+        for tile, stack in self.depth.items():
+            tc, tr = self.offset[tile]
+            w = stack[0]
+            a0, a1 = max(c0, tc), min(c1, tc + w.width)
+            b0, b1 = max(r0, tr), min(r1, tr + w.height)
+            if a0 >= a1 or b0 >= b1:
+                continue
+            window = (a0 - tc, b0 - tr, a1 - tc, b1 - tr)
+            into = (slice(b0 - r0, b1 - r0), slice(a0 - c0, a1 - c0))
+            for k, t in enumerate(stack):
+                depths[(k, *into)] = as_depths(t.read(window), t.nodata)
+            m = self.water[tile]
+            raw = m.read(window)
+            values = raw.astype(np.float64)
+            inside = np.isfinite(values) & (values != 0)
+            if m.nodata is not None:
+                inside &= raw != np.asarray(m.nodata, dtype=raw.dtype)
+            water[into] = inside
+        return depths, water
+
+
+def _inside(adm0: Any, mosaic: Mosaic, c0: int, r0: int, candidates: np.ndarray) -> np.ndarray:
+    """Pixels of ``candidates`` (a boolean window) whose centre lies inside ADM0."""
+    import shapely
+
+    out = np.zeros(candidates.shape, dtype=bool)
+    rows, cols = np.nonzero(candidates)
+    if rows.size:
+        x = mosaic.left + (cols + c0 + 0.5) * mosaic.dx
+        y = mosaic.top - (rows + r0 + 0.5) * mosaic.dy
+        out[rows, cols] = shapely.contains_xy(adm0, x, y)
+    return out
+
+
+def _row_areas(mosaic: Mosaic, r0: int, r1: int) -> np.ndarray:
+    """Area in km² of one pixel in each row (sphere of radius EARTH_RADIUS_KM)."""
+    top = mosaic.top - np.arange(r0, r1) * mosaic.dy
+    bottom = top - mosaic.dy
+    s = np.abs(np.sin(np.radians(top)) - np.sin(np.radians(bottom)))
+    return EARTH_RADIUS_KM**2 * math.radians(mosaic.dx) * s
+
+
+def country_grid(mosaic: Mosaic, adm0: Any) -> dict[str, Any]:
+    """1 km class grids per period, the water grid and the counts (statement steps 1 to 4, 6)."""
+    import shapely
+
+    shapely.prepare(adm0)
+    west, south, east, north = adm0.bounds
+    k0 = math.floor(mosaic.col(west) / CELL)
+    k1 = math.ceil(mosaic.col(east) / CELL)
+    j0 = math.floor(mosaic.row(north) / CELL)
+    j1 = math.ceil(mosaic.row(south) / CELL)
+    rows, cols = j1 - j0, k1 - k0
+    classes = np.zeros((len(PERIODS), rows, cols), dtype=np.uint8)
+    water_cells = np.zeros((rows, cols), dtype=bool)
+    wet_pixels = np.zeros(len(PERIODS), dtype=np.int64)
+    area = np.zeros(len(PERIODS))
+    area_water = np.zeros(len(PERIODS))
+    water_area = 0.0
+    c0, c1 = k0 * CELL, k1 * CELL
+    for j in range(j0, j1, STRIP_CELLS):
+        jn = min(j1, j + STRIP_CELLS)
+        r0, r1 = j * CELL, jn * CELL
+        depths, water = mosaic.read(c0, r0, c1, r1)
+        wet_any = ~np.isnan(depths).all(axis=0)
+        inside = _inside(adm0, mosaic, c0, r0, wet_any | water)
+        water &= inside
+        row_km2 = _row_areas(mosaic, r0, r1)[:, None]
+        water_area += float((water * row_km2).sum())
+        shape = (jn - j, CELL, cols, CELL)
+        for k in range(len(PERIODS)):
+            d = np.where(inside, depths[k], np.nan)
+            wet = ~np.isnan(d)
+            wet_pixels[k] += int(wet.sum())
+            area[k] += float((wet * row_km2).sum())
+            area_water[k] += float(((wet & water) * row_km2).sum())
+            biggest = np.where(wet, d, -1.0).reshape(shape).max(axis=(1, 3))
+            classes[k, j - j0 : jn - j0] = classify(np.where(biggest < 0, np.nan, biggest))
+        share = water.reshape(shape).sum(axis=(1, 3)) / (CELL * CELL)
+        water_cells[j - j0 : jn - j0] = share >= WATER_SHARE
+        del depths, water, inside
+    north_edge = mosaic.top - j0 * CELL * mosaic.dy
+    west_edge = mosaic.left + k0 * CELL * mosaic.dx
+    return {
+        "classes": classes,
+        "water": water_cells,
+        "wet_pixels": wet_pixels,
+        "area_km2": area,
+        "area_in_water_km2": area_water,
+        "water_km2": water_area,
+        "bounds": (
+            west_edge,
+            north_edge - rows * CELL * mosaic.dy,
+            west_edge + cols * CELL * mosaic.dx,
+            north_edge,
+        ),
+        "row_deg": CELL * mosaic.dy,
+    }
+
+
+def box_grid(mosaic: Mosaic, adm0: Any, box: Sequence[float]) -> dict[str, Any]:
+    """90 m class grids per period and the water grid of a box (every pixel the box touches)."""
+    import shapely
+
+    shapely.prepare(adm0)
+    west, south, east, north = box
+    edge = 1e-9
+    c0, c1 = math.floor(mosaic.col(west) + edge), math.ceil(mosaic.col(east) - edge)
+    r0, r1 = math.floor(mosaic.row(north) + edge), math.ceil(mosaic.row(south) - edge)
+    depths, water = mosaic.read(c0, r0, c1, r1)
+    inside = _inside(adm0, mosaic, c0, r0, ~np.isnan(depths).all(axis=0) | water)
+    classes = np.stack([classify(np.where(inside, d, np.nan)) for d in depths])
+    return {
+        "classes": classes,
+        "water": water & inside,
+        "wet_pixels": classes.astype(bool).sum(axis=(1, 2)),
+        "bounds": (
+            mosaic.left + c0 * mosaic.dx,
+            mosaic.top - r1 * mosaic.dy,
+            mosaic.left + c1 * mosaic.dx,
+            mosaic.top - r0 * mosaic.dy,
+        ),
+        "row_deg": mosaic.dy,
+    }
+
+
+# ---------------------------------------------------------------------------- provinces
+def provinces(adm1: dict[str, Any]) -> dict[str, Any]:
+    import shapely
+
+    names = list(adm1)
+    simple = shapely.coverage_simplify(list(adm1.values()), SIMPLIFY_DEG)
+    simple = shapely.set_precision(simple, 10**-DECIMALS)
+    features = []
+    for name, shape in zip(names, simple, strict=True):
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {"name": name, "kind": "outline"},
+                "geometry": shape.__geo_interface__,
+            }
+        )
+    for name, shape in adm1.items():
+        p = shape.representative_point()
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {"name": name, "kind": "label"},
+                "geometry": {
+                    "type": "Point",
+                    "coordinates": [round(p.x, DECIMALS), round(p.y, DECIMALS)],
+                },
+            }
+        )
+    vertices = int(sum(shapely.get_num_coordinates(simple)))
+    return {"type": "FeatureCollection", "features": features}, vertices
+
+
+# ---------------------------------------------------------------------------- dates
+def _git(root: Path, *args: str) -> str:
+    done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=False)
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def git_dates(root: Path, files: Sequence[Path], today: str) -> dict[str, str]:
+    """``added`` and ``updated`` of a source's data files (statement step 8)."""
+    rel = [str(f.relative_to(root)) for f in files]
+    added_days = _git(root, "log", "--diff-filter=A", "--format=%cs", "--", *rel).split()
+    last = _git(root, "log", "-1", "--format=%cs", "--", *rel)
+    changed = _git(root, "status", "--porcelain", "--untracked-files=all", "--", *rel)
+    added = min(added_days) if added_days else today
+    updated = today if (changed or not last) else max(last, added)
+    return {"added": added, "updated": updated}
+
+
+# ---------------------------------------------------------------------------- the build
+def _at(document: Any, path: str) -> Any:
+    for part in path.split("."):
+        document = document[part]
+    return document
+
+
+def _image(index: np.ndarray, repeats: Sequence[int], palette: list[tuple[int, ...]]) -> bytes:
+    return png_indexed(expand_rows(index, repeats), palette)  # type: ignore[arg-type]
+
+
+def _corners(bounds: Sequence[float]) -> list[list[float]]:
+    w, s, e, n = (round(v, 9) for v in bounds)
+    return [[w, n], [e, n], [e, s], [w, s]]
+
+
+def build(
+    jrc_root: Path | None = None,
+    record_path: Path = RECORD,
+    out: Path = OUT,
+    tokens_path: Path = TOKENS,
+    root: Path = paths.ROOT,
+) -> dict[str, Any]:
+    started = time.perf_counter()
+    jrc_root = jrc_root or jrc_files.folder()
+    record = json.loads(record_path.read_text(encoding="utf-8"))
+    numbers = record["numbers"]
+    if list(numbers["tiles_meeting_adm0"]) != list(TILES):
+        raise ValueError(f"M1 names tiles {numbers['tiles_meeting_adm0']}, this page {TILES}")
+    found = moz_boundary.load(live=False)
+    colours = token_colours(tokens_path.read_text(encoding="utf-8"), [*CLASS_TOKENS, WATER_TOKEN])
+    depth_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS]
+    water_palette = [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)]
+
+    mosaic = Mosaic(jrc_root)
+    try:
+        country = country_grid(mosaic, found.adm0)
+        chokwe = box_grid(mosaic, found.adm0, CHOKWE)
+    finally:
+        mosaic.close()
+
+    expected = numbers["reader_country"]["with_depth"]
+    for k, p in enumerate(PERIODS):
+        if int(country["wet_pixels"][k]) != int(expected[str(p)]):
+            raise ValueError(
+                f"RP{p}: {int(country['wet_pixels'][k])} wet pixels inside ADM0 here, "
+                f"{expected[str(p)]} in the M1 record"
+            )
+
+    out.mkdir(parents=True, exist_ok=True)
+    written: dict[str, int] = {}
+
+    def put(name: str, data: bytes | str) -> None:
+        path = out / name
+        if isinstance(data, str):
+            write_text_atomic(path, data)
+            written[name] = len(data.encode("utf-8"))
+        else:
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_bytes(data)
+            tmp.replace(path)
+            written[name] = len(data)
+
+    views: dict[str, dict[str, Any]] = {}
+    for view, grid in (("country", country), ("chokwe", chokwe)):
+        repeats = row_repeats(grid["bounds"][3], grid["row_deg"], grid["classes"].shape[1])
+        files = {}
+        for k, p in enumerate(PERIODS):
+            name = f"{view}_rp{p}.png"
+            put(name, _image(grid["classes"][k], repeats, depth_palette))
+            files[str(p)] = name
+        put(f"{view}_water.png", _image(grid["water"].astype(np.uint8), repeats, water_palette))
+        views[view] = {
+            "files": files,
+            "water": f"{view}_water.png",
+            "bounds": [round(v, 9) for v in grid["bounds"]],
+            "coordinates": _corners(grid["bounds"]),
+            "grid": {
+                "rows": int(grid["classes"].shape[1]),
+                "cols": int(grid["classes"].shape[2]),
+                "row_deg": grid["row_deg"],
+                "pixels_per_cell": CELL if view == "country" else 1,
+                # one digit per grid row: the output rows it got (1 or 2)
+                "row_repeats": "".join(str(r) for r in repeats),
+            },
+        }
+
+    geo, vertices = provinces(found.adm1)
+    put("provinces.geojson", json.dumps(geo, separators=(",", ":"), ensure_ascii=False) + "\n")
+
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    jrc_files_written = [
+        out / n for n in written if n.startswith(("country_", "chokwe_")) and n.endswith(".png")
+    ]
+    versions = numbers["versions"]
+    bnd = numbers["boundary"]
+    legend_depth = {
+        "title": "Flood depth",
+        "unit": "m",
+        "edges": list(EDGES),
+        "classes": [
+            {"index": k + 1, "label": label, "token": token}
+            for k, (label, token) in enumerate(zip(CLASS_LABELS, CLASS_TOKENS, strict=True))
+        ],
+        "source_note": "The publisher's own four classes (README F02).",
+    }
+    legend_water = {
+        "title": "Permanent water",
+        "classes": [{"index": 1, "label": "lakes, reservoirs, wide rivers", "token": WATER_TOKEN}],
+    }
+    sources = [
+        {
+            "id": "jrc-flood-maps",
+            "title": "Global river flood hazard maps, version "
+            + versions["readme_dataset_version"],
+            "provider": "European Commission Joint Research Centre, Copernicus Emergency "
+            "Management Service (GloFAS)",
+            "short": "JRC flood maps",
+            "licence": "Open Database License 1.0 (README); CC BY 4.0 (copyright statement)",
+            "status": "draft",
+            **git_dates(root, sorted(jrc_files_written), today),
+            "caveats": list(LIMITATIONS[:4]),
+            "origin": "crc-lab",
+            "glofas_version": versions["glofas_version_from_r03"],
+            "readme_updated": versions["readme_last_update"],
+        },
+        {
+            "id": "cod-ab-moz",
+            "title": "Mozambique administrative boundaries (COD-AB)",
+            "provider": "OCHA, Humanitarian Data Exchange",
+            "short": "COD-AB",
+            "licence": bnd["licence"]["title"],
+            "status": "draft",
+            **git_dates(root, [out / "provinces.geojson"], today),
+            "caveats": ["Outlines simplified for display (about 500 m)."],
+            "origin": "crc-lab",
+            "dataset_date": bnd["dataset_date"],
+        },
+    ]
+    layers = []
+    for view, label in (("country", "whole country, about 1 km"), ("chokwe", "Chókwè, 90 m")):
+        v = views[view]
+        layers.append(
+            {
+                "id": f"depth-{view}",
+                "source_id": "jrc-flood-maps",
+                "title": f"River flood depth ({label})",
+                "group": "depth",
+                "view": view,
+                "kind": "image",
+                "files": v["files"],
+                "bounds": v["bounds"],
+                "coordinates": v["coordinates"],
+                "grid": v["grid"],
+                "legend": legend_depth,
+            }
+        )
+        layers.append(
+            {
+                "id": f"water-{view}",
+                "source_id": "jrc-flood-maps",
+                "title": f"Permanent water ({label})",
+                "group": "water",
+                "view": view,
+                "kind": "image",
+                "file": v["water"],
+                "bounds": v["bounds"],
+                "coordinates": v["coordinates"],
+                "grid": v["grid"],
+                "legend": legend_water,
+            }
+        )
+    layers.append(
+        {
+            "id": "provinces",
+            "source_id": "cod-ab-moz",
+            "title": "Province outlines",
+            "group": "provinces",
+            "view": None,
+            "kind": "geojson",
+            "file": "provinces.geojson",
+            "bounds": [round(v, DECIMALS) for v in found.adm0.bounds],
+            "legend": None,
+        }
+    )
+    manifest = {
+        "page": "mozambique",
+        "periods": list(PERIODS),
+        "default_period": DEFAULT_PERIOD,
+        "views": {
+            "country": {"title": "Whole country", "bounds": views["country"]["bounds"]},
+            "chokwe": {"title": "Chókwè and Guijá", "bounds": list(CHOKWE)},
+        },
+        "sources": sources,
+        "layers": layers,
+    }
+    put("layers.json", json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+
+    from_record = [
+        {"name": f"wet_pixels_in_country_rp{p}", "path": f"numbers.reader_country.with_depth.{p}"}
+        for p in PERIODS
+    ] + [
+        {"name": "wet_pixels_in_country_any", "path": "numbers.reader_country.wet"},
+        {"name": "provinces", "path": "numbers.boundary.adm1_count"},
+        {"name": "jrc_release", "path": "numbers.versions.readme_dataset_version"},
+        {"name": "glofas_version", "path": "numbers.versions.glofas_version_from_r03"},
+        {"name": "readme_licence", "path": "numbers.versions.readme_licence_a02"},
+        {"name": "record_created_at", "path": "created_at"},
+        {"name": "record_passed", "path": "passed"},
+    ]
+    for item in from_record:
+        item["value"] = _at(record, item["path"])
+    per_period = {
+        str(p): {
+            "wet_pixels": int(country["wet_pixels"][k]),
+            "wet_cells_1km": int(np.count_nonzero(country["classes"][k])),
+            "area_km2": round(float(country["area_km2"][k])),
+            "area_in_permanent_water_km2": round(float(country["area_in_water_km2"][k])),
+            "chokwe_wet_pixels": int(chokwe["wet_pixels"][k]),
+        }
+        for k, p in enumerate(PERIODS)
+    }
+    meta = {
+        "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "record": {"id": record["id"], "file": "site/flood/tests/records/m1.json"},
+        "versions": {
+            "jrc_maps": versions["readme_dataset_version"],
+            "glofas": versions["glofas_version_from_r03"],
+            "crc-sdk (M1)": record["software"]["crc-sdk"],
+            "crc-framework (M1)": record["software"]["crc-framework"],
+        },
+        "disclaimer": DISCLAIMER,
+        "limitations": list(LIMITATIONS),
+        "how_computed": f"{GITHUB}/docs/flood/reports/MZ1-jrc-hazard.md",
+        "generator": f"{GITHUB}/src/flood_lab/page_mozambique.py",
+        "from_record": from_record,
+        "computed": {
+            "periods": per_period,
+            "permanent_water_km2": round(country["water_km2"]),
+            "how": {
+                "wet_pixels": "pixels with a depth whose centre is inside ADM0; equals the "
+                "M1 record (checked at build)",
+                "wet_cells_1km": f"cells of {CELL} x {CELL} pixels with at least one such pixel",
+                "area_km2": f"sum of those pixels' areas on a sphere of radius "
+                f"{EARTH_RADIUS_KM} km",
+                "area_in_permanent_water_km2": "the part of area_km2 in the publisher's "
+                "permanent-water mask",
+            },
+        },
+        "parameters": {
+            "cell_pixels": CELL,
+            "chokwe_box": list(CHOKWE),
+            "class_edges_m": list(EDGES),
+            "water_share": WATER_SHARE,
+            "simplify_deg": SIMPLIFY_DEG,
+            "decimals": DECIMALS,
+        },
+        "provinces": {"vertices": vertices, "names": list(found.adm1)},
+        "reference": {
+            "name": f"wet_cells_1km_rp{DEFAULT_PERIOD}",
+            "value": per_period[str(DEFAULT_PERIOD)]["wet_cells_1km"],
+            "how": f"non-transparent cells of {views['country']['files'][str(DEFAULT_PERIOD)]}, "
+            "one row per grid row (row_repeats)",
+        },
+        "bytes": dict(sorted(written.items())),
+        "seconds": round(time.perf_counter() - started, 1),
+    }
+    put("meta.json", json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+
+    keep = set(written)
+    for p in out.iterdir():
+        if p.is_file() and p.name not in keep:
+            p.unlink()
+    return meta
+
+
+# ---------------------------------------------------------------------------- the site check
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None = None) -> list[str]:
+    """What ``check_site`` finds wrong with the committed page data (no cache needed)."""
+    where = data.relative_to(root) if data.is_relative_to(root) else data
+    manifest = json.loads((data / "layers.json").read_text(encoding="utf-8"))
+    meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
+    record = json.loads((root / meta["record"]["file"]).read_text(encoding="utf-8"))
+    tokens = (tokens_path or root / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
+    colours = token_colours(tokens, [*CLASS_TOKENS, WATER_TOKEN])
+    palettes = {
+        "depth": [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS],
+        "water": [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)],
+    }
+    found: list[str] = []
+    named = {"layers.json", "meta.json"}
+    source_ids = {s["id"] for s in manifest["sources"]}
+    for s in manifest["sources"]:
+        if not (DATE.match(s.get("added", "")) and DATE.match(s.get("updated", ""))):
+            found.append(f"{where}/layers.json: source {s['id']} lacks ISO dates")
+        elif s["added"] > s["updated"]:
+            found.append(f"{where}/layers.json: source {s['id']} updated before it was added")
+    for layer in manifest["layers"]:
+        if layer["source_id"] not in source_ids:
+            found.append(f"{where}/layers.json: layer {layer['id']} names no source")
+        files = list(layer.get("files", {}).values()) or [layer["file"]]
+        for name in files:
+            named.add(name)
+            path = data / name
+            if not path.is_file():
+                found.append(f"missing: {where}/{name}")
+                continue
+            if layer["kind"] != "image":
+                continue
+            png = path.read_bytes()
+            grid = layer["grid"]
+            size = (grid["cols"], sum(int(r) for r in grid["row_repeats"]))
+            if png_size(png) != size or len(grid["row_repeats"]) != grid["rows"]:
+                found.append(f"{where}/{name}: size {png_size(png)}, the manifest says {size}")
+            if png_palette(png) != palettes[layer["group"]]:
+                found.append(f"{where}/{name}: palette differs from site/shared/tokens.css")
+    present = {p.name for p in data.iterdir() if p.is_file()}
+    found += [f"not in layers.json: {where}/{n}" for n in sorted(present - named)]
+    for item in meta["from_record"]:
+        if _at(record, item["path"]) != item["value"]:
+            found.append(f"{where}/meta.json: {item['name']} differs from m1.json {item['path']}")
+    ref = meta["reference"]
+    depth = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
+    name = depth["files"][str(DEFAULT_PERIOD)]
+    if (data / name).is_file():
+        cells = png_read((data / name).read_bytes())
+        first = np.cumsum([0] + [int(r) for r in depth["grid"]["row_repeats"]])[:-1]
+        counted = int(np.count_nonzero(cells[first]))
+        if counted != ref["value"]:
+            found.append(f"{where}/{name}: {counted} wet cells, meta.json reference {ref['value']}")
+    return found
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--jrc", type=Path, default=None, help="the JRC cache folder")
+    parser.add_argument("--out", type=Path, default=OUT)
+    a = parser.parse_args(argv)
+    held = jrc_files.Publisher(a.jrc or jrc_files.folder(), live=False)
+    missing = [t for t in TILES if not held.has_tile(t)]
+    if missing:
+        print(
+            "page_mozambique: skipped, JRC tiles not in the cache: "
+            f"{', '.join(missing)} (run just flood-m1)"
+        )
+        return
+    m = build(a.jrc, out=a.out)
+    print(
+        json.dumps(
+            {
+                "reference": m["reference"],
+                "provinces": m["provinces"]["vertices"],
+                "bytes": m["bytes"],
+                "seconds": m["seconds"],
+            },
+            indent=1,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

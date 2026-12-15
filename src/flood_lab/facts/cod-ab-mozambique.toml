@@ -1,0 +1,103 @@
+id = "cod-ab-mozambique"
+title = "COD-AB Mozambique administrative boundaries (HDX cod-ab-moz)"
+publisher = "OCHA Humanitarian Data Exchange; source INE (Instituto Nacional de Estatistica)"
+checked_on = "2026-12-15"
+stage = "M1"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-2", "FR-4", "FR-5"]
+known_biases = "Administrative, not physical, boundaries; the coastline and islands follow the publisher's digitising. M1 counts a JRC pixel as inside the country when its centre lies inside ADM0, so pixels on the coast and border are split by that rule."
+
+[[fact]]
+name = "identifier"
+claimed = ""
+observed = "HDX dataset cod-ab-moz; resources moz_admin_boundaries in gdb.zip, shp.zip, geojson.zip and xlsx."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "resources: moz_admin_boundaries.gdb.zip (Geodatabase, 25589268), moz_admin_boundaries.shp.zip (SHP, 56232151), moz_admin_boundaries.geojson.zip (GeoJSON, 57064661), moz_admin_boundaries.xlsx (XLSX, 351138)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "File Geodatabase zip, the smallest resource with geometry, read through the CKAN API's resource URL."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "https://data.humdata.org/dataset/5e8d83a5-1210-49be-b7d9-cf286dbc15df/resource/2f9ddab9-0bdb-4a19-bf1d-38204fd141b0/download/moz_admin_boundaries.gdb.zip"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "CC BY-IGO (3.0 by the licence URL) (M0 inventory section 4)"
+observed = "license_id cc-by-igo; title Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO); licence URL of version 3.0 IGO."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "license_id: cc-by-igo; license_title: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO); license_url: http://creativecommons.org/licenses/by/3.0/igo/legalcode"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Layers moz_admin0 to moz_admin4, moz_admincapitals, moz_adminlines, moz_adminpoints. M1 reads moz_admin0 (1 feature, adm0_name) and moz_admin1 (11 features, adm1_name), EPSG:4326."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "layers listed by pyogrio in moz_admin_boundaries.gdb.zip: moz_admin0, moz_admin1, moz_admin2, moz_admin3, moz_admin4, moz_admincapitals, moz_adminlines, moz_adminpoints"
+note = "Read from the file, not the API page."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "ADM0 bounds 30.2173 to 40.8406 E, 26.8687 to 10.4722 S (computed from the file in M1)."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "moz_admin0 bounds (30.2173, -26.8687, 40.8406, -10.4722)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Dataset date 2025-01-01 to 2026-03-10."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "dataset_date: [2025-01-01T00:00:00 TO 2026-03-10T23:59:59]"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Package last modified 2026-12-08; gdb.zip resource last modified 2026-12-08T02:00:56."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "last_modified: 2026-12-08T02:01:35.391923; resource last_modified: 2026-12-08T02:00:56.050939"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of the gdb.zip copy held (below); HDX states no checksum."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+passage = "moz_admin_boundaries.gdb.zip sha256 d34f114edc0b6cbfbe0be2ec315f58e328574b587dc642c5a1f67b85f75386ad (25589268 bytes)"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/cod-ab/moz_admin_boundaries.gdb.zip"
+url = "https://data.humdata.org/dataset/5e8d83a5-1210-49be-b7d9-cf286dbc15df/resource/2f9ddab9-0bdb-4a19-bf1d-38204fd141b0/download/moz_admin_boundaries.gdb.zip"
+bytes = 25589268
+sha256 = "d34f114edc0b6cbfbe0be2ec315f58e328574b587dc642c5a1f67b85f75386ad"
+fetched_at = "2026-12-15T10:38:35Z"
+
+[[file]]
+path = "mozambique/cod-ab/package_show.json"
+url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-moz"
+bytes = 22423
+sha256 = "ae0fd919945277e5d95d9a2c35588a7f86e2acb948e86f7d818d8472733ed3a7"
+fetched_at = "2026-12-15T10:38:33Z"

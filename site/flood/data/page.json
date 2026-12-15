@@ -1784,32 +1784,11 @@
     "verdict": "pass"
    },
    {
-    "checks": 22,
-    "id": "v-plausibility",
-    "stage": "B2a",
-    "title": "Plausibility of the citywide flood release flood-nyc-v0.1 (B2a)",
-    "verdict": "fail"
-   },
-   {
-    "checks": 17,
-    "id": "v-sensitivity",
-    "stage": "B2b",
-    "title": "What-if analysis of the citywide flood release flood-nyc-v0.1 (B2b)",
-    "verdict": "not judged"
-   },
-   {
-    "checks": 29,
-    "id": "v-brooklyn",
-    "stage": "B3",
-    "title": "Plausibility of Brooklyn's own outputs F6 to F9 (B3)",
-    "verdict": "not judged"
-   },
-   {
-    "checks": 14,
-    "id": "v-outcomes",
-    "stage": "B4",
-    "title": "Outcomes analysis of the citywide flood release flood-nyc-v0.1 (B4)",
-    "verdict": "not judged"
+    "checks": 7,
+    "id": "fa",
+    "stage": "FA",
+    "title": "Component prototype: Hudson Avenue as three components through CRC",
+    "verdict": "pass"
    },
    {
     "checks": 4,
@@ -1823,27 +1802,6 @@
     "id": "c1",
     "stage": "C1",
     "title": "Coastal datum harness and hazard band (East River)",
-    "verdict": "pass"
-   },
-   {
-    "checks": 16,
-    "id": "c10",
-    "stage": "C10",
-    "title": "Coastal damage curves and the coastal year-loss table for buildings",
-    "verdict": "not judged"
-   },
-   {
-    "checks": 7,
-    "id": "c11",
-    "stage": "C11",
-    "title": "Rain plus coastal for buildings: year-loss table, VaR and CVaR",
-    "verdict": "pass"
-   },
-   {
-    "checks": 10,
-    "id": "c12",
-    "stage": "C12",
-    "title": "Oasis LMF cross-check of the coastal building loss",
     "verdict": "pass"
    },
    {
@@ -1903,11 +1861,60 @@
     "verdict": "not judged"
    },
    {
+    "checks": 16,
+    "id": "c10",
+    "stage": "C10",
+    "title": "Coastal damage curves and the coastal year-loss table for buildings",
+    "verdict": "not judged"
+   },
+   {
     "checks": 7,
-    "id": "fa",
-    "stage": "FA",
-    "title": "Component prototype: Hudson Avenue as three components through CRC",
+    "id": "c11",
+    "stage": "C11",
+    "title": "Rain plus coastal for buildings: year-loss table, VaR and CVaR",
     "verdict": "pass"
+   },
+   {
+    "checks": 10,
+    "id": "c12",
+    "stage": "C12",
+    "title": "Oasis LMF cross-check of the coastal building loss",
+    "verdict": "pass"
+   },
+   {
+    "checks": 11,
+    "id": "m1",
+    "stage": "M1",
+    "title": "Mozambique: JRC river flood maps through crc-sdk, in pieces, with the reader",
+    "verdict": "pass"
+   },
+   {
+    "checks": 22,
+    "id": "v-plausibility",
+    "stage": "B2a",
+    "title": "Plausibility of the citywide flood release flood-nyc-v0.1 (B2a)",
+    "verdict": "fail"
+   },
+   {
+    "checks": 17,
+    "id": "v-sensitivity",
+    "stage": "B2b",
+    "title": "What-if analysis of the citywide flood release flood-nyc-v0.1 (B2b)",
+    "verdict": "not judged"
+   },
+   {
+    "checks": 29,
+    "id": "v-brooklyn",
+    "stage": "B3",
+    "title": "Plausibility of Brooklyn's own outputs F6 to F9 (B3)",
+    "verdict": "not judged"
+   },
+   {
+    "checks": 14,
+    "id": "v-outcomes",
+    "stage": "B4",
+    "title": "Outcomes analysis of the citywide flood release flood-nyc-v0.1 (B4)",
+    "verdict": "not judged"
    }
   ],
   "sources": [
@@ -1923,6 +1930,32 @@
     "second_reader": null,
     "stage": "F8",
     "title": "Census block groups, 2010 and 2020 vintages (TIGERweb map services), Kings County"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "cod-ab-mozambique",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M1",
+    "title": "COD-AB Mozambique administrative boundaries (HDX cod-ab-moz)"
+   },
+   {
+    "facts": {
+     "confirmed": 0,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 8
+    },
+    "id": "copernicus-ems-emsr857",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M1",
+    "title": "Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)"
    },
    {
     "facts": {
@@ -2069,6 +2102,19 @@
     "second_reader": null,
     "stage": "F0",
     "title": "Post-tropical cyclone Ida (2021) flood map for New York City’s Jamaica Bay watershed"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 1,
+     "not applicable": 1,
+     "not checked": 0
+    },
+    "id": "jrc-glofas-flood-maps",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M1",
+    "title": "JRC / CEMS-GloFAS global river flood hazard maps 2.1.2 (Mozambique tiles)"
    },
    {
     "facts": {

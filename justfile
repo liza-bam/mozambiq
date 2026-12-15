@@ -33,6 +33,7 @@ regen:
     uv run --extra flood python -m flood_lab.page2
     uv run --extra flood python -m flood_lab.page_about
     uv run --extra flood python -m flood_lab.page_analyse
+    uv run --extra flood python -m flood_lab.page_mozambique
     uv run python -m data_source_check.build
     uv run python -m data_source_check.validation_tier --report-only
 
@@ -332,6 +333,10 @@ flood-validate-b4 *args:
 flood-citywide-page *args:
     uv run --extra flood python -m flood_lab.page_citywide {{args}}
 
+# Mozambique river flood: the map page's data (site/mozambique/data/) from the cached JRC tiles and the M1 record
+flood-mozambique-page *args:
+    uv run --extra flood python -m flood_lab.page_mozambique {{args}}
+
 # Flood citywide W5: open the workshop notebook locally with the engine (Jupyter Lab, repo environment)
 flood-nyc-notebook:
     uv run --extra flood --group dev jupyter lab docs/flood/notebooks/flood_nyc_start.ipynb
@@ -361,6 +366,13 @@ flood-fa:
 # Flood lab C0: coastal inventory and the rain-only regression
 flood-c0:
     uv run --extra flood python -m flood_lab.checks.c0_inventory
+    uv run python -m flood_lab.gallery
+
+# Mozambique M1: JRC river flood maps through crc-sdk in 0.5 degree pieces, with the independent
+# reader on every tile (fetches what the cache lacks when the JRC server answers; else reads the
+# local copy). Pass e.g. `--area gaza` or `--pieces 5`.
+flood-m1 *args:
+    uv run --extra flood python -m flood_lab.checks.m1_jrc_hazard {{args}}
     uv run python -m flood_lab.gallery
 
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)

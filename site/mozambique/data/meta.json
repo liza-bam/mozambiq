@@ -1,0 +1,214 @@
+{
+ "built_at": "2026-12-15T12:58:10Z",
+ "record": {
+  "id": "m1",
+  "file": "site/flood/tests/records/m1.json"
+ },
+ "versions": {
+  "jrc_maps": "2.1.2",
+  "glofas": "4.0",
+  "crc-sdk (M1)": "1.2.0",
+  "crc-framework (M1)": "1.2.0"
+ },
+ "disclaimer": "Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.",
+ "limitations": [
+  "The published maps assume no flood protection: dikes and levees are not in them.",
+  "They cover rivers draining 500 km² or more; flooding from smaller streams and from rain falling on the spot is not shown.",
+  "The JRC maps are built on the GloFAS v4.0 river-flow reanalysis; later stages of this study use v5.0, so their flows will differ from those behind this map.",
+  "The JRC's README gives the licence as the Open Database License 1.0; its copyright statement gives CC BY 4.0. The two differ; both ask for credit.",
+  "Country images show the deepest of about 120 pixels in each 1 km cell, so they overstate the wet area at that scale; the Chókwè and Guijá view shows every 90 m pixel."
+ ],
+ "how_computed": "https://github.com/shlyakh/crc-lab/blob/main/docs/flood/reports/MZ1-jrc-hazard.md",
+ "generator": "https://github.com/shlyakh/crc-lab/blob/main/src/flood_lab/page_mozambique.py",
+ "from_record": [
+  {
+   "name": "wet_pixels_in_country_rp10",
+   "path": "numbers.reader_country.with_depth.10",
+   "value": 6850491
+  },
+  {
+   "name": "wet_pixels_in_country_rp20",
+   "path": "numbers.reader_country.with_depth.20",
+   "value": 7195093
+  },
+  {
+   "name": "wet_pixels_in_country_rp50",
+   "path": "numbers.reader_country.with_depth.50",
+   "value": 7542206
+  },
+  {
+   "name": "wet_pixels_in_country_rp75",
+   "path": "numbers.reader_country.with_depth.75",
+   "value": 7671619
+  },
+  {
+   "name": "wet_pixels_in_country_rp100",
+   "path": "numbers.reader_country.with_depth.100",
+   "value": 7756204
+  },
+  {
+   "name": "wet_pixels_in_country_rp200",
+   "path": "numbers.reader_country.with_depth.200",
+   "value": 7940557
+  },
+  {
+   "name": "wet_pixels_in_country_rp500",
+   "path": "numbers.reader_country.with_depth.500",
+   "value": 8158305
+  },
+  {
+   "name": "wet_pixels_in_country_any",
+   "path": "numbers.reader_country.wet",
+   "value": 8158306
+  },
+  {
+   "name": "provinces",
+   "path": "numbers.boundary.adm1_count",
+   "value": 11
+  },
+  {
+   "name": "jrc_release",
+   "path": "numbers.versions.readme_dataset_version",
+   "value": "2.1.2"
+  },
+  {
+   "name": "glofas_version",
+   "path": "numbers.versions.glofas_version_from_r03",
+   "value": "4.0"
+  },
+  {
+   "name": "readme_licence",
+   "path": "numbers.versions.readme_licence_a02",
+   "value": "Open Data Commons Open Database License v1.0"
+  },
+  {
+   "name": "record_created_at",
+   "path": "created_at",
+   "value": "2026-12-15T12:46:41Z"
+  },
+  {
+   "name": "record_passed",
+   "path": "passed",
+   "value": true
+  }
+ ],
+ "computed": {
+  "periods": {
+   "10": {
+    "wet_pixels": 6850491,
+    "wet_cells_1km": 116619,
+    "area_km2": 55724,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 300280
+   },
+   "20": {
+    "wet_pixels": 7195093,
+    "wet_cells_1km": 118665,
+    "area_km2": 58508,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 332106
+   },
+   "50": {
+    "wet_pixels": 7542206,
+    "wet_cells_1km": 120961,
+    "area_km2": 61313,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 362921
+   },
+   "75": {
+    "wet_pixels": 7671619,
+    "wet_cells_1km": 121806,
+    "area_km2": 62359,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 374255
+   },
+   "100": {
+    "wet_pixels": 7756204,
+    "wet_cells_1km": 122394,
+    "area_km2": 63043,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 381247
+   },
+   "200": {
+    "wet_pixels": 7940557,
+    "wet_cells_1km": 123605,
+    "area_km2": 64535,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 394709
+   },
+   "500": {
+    "wet_pixels": 8158305,
+    "wet_cells_1km": 125201,
+    "area_km2": 66298,
+    "area_in_permanent_water_km2": 25177,
+    "chokwe_wet_pixels": 408784
+   }
+  },
+  "permanent_water_km2": 25192,
+  "how": {
+   "wet_pixels": "pixels with a depth whose centre is inside ADM0; equals the M1 record (checked at build)",
+   "wet_cells_1km": "cells of 11 x 11 pixels with at least one such pixel",
+   "area_km2": "sum of those pixels' areas on a sphere of radius 6371.0088 km",
+   "area_in_permanent_water_km2": "the part of area_km2 in the publisher's permanent-water mask"
+  }
+ },
+ "parameters": {
+  "cell_pixels": 11,
+  "chokwe_box": [
+   32.5,
+   -25.0,
+   33.5,
+   -24.0
+  ],
+  "class_edges_m": [
+   1.0,
+   3.0,
+   10.0
+  ],
+  "water_share": 0.5,
+  "simplify_deg": 0.005,
+  "decimals": 4
+ },
+ "provinces": {
+  "vertices": 8545,
+  "names": [
+   "Cabo Delgado",
+   "Cidade de Maputo",
+   "Gaza",
+   "Inhambane",
+   "Manica",
+   "Maputo",
+   "Nampula",
+   "Niassa",
+   "Sofala",
+   "Tete",
+   "Zambézia"
+  ]
+ },
+ "reference": {
+  "name": "wet_cells_1km_rp100",
+  "value": 122394,
+  "how": "non-transparent cells of country_rp100.png, one row per grid row (row_repeats)"
+ },
+ "bytes": {
+  "chokwe_rp10.png": 76532,
+  "chokwe_rp100.png": 80469,
+  "chokwe_rp20.png": 79154,
+  "chokwe_rp200.png": 79486,
+  "chokwe_rp50.png": 80506,
+  "chokwe_rp500.png": 78508,
+  "chokwe_rp75.png": 80686,
+  "chokwe_water.png": 16962,
+  "country_rp10.png": 61395,
+  "country_rp100.png": 62489,
+  "country_rp20.png": 61736,
+  "country_rp200.png": 62859,
+  "country_rp50.png": 62076,
+  "country_rp500.png": 63370,
+  "country_rp75.png": 62283,
+  "country_water.png": 8760,
+  "layers.json": 12747,
+  "provinces.geojson": 163572
+ },
+ "seconds": 20.5
+}

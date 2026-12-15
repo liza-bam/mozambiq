@@ -427,6 +427,7 @@ name = "crc-lab"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "crc-framework" },
     { name = "crc-sdk", extra = ["netcdf", "raster", "zarr"] },
     { name = "h3" },
@@ -472,6 +473,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "certifi", specifier = ">=2026.10.23" },
     { name = "cfgrib", marker = "extra == 'radar'", specifier = ">=0.9.15.1" },
     { name = "crc-framework", specifier = "==1.2.0" },
     { name = "crc-sdk", extras = ["zarr", "raster", "netcdf"], specifier = "==1.2.0" },

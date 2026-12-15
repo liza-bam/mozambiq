@@ -1,6 +1,6 @@
 # Deep Research reports, as received
 
-Reports Yuri ran in Claude Deep Research (2026-11-29, 2026-12-13), kept unedited so the checked notes can cite them.
+Reports Yuri ran in Claude Deep Research (2026-11-29, 2026-12-13, 2026-12-15), kept unedited so the checked notes can cite them.
 They are leads, not sources: a statement counts only once it has been opened at its cited source and
 entered in the checked note beside it.
 
@@ -16,6 +16,7 @@ entered in the checked note beside it.
 | `tx-radar-run3-2026-12-13.md` | Radar hail hazard inputs for ~250 plants in North-Central Texas (questions 10-14): MESH formulations, MRMS and MYRORSS archives, stochastic event sets, hail-stow lead time | `../tx-radar-run3-checked.md` (113 statements checked at the source: 50 [S] plus 20 in part, 27 [L], 12 [I], 2 not confirmed, 2 contradicted; conflicts with Stage R and proposals for R1-R13, V4, V6, J2 in §2-§3) |
 | `tx-costs-insurance-run4-2026-12-13.md` | Plant capital cost breakdown, hail and wind restoration times, resilience-measure costs and hail insurance pricing for ~250 Texas plants (questions 15-18) | `../tx-costs-insurance-run4-checked.md` (111 statements checked at the source: 61 [S] plus 12 in part, 29 [L], 5 not confirmed, 1 contradicted, 2 [I], 1 not tested; S&L Case 16 line items and the PUCT allowance now read at source, NREL per-category split not obtainable; proposals for CA1, M1, plant value and c in §4) |
 | `tx-tornado-fieldhail-run5-2026-12-13.md` | Tornado and downburst damage to utility-scale PV, and field against laboratory hail breakage (follow-ups to questions 6-8): documented events, restoration, fragility models, lab classes, Fort Bend and North Carolina field data | `../tx-tornado-fieldhail-run5-checked.md` (81 statements checked at the source: 35 [S] plus 10 in part, 19 [L], 4 not confirmed, 4 contradicted, 5 [I], 4 not tested; no in-swath tornado ratio and no field-to-lab ratio exist, so the `r(EF)` placeholders and the lab curves stay unchanged; proposals in §4) |
+| `mozambique-massingir-releases-2026-12-15.md` | Massingir Dam releases in the January 2026 Limpopo flood: where each reported figure comes from, the dam's outlet capacities, and boundary cases for the Chókwè model (FR-13) | `../mozambique-massingir-releases-checked.md` (13 statements: 9 [S], 3 [L], 1 [I]; three release cases replace five, 22,000 m³/s becomes a combined-flow check) |
 
 Papers downloaded for reading are not kept in the repository (copyright); they go in `local/papers/`,
 which is git-ignored.

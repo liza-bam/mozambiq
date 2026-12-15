@@ -213,9 +213,18 @@ def load_records(folder: Path) -> list[dict[str, Any]]:
     return sorted(found, key=lambda d: (_stage_key(d["stage"]), d["id"]))
 
 
-def _stage_key(stage: str) -> tuple[int, str]:
-    digits = stage[1:] if stage[:1] == "F" else ""
-    return (int(digits), stage) if digits.isdigit() else (10**6, stage)
+#: stage series in gallery order: flood lab (F), coastal (C), Mozambique (M); others after them
+STAGE_SERIES = ("F", "C", "M")
+
+
+def _stage_key(stage: str) -> tuple[int, int, str]:
+    """F stages, then C, then M, each by number (C2 before C10); anything else after, by name."""
+    series, digits = stage[:1], stage[1:]
+    if series in STAGE_SERIES and digits.isdigit():
+        return (STAGE_SERIES.index(series), int(digits), stage)
+    if series in STAGE_SERIES:  # a lettered stage such as FA: after the numbered ones of its series
+        return (STAGE_SERIES.index(series), 10**6, stage)
+    return (len(STAGE_SERIES), 0, stage)
 
 
 def figure_copy(figure: str, layout: Layout) -> tuple[Path, str]:

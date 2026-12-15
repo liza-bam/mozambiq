@@ -36,7 +36,9 @@ from pathlib import Path
 from time import sleep
 from typing import Any
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from data_source_check.core.http import urlopen
 
 ROOT = "https://noaa-ghcnh-pds.s3.amazonaws.com/hourly/access/by-year"
 USER_AGENT = "data-source-check"

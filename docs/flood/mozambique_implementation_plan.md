@@ -2,7 +2,8 @@
 
 **Status:** ready for implementation, 15 Dec 2026. Start with Scope A (M0 to M4) and stop for owner review.\
 **Path:** `docs/flood/mozambique_implementation_plan.md`\
-**Read first:** `docs/flood/mozambique_requirements.md`. Requirement IDs (FR-n) and section numbers (§n) refer to it.
+**Read first:** `docs/flood/mozambique_requirements.md`. Requirement IDs (FR-n) and section numbers (§n) refer to it.\
+**Revised:** 15 Dec 2026 after review (branch `docs/mozambique-review`).
 
 ## Ground rules
 
@@ -34,6 +35,8 @@
 | M11 | Walkthroughs and the checking page | FR-28, FR-29 | 12:00 |
 |  | **Scope B total** |  | **115:00** |
 
+Proposed, not scheduled: M1b, a GloFAS v5.0 check of the JRC maps (3:00, plus 4:00 conditional), described at the end of this plan.
+
 **Run order:** M0 → M1 → M2 → M3 → M4 → owner review → M5 → M6 → M7 → M8 → parameter freeze → M9 → M10 → M11. M6 and M7 do not depend on each other and may be swapped.
 
 ---
@@ -46,10 +49,10 @@
 2. Check whether `Impact` accepts two inputs. If not, record that rice loss reduces to a ratio in lab code (§4.3).
 3. Check whether any crc-sdk provider serves river discharge for Mozambique.
 4. Find the SFINCS and HydroMT-SFINCS versions, the sub-grid setup, the gallery and data-card formats, `provenance.json`, the page generators and the `crc_event_loss` types.
-5. Identify the operational GloFAS product that covers January 2026 and record whether it is v4 or v5. Test one v5.0 reanalysis download from the Early Warning Data Store.
+5. GloFAS versions: v5.0 became operational on 9 Dec 2026, so January 2026 is covered by v4.0; confirm on the Early Warning Data Store pages. Test one download each of the v5.0 reanalysis and of v4.0 for January 2026, at Combomune.
 6. Read the licence page of every §6 source marked "confirm" or "not verified"; record each.
-7. Check one file of each Scope A source downloads from this environment.
-8. Draft the two request messages for the owner to send: Fathom non-commercial maps, and the Mathe and Persson gauge series and model layers.
+7. Check one file of each Scope A source downloads from this environment, GLO-30 terrain for the Chókwè domain included (M3 baseline). First fix the lab's HTTPS reads: Python's standard library on the build Mac lacks the root certificate the JRC servers use (GlobalSign Root R46), so the lab's independent reader and the validation monitor cannot reach JRC; use the `certifi` bundle, as crc-sdk's `requests` does. Check 0 (15 Dec 2026) ran with `SSL_CERT_FILE` set to it.
+8. Draft the request messages for the owner to send: Fathom non-commercial maps; the Mathe and Persson gauge series, model layers and the Chókwè gauge zero; ARA-Sul's Massingir operating log and rating curves; DNGRH's national hydrological bulletins for 10 to 31 Jan 2026 (Q7, Q11).
 9. Confirm stage naming, package location and page location.
 
 **Files:** `docs/flood/mozambique_m0_inventory.md`.\
@@ -63,15 +66,15 @@
 **Steps**
 
 1. Tests first: tiles cover the national boundary; seven return periods present; dropped-pixel count per tile equals the independent reader's count on one test tile.
-2. Time one tile through the `JRC` provider. Extrapolate to the country; if over 90 minutes, take the fallback.
+2. Time one tile through the `JRC` provider and record peak memory. Check 0 read the Chókwè and Guijá box (110,392 pixels with a depth) in 46 s at 520 MB peak, about 0.5 GB per 100,000 pixels; a country read in one piece will not fit in 16 GB. Read in pieces of at most 1 million pixels with a depth. Extrapolate to the country; if over 90 minutes, or if any piece peaks above 8 GB, take the fallback.
 3. Read the country in tiles, cached with checksums; aggregate per tile and discard polygons.
 4. For any empty tile, check the publisher's coverage with the independent reader (finding CRC-024).
 5. Read the permanent-water and spurious-depth layers from the publisher's files (finding CRC-019); build both masks.
-6. Record the JRC map version and the GloFAS version behind it. Confirm crc-sdk serves 2.1.2, the publisher's current version.
+6. Record the JRC map version and the GloFAS version behind it (2.1.2 on the v4.0 reanalysis, as of 15 Dec 2026). Confirm crc-sdk still serves 2.1.2, the publisher's current version.
 7. Data cards for JRC, EMSR857 and COD-AB; record the JRC licence conflict as "differs".
 
-**Pass:** tests pass; cards complete; timing recorded.\
-**Fallback:** if the provider is too slow, read the country with the independent reader, run the provider on Gaza province and a random sample of tiles, and report the pixel-level agreement between the two.\
+**Pass:** tests pass; cards complete; timing and peak memory recorded.\
+**Fallback (expected):** if the provider is too slow or too large, read the country with the independent reader, run the provider on Gaza province and a random sample of tiles, and report the pixel-level agreement between the two.\
 **Cut:** the 75-year and 200-year maps.
 
 ## M2: Countrywide exposure by province (4:00)
@@ -98,7 +101,7 @@
 2. Build the scoring module once, for reuse in M9: masks in, scores with intervals out, one truth source at a time.
 3. Download the EMSR857 delineations that cover Chókwè and Guijá; record product IDs and acquisition times.
 4. Rasterise to the JRC grid; apply the permanent-water mask; restrict to mapped areas of interest.
-5. Score all seven return periods; plot CSI against return period; name the best match. Build a terrain-fill baseline (height above the nearest river cell, water level set to match the observed flooded area) and score it on the same footprint.
+5. Score all seven return periods; plot CSI against return period; name the best match. Build a terrain-fill baseline from GLO-30 terrain (height above the nearest river cell, water level set to match the observed flooded area) and score it on the same footprint. The terrain here is uncorrected; the vegetation and building correction comes in M5.
 6. Fractions skill score at window sizes of 1 to 64 cells; mark the skilful scale.
 7. Map of hits, misses and false alarms.
 
@@ -160,12 +163,12 @@
 
 **Steps**
 
-1. Extract GloFAS v5.0 daily flow at Combomune and on the Elefantes below Massingir for the 2000 and 2013 windows; note whether Massingir is in the v5 reservoir list.
-2. Extract the January 2026 Limpopo flow from the product identified in M0.
-3. Build the 2026 Elefantes branch as five cases peaking at 6,500, 9,600, 14,000, 17,000 and 22,000 m³/s, timed to the reported gate openings; tag as inferred.
+1. Extract GloFAS v5.0 daily flow at Combomune and on the Elefantes below Massingir for the 2000 and 2013 windows; note whether Massingir is in the v5 reservoir list. Record the GloFAS version on every hydrograph.
+2. Extract the January 2026 Limpopo flow from both GloFAS v4.0 and v5.0 where each covers it (M0 step 5); the version used is decided under Q13 before the M8 parameter freeze.
+3. Build the 2026 Elefantes branch as three cases peaking on 15 to 16 January at 10,000, 14,000 (central) and 17,000 m³/s, and optionally 15,000 m³/s. Shape each from the reported points: about 1,000 m³/s on 12 Jan, 8,000 on 14 Jan, the peak, 5,000 on 18 Jan, 6,500 on 19 Jan, about 3,000 on 21 Jan, then 1,000 to 3,000 to month-end. Do not hold a peak for days. Tag each "inferred from official statements" (requirements §6).
 4. Extract Google GRRR and GEOGLOWS flow at the same points, if reachable and licensed; pin version and date.
 5. Fit return levels per source with intervals; state record length and distribution; label extrapolations. Show GloFAS's published trend-adjusted v5.0 thresholds beside the lab's fit.
-6. Tabulate peaks and dates beside reported values for each event; flag disagreements.
+6. Tabulate peaks and dates beside reported values for each event; flag disagreements. For 2026, compare the Combomune flow plus each release case with the combined-flow checks of §6 (11,000 to 22,000 m³/s below the confluence on 15 to 16 Jan).
 7. Define the return-period inflow pairs for FR-21: 10, 20, 50 and 100 years from the GloFAS return levels, same return period on both branches, and one independent-peaks case at 100 years. Label the 100-year flow as extrapolated. Before M10, review with the owner whether to also run the GRRR and GEOGLOWS return levels (up to eight more runs).
 8. If the gauge series requested in M0 has arrived, compare it with all three sources.
 
@@ -201,7 +204,7 @@
 3. Score against each truth source with the M3 toolkit; score the JRC and terrain-fill baselines on the same footprint; compare by paired bootstrap.
 4. Report depth error against the FLEXTH rasters and level error against any SWOT or gauge levels.
 5. Apply the §8 verdict rules and record the result as found.
-6. Sensitivity runs: the four other release cases, dike crest ±0.5 m, roughness low and high, channel depth low and high.
+6. Sensitivity runs: the low and high release cases (and 15,000 m³/s if built), dike crest ±0.5 m, roughness low and high, channel depth low and high.
 7. Breach replay, only after step 5: locate breaches from before-and-after imagery or official records, open each at its observed time, rerun once, score beside the no-breach run. "Not judged" if none can be located.
 8. Error-budget figure for extent score, peak level and loss.
 
@@ -283,3 +286,38 @@ Work in this order; the cut line removes from the end.
 - The 2026 score will be most sensitive to the Elefantes release case and to dike crest levels.
 - Scores will differ between satellite sources by as much as between model variants.
 - Modelled affected population will exceed reported counts, because reports count people registered or assisted.
+
+---
+
+## Proposed addition, not approved: M1b, GloFAS v5.0 check of the JRC maps (3:00, plus 4:00 if part 2 runs)
+
+**Status:** proposal of 15 Dec 2026 for the owner's decision. Not in the schedule or the totals above. Q12 (15 Dec 2026) deferred comparing flows between GloFAS versions ("not right now", not a rule); this stage is that comparison. If accepted, it needs a new FR and a Q12 update in the requirements.
+
+**Why.** The JRC maps 2.1.2 are built on the GloFAS v4.0 reanalysis, and no JRC map built on v5.0 has been published or announced (searched 15 Dec 2026: JRC catalogue, JRC download folder and changelog, CEMS wiki, CEMS talks of Sep and Dec 2025). The countrywide result (M1, M2) labels JRC maps by v4.0 return periods. The Chókwè model (M7 to M10) uses v5.0 return levels. Rebuilding the global maps on v5.0 is out of scope: the JRC method runs LISFLOOD-FP at points every 2 km on every river above 500 km², for 7 return periods. This stage instead measures how far the v4.0 return periods differ from v5.0 in Mozambique. Where they differ, it relabels the JRC scenarios by their v5.0 return period, with no hydraulic runs.
+
+**Part 1: does v5.0 change the answer? (3:00)**
+
+1. Tests first: annual maxima from a synthetic daily series; a fitted return level matches a hand computation; v4.0 and v5.0 extracts share the same grid cell (both 0.05°).
+2. Download annual maxima of daily discharge from both reanalyses on the common period 1980 to 2025, for the Mozambique bounding box, from the Early Warning Data Store. Pin version and download date.
+3. Check points: Combomune, the Elefantes below Massingir, Chókwè, Xai-Xai, and the largest gauged or named reaches on the Zambezi, Save, Búzi, Púnguè, Licungo and Rovuma (one cell each, chosen on the drainage network by upstream area; record the cell and its upstream area for both versions).
+4. Fit the same distribution to both versions with CRC's fit (as in FR-14), on unadjusted maxima. Do not use GloFAS's published v5.0 thresholds here, because they are trend-adjusted. Show them beside the fit as context only.
+5. For each point, tabulate the v4.0 and v5.0 flows at 10, 20, 50, 100 and 500 years, the ratio v5/v4 with intervals, and the v5.0 return period of each v4.0 flow ("the JRC 100-year map is a v5.0 *n*-year map here").
+6. Note where reservoir modelling changed between versions (Massingir, Cahora Bassa, Kariba upstream). v5.0 models many more reservoirs, so a large ratio below a dam is expected and is not an error.
+
+**Decision rule (proposed, owner to confirm).** If every ratio at 10 to 100 years lies within the fit's 90% interval, or within ±15% where the interval is narrower, the countrywide result keeps the v4.0 labels and states that they are consistent with v5.0 at the checked points. Otherwise part 2 runs for the river systems that fail.
+
+**Part 2: relabel the JRC scenarios by v5.0 return period (4:00, only if part 1 fails somewhere)**
+
+1. Tests first: relabelling is the identity where v4.0 and v5.0 flows are equal; relabelled depth never decreases with return period in any cell (FR-21 rule).
+2. Map each JRC river reach to its GloFAS cell, and so to its river system from part 1. Use the coarsest assignment that holds: one shift per river system, not per pixel.
+3. For each failing system, assign each JRC map its v5.0 return period from the part 1 table. Interpolate depth between the bracketing JRC maps (in log return period) to produce depths at the standard return periods.
+4. Write the relabelled maps as a lab product, never as a JRC release: own data card, the JRC licence carried over (ODbL, see requirements §6), "derived from JRC 2.1.2 by return-period relabelling to GloFAS v5.0" in provenance. crc-sdk still reads only 2.1.2. The lab reads the relabelled rasters as its own files.
+5. Rerun the M2 province table for the affected provinces only. Show v4.0-labelled and v5.0-relabelled exposure side by side.
+6. Rescore the M3 Chókwè comparison with the relabelled maps. Report whether the best-matching return period moves.
+
+**Pass:** part 1 table with intervals produced, and the decision written down. If part 2 runs: tests pass, both exposure tables shown.\
+**Fallback:** the v4.0 reanalysis is no longer downloadable for the full period (it is a legacy version produced for 10 months after 9 Dec 2026): use the check points' v4.0 return levels from any pinned earlier extract, or stop and ask.\
+**Cut:** the northern rivers (Licungo, Rovuma); then part 2 step 6.\
+**Limitation to print if part 2 runs:** relabelling changes which flood a map stands for, not its shape. The inundated area still comes from v4.0-era hydrographs and JRC's terrain and channels. Where v5.0 changes flood volume or duration, not just peak, the relabelled map is an approximation.
+
+**Where it would sit:** after M1, before M2, in Scope A. Part 1 can also run at any later stage stop. If it waits until after M2, M2 is rerun only for the provinces part 2 touches.
