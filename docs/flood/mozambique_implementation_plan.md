@@ -164,7 +164,7 @@ Proposed, not scheduled: M1b, a GloFAS v5.0 check of the JRC maps (3:00, plus 4:
 **Steps**
 
 1. Extract GloFAS v5.0 daily flow at Combomune and on the Elefantes below Massingir for the 2000 and 2013 windows; note whether Massingir is in the v5 reservoir list. Record the GloFAS version on every hydrograph.
-2. Extract the January 2026 Limpopo flow from GloFAS v4.0 (M0 step 5).
+2. Extract the January 2026 Limpopo flow from both GloFAS v4.0 and v5.0 where each covers it (M0 step 5); the version used is decided under Q13 before the M8 parameter freeze.
 3. Build the 2026 Elefantes branch as three cases peaking on 15 to 16 January at 10,000, 14,000 (central) and 17,000 m³/s, and optionally 15,000 m³/s. Shape each from the reported points: about 1,000 m³/s on 12 Jan, 8,000 on 14 Jan, the peak, 5,000 on 18 Jan, 6,500 on 19 Jan, about 3,000 on 21 Jan, then 1,000 to 3,000 to month-end. Do not hold a peak for days. Tag each "inferred from official statements" (requirements §6).
 4. Extract Google GRRR and GEOGLOWS flow at the same points, if reachable and licensed; pin version and date.
 5. Fit return levels per source with intervals; state record length and distribution; label extrapolations. Show GloFAS's published trend-adjusted v5.0 thresholds beside the lab's fit.
