@@ -1,0 +1,285 @@
+# Mozambique flood lab: implementation plan
+
+**Status:** ready for implementation, 15 Dec 2026. Start with Scope A (M0 to M4) and stop for owner review.\
+**Path:** `docs/flood/mozambique_implementation_plan.md`\
+**Read first:** `docs/flood/mozambique_requirements.md`. Requirement IDs (FR-n) and section numbers (§n) refer to it.
+
+## Ground rules
+
+- Each stage writes its tests first and ends with a test-gallery entry carrying a verdict: pass, fail or not judged.
+- Time boxes are hard. At the limit, take the stage's cut line and move on.
+- File paths, module names and signatures are proposals. Stage M0 confirms them against the repo; the repo wins.
+- Stop and ask the owner in the situations listed at the end. Do not guess.
+- Scope B starts only after the owner has reviewed the Scope A result.
+- Tune on 2013 only. The 2026 run happens once, after the parameter hash is committed. Tuning code cannot read 2026 truth; a test enforces it.
+- Every parameter is tagged sourced, inferred, placeholder or verified. Every run records versions and input hashes (§8, rule 1).
+- Benchmark-only data stays in its own folder and never reaches `site/` or a commit.
+
+## Schedule
+
+| Stage | Work | Requirements | Time box |
+| --- | --- | --- | --- |
+| M0 | Inventory, CRC checks, licences, requests | FR-1 | 1:00 |
+| M1 | JRC hazard for Mozambique through crc-sdk | FR-2, FR-3, FR-4 | 3:30 |
+| M2 | Countrywide exposure by province | FR-4, FR-5, FR-6 | 4:00 |
+| M3 | Scoring toolkit and first Chókwè score | FR-7 | 6:00 |
+| M4 | Gallery, page, note | FR-8 | 2:00 |
+|  | **Scope A total** |  | **16:30** |
+| M5 | Domain, terrain, channel, dikes | FR-9, FR-10 | 17:00 |
+| M6 | Satellite inventory, truth set, depth from extents | FR-11, FR-12 | 16:00 |
+| M7 | Flow forcing, release cases, flow envelope | FR-13, FR-14 | 19:00 |
+| M8 | SFINCS build, timing, tuning on 2013 | FR-15, FR-16, FR-17 | 14:00 |
+| M9 | Held-out 2026 run, sensitivity, breach replay | FR-18, FR-19, FR-20 | 12:00 |
+| M10 | Hazard curves into CRC, damage, impact check, event losses | FR-21 to FR-27 | 25:00 |
+| M11 | Walkthroughs and the checking page | FR-28, FR-29 | 12:00 |
+|  | **Scope B total** |  | **115:00** |
+
+**Run order:** M0 → M1 → M2 → M3 → M4 → owner review → M5 → M6 → M7 → M8 → parameter freeze → M9 → M10 → M11. M6 and M7 do not depend on each other and may be swapped.
+
+---
+
+## M0: Inventory, CRC checks, licences, requests (1:00)
+
+**Steps**
+
+1. Read `docs/flood/crc-1.0-mapping.md` and the findings register; confirm each call in requirements §4 still behaves as recorded at crc-sdk 1.2.0.
+2. Check whether `Impact` accepts two inputs. If not, record that rice loss reduces to a ratio in lab code (§4.3).
+3. Check whether any crc-sdk provider serves river discharge for Mozambique.
+4. Find the SFINCS and HydroMT-SFINCS versions, the sub-grid setup, the gallery and data-card formats, `provenance.json`, the page generators and the `crc_event_loss` types.
+5. Identify the operational GloFAS product that covers January 2026 and record whether it is v4 or v5. Test one v5.0 reanalysis download from the Early Warning Data Store.
+6. Read the licence page of every §6 source marked "confirm" or "not verified"; record each.
+7. Check one file of each Scope A source downloads from this environment.
+8. Draft the two request messages for the owner to send: Fathom non-commercial maps, and the Mathe and Persson gauge series and model layers.
+9. Confirm stage naming, package location and page location.
+
+**Files:** `docs/flood/mozambique_m0_inventory.md`.\
+**Test:** the existing JRC regression and the Brooklyn rain regression pass unchanged.\
+**Pass:** inventory complete, both regressions pass, every Scope A source reachable.\
+**Fallback:** a Scope A source unreachable or not open: stop and ask.\
+**Cut:** step 3.
+
+## M1: JRC hazard for Mozambique through crc-sdk (3:30)
+
+**Steps**
+
+1. Tests first: tiles cover the national boundary; seven return periods present; dropped-pixel count per tile equals the independent reader's count on one test tile.
+2. Time one tile through the `JRC` provider. Extrapolate to the country; if over 90 minutes, take the fallback.
+3. Read the country in tiles, cached with checksums; aggregate per tile and discard polygons.
+4. For any empty tile, check the publisher's coverage with the independent reader (finding CRC-024).
+5. Read the permanent-water and spurious-depth layers from the publisher's files (finding CRC-019); build both masks.
+6. Record the JRC map version and the GloFAS version behind it. Confirm crc-sdk serves 2.1.2, the publisher's current version.
+7. Data cards for JRC, EMSR857 and COD-AB; record the JRC licence conflict as "differs".
+
+**Pass:** tests pass; cards complete; timing recorded.\
+**Fallback:** if the provider is too slow, read the country with the independent reader, run the provider on Gaza province and a random sample of tiles, and report the pixel-level agreement between the two.\
+**Cut:** the 75-year and 200-year maps.
+
+## M2: Countrywide exposure by province (4:00)
+
+**Steps**
+
+1. Tests first: a hand-computed 1 km cell; province totals sum to national; population total within 5% of the published figure.
+2. Load population, building footprints and cropland, each with a data card.
+3. For each return period and depth band, count people, buildings and cropland hectares per province, with and without the spurious-depth mask.
+4. Coverage check: flag provinces where footprints per person fall under half the national median.
+5. Screening rule for rice-growing areas: mark cells where the map depth implies full submergence; duration is not available at this stage and the output says so.
+6. Cross-check infrastructure exposure for Gaza and Chókwè against the Nirandjan database, if its licence allows.
+7. Write the province table and a national PMTiles layer.
+
+**Pass:** tests pass; coverage check reported.\
+**Fallback:** footprints missing for a province: report people and cropland only there, labelled.\
+**Cut first:** step 6; then depth bands (wet or dry only).
+
+## M3: Scoring toolkit and first Chókwè score (6:00)
+
+**Steps**
+
+1. Tests first, on synthetic fields with known answers: hit rate, false alarm ratio, CSI, bias, fractions skill score, block bootstrap and paired bootstrap.
+2. Build the scoring module once, for reuse in M9: masks in, scores with intervals out, one truth source at a time.
+3. Download the EMSR857 delineations that cover Chókwè and Guijá; record product IDs and acquisition times.
+4. Rasterise to the JRC grid; apply the permanent-water mask; restrict to mapped areas of interest.
+5. Score all seven return periods; plot CSI against return period; name the best match. Build a terrain-fill baseline (height above the nearest river cell, water level set to match the observed flooded area) and score it on the same footprint.
+6. Fractions skill score at window sizes of 1 to 64 cells; mark the skilful scale.
+7. Map of hits, misses and false alarms.
+
+**Pass:** score table with intervals and map produced. No pass or fail threshold; this is the baseline.\
+**Fallback:** no EMSR857 product over Chókwè: use the nearest product in the lower Limpopo and say so.\
+**Cut:** window sizes above 16 cells.
+
+## M4: Gallery, page, note (2:00)
+
+**Steps**
+
+1. Gallery entries for M0 to M3.
+2. One page: province map with a return-period selector; Chókwè comparison map; score table; disclaimer and §11 limitations.
+3. A one-page note for the owner: headline numbers, what surprised, what Scope B should change, and the measured crc-sdk read time.
+
+**Pass:** site check passes; note filed.\
+**Cut:** the return-period selector.
+
+---
+
+## M5: Domain, terrain, channel, dikes (17:00)
+
+**Steps**
+
+1. Fix and record the domain polygon (§7).
+2. Build terrain from Copernicus GLO-30; apply and document a vegetation and building correction.
+3. Derive the river centreline and widths; size the channel from a 2-year flow, following the reasoning of Neal et al. 2021 where width and slope allow.
+4. Trace dikes, main canals, road embankments and the Macarretane barrage from OSM and imagery.
+5. Run a DEM-based embankment detector (relative elevation, slope, curvature); reconcile with step 4 in the structure table.
+6. Assign crest levels from DEM ridges; tag each as placeholder.
+7. Map the old channels described by Spaliviero et al. 2014 and check they appear in the terrain.
+8. Cross-profiles across each dike and the channel.
+9. If benchmark terrain is present, plot the difference; never ship it.
+
+**Test:** every structure has a source and a decision; profiles show dikes above the floodplain; the channel is continuous.\
+**Pass:** test passes.\
+**Fallback:** dikes not visible in the DEM: carry two variants, with and without a uniform 2 m dike.\
+**Cut:** step 7, then step 9.
+
+## M6: Satellite inventory, truth set, depth from extents (16:00)
+
+**Steps**
+
+1. Inventory every acquisition over the domain for the three flood windows, from the §6 satellite table: sensor, time, coverage, cloud, access.
+2. Plot acquisition times against the M7 hydrographs once those exist; until then against reported peak dates.
+3. 2026: EMSR857 products; Copernicus Sentinel-1 flood monitoring; own water maps from NISAR and Sentinel-2 where usable; SWOT water levels.
+4. 2013: Landsat, MODIS, the Global Flood Database and the ASTER scene of 25 January; any analyst-made extents.
+5. 2000: the published Radarsat-1 extent, the Global Flood Database and MODIS.
+6. Keep each source as its own layer with its own data card. Do not merge.
+7. Build and publish the permanent-water mask.
+8. Run FLEXTH on each extent for a depth raster; record the DEM used.
+9. Put all 2026 layers where tuning code cannot read them; add the FR-16 test.
+
+**Pass:** acquisition table per event; at least one extent per event in the domain.\
+**Fallback:** an event with no extent is "not judged" for extent and used for level only.\
+**Cut:** own NISAR and Sentinel-2 water maps; then MODIS for 2013.
+
+## M7: Flow forcing, release cases, flow envelope (19:00)
+
+**Steps**
+
+1. Extract GloFAS v5.0 daily flow at Combomune and on the Elefantes below Massingir for the 2000 and 2013 windows; note whether Massingir is in the v5 reservoir list.
+2. Extract the January 2026 Limpopo flow from the product identified in M0.
+3. Build the 2026 Elefantes branch as five cases peaking at 6,500, 9,600, 14,000, 17,000 and 22,000 m³/s, timed to the reported gate openings; tag as inferred.
+4. Extract Google GRRR and GEOGLOWS flow at the same points, if reachable and licensed; pin version and date.
+5. Fit return levels per source with intervals; state record length and distribution; label extrapolations. Show GloFAS's published trend-adjusted v5.0 thresholds beside the lab's fit.
+6. Tabulate peaks and dates beside reported values for each event; flag disagreements.
+7. Define the return-period inflow pairs for FR-21: 10, 20, 50 and 100 years from the GloFAS return levels, same return period on both branches, and one independent-peaks case at 100 years. Label the 100-year flow as extrapolated. Before M10, review with the owner whether to also run the GRRR and GEOGLOWS return levels (up to eight more runs).
+8. If the gauge series requested in M0 has arrived, compare it with all three sources.
+
+**Test:** hydrographs are continuous and non-negative; peak dates fall inside the reported flood windows.\
+**Pass:** test passes; envelope table produced.\
+**Fallback:** GloFAS misses an event peak by more than 5 days or a factor of 2: stop and ask.\
+**Cut:** GEOGLOWS; then GRRR.
+
+## M8: SFINCS build, timing, tuning on 2013 (14:00)
+
+**Steps**
+
+1. Scripted build with HydroMT-SFINCS in sub-grid mode: grid, sub-grid tables, roughness from land cover, structures from M5, boundaries from M7.
+2. Time one run; fix the grid so one event run takes under 20 minutes on the owner's laptop.
+3. Write depth, duration above 0.1, 0.5 and 1.0 m, and maximum velocity for every run.
+4. Run 2013 with defaults; score against each 2013 truth source.
+5. Tune channel depth, floodplain roughness and dike crest offset within logged ranges, at most 12 runs.
+6. If manual tuning does not converge, consider Bayesian calibration on binary flood extents (Balbi and Lallemant 2023) within the same run cap.
+7. Run 2000 once with the tuned set; report level and extent as a check.
+8. Freeze the parameter set; commit it with its hash.
+
+**Test:** mass balance closes within 1%; no 2026 file is opened; frozen parameters lie inside their ranges.\
+**Pass:** tests pass and the hash commit exists.\
+**Fallback:** 2013 does not reach CSI 0.40 after tuning: stop and ask before M9.\
+**Cut:** step 6.
+
+## M9: Held-out 2026 run, sensitivity, breach replay (12:00)
+
+**Steps**
+
+1. Rank the 2026 truth sources by the written criteria in §8 and commit the ranking table.
+2. Run January 2026 once with the frozen set and the central release case.
+3. Score against each truth source with the M3 toolkit; score the JRC and terrain-fill baselines on the same footprint; compare by paired bootstrap.
+4. Report depth error against the FLEXTH rasters and level error against any SWOT or gauge levels.
+5. Apply the §8 verdict rules and record the result as found.
+6. Sensitivity runs: the four other release cases, dike crest ±0.5 m, roughness low and high, channel depth low and high.
+7. Breach replay, only after step 5: locate breaches from before-and-after imagery or official records, open each at its observed time, rerun once, score beside the no-breach run. "Not judged" if none can be located.
+8. Error-budget figure for extent score, peak level and loss.
+
+**Pass:** verdict recorded and figure produced, whatever the verdict.\
+**Fallback:** none. Do not retune after seeing the 2026 score.\
+**Cut:** roughness sensitivity.
+
+## M10: Hazard curves into CRC, damage, impact check, event losses (25:00)
+
+Work in this order; the cut line removes from the end.
+
+**Steps**
+
+1. Tests first: a hand-computed building, hectare and road segment; a non-decreasing check on every cell.
+2. Return-period runs at the four M7 inflow pairs, with the independent-peaks run reported as a sensitivity and not loaded; apply a running maximum per cell; load with `Dataset.from_raster`.
+3. Assets: buildings, population cells, crop cells, roads, bridges, power and health sites as `Assets`.
+4. Buildings: three curve families as `Impact.tabulated`; expected annual damage and per-event damage; report the spread.
+5. People affected by depth band and district for each event. Also tabulate hectares per land-cover class in the Mathe and Persson depth classes (§7), for the comparison in M11.
+6. Crops: rice by depth, duration and growth stage; maize with a duration sensitivity; calendar and prices tagged as placeholder.
+7. Infrastructure: curves from the Nirandjan database; assets with no fitting curve stay as counts.
+8. Impact check: one row per quantity and per source, with definition, ratio and verdict; district figures for Chókwè and Guijá looked up here.
+9. Event-loss table for the three events in the `crc_event_loss` format; loss distribution through `Distribution.empirical` where an annual view is shown.
+
+**Pass:** tests pass; ratio table complete; event-loss totals equal the damage sums.\
+**Fallback:** only national figures exist: compare shares and mark "not judged".\
+**Cut:** power assets; then bridges; then the maize duration sensitivity.
+
+## M11: Walkthroughs and the checking page (12:00)
+
+**Steps**
+
+1. Four explainer pages: data, model, verification, damage.
+2. Three-flood comparison maps; animated 2026 inundation with hydrograph and satellite acquisition times; loss breakdown with curve-family spread.
+3. The "how it was checked" page: one entry per §8 protocol rule, linked to evidence; the comparison with Mathe and Persson 2026.
+4. Fresh-eyes review of each page; file the note and fix what it finds.
+5. Update `AGENTS.md`, the flood plan index and the release notes; propose the upstream items of §4.4 as a short note.
+
+**Pass:** site check passes; review notes filed.\
+**Cut:** the animation.
+
+---
+
+## Definition of done
+
+**Scope A**
+
+- M0 to M4 have gallery entries.
+- Province table and Chókwè baseline score with intervals are on the page.
+- Data cards exist for every source used.
+- Existing regressions unchanged.
+
+**Scope B**
+
+- M5 to M11 have verdicts.
+- The parameter-hash commit precedes the first model run on 2026.
+- The 2026 held-out verdict is published with the error budget.
+- The impact ratio table is complete.
+- Every §8 protocol rule has evidence linked from the checking page.
+- `provenance.json` is complete; no benchmark-only data is in `site/` or a commit.
+
+## Stop and ask; do not guess
+
+- A Scope A source is unreachable, or its licence page does not allow redistribution.
+- An existing regression changes.
+- The JRC provider returns no data, a different version, or cannot finish the country inside its box and the fallback also fails.
+- No EMSR857 product covers Chókwè.
+- No operational flow product covers January 2026.
+- GloFAS misses an event peak by more than 5 days or a factor of 2.
+- One SFINCS run exceeds its time box at the coarsest acceptable grid.
+- 2013 does not reach CSI 0.40 after tuning.
+- Anything would require running the model on 2026 before the hash commit, or retuning after it.
+- A reported figure used in requirements §14 cannot be found at its source.
+- The run cap of 40 would be exceeded.
+
+## Expected shape of the result (a prior to test, not a result)
+
+- The JRC map will over-predict extent where dikes held and under-predict where they breached.
+- The best-matching JRC return period for 2026 will be at or above 100 years.
+- The 2026 score will be most sensitive to the Elefantes release case and to dike crest levels.
+- Scores will differ between satellite sources by as much as between model variants.
+- Modelled affected population will exceed reported counts, because reports count people registered or assisted.
