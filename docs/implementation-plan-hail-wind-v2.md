@@ -95,6 +95,9 @@ Research run 1 (re-run, checked 2026-12-13 in `docs/research/tx-wind-run1-checke
 
 Estimate: 3–4 hours of agent time.
 
+J.1 and J.2 built 2026-12-15 on `hail/next` (start agreed by Yuri the same day): `src/crc_lab/joint/`, `just joint`,
+report 9 (`docs/reports/9-joint-hail-wind.md`), algorithms §49. V.1 and V.2 wait for review of report 9 (J-b, J-c).
+
 ### CA and M (after research run 4)
 
 As in `docs/plan-wind-radar-components.md` §C and §M, with `p_stow`'s three factors as the reliability
@@ -113,7 +116,7 @@ measure. Estimate: 4–6 hours of agent time.
 | W-c | Altus AFB USW00013902 left out of the gust fits and pools by default (step in 2007, report 7w §14); `--exclude` adds, `--no-default-exclude` overrides. Report 7w §15 |
 | W-d (2026-12-13, Yuri) | A station whose thunderstorm annual maxima sit at the 25-kt reporting floor in more than half its complete years is left out of the fits and pools by default (statewide: 4 of 117; none in the pilot box, largest share 0.04); `--keep-censored` overrides |
 | W-e (2026-12-14, Yuri) | Thunderstorm annual maxima censored at the 25-kt floor are left out of samples and pools (years without peak-wind remarks; `docs/reports/7w-censored-years.md`); W-d applies only with `--censored-at-floor`. A station needs 15 measured years for its own curve; with 10 to 14 it joins its region's pool only (5 stations) |
-| W-f (2026-12-14, Yuri) | Review rule: a thunderstorm peak of 50 kt or more whose report names no thunderstorm or precipitation, with no peak of 30 kt or more at another station within 150 km and 2 h, goes to a review list (`data/wind/summary.json` "review") instead of the sample; the year takes its next peak (`docs/reports/7m-wind-measurement.md`). 2026-12-15, Yuri: blowing dust or sand and haze in the report count as weather, so dry thunderstorm winds such as Lubbock 15 April 2003 and Holloman stay in the sample |
+| W-f (2026-12-14, Yuri) | Review rule: a thunderstorm peak of 50 kt or more whose report names no thunderstorm or precipitation, with no peak of 30 kt or more at another station within 150 km and 2 h, goes to a review list (`data/wind/summary.json` "review") instead of the sample; the year takes its next peak (`docs/reports/7m-wind-measurement.md`). 2026-12-15, Yuri: blowing dust or sand and haze in the report count as weather, so dry thunderstorm winds such as Lubbock 15 April 2003 and Holloman stay in the sample. 2026-12-15, Yuri (second change): a begin or end time of a thunderstorm or rain in the remarks also counts (Lubbock 22 April 2001, `TSE45RAB0355E20`); the review list goes from 21 to 10 peaks and North Central's 78 plants return to 35.9 m/s (report 7m) |
 
 After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
 

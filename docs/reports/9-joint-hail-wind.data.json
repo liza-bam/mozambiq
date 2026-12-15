@@ -1,0 +1,1726 @@
+{
+ "built_at":"2026-12-15T11:28:26+00:00",
+ "versions":{
+  "crc-sdk":"1.2.0",
+  "crc-framework":"1.2.0"
+ },
+ "inputs":{
+  "wind_summary_built_at":"2026-12-15T10:49:20+00:00",
+  "radar":"data/assets/radar_r_north",
+  "daytime_cache":"data/cache/mrms-daytime"
+ },
+ "parameters":{
+  "radius_km":20.0,
+  "window_min":30.0,
+  "mesh_bins":[
+   "19-29",
+   "29-45",
+   "45-55",
+   "55-65",
+   "65+"
+  ],
+  "thresholds":{
+   "wind_trigger_low":{
+    "ms":13.4,
+    "label":"30 mph: sensor wind-stow trigger, low end (Sandia)",
+    "tag":"[S] run 2 #16"
+   },
+   "wind_trigger_high":{
+    "ms":16.7,
+    "label":"37.3 mph: sensor wind-stow trigger, high end (Sandia)",
+    "tag":"[S] run 2 #16"
+   },
+   "vde_hail_stow":{
+    "ms":30.0,
+    "label":"67 mph: VDE's design check in hail stow",
+    "tag":"[S] run 2 #47"
+   },
+   "rohr_flat":{
+    "ms":40.0,
+    "label":"40 m/s: Rohr et al., galloping when stowed flat (upper bound)",
+    "tag":"[S] run 2 #1"
+   }
+  },
+  "floor_ms":13.2
+ },
+ "stations":{
+  "in_d1":118,
+  "in_study_area":84
+ },
+ "eras":{
+  "mrms_aws":{
+   "label":"MRMS, AWS from 2020-10-14",
+   "span_years":5.2
+  },
+  "mrms_isu":{
+   "label":"MRMS, Iowa State 2019-09-28 to 2020-10-13",
+   "span_years":1.04
+  },
+  "myrorss":{
+   "label":"MYRORSS 1998-2011 (raw MESH, not era-mapped)",
+   "span_years":13.68
+  }
+ },
+ "swaths":187501,
+ "events":{
+  "all":14956,
+  "by_era":{
+   "myrorss":10350,
+   "mrms_aws":3853,
+   "mrms_isu":753
+  },
+  "by_gust_state":{
+   "peak":5717,
+   "not_measured":5604,
+   "below_floor":3635
+  },
+  "by_timing_mrms_aws":{
+   "no_gust_peak":1771,
+   "coincident":1024,
+   "gust_outside_daytime":694,
+   "apart":328,
+   "no_daytime_mesh":36
+  }
+ },
+ "samples":{
+  "all_eras":{
+   "table":[
+    {
+     "mesh_class":"19-29",
+     "events":3819,
+     "with_peak":2227,
+     "gust_median_ms":18.0,
+     "gust_p90_ms":24.7,
+     "gust_max_ms":43.6,
+     "n_wind_trigger_low":2168,
+     "share_wind_trigger_low":0.5677,
+     "n_wind_trigger_high":1363,
+     "share_wind_trigger_high":0.3569,
+     "n_vde_hail_stow":52,
+     "share_vde_hail_stow":0.0136,
+     "n_rohr_flat":2,
+     "share_rohr_flat":0.0005
+    },
+    {
+     "mesh_class":"29-45",
+     "events":3629,
+     "with_peak":2246,
+     "gust_median_ms":18.5,
+     "gust_p90_ms":26.0,
+     "gust_max_ms":52.4,
+     "n_wind_trigger_low":2200,
+     "share_wind_trigger_low":0.6062,
+     "n_wind_trigger_high":1475,
+     "share_wind_trigger_high":0.4064,
+     "n_vde_hail_stow":68,
+     "share_vde_hail_stow":0.0187,
+     "n_rohr_flat":4,
+     "share_rohr_flat":0.0011
+    },
+    {
+     "mesh_class":"45-55",
+     "events":887,
+     "with_peak":582,
+     "gust_median_ms":19.1,
+     "gust_p90_ms":26.5,
+     "gust_max_ms":50.9,
+     "n_wind_trigger_low":572,
+     "share_wind_trigger_low":0.6449,
+     "n_wind_trigger_high":414,
+     "share_wind_trigger_high":0.4667,
+     "n_vde_hail_stow":22,
+     "share_vde_hail_stow":0.0248,
+     "n_rohr_flat":2,
+     "share_rohr_flat":0.0023
+    },
+    {
+     "mesh_class":"55-65",
+     "events":526,
+     "with_peak":356,
+     "gust_median_ms":19.1,
+     "gust_p90_ms":26.5,
+     "gust_max_ms":37.1,
+     "n_wind_trigger_low":351,
+     "share_wind_trigger_low":0.6673,
+     "n_wind_trigger_high":246,
+     "share_wind_trigger_high":0.4677,
+     "n_vde_hail_stow":15,
+     "share_vde_hail_stow":0.0285,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"65+",
+     "events":491,
+     "with_peak":306,
+     "gust_median_ms":19.5,
+     "gust_p90_ms":27.2,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":303,
+     "share_wind_trigger_low":0.6171,
+     "n_wind_trigger_high":233,
+     "share_wind_trigger_high":0.4745,
+     "n_vde_hail_stow":19,
+     "share_vde_hail_stow":0.0387,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.002
+    },
+    {
+     "mesh_class":"all",
+     "events":9352,
+     "with_peak":5717,
+     "gust_median_ms":18.4,
+     "gust_p90_ms":25.7,
+     "gust_max_ms":52.4,
+     "n_wind_trigger_low":5594,
+     "share_wind_trigger_low":0.5982,
+     "n_wind_trigger_high":3731,
+     "share_wind_trigger_high":0.399,
+     "n_vde_hail_stow":176,
+     "share_vde_hail_stow":0.0188,
+     "n_rohr_flat":9,
+     "share_rohr_flat":0.001
+    }
+   ],
+   "cases":{
+    "hail_stow_events":9352,
+    "hail_first":{
+     "gust_at_or_above_vde_67mph":{
+      "events":176,
+      "share":0.0188
+     },
+     "gust_at_or_above_rohr_40ms":{
+      "events":9,
+      "share":0.001
+     }
+    },
+    "wind_first":{
+     "leaves_hail_stow_at_30mph":{
+      "events":5594,
+      "share":0.5982
+     },
+     "leaves_hail_stow_at_37_3mph":{
+      "events":3731,
+      "share":0.399
+     },
+     "and_mesh_45mm_or_more_at_37_3mph":{
+      "events":893,
+      "share":0.0955
+     }
+    }
+   },
+   "j4":{
+    "mesh_55_65_events":526,
+    "gust_at_or_above_67mph":15,
+    "largest_gust_ms":37.1,
+    "events_over":[
+     {
+      "station":"USW00003927",
+      "day":"2024-05-28",
+      "mesh_mm":59.9,
+      "gust_ms":34.5
+     },
+     {
+      "station":"USW00003954",
+      "day":"2011-07-13",
+      "mesh_mm":58.1,
+      "gust_ms":31.6
+     },
+     {
+      "station":"USW00003954",
+      "day":"2023-05-14",
+      "mesh_mm":55.9,
+      "gust_ms":30.1
+     },
+     {
+      "station":"USW00003981",
+      "day":"2005-06-06",
+      "mesh_mm":58.8,
+      "gust_ms":33.9
+     },
+     {
+      "station":"USW00003991",
+      "day":"2023-03-03",
+      "mesh_mm":58.0,
+      "gust_ms":30.9
+     },
+     {
+      "station":"USW00013902",
+      "day":"2011-11-08",
+      "mesh_mm":61.9,
+      "gust_ms":37.1
+     },
+     {
+      "station":"USW00013967",
+      "day":"2023-07-09",
+      "mesh_mm":58.2,
+      "gust_ms":32.2
+     },
+     {
+      "station":"USW00023007",
+      "day":"2006-05-10",
+      "mesh_mm":57.7,
+      "gust_ms":30.2
+     },
+     {
+      "station":"USW00023007",
+      "day":"2006-06-17",
+      "mesh_mm":63.9,
+      "gust_ms":32.3
+     },
+     {
+      "station":"USW00023034",
+      "day":"2024-05-24",
+      "mesh_mm":56.6,
+      "gust_ms":32.4
+     },
+     {
+      "station":"USW00023047",
+      "day":"2001-04-07",
+      "mesh_mm":58.7,
+      "gust_ms":33.9
+     },
+     {
+      "station":"USW00023047",
+      "day":"2004-06-22",
+      "mesh_mm":58.4,
+      "gust_ms":31.3
+     },
+     {
+      "station":"USW00023047",
+      "day":"2024-06-26",
+      "mesh_mm":56.7,
+      "gust_ms":35.0
+     },
+     {
+      "station":"USW00053952",
+      "day":"2023-09-25",
+      "mesh_mm":59.2,
+      "gust_ms":35.0
+     },
+     {
+      "station":"USW00093987",
+      "day":"2010-06-03",
+      "mesh_mm":64.1,
+      "gust_ms":30.1
+     }
+    ]
+   }
+  },
+  "mrms":{
+   "table":[
+    {
+     "mesh_class":"19-29",
+     "events":1661,
+     "with_peak":1054,
+     "gust_median_ms":18.5,
+     "gust_p90_ms":25.7,
+     "gust_max_ms":41.7,
+     "n_wind_trigger_low":1018,
+     "share_wind_trigger_low":0.6129,
+     "n_wind_trigger_high":692,
+     "share_wind_trigger_high":0.4166,
+     "n_vde_hail_stow":31,
+     "share_vde_hail_stow":0.0187,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0006
+    },
+    {
+     "mesh_class":"29-45",
+     "events":1464,
+     "with_peak":970,
+     "gust_median_ms":19.0,
+     "gust_p90_ms":26.8,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":951,
+     "share_wind_trigger_low":0.6496,
+     "n_wind_trigger_high":685,
+     "share_wind_trigger_high":0.4679,
+     "n_vde_hail_stow":40,
+     "share_vde_hail_stow":0.0273,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0007
+    },
+    {
+     "mesh_class":"45-55",
+     "events":322,
+     "with_peak":231,
+     "gust_median_ms":19.0,
+     "gust_p90_ms":26.8,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":225,
+     "share_wind_trigger_low":0.6988,
+     "n_wind_trigger_high":163,
+     "share_wind_trigger_high":0.5062,
+     "n_vde_hail_stow":10,
+     "share_vde_hail_stow":0.0311,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0031
+    },
+    {
+     "mesh_class":"55-65",
+     "events":174,
+     "with_peak":117,
+     "gust_median_ms":19.1,
+     "gust_p90_ms":27.4,
+     "gust_max_ms":35.0,
+     "n_wind_trigger_low":113,
+     "share_wind_trigger_low":0.6494,
+     "n_wind_trigger_high":80,
+     "share_wind_trigger_high":0.4598,
+     "n_vde_hail_stow":7,
+     "share_vde_hail_stow":0.0402,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"65+",
+     "events":180,
+     "with_peak":107,
+     "gust_median_ms":20.1,
+     "gust_p90_ms":27.3,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":104,
+     "share_wind_trigger_low":0.5778,
+     "n_wind_trigger_high":86,
+     "share_wind_trigger_high":0.4778,
+     "n_vde_hail_stow":7,
+     "share_vde_hail_stow":0.0389,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0056
+    },
+    {
+     "mesh_class":"all",
+     "events":3801,
+     "with_peak":2479,
+     "gust_median_ms":18.5,
+     "gust_p90_ms":26.4,
+     "gust_max_ms":41.7,
+     "n_wind_trigger_low":2411,
+     "share_wind_trigger_low":0.6343,
+     "n_wind_trigger_high":1706,
+     "share_wind_trigger_high":0.4488,
+     "n_vde_hail_stow":95,
+     "share_vde_hail_stow":0.025,
+     "n_rohr_flat":4,
+     "share_rohr_flat":0.0011
+    }
+   ],
+   "cases":{
+    "hail_stow_events":3801,
+    "hail_first":{
+     "gust_at_or_above_vde_67mph":{
+      "events":95,
+      "share":0.025
+     },
+     "gust_at_or_above_rohr_40ms":{
+      "events":4,
+      "share":0.0011
+     }
+    },
+    "wind_first":{
+     "leaves_hail_stow_at_30mph":{
+      "events":2411,
+      "share":0.6343
+     },
+     "leaves_hail_stow_at_37_3mph":{
+      "events":1706,
+      "share":0.4488
+     },
+     "and_mesh_45mm_or_more_at_37_3mph":{
+      "events":329,
+      "share":0.0866
+     }
+    }
+   },
+   "j4":{
+    "mesh_55_65_events":174,
+    "gust_at_or_above_67mph":7,
+    "largest_gust_ms":35.0,
+    "events_over":[
+     {
+      "station":"USW00003927",
+      "day":"2024-05-28",
+      "mesh_mm":59.9,
+      "gust_ms":34.5
+     },
+     {
+      "station":"USW00003954",
+      "day":"2023-05-14",
+      "mesh_mm":55.9,
+      "gust_ms":30.1
+     },
+     {
+      "station":"USW00003991",
+      "day":"2023-03-03",
+      "mesh_mm":58.0,
+      "gust_ms":30.9
+     },
+     {
+      "station":"USW00013967",
+      "day":"2023-07-09",
+      "mesh_mm":58.2,
+      "gust_ms":32.2
+     },
+     {
+      "station":"USW00023034",
+      "day":"2024-05-24",
+      "mesh_mm":56.6,
+      "gust_ms":32.4
+     },
+     {
+      "station":"USW00023047",
+      "day":"2024-06-26",
+      "mesh_mm":56.7,
+      "gust_ms":35.0
+     },
+     {
+      "station":"USW00053952",
+      "day":"2023-09-25",
+      "mesh_mm":59.2,
+      "gust_ms":35.0
+     }
+    ]
+   }
+  },
+  "myrorss":{
+   "table":[
+    {
+     "mesh_class":"19-29",
+     "events":2158,
+     "with_peak":1173,
+     "gust_median_ms":17.5,
+     "gust_p90_ms":23.9,
+     "gust_max_ms":43.6,
+     "n_wind_trigger_low":1150,
+     "share_wind_trigger_low":0.5329,
+     "n_wind_trigger_high":671,
+     "share_wind_trigger_high":0.3109,
+     "n_vde_hail_stow":21,
+     "share_vde_hail_stow":0.0097,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0005
+    },
+    {
+     "mesh_class":"29-45",
+     "events":2165,
+     "with_peak":1276,
+     "gust_median_ms":18.0,
+     "gust_p90_ms":24.9,
+     "gust_max_ms":52.4,
+     "n_wind_trigger_low":1249,
+     "share_wind_trigger_low":0.5769,
+     "n_wind_trigger_high":790,
+     "share_wind_trigger_high":0.3649,
+     "n_vde_hail_stow":28,
+     "share_vde_hail_stow":0.0129,
+     "n_rohr_flat":3,
+     "share_rohr_flat":0.0014
+    },
+    {
+     "mesh_class":"45-55",
+     "events":565,
+     "with_peak":351,
+     "gust_median_ms":19.1,
+     "gust_p90_ms":26.1,
+     "gust_max_ms":50.9,
+     "n_wind_trigger_low":347,
+     "share_wind_trigger_low":0.6142,
+     "n_wind_trigger_high":251,
+     "share_wind_trigger_high":0.4442,
+     "n_vde_hail_stow":12,
+     "share_vde_hail_stow":0.0212,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0018
+    },
+    {
+     "mesh_class":"55-65",
+     "events":352,
+     "with_peak":239,
+     "gust_median_ms":19.0,
+     "gust_p90_ms":25.3,
+     "gust_max_ms":37.1,
+     "n_wind_trigger_low":238,
+     "share_wind_trigger_low":0.6761,
+     "n_wind_trigger_high":166,
+     "share_wind_trigger_high":0.4716,
+     "n_vde_hail_stow":8,
+     "share_vde_hail_stow":0.0227,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"65+",
+     "events":311,
+     "with_peak":199,
+     "gust_median_ms":19.1,
+     "gust_p90_ms":27.0,
+     "gust_max_ms":39.7,
+     "n_wind_trigger_low":199,
+     "share_wind_trigger_low":0.6399,
+     "n_wind_trigger_high":147,
+     "share_wind_trigger_high":0.4727,
+     "n_vde_hail_stow":12,
+     "share_vde_hail_stow":0.0386,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"all",
+     "events":5551,
+     "with_peak":3238,
+     "gust_median_ms":18.0,
+     "gust_p90_ms":24.9,
+     "gust_max_ms":52.4,
+     "n_wind_trigger_low":3183,
+     "share_wind_trigger_low":0.5734,
+     "n_wind_trigger_high":2025,
+     "share_wind_trigger_high":0.3648,
+     "n_vde_hail_stow":81,
+     "share_vde_hail_stow":0.0146,
+     "n_rohr_flat":5,
+     "share_rohr_flat":0.0009
+    }
+   ],
+   "cases":{
+    "hail_stow_events":5551,
+    "hail_first":{
+     "gust_at_or_above_vde_67mph":{
+      "events":81,
+      "share":0.0146
+     },
+     "gust_at_or_above_rohr_40ms":{
+      "events":5,
+      "share":0.0009
+     }
+    },
+    "wind_first":{
+     "leaves_hail_stow_at_30mph":{
+      "events":3183,
+      "share":0.5734
+     },
+     "leaves_hail_stow_at_37_3mph":{
+      "events":2025,
+      "share":0.3648
+     },
+     "and_mesh_45mm_or_more_at_37_3mph":{
+      "events":564,
+      "share":0.1016
+     }
+    }
+   },
+   "j4":{
+    "mesh_55_65_events":352,
+    "gust_at_or_above_67mph":8,
+    "largest_gust_ms":37.1,
+    "events_over":[
+     {
+      "station":"USW00003954",
+      "day":"2011-07-13",
+      "mesh_mm":58.1,
+      "gust_ms":31.6
+     },
+     {
+      "station":"USW00003981",
+      "day":"2005-06-06",
+      "mesh_mm":58.8,
+      "gust_ms":33.9
+     },
+     {
+      "station":"USW00013902",
+      "day":"2011-11-08",
+      "mesh_mm":61.9,
+      "gust_ms":37.1
+     },
+     {
+      "station":"USW00023007",
+      "day":"2006-05-10",
+      "mesh_mm":57.7,
+      "gust_ms":30.2
+     },
+     {
+      "station":"USW00023007",
+      "day":"2006-06-17",
+      "mesh_mm":63.9,
+      "gust_ms":32.3
+     },
+     {
+      "station":"USW00023047",
+      "day":"2001-04-07",
+      "mesh_mm":58.7,
+      "gust_ms":33.9
+     },
+     {
+      "station":"USW00023047",
+      "day":"2004-06-22",
+      "mesh_mm":58.4,
+      "gust_ms":31.3
+     },
+     {
+      "station":"USW00093987",
+      "day":"2010-06-03",
+      "mesh_mm":64.1,
+      "gust_ms":30.1
+     }
+    ]
+   }
+  },
+  "timed":{
+   "table":[
+    {
+     "mesh_class":"19-29",
+     "events":402,
+     "with_peak":402,
+     "gust_median_ms":18.5,
+     "gust_p90_ms":25.7,
+     "gust_max_ms":36.5,
+     "n_wind_trigger_low":393,
+     "share_wind_trigger_low":0.9776,
+     "n_wind_trigger_high":261,
+     "share_wind_trigger_high":0.6493,
+     "n_vde_hail_stow":14,
+     "share_vde_hail_stow":0.0348,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"29-45",
+     "events":420,
+     "with_peak":420,
+     "gust_median_ms":18.9,
+     "gust_p90_ms":26.9,
+     "gust_max_ms":39.1,
+     "n_wind_trigger_low":411,
+     "share_wind_trigger_low":0.9786,
+     "n_wind_trigger_high":296,
+     "share_wind_trigger_high":0.7048,
+     "n_vde_hail_stow":19,
+     "share_vde_hail_stow":0.0452,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"45-55",
+     "events":100,
+     "with_peak":100,
+     "gust_median_ms":19.3,
+     "gust_p90_ms":26.8,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":98,
+     "share_wind_trigger_low":0.98,
+     "n_wind_trigger_high":73,
+     "share_wind_trigger_high":0.73,
+     "n_vde_hail_stow":3,
+     "share_vde_hail_stow":0.03,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.01
+    },
+    {
+     "mesh_class":"55-65",
+     "events":47,
+     "with_peak":47,
+     "gust_median_ms":20.1,
+     "gust_p90_ms":28.3,
+     "gust_max_ms":35.0,
+     "n_wind_trigger_low":46,
+     "share_wind_trigger_low":0.9787,
+     "n_wind_trigger_high":32,
+     "share_wind_trigger_high":0.6809,
+     "n_vde_hail_stow":4,
+     "share_vde_hail_stow":0.0851,
+     "n_rohr_flat":0,
+     "share_rohr_flat":0.0
+    },
+    {
+     "mesh_class":"65+",
+     "events":55,
+     "with_peak":55,
+     "gust_median_ms":21.6,
+     "gust_p90_ms":28.8,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":53,
+     "share_wind_trigger_low":0.9636,
+     "n_wind_trigger_high":48,
+     "share_wind_trigger_high":0.8727,
+     "n_vde_hail_stow":5,
+     "share_vde_hail_stow":0.0909,
+     "n_rohr_flat":1,
+     "share_rohr_flat":0.0182
+    },
+    {
+     "mesh_class":"all",
+     "events":1024,
+     "with_peak":1024,
+     "gust_median_ms":19.0,
+     "gust_p90_ms":26.8,
+     "gust_max_ms":40.1,
+     "n_wind_trigger_low":1001,
+     "share_wind_trigger_low":0.9775,
+     "n_wind_trigger_high":710,
+     "share_wind_trigger_high":0.6934,
+     "n_vde_hail_stow":45,
+     "share_vde_hail_stow":0.0439,
+     "n_rohr_flat":2,
+     "share_rohr_flat":0.002
+    }
+   ],
+   "cases":{
+    "hail_stow_events":1024,
+    "hail_first":{
+     "gust_at_or_above_vde_67mph":{
+      "events":45,
+      "share":0.0439
+     },
+     "gust_at_or_above_rohr_40ms":{
+      "events":2,
+      "share":0.002
+     }
+    },
+    "wind_first":{
+     "leaves_hail_stow_at_30mph":{
+      "events":1001,
+      "share":0.9775
+     },
+     "leaves_hail_stow_at_37_3mph":{
+      "events":710,
+      "share":0.6934
+     },
+     "and_mesh_45mm_or_more_at_37_3mph":{
+      "events":153,
+      "share":0.1494
+     }
+    }
+   },
+   "j4":{
+    "mesh_55_65_events":47,
+    "gust_at_or_above_67mph":4,
+    "largest_gust_ms":35.0,
+    "events_over":[
+     {
+      "station":"USW00003954",
+      "day":"2023-05-14",
+      "mesh_mm":55.9,
+      "gust_ms":30.1
+     },
+     {
+      "station":"USW00023034",
+      "day":"2024-05-24",
+      "mesh_mm":56.6,
+      "gust_ms":32.4
+     },
+     {
+      "station":"USW00023047",
+      "day":"2024-06-26",
+      "mesh_mm":56.7,
+      "gust_ms":35.0
+     },
+     {
+      "station":"USW00053952",
+      "day":"2023-09-25",
+      "mesh_mm":59.2,
+      "gust_ms":35.0
+     }
+    ]
+   }
+  }
+ },
+ "conditional_gust_given_mesh_mrms":[
+  {
+   "mesh_class":"19-29",
+   "events":1661,
+   "share_below_floor":0.3654,
+   "peak_quantiles_ms":{
+    "q10":14.4,
+    "q25":15.9,
+    "q50":18.49,
+    "q75":22.12,
+    "q90":25.72,
+    "q95":28.29,
+    "q99":32.92
+   }
+  },
+  {
+   "mesh_class":"29-45",
+   "events":1464,
+   "share_below_floor":0.3374,
+   "peak_quantiles_ms":{
+    "q10":14.4,
+    "q25":16.43,
+    "q50":19.03,
+    "q75":22.64,
+    "q90":26.75,
+    "q95":28.99,
+    "q99":33.44
+   }
+  },
+  {
+   "mesh_class":"45-55",
+   "events":322,
+   "share_below_floor":0.2826,
+   "peak_quantiles_ms":{
+    "q10":14.4,
+    "q25":16.19,
+    "q50":18.99,
+    "q75":23.92,
+    "q90":26.75,
+    "q95":28.55,
+    "q99":34.41
+   }
+  },
+  {
+   "mesh_class":"55-65",
+   "events":174,
+   "share_below_floor":0.3276,
+   "peak_quantiles_ms":{
+    "q10":14.81,
+    "q25":15.95,
+    "q50":19.08,
+    "q75":24.69,
+    "q90":27.37,
+    "q95":30.21,
+    "q99":34.89
+   }
+  },
+  {
+   "mesh_class":"65+",
+   "events":180,
+   "share_below_floor":0.4056,
+   "peak_quantiles_ms":{
+    "q10":14.93,
+    "q25":17.49,
+    "q50":20.06,
+    "q75":24.36,
+    "q90":27.27,
+    "q95":30.35,
+    "q99":37.55
+   }
+  }
+ ],
+ "conditional_gust_given_mesh_all_eras":[
+  {
+   "mesh_class":"19-29",
+   "events":3819,
+   "share_below_floor":0.4169,
+   "peak_quantiles_ms":{
+    "q10":14.31,
+    "q25":15.43,
+    "q50":18.01,
+    "q75":21.61,
+    "q90":24.69,
+    "q95":27.02,
+    "q99":32.7
+   }
+  },
+  {
+   "mesh_class":"29-45",
+   "events":3629,
+   "share_below_floor":0.3811,
+   "peak_quantiles_ms":{
+    "q10":14.4,
+    "q25":15.9,
+    "q50":18.45,
+    "q75":21.72,
+    "q90":25.96,
+    "q95":28.29,
+    "q99":33.38
+   }
+  },
+  {
+   "mesh_class":"45-55",
+   "events":887,
+   "share_below_floor":0.3439,
+   "peak_quantiles_ms":{
+    "q10":14.67,
+    "q25":16.43,
+    "q50":19.06,
+    "q75":22.78,
+    "q90":26.49,
+    "q95":28.81,
+    "q99":35.0
+   }
+  },
+  {
+   "mesh_class":"55-65",
+   "events":526,
+   "share_below_floor":0.3232,
+   "peak_quantiles_ms":{
+    "q10":14.8,
+    "q25":16.24,
+    "q50":19.08,
+    "q75":22.64,
+    "q90":26.5,
+    "q95":28.64,
+    "q99":34.16
+   }
+  },
+  {
+   "mesh_class":"65+",
+   "events":491,
+   "share_below_floor":0.3768,
+   "peak_quantiles_ms":{
+    "q10":14.84,
+    "q25":16.96,
+    "q50":19.55,
+    "q75":23.15,
+    "q90":27.18,
+    "q95":30.74,
+    "q99":36.51
+   }
+  }
+ ],
+ "timing_lag_min":{
+  "n":1352,
+  "q10":-85.0,
+  "median":-26.0,
+  "q90":59.0
+ },
+ "largest_gusts":[
+  {
+   "station":"USW00013919",
+   "day":"2004-08-11",
+   "era":"myrorss",
+   "mesh_mm":34.8,
+   "gust_ms":52.4,
+   "gust_kt":91,
+   "timing":"untimed_era"
+  },
+  {
+   "station":"USW00023047",
+   "day":"2008-07-29",
+   "era":"myrorss",
+   "mesh_mm":51.2,
+   "gust_ms":50.9,
+   "gust_kt":99,
+   "timing":"untimed_era"
+  },
+  {
+   "station":"USW00003902",
+   "day":"2002-03-20",
+   "era":"myrorss",
+   "mesh_mm":41.4,
+   "gust_ms":50.9,
+   "gust_kt":89,
+   "timing":"untimed_era"
+  },
+  {
+   "station":"USW00023007",
+   "day":"2009-07-30",
+   "era":"myrorss",
+   "mesh_mm":31.1,
+   "gust_ms":47.2,
+   "gust_kt":89,
+   "timing":"untimed_era"
+  },
+  {
+   "station":"USW00013902",
+   "day":"2009-07-21",
+   "era":"myrorss",
+   "mesh_mm":23.1,
+   "gust_ms":43.6,
+   "gust_kt":74,
+   "timing":"untimed_era"
+  },
+  {
+   "station":"USW00013909",
+   "day":"2023-07-21",
+   "era":"mrms_aws",
+   "mesh_mm":26.1,
+   "gust_ms":41.7,
+   "gust_kt":73,
+   "timing":"gust_outside_daytime"
+  },
+  {
+   "station":"USW00003927",
+   "day":"2025-08-04",
+   "era":"mrms_aws",
+   "mesh_mm":37.9,
+   "gust_ms":40.1,
+   "gust_kt":78,
+   "timing":"gust_outside_daytime"
+  },
+  {
+   "station":"USW00013902",
+   "day":"2023-06-14",
+   "era":"mrms_aws",
+   "mesh_mm":47.8,
+   "gust_ms":40.1,
+   "gust_kt":68,
+   "timing":"coincident"
+  },
+  {
+   "station":"USW00013902",
+   "day":"2021-10-11",
+   "era":"mrms_aws",
+   "mesh_mm":80.1,
+   "gust_ms":40.1,
+   "gust_kt":68,
+   "timing":"coincident"
+  },
+  {
+   "station":"USW00013961",
+   "day":"2004-06-02",
+   "era":"myrorss",
+   "mesh_mm":85.5,
+   "gust_ms":39.7,
+   "gust_kt":75,
+   "timing":"untimed_era"
+  },
+  {
+   "station":"USW00013945",
+   "day":"2022-04-24",
+   "era":"mrms_aws",
+   "mesh_mm":35.9,
+   "gust_ms":39.1,
+   "gust_kt":67,
+   "timing":"coincident"
+  },
+  {
+   "station":"USW00053912",
+   "day":"2010-04-24",
+   "era":"myrorss",
+   "mesh_mm":36.7,
+   "gust_ms":39.1,
+   "gust_kt":76,
+   "timing":"untimed_era"
+  }
+ ],
+ "per_station":[
+  {
+   "station":"USW00023047",
+   "events":289,
+   "with_peak":168,
+   "name":"AMARILLO"
+  },
+  {
+   "station":"USW00003024",
+   "events":274,
+   "with_peak":169,
+   "name":"BORGER HUTCHINSON CO AP"
+  },
+  {
+   "station":"USW00003070",
+   "events":250,
+   "with_peak":0,
+   "name":"DUMAS MOORE CO AP"
+  },
+  {
+   "station":"USW00003954",
+   "events":232,
+   "with_peak":146,
+   "name":"OKLAHOMA CITY WILEY POST AP"
+  },
+  {
+   "station":"USW00003981",
+   "events":221,
+   "with_peak":139,
+   "name":"ALTUS AFB"
+  },
+  {
+   "station":"USW00013967",
+   "events":219,
+   "with_peak":144,
+   "name":"OKLAHOMA CY WILL ROGERS WORLD"
+  },
+  {
+   "station":"USW00093042",
+   "events":219,
+   "with_peak":150,
+   "name":"DALHART FAA AP"
+  },
+  {
+   "station":"USW00053907",
+   "events":216,
+   "with_peak":102,
+   "name":"ARLINGTON MUNI AP"
+  },
+  {
+   "station":"USW00013960",
+   "events":216,
+   "with_peak":97,
+   "name":"DALLAS FAA AP"
+  },
+  {
+   "station":"USW00003950",
+   "events":215,
+   "with_peak":130,
+   "name":"LAWTON MUNI AP"
+  },
+  {
+   "station":"USW00013957",
+   "events":213,
+   "with_peak":100,
+   "name":"SHREVEPORT"
+  },
+  {
+   "station":"USW00053905",
+   "events":213,
+   "with_peak":79,
+   "name":"SHREVEPORT DWTN AP"
+  },
+  {
+   "station":"USW00003977",
+   "events":208,
+   "with_peak":28,
+   "name":"ELK CITY MUNI AP"
+  },
+  {
+   "station":"USW00003970",
+   "events":208,
+   "with_peak":0,
+   "name":"DALLAS ADDISON AP"
+  },
+  {
+   "station":"USW00003971",
+   "events":208,
+   "with_peak":68,
+   "name":"DALLAS REDBIRD AP"
+  },
+  {
+   "station":"USW00003932",
+   "events":205,
+   "with_peak":134,
+   "name":"CLINTON-SHERMAN AP"
+  },
+  {
+   "station":"USW00013944",
+   "events":205,
+   "with_peak":71,
+   "name":"SHREVEPORT BARKSDALE AFB"
+  },
+  {
+   "station":"USW00003927",
+   "events":204,
+   "with_peak":113,
+   "name":"DAL-FTW WSCMO AP"
+  },
+  {
+   "station":"USW00013919",
+   "events":202,
+   "with_peak":111,
+   "name":"OKLAHOMA CITY TINKER AFB"
+  },
+  {
+   "station":"USW00013902",
+   "events":202,
+   "with_peak":115,
+   "name":"ALTUS AFB"
+  },
+  {
+   "station":"USW00013975",
+   "events":201,
+   "with_peak":122,
+   "name":"GAGE AP"
+  },
+  {
+   "station":"USW00013909",
+   "events":201,
+   "with_peak":114,
+   "name":"ENID VANCE AFB"
+  },
+  {
+   "station":"USW00013966",
+   "events":201,
+   "with_peak":141,
+   "name":"WICHITA FALLS MUNI AP"
+  },
+  {
+   "station":"USW00013910",
+   "events":199,
+   "with_peak":93,
+   "name":"ABILENE DYESS AFB"
+  },
+  {
+   "station":"USW00013945",
+   "events":199,
+   "with_peak":84,
+   "name":"FT SILL POST FLD AF"
+  },
+  {
+   "station":"USW00053921",
+   "events":198,
+   "with_peak":0,
+   "name":"MT IDA"
+  },
+  {
+   "station":"USW00013961",
+   "events":195,
+   "with_peak":78,
+   "name":"FT WORTH MEACHAM FLD"
+  },
+  {
+   "station":"USW00053966",
+   "events":195,
+   "with_peak":3,
+   "name":"MID WAY RGNL AP"
+  },
+  {
+   "station":"USW00023077",
+   "events":195,
+   "with_peak":40,
+   "name":"CLOVIS MUNICIPAL AP"
+  },
+  {
+   "station":"USW00013962",
+   "events":194,
+   "with_peak":110,
+   "name":"ABILENE RGNL AP"
+  },
+  {
+   "station":"USW00023042",
+   "events":193,
+   "with_peak":141,
+   "name":"LUBBOCK"
+  },
+  {
+   "station":"USW00053913",
+   "events":193,
+   "with_peak":109,
+   "name":"GUTHRIE MUNI AP"
+  },
+  {
+   "station":"USW00053996",
+   "events":193,
+   "with_peak":12,
+   "name":"MENA INTERMOUNTAIN AP"
+  },
+  {
+   "station":"USW00003031",
+   "events":190,
+   "with_peak":108,
+   "name":"ODESSA SCHLEMEYER FLD"
+  },
+  {
+   "station":"USW00013977",
+   "events":189,
+   "with_peak":94,
+   "name":"TEXARKANA WEBB FLD"
+  },
+  {
+   "station":"USW00053967",
+   "events":188,
+   "with_peak":4,
+   "name":"GRAYSON CO AP"
+  },
+  {
+   "station":"USW00053914",
+   "events":188,
+   "with_peak":92,
+   "name":"MCKINNEY MUNI AP"
+  },
+  {
+   "station":"USW00093986",
+   "events":188,
+   "with_peak":137,
+   "name":"HOBART MUNI AP"
+  },
+  {
+   "station":"USW00093046",
+   "events":185,
+   "with_peak":0,
+   "name":"CANADIAN"
+  },
+  {
+   "station":"USW00013911",
+   "events":184,
+   "with_peak":82,
+   "name":"FT WORTH NAS"
+  },
+  {
+   "station":"USW00053909",
+   "events":182,
+   "with_peak":95,
+   "name":"FT WORTH ALLIANCE AP"
+  },
+  {
+   "station":"USW00003985",
+   "events":180,
+   "with_peak":1,
+   "name":"FORT WORTH SPINKS AP"
+  },
+  {
+   "station":"USW00053965",
+   "events":176,
+   "with_peak":0,
+   "name":"GRAHAM MUNI AP"
+  },
+  {
+   "station":"USW00053925",
+   "events":172,
+   "with_peak":53,
+   "name":"DE QUEEN SEVIER CO AP"
+  },
+  {
+   "station":"USW00053981",
+   "events":171,
+   "with_peak":2,
+   "name":"CLEBURNE MUNI AP"
+  },
+  {
+   "station":"USW00000431",
+   "events":171,
+   "with_peak":9,
+   "name":"HARRISON COUNTY AP"
+  },
+  {
+   "station":"USW00023007",
+   "events":170,
+   "with_peak":107,
+   "name":"CHILDRESS MUNI AP"
+  },
+  {
+   "station":"USW00053930",
+   "events":169,
+   "with_peak":15,
+   "name":"ADA MUNI AP"
+  },
+  {
+   "station":"USI0000KATA",
+   "events":168,
+   "with_peak":6,
+   "name":"HALL MILLER MUNI"
+  },
+  {
+   "station":"USW00003991",
+   "events":168,
+   "with_peak":93,
+   "name":"DENTON MUNICPAL AP"
+  },
+  {
+   "station":"USW00013964",
+   "events":168,
+   "with_peak":96,
+   "name":"FT SMITH RGNL AP"
+  },
+  {
+   "station":"USW00093985",
+   "events":165,
+   "with_peak":93,
+   "name":"MINERAL WELLS AP"
+  },
+  {
+   "station":"USW00003965",
+   "events":165,
+   "with_peak":98,
+   "name":"STILLWATER RGNL AP"
+  },
+  {
+   "station":"USW00023034",
+   "events":163,
+   "with_peak":108,
+   "name":"SAN ANGELO"
+  },
+  {
+   "station":"USW00053908",
+   "events":162,
+   "with_peak":59,
+   "name":"TULSA RICHARD L JONES JR AP"
+  },
+  {
+   "station":"USW00093942",
+   "events":160,
+   "with_peak":0,
+   "name":"BRADY CURTIS FLD AP"
+  },
+  {
+   "station":"USW00053948",
+   "events":160,
+   "with_peak":26,
+   "name":"NACOGDOCHES MANGHAM AP"
+  },
+  {
+   "station":"USW00023023",
+   "events":158,
+   "with_peak":103,
+   "name":"MIDLAND ODESSA"
+  },
+  {
+   "station":"USW00093950",
+   "events":157,
+   "with_peak":79,
+   "name":"MCALESTER RGNL AP"
+  },
+  {
+   "station":"USW00093943",
+   "events":152,
+   "with_peak":5,
+   "name":"BROWNWOOD MUNI AP"
+  },
+  {
+   "station":"USW00093955",
+   "events":151,
+   "with_peak":29,
+   "name":"PARIS"
+  },
+  {
+   "station":"USW00093953",
+   "events":149,
+   "with_peak":91,
+   "name":"MUSKOGEE DAVIS FLD"
+  },
+  {
+   "station":"USW00013968",
+   "events":149,
+   "with_peak":94,
+   "name":"TULSA INTL AP"
+  },
+  {
+   "station":"USW00013972",
+   "events":149,
+   "with_peak":73,
+   "name":"TYLER POUNDS FLD"
+  },
+  {
+   "station":"USW00053911",
+   "events":149,
+   "with_peak":72,
+   "name":"TERRELL MUNI AP"
+  },
+  {
+   "station":"USW00003901",
+   "events":149,
+   "with_peak":69,
+   "name":"LONGVIEW E TX RGNL AP"
+  },
+  {
+   "station":"USW00003978",
+   "events":143,
+   "with_peak":16,
+   "name":"BENTONVILLE MUNI AP"
+  },
+  {
+   "station":"USW00000357",
+   "events":142,
+   "with_peak":6,
+   "name":"HAMILTON MUNI AP"
+  },
+  {
+   "station":"USW00093993",
+   "events":140,
+   "with_peak":70,
+   "name":"FAYETTEVILLE DRAKE FLD"
+  },
+  {
+   "station":"USW00053922",
+   "events":140,
+   "with_peak":67,
+   "name":"FAYETTEVILLE SPRINGDALE NW AR"
+  },
+  {
+   "station":"USW00003933",
+   "events":139,
+   "with_peak":53,
+   "name":"FT HOOD"
+  },
+  {
+   "station":"USW00053954",
+   "events":139,
+   "with_peak":21,
+   "name":"ROGERS MUNI AP"
+  },
+  {
+   "station":"USW00053952",
+   "events":139,
+   "with_peak":38,
+   "name":"WACO MCGREGOR EXEC AP"
+  },
+  {
+   "station":"USW00093987",
+   "events":138,
+   "with_peak":50,
+   "name":"LUFKIN ANGELINA CO AP"
+  },
+  {
+   "station":"USW00003902",
+   "events":135,
+   "with_peak":66,
+   "name":"ROBERT GRAY AAF"
+  },
+  {
+   "station":"USW00053955",
+   "events":135,
+   "with_peak":20,
+   "name":"SILOAM SPRINGS AP"
+  },
+  {
+   "station":"USW00003973",
+   "events":135,
+   "with_peak":0,
+   "name":"SPRINGDALE MUNI AP"
+  },
+  {
+   "station":"USW00053971",
+   "events":134,
+   "with_peak":2,
+   "name":"JACKSONVILLE AP"
+  },
+  {
+   "station":"USW00000229",
+   "events":134,
+   "with_peak":0,
+   "name":"LAMPASAS AP"
+  },
+  {
+   "station":"USW00013959",
+   "events":132,
+   "with_peak":80,
+   "name":"WACO RGNL AP"
+  },
+  {
+   "station":"USW00003972",
+   "events":131,
+   "with_peak":26,
+   "name":"KILLEEN MUNI AP"
+  },
+  {
+   "station":"USW00053912",
+   "events":129,
+   "with_peak":77,
+   "name":"CORSICANA CAMPBELL FLD"
+  },
+  {
+   "station":"USW00093984",
+   "events":126,
+   "with_peak":20,
+   "name":"TEMPLE DRAUGHTON MIL"
+  },
+  {
+   "station":"USW00053978",
+   "events":124,
+   "with_peak":1,
+   "name":"MINEOLA WOOD CO AP"
+  }
+ ],
+ "point_rates":{
+  "years":[
+   2021,
+   2025
+  ],
+  "station_years":348,
+  "hail_stow_events_per_year":9.12,
+  "mesh_45_or_more_per_year":1.56,
+  "with_wind_trigger_low_per_year":5.741,
+  "with_wind_trigger_high_per_year":4.037,
+  "with_vde_hail_stow_per_year":0.23,
+  "with_rohr_flat_per_year":0.011
+ },
+ "station_names":{
+  "USI0000K4MR":"MELROSE GUNNERY RANGE",
+  "USI0000KATA":"HALL MILLER MUNI",
+  "USI0000KFDX":"CLOVIS(NEXRAD)",
+  "USW00000100":"DEXTER B FLORENCE MEMORIAL AP",
+  "USW00000229":"LAMPASAS AP",
+  "USW00000357":"HAMILTON MUNI AP",
+  "USW00000428":"DEXTER B FLORENCE MEM FLD AP",
+  "USW00000431":"HARRISON COUNTY AP",
+  "USW00003024":"BORGER HUTCHINSON CO AP",
+  "USW00003030":"GUYMON MUNI AP",
+  "USW00003031":"ODESSA SCHLEMEYER FLD",
+  "USW00003032":"DRYDEN TERRELL CO AP",
+  "USW00003070":"DUMAS MOORE CO AP",
+  "USW00003901":"LONGVIEW E TX RGNL AP",
+  "USW00003902":"ROBERT GRAY AAF",
+  "USW00003904":"COLLEGE STN EASTERWOOD FLD",
+  "USW00003927":"DAL-FTW WSCMO AP",
+  "USW00003931":"FT POLK AAF",
+  "USW00003932":"CLINTON-SHERMAN AP",
+  "USW00003933":"FT HOOD",
+  "USW00003937":"LAKE CHARLES",
+  "USW00003949":"PEASON RIDGE RANGE",
+  "USW00003950":"LAWTON MUNI AP",
+  "USW00003954":"OKLAHOMA CITY WILEY POST AP",
+  "USW00003959":"BARTLESVILLE MUNI AP",
+  "USW00003962":"HOT SPRINGS ASOS",
+  "USW00003965":"STILLWATER RGNL AP",
+  "USW00003970":"DALLAS ADDISON AP",
+  "USW00003971":"DALLAS REDBIRD AP",
+  "USW00003972":"KILLEEN MUNI AP",
+  "USW00003973":"SPRINGDALE MUNI AP",
+  "USW00003976":"DE RIDDER BEAUREGARD PARISH AP",
+  "USW00003977":"ELK CITY MUNI AP",
+  "USW00003978":"BENTONVILLE MUNI AP",
+  "USW00003981":"ALTUS AFB",
+  "USW00003985":"FORT WORTH SPINKS AP",
+  "USW00003991":"DENTON MUNICPAL AP",
+  "USW00003999":"BURNET MUNI AP",
+  "USW00013902":"ALTUS AFB",
+  "USW00013904":"AUSTIN BERGSTROM INTL AP",
+  "USW00013909":"ENID VANCE AFB",
+  "USW00013910":"ABILENE DYESS AFB",
+  "USW00013911":"FT WORTH NAS",
+  "USW00013919":"OKLAHOMA CITY TINKER AFB",
+  "USW00013944":"SHREVEPORT BARKSDALE AFB",
+  "USW00013945":"FT SILL POST FLD AF",
+  "USW00013957":"SHREVEPORT",
+  "USW00013958":"AUSTIN-CAMP MABRY",
+  "USW00013959":"WACO RGNL AP",
+  "USW00013960":"DALLAS FAA AP",
+  "USW00013961":"FT WORTH MEACHAM FLD",
+  "USW00013962":"ABILENE RGNL AP",
+  "USW00013964":"FT SMITH RGNL AP",
+  "USW00013966":"WICHITA FALLS MUNI AP",
+  "USW00013967":"OKLAHOMA CY WILL ROGERS WORLD",
+  "USW00013968":"TULSA INTL AP",
+  "USW00013969":"PONCA CITY MUNI AP",
+  "USW00013971":"HARRISON BOONE CO AP",
+  "USW00013972":"TYLER POUNDS FLD",
+  "USW00013973":"JUNCTION KIMBLE CO AP",
+  "USW00013975":"GAGE AP",
+  "USW00013977":"TEXARKANA WEBB FLD",
+  "USW00023007":"CHILDRESS MUNI AP",
+  "USW00023008":"CLOVIS CANNON AFB",
+  "USW00023023":"MIDLAND ODESSA",
+  "USW00023034":"SAN ANGELO",
+  "USW00023040":"WINK FAA AP",
+  "USW00023042":"LUBBOCK",
+  "USW00023047":"AMARILLO",
+  "USW00023048":"TUCUMCARI MUNI AP",
+  "USW00023051":"CLAYTON MUNI AIR PK",
+  "USW00023077":"CLOVIS MUNICIPAL AP",
+  "USW00023091":"FT STOCKTON PECOS CO AP",
+  "USW00053902":"CONROE MONTGOMERY CO AP",
+  "USW00053903":"HUNTSVILLE MUNI AP",
+  "USW00053905":"SHREVEPORT DWTN AP",
+  "USW00053907":"ARLINGTON MUNI AP",
+  "USW00053908":"TULSA RICHARD L JONES JR AP",
+  "USW00053909":"FT WORTH ALLIANCE AP",
+  "USW00053910":"HOUSTON HOOKS MEM AP",
+  "USW00053911":"TERRELL MUNI AP",
+  "USW00053912":"CORSICANA CAMPBELL FLD",
+  "USW00053913":"GUTHRIE MUNI AP",
+  "USW00053914":"MCKINNEY MUNI AP",
+  "USW00053920":"RUSSELLVILLE MUNI AP",
+  "USW00053921":"MT IDA",
+  "USW00053922":"FAYETTEVILLE SPRINGDALE NW AR",
+  "USW00053925":"DE QUEEN SEVIER CO AP",
+  "USW00053930":"ADA MUNI AP",
+  "USW00053942":"GEORGETOWN MUNI AP",
+  "USW00053943":"NATCHITOCHES RGNL AP",
+  "USW00053948":"NACOGDOCHES MANGHAM AP",
+  "USW00053952":"WACO MCGREGOR EXEC AP",
+  "USW00053954":"ROGERS MUNI AP",
+  "USW00053955":"SILOAM SPRINGS AP",
+  "USW00053965":"GRAHAM MUNI AP",
+  "USW00053966":"MID WAY RGNL AP",
+  "USW00053967":"GRAYSON CO AP",
+  "USW00053971":"JACKSONVILLE AP",
+  "USW00053973":"HEARNE MUNI AP",
+  "USW00053978":"MINEOLA WOOD CO AP",
+  "USW00053981":"CLEBURNE MUNI AP",
+  "USW00053996":"MENA INTERMOUNTAIN AP",
+  "USW00093034":"HOBBS FAA",
+  "USW00093035":"MARFA MUNI AP",
+  "USW00093042":"DALHART FAA AP",
+  "USW00093046":"CANADIAN",
+  "USW00093942":"BRADY CURTIS FLD AP",
+  "USW00093943":"BROWNWOOD MUNI AP",
+  "USW00093947":"FREDERICKSBURG GILLESPIE CO AP",
+  "USW00093950":"MCALESTER RGNL AP",
+  "USW00093953":"MUSKOGEE DAVIS FLD",
+  "USW00093955":"PARIS",
+  "USW00093984":"TEMPLE DRAUGHTON MIL",
+  "USW00093985":"MINERAL WELLS AP",
+  "USW00093986":"HOBART MUNI AP",
+  "USW00093987":"LUFKIN ANGELINA CO AP",
+  "USW00093993":"FAYETTEVILLE DRAKE FLD"
+ }
+}

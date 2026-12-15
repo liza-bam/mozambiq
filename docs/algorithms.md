@@ -846,7 +846,9 @@ marks.
     thunder marks = report times with TS/VCTS in the body or present-weather codes, and TSB/TSE times
     class         = T if a mark lies within 1.5 h of the peak (NIST page), else NT
     review        = a T peak >= 50 kt whose report names no thunderstorm, precipitation, dust, sand or
-                    haze (BLDU, BLSA, HZ count as weather [D] 2026-12-15) and with no peak
+                    haze (BLDU, BLSA, HZ count as weather [D] 2026-12-15), whose remarks give no
+                    begin or end time of a thunderstorm or rain (TSB45, RAB0355E20, SHRAE39 count as
+                    weather [D] 2026-12-15, second change; metar.weather_named) and with no peak
                     >= 30 kt at another station within 150 km and 2 h leaves the sample for a review
                     list (summary.json "review") [D] 2026-12-14, report 7m; --no-review keeps it
     independent   = per class, runs closer than 0.5 d (T) or 4 d (NT) keep their largest peak (NIST page)
@@ -1157,6 +1159,33 @@ hours the pairs test, on the same crop grid (`glm.py`); same rule. NLDN's raw da
 and the loss differs by 0.1% (report 8 §2b); NLDN is kept as the comparison. The pilot box (report 7) uses NLDN.
 
 **Code:** `src/crc_lab/radar/lightning.py`, `pairs.py` (`lightning_ok`, `night_pairs`).
+
+## 49. Joint hail and gust events and the stow cases (Stage J)
+
+**For:** the gust that comes with radar hail, for the stow conflict (J1, J2, J4) and as V.1's input.
+
+**Rule.**
+
+    joint event   = (station, convective day 12-12 UTC) with a swath pixel of the study-area catalogue
+                    (MESH >= 19 mm, >= 4 pixels) within 20 km of the station [L]
+    hail          = largest MESH within 20 km over the day's swaths (MYRORSS as recorded, not era-mapped [P])
+    gust          = the station's largest thunderstorm 3-s gust of the day (wind build, §37)
+    gust state    = peak | below_floor (year has peak-wind remarks, that day none: < 13.2 m/s [P])
+                    | not_measured (year without remarks: left out)
+    timed         = MRMS AWS era, gust in 12-03 UTC: the pixel with the largest daytime MESH within 20 km
+                    gives its hour (MESH_Max_60min, hour ending v); coincident if v - 90 min <= t <= v + 30 min [P]
+    hail first    = conflict when gust >= 30 m/s (VDE 67 mph [S]) or 40 m/s (Rohr, flat stow [S])
+    wind first    = tracker leaves hail stow when gust >= 13.4 or 16.7 m/s (Sandia's sensor triggers [S])
+    point rate    = usable events / station-years with remarks, full AWS years 2021-2025
+
+**Parameters:** radius 20 km and ±30 min [L] review §A6; thresholds as tagged; MESH classes 19, 29, 45, 55, 65 mm.
+
+**Weakness.** Point gusts miss downbursts between stations, so exceedance shares are lower bounds for a plant;
+day-level matching can pair hail with another storm's gust; only days with a gust peak can be timed, so the
+timed sample is conditional on a peak; thresholds and gusts are taken as the same quantity (3-s, 10 m) [P]; a
+20-km disc is far larger than a plant.
+
+**Code:** `src/crc_lab/joint/match.py`, `stow.py`, `build.py` (`just joint`); report 9.
 
 ## What is averaged over what: a summary
 

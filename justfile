@@ -191,6 +191,10 @@ wind-site:
 tornado-site:
     uv run python -m crc_lab.tornado.site_layer
 
+# Stage J: joint (MESH, gust) events, stow cases and the J4 check, report 9 (after wind and radar-r-north; offline)
+joint:
+    uv run python -m crc_lab.joint.build
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area
