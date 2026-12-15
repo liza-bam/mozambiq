@@ -3,7 +3,9 @@
 **Status:** accepted for planning, 14 Dec 2026. Added to the repo 15 Dec 2026. Questions Q3 to Q9 in section 12 are open and run on their build defaults.\
 **Path:** `docs/flood/mozambique_requirements.md`\
 **Companion:** `docs/flood/mozambique_implementation_plan.md`.\
-**Stage prefix:** M (Mozambique), alongside the existing F and C stages. Stage M0 checks naming against `docs/flood`; the repo wins.
+**Stage prefix:** M (Mozambique), alongside the existing F and C stages. Stage M0 checks naming against `docs/flood`; the repo wins.\
+**Revised:** 15 Dec 2026 after review (branch `docs/mozambique-review`): Massingir release cases from `docs/research/mozambique-massingir-releases-checked.md`; GloFAS versions; terrain in Scope A.\
+**Terms:** "stage" means a work stage (M0 to M14). The height of the river at a gauge is the *water level* (in hydrology, the gauge stage), in metres above the gauge zero; other terms follow `docs/flood/terminology.md`.
 
 **Disclaimer, to print on every output:** Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.
 
@@ -48,7 +50,7 @@ CRC 1.2.0 (crc-sdk and crc-framework) holds the hazard curves, assets, damage fu
 
 | Dataset | crc-sdk entry point | State in this repo | What Mozambique adds |
 | --- | --- | --- | --- |
-| JRC river flood hazard maps | `JRC(product=JRC.Product.GLOFAS).select(area=Bounds(...)).read()` | Verified pixel by pixel in five areas (Texas, Houston, Austin, Fremont, Rhine); regression test on four boxes at 1.2.0; validation tier "not assessed" (repo) | First read over an African country; first comparison of this source with an observed flood, which is validation-tier evidence for the source project |
+| JRC river flood hazard maps | `JRC(product=JRC.Product.GLOFAS).select(area=Bounds(...)).read()` | Verified pixel by pixel in five areas (Texas, Houston, Austin, Fremont, Rhine); regression test on four boxes at 1.2.0; validation tier "not assessed" (repo) | First read over an African country; first comparison of this source with an observed flood, which is validation-tier evidence for the source project. Check 0 (15 Dec 2026): a Chókwè and Guijá box read through crc-sdk 1.2.0 matches the lab's independent reader in all 110,392 pixels; maps 2.1.2, built on the GloFAS v4.0 reanalysis |
 | CHIRPS monthly rainfall | `CHIRPS` | Tier 3, not used; could not run on the build Mac (repo) | Optional context for event rainfall; not required |
 | ERA5 extremes | `ERA5` | Draft at crc-sdk 0.11; port to 1.x pending; do not run (repo) | Not used |
 | IBTrACS cyclone tracks | `IBTrACS` | Assessed (repo) | Context only; cyclone flooding is out of scope |
@@ -73,7 +75,7 @@ Known behaviour of the JRC provider that this work must handle (repo findings re
 | Expected annual damage and damage distribution per asset | `QuantileCurve.complete`, `Impact.expectation`, `Impact.pushforward` | M10 |
 | Loss distribution, exceedance curve, VaR and CVaR | `Distribution.empirical` and its statistics | M10 |
 | Observed flood extents and structure lines | `Layer.from_table` (shown and joined, not evaluated) | M3, M6 |
-| Flow and stage series | `Observations.from_table` | M7 |
+| Flow and water-level series | `Observations.from_table` | M7 |
 
 **4.3 What stays outside CRC**
 
@@ -83,7 +85,7 @@ Known behaviour of the JRC provider that this work must handle (repo findings re
 | Event losses for 2000, 2013 and 2026 | `crc_event_loss` (lab extension) | CRC 1.x has no event set or event-loss table (repo) |
 | Extent and depth scoring, bootstrap intervals | `flood_lab` checks | CRC gives no interval on a result (repo) |
 | Damage that depends on two inputs (rice: depth and duration) | Lab code that reduces to a damage ratio per asset, then `Impact` for the rest | `Impact.tabulated` takes one input; a two-input impact is an M0 check |
-| River flow reanalyses (GloFAS, GRRR, GEOGLOWS) | Lab fetchers | No crc-sdk provider known for river discharge outside the US and Canada (M0) |
+| River flow reanalyses (GloFAS v4.0 and v5.0, GRRR, GEOGLOWS) | Lab fetchers; annual maxima and return levels through `Observations.from_table` and CRC's fit | crc-sdk 1.2.0 serves discharge only from USGS and HYDAT gauges (checked 15 Dec 2026) |
 
 **4.4 What this work could add to CRC upstream**
 
@@ -101,9 +103,9 @@ Known behaviour of the JRC provider that this work must handle (repo findings re
 | --- | --- | --- | --- |
 | FR-1 | M0 | Inventory of repo conventions and CRC calls needed; licence page read for every source in section 6; requests sent for benchmark-only data. | Inventory file complete; existing JRC and Brooklyn regressions pass unchanged. |
 | FR-2 | M1 | Read the JRC maps for Mozambique through the crc-sdk `JRC` provider at 10, 20, 50, 75, 100, 200 and 500 years, in tiles. | National boundary covered; dropped pixels counted per tile; an empty tile is confirmed against the publisher's coverage; existing JRC regression unchanged. |
-| FR-3 | M1 | Record GloFAS and JRC map versions; the publisher's files stand at 2.1.2 (12 Jan 2026), so confirm that crc-sdk reads that version. Read the permanent-water and spurious-depth layers from the publisher's files with the independent reader. | Every count is reported with and without the spurious-depth mask. |
+| FR-3 | M1 | Record GloFAS and JRC map versions. The publisher's files stand at 2.1.2 (README of 12 Jan 2026), built on the GloFAS v4.0 reanalysis, and crc-sdk 1.2.0 reads that version (check 0, 15 Dec 2026). No map built on GloFAS v5.0 has been published. Read the permanent-water and spurious-depth layers from the publisher's files with the independent reader. | Every count is reported with and without the spurious-depth mask. |
 | FR-4 | M1, M2 | A data card for every source, in the `flood_lab.facts` format, with licence read from the primary page. | A licence conflict is recorded as "differs", not resolved by assumption. |
-| FR-5 | M2 | Countrywide exposure by province and return period: people, buildings and cropland, in depth bands 0 to 0.5 m, 0.5 to 1 m, 1 to 2 m and over 2 m. Rice-growing cells where the map depth implies full submergence are flagged; this is a depth-only screen, because the published maps carry no duration. | Province totals sum to national; population total within 5% of its published figure; a hand-computed 1 km cell matches. |
+| FR-5 | M2 | Countrywide exposure by province and return period: people, buildings and cropland, in depth bands 0 to 0.5 m, 0.5 to 1 m, 1 to 2 m and over 2 m. Rice-growing cells where the map depth implies full submergence are flagged; this is a depth-only screen, because the published maps carry no duration. | Province totals sum to national; population total within 5% of the national total INE projects for the same year (named in the data card); a hand-computed 1 km cell matches. |
 | FR-6 | M2 | Cross-check infrastructure exposure against the Nirandjan global exposure and risk database. | Ratio table produced; "not judged" if the licence does not allow use. |
 | FR-7 | M3 | First Chókwè score of the JRC maps against the EMSR857 delineation, inside mapped areas only, permanent water excluded, by the protocol in section 8. A simple terrain-fill baseline (height above the nearest river cell, with the water level set to match the observed flooded area) is scored on the same footprint. | Scores for all seven return periods with 95% intervals; best-matching return period named; terrain-fill score reported beside them; scoring code passes synthetic tests. |
 | FR-8 | M4 | Gallery entry per stage with a verdict; one page with a province map and a Chókwè model-versus-satellite map as static PMTiles. | Site check passes; disclaimer and limitations printed. |
@@ -116,13 +118,13 @@ Known behaviour of the JRC provider that this work must handle (repo findings re
 | FR-10 | M5 | Detect embankments automatically from the DEM and reconcile with the hand-traced structures. | Table of structures found by both, by one only, and the decision for each. |
 | FR-11 | M6 | Inventory every satellite acquisition over the domain for the three flood windows (radar, optical and altimetry; section 6), with acquisition times plotted against the hydrograph. Build the truth set for 2000, 2013 and 2026 from all usable ones, with sources kept separate: EMSR857, Copernicus Sentinel-1 flood monitoring, NISAR and SWOT where they cover Chókwè, and historical extents. | An acquisition table per event with sensor, time, coverage and usability; at least one extent per event in the domain, else that event is "not judged" for extent; each source has a data card. |
 | FR-12 | M6 | Depth raster from each extent (FLEXTH) and a published permanent-water mask. | Depth raster per event that has an extent; the DEM used is recorded. |
-| FR-13 | M7 | Flow hydrographs for the three events from GloFAS v5.0, plus an Elefantes branch with Massingir release cases of 6,500, 9,600, 14,000, 17,000 and 22,000 m³/s for 2026, tagged as inferred. The GloFAS v5.0 reanalysis ends in 2025, so the January 2026 Limpopo flow comes from an operational GloFAS product that M0 identifies. The operational date of v5.0 is not confirmed, so that product may be v4; its version is recorded. | Peaks and dates tabulated beside reported values; the case used by each run is in provenance. |
+| FR-13 | M7 | Flow hydrographs for 2000 and 2013 from the GloFAS v5.0 reanalysis (1980 to 2025). For January 2026 the Limpopo flow comes from GloFAS v4.0, the operational version at the time (v5.0 became operational on 9 Dec 2026). An Elefantes branch carries three Massingir release cases for 2026, peaking on 15 to 16 January at 10,000, 14,000 (central) and 17,000 m³/s, tagged "inferred from official statements", with 15,000 m³/s as an optional sensitivity run. Each case follows the reported points: about 8,000 m³/s on 14 Jan, 5,000 on 18 Jan, 6,500 on 19 Jan, about 3,000 on 21 Jan. No case is held at its peak for days. | Peaks and dates tabulated beside reported values; the case used by each run, and the GloFAS version of each hydrograph, are in provenance. |
 | FR-14 | M7 | Flow envelope at Combomune from GloFAS, Google GRRR and GEOGLOWS, with return-period flows. | Annual maxima and return levels per source with intervals; record length and distribution stated; GloFAS's published v5.0 thresholds, which are adjusted for discharge trends, shown beside the lab's fit on unadjusted maxima; an unobtainable source is "not judged". |
 | FR-15 | M8 | SFINCS model built by script, with a timed run. | One event run takes under 20 minutes on the owner's laptop; build reproduces from a clean clone. |
 | FR-16 | M8 | Tuning on 2013 only: roughness, channel depth, dike crest offset. The 2000 flood is run once with the tuned set as a water-level and extent check, and is not tuned on. | Tuned values and ranges logged; a test proves no 2026 file is read. |
 | FR-17 | M8 | Flood duration per cell (time above 0.1, 0.5 and 1.0 m) and maximum flow velocity per cell. | Duration never exceeds event length; one cell checked by hand. |
 | FR-18 | M9 | One held-out run of January 2026. The frozen parameter set and its hash are committed before the model is run on 2026. | Verdict by section 8, published whatever it is; the hash commit precedes the first model run on 2026. |
-| FR-19 | M9 | Sensitivity runs: the other release cases, dike crest ±0.5 m, roughness low and high, channel depth low and high. | Error-budget figure shows the change in extent score, peak level and loss for each. |
+| FR-19 | M9 | Sensitivity runs: the low and high release cases (and 15,000 m³/s if run), dike crest ±0.5 m, roughness low and high, channel depth low and high. | Error-budget figure shows the change in extent score, peak level and loss for each. |
 | FR-20 | M9 | Dike breach replay: one extra 2026 run with observed breaches opened at their observed place and time. | Each breach listed with its source; "not judged" if none can be located; the FR-18 verdict stays that of the no-breach run. |
 | FR-21 | M10 | Return-period runs at 10, 20, 50 and 100 years from the FR-14 GloFAS return levels, brought into CRC as depth-frequency curves, plus one independent-peaks run at 100 years as a sensitivity. The 100-year flow is labelled extrapolated, because it is more than twice the 46-year record. | Every cell non-decreasing; a hand-checked cell matches; curves are CRC objects. |
 | FR-22 | M10 | Building damage with three curve families: JRC Africa, material classes, and Mozambique-specific best and worst cases. | The spread between families is reported with every loss figure; values tagged as placeholders. |
@@ -140,7 +142,7 @@ Shipped sources must be open and redistributable. A source ships only after its 
 
 | Source | Use | Licence position | Stage |
 | --- | --- | --- | --- |
-| [JRC / CEMS-GloFAS river flood hazard maps v2.1](https://data.jrc.ec.europa.eu/dataset/Jrc-Floods-Floodmapgl_rp50y-Tif) | Hazard, country and Chókwè baseline | Conflict: CC BY 4.0 on the JRC catalogue, ODbL on the [EU portal](https://data.europa.eu/data/datasets/jrc-floods-floodmapgl_rp50y-tif?locale=en); record both and ask JRC | M1 |
+| [JRC / CEMS-GloFAS river flood hazard maps v2.1](https://data.jrc.ec.europa.eu/dataset/Jrc-Floods-Floodmapgl_rp50y-Tif) | Hazard, country and Chókwè baseline | Conflict: CC BY 4.0 on the JRC catalogue, ODbL on the [EU portal](https://data.europa.eu/data/datasets/jrc-floods-floodmapgl_rp50y-tif?locale=en) and in the publisher's README (A02); work to ODbL, record both and ask JRC | M1 |
 | [Copernicus EMS EMSR857](https://data.europa.eu/data/datasets/f3b5a55c-c935-5a99-a567-35cf076290bc?locale=en) | 2026 extent | Free with attribution; confirm | M3, M6 |
 | Copernicus Sentinel-1 flood monitoring archive | Extents since 2015 | Expected open; confirm | M6 |
 | NISAR, SWOT river products (NASA) | 2026 extent under vegetation; water levels | Open; check coverage of Chókwè in January 2026 | M6 |
@@ -152,8 +154,8 @@ Shipped sources must be open and redistributable. A source ships only after its 
 | ESA WorldCover | Cropland | Not verified; confirm in M0 | M2 |
 | COD-AB boundaries via HDX | Provinces, districts | Not verified; confirm in M0 | M2 |
 | [HOT / OSM flood-area mapping, January 2026](https://geo.btaa.org/catalog/a5c814cf-a98b-479d-a679-d390e325bf59) and OSM | Roads, bridges, health sites, canals, dikes | ODbL, share-alike | M5, M10 |
-| Copernicus GLO-30 DEM | Terrain | Open; a surface model, needs vegetation and building correction | M5 |
-| GloFAS v5.0 reanalysis | Flow forcing | Open with attribution; confirm wording | M7 |
+| Copernicus GLO-30 DEM | Terrain; the terrain-fill baseline in M3 | Open; a surface model, needs vegetation and building correction | M3, M5 |
+| GloFAS v5.0 reanalysis (1980 to 2025) and GloFAS v4.0 (operational in January 2026) | Flow forcing | Open with attribution; confirm wording | M7 |
 | Google GRRR discharge reanalysis | Second flow source | CC BY 4.0 per Google pages; no licence file confirmed at source | M7 |
 | GEOGLOWS retrospective streamflow | Third flow source | Not verified | M7 |
 | [JRC global depth-damage functions](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC105688/global_flood_depth-damage_functions__10042017.pdf) | Building and crop curves | Open report; Africa has no commerce or infrastructure curves | M10 |
@@ -180,7 +182,10 @@ Shipped sources must be open and redistributable. A source ships only after its 
 
 Rules:
 
-- Reported 2026 discharges are not used for calibration; no official peak has been published.
+- Reported 2026 discharges are not used for calibration; no official peak has been published. Every 2026 figure is a statement attributed to an official in the press; `docs/research/mozambique-massingir-releases-checked.md` gives each one's source.
+- 9,600 m³/s is the main spillway's capacity at a reservoir level of about 127 m (AIM, no source named), not the dam's capacity. 22,000 m³/s is DNGRH's estimate of the combined flow below the Elefantes confluence (about 15,000 from Massingir plus the Limpopo's own flow), never a release.
+- Plausibility checks at Chókwè, not boundary conditions: combined flow below 22,000 m³/s (DNGRH via INGD, 15 Jan) and above 11,000 m³/s (TVM, 16 Jan, a lead); peak water level of almost 10 m, and about 8.5 m on 21 Jan (DNGRH, 21 Jan). If GloFAS gives a main-stem flow far below 7,000 to 12,000 m³/s on 15 to 16 Jan, check GloFAS before the release case.
+- Flow is not calibrated on a stage-discharge relation near 10 m: overbank flow and dike breaches make water level a weak guide to flow at that height.
 - DNGRH alert levels are reference values: Chókwè 5.00 m, Combomune 4.50 m, Xai-Xai 4.30 m ([DNGRH bulletin 56, 2017](https://university.open.ac.uk/technology/mozambique/sites/www.open.ac.uk.technology.mozambique/files/files/BHN_056_25%2001%202017.pdf)).
 - Every extract from a moving source (GloFAS, GRRR) is pinned by version and date.
 
@@ -195,7 +200,7 @@ Rules:
 | Dikes | Line weirs at crest levels estimated from DEM ridges | Surveyed levels if obtained |
 | Downstream boundary | Normal depth | Fixed level if the domain reaches the coast |
 | Upstream flow | GloFAS v5.0 at Combomune | GRRR and GEOGLOWS as the envelope |
-| Elefantes branch | Five release cases; central 9,600 m³/s (reported spillway capacity) | Reported release series if an official record is obtained |
+| Elefantes branch | Three release cases; central 14,000 m³/s (DNGRH, 21 Jan 2026) | ARA-Sul's Massingir operating log (levels and gate openings) if obtained |
 | Tuning | Manual, at most 12 runs | Bayesian calibration on flood extents if manual tuning does not converge |
 | Local rain | Not modelled | Rain on grid for 2026 as a sensitivity run |
 | Building curves | Three families side by side | Regional curves if found |
@@ -231,7 +236,7 @@ Rules:
 
 **Verdict rules** (decided 14 Dec 2026; see Q1 and Q2)
 
-- **Baseline:** the JRC map at its best-matching return period, on the same footprint and mask.
+- **Baseline:** the JRC map at its best-matching return period, on the same footprint and mask. The return period is chosen against the same 2026 extent, which favours the baseline, so the extent test is conservative by design.
 - **Extent pass (2026, held out):** better than the baseline by paired bootstrap, with bias between 0.7 and 1.4, against the primary truth source chosen by the rule below. CSI is reported beside the published range of 0.45 to 0.7 for global models on large African rivers, with no fixed threshold.
 - **Extent fail:** either condition missed. A fail is published with the error budget.
 - **Level check:** modelled peak at the Chókwè gauge within 1.0 m of about 10 m for 2000 and 2013; "not judged" unless the gauge zero elevation is found.
@@ -266,7 +271,7 @@ Rules:
 - Every figure carries its source and a verdict.
 - No company is named as an audience or customer in any document or page.
 - Each stage writes its tests first and ends with a gallery entry.
-- SFINCS runs are capped at 40 in Scope B.
+- SFINCS runs are capped at 40 in Scope B. The cap counts runs whose output is used; a run repeated after a code fix replaces the one it fixes.
 
 ## 11. Limitations to print
 
@@ -277,9 +282,11 @@ Rules:
 - Damage curves for Africa rest on few sources; three families are shown for that reason.
 - Replacement values, crop calendar and prices are placeholders.
 
-* The 2000 and 2013 floods are simulated on today's terrain, dikes and exposure. Their losses are "as if the flood happened today", not reconstructions. The GloFAS v5.0 reanalysis also holds every reservoir at its early-2026 state for the whole record, so the 2000 and 2013 hydrographs do not reproduce the dam conditions of those years.
-* Return-period hazard at Chókwè assumes the Limpopo and Elefantes peak together.
-* The developer has seen the 2026 satellite extent before tuning; the hold-out is enforced in code, not by blindness.
+- The 2000 and 2013 floods are simulated on today's terrain, dikes and exposure. Their losses are "as if the flood happened today", not reconstructions. The GloFAS v5.0 reanalysis also holds every reservoir at its early-2026 state for the whole record, so the 2000 and 2013 hydrographs do not reproduce the dam conditions of those years.
+- Two GloFAS versions are in play. The JRC maps are built on the v4.0 reanalysis; the 2000 and 2013 model runs and the return-period flows use v5.0; the 2026 run uses v4.0. Return-period flows of the model therefore differ from those behind the JRC map.
+- The Massingir release cases rest on statements in the press, attributed to officials; no gauged outflow series has been published.
+- Return-period hazard at Chókwè assumes the Limpopo and Elefantes peak together.
+- The developer has seen the 2026 satellite extent before tuning; the hold-out is enforced in code, not by blindness.
 
 ## 12. Open questions for the owner (with build defaults)
 
@@ -291,14 +298,16 @@ Rules:
 | Q4 | Population grid: WorldPop or GHSL? | WorldPop, with GHSL as a cross-check |
 | Q5 | Where the code and page live | A `flood_lab/mozambique/` subpackage and a new page; M0 confirms |
 | Q6 | Should the domain reach Xai-Xai? | No, unless timing allows |
-| Q7 | Will the owner request data from DNGRH, ARA-Sul or the irrigation scheme operator? | Build proceeds without it |
+| Q7 | Will the owner request data from DNGRH, ARA-Sul or the irrigation scheme operator? Most useful: ARA-Sul's Massingir operating log for 10 to 31 Jan 2026 with the spillway and Fusegate rating curves; DNGRH's national hydrological bulletins for the same days (Combomune, Chókwè, Macarretane, Sicacate, Xai-Xai). | Build proceeds without it |
 | Q8 | Will the owner request Fathom's non-commercial maps as a benchmark? | Not used |
 | Q9 | Should a Mozambique region be added to the data explorer in Scope A? | No; proposed under section 4.4 |
 
 | # | Question added at review | Build default |
 | --- | --- | --- |
 | Q10 | Should 2013 be the main tuning event, with 2000 used for water level only? Satellite truth for 2000 is thin and the terrain has changed most since then. | Decided 14 Dec 2026: yes, 2013 is the tuning event and 2000 a water-level check |
-| Q11 | Will the owner contact the authors of Mathe and Persson 2026 for the ARA-Sul gauge series at Pafuri, Chókwè and Massingir and for their model layers? Decided 14 Dec 2026: yes, the owner will contact them. Their data is "available on request". | Build proceeds without it |
+| Q11 | Will the owner contact the authors of Mathe and Persson 2026 for the ARA-Sul gauge series at Pafuri, Chókwè and Massingir and for their model layers? Decided 14 Dec 2026: yes, the owner will contact them. Their data is "available on request". Ask also for the gauge zero elevation at Chókwè, which the level check needs. | Build proceeds without it |
+
+| Q12 | Should the flows be run on both GloFAS v4.0 and v5.0, to measure how much the version changes return-period flows and the 2000 and 2013 hydrographs? | Proposed 15 Dec 2026; build default: v5.0 for 2000, 2013 and return periods, v4.0 for 2026, as in FR-13 |
 
 ## 13. Deferred and later items
 
@@ -317,9 +326,9 @@ Rules:
 
 | Event | Evidence |
 | --- | --- |
-| February 2000 | Stage about 10 m; peak discharge estimates from about 9,200 to 12,973 m³/s ([FAO profile](https://openknowledge.fao.org/server/api/core/bitstreams/15f369d0-8fb3-4091-bf06-60d40f311348/content), [UEM thesis](http://monografias.uem.mz/jspui/handle/123456789/1821)) |
-| January 2013 | Stage 9.8 m against 10 m in 2000 ([Lusa via RTP](https://www.rtp.pt/noticias/mundo/nivel-da-agua-do-rio-limpopo-proximo-das-historicas-cheias-de-2000-em-mocambique_n622307)); about 9,000 m³/s at Macarretane |
-| January 2026 | Chókwè and Guijá submerged 15 to 16 January; all 14 Massingir gates open; press and NGO reports of releases from 6,500 to 17,000 m³/s and about 22,000 m³/s in the lower valley ([AIM](https://aimnews.org/2026/01/16/flooding-worsens-in-southern-mozambique/)); none official |
+| February 2000 | Water level about 10 m at Chókwè; peak discharge estimates from about 9,200 to 12,973 m³/s ([FAO profile](https://openknowledge.fao.org/server/api/core/bitstreams/15f369d0-8fb3-4091-bf06-60d40f311348/content), [UEM thesis](http://monografias.uem.mz/jspui/handle/123456789/1821)) |
+| January 2013 | Water level 9.8 m against 10 m in 2000 ([Lusa via RTP](https://www.rtp.pt/noticias/mundo/nivel-da-agua-do-rio-limpopo-proximo-das-historicas-cheias-de-2000-em-mocambique_n622307)); about 9,000 m³/s at Macarretane |
+| January 2026 | Chókwè and Guijá submerged 15 to 16 January. Massingir: the six main-spillway gates open and the 14 Fusegates of the auxiliary spillway reported tipped (a lead). Releases attributed to officials: about 10,000 m³/s (minister, 15 Jan), about 15,000 (DNGRH via INGD, 15 Jan), about 14,000 "in the last eight days" (DNGRH, 21 Jan); 17,000 from STV via AIM (16 Jan). About 22,000 m³/s is the combined flow below the confluence. Peak water level at Chókwè almost 10 m. Sources and quotes: `docs/research/mozambique-massingir-releases-checked.md`; no gauged series published |
 
 | 2026 quantity, national | INGD via IFRC, 19 Mar 2026 | Other source |
 | --- | --- | --- |

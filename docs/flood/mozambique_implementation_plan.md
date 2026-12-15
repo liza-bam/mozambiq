@@ -2,7 +2,8 @@
 
 **Status:** ready for implementation, 15 Dec 2026. Start with Scope A (M0 to M4) and stop for owner review.\
 **Path:** `docs/flood/mozambique_implementation_plan.md`\
-**Read first:** `docs/flood/mozambique_requirements.md`. Requirement IDs (FR-n) and section numbers (§n) refer to it.
+**Read first:** `docs/flood/mozambique_requirements.md`. Requirement IDs (FR-n) and section numbers (§n) refer to it.\
+**Revised:** 15 Dec 2026 after review (branch `docs/mozambique-review`).
 
 ## Ground rules
 
@@ -46,10 +47,10 @@
 2. Check whether `Impact` accepts two inputs. If not, record that rice loss reduces to a ratio in lab code (§4.3).
 3. Check whether any crc-sdk provider serves river discharge for Mozambique.
 4. Find the SFINCS and HydroMT-SFINCS versions, the sub-grid setup, the gallery and data-card formats, `provenance.json`, the page generators and the `crc_event_loss` types.
-5. Identify the operational GloFAS product that covers January 2026 and record whether it is v4 or v5. Test one v5.0 reanalysis download from the Early Warning Data Store.
+5. GloFAS versions: v5.0 became operational on 9 Dec 2026, so January 2026 is covered by v4.0; confirm on the Early Warning Data Store pages. Test one download each of the v5.0 reanalysis and of v4.0 for January 2026, at Combomune.
 6. Read the licence page of every §6 source marked "confirm" or "not verified"; record each.
-7. Check one file of each Scope A source downloads from this environment.
-8. Draft the two request messages for the owner to send: Fathom non-commercial maps, and the Mathe and Persson gauge series and model layers.
+7. Check one file of each Scope A source downloads from this environment, GLO-30 terrain for the Chókwè domain included (M3 baseline). First fix the lab's HTTPS reads: Python's standard library on the build Mac lacks the root certificate the JRC servers use (GlobalSign Root R46), so the lab's independent reader and the validation monitor cannot reach JRC; use the `certifi` bundle, as crc-sdk's `requests` does. Check 0 (15 Dec 2026) ran with `SSL_CERT_FILE` set to it.
+8. Draft the request messages for the owner to send: Fathom non-commercial maps; the Mathe and Persson gauge series, model layers and the Chókwè gauge zero; ARA-Sul's Massingir operating log and rating curves; DNGRH's national hydrological bulletins for 10 to 31 Jan 2026 (Q7, Q11).
 9. Confirm stage naming, package location and page location.
 
 **Files:** `docs/flood/mozambique_m0_inventory.md`.\
@@ -63,15 +64,15 @@
 **Steps**
 
 1. Tests first: tiles cover the national boundary; seven return periods present; dropped-pixel count per tile equals the independent reader's count on one test tile.
-2. Time one tile through the `JRC` provider. Extrapolate to the country; if over 90 minutes, take the fallback.
+2. Time one tile through the `JRC` provider and record peak memory. Check 0 read the Chókwè and Guijá box (110,392 pixels with a depth) in 46 s at 520 MB peak, about 0.5 GB per 100,000 pixels; a country read in one piece will not fit in 16 GB. Read in pieces of at most 1 million pixels with a depth. Extrapolate to the country; if over 90 minutes, or if any piece peaks above 8 GB, take the fallback.
 3. Read the country in tiles, cached with checksums; aggregate per tile and discard polygons.
 4. For any empty tile, check the publisher's coverage with the independent reader (finding CRC-024).
 5. Read the permanent-water and spurious-depth layers from the publisher's files (finding CRC-019); build both masks.
-6. Record the JRC map version and the GloFAS version behind it. Confirm crc-sdk serves 2.1.2, the publisher's current version.
+6. Record the JRC map version and the GloFAS version behind it (2.1.2 on the v4.0 reanalysis, as of 15 Dec 2026). Confirm crc-sdk still serves 2.1.2, the publisher's current version.
 7. Data cards for JRC, EMSR857 and COD-AB; record the JRC licence conflict as "differs".
 
-**Pass:** tests pass; cards complete; timing recorded.\
-**Fallback:** if the provider is too slow, read the country with the independent reader, run the provider on Gaza province and a random sample of tiles, and report the pixel-level agreement between the two.\
+**Pass:** tests pass; cards complete; timing and peak memory recorded.\
+**Fallback (expected):** if the provider is too slow or too large, read the country with the independent reader, run the provider on Gaza province and a random sample of tiles, and report the pixel-level agreement between the two.\
 **Cut:** the 75-year and 200-year maps.
 
 ## M2: Countrywide exposure by province (4:00)
@@ -98,7 +99,7 @@
 2. Build the scoring module once, for reuse in M9: masks in, scores with intervals out, one truth source at a time.
 3. Download the EMSR857 delineations that cover Chókwè and Guijá; record product IDs and acquisition times.
 4. Rasterise to the JRC grid; apply the permanent-water mask; restrict to mapped areas of interest.
-5. Score all seven return periods; plot CSI against return period; name the best match. Build a terrain-fill baseline (height above the nearest river cell, water level set to match the observed flooded area) and score it on the same footprint.
+5. Score all seven return periods; plot CSI against return period; name the best match. Build a terrain-fill baseline from GLO-30 terrain (height above the nearest river cell, water level set to match the observed flooded area) and score it on the same footprint. The terrain here is uncorrected; the vegetation and building correction comes in M5.
 6. Fractions skill score at window sizes of 1 to 64 cells; mark the skilful scale.
 7. Map of hits, misses and false alarms.
 
@@ -160,12 +161,12 @@
 
 **Steps**
 
-1. Extract GloFAS v5.0 daily flow at Combomune and on the Elefantes below Massingir for the 2000 and 2013 windows; note whether Massingir is in the v5 reservoir list.
-2. Extract the January 2026 Limpopo flow from the product identified in M0.
-3. Build the 2026 Elefantes branch as five cases peaking at 6,500, 9,600, 14,000, 17,000 and 22,000 m³/s, timed to the reported gate openings; tag as inferred.
+1. Extract GloFAS v5.0 daily flow at Combomune and on the Elefantes below Massingir for the 2000 and 2013 windows; note whether Massingir is in the v5 reservoir list. Record the GloFAS version on every hydrograph.
+2. Extract the January 2026 Limpopo flow from GloFAS v4.0 (M0 step 5).
+3. Build the 2026 Elefantes branch as three cases peaking on 15 to 16 January at 10,000, 14,000 (central) and 17,000 m³/s, and optionally 15,000 m³/s. Shape each from the reported points: about 1,000 m³/s on 12 Jan, 8,000 on 14 Jan, the peak, 5,000 on 18 Jan, 6,500 on 19 Jan, about 3,000 on 21 Jan, then 1,000 to 3,000 to month-end. Do not hold a peak for days. Tag each "inferred from official statements" (requirements §6).
 4. Extract Google GRRR and GEOGLOWS flow at the same points, if reachable and licensed; pin version and date.
 5. Fit return levels per source with intervals; state record length and distribution; label extrapolations. Show GloFAS's published trend-adjusted v5.0 thresholds beside the lab's fit.
-6. Tabulate peaks and dates beside reported values for each event; flag disagreements.
+6. Tabulate peaks and dates beside reported values for each event; flag disagreements. For 2026, compare the Combomune flow plus each release case with the combined-flow checks of §6 (11,000 to 22,000 m³/s below the confluence on 15 to 16 Jan).
 7. Define the return-period inflow pairs for FR-21: 10, 20, 50 and 100 years from the GloFAS return levels, same return period on both branches, and one independent-peaks case at 100 years. Label the 100-year flow as extrapolated. Before M10, review with the owner whether to also run the GRRR and GEOGLOWS return levels (up to eight more runs).
 8. If the gauge series requested in M0 has arrived, compare it with all three sources.
 
@@ -201,7 +202,7 @@
 3. Score against each truth source with the M3 toolkit; score the JRC and terrain-fill baselines on the same footprint; compare by paired bootstrap.
 4. Report depth error against the FLEXTH rasters and level error against any SWOT or gauge levels.
 5. Apply the §8 verdict rules and record the result as found.
-6. Sensitivity runs: the four other release cases, dike crest ±0.5 m, roughness low and high, channel depth low and high.
+6. Sensitivity runs: the low and high release cases (and 15,000 m³/s if built), dike crest ±0.5 m, roughness low and high, channel depth low and high.
 7. Breach replay, only after step 5: locate breaches from before-and-after imagery or official records, open each at its observed time, rerun once, score beside the no-breach run. "Not judged" if none can be located.
 8. Error-budget figure for extent score, peak level and loss.
 

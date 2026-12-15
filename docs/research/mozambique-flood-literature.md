@@ -20,7 +20,7 @@ Probabilistic breach modelling with fragility functions is established and would
 
 ### Channel, calibration and solvers (M5, M8)
 
-The default channel treatment in the plan has a citable basis. [Neal et al. 2021](https://doi.org/10.1029/2020wr028301) (not read in full) estimate river bathymetry for large-scale models in data-sparse areas, and [Dey et al. 2019](https://doi.org/10.1016/j.jhydrol.2019.05.085) (not read in full) compare bathymetric models in hydraulic simulation. For tuning, [Balbi and Lallemant 2023](https://doi.org/10.5194/hess-27-1089-2023) (not read in full) calibrate a flood simulator on binary flood-extent observations in a Bayesian framework, a principled replacement for manual tuning on 2000 and 2013. The keyword search found no recent head-to-head benchmark of open 2D solvers.
+The default channel treatment in the plan has a citable basis. [Neal et al. 2021](https://doi.org/10.1029/2020wr028301) (not read in full) estimate river bathymetry for large-scale models in data-sparse areas, and [Dey et al. 2019](https://doi.org/10.1016/j.jhydrol.2019.05.085) (not read in full) compare bathymetric models in hydraulic simulation. For tuning, [Balbi and Lallemant 2023](https://doi.org/10.5194/hess-27-1089-2023) (not read in full) calibrate a flood simulator on binary flood-extent observations in a Bayesian framework, a principled replacement for manual tuning on 2013. The keyword search found no recent head-to-head benchmark of open 2D solvers.
 
 ### Machine-learning transfer (M12)
 
@@ -38,7 +38,7 @@ Maize needs a duration term as rice does. A field experiment in Burkina Faso fou
 | M8 | Bayesian calibration on flood extents as a fallback to manual tuning | Merged as an added step |
 | M10 | Maize duration sensitivity | Merged in FR-23 |
 | M10 or M13 | Scan-statistics test for a flood-rich period on the Chókwè record | Proposal, about 3 h |
-| M13 | Conditional-exceedance event set on reanalysis flow, with Rotaru and Radice 2026 as the guide | Proposal; replaces the borrowed single-site simulator |
+| M13 | Conditional-exceedance event set on reanalysis flow, with Rotaru and Radice 2026 as the guide | Proposal; an alternative to a single-site event simulator |
 | M12 | Graph-network surrogate as the emulator architecture | Proposal |
 | M9, later | Probabilistic dike breach | Proposal; needs geotechnical data |
 
@@ -46,7 +46,7 @@ Coverage: all papers were read as database abstracts, so check any number agains
 
 ## 2. Research questions still open
 
-- Official stage and discharge for January 2026, and Massingir's spillway capacity and operating rules.
+- Official water levels and discharge for January 2026, and Massingir's operating log and rating curves. The outlet capacities are now known from the CFBR engineering paper and the reported releases are traced to their sources (`mozambique-massingir-releases-checked.md`); a gauged outflow series is still missing.
 - Dike alignment, crest levels and 2026 breach points at Chókwè.
 - Whether GloFAS v5 includes Massingir in its reservoir list.
 - GRRR variables, units and reach coverage on the Limpopo.
