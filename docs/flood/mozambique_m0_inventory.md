@@ -3,8 +3,8 @@
 **Date:** 15 Dec 2026 (05:20 EST). **Branch:** `flood/m0`, made from `docs/mozambique-review` at `7004b3f`
 (itself from `main` at `6d75a9c`).
 **Read with:** `mozambique_requirements.md`, `mozambique_implementation_plan.md`.
-**Verdict:** not complete. The inventory is done; the two regressions have not run (the JRC server stopped
-answering on 15 Dec, 05:00 EST) and four items need the owner (section 6).
+**Verdict:** not complete. The inventory is done and the rain regression passes; the JRC regression waits for
+the JRC server, which stopped answering on 15 Dec at 05:00 EST. Owner items in section 6.
 
 Disclaimer: Independent screening study using public data. Not an official flood hazard map and not endorsed
 by any Mozambican authority.
@@ -110,8 +110,10 @@ there is no EWDS account on this machine.
   lacks GlobalSign Root R46, used by the JRC servers. Nine modules changed; `tests/validation` 217 passed.
   Other packages (`crc_lab`, `flood_lab`) still use urllib's default; Mozambique fetchers will use the same
   approach.
-- Not run: the JRC regression (`just validation-monitor-rerun --only jrc-flood`) and `just flood-c0`. The JRC
-  server stopped answering at about 05:00 EST.
+- Brooklyn rain regression, `just flood-c0` (15 Dec, 05:30 EST): passed, no difference from `site/flood/data/f7`
+  or the fixture; no committed file changed.
+- Not run: the JRC regression (`just validation-monitor-rerun --only jrc-flood`). The JRC server stopped
+  answering at about 05:00 EST.
 
 ## Appendix A. Request messages, drafts for the owner to send
 
