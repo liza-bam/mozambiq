@@ -231,7 +231,8 @@
       "status": "prototype",
       "caveats": [
         "A station curve stands for its own site; the regional curves pool the stations of each climate region (5 stations with 10 to 14 measured years in the pools only; Altus AFB USW00013902 and 4 stations with almost no peak remarks left out [D] 2026-12-14).",
-        "Stations without a NIST file are assumed to measure at 10 m [P]."
+        "Stations without a NIST file are assumed to measure at 10 m [P].",
+        "A thunderstorm peak of 50 kt or more whose report names no thunderstorm or precipitation, with no peak of 30 kt or more at another station within 150 km and 2 h, goes to a review list instead of the sample [D] 2026-12-14 (report 7m; 26 peaks at 14 stations statewide)."
       ],
       "origin": "crc-lab"
     },
@@ -249,7 +250,8 @@
         "A region's curve is the index flood [D] 2026-12-13: the growth curve fitted to each station's annual maxima divided by its own mean, times the region's index (the record-length-weighted mean of the station means), which is also the index a plant takes. The raw pool is shown as a sensitivity; the stations' own values are the spread around it.",
         "Altus AFB (USW00013902) is left out of the fits and pools by default: its gusts step up by about 40% from 2007 (report 7w \u00a714) [D] 2026-12-13.",
         "Years with no thunderstorm peak remark (remarks start at 25 kt) are missing, not set at the floor [D] 2026-12-14; a station needs 15 measured years for its own curve and 10 to join its region's pool.",
-        "3-s gust at 10 m, open terrain, thunderstorm annual maxima."
+        "3-s gust at 10 m, open terrain, thunderstorm annual maxima.",
+        "A thunderstorm peak of 50 kt or more whose report names no thunderstorm or precipitation, with no peak of 30 kt or more at another station within 150 km and 2 h, goes to a review list instead of the sample [D] 2026-12-14 (report 7m; 26 peaks at 14 stations statewide)."
       ],
       "origin": "crc-lab"
     },

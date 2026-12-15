@@ -74,198 +74,198 @@
 <circle cx="526.2" cy="137.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>AMARILLO: Sustained wind (2-min, METAR) 61 kt</title></circle>
 <circle cx="622.2" cy="137.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>AMARILLO: Gust group (METAR) 83 kt</title></circle>
 <circle cx="692.0" cy="137.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>AMARILLO: Peak-wind remark, as the build keeps it 99 kt</title></circle>
-<text x="252" y="154.0" text-anchor="end" fill="#191919">FAYETTEVILLE SPRINGDALE NW AR</text>
-<circle cx="526.2" cy="150.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FAYETTEVILLE SPRINGDALE NW AR: Sustained wind (2-min, METAR) 61 kt</title></circle>
-<circle cx="740.0" cy="150.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FAYETTEVILLE SPRINGDALE NW AR: Gust group (METAR) 170 kt</title></circle>
-<circle cx="687.6" cy="150.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FAYETTEVILLE SPRINGDALE NW AR: Peak-wind remark, as the build keeps it 98 kt</title></circle>
-<text x="252" y="167.0" text-anchor="end" fill="#191919">WINK FAA AP</text>
-<circle cx="617.8" cy="163.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>WINK FAA AP: Sustained wind (2-min, METAR) 82 kt</title></circle>
-<circle cx="665.8" cy="163.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>WINK FAA AP: Gust group (METAR) 93 kt</title></circle>
-<circle cx="683.3" cy="163.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>WINK FAA AP: Peak-wind remark, as the build keeps it 97 kt</title></circle>
-<text x="252" y="180.0" text-anchor="end" fill="#191919">MUSKOGEE DAVIS FLD</text>
-<circle cx="617.8" cy="176.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MUSKOGEE DAVIS FLD: Sustained wind (2-min, METAR) 82 kt</title></circle>
-<circle cx="740.0" cy="176.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MUSKOGEE DAVIS FLD: Gust group (METAR) 157 kt</title></circle>
-<circle cx="683.3" cy="176.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MUSKOGEE DAVIS FLD: Peak-wind remark, as the build keeps it 97 kt</title></circle>
-<text x="252" y="193.0" text-anchor="end" fill="#191919">RATON MUNI CREWS FLD AP · pool only</text>
-<circle cx="491.3" cy="189.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RATON MUNI CREWS FLD AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
-<circle cx="709.5" cy="189.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>RATON MUNI CREWS FLD AP: Gust group (METAR) 103 kt</title></circle>
-<circle cx="678.9" cy="189.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>RATON MUNI CREWS FLD AP: Peak-wind remark, as the build keeps it 96 kt</title></circle>
-<text x="252" y="206.0" text-anchor="end" fill="#191919">TULSA RICHARD L JONES JR AP</text>
-<circle cx="526.2" cy="202.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TULSA RICHARD L JONES JR AP: Sustained wind (2-min, METAR) 61 kt</title></circle>
-<circle cx="740.0" cy="202.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TULSA RICHARD L JONES JR AP: Gust group (METAR) 231 kt</title></circle>
-<circle cx="678.9" cy="202.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TULSA RICHARD L JONES JR AP: Peak-wind remark, as the build keeps it 96 kt</title></circle>
-<text x="252" y="219.0" text-anchor="end" fill="#191919">LAWTON MUNI AP</text>
-<circle cx="526.2" cy="215.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LAWTON MUNI AP: Sustained wind (2-min, METAR) 61 kt</title></circle>
-<circle cx="652.7" cy="215.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LAWTON MUNI AP: Gust group (METAR) 90 kt</title></circle>
-<circle cx="665.8" cy="215.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LAWTON MUNI AP: Peak-wind remark, as the build keeps it 93 kt</title></circle>
-<text x="252" y="232.0" text-anchor="end" fill="#191919">OKLAHOMA CITY TINKER AFB</text>
-<circle cx="740.0" cy="228.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY TINKER AFB: Sustained wind (2-min, METAR) 151 kt</title></circle>
-<circle cx="596.0" cy="228.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY TINKER AFB: Gust group (METAR) 77 kt</title></circle>
-<circle cx="657.1" cy="228.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY TINKER AFB: Peak-wind remark, as the build keeps it 91 kt</title></circle>
-<text x="252" y="245.0" text-anchor="end" fill="#191919">ROBERT GRAY AAF</text>
-<circle cx="731.3" cy="241.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ROBERT GRAY AAF: Sustained wind (2-min, METAR) 108 kt</title></circle>
-<circle cx="740.0" cy="241.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ROBERT GRAY AAF: Gust group (METAR) 154 kt</title></circle>
-<circle cx="648.4" cy="241.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ROBERT GRAY AAF: Peak-wind remark, as the build keeps it 89 kt</title></circle>
-<text x="252" y="258.0" text-anchor="end" fill="#191919">CHILDRESS MUNI AP</text>
-<circle cx="495.6" cy="254.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CHILDRESS MUNI AP: Sustained wind (2-min, METAR) 54 kt</title></circle>
-<circle cx="648.4" cy="254.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CHILDRESS MUNI AP: Gust group (METAR) 89 kt</title></circle>
-<circle cx="648.4" cy="254.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CHILDRESS MUNI AP: Peak-wind remark, as the build keeps it 89 kt</title></circle>
-<text x="252" y="271.0" text-anchor="end" fill="#191919">HOUSTON INTERCONTINENTAL AP</text>
-<circle cx="482.5" cy="267.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON INTERCONTINENTAL AP: Sustained wind (2-min, METAR) 51 kt</title></circle>
-<circle cx="626.5" cy="267.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON INTERCONTINENTAL AP: Gust group (METAR) 84 kt</title></circle>
-<circle cx="626.5" cy="267.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON INTERCONTINENTAL AP: Peak-wind remark, as the build keeps it 84 kt</title></circle>
-<text x="252" y="284.0" text-anchor="end" fill="#191919">PORT ARTHUR SE TX RGNL AP</text>
-<circle cx="521.8" cy="280.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PORT ARTHUR SE TX RGNL AP: Sustained wind (2-min, METAR) 60 kt</title></circle>
-<circle cx="657.1" cy="280.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PORT ARTHUR SE TX RGNL AP: Gust group (METAR) 91 kt</title></circle>
-<circle cx="622.2" cy="280.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PORT ARTHUR SE TX RGNL AP: Peak-wind remark, as the build keeps it 83 kt</title></circle>
-<text x="252" y="297.0" text-anchor="end" fill="#191919">PALACIOS MUNI AP</text>
-<circle cx="740.0" cy="293.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PALACIOS MUNI AP: Sustained wind (2-min, METAR) 110 kt</title></circle>
-<circle cx="740.0" cy="293.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PALACIOS MUNI AP: Gust group (METAR) 140 kt</title></circle>
-<circle cx="622.2" cy="293.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PALACIOS MUNI AP: Peak-wind remark, as the build keeps it 83 kt</title></circle>
-<text x="252" y="310.0" text-anchor="end" fill="#191919">SAN ANTONIO STINSON MUNI AP</text>
-<circle cx="556.7" cy="306.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SAN ANTONIO STINSON MUNI AP: Sustained wind (2-min, METAR) 68 kt</title></circle>
-<circle cx="622.2" cy="306.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SAN ANTONIO STINSON MUNI AP: Gust group (METAR) 83 kt</title></circle>
-<circle cx="622.2" cy="306.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SAN ANTONIO STINSON MUNI AP: Peak-wind remark, as the build keeps it 83 kt</title></circle>
-<text x="252" y="323.0" text-anchor="end" fill="#191919">BORGER HUTCHINSON CO AP</text>
-<circle cx="473.8" cy="319.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BORGER HUTCHINSON CO AP: Sustained wind (2-min, METAR) 49 kt</title></circle>
-<circle cx="617.8" cy="319.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BORGER HUTCHINSON CO AP: Gust group (METAR) 82 kt</title></circle>
-<circle cx="617.8" cy="319.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BORGER HUTCHINSON CO AP: Peak-wind remark, as the build keeps it 82 kt</title></circle>
-<text x="252" y="336.0" text-anchor="end" fill="#191919">WICHITA FALLS MUNI AP</text>
-<circle cx="495.6" cy="332.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>WICHITA FALLS MUNI AP: Sustained wind (2-min, METAR) 54 kt</title></circle>
-<circle cx="617.8" cy="332.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>WICHITA FALLS MUNI AP: Gust group (METAR) 82 kt</title></circle>
-<circle cx="617.8" cy="332.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>WICHITA FALLS MUNI AP: Peak-wind remark, as the build keeps it 82 kt</title></circle>
-<text x="252" y="349.0" text-anchor="end" fill="#191919">PONCA CITY MUNI AP</text>
-<circle cx="473.8" cy="345.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PONCA CITY MUNI AP: Sustained wind (2-min, METAR) 49 kt</title></circle>
-<circle cx="740.0" cy="345.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PONCA CITY MUNI AP: Gust group (METAR) 264 kt</title></circle>
-<circle cx="617.8" cy="345.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PONCA CITY MUNI AP: Peak-wind remark, as the build keeps it 82 kt</title></circle>
-<text x="252" y="362.0" text-anchor="end" fill="#191919">PORT ISABEL CAMERON CO AP</text>
-<circle cx="591.6" cy="358.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PORT ISABEL CAMERON CO AP: Sustained wind (2-min, METAR) 76 kt</title></circle>
-<circle cx="740.0" cy="358.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PORT ISABEL CAMERON CO AP: Gust group (METAR) 152 kt</title></circle>
-<circle cx="613.5" cy="358.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PORT ISABEL CAMERON CO AP: Peak-wind remark, as the build keeps it 81 kt</title></circle>
-<text x="252" y="375.0" text-anchor="end" fill="#191919">GAGE AP</text>
-<circle cx="482.5" cy="371.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>GAGE AP: Sustained wind (2-min, METAR) 51 kt</title></circle>
-<circle cx="613.5" cy="371.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>GAGE AP: Gust group (METAR) 81 kt</title></circle>
-<circle cx="613.5" cy="371.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>GAGE AP: Peak-wind remark, as the build keeps it 81 kt</title></circle>
-<text x="252" y="388.0" text-anchor="end" fill="#191919">MIDLAND ODESSA</text>
-<circle cx="508.7" cy="384.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MIDLAND ODESSA: Sustained wind (2-min, METAR) 57 kt</title></circle>
-<circle cx="613.5" cy="384.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MIDLAND ODESSA: Gust group (METAR) 81 kt</title></circle>
-<circle cx="613.5" cy="384.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MIDLAND ODESSA: Peak-wind remark, as the build keeps it 81 kt</title></circle>
-<text x="252" y="401.0" text-anchor="end" fill="#191919">FT WORTH NAS</text>
-<circle cx="613.5" cy="397.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH NAS: Sustained wind (2-min, METAR) 81 kt</title></circle>
-<circle cx="740.0" cy="397.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH NAS: Gust group (METAR) 224 kt</title></circle>
-<circle cx="609.1" cy="397.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH NAS: Peak-wind remark, as the build keeps it 80 kt</title></circle>
-<text x="252" y="414.0" text-anchor="end" fill="#191919">DALHART FAA AP</text>
-<circle cx="478.2" cy="410.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DALHART FAA AP: Sustained wind (2-min, METAR) 50 kt</title></circle>
-<circle cx="740.0" cy="410.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DALHART FAA AP: Gust group (METAR) 142 kt</title></circle>
-<circle cx="604.7" cy="410.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DALHART FAA AP: Peak-wind remark, as the build keeps it 79 kt</title></circle>
-<text x="252" y="427.0" text-anchor="end" fill="#191919">DAL-FTW WSCMO AP</text>
-<circle cx="500.0" cy="423.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DAL-FTW WSCMO AP: Sustained wind (2-min, METAR) 55 kt</title></circle>
-<circle cx="600.4" cy="423.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DAL-FTW WSCMO AP: Gust group (METAR) 78 kt</title></circle>
-<circle cx="600.4" cy="423.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DAL-FTW WSCMO AP: Peak-wind remark, as the build keeps it 78 kt</title></circle>
-<text x="252" y="440.0" text-anchor="end" fill="#191919">CLOVIS CANNON AFB</text>
-<circle cx="740.0" cy="436.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CLOVIS CANNON AFB: Sustained wind (2-min, METAR) 220 kt</title></circle>
-<circle cx="600.4" cy="436.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CLOVIS CANNON AFB: Gust group (METAR) 78 kt</title></circle>
-<circle cx="600.4" cy="436.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CLOVIS CANNON AFB: Peak-wind remark, as the build keeps it 78 kt</title></circle>
-<text x="252" y="453.0" text-anchor="end" fill="#191919">LAS VEGAS MUNI AP</text>
-<circle cx="491.3" cy="449.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LAS VEGAS MUNI AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
-<circle cx="596.0" cy="449.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LAS VEGAS MUNI AP: Gust group (METAR) 77 kt</title></circle>
-<circle cx="600.4" cy="449.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LAS VEGAS MUNI AP: Peak-wind remark, as the build keeps it 78 kt</title></circle>
-<text x="252" y="466.0" text-anchor="end" fill="#191919">ALICE INTL AP</text>
-<circle cx="543.6" cy="462.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ALICE INTL AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
-<circle cx="740.0" cy="462.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ALICE INTL AP: Gust group (METAR) 256 kt</title></circle>
-<circle cx="596.0" cy="462.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ALICE INTL AP: Peak-wind remark, as the build keeps it 77 kt</title></circle>
-<text x="252" y="479.0" text-anchor="end" fill="#191919">ALBUQUERQUE INTL AP</text>
-<circle cx="740.0" cy="475.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ALBUQUERQUE INTL AP: Sustained wind (2-min, METAR) 120 kt</title></circle>
-<circle cx="596.0" cy="475.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ALBUQUERQUE INTL AP: Gust group (METAR) 77 kt</title></circle>
-<circle cx="596.0" cy="475.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ALBUQUERQUE INTL AP: Peak-wind remark, as the build keeps it 77 kt</title></circle>
-<text x="252" y="492.0" text-anchor="end" fill="#191919">COTULLA LA SALLE CO AP</text>
-<circle cx="674.5" cy="488.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>COTULLA LA SALLE CO AP: Sustained wind (2-min, METAR) 95 kt</title></circle>
-<circle cx="740.0" cy="488.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>COTULLA LA SALLE CO AP: Gust group (METAR) 113 kt</title></circle>
-<circle cx="591.6" cy="488.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>COTULLA LA SALLE CO AP: Peak-wind remark, as the build keeps it 76 kt</title></circle>
-<text x="252" y="505.0" text-anchor="end" fill="#191919">SHREVEPORT BARKSDALE AFB</text>
-<circle cx="740.0" cy="501.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT BARKSDALE AFB: Sustained wind (2-min, METAR) 115 kt</title></circle>
-<circle cx="740.0" cy="501.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT BARKSDALE AFB: Gust group (METAR) 222 kt</title></circle>
-<circle cx="591.6" cy="501.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT BARKSDALE AFB: Peak-wind remark, as the build keeps it 76 kt</title></circle>
-<text x="252" y="518.0" text-anchor="end" fill="#191919">OKLAHOMA CY WILL ROGERS WORLD</text>
-<circle cx="486.9" cy="514.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CY WILL ROGERS WORLD: Sustained wind (2-min, METAR) 52 kt</title></circle>
-<circle cx="665.8" cy="514.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CY WILL ROGERS WORLD: Gust group (METAR) 93 kt</title></circle>
-<circle cx="591.6" cy="514.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CY WILL ROGERS WORLD: Peak-wind remark, as the build keeps it 76 kt</title></circle>
-<text x="252" y="531.0" text-anchor="end" fill="#191919">CORSICANA CAMPBELL FLD</text>
-<circle cx="473.8" cy="527.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORSICANA CAMPBELL FLD: Sustained wind (2-min, METAR) 49 kt</title></circle>
-<circle cx="740.0" cy="527.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CORSICANA CAMPBELL FLD: Gust group (METAR) 151 kt</title></circle>
-<circle cx="591.6" cy="527.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CORSICANA CAMPBELL FLD: Peak-wind remark, as the build keeps it 76 kt</title></circle>
-<text x="252" y="544.0" text-anchor="end" fill="#191919">HARLINGEN RIO GRANDE VLY INTL</text>
-<circle cx="740.0" cy="540.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HARLINGEN RIO GRANDE VLY INTL: Sustained wind (2-min, METAR) 202 kt</title></circle>
-<circle cx="740.0" cy="540.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HARLINGEN RIO GRANDE VLY INTL: Gust group (METAR) 115 kt</title></circle>
-<circle cx="587.3" cy="540.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HARLINGEN RIO GRANDE VLY INTL: Peak-wind remark, as the build keeps it 75 kt</title></circle>
-<text x="252" y="557.0" text-anchor="end" fill="#191919">ENID VANCE AFB</text>
-<circle cx="521.8" cy="553.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ENID VANCE AFB: Sustained wind (2-min, METAR) 60 kt</title></circle>
-<circle cx="587.3" cy="553.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ENID VANCE AFB: Gust group (METAR) 75 kt</title></circle>
-<circle cx="587.3" cy="553.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ENID VANCE AFB: Peak-wind remark, as the build keeps it 75 kt</title></circle>
-<text x="252" y="570.0" text-anchor="end" fill="#191919">FT WORTH MEACHAM FLD</text>
-<circle cx="473.8" cy="566.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH MEACHAM FLD: Sustained wind (2-min, METAR) 49 kt</title></circle>
-<circle cx="587.3" cy="566.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH MEACHAM FLD: Gust group (METAR) 75 kt</title></circle>
-<circle cx="587.3" cy="566.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH MEACHAM FLD: Peak-wind remark, as the build keeps it 75 kt</title></circle>
-<text x="252" y="583.0" text-anchor="end" fill="#191919">SAN ANGELO</text>
-<circle cx="495.6" cy="579.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SAN ANGELO: Sustained wind (2-min, METAR) 54 kt</title></circle>
-<circle cx="596.0" cy="579.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SAN ANGELO: Gust group (METAR) 77 kt</title></circle>
-<circle cx="587.3" cy="579.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SAN ANGELO: Peak-wind remark, as the build keeps it 75 kt</title></circle>
-<text x="252" y="596.0" text-anchor="end" fill="#191919">ALTUS AFB</text>
-<circle cx="491.3" cy="592.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ALTUS AFB: Sustained wind (2-min, METAR) 53 kt</title></circle>
-<circle cx="578.5" cy="592.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ALTUS AFB: Gust group (METAR) 73 kt</title></circle>
-<circle cx="582.9" cy="592.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ALTUS AFB: Peak-wind remark, as the build keeps it 74 kt</title></circle>
-<text x="252" y="609.0" text-anchor="end" fill="#191919">DENTON MUNICPAL AP</text>
-<circle cx="740.0" cy="605.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DENTON MUNICPAL AP: Sustained wind (2-min, METAR) 404 kt</title></circle>
-<circle cx="740.0" cy="605.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DENTON MUNICPAL AP: Gust group (METAR) 156 kt</title></circle>
-<circle cx="582.9" cy="605.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DENTON MUNICPAL AP: Peak-wind remark, as the build keeps it 74 kt</title></circle>
-<text x="252" y="622.0" text-anchor="end" fill="#191919">ANGLETON LK JACKSON BRAZORIA C</text>
-<circle cx="460.7" cy="618.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ANGLETON LK JACKSON BRAZORIA C: Sustained wind (2-min, METAR) 46 kt</title></circle>
-<circle cx="740.0" cy="618.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ANGLETON LK JACKSON BRAZORIA C: Gust group (METAR) 256 kt</title></circle>
-<circle cx="582.9" cy="618.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ANGLETON LK JACKSON BRAZORIA C: Peak-wind remark, as the build keeps it 74 kt</title></circle>
-<text x="252" y="635.0" text-anchor="end" fill="#191919">SANTA FE CO MUNI AP</text>
-<circle cx="543.6" cy="631.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SANTA FE CO MUNI AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
-<circle cx="552.4" cy="631.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SANTA FE CO MUNI AP: Gust group (METAR) 67 kt</title></circle>
-<circle cx="582.9" cy="631.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SANTA FE CO MUNI AP: Peak-wind remark, as the build keeps it 74 kt</title></circle>
-<text x="252" y="648.0" text-anchor="end" fill="#191919">OKLAHOMA CITY WILEY POST AP</text>
-<circle cx="600.4" cy="644.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY WILEY POST AP: Sustained wind (2-min, METAR) 78 kt</title></circle>
-<circle cx="740.0" cy="644.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY WILEY POST AP: Gust group (METAR) 158 kt</title></circle>
-<circle cx="578.5" cy="644.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY WILEY POST AP: Peak-wind remark, as the build keeps it 73 kt</title></circle>
-<text x="252" y="661.0" text-anchor="end" fill="#191919">HOUSTON WILLIAM P HOBBY AP</text>
-<circle cx="543.6" cy="657.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON WILLIAM P HOBBY AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
-<circle cx="609.1" cy="657.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON WILLIAM P HOBBY AP: Gust group (METAR) 80 kt</title></circle>
-<circle cx="578.5" cy="657.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON WILLIAM P HOBBY AP: Peak-wind remark, as the build keeps it 73 kt</title></circle>
-<text x="252" y="674.0" text-anchor="end" fill="#191919">ROSWELL IND AIR PK</text>
-<circle cx="534.9" cy="670.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ROSWELL IND AIR PK: Sustained wind (2-min, METAR) 63 kt</title></circle>
-<circle cx="556.7" cy="670.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ROSWELL IND AIR PK: Gust group (METAR) 68 kt</title></circle>
-<circle cx="578.5" cy="670.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ROSWELL IND AIR PK: Peak-wind remark, as the build keeps it 73 kt</title></circle>
-<text x="252" y="687.0" text-anchor="end" fill="#191919">EL PASO INTL AP</text>
-<circle cx="491.3" cy="683.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>EL PASO INTL AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
-<circle cx="578.5" cy="683.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>EL PASO INTL AP: Gust group (METAR) 73 kt</title></circle>
-<circle cx="578.5" cy="683.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>EL PASO INTL AP: Peak-wind remark, as the build keeps it 73 kt</title></circle>
-<text x="252" y="700.0" text-anchor="end" fill="#191919">TUCUMCARI MUNI AP</text>
-<circle cx="491.3" cy="696.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TUCUMCARI MUNI AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
-<circle cx="740.0" cy="696.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TUCUMCARI MUNI AP: Gust group (METAR) 157 kt</title></circle>
-<circle cx="574.2" cy="696.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TUCUMCARI MUNI AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
-<text x="252" y="713.0" text-anchor="end" fill="#191919">FT STOCKTON PECOS CO AP</text>
-<circle cx="504.4" cy="709.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT STOCKTON PECOS CO AP: Sustained wind (2-min, METAR) 56 kt</title></circle>
-<circle cx="740.0" cy="709.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT STOCKTON PECOS CO AP: Gust group (METAR) 256 kt</title></circle>
-<circle cx="574.2" cy="709.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT STOCKTON PECOS CO AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
-<text x="252" y="726.0" text-anchor="end" fill="#191919">FT WORTH ALLIANCE AP</text>
-<circle cx="495.6" cy="722.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH ALLIANCE AP: Sustained wind (2-min, METAR) 54 kt</title></circle>
-<circle cx="740.0" cy="722.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH ALLIANCE AP: Gust group (METAR) 219 kt</title></circle>
-<circle cx="574.2" cy="722.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH ALLIANCE AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
-<text x="252" y="739.0" text-anchor="end" fill="#191919">HOUSTON HOOKS MEM AP</text>
-<circle cx="740.0" cy="735.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON HOOKS MEM AP: Sustained wind (2-min, METAR) 198 kt</title></circle>
-<circle cx="657.1" cy="735.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON HOOKS MEM AP: Gust group (METAR) 91 kt</title></circle>
-<circle cx="574.2" cy="735.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON HOOKS MEM AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
-<text x="252" y="752.0" text-anchor="end" fill="#191919">ABILENE DYESS AFB</text>
-<circle cx="465.1" cy="748.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ABILENE DYESS AFB: Sustained wind (2-min, METAR) 47 kt</title></circle>
-<circle cx="740.0" cy="748.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ABILENE DYESS AFB: Gust group (METAR) 167 kt</title></circle>
-<circle cx="569.8" cy="748.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ABILENE DYESS AFB: Peak-wind remark, as the build keeps it 71 kt</title></circle>
-<text x="252" y="765.0" text-anchor="end" fill="#191919">LUBBOCK</text>
-<circle cx="478.2" cy="761.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LUBBOCK: Sustained wind (2-min, METAR) 50 kt</title></circle>
-<circle cx="556.7" cy="761.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LUBBOCK: Gust group (METAR) 68 kt</title></circle>
-<circle cx="569.8" cy="761.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LUBBOCK: Peak-wind remark, as the build keeps it 71 kt</title></circle>
+<text x="252" y="154.0" text-anchor="end" fill="#191919">WINK FAA AP</text>
+<circle cx="617.8" cy="150.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>WINK FAA AP: Sustained wind (2-min, METAR) 82 kt</title></circle>
+<circle cx="665.8" cy="150.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>WINK FAA AP: Gust group (METAR) 93 kt</title></circle>
+<circle cx="683.3" cy="150.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>WINK FAA AP: Peak-wind remark, as the build keeps it 97 kt</title></circle>
+<text x="252" y="167.0" text-anchor="end" fill="#191919">MUSKOGEE DAVIS FLD</text>
+<circle cx="617.8" cy="163.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MUSKOGEE DAVIS FLD: Sustained wind (2-min, METAR) 82 kt</title></circle>
+<circle cx="740.0" cy="163.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MUSKOGEE DAVIS FLD: Gust group (METAR) 157 kt</title></circle>
+<circle cx="683.3" cy="163.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MUSKOGEE DAVIS FLD: Peak-wind remark, as the build keeps it 97 kt</title></circle>
+<text x="252" y="180.0" text-anchor="end" fill="#191919">RATON MUNI CREWS FLD AP · pool only</text>
+<circle cx="491.3" cy="176.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RATON MUNI CREWS FLD AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
+<circle cx="709.5" cy="176.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>RATON MUNI CREWS FLD AP: Gust group (METAR) 103 kt</title></circle>
+<circle cx="678.9" cy="176.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>RATON MUNI CREWS FLD AP: Peak-wind remark, as the build keeps it 96 kt</title></circle>
+<text x="252" y="193.0" text-anchor="end" fill="#191919">TULSA RICHARD L JONES JR AP</text>
+<circle cx="526.2" cy="189.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TULSA RICHARD L JONES JR AP: Sustained wind (2-min, METAR) 61 kt</title></circle>
+<circle cx="740.0" cy="189.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TULSA RICHARD L JONES JR AP: Gust group (METAR) 231 kt</title></circle>
+<circle cx="678.9" cy="189.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TULSA RICHARD L JONES JR AP: Peak-wind remark, as the build keeps it 96 kt</title></circle>
+<text x="252" y="206.0" text-anchor="end" fill="#191919">LAWTON MUNI AP</text>
+<circle cx="526.2" cy="202.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LAWTON MUNI AP: Sustained wind (2-min, METAR) 61 kt</title></circle>
+<circle cx="652.7" cy="202.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LAWTON MUNI AP: Gust group (METAR) 90 kt</title></circle>
+<circle cx="665.8" cy="202.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LAWTON MUNI AP: Peak-wind remark, as the build keeps it 93 kt</title></circle>
+<text x="252" y="219.0" text-anchor="end" fill="#191919">OKLAHOMA CITY TINKER AFB</text>
+<circle cx="740.0" cy="215.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY TINKER AFB: Sustained wind (2-min, METAR) 151 kt</title></circle>
+<circle cx="596.0" cy="215.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY TINKER AFB: Gust group (METAR) 77 kt</title></circle>
+<circle cx="657.1" cy="215.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY TINKER AFB: Peak-wind remark, as the build keeps it 91 kt</title></circle>
+<text x="252" y="232.0" text-anchor="end" fill="#191919">ROBERT GRAY AAF</text>
+<circle cx="731.3" cy="228.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ROBERT GRAY AAF: Sustained wind (2-min, METAR) 108 kt</title></circle>
+<circle cx="740.0" cy="228.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ROBERT GRAY AAF: Gust group (METAR) 154 kt</title></circle>
+<circle cx="648.4" cy="228.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ROBERT GRAY AAF: Peak-wind remark, as the build keeps it 89 kt</title></circle>
+<text x="252" y="245.0" text-anchor="end" fill="#191919">CHILDRESS MUNI AP</text>
+<circle cx="495.6" cy="241.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CHILDRESS MUNI AP: Sustained wind (2-min, METAR) 54 kt</title></circle>
+<circle cx="648.4" cy="241.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CHILDRESS MUNI AP: Gust group (METAR) 89 kt</title></circle>
+<circle cx="648.4" cy="241.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CHILDRESS MUNI AP: Peak-wind remark, as the build keeps it 89 kt</title></circle>
+<text x="252" y="258.0" text-anchor="end" fill="#191919">HOUSTON INTERCONTINENTAL AP</text>
+<circle cx="482.5" cy="254.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON INTERCONTINENTAL AP: Sustained wind (2-min, METAR) 51 kt</title></circle>
+<circle cx="626.5" cy="254.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON INTERCONTINENTAL AP: Gust group (METAR) 84 kt</title></circle>
+<circle cx="626.5" cy="254.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON INTERCONTINENTAL AP: Peak-wind remark, as the build keeps it 84 kt</title></circle>
+<text x="252" y="271.0" text-anchor="end" fill="#191919">PORT ARTHUR SE TX RGNL AP</text>
+<circle cx="521.8" cy="267.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PORT ARTHUR SE TX RGNL AP: Sustained wind (2-min, METAR) 60 kt</title></circle>
+<circle cx="657.1" cy="267.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PORT ARTHUR SE TX RGNL AP: Gust group (METAR) 91 kt</title></circle>
+<circle cx="622.2" cy="267.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PORT ARTHUR SE TX RGNL AP: Peak-wind remark, as the build keeps it 83 kt</title></circle>
+<text x="252" y="284.0" text-anchor="end" fill="#191919">PALACIOS MUNI AP</text>
+<circle cx="740.0" cy="280.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PALACIOS MUNI AP: Sustained wind (2-min, METAR) 110 kt</title></circle>
+<circle cx="740.0" cy="280.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PALACIOS MUNI AP: Gust group (METAR) 140 kt</title></circle>
+<circle cx="622.2" cy="280.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PALACIOS MUNI AP: Peak-wind remark, as the build keeps it 83 kt</title></circle>
+<text x="252" y="297.0" text-anchor="end" fill="#191919">SAN ANTONIO STINSON MUNI AP</text>
+<circle cx="556.7" cy="293.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SAN ANTONIO STINSON MUNI AP: Sustained wind (2-min, METAR) 68 kt</title></circle>
+<circle cx="622.2" cy="293.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SAN ANTONIO STINSON MUNI AP: Gust group (METAR) 83 kt</title></circle>
+<circle cx="622.2" cy="293.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SAN ANTONIO STINSON MUNI AP: Peak-wind remark, as the build keeps it 83 kt</title></circle>
+<text x="252" y="310.0" text-anchor="end" fill="#191919">BORGER HUTCHINSON CO AP</text>
+<circle cx="473.8" cy="306.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BORGER HUTCHINSON CO AP: Sustained wind (2-min, METAR) 49 kt</title></circle>
+<circle cx="617.8" cy="306.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BORGER HUTCHINSON CO AP: Gust group (METAR) 82 kt</title></circle>
+<circle cx="617.8" cy="306.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BORGER HUTCHINSON CO AP: Peak-wind remark, as the build keeps it 82 kt</title></circle>
+<text x="252" y="323.0" text-anchor="end" fill="#191919">WICHITA FALLS MUNI AP</text>
+<circle cx="495.6" cy="319.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>WICHITA FALLS MUNI AP: Sustained wind (2-min, METAR) 54 kt</title></circle>
+<circle cx="617.8" cy="319.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>WICHITA FALLS MUNI AP: Gust group (METAR) 82 kt</title></circle>
+<circle cx="617.8" cy="319.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>WICHITA FALLS MUNI AP: Peak-wind remark, as the build keeps it 82 kt</title></circle>
+<text x="252" y="336.0" text-anchor="end" fill="#191919">PONCA CITY MUNI AP</text>
+<circle cx="473.8" cy="332.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PONCA CITY MUNI AP: Sustained wind (2-min, METAR) 49 kt</title></circle>
+<circle cx="740.0" cy="332.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PONCA CITY MUNI AP: Gust group (METAR) 264 kt</title></circle>
+<circle cx="617.8" cy="332.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PONCA CITY MUNI AP: Peak-wind remark, as the build keeps it 82 kt</title></circle>
+<text x="252" y="349.0" text-anchor="end" fill="#191919">PORT ISABEL CAMERON CO AP</text>
+<circle cx="591.6" cy="345.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>PORT ISABEL CAMERON CO AP: Sustained wind (2-min, METAR) 76 kt</title></circle>
+<circle cx="740.0" cy="345.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>PORT ISABEL CAMERON CO AP: Gust group (METAR) 152 kt</title></circle>
+<circle cx="613.5" cy="345.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>PORT ISABEL CAMERON CO AP: Peak-wind remark, as the build keeps it 81 kt</title></circle>
+<text x="252" y="362.0" text-anchor="end" fill="#191919">GAGE AP</text>
+<circle cx="482.5" cy="358.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>GAGE AP: Sustained wind (2-min, METAR) 51 kt</title></circle>
+<circle cx="613.5" cy="358.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>GAGE AP: Gust group (METAR) 81 kt</title></circle>
+<circle cx="613.5" cy="358.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>GAGE AP: Peak-wind remark, as the build keeps it 81 kt</title></circle>
+<text x="252" y="375.0" text-anchor="end" fill="#191919">MIDLAND ODESSA</text>
+<circle cx="508.7" cy="371.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MIDLAND ODESSA: Sustained wind (2-min, METAR) 57 kt</title></circle>
+<circle cx="613.5" cy="371.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MIDLAND ODESSA: Gust group (METAR) 81 kt</title></circle>
+<circle cx="613.5" cy="371.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MIDLAND ODESSA: Peak-wind remark, as the build keeps it 81 kt</title></circle>
+<text x="252" y="388.0" text-anchor="end" fill="#191919">FT WORTH NAS</text>
+<circle cx="613.5" cy="384.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH NAS: Sustained wind (2-min, METAR) 81 kt</title></circle>
+<circle cx="740.0" cy="384.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH NAS: Gust group (METAR) 224 kt</title></circle>
+<circle cx="609.1" cy="384.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH NAS: Peak-wind remark, as the build keeps it 80 kt</title></circle>
+<text x="252" y="401.0" text-anchor="end" fill="#191919">DALHART FAA AP</text>
+<circle cx="478.2" cy="397.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DALHART FAA AP: Sustained wind (2-min, METAR) 50 kt</title></circle>
+<circle cx="740.0" cy="397.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DALHART FAA AP: Gust group (METAR) 142 kt</title></circle>
+<circle cx="604.7" cy="397.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DALHART FAA AP: Peak-wind remark, as the build keeps it 79 kt</title></circle>
+<text x="252" y="414.0" text-anchor="end" fill="#191919">DAL-FTW WSCMO AP</text>
+<circle cx="500.0" cy="410.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DAL-FTW WSCMO AP: Sustained wind (2-min, METAR) 55 kt</title></circle>
+<circle cx="600.4" cy="410.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DAL-FTW WSCMO AP: Gust group (METAR) 78 kt</title></circle>
+<circle cx="600.4" cy="410.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DAL-FTW WSCMO AP: Peak-wind remark, as the build keeps it 78 kt</title></circle>
+<text x="252" y="427.0" text-anchor="end" fill="#191919">CLOVIS CANNON AFB</text>
+<circle cx="740.0" cy="423.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CLOVIS CANNON AFB: Sustained wind (2-min, METAR) 220 kt</title></circle>
+<circle cx="600.4" cy="423.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CLOVIS CANNON AFB: Gust group (METAR) 78 kt</title></circle>
+<circle cx="600.4" cy="423.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CLOVIS CANNON AFB: Peak-wind remark, as the build keeps it 78 kt</title></circle>
+<text x="252" y="440.0" text-anchor="end" fill="#191919">LAS VEGAS MUNI AP</text>
+<circle cx="491.3" cy="436.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LAS VEGAS MUNI AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
+<circle cx="596.0" cy="436.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LAS VEGAS MUNI AP: Gust group (METAR) 77 kt</title></circle>
+<circle cx="600.4" cy="436.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LAS VEGAS MUNI AP: Peak-wind remark, as the build keeps it 78 kt</title></circle>
+<text x="252" y="453.0" text-anchor="end" fill="#191919">ALICE INTL AP</text>
+<circle cx="543.6" cy="449.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ALICE INTL AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
+<circle cx="740.0" cy="449.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ALICE INTL AP: Gust group (METAR) 256 kt</title></circle>
+<circle cx="596.0" cy="449.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ALICE INTL AP: Peak-wind remark, as the build keeps it 77 kt</title></circle>
+<text x="252" y="466.0" text-anchor="end" fill="#191919">ALBUQUERQUE INTL AP</text>
+<circle cx="740.0" cy="462.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ALBUQUERQUE INTL AP: Sustained wind (2-min, METAR) 120 kt</title></circle>
+<circle cx="596.0" cy="462.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ALBUQUERQUE INTL AP: Gust group (METAR) 77 kt</title></circle>
+<circle cx="596.0" cy="462.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ALBUQUERQUE INTL AP: Peak-wind remark, as the build keeps it 77 kt</title></circle>
+<text x="252" y="479.0" text-anchor="end" fill="#191919">COTULLA LA SALLE CO AP</text>
+<circle cx="674.5" cy="475.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>COTULLA LA SALLE CO AP: Sustained wind (2-min, METAR) 95 kt</title></circle>
+<circle cx="740.0" cy="475.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>COTULLA LA SALLE CO AP: Gust group (METAR) 113 kt</title></circle>
+<circle cx="591.6" cy="475.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>COTULLA LA SALLE CO AP: Peak-wind remark, as the build keeps it 76 kt</title></circle>
+<text x="252" y="492.0" text-anchor="end" fill="#191919">SHREVEPORT BARKSDALE AFB</text>
+<circle cx="740.0" cy="488.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT BARKSDALE AFB: Sustained wind (2-min, METAR) 115 kt</title></circle>
+<circle cx="740.0" cy="488.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT BARKSDALE AFB: Gust group (METAR) 222 kt</title></circle>
+<circle cx="591.6" cy="488.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT BARKSDALE AFB: Peak-wind remark, as the build keeps it 76 kt</title></circle>
+<text x="252" y="505.0" text-anchor="end" fill="#191919">OKLAHOMA CY WILL ROGERS WORLD</text>
+<circle cx="486.9" cy="501.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CY WILL ROGERS WORLD: Sustained wind (2-min, METAR) 52 kt</title></circle>
+<circle cx="665.8" cy="501.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CY WILL ROGERS WORLD: Gust group (METAR) 93 kt</title></circle>
+<circle cx="591.6" cy="501.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CY WILL ROGERS WORLD: Peak-wind remark, as the build keeps it 76 kt</title></circle>
+<text x="252" y="518.0" text-anchor="end" fill="#191919">CORSICANA CAMPBELL FLD</text>
+<circle cx="473.8" cy="514.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORSICANA CAMPBELL FLD: Sustained wind (2-min, METAR) 49 kt</title></circle>
+<circle cx="740.0" cy="514.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CORSICANA CAMPBELL FLD: Gust group (METAR) 151 kt</title></circle>
+<circle cx="591.6" cy="514.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CORSICANA CAMPBELL FLD: Peak-wind remark, as the build keeps it 76 kt</title></circle>
+<text x="252" y="531.0" text-anchor="end" fill="#191919">HARLINGEN RIO GRANDE VLY INTL</text>
+<circle cx="740.0" cy="527.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HARLINGEN RIO GRANDE VLY INTL: Sustained wind (2-min, METAR) 202 kt</title></circle>
+<circle cx="740.0" cy="527.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HARLINGEN RIO GRANDE VLY INTL: Gust group (METAR) 115 kt</title></circle>
+<circle cx="587.3" cy="527.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HARLINGEN RIO GRANDE VLY INTL: Peak-wind remark, as the build keeps it 75 kt</title></circle>
+<text x="252" y="544.0" text-anchor="end" fill="#191919">ENID VANCE AFB</text>
+<circle cx="521.8" cy="540.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ENID VANCE AFB: Sustained wind (2-min, METAR) 60 kt</title></circle>
+<circle cx="587.3" cy="540.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ENID VANCE AFB: Gust group (METAR) 75 kt</title></circle>
+<circle cx="587.3" cy="540.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ENID VANCE AFB: Peak-wind remark, as the build keeps it 75 kt</title></circle>
+<text x="252" y="557.0" text-anchor="end" fill="#191919">FT WORTH MEACHAM FLD</text>
+<circle cx="473.8" cy="553.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH MEACHAM FLD: Sustained wind (2-min, METAR) 49 kt</title></circle>
+<circle cx="587.3" cy="553.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH MEACHAM FLD: Gust group (METAR) 75 kt</title></circle>
+<circle cx="587.3" cy="553.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH MEACHAM FLD: Peak-wind remark, as the build keeps it 75 kt</title></circle>
+<text x="252" y="570.0" text-anchor="end" fill="#191919">SAN ANGELO</text>
+<circle cx="495.6" cy="566.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SAN ANGELO: Sustained wind (2-min, METAR) 54 kt</title></circle>
+<circle cx="596.0" cy="566.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SAN ANGELO: Gust group (METAR) 77 kt</title></circle>
+<circle cx="587.3" cy="566.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SAN ANGELO: Peak-wind remark, as the build keeps it 75 kt</title></circle>
+<text x="252" y="583.0" text-anchor="end" fill="#191919">ALTUS AFB</text>
+<circle cx="491.3" cy="579.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ALTUS AFB: Sustained wind (2-min, METAR) 53 kt</title></circle>
+<circle cx="578.5" cy="579.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ALTUS AFB: Gust group (METAR) 73 kt</title></circle>
+<circle cx="582.9" cy="579.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ALTUS AFB: Peak-wind remark, as the build keeps it 74 kt</title></circle>
+<text x="252" y="596.0" text-anchor="end" fill="#191919">DENTON MUNICPAL AP</text>
+<circle cx="740.0" cy="592.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DENTON MUNICPAL AP: Sustained wind (2-min, METAR) 404 kt</title></circle>
+<circle cx="740.0" cy="592.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DENTON MUNICPAL AP: Gust group (METAR) 156 kt</title></circle>
+<circle cx="582.9" cy="592.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DENTON MUNICPAL AP: Peak-wind remark, as the build keeps it 74 kt</title></circle>
+<text x="252" y="609.0" text-anchor="end" fill="#191919">ANGLETON LK JACKSON BRAZORIA C</text>
+<circle cx="460.7" cy="605.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ANGLETON LK JACKSON BRAZORIA C: Sustained wind (2-min, METAR) 46 kt</title></circle>
+<circle cx="740.0" cy="605.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ANGLETON LK JACKSON BRAZORIA C: Gust group (METAR) 256 kt</title></circle>
+<circle cx="582.9" cy="605.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ANGLETON LK JACKSON BRAZORIA C: Peak-wind remark, as the build keeps it 74 kt</title></circle>
+<text x="252" y="622.0" text-anchor="end" fill="#191919">SANTA FE CO MUNI AP</text>
+<circle cx="543.6" cy="618.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SANTA FE CO MUNI AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
+<circle cx="552.4" cy="618.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SANTA FE CO MUNI AP: Gust group (METAR) 67 kt</title></circle>
+<circle cx="582.9" cy="618.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SANTA FE CO MUNI AP: Peak-wind remark, as the build keeps it 74 kt</title></circle>
+<text x="252" y="635.0" text-anchor="end" fill="#191919">OKLAHOMA CITY WILEY POST AP</text>
+<circle cx="600.4" cy="631.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY WILEY POST AP: Sustained wind (2-min, METAR) 78 kt</title></circle>
+<circle cx="740.0" cy="631.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY WILEY POST AP: Gust group (METAR) 158 kt</title></circle>
+<circle cx="578.5" cy="631.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>OKLAHOMA CITY WILEY POST AP: Peak-wind remark, as the build keeps it 73 kt</title></circle>
+<text x="252" y="648.0" text-anchor="end" fill="#191919">HOUSTON WILLIAM P HOBBY AP</text>
+<circle cx="543.6" cy="644.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON WILLIAM P HOBBY AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
+<circle cx="609.1" cy="644.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON WILLIAM P HOBBY AP: Gust group (METAR) 80 kt</title></circle>
+<circle cx="578.5" cy="644.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON WILLIAM P HOBBY AP: Peak-wind remark, as the build keeps it 73 kt</title></circle>
+<text x="252" y="661.0" text-anchor="end" fill="#191919">ROSWELL IND AIR PK</text>
+<circle cx="534.9" cy="657.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ROSWELL IND AIR PK: Sustained wind (2-min, METAR) 63 kt</title></circle>
+<circle cx="556.7" cy="657.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ROSWELL IND AIR PK: Gust group (METAR) 68 kt</title></circle>
+<circle cx="578.5" cy="657.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ROSWELL IND AIR PK: Peak-wind remark, as the build keeps it 73 kt</title></circle>
+<text x="252" y="674.0" text-anchor="end" fill="#191919">EL PASO INTL AP</text>
+<circle cx="491.3" cy="670.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>EL PASO INTL AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
+<circle cx="578.5" cy="670.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>EL PASO INTL AP: Gust group (METAR) 73 kt</title></circle>
+<circle cx="578.5" cy="670.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>EL PASO INTL AP: Peak-wind remark, as the build keeps it 73 kt</title></circle>
+<text x="252" y="687.0" text-anchor="end" fill="#191919">TUCUMCARI MUNI AP</text>
+<circle cx="491.3" cy="683.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TUCUMCARI MUNI AP: Sustained wind (2-min, METAR) 53 kt</title></circle>
+<circle cx="740.0" cy="683.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TUCUMCARI MUNI AP: Gust group (METAR) 157 kt</title></circle>
+<circle cx="574.2" cy="683.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TUCUMCARI MUNI AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
+<text x="252" y="700.0" text-anchor="end" fill="#191919">FT STOCKTON PECOS CO AP</text>
+<circle cx="504.4" cy="696.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT STOCKTON PECOS CO AP: Sustained wind (2-min, METAR) 56 kt</title></circle>
+<circle cx="740.0" cy="696.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT STOCKTON PECOS CO AP: Gust group (METAR) 256 kt</title></circle>
+<circle cx="574.2" cy="696.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT STOCKTON PECOS CO AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
+<text x="252" y="713.0" text-anchor="end" fill="#191919">FT WORTH ALLIANCE AP</text>
+<circle cx="495.6" cy="709.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH ALLIANCE AP: Sustained wind (2-min, METAR) 54 kt</title></circle>
+<circle cx="740.0" cy="709.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH ALLIANCE AP: Gust group (METAR) 219 kt</title></circle>
+<circle cx="574.2" cy="709.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT WORTH ALLIANCE AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
+<text x="252" y="726.0" text-anchor="end" fill="#191919">HOUSTON HOOKS MEM AP</text>
+<circle cx="740.0" cy="722.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON HOOKS MEM AP: Sustained wind (2-min, METAR) 198 kt</title></circle>
+<circle cx="657.1" cy="722.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON HOOKS MEM AP: Gust group (METAR) 91 kt</title></circle>
+<circle cx="574.2" cy="722.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON HOOKS MEM AP: Peak-wind remark, as the build keeps it 72 kt</title></circle>
+<text x="252" y="739.0" text-anchor="end" fill="#191919">ABILENE DYESS AFB</text>
+<circle cx="465.1" cy="735.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ABILENE DYESS AFB: Sustained wind (2-min, METAR) 47 kt</title></circle>
+<circle cx="740.0" cy="735.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ABILENE DYESS AFB: Gust group (METAR) 167 kt</title></circle>
+<circle cx="569.8" cy="735.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ABILENE DYESS AFB: Peak-wind remark, as the build keeps it 71 kt</title></circle>
+<text x="252" y="752.0" text-anchor="end" fill="#191919">LUBBOCK</text>
+<circle cx="478.2" cy="748.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LUBBOCK: Sustained wind (2-min, METAR) 50 kt</title></circle>
+<circle cx="556.7" cy="748.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LUBBOCK: Gust group (METAR) 68 kt</title></circle>
+<circle cx="569.8" cy="748.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LUBBOCK: Peak-wind remark, as the build keeps it 71 kt</title></circle>
+<text x="252" y="765.0" text-anchor="end" fill="#191919">FAYETTEVILLE SPRINGDALE NW AR</text>
+<circle cx="526.2" cy="761.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FAYETTEVILLE SPRINGDALE NW AR: Sustained wind (2-min, METAR) 61 kt</title></circle>
+<circle cx="740.0" cy="761.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FAYETTEVILLE SPRINGDALE NW AR: Gust group (METAR) 170 kt</title></circle>
+<circle cx="569.8" cy="761.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FAYETTEVILLE SPRINGDALE NW AR: Peak-wind remark, as the build keeps it 71 kt</title></circle>
 <text x="252" y="778.0" text-anchor="end" fill="#191919">HOBART MUNI AP</text>
 <circle cx="465.1" cy="774.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOBART MUNI AP: Sustained wind (2-min, METAR) 47 kt</title></circle>
 <circle cx="609.1" cy="774.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOBART MUNI AP: Gust group (METAR) 80 kt</title></circle>
@@ -282,150 +282,150 @@
 <circle cx="465.1" cy="813.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT: Sustained wind (2-min, METAR) 47 kt</title></circle>
 <circle cx="565.5" cy="813.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT: Gust group (METAR) 70 kt</title></circle>
 <circle cx="565.5" cy="813.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>SHREVEPORT: Peak-wind remark, as the build keeps it 70 kt</title></circle>
-<text x="252" y="830.0" text-anchor="end" fill="#191919">HOLLOMAN AFB</text>
-<circle cx="473.8" cy="826.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOLLOMAN AFB: Sustained wind (2-min, METAR) 49 kt</title></circle>
-<circle cx="565.5" cy="826.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOLLOMAN AFB: Gust group (METAR) 70 kt</title></circle>
-<circle cx="565.5" cy="826.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOLLOMAN AFB: Peak-wind remark, as the build keeps it 70 kt</title></circle>
-<text x="252" y="843.0" text-anchor="end" fill="#191919">CONROE MONTGOMERY CO AP</text>
-<circle cx="452.0" cy="839.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CONROE MONTGOMERY CO AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
-<circle cx="521.8" cy="839.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CONROE MONTGOMERY CO AP: Gust group (METAR) 60 kt</title></circle>
-<circle cx="565.5" cy="839.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CONROE MONTGOMERY CO AP: Peak-wind remark, as the build keeps it 70 kt</title></circle>
-<text x="252" y="856.0" text-anchor="end" fill="#191919">STILLWATER RGNL AP</text>
-<circle cx="473.8" cy="852.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>STILLWATER RGNL AP: Sustained wind (2-min, METAR) 49 kt</title></circle>
-<circle cx="561.1" cy="852.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>STILLWATER RGNL AP: Gust group (METAR) 69 kt</title></circle>
-<circle cx="561.1" cy="852.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>STILLWATER RGNL AP: Peak-wind remark, as the build keeps it 69 kt</title></circle>
-<text x="252" y="869.0" text-anchor="end" fill="#191919">FT SMITH RGNL AP</text>
-<circle cx="465.1" cy="865.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT SMITH RGNL AP: Sustained wind (2-min, METAR) 47 kt</title></circle>
-<circle cx="561.1" cy="865.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT SMITH RGNL AP: Gust group (METAR) 69 kt</title></circle>
-<circle cx="561.1" cy="865.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT SMITH RGNL AP: Peak-wind remark, as the build keeps it 69 kt</title></circle>
-<text x="252" y="882.0" text-anchor="end" fill="#191919">GALVESTON SCHOLES FLD</text>
-<circle cx="609.1" cy="878.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>GALVESTON SCHOLES FLD: Sustained wind (2-min, METAR) 80 kt</title></circle>
-<circle cx="543.6" cy="878.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>GALVESTON SCHOLES FLD: Gust group (METAR) 65 kt</title></circle>
-<circle cx="556.7" cy="878.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>GALVESTON SCHOLES FLD: Peak-wind remark, as the build keeps it 68 kt</title></circle>
-<text x="252" y="895.0" text-anchor="end" fill="#191919">DALLAS FAA AP</text>
-<circle cx="460.7" cy="891.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DALLAS FAA AP: Sustained wind (2-min, METAR) 46 kt</title></circle>
-<circle cx="556.7" cy="891.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DALLAS FAA AP: Gust group (METAR) 68 kt</title></circle>
-<circle cx="556.7" cy="891.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DALLAS FAA AP: Peak-wind remark, as the build keeps it 68 kt</title></circle>
-<text x="252" y="908.0" text-anchor="end" fill="#191919">CAVERN CITY AP</text>
-<circle cx="478.2" cy="904.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CAVERN CITY AP: Sustained wind (2-min, METAR) 50 kt</title></circle>
-<circle cx="548.0" cy="904.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CAVERN CITY AP: Gust group (METAR) 66 kt</title></circle>
-<circle cx="556.7" cy="904.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CAVERN CITY AP: Peak-wind remark, as the build keeps it 68 kt</title></circle>
-<text x="252" y="921.0" text-anchor="end" fill="#191919">MINERAL WELLS AP</text>
-<circle cx="530.5" cy="917.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MINERAL WELLS AP: Sustained wind (2-min, METAR) 62 kt</title></circle>
-<circle cx="556.7" cy="917.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MINERAL WELLS AP: Gust group (METAR) 68 kt</title></circle>
-<circle cx="556.7" cy="917.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MINERAL WELLS AP: Peak-wind remark, as the build keeps it 68 kt</title></circle>
-<text x="252" y="934.0" text-anchor="end" fill="#191919">KINGSVILLE NAAS</text>
-<circle cx="740.0" cy="930.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>KINGSVILLE NAAS: Sustained wind (2-min, METAR) 196 kt</title></circle>
-<circle cx="740.0" cy="930.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>KINGSVILLE NAAS: Gust group (METAR) 240 kt</title></circle>
-<circle cx="552.4" cy="930.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>KINGSVILLE NAAS: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="947.0" text-anchor="end" fill="#191919">AUSTIN BERGSTROM INTL AP</text>
-<circle cx="452.0" cy="943.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN BERGSTROM INTL AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
-<circle cx="552.4" cy="943.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN BERGSTROM INTL AP: Gust group (METAR) 67 kt</title></circle>
-<circle cx="552.4" cy="943.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN BERGSTROM INTL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="960.0" text-anchor="end" fill="#191919">FT SILL POST FLD AF</text>
-<circle cx="740.0" cy="956.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT SILL POST FLD AF: Sustained wind (2-min, METAR) 181 kt</title></circle>
-<circle cx="740.0" cy="956.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT SILL POST FLD AF: Gust group (METAR) 220 kt</title></circle>
-<circle cx="552.4" cy="956.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT SILL POST FLD AF: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="973.0" text-anchor="end" fill="#191919">WACO RGNL AP</text>
-<circle cx="447.6" cy="969.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>WACO RGNL AP: Sustained wind (2-min, METAR) 43 kt</title></circle>
-<circle cx="740.0" cy="969.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>WACO RGNL AP: Gust group (METAR) 261 kt</title></circle>
-<circle cx="552.4" cy="969.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>WACO RGNL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="986.0" text-anchor="end" fill="#191919">TULSA INTL AP</text>
-<circle cx="565.5" cy="982.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TULSA INTL AP: Sustained wind (2-min, METAR) 70 kt</title></circle>
-<circle cx="735.6" cy="982.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TULSA INTL AP: Gust group (METAR) 109 kt</title></circle>
-<circle cx="552.4" cy="982.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TULSA INTL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="999.0" text-anchor="end" fill="#191919">DEL RIO LAUGHLIN AFB</text>
-<circle cx="495.6" cy="995.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO LAUGHLIN AFB: Sustained wind (2-min, METAR) 54 kt</title></circle>
-<circle cx="534.9" cy="995.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO LAUGHLIN AFB: Gust group (METAR) 63 kt</title></circle>
-<circle cx="552.4" cy="995.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO LAUGHLIN AFB: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="1012.0" text-anchor="end" fill="#191919">DEL RIO INTL AP · pool only</text>
-<circle cx="434.5" cy="1008.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO INTL AP: Sustained wind (2-min, METAR) 40 kt</title></circle>
-<circle cx="561.1" cy="1008.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO INTL AP: Gust group (METAR) 69 kt</title></circle>
-<circle cx="552.4" cy="1008.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO INTL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="1025.0" text-anchor="end" fill="#191919">ARLINGTON MUNI AP</text>
-<circle cx="438.9" cy="1021.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ARLINGTON MUNI AP: Sustained wind (2-min, METAR) 41 kt</title></circle>
-<circle cx="740.0" cy="1021.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ARLINGTON MUNI AP: Gust group (METAR) 132 kt</title></circle>
-<circle cx="552.4" cy="1021.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ARLINGTON MUNI AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
-<text x="252" y="1038.0" text-anchor="end" fill="#191919">FT HOOD</text>
-<circle cx="465.1" cy="1034.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT HOOD: Sustained wind (2-min, METAR) 47 kt</title></circle>
-<circle cx="565.5" cy="1034.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT HOOD: Gust group (METAR) 70 kt</title></circle>
-<circle cx="548.0" cy="1034.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT HOOD: Peak-wind remark, as the build keeps it 66 kt</title></circle>
-<text x="252" y="1051.0" text-anchor="end" fill="#191919">VICTORIA RGNL AP</text>
-<circle cx="452.0" cy="1047.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>VICTORIA RGNL AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
-<circle cx="740.0" cy="1047.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>VICTORIA RGNL AP: Gust group (METAR) 263 kt</title></circle>
-<circle cx="548.0" cy="1047.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>VICTORIA RGNL AP: Peak-wind remark, as the build keeps it 66 kt</title></circle>
-<text x="252" y="1064.0" text-anchor="end" fill="#191919">HOUSTON SUGARLAND MEM</text>
-<circle cx="687.6" cy="1060.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON SUGARLAND MEM: Sustained wind (2-min, METAR) 98 kt</title></circle>
-<circle cx="740.0" cy="1060.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON SUGARLAND MEM: Gust group (METAR) 204 kt</title></circle>
-<circle cx="548.0" cy="1060.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON SUGARLAND MEM: Peak-wind remark, as the build keeps it 66 kt</title></circle>
-<text x="252" y="1077.0" text-anchor="end" fill="#191919">ODESSA SCHLEMEYER FLD</text>
-<circle cx="452.0" cy="1073.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ODESSA SCHLEMEYER FLD: Sustained wind (2-min, METAR) 44 kt</title></circle>
-<circle cx="740.0" cy="1073.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ODESSA SCHLEMEYER FLD: Gust group (METAR) 256 kt</title></circle>
-<circle cx="543.6" cy="1073.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ODESSA SCHLEMEYER FLD: Peak-wind remark, as the build keeps it 65 kt</title></circle>
-<text x="252" y="1090.0" text-anchor="end" fill="#191919">CORPUS CHRISTI</text>
-<circle cx="469.5" cy="1086.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORPUS CHRISTI: Sustained wind (2-min, METAR) 48 kt</title></circle>
-<circle cx="574.2" cy="1086.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CORPUS CHRISTI: Gust group (METAR) 72 kt</title></circle>
-<circle cx="543.6" cy="1086.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CORPUS CHRISTI: Peak-wind remark, as the build keeps it 65 kt</title></circle>
-<text x="252" y="1103.0" text-anchor="end" fill="#191919">BROWNSVILLE</text>
-<circle cx="447.6" cy="1099.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE: Sustained wind (2-min, METAR) 43 kt</title></circle>
-<circle cx="530.5" cy="1099.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE: Gust group (METAR) 62 kt</title></circle>
-<circle cx="539.3" cy="1099.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE: Peak-wind remark, as the build keeps it 64 kt</title></circle>
-<text x="252" y="1116.0" text-anchor="end" fill="#191919">MCALLEN MILLER INTL AP</text>
-<circle cx="460.7" cy="1112.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MCALLEN MILLER INTL AP: Sustained wind (2-min, METAR) 46 kt</title></circle>
-<circle cx="539.3" cy="1112.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MCALLEN MILLER INTL AP: Gust group (METAR) 64 kt</title></circle>
-<circle cx="539.3" cy="1112.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MCALLEN MILLER INTL AP: Peak-wind remark, as the build keeps it 64 kt</title></circle>
-<text x="252" y="1129.0" text-anchor="end" fill="#191919">ABILENE RGNL AP</text>
-<circle cx="443.3" cy="1125.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ABILENE RGNL AP: Sustained wind (2-min, METAR) 42 kt</title></circle>
-<circle cx="552.4" cy="1125.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ABILENE RGNL AP: Gust group (METAR) 67 kt</title></circle>
-<circle cx="539.3" cy="1125.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ABILENE RGNL AP: Peak-wind remark, as the build keeps it 64 kt</title></circle>
-<text x="252" y="1142.0" text-anchor="end" fill="#191919">AUSTIN SAN ANTONIO</text>
-<circle cx="460.7" cy="1138.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN SAN ANTONIO: Sustained wind (2-min, METAR) 46 kt</title></circle>
-<circle cx="740.0" cy="1138.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN SAN ANTONIO: Gust group (METAR) 128 kt</title></circle>
-<circle cx="534.9" cy="1138.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN SAN ANTONIO: Peak-wind remark, as the build keeps it 63 kt</title></circle>
-<text x="252" y="1155.0" text-anchor="end" fill="#191919">DALLAS REDBIRD AP</text>
-<circle cx="543.6" cy="1151.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DALLAS REDBIRD AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
-<circle cx="670.2" cy="1151.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DALLAS REDBIRD AP: Gust group (METAR) 94 kt</title></circle>
-<circle cx="530.5" cy="1151.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DALLAS REDBIRD AP: Peak-wind remark, as the build keeps it 62 kt</title></circle>
-<text x="252" y="1168.0" text-anchor="end" fill="#191919">MCKINNEY MUNI AP</text>
-<circle cx="482.5" cy="1164.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MCKINNEY MUNI AP: Sustained wind (2-min, METAR) 51 kt</title></circle>
-<circle cx="740.0" cy="1164.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MCKINNEY MUNI AP: Gust group (METAR) 150 kt</title></circle>
-<circle cx="530.5" cy="1164.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MCKINNEY MUNI AP: Peak-wind remark, as the build keeps it 62 kt</title></circle>
-<text x="252" y="1181.0" text-anchor="end" fill="#191919">MCALESTER RGNL AP</text>
-<circle cx="452.0" cy="1177.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MCALESTER RGNL AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
-<circle cx="534.9" cy="1177.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MCALESTER RGNL AP: Gust group (METAR) 63 kt</title></circle>
-<circle cx="530.5" cy="1177.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MCALESTER RGNL AP: Peak-wind remark, as the build keeps it 62 kt</title></circle>
-<text x="252" y="1194.0" text-anchor="end" fill="#191919">HOUSTON CLOVER FLD</text>
-<circle cx="421.5" cy="1190.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON CLOVER FLD: Sustained wind (2-min, METAR) 37 kt</title></circle>
-<circle cx="740.0" cy="1190.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON CLOVER FLD: Gust group (METAR) 141 kt</title></circle>
-<circle cx="526.2" cy="1190.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON CLOVER FLD: Peak-wind remark, as the build keeps it 61 kt</title></circle>
-<text x="252" y="1207.0" text-anchor="end" fill="#191919">TYLER POUNDS FLD</text>
-<circle cx="430.2" cy="1203.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TYLER POUNDS FLD: Sustained wind (2-min, METAR) 39 kt</title></circle>
-<circle cx="526.2" cy="1203.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TYLER POUNDS FLD: Gust group (METAR) 61 kt</title></circle>
-<circle cx="526.2" cy="1203.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TYLER POUNDS FLD: Peak-wind remark, as the build keeps it 61 kt</title></circle>
-<text x="252" y="1220.0" text-anchor="end" fill="#191919">JUNCTION KIMBLE CO AP · pool only</text>
-<circle cx="430.2" cy="1216.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>JUNCTION KIMBLE CO AP: Sustained wind (2-min, METAR) 39 kt</title></circle>
-<circle cx="526.2" cy="1216.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>JUNCTION KIMBLE CO AP: Gust group (METAR) 61 kt</title></circle>
-<circle cx="526.2" cy="1216.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>JUNCTION KIMBLE CO AP: Peak-wind remark, as the build keeps it 61 kt</title></circle>
-<text x="252" y="1233.0" text-anchor="end" fill="#191919">TEXARKANA WEBB FLD</text>
-<circle cx="443.3" cy="1229.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TEXARKANA WEBB FLD: Sustained wind (2-min, METAR) 42 kt</title></circle>
-<circle cx="526.2" cy="1229.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TEXARKANA WEBB FLD: Gust group (METAR) 61 kt</title></circle>
-<circle cx="526.2" cy="1229.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TEXARKANA WEBB FLD: Peak-wind remark, as the build keeps it 61 kt</title></circle>
-<text x="252" y="1246.0" text-anchor="end" fill="#191919">BROWNSVILLE SOUTH PADRE ISLAND</text>
-<circle cx="447.6" cy="1242.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE SOUTH PADRE ISLAND: Sustained wind (2-min, METAR) 43 kt</title></circle>
-<circle cx="530.5" cy="1242.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE SOUTH PADRE ISLAND: Gust group (METAR) 62 kt</title></circle>
-<circle cx="521.8" cy="1242.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE SOUTH PADRE ISLAND: Peak-wind remark, as the build keeps it 60 kt</title></circle>
-<text x="252" y="1259.0" text-anchor="end" fill="#191919">COLLEGE STN EASTERWOOD FLD</text>
-<circle cx="430.2" cy="1255.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>COLLEGE STN EASTERWOOD FLD: Sustained wind (2-min, METAR) 39 kt</title></circle>
-<circle cx="569.8" cy="1255.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>COLLEGE STN EASTERWOOD FLD: Gust group (METAR) 71 kt</title></circle>
-<circle cx="521.8" cy="1255.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>COLLEGE STN EASTERWOOD FLD: Peak-wind remark, as the build keeps it 60 kt</title></circle>
-<text x="252" y="1272.0" text-anchor="end" fill="#191919">BARTLESVILLE MUNI AP</text>
-<circle cx="438.9" cy="1268.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BARTLESVILLE MUNI AP: Sustained wind (2-min, METAR) 41 kt</title></circle>
-<circle cx="526.2" cy="1268.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BARTLESVILLE MUNI AP: Gust group (METAR) 61 kt</title></circle>
-<circle cx="521.8" cy="1268.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BARTLESVILLE MUNI AP: Peak-wind remark, as the build keeps it 60 kt</title></circle>
-<text x="252" y="1285.0" text-anchor="end" fill="#191919">LUFKIN ANGELINA CO AP</text>
-<circle cx="434.5" cy="1281.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LUFKIN ANGELINA CO AP: Sustained wind (2-min, METAR) 40 kt</title></circle>
-<circle cx="521.8" cy="1281.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LUFKIN ANGELINA CO AP: Gust group (METAR) 60 kt</title></circle>
-<circle cx="521.8" cy="1281.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LUFKIN ANGELINA CO AP: Peak-wind remark, as the build keeps it 60 kt</title></circle>
+<text x="252" y="830.0" text-anchor="end" fill="#191919">CONROE MONTGOMERY CO AP</text>
+<circle cx="452.0" cy="826.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CONROE MONTGOMERY CO AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
+<circle cx="521.8" cy="826.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CONROE MONTGOMERY CO AP: Gust group (METAR) 60 kt</title></circle>
+<circle cx="565.5" cy="826.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CONROE MONTGOMERY CO AP: Peak-wind remark, as the build keeps it 70 kt</title></circle>
+<text x="252" y="843.0" text-anchor="end" fill="#191919">STILLWATER RGNL AP</text>
+<circle cx="473.8" cy="839.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>STILLWATER RGNL AP: Sustained wind (2-min, METAR) 49 kt</title></circle>
+<circle cx="561.1" cy="839.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>STILLWATER RGNL AP: Gust group (METAR) 69 kt</title></circle>
+<circle cx="561.1" cy="839.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>STILLWATER RGNL AP: Peak-wind remark, as the build keeps it 69 kt</title></circle>
+<text x="252" y="856.0" text-anchor="end" fill="#191919">FT SMITH RGNL AP</text>
+<circle cx="465.1" cy="852.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT SMITH RGNL AP: Sustained wind (2-min, METAR) 47 kt</title></circle>
+<circle cx="561.1" cy="852.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT SMITH RGNL AP: Gust group (METAR) 69 kt</title></circle>
+<circle cx="561.1" cy="852.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT SMITH RGNL AP: Peak-wind remark, as the build keeps it 69 kt</title></circle>
+<text x="252" y="869.0" text-anchor="end" fill="#191919">GALVESTON SCHOLES FLD</text>
+<circle cx="609.1" cy="865.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>GALVESTON SCHOLES FLD: Sustained wind (2-min, METAR) 80 kt</title></circle>
+<circle cx="543.6" cy="865.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>GALVESTON SCHOLES FLD: Gust group (METAR) 65 kt</title></circle>
+<circle cx="556.7" cy="865.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>GALVESTON SCHOLES FLD: Peak-wind remark, as the build keeps it 68 kt</title></circle>
+<text x="252" y="882.0" text-anchor="end" fill="#191919">DALLAS FAA AP</text>
+<circle cx="460.7" cy="878.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DALLAS FAA AP: Sustained wind (2-min, METAR) 46 kt</title></circle>
+<circle cx="556.7" cy="878.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DALLAS FAA AP: Gust group (METAR) 68 kt</title></circle>
+<circle cx="556.7" cy="878.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DALLAS FAA AP: Peak-wind remark, as the build keeps it 68 kt</title></circle>
+<text x="252" y="895.0" text-anchor="end" fill="#191919">CAVERN CITY AP</text>
+<circle cx="478.2" cy="891.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CAVERN CITY AP: Sustained wind (2-min, METAR) 50 kt</title></circle>
+<circle cx="548.0" cy="891.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CAVERN CITY AP: Gust group (METAR) 66 kt</title></circle>
+<circle cx="556.7" cy="891.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CAVERN CITY AP: Peak-wind remark, as the build keeps it 68 kt</title></circle>
+<text x="252" y="908.0" text-anchor="end" fill="#191919">KINGSVILLE NAAS</text>
+<circle cx="740.0" cy="904.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>KINGSVILLE NAAS: Sustained wind (2-min, METAR) 196 kt</title></circle>
+<circle cx="740.0" cy="904.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>KINGSVILLE NAAS: Gust group (METAR) 240 kt</title></circle>
+<circle cx="552.4" cy="904.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>KINGSVILLE NAAS: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="921.0" text-anchor="end" fill="#191919">AUSTIN BERGSTROM INTL AP</text>
+<circle cx="452.0" cy="917.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN BERGSTROM INTL AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
+<circle cx="552.4" cy="917.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN BERGSTROM INTL AP: Gust group (METAR) 67 kt</title></circle>
+<circle cx="552.4" cy="917.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN BERGSTROM INTL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="934.0" text-anchor="end" fill="#191919">FT SILL POST FLD AF</text>
+<circle cx="740.0" cy="930.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT SILL POST FLD AF: Sustained wind (2-min, METAR) 181 kt</title></circle>
+<circle cx="740.0" cy="930.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT SILL POST FLD AF: Gust group (METAR) 220 kt</title></circle>
+<circle cx="552.4" cy="930.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT SILL POST FLD AF: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="947.0" text-anchor="end" fill="#191919">WACO RGNL AP</text>
+<circle cx="447.6" cy="943.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>WACO RGNL AP: Sustained wind (2-min, METAR) 43 kt</title></circle>
+<circle cx="740.0" cy="943.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>WACO RGNL AP: Gust group (METAR) 261 kt</title></circle>
+<circle cx="552.4" cy="943.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>WACO RGNL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="960.0" text-anchor="end" fill="#191919">TULSA INTL AP</text>
+<circle cx="565.5" cy="956.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TULSA INTL AP: Sustained wind (2-min, METAR) 70 kt</title></circle>
+<circle cx="735.6" cy="956.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TULSA INTL AP: Gust group (METAR) 109 kt</title></circle>
+<circle cx="552.4" cy="956.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TULSA INTL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="973.0" text-anchor="end" fill="#191919">DEL RIO LAUGHLIN AFB</text>
+<circle cx="495.6" cy="969.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO LAUGHLIN AFB: Sustained wind (2-min, METAR) 54 kt</title></circle>
+<circle cx="534.9" cy="969.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO LAUGHLIN AFB: Gust group (METAR) 63 kt</title></circle>
+<circle cx="552.4" cy="969.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO LAUGHLIN AFB: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="986.0" text-anchor="end" fill="#191919">DEL RIO INTL AP · pool only</text>
+<circle cx="434.5" cy="982.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO INTL AP: Sustained wind (2-min, METAR) 40 kt</title></circle>
+<circle cx="561.1" cy="982.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO INTL AP: Gust group (METAR) 69 kt</title></circle>
+<circle cx="552.4" cy="982.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DEL RIO INTL AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="999.0" text-anchor="end" fill="#191919">ARLINGTON MUNI AP</text>
+<circle cx="438.9" cy="995.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ARLINGTON MUNI AP: Sustained wind (2-min, METAR) 41 kt</title></circle>
+<circle cx="740.0" cy="995.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ARLINGTON MUNI AP: Gust group (METAR) 132 kt</title></circle>
+<circle cx="552.4" cy="995.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ARLINGTON MUNI AP: Peak-wind remark, as the build keeps it 67 kt</title></circle>
+<text x="252" y="1012.0" text-anchor="end" fill="#191919">FT HOOD</text>
+<circle cx="465.1" cy="1008.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>FT HOOD: Sustained wind (2-min, METAR) 47 kt</title></circle>
+<circle cx="565.5" cy="1008.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>FT HOOD: Gust group (METAR) 70 kt</title></circle>
+<circle cx="548.0" cy="1008.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>FT HOOD: Peak-wind remark, as the build keeps it 66 kt</title></circle>
+<text x="252" y="1025.0" text-anchor="end" fill="#191919">VICTORIA RGNL AP</text>
+<circle cx="452.0" cy="1021.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>VICTORIA RGNL AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
+<circle cx="740.0" cy="1021.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>VICTORIA RGNL AP: Gust group (METAR) 263 kt</title></circle>
+<circle cx="548.0" cy="1021.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>VICTORIA RGNL AP: Peak-wind remark, as the build keeps it 66 kt</title></circle>
+<text x="252" y="1038.0" text-anchor="end" fill="#191919">HOUSTON SUGARLAND MEM</text>
+<circle cx="687.6" cy="1034.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON SUGARLAND MEM: Sustained wind (2-min, METAR) 98 kt</title></circle>
+<circle cx="740.0" cy="1034.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON SUGARLAND MEM: Gust group (METAR) 204 kt</title></circle>
+<circle cx="548.0" cy="1034.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON SUGARLAND MEM: Peak-wind remark, as the build keeps it 66 kt</title></circle>
+<text x="252" y="1051.0" text-anchor="end" fill="#191919">ODESSA SCHLEMEYER FLD</text>
+<circle cx="452.0" cy="1047.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ODESSA SCHLEMEYER FLD: Sustained wind (2-min, METAR) 44 kt</title></circle>
+<circle cx="740.0" cy="1047.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ODESSA SCHLEMEYER FLD: Gust group (METAR) 256 kt</title></circle>
+<circle cx="543.6" cy="1047.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ODESSA SCHLEMEYER FLD: Peak-wind remark, as the build keeps it 65 kt</title></circle>
+<text x="252" y="1064.0" text-anchor="end" fill="#191919">CORPUS CHRISTI</text>
+<circle cx="469.5" cy="1060.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>CORPUS CHRISTI: Sustained wind (2-min, METAR) 48 kt</title></circle>
+<circle cx="574.2" cy="1060.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>CORPUS CHRISTI: Gust group (METAR) 72 kt</title></circle>
+<circle cx="543.6" cy="1060.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>CORPUS CHRISTI: Peak-wind remark, as the build keeps it 65 kt</title></circle>
+<text x="252" y="1077.0" text-anchor="end" fill="#191919">MINERAL WELLS AP</text>
+<circle cx="530.5" cy="1073.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MINERAL WELLS AP: Sustained wind (2-min, METAR) 62 kt</title></circle>
+<circle cx="556.7" cy="1073.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MINERAL WELLS AP: Gust group (METAR) 68 kt</title></circle>
+<circle cx="543.6" cy="1073.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MINERAL WELLS AP: Peak-wind remark, as the build keeps it 65 kt</title></circle>
+<text x="252" y="1090.0" text-anchor="end" fill="#191919">BROWNSVILLE</text>
+<circle cx="447.6" cy="1086.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE: Sustained wind (2-min, METAR) 43 kt</title></circle>
+<circle cx="530.5" cy="1086.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE: Gust group (METAR) 62 kt</title></circle>
+<circle cx="539.3" cy="1086.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE: Peak-wind remark, as the build keeps it 64 kt</title></circle>
+<text x="252" y="1103.0" text-anchor="end" fill="#191919">MCALLEN MILLER INTL AP</text>
+<circle cx="460.7" cy="1099.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MCALLEN MILLER INTL AP: Sustained wind (2-min, METAR) 46 kt</title></circle>
+<circle cx="539.3" cy="1099.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MCALLEN MILLER INTL AP: Gust group (METAR) 64 kt</title></circle>
+<circle cx="539.3" cy="1099.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MCALLEN MILLER INTL AP: Peak-wind remark, as the build keeps it 64 kt</title></circle>
+<text x="252" y="1116.0" text-anchor="end" fill="#191919">ABILENE RGNL AP</text>
+<circle cx="443.3" cy="1112.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>ABILENE RGNL AP: Sustained wind (2-min, METAR) 42 kt</title></circle>
+<circle cx="552.4" cy="1112.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>ABILENE RGNL AP: Gust group (METAR) 67 kt</title></circle>
+<circle cx="539.3" cy="1112.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>ABILENE RGNL AP: Peak-wind remark, as the build keeps it 64 kt</title></circle>
+<text x="252" y="1129.0" text-anchor="end" fill="#191919">AUSTIN SAN ANTONIO</text>
+<circle cx="460.7" cy="1125.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN SAN ANTONIO: Sustained wind (2-min, METAR) 46 kt</title></circle>
+<circle cx="740.0" cy="1125.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN SAN ANTONIO: Gust group (METAR) 128 kt</title></circle>
+<circle cx="534.9" cy="1125.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>AUSTIN SAN ANTONIO: Peak-wind remark, as the build keeps it 63 kt</title></circle>
+<text x="252" y="1142.0" text-anchor="end" fill="#191919">DALLAS REDBIRD AP</text>
+<circle cx="543.6" cy="1138.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>DALLAS REDBIRD AP: Sustained wind (2-min, METAR) 65 kt</title></circle>
+<circle cx="670.2" cy="1138.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>DALLAS REDBIRD AP: Gust group (METAR) 94 kt</title></circle>
+<circle cx="530.5" cy="1138.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>DALLAS REDBIRD AP: Peak-wind remark, as the build keeps it 62 kt</title></circle>
+<text x="252" y="1155.0" text-anchor="end" fill="#191919">MCKINNEY MUNI AP</text>
+<circle cx="482.5" cy="1151.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MCKINNEY MUNI AP: Sustained wind (2-min, METAR) 51 kt</title></circle>
+<circle cx="740.0" cy="1151.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MCKINNEY MUNI AP: Gust group (METAR) 150 kt</title></circle>
+<circle cx="530.5" cy="1151.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MCKINNEY MUNI AP: Peak-wind remark, as the build keeps it 62 kt</title></circle>
+<text x="252" y="1168.0" text-anchor="end" fill="#191919">MCALESTER RGNL AP</text>
+<circle cx="452.0" cy="1164.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>MCALESTER RGNL AP: Sustained wind (2-min, METAR) 44 kt</title></circle>
+<circle cx="534.9" cy="1164.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>MCALESTER RGNL AP: Gust group (METAR) 63 kt</title></circle>
+<circle cx="530.5" cy="1164.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>MCALESTER RGNL AP: Peak-wind remark, as the build keeps it 62 kt</title></circle>
+<text x="252" y="1181.0" text-anchor="end" fill="#191919">HOUSTON CLOVER FLD</text>
+<circle cx="421.5" cy="1177.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON CLOVER FLD: Sustained wind (2-min, METAR) 37 kt</title></circle>
+<circle cx="740.0" cy="1177.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON CLOVER FLD: Gust group (METAR) 141 kt</title></circle>
+<circle cx="526.2" cy="1177.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOUSTON CLOVER FLD: Peak-wind remark, as the build keeps it 61 kt</title></circle>
+<text x="252" y="1194.0" text-anchor="end" fill="#191919">TYLER POUNDS FLD</text>
+<circle cx="430.2" cy="1190.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TYLER POUNDS FLD: Sustained wind (2-min, METAR) 39 kt</title></circle>
+<circle cx="526.2" cy="1190.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TYLER POUNDS FLD: Gust group (METAR) 61 kt</title></circle>
+<circle cx="526.2" cy="1190.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TYLER POUNDS FLD: Peak-wind remark, as the build keeps it 61 kt</title></circle>
+<text x="252" y="1207.0" text-anchor="end" fill="#191919">JUNCTION KIMBLE CO AP · pool only</text>
+<circle cx="430.2" cy="1203.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>JUNCTION KIMBLE CO AP: Sustained wind (2-min, METAR) 39 kt</title></circle>
+<circle cx="526.2" cy="1203.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>JUNCTION KIMBLE CO AP: Gust group (METAR) 61 kt</title></circle>
+<circle cx="526.2" cy="1203.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>JUNCTION KIMBLE CO AP: Peak-wind remark, as the build keeps it 61 kt</title></circle>
+<text x="252" y="1220.0" text-anchor="end" fill="#191919">TEXARKANA WEBB FLD</text>
+<circle cx="443.3" cy="1216.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>TEXARKANA WEBB FLD: Sustained wind (2-min, METAR) 42 kt</title></circle>
+<circle cx="526.2" cy="1216.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>TEXARKANA WEBB FLD: Gust group (METAR) 61 kt</title></circle>
+<circle cx="526.2" cy="1216.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>TEXARKANA WEBB FLD: Peak-wind remark, as the build keeps it 61 kt</title></circle>
+<text x="252" y="1233.0" text-anchor="end" fill="#191919">BROWNSVILLE SOUTH PADRE ISLAND</text>
+<circle cx="447.6" cy="1229.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE SOUTH PADRE ISLAND: Sustained wind (2-min, METAR) 43 kt</title></circle>
+<circle cx="530.5" cy="1229.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE SOUTH PADRE ISLAND: Gust group (METAR) 62 kt</title></circle>
+<circle cx="521.8" cy="1229.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BROWNSVILLE SOUTH PADRE ISLAND: Peak-wind remark, as the build keeps it 60 kt</title></circle>
+<text x="252" y="1246.0" text-anchor="end" fill="#191919">COLLEGE STN EASTERWOOD FLD</text>
+<circle cx="430.2" cy="1242.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>COLLEGE STN EASTERWOOD FLD: Sustained wind (2-min, METAR) 39 kt</title></circle>
+<circle cx="569.8" cy="1242.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>COLLEGE STN EASTERWOOD FLD: Gust group (METAR) 71 kt</title></circle>
+<circle cx="521.8" cy="1242.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>COLLEGE STN EASTERWOOD FLD: Peak-wind remark, as the build keeps it 60 kt</title></circle>
+<text x="252" y="1259.0" text-anchor="end" fill="#191919">BARTLESVILLE MUNI AP</text>
+<circle cx="438.9" cy="1255.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>BARTLESVILLE MUNI AP: Sustained wind (2-min, METAR) 41 kt</title></circle>
+<circle cx="526.2" cy="1255.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>BARTLESVILLE MUNI AP: Gust group (METAR) 61 kt</title></circle>
+<circle cx="521.8" cy="1255.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>BARTLESVILLE MUNI AP: Peak-wind remark, as the build keeps it 60 kt</title></circle>
+<text x="252" y="1272.0" text-anchor="end" fill="#191919">LUFKIN ANGELINA CO AP</text>
+<circle cx="434.5" cy="1268.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>LUFKIN ANGELINA CO AP: Sustained wind (2-min, METAR) 40 kt</title></circle>
+<circle cx="521.8" cy="1268.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>LUFKIN ANGELINA CO AP: Gust group (METAR) 60 kt</title></circle>
+<circle cx="521.8" cy="1268.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>LUFKIN ANGELINA CO AP: Peak-wind remark, as the build keeps it 60 kt</title></circle>
+<text x="252" y="1285.0" text-anchor="end" fill="#191919">HOLLOMAN AFB</text>
+<circle cx="473.8" cy="1281.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HOLLOMAN AFB: Sustained wind (2-min, METAR) 49 kt</title></circle>
+<circle cx="565.5" cy="1281.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HOLLOMAN AFB: Gust group (METAR) 70 kt</title></circle>
+<circle cx="517.5" cy="1281.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>HOLLOMAN AFB: Peak-wind remark, as the build keeps it 59 kt</title></circle>
 <text x="252" y="1298.0" text-anchor="end" fill="#191919">HUNTSVILLE MUNI AP</text>
 <circle cx="438.9" cy="1294.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>HUNTSVILLE MUNI AP: Sustained wind (2-min, METAR) 41 kt</title></circle>
 <circle cx="517.5" cy="1294.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>HUNTSVILLE MUNI AP: Gust group (METAR) 59 kt</title></circle>

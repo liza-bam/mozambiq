@@ -845,6 +845,9 @@ marks.
                     > 50 kt kept only if a sustained wind >= 0.4 x peak is reported within 1 h [P]
     thunder marks = report times with TS/VCTS in the body or present-weather codes, and TSB/TSE times
     class         = T if a mark lies within 1.5 h of the peak (NIST page), else NT
+    review        = a T peak >= 50 kt whose report names no thunderstorm or precipitation and with no peak
+                    >= 30 kt at another station within 150 km and 2 h leaves the sample for a review
+                    list (summary.json "review") [D] 2026-12-14, report 7m; --no-review keeps it
     independent   = per class, runs closer than 0.5 d (T) or 4 d (NT) keep their largest peak (NIST page)
     complete year = >= 90% of days with a routine report and most reports automated (AO1/AO2) [P]
     3-s gust      = 5-s peak x 1.03 (Durst, open terrain) before the sonic switch, x 1.0 after,
@@ -854,7 +857,9 @@ marks.
                     since 2026-12-14 a flagged thunderstorm year is left out of the fits and pools
 
 **Weakness.** A point record misses downbursts a few km away; automated lightning detection changed how
-often TS is reported; the corroboration rule is ours, standing in for NIST's manual check.
+often TS is reported; the corroboration rule is ours, standing in for NIST's manual check. The
+corroboration rule reads the station's own anemometer, so a sensor that fails high passes it (Corpus
+Christi NAS, June to September 2010, report 7m); the review rule reads the neighbours instead.
 
 **Code:** `src/crc_lab/wind/ghcnh.py`, `metar.py`, `separate.py`, `nist.py`.
 

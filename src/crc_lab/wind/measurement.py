@@ -187,9 +187,6 @@ def station_stats(
     return out, met
 
 
-_WEATHER = ("TS", "RA", "SN", "GR", "GS", "DZ", "PL", "UP", "SH", "FC", "DS", "SS")
-
-
 def high_peaks(met: pd.DataFrame) -> list[dict[str, Any]]:
     """Each peak-wind remark of at least ``ALONE_KT``, once, with the report that first carried it.
 
@@ -212,8 +209,6 @@ def high_peaks(met: pd.DataFrame) -> list[dict[str, Any]]:
             (times >= peak.time - dt.timedelta(hours=1))
             & (times <= peak.time + dt.timedelta(hours=1))
         ]
-        body = metar.body(str(r["rem"]))
-        tokens = body.split()[2:]
         out.append(
             {
                 "time": peak.time.isoformat(timespec="minutes"),
@@ -226,7 +221,7 @@ def high_peaks(met: pd.DataFrame) -> list[dict[str, Any]]:
                 if near["sustained_kt"].isna().all()
                 else int(near["sustained_kt"].max()),
                 "maintenance": str(r["rem"]).rstrip(" ;=").endswith("$"),
-                "weather": any(w in t for t in tokens for w in _WEATHER),
+                "weather": metar.weather_in_body(str(r["rem"])),
                 "thunder": metar.thunder_in_body(str(r["rem"])),
                 "text": str(r["rem"])[:200],
             }
@@ -376,8 +371,20 @@ def run(stations: list[str] | None = None) -> dict[str, Any]:
                 "dropped_uncorroborated",
                 "dropped_uncorroborated_T",
                 "flagged_over_60kt",
+                "reviewed_T",
             )
         },
+        "build_review": [
+            {
+                "station": r["station"],
+                "time": r["time"][:16],
+                "speed_kt": r["speed_kt"],
+                "neighbours_in_range": r["neighbours_in_range"],
+                "group": per.get(r["station"], {}).get("group"),
+                "text": r["metar"][:200],
+            }
+            for r in summary.get("review", [])
+        ],
         "stations": per,
         "pooled_histograms": {k: histogram(v) for k, v in series.items()},
         "gust_ratio": {
@@ -545,51 +552,69 @@ def report(d: dict[str, Any]) -> str:
         f"{hc['no_support']:,} with no peak of {P['neighbour_kt']} kt or more at another station within "
         f"{P['neighbour_km']:g} km and {P['neighbour_hours']:g} h."
     )
+    sus_t = [(sid, h) for sid, h in sus if h["annual_maximum"] == "T"]
     w(
         f"- Of these, {len(am):,} are annual maxima: {sum(h['annual_maximum'] == 'T' for _, h in am):,} thunderstorm (the "
-        "samples of the gust curves) and the rest non-thunderstorm (kept in the annual maxima, not fitted). The study marks "
-        f"{len(sus)} of them for review [P]: no thunderstorm or precipitation in the report and no neighbour support; "
-        f"{sum(h['annual_maximum'] == 'T' for _, h in sus)} are thunderstorm maxima, at {len({s for s, h in sus if h['annual_maximum'] == 'T'})} stations."
+        "samples of the gust curves) and the rest non-thunderstorm (kept in the annual maxima, not fitted). With no "
+        "thunderstorm or precipitation in the report and no neighbour support: "
+        f"{len(sus_t)} thunderstorm and {len(sus) - len(sus_t)} non-thunderstorm maxima."
     )
     w("")
-    w(
-        "| Station | Group | Year | Class | Peak kt | Sustained in report | Highest sustained ±1 h | `$` | Weather | Neighbours (in range) | Report |"
-    )
-    w("| --- | --- | ---: | --- | ---: | ---: | ---: | --- | --- | --- | --- |")
-    for sid, h in sorted(sus, key=lambda x: (x[1]["annual_maximum"] != "T", -x[1]["kt"])):
-        v = S[sid]
+    if sus_t:
         w(
-            f"| {v['name']} ({sid}) | {v['group']} | {h['time'][:4]} | {h['annual_maximum']} | {h['kt']} | "
-            f"{_fmt(h['report_sustained_kt'])} | {_fmt(h['sustained_max_1h'])} | {'yes' if h['maintenance'] else ''} | "
-            f"{'yes' if h['weather'] else 'no'} | {h['supporting']} ({h['neighbours_in_range']}) | "
-            f"`{_esc(h['text'][:110]).replace('|', '/')}` |"
+            "| Station | Group | Year | Peak kt | Sustained in report | Highest sustained ±1 h | `$` | Neighbours (in range) | Report |"
         )
-    w("")
+        w("| --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- |")
+        for sid, h in sorted(sus_t, key=lambda x: -x[1]["kt"]):
+            v = S[sid]
+            w(
+                f"| {v['name']} ({sid}) | {v['group']} | {h['time'][:4]} | {h['kt']} | "
+                f"{_fmt(h['report_sustained_kt'])} | {_fmt(h['sustained_max_1h'])} | {'yes' if h['maintenance'] else ''} | "
+                f"{h['supporting']} ({h['neighbours_in_range']}) | `{_esc(h['text'][:110]).replace('|', '/')}` |"
+            )
+        w("")
+    rv = d.get("build_review") or []
+    if rv:
+        w(
+            f"Review rule (W-f, decision of 2026-12-14): the build moves such thunderstorm peaks to its review list "
+            f'(`data/wind/summary.json`, "review"): {len(rv)} peaks at {len({r["station"] for r in rv})} stations; the year '
+            "then takes its next peak. Those at the stations in the regions:"
+        )
+        w("")
+        w("| Station | Group | Time | Peak kt | Neighbours in range | Report |")
+        w("| --- | --- | --- | ---: | ---: | --- |")
+        for r in sorted(rv, key=lambda r: -r["speed_kt"]):
+            if r["group"] in ("own curve", "pool only"):
+                w(
+                    f"| {S[r['station']]['name']} ({r['station']}) | {r['group']} | {r['time']} | {r['speed_kt']} | "
+                    f"{r['neighbours_in_range']} | `{_esc(r['text'][:110]).replace('|', '/')}` |"
+                )
+        w("")
     w("## 6. Reading")
     w("")
-    sus_t = [(sid, h) for sid, h in sus if h["annual_maximum"] == "T"]
     w(
         "- The sustained wind and the gust group are well behaved in bulk (table in §2) and their GHCNh values are not used "
         "for the curves. GHCNh nevertheless carries impossible values (§3); most have a suspect or erroneous code, a few "
         "pass its checks, so a user of these columns has to apply the codes and a ceiling."
     )
     w(
-        "- The peak-wind remark, which the curves are fitted to, is cleaned by the build's three rules (§4). What passes "
-        "them and is marked here is a review list, not a rule: of the "
-        f"{len(sus_t)} thunderstorm maxima marked, several sit in reports with a squall, blowing dust or haze (dry "
-        "convective winds that are real on the High Plains and in New Mexico)."
-    )
-    w(
-        "- Three marked thunderstorm maxima read as instrument faults from their reports: Fayetteville NW Arkansas 2009 "
+        "- Three peaks on the review list read as instrument faults from their reports: Fayetteville NW Arkansas 2009 "
         "(98 kt under a clear sky with a 5-kt wind, after a remark of 162 kt that the build dropped), Guymon 2018 (97 kt, "
         "clear sky, no precipitation, no neighbour above 30 kt) and Corpus Christi NAS 2010 (95 kt; from June to "
         "September 2010 this station wrote peaks of 75 to 105 kt with no weather and a sustained wind as high as 83 kt, so "
         "the corroboration rule, which reads the same anemometer, let them through)."
     )
     w(
-        "- Proposal [P], for a decision: drop the three, re-fit, and add a neighbour rule to the build (a thunderstorm peak "
-        f"of {P['alone_kt']} kt or more with no weather in its report and no neighbour peak of {P['neighbour_kt']} kt within "
-        f"{P['neighbour_km']:g} km and {P['neighbour_hours']:g} h goes to the review list instead of the sample)."
+        "- Others on the list are dry convective winds that are real on the High Plains and in New Mexico (a squall, "
+        "blowing dust or haze in the report: Lubbock on 15 April 2003 in blowing dust, Holloman). The rule takes them out "
+        "of the sample too until someone reviews them; the list is the place to put one back."
+    )
+    w(
+        "- Effect, against the same day's build without the rule (`--no-review`): the station curves of Fayetteville NW "
+        "Arkansas (1 in 50 years 42.2 to 30.4 m/s), Guymon (46.6 to 36.8) and Corpus Christi NAS (55.2 to 41.0) fall; "
+        "the regions South Central (34.25 to 33.52) and North Central (35.88 to 35.84) move, and northeastern New Mexico "
+        "(Clovis, Tucumcari, Clayton) joins the western Oklahoma region. Of the 250 plants, 33 in South Central go from "
+        "34.2 to 33.5 m/s and 78 in North Central from 35.9 to 35.8; the rest are unchanged at one decimal."
     )
     w("")
     return "\n".join(out) + "\n"

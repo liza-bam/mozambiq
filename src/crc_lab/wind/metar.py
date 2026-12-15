@@ -81,6 +81,15 @@ def thunder_in_body(text: str) -> bool:
     return any(_WX_TS.match(token) for token in body(text).split()[2:])
 
 
+#: present-weather codes of a thunderstorm or precipitation (FMH-1 Table 12-6 groups)
+WEATHER_CODES = ("TS", "RA", "SN", "GR", "GS", "DZ", "PL", "UP", "SH", "FC", "DS", "SS")
+
+
+def weather_in_body(text: str) -> bool:
+    """The report body names a thunderstorm, precipitation, a funnel cloud or a dust or sand storm."""
+    return any(code in token for token in body(text).split()[2:] for code in WEATHER_CODES)
+
+
 def thunder_times(text: str, report: dt.datetime) -> list[dt.datetime]:
     """Begin and end times of thunderstorms written in the remarks."""
     times = []

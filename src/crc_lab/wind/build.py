@@ -18,7 +18,7 @@ import pyarrow.parquet as pq
 from crc_lab.wind import fit, ghcnh, nist, separate
 from crc_lab.wind import regions as gust_regions
 from crc_lab.wind import storm_events as se
-from crc_lab.wind.box import FOCUS, Box, parse_extent, versions
+from crc_lab.wind.box import FOCUS, Box, haversine_km, parse_extent, versions
 from lab_common.io import write_json_atomic
 
 #: [D] 2026-12-13: stations left out of the fits and pools by default, with the reason. ``--exclude``
@@ -139,6 +139,11 @@ def main(argv: list[str] | None = None) -> int:
         help=f"with --censored-at-floor: keep stations with more than {MAX_CENSORED_SHARE:.0%} of maxima at the floor",
     )
     parser.add_argument(
+        "--no-review",
+        action="store_true",
+        help="keep unsupported dry thunderstorm peaks in the samples (the review rule of 2026-12-14 off)",
+    )
+    parser.add_argument(
         "--extent",
         default="focus",
         help="focus (default), texas, or south,north,west,east: plants, stations within 50 km and reports",
@@ -156,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     peak_rows: list[dict[str, Any]] = []
     flagged: list[dict[str, Any]] = []
     nist_rows: list[dict[str, Any]] = []
+    extracted: dict[str, separate.StationPeaks] = {}
+    pending: list[tuple[Any, dict[str, Any], str | None, Any]] = []
     for s in stations:
         path = ghcnh.station_path(args.cache, s.id)
         if not path.exists():
@@ -179,7 +186,13 @@ def main(argv: list[str] | None = None) -> int:
         if manifest["rows"] == 0:
             summaries.append(entry)
             continue
-        peaks = separate.extract(ghcnh.read_station(args.cache, s.id), factor)
+        extracted[s.id] = separate.extract(ghcnh.read_station(args.cache, s.id), factor)
+        pending.append((s, entry, usaf, nist_station))
+
+    where = {s.id: (s.latitude, s.longitude) for s, *_ in pending}
+    reviewed = [] if args.no_review else separate.review(extracted, where, haversine_km)
+    for s, entry, usaf, nist_station in pending:
+        peaks = extracted.pop(s.id)
         independent = separate.independent(peaks)
         keys = {(p["time"], p["speed_kt"]) for cls in independent.values() for p in cls}
         for p in peaks.peaks:
@@ -218,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
                 "TS" in d["metar"] for d in peaks.dropped_uncorroborated
             ),
             "flagged_over_60kt": len(peaks.flagged),
+            "reviewed_T": len(peaks.reviewed),
             "years_with_peaks": len({p["time"].year for p in peaks.peaks}),
             "T_censored_years": sum(r["T_censored"] for r in rows),
         }
@@ -361,6 +375,7 @@ def main(argv: list[str] | None = None) -> int:
         "plants": plants,
         "storm_events": se_summary | {"station_matches": matches, "cells": len(layer)},
         "flagged_over_60kt": flagged,
+        "review": [{k: (str(v) if k == "time" else v) for k, v in r.items()} for r in reviewed],
         "rules": {
             "censored_years": (
                 "at the 25-kt floor, rule W-d (stations above half censored left out)"
@@ -377,6 +392,14 @@ def main(argv: list[str] | None = None) -> int:
             "nearest": fit.NEAREST,
             "corroborate_above_kt": separate.CORROBORATE_ABOVE_KT,
             "corroborate_share": separate.CORROBORATE_SHARE,
+            "review": (
+                "off (--no-review)"
+                if args.no_review
+                else f"thunderstorm peaks of {separate.REVIEW_FROM_KT} kt or more with no weather in the report "
+                f"and no peak of {separate.SUPPORT_KT} kt or more at another station within "
+                f"{separate.SUPPORT_KM:g} km and {separate.SUPPORT_WINDOW.total_seconds() / 3600:g} h go to "
+                "the review list instead of the sample [D] 2026-12-14"
+            ),
         },
     }
     # gust regions (docs/algorithms.md §38): each plant takes its region's index-flood curve

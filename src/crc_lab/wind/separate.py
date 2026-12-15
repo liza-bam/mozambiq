@@ -53,6 +53,12 @@ COMPLETE_DAY_SHARE = 0.90
 AUTOMATED_SHARE = 0.5
 #: PK WND is reported from 25 kt: a year whose class has no peak is censored there
 REPORT_FLOOR_KT = 25
+#: [D] 2026-12-14 (report 7m): a thunderstorm peak from this speed goes to the review list
+#: instead of the sample when its report names no weather and no other station supports it
+REVIEW_FROM_KT = 50
+SUPPORT_KT = 30
+SUPPORT_KM = 150.0
+SUPPORT_WINDOW = dt.timedelta(hours=2)
 
 
 @dataclass
@@ -63,6 +69,7 @@ class StationPeaks:
     dropped_high: int = 0
     dropped_uncorroborated: list[dict[str, Any]] = field(default_factory=list)
     flagged: list[dict[str, Any]] = field(default_factory=list)
+    reviewed: list[dict[str, Any]] = field(default_factory=list)
     years: dict[int, dict[str, Any]] = field(default_factory=dict)
 
 
@@ -214,3 +221,61 @@ def annual_maxima(station: StationPeaks) -> list[dict[str, Any]]:
         row["ALL_ms"] = max(row["T_ms"], row["NT_ms"])
         rows.append(row)
     return rows
+
+
+def review(
+    stations: dict[str, StationPeaks],
+    where: dict[str, tuple[float, float]],
+    distance: Callable[[float, float, float, float], float],
+) -> list[dict[str, Any]]:
+    """Move unsupported dry thunderstorm peaks out of the samples, to a review list [D] 2026-12-14.
+
+    A thunderstorm peak of ``REVIEW_FROM_KT`` or more leaves ``station.peaks`` when the report that
+    carried it names no thunderstorm or precipitation (``metar.weather_in_body``) and no other
+    station within ``SUPPORT_KM`` has a peak of ``SUPPORT_KT`` or more within ``SUPPORT_WINDOW``.
+    Support is read from every station's peaks before any is moved. Returns the moved peaks.
+    """
+    support: dict[str, list[dt.datetime]] = {
+        sid: sorted(p["time"] for p in st.peaks if p["speed_kt"] >= SUPPORT_KT)
+        for sid, st in stations.items()
+    }
+    near: dict[str, list[str]] = {}
+    moved: list[dict[str, Any]] = []
+    for sid, st in stations.items():
+        candidates = [
+            p
+            for p in st.peaks
+            if p["class"] == "T"
+            and p["speed_kt"] >= REVIEW_FROM_KT
+            and not metar.weather_in_body(p["metar"])
+        ]
+        if not candidates or sid not in where:
+            continue
+        if sid not in near:
+            la, lo = where[sid]
+            near[sid] = [
+                o
+                for o in stations
+                if o != sid and o in where and distance(la, lo, *where[o]) <= SUPPORT_KM
+            ]
+        out = []
+        for p in candidates:
+            supported = False
+            for o in near[sid]:
+                times = support[o]
+                i = bisect.bisect_left(times, p["time"] - SUPPORT_WINDOW)
+                if i < len(times) and times[i] <= p["time"] + SUPPORT_WINDOW:
+                    supported = True
+                    break
+            if not supported:
+                out.append(p)
+        if out:
+            ids = {id(p) for p in out}
+            st.peaks = [p for p in st.peaks if id(p) not in ids]
+            st.reviewed.extend(out)
+            moved.extend(
+                {"station": sid, "neighbours_in_range": len(near[sid])}
+                | {k: p[k] for k in ("time", "speed_kt", "class", "metar")}
+                for p in out
+            )
+    return moved
