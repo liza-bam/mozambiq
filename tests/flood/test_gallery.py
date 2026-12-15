@@ -153,3 +153,12 @@ def test_site_check_fails_on_an_orphan_figure_copy(layout: gallery.Layout) -> No
     ]
     gallery.write(layout)
     assert not orphan.exists() and check_site.faults(layout.root) == []
+
+
+def test_stage_order_numeric_within_each_series():
+    from flood_lab.gallery import _stage_key
+
+    stages = ["M10", "C10", "B3", "F11", "FA", "M2", "C2", "F2", "M0", "B2a"]
+    assert sorted(stages, key=_stage_key) == [
+        "F2", "F11", "FA", "C2", "C10", "M0", "M2", "M10", "B2a", "B3",
+    ]  # fmt: skip

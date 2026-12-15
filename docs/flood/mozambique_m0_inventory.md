@@ -111,7 +111,8 @@ there is no EWDS account on this machine.
   Other packages (`crc_lab`, `flood_lab`) still use urllib's default; Mozambique fetchers will use the same
   approach.
 - Brooklyn rain regression, `just flood-c0` (15 Dec, 05:30 EST): passed, no difference from `site/flood/data/f7`
-  or the fixture; no committed file changed.
+  or the fixture. The record `site/flood/tests/records/c0.json` was rewritten with the run's time and the
+  installed versions (crc-sdk and crc-framework 1.2.0, was 1.1.0); its results are unchanged.
 - Not run: the JRC regression (`just validation-monitor-rerun --only jrc-flood`). The JRC server stopped
   answering at about 05:00 EST.
 
