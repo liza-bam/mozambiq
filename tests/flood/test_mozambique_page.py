@@ -73,9 +73,13 @@ def _git(repo: Path, *args: str, when: str | None = None) -> None:
     subprocess.run(["git", *args], cwd=repo, env=env, check=True, capture_output=True)
 
 
-def test_dates_rule_follows_git(tmp_path: Path) -> None:
+def test_dates_rule_follows_git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     if shutil.which("git") is None:
         pytest.skip("git not installed")
+    # A git hook (the pre-push run of tools/ci.sh) sets GIT_DIR and others: without this the
+    # test would commit into the repository being pushed instead of its own temporary one.
+    for name in [n for n in os.environ if n.startswith("GIT_")]:
+        monkeypatch.delenv(name)
     _git(tmp_path, "init", "-q")
     a, b = tmp_path / "a.png", tmp_path / "b.png"
     a.write_bytes(b"1")
