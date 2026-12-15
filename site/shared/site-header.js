@@ -35,6 +35,10 @@
         { name: "Building table", href: "https://github.com/shlyakh/crc-lab/releases/tag/flood-nyc-v0.2" },
       ],
     },
+    {
+      id: "mozambique", name: "Mozambique river flood", href: "mozambique/",
+      pages: [{ name: "Flood map", href: "mozambique/" }],
+    },
   ];
 
   const script = document.currentScript;

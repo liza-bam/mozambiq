@@ -33,6 +33,7 @@ regen:
     uv run --extra flood python -m flood_lab.page2
     uv run --extra flood python -m flood_lab.page_about
     uv run --extra flood python -m flood_lab.page_analyse
+    uv run --extra flood python -m flood_lab.page_mozambique
     uv run python -m data_source_check.build
     uv run python -m data_source_check.validation_tier --report-only
 
@@ -319,6 +320,10 @@ flood-validate-b4 *args:
 # NYC citywide flood: the map page's data (site/citywide/data/) from a built release (just flood-nyc-release)
 flood-citywide-page *args:
     uv run --extra flood python -m flood_lab.page_citywide {{args}}
+
+# Mozambique river flood: the map page's data (site/mozambique/data/) from the cached JRC tiles and the M1 record
+flood-mozambique-page *args:
+    uv run --extra flood python -m flood_lab.page_mozambique {{args}}
 
 # Flood citywide W5: open the workshop notebook locally with the engine (Jupyter Lab, repo environment)
 flood-nyc-notebook:

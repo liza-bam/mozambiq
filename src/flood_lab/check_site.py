@@ -34,6 +34,7 @@ from . import (
     page_about,
     page_analyse,
     page_coastal,
+    page_mozambique,
     paths,
 )
 from .checks import asset_schematics as schematics
@@ -339,6 +340,27 @@ def citywide_faults(root: Path = paths.ROOT) -> list[str]:
     return found
 
 
+MOZAMBIQUE_FILES = ("index.html", "mozambique.js", "mozambique.css")
+
+
+def mozambique_faults(root: Path = paths.ROOT) -> list[str]:
+    """The Mozambique river flood page: its files exist, every file the manifest names is there
+    and no other, each image has the size and palette the manifest and tokens say, and every
+    number ``meta.json`` takes from the M1 record still equals it. The images themselves need the
+    JRC tiles in the cache, so they are checked, not rebuilt."""
+    site = root / "site" / "mozambique"
+    data = site / "data"
+    found = [f"missing: site/mozambique/{n}" for n in MOZAMBIQUE_FILES if not (site / n).is_file()]
+    found += [
+        f"missing: site/mozambique/data/{n}"
+        for n in ("layers.json", "meta.json")
+        if not (data / n).is_file()
+    ]
+    if found:
+        return found
+    return page_mozambique.faults(data, root)
+
+
 def main(root: Path = paths.ROOT) -> int:
     found = faults(root)
     found += page_faults(root) if not found else []
@@ -347,6 +369,7 @@ def main(root: Path = paths.ROOT) -> int:
     found += analyse_faults(root) if not found else []
     found += mine_faults(root) if not found else []
     found += citywide_faults(root) if not found else []
+    found += mozambique_faults(root) if not found else []
     for line in found:
         print(line)
     if found:
@@ -365,6 +388,7 @@ def main(root: Path = paths.ROOT) -> int:
     print("Flood lab: Demo 2 page data current (site/flood/triggers/)")
     print("Flood lab: About page data and diagrams current (site/flood/about/)")
     print("Flood lab: citywide map data complete and adds up (site/citywide/data/)")
+    print("Flood lab: Mozambique map data complete and agrees with the M1 record")
     return 0
 
 
