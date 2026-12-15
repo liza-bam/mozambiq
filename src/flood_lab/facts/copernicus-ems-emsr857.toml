@@ -1,0 +1,89 @@
+id = "copernicus-ems-emsr857"
+title = "Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)"
+publisher = "European Commission, Copernicus Emergency Management Service (rapid mapping)"
+checked_on = "2026-12-15"
+stage = "M1"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-4", "FR-7", "FR-11"]
+known_biases = "Satellite delineations at the image's time, not at the peak: the AOI 01 delineation (2216) is from SAR of 18 Jan 2026 14:55 UTC, two to three days after the peak of 15 to 16 Jan. SAR misses water under vegetation and in built-up areas. Only mapped areas of interest are covered."
+
+[[fact]]
+name = "identifier"
+claimed = "EMSR857, the 2026 extent (requirements section 6)"
+observed = "Not re-read in M1. M0 inventory section 4 (read through the public dashboard API on 15 Dec 2026): AOI 01 'Chibabel' covers the Chókwè box and Guijá: first estimate 2212 (image 16 Jan), delineation 2216 (SAR, 18 Jan 14:55 UTC), monitoring 2243, 2270, 2278, 2285 (20 to 25 Jan); AOI 11 'Barragem de Macarretane' grading 2244 and 2290; AOI 06 'Palmeira' touches the box."
+outcome = "not checked"
+source_url = "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/?limit=300&offset=0"
+passage = ""
+note = "Product facts copied from the M0 inventory; the primary answer is to be quoted when M3 downloads the products."
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "Public dashboard API of rapidmapping.emergency.copernicus.eu; product zips download without login (M0 inventory section 4)."
+outcome = "not checked"
+source_url = "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/?limit=300&offset=0"
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Free with attribution; confirm (requirements section 6)"
+observed = "M0 found only secondary text: free, full and open under Regulation (EU) 2021/696, credit 'Copernicus EMS (© European Union)'; no primary licence page reachable."
+outcome = "not checked"
+source_url = "https://data.europa.eu/data/datasets/f3b5a55c-c935-5a99-a567-35cf076290bc?locale=en"
+passage = ""
+note = "Licence not read at a primary page (M0 inventory section 4, tag [L]); to be resolved before anything ships."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Vector flood delineation per product; product zips carry a floodDepth layer (M0), to be opened in M3."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Areas of interest only; AOI 01 covers the Chókwè study box (M0)."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Images of 16 to 25 Jan 2026 (M0)."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Products are versioned per product number; not read in M1."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "No product downloaded in M1."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""

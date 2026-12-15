@@ -1,0 +1,130 @@
+id = "jrc-glofas-flood-maps"
+title = "JRC / CEMS-GloFAS global river flood hazard maps 2.1.2 (Mozambique tiles)"
+publisher = "European Commission, Joint Research Centre (Copernicus Emergency Management Service, GloFAS)"
+checked_on = "2026-12-15"
+stage = "M1"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-2", "FR-3", "FR-4", "FR-7"]
+known_biases = "Modelled, not observed: LISFLOOD flows and LISFLOOD-FP inundation on MERIT-DEM at 3 arc-seconds (~90 m), built on the GloFAS v4.0 reanalysis. Rivers only (no pluvial or coastal flooding); no flood defences represented. Each return period is simulated separately, so at some pixels the depth falls as the return period rises (finding CRC-023-JRC; crc-sdk skips those pixels). The README warns of very high depths in small channels, at tile boundaries and in DEM sinks; the spurious-depth mask marks depths above 10 m in channels under 3,000 km2 at the 10-year period plus a 2 km buffer. Only land areas are covered."
+
+[[fact]]
+name = "identifier"
+claimed = "JRC river flood maps 2.1.2, built on the GloFAS v4.0 reanalysis (requirements FR-3)"
+observed = "README G01 'Dataset version 2.1.2', G02 'Global river flood hazard maps', G09 last update 12.01.2026. Read by the M1 reader (flood_lab.reference.jrc_maps.version)."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "G01. Dataset version 2.1.2 / G02. Name of the dataset: Global river flood hazard maps / G09. Last update of the README file: 12.01.2026"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "glofas_version"
+claimed = "built on the GloFAS v4.0 reanalysis; no map built on GloFAS v5.0 published (FR-3, Q12)"
+observed = "README R03 names the GloFAS v4.0 hydrological reanalysis; R02 cites the GloFAS v4.0 reanalysis dataset. The README does not mention v5.0."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "R03. This dataset incorporates the following other datasets: MERIT-DEM, MERIT-HYDRO, GloFAS v4.0 hydrological reanalysis"
+note = "That no v5.0-based map exists anywhere was not checked here (Q12, the owner is checking)."
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/ ; depth files RP<T>/<tile>_RP<T>_depth.tif; masks in Permanent_WaterBodies/ and Spurious_Depths/ (the directory page; README F01 writes Spurious_Depth/)."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "S01. Where are the data stored?: JRC Data Store, https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/"
+note = "Directory page stored 2026-12-15T09:50:32Z (data/cache/flood/mozambique/jrc/listing.json)."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Conflict: CC BY 4.0 on the JRC catalogue, ODbL on the EU portal and in the README (A02); work to ODbL, record both and ask JRC (requirements section 6)"
+observed = "The README's A02 states the Open Data Commons Open Database License v1.0. The copyright statement the README itself points to (A03, copyright.txt; the copy read was fetched from the flood_hazard/ folder, the README names the CEMS-GLOFAS/ one) licenses the dataset under CC BY 4.0. Two licences from the same publisher folder: differs. Not resolved here."
+outcome = "differs"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "A02. License information, restrictions on use: Open Data Commons Open Database License v1.0 | A03. Copyright statement: https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/copyright.txt -> 'Any copyright and/or sui generis right on the dataset is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence'"
+note = "The JRC catalogue page (CC BY 4.0) and the EU portal (ODbL) were read in M0 (inventory section 4), not again here."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band, flood water depth in metres, float32, nodata -9999 (ID153 tile header); a classified '_reclass' file beside each depth file (not used)."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "D07. Number of available variables: 1 (flood water depth) / D10. Units: meters"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "return_periods"
+claimed = "10, 20, 50, 75, 100, 200 and 500 years (FR-2)"
+observed = "The directory page lists folders RP10, RP20, RP50, RP75, RP100, RP200, RP500, each with a depth file for ID152_S10_E30, ID153_S20_E30, ID163_S10_E40 and ID164_S20_E40, the four tiles meeting Mozambique."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/"
+passage = "RP10/ RP20/ RP50/ RP75/ RP100/ RP200/ RP500/ (directory page of 2026-12-15T09:50:32Z)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global land, 271 tiles of 10 x 10 degrees at 3 arc-seconds. Mozambique (COD-AB ADM0) lies in four tiles whose union covers it (M1 record, check tiles_cover_boundary)."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "D01. Horizontal coverage: Global / D02. Horizontal resolution: 3 arc seconds (~90 m) / D03. Spatial gaps: Only land areas are covered by this data set"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "No time dimension: return-period maps."
+outcome = "not applicable"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "D04. Temporal coverage: NA"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = "crc-sdk 1.2.0 reads 2.1.2, the publisher's current version (plan M1 step 6)"
+observed = "README G01 2.1.2; crc-sdk 1.2.0's layout table states version 2.1.2 for GloFAS (M1 record, check versions)."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "G01. Dataset version 2.1.2"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of each file used is kept beside it in the cache and in the M1 record's inputs; the files below were held on 15 Dec 2026."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+passage = "README.txt sha256 5082d406ba1e0460374670e3216c816db927116731ee64310dd383eff668cc21 (5073 bytes)"
+note = "The publisher states no checksums; these are of the copies held."
+verdict_note = ""
+
+[[file]]
+path = "mozambique/jrc/README.txt"
+url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/README.txt"
+bytes = 5073
+sha256 = "5082d406ba1e0460374670e3216c816db927116731ee64310dd383eff668cc21"
+fetched_at = "2026-12-15T09:50:21Z"
+
+[[file]]
+path = "mozambique/jrc/tile_extents.geojson"
+url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/tile_extents.geojson"
+bytes = 90514
+sha256 = "24509d4fee4623b3c3b78030bdf6c3b75352cd2a3feb559492a12c45648946de"
+fetched_at = "2026-12-15T09:50:59Z"
+
+[[file]]
+path = "mozambique/jrc/copyright.txt"
+url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/copyright.txt"
+bytes = 540
+sha256 = "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2"
+fetched_at = "2026-12-15T09:52:31Z"

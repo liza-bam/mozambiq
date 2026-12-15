@@ -351,6 +351,13 @@ flood-c0:
     uv run --extra flood python -m flood_lab.checks.c0_inventory
     uv run python -m flood_lab.gallery
 
+# Mozambique M1: JRC river flood maps through crc-sdk in 0.5 degree pieces, with the independent
+# reader on every tile (fetches what the cache lacks when the JRC server answers; else reads the
+# local copy). Pass e.g. `--area gaza` or `--pieces 5`.
+flood-m1 *args:
+    uv run --extra flood python -m flood_lab.checks.m1_jrc_hazard {{args}}
+    uv run python -m flood_lab.gallery
+
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)
 flood-c1:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.c1_hazard

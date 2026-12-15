@@ -7,6 +7,8 @@ One card per source whose facts were read from the primary source (FS6). Require
 | Source | Level (FS7) | Confirmed | Differs | Not checked | Not applicable | Stage |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [Census block groups, 2010 and 2020 vintages (TIGERweb map services), Kings County](census-block-groups.md) | facts checked: 6 read with no claim, 1 not checked | 6 | 0 | 1 | 1 | F8 |
+| [COD-AB Mozambique administrative boundaries (HDX cod-ab-moz)](cod-ab-mozambique.md) | facts confirmed (7 read with no claim) | 8 | 0 | 0 | 0 | M1 |
+| [Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)](copernicus-ems-emsr857.md) | facts checked: 8 not checked | 0 | 0 | 8 | 0 | M1 |
 | [DELUGE: Towards Continental-Scale Daily Pluvial Flood Damage Prediction via Interpretable Conditioning on Foundation Model Embeddings (arXiv 2607.16050), section 3.1.1](deluge-claim-date-rule.md) | facts confirmed (4 read with no claim) | 10 | 0 | 0 | 3 | F0 |
 | [FEMA benefit-cost analysis: discount rate, BCA Toolkit, project useful life](fema-bca.md) | facts checked: 2 confirmed, 3 read with no claim, 3 not checked | 5 | 0 | 3 | 4 | F0 |
 | [FloodNet: Street Flooding Events Measured by FloodNet Sensors](floodnet-flood-events.md) | facts confirmed (8 read with no claim); values recomputed by a second reader in F2 (passed) | 12 | 0 | 0 | 1 | F0 |
@@ -16,6 +18,7 @@ One card per source whose facts were read from the primary source (FS6). Require
 | [FEMA Hazus 7 Flood and Inventory Technical Manuals; Hazus-MH 2.1 Flood Technical Manual (substation table); Hazus 4.0 depth-damage tables in FEMA&\#x27;s FAST tool](hazus-flood-functions.md) | facts checked: 2 confirmed, 11 read with no claim, 3 differ, 2 not checked | 13 | 3 | 2 | 2 | F6 |
 | [Interruption Cost Estimate (ICE) Calculator 2.x](ice-calculator.md) | facts checked: 3 confirmed, 4 read with no claim, 2 differ | 7 | 2 | 0 | 2 | F0 |
 | [Post-tropical cyclone Ida (2021) flood map for New York City’s Jamaica Bay watershed](jamaica-bay-ida-depth-map.md) | facts confirmed (9 read with no claim) | 15 | 0 | 0 | 0 | F0 |
+| [JRC / CEMS-GloFAS global river flood hazard maps 2.1.2 (Mozambique tiles)](jrc-glofas-flood-maps.md) | facts checked: 4 confirmed, 4 read with no claim, 1 differ | 8 | 1 | 0 | 1 | M1 |
 | [Lidar terrain for New York City: USGS 3DEP 1 m DEM and NYC 2017 topobathymetric lidar DEM](lidar-terrain.md) | facts checked: 4 confirmed, 6 read with no claim, 2 differ, 3 not checked | 10 | 2 | 3 | 1 | F0 |
 | [OpenFEMA NFIP Redacted Claims (v3, entity NfipClaims)](nfip-redacted-claims.md) | facts checked: 5 confirmed, 4 read with no claim, 1 not checked | 9 | 0 | 1 | 8 | F0 |
 | [NOAA Atlas 14 Volume 10 Version 3, point precipitation frequency, Jamaica Bay point (40.65, -73.85)](noaa-atlas-14.md) | facts checked: 3 confirmed, 7 read with no claim, 1 not checked | 10 | 0 | 1 | 2 | F0 |

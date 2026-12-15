@@ -3,8 +3,7 @@
 **Date:** 15 Dec 2026 (05:20 EST). **Branch:** `flood/m0`, made from `docs/mozambique-review` at `7004b3f`
 (itself from `main` at `6d75a9c`).
 **Read with:** `mozambique_requirements.md`, `mozambique_implementation_plan.md`.
-**Verdict:** not complete. The inventory is done and the rain regression passes; the JRC regression waits for
-the JRC server, which stopped answering on 15 Dec at 05:00 EST. Owner items in section 6.
+**Verdict:** pass. The inventory is done and both regressions pass (section 7). Owner items in section 6.
 
 Disclaimer: Independent screening study using public data. Not an official flood hazard map and not endorsed
 by any Mozambican authority.
@@ -113,8 +112,10 @@ there is no EWDS account on this machine.
 - Brooklyn rain regression, `just flood-c0` (15 Dec, 05:30 EST): passed, no difference from `site/flood/data/f7`
   or the fixture. The record `site/flood/tests/records/c0.json` was rewritten with the run's time and the
   installed versions (crc-sdk and crc-framework 1.2.0, was 1.1.0); its results are unchanged.
-- Not run: the JRC regression (`just validation-monitor-rerun --only jrc-flood`). The JRC server stopped
-  answering at about 05:00 EST.
+- JRC regression, `just validation-monitor-rerun --only jrc-flood` (15 Dec, 07:38 EST, after the JRC server
+  answered again): 39 checks, 39 confirmed, no outcome moved against the accepted record of 12 Dec; staged, not
+  published. With the certifi fix every publisher file was reached (0 unreachable; 61 on 12 Dec). The generated
+  `docs/validation/monitoring.md` and `monitor.json` were restored, not committed (the weekly monitor owns them).
 
 ## Appendix A. Request messages, drafts for the owner to send
 
