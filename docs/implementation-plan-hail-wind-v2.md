@@ -100,6 +100,11 @@ report 9 (`docs/reports/9-joint-hail-wind.md`), algorithms §49. J-b and J-c agr
 V.1 takes the MRMS-era gust-given-MESH table (all eras the sensitivity) and runs hail first and wind first as two
 cases. V.1 starts with the R6 test; R13 enters V.1 as a sensitivity.
 
+V.1 and V.2 built 2026-12-15 (evening, at Yuri's go): `pv_plant_hail_v1` (`src/crc_lab/impacts/pv_hail_v1.py` and
+`.json`), its cases on the Stage R band event sets (`pv_hail_v1_loss.py`, `stage_r.py` writes `v1_loss.json`), report 10
+(`docs/reports/10-hail-damage-v1.md`), algorithms §50. R6 tested the same day (report `8r6-myrorss-witt.md`: consistent
+with Witt). Decisions V-a to V-c wait in report 10 §9. R13 (night conversion as a sensitivity) is not yet in the v1 cases.
+
 ### CA and M (after research run 4)
 
 As in `docs/plan-wind-radar-components.md` §C and §M, with `p_stow`'s three factors as the reliability

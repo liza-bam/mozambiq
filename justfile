@@ -204,6 +204,11 @@ joint-site:
 stamp-updated *flags:
     uv run python tools/stamp_updated.py {{flags}}
 
+# Stage V: hail damage v1 beside v0 on the study-area event set, report 10 (after joint; runs Stage R north, ~15 min)
+hail-v1:
+    CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r
+    uv run python -m crc_lab.impacts.report10
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area

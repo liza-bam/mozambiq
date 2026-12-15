@@ -130,6 +130,23 @@ def conditional(
     return out
 
 
+def conditional_pooled(
+    events: pd.DataFrame, probs=(0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99)
+) -> dict[str, Any]:
+    """Gust given hail over all MESH classes (V.1's input, decision J-b): share below the floor and
+    quantiles of the peaks."""
+    ev = usable(events)
+    peaks = ev["gust_ms"].dropna()
+    return {
+        "events": int(len(ev)),
+        "share_below_floor": round(float((ev["gust_state"] == "below_floor").mean()), 4),
+        "peak_quantiles_ms": {
+            f"q{int(p * 100):02d}": round(float(peaks.quantile(p)), 2) for p in probs
+        },
+        "floor_ms": FLOOR_MS,
+    }
+
+
 def cases(events: pd.DataFrame) -> dict[str, Any]:
     """The two stow rules on hail-stow events (MESH >= 19 mm within the radius)."""
     ev = usable(events)

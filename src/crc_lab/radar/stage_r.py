@@ -28,6 +28,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from crc_lab.impacts import pv_hail_v1_loss
 from crc_lab.radar import (
     analysis,
     area,
@@ -476,6 +477,9 @@ def plant_table(root: Path) -> tuple[pd.DataFrame, dict]:
                 "area_km2": (r["area_m2"] or 0) / 1e6,
                 "value_usd": r["value_usd"],
                 "impact": name,
+                "glass_class": args["glass_class"],
+                "tracker": bool(params["tracker"]),
+                "stow_tilt_deg": float(args["stow_tilt_deg"]),
             }
         )
     return pd.DataFrame(out), impacts
@@ -688,9 +692,22 @@ def hail_profile(root: Path) -> dict[str, Any]:
 
 
 def run_bands(
-    cat, era_tab, weights, grid, conv, mrms_years, plants, impacts, years, base: pd.DataFrame
+    cat,
+    era_tab,
+    weights,
+    grid,
+    conv,
+    mrms_years,
+    plants,
+    impacts,
+    years,
+    base: pd.DataFrame,
+    alternatives: dict[str, tuple[pd.DataFrame, dict]] | None = None,
 ) -> dict[str, Any]:
-    """Each plant's swaths transposed within its own band (band + ``BAND_BUFFER_DEG``)."""
+    """Each plant's swaths transposed within its own band (band + ``BAND_BUFFER_DEG``).
+
+    ``alternatives``: other impact sets (name -> plants with their impact names, impacts), computed on the
+    same band event sets (V.2: ``pv_plant_hail_v1`` cases beside v0)."""  # fmt: skip
     sw = cat.swaths
     out: dict[str, Any] = {
         "edges_lon": list(BAND_EDGES),
@@ -699,6 +716,7 @@ def run_bands(
         "bands": [],
     }
     per_plant = []
+    alt_rows: dict[str, list[dict[str, Any]]] = {k: [] for k in (alternatives or {})}
     for name, core in bands().items():
         dom = area.grown(core, BAND_BUFFER_DEG)
         swaths.DOMAINS[f"{name}_D0"] = core
@@ -735,6 +753,16 @@ def run_bands(
                 provenance={"band": name},
             )  # fmt: skip
             eal = {a: pp[a]["eal_usd"] for a in sub["asset_id"]}
+            for alt, (alt_plants, alt_impacts) in (alternatives or {}).items():
+                alt_sub = alt_plants.set_index("asset_id").loc[list(sub["asset_id"])].reset_index()
+                _, _, _, pa_ = events.loss(
+                    sim, tg, alt_sub, alt_impacts, label=f"bands-{name}-{alt}",
+                    description=f"band {name}, {alt}", provenance={"band": name, "impact": alt},
+                )  # fmt: skip
+                alt_rows[alt].extend(
+                    {"asset_id": x, "band": name, "eal_usd": pa_[x]["eal_usd"], "loss_1_in_100_usd": pa_[x]["loss_1_in_100_usd"]}
+                    for x in sub["asset_id"]
+                )  # fmt: skip
             one = base.set_index("asset_id").loc[list(sub["asset_id"]), "radar_eal_usd"]
             row |= {
                 "library_swaths": int(len(lib.anchor)),
@@ -759,6 +787,8 @@ def run_bands(
         out["bands"].append(row)
     out["radar_eal_usd"] = float(sum(r.get("radar_eal_usd", 0.0) for r in out["bands"]))
     out["per_plant"] = per_plant
+    if alternatives:
+        out["alternatives"] = alt_rows
     return out
 
 
@@ -954,9 +984,17 @@ def main(argv: list[str] | None = None) -> int:
     if bands():
         t = time.time()
         results["hail_profile"] = hail_profile(root)
+        alts = {}
+        if (root / pv_hail_v1_loss.JOINT).exists():
+            alts = pv_hail_v1_loss.alternatives(root, plants)
+        else:
+            print(f"no {pv_hail_v1_loss.JOINT}: v1 cases skipped (run just joint first)")
         results["bands"] = run_bands(
-            cat, era_main, weights, grid, conv, mrms_years, plants, impacts, a.years, pp
+            cat, era_main, weights, grid, conv, mrms_years, plants, impacts, a.years, pp, alts
         )
+        alt_rows = results["bands"].pop("alternatives", {})
+        if alt_rows:
+            write_v1(root, results, plants, alt_rows)
         pd.DataFrame(results["bands"]["per_plant"]).to_parquet(
             root / OUT / "plant_loss_bands.parquet", index=False
         )
@@ -1040,6 +1078,58 @@ def main(argv: list[str] | None = None) -> int:
     cards.write_all(root, results)
     print(json.dumps({k: results[k] for k in ("event_set", "timings_s")}, default=str))
     return 0
+
+
+def write_v1(root: Path, results: dict, plants: pd.DataFrame, alt_rows: dict) -> None:
+    """V.2: v0 and the v1 cases per plant on the band event sets (``v1_loss.json``, ``plant_loss_v1.parquet``)."""
+    v0 = pd.DataFrame(results["bands"]["per_plant"]).set_index("asset_id")
+    meta = plants.set_index("asset_id")[
+        ["name", "value_usd", "glass_class", "tracker", "stow_tilt_deg"]
+    ]
+    table = meta.join(v0[["band", "radar_eal_usd", "radar_loss_1_in_100_usd"]]).rename(
+        columns={"radar_eal_usd": "v0_eal_usd", "radar_loss_1_in_100_usd": "v0_loss_1_in_100_usd"}
+    )
+    cases = {}
+    for name, rows in alt_rows.items():
+        df = pd.DataFrame(rows).set_index("asset_id")
+        col = "v1" if name == pv_hail_v1_loss.MAIN else name
+        if name == pv_hail_v1_loss.MAIN:
+            table["v1_eal_usd"] = df["eal_usd"]
+            table["v1_loss_1_in_100_usd"] = df["loss_1_in_100_usd"]
+        cases[col] = {
+            "eal_usd": float(df["eal_usd"].sum()),
+            "loss_1_in_100_usd_sum": float(df["loss_1_in_100_usd"].sum()),
+            "by_band": {b: float(g["eal_usd"].sum()) for b, g in df.groupby("band")},
+            "by_glass": {k: float(df.loc[g.index, "eal_usd"].sum()) for k, g in meta.groupby("glass_class")},
+            "by_mounting": {("tracker" if k else "fixed"): float(df.loc[g.index, "eal_usd"].sum()) for k, g in meta.groupby("tracker")},
+        }  # fmt: skip
+    table.reset_index().to_parquet(root / OUT / "plant_loss_v1.parquet", index=False)
+    v0_by = {
+        "eal_usd": float(v0["radar_eal_usd"].sum()),
+        "loss_1_in_100_usd_sum": float(v0["radar_loss_1_in_100_usd"].sum()),
+        "by_band": {b: float(g["radar_eal_usd"].sum()) for b, g in v0.groupby("band")},
+        "by_glass": {k: float(v0.loc[g.index, "radar_eal_usd"].sum()) for k, g in meta.groupby("glass_class")},
+        "by_mounting": {("tracker" if k else "fixed"): float(v0.loc[g.index, "radar_eal_usd"].sum()) for k, g in meta.groupby("tracker")},
+    }  # fmt: skip
+    write_json_atomic(
+        root / OUT / "v1_loss.json",
+        {
+            "built": results["built"],
+            "area": results["area_label"],
+            "event_set": results["event_set"],
+            "bands": [{k: b[k] for k in ("band", "core", "plants") if k in b} for b in results["bands"]["bands"]],
+            "portfolio_value_usd": float(meta["value_usd"].sum()),
+            "plants": int(len(meta)),
+            "plants_by_glass": meta["glass_class"].value_counts().to_dict(),
+            "plants_by_mounting": {("tracker" if k else "fixed"): int(v) for k, v in meta["tracker"].value_counts().items()},
+            "v0": v0_by,
+            "cases": cases,
+            "inputs": pv_hail_v1_loss.describe(root),
+            "versions": {"crc-framework": results["crc_framework"], "crc-sdk": results["crc_sdk"]},
+        },
+        indent=1,
+        default=_plain,
+    )  # fmt: skip
 
 
 def _plain(o: object) -> object:

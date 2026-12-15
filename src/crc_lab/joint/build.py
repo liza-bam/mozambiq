@@ -115,6 +115,8 @@ def summarise(events: pd.DataFrame, stations: pd.DataFrame) -> dict[str, Any]:
         }
     out["conditional_gust_given_mesh_mrms"] = stow.conditional(mrms)
     out["conditional_gust_given_mesh_all_eras"] = stow.conditional(ev)
+    out["gust_given_hail_mrms"] = stow.conditional_pooled(mrms)
+    out["gust_given_hail_all_eras"] = stow.conditional_pooled(ev)
     lags = ev.loc[ev["timing"].isin(["coincident", "apart"]), "gust_minus_mesh_hour_end_min"]
     out["timing_lag_min"] = {
         "n": int(len(lags)),
