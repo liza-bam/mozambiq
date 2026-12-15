@@ -81,12 +81,14 @@ def thunder_in_body(text: str) -> bool:
     return any(_WX_TS.match(token) for token in body(text).split()[2:])
 
 
-#: present-weather codes of a thunderstorm or precipitation (FMH-1 Table 12-6 groups)
-WEATHER_CODES = ("TS", "RA", "SN", "GR", "GS", "DZ", "PL", "UP", "SH", "FC", "DS", "SS")
+#: present-weather codes of a thunderstorm or precipitation (FMH-1 Table 12-6 groups); [D] 2026-12-15
+#: blowing dust or sand (DU, SA, as in BLDU, BLSA) and haze (HZ) also count: dry thunderstorm
+#: outflow raises them (Lubbock 15 April 2003, Holloman)
+WEATHER_CODES = tuple("TS RA SN GR GS DZ PL UP SH FC DS SS DU SA HZ".split())
 
 
 def weather_in_body(text: str) -> bool:
-    """The report body names a thunderstorm, precipitation, a funnel cloud or a dust or sand storm."""
+    """The report body names a thunderstorm, precipitation, a funnel cloud, dust, sand or haze."""
     return any(code in token for token in body(text).split()[2:] for code in WEATHER_CODES)
 
 

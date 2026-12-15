@@ -191,7 +191,7 @@ def high_peaks(met: pd.DataFrame) -> list[dict[str, Any]]:
     """Each peak-wind remark of at least ``ALONE_KT``, once, with the report that first carried it.
 
     ``maintenance``: the report ends in ``$`` (the station's maintenance indicator); ``weather``: the
-    body names a thunderstorm or precipitation; ``sustained_max_1h``: the highest 2-min wind written
+    body names a thunderstorm, precipitation, dust, sand or haze; ``sustained_max_1h``: the highest 2-min wind written
     within an hour of the peak (the build's corroboration reads GHCNh's values in the same window).
     """
     high = met[met["peak_kt"] >= ALONE_KT]
@@ -548,7 +548,7 @@ def report(d: dict[str, Any]) -> str:
     w(
         f"- Kept peaks of {P['alone_kt']} kt or more at the stations in the regions: {hc['kept']:,}; "
         f"{hc['maintenance']:,} in a report with the maintenance indicator `$`, "
-        f"{hc['no_weather']:,} in a report with no thunderstorm or precipitation, "
+        f"{hc['no_weather']:,} in a report with no thunderstorm, precipitation, dust, sand or haze, "
         f"{hc['no_support']:,} with no peak of {P['neighbour_kt']} kt or more at another station within "
         f"{P['neighbour_km']:g} km and {P['neighbour_hours']:g} h."
     )
@@ -556,7 +556,7 @@ def report(d: dict[str, Any]) -> str:
     w(
         f"- Of these, {len(am):,} are annual maxima: {sum(h['annual_maximum'] == 'T' for _, h in am):,} thunderstorm (the "
         "samples of the gust curves) and the rest non-thunderstorm (kept in the annual maxima, not fitted). With no "
-        "thunderstorm or precipitation in the report and no neighbour support: "
+        "thunderstorm, precipitation, dust, sand or haze in the report and no neighbour support: "
         f"{len(sus_t)} thunderstorm and {len(sus) - len(sus_t)} non-thunderstorm maxima."
     )
     w("")
@@ -605,15 +605,16 @@ def report(d: dict[str, Any]) -> str:
         "the corroboration rule, which reads the same anemometer, let them through)."
     )
     w(
-        "- Others on the list are dry convective winds that are real on the High Plains and in New Mexico (a squall, "
-        "blowing dust or haze in the report: Lubbock on 15 April 2003 in blowing dust, Holloman). The rule takes them out "
-        "of the sample too until someone reviews them; the list is the place to put one back."
+        "- Dry convective winds are real on the High Plains and in New Mexico. Since 2026-12-15 (Yuri) blowing dust or "
+        "sand and haze in the report count as weather, so Lubbock on 15 April 2003 (four peaks of 51 to 58 kt in blowing "
+        "dust) and Holloman on 1 July 2013 (70 kt in haze with a squall) stay in the sample. Peaks whose report names "
+        "only a squall or low visibility stay on the list until someone reviews them; the list is the place to put one "
+        "back."
     )
     w(
         "- Effect, against the same day's build without the rule (`--no-review`): the station curves of Fayetteville NW "
         "Arkansas (1 in 50 years 42.2 to 30.4 m/s), Guymon (46.6 to 36.8) and Corpus Christi NAS (55.2 to 41.0) fall; "
-        "the regions South Central (34.25 to 33.52) and North Central (35.88 to 35.84) move, and northeastern New Mexico "
-        "(Clovis, Tucumcari, Clayton) joins the western Oklahoma region. Of the 250 plants, 33 in South Central go from "
+        "the regions South Central (34.25 to 33.52) and North Central (35.88 to 35.84) move. Of the 250 plants, 33 in South Central go from "
         "34.2 to 33.5 m/s and 78 in North Central from 35.9 to 35.8; the rest are unchanged at one decimal."
     )
     w("")

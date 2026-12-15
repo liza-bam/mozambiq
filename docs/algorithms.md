@@ -845,7 +845,8 @@ marks.
                     > 50 kt kept only if a sustained wind >= 0.4 x peak is reported within 1 h [P]
     thunder marks = report times with TS/VCTS in the body or present-weather codes, and TSB/TSE times
     class         = T if a mark lies within 1.5 h of the peak (NIST page), else NT
-    review        = a T peak >= 50 kt whose report names no thunderstorm or precipitation and with no peak
+    review        = a T peak >= 50 kt whose report names no thunderstorm, precipitation, dust, sand or
+                    haze (BLDU, BLSA, HZ count as weather [D] 2026-12-15) and with no peak
                     >= 30 kt at another station within 150 km and 2 h leaves the sample for a review
                     list (summary.json "review") [D] 2026-12-14, report 7m; --no-review keeps it
     independent   = per class, runs closer than 0.5 d (T) or 4 d (NT) keep their largest peak (NIST page)

@@ -37,3 +37,10 @@ def test_non_thunderstorm_peaks_are_not_reviewed():
     stations, where = _stations(neighbour_kt=26)
     stations["A"].peaks[0]["class"] = "NT"
     assert separate.review(stations, where, haversine_km) == []
+
+
+def test_blowing_dust_or_haze_counts_as_weather():
+    dust = "METAR KLBB 152053Z 25045G58KT 1/2SM BLDU HZ CLR 27/M07 A2970 RMK AO2 PK WND 25058/2041"
+    stations, where = _stations(neighbour_kt=26)
+    stations["A"].peaks[0]["metar"] = dust
+    assert separate.review(stations, where, haversine_km) == []

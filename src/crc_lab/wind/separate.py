@@ -230,9 +230,10 @@ def review(
 ) -> list[dict[str, Any]]:
     """Move unsupported dry thunderstorm peaks out of the samples, to a review list [D] 2026-12-14.
 
-    A thunderstorm peak of ``REVIEW_FROM_KT`` or more leaves ``station.peaks`` when the report that
-    carried it names no thunderstorm or precipitation (``metar.weather_in_body``) and no other
-    station within ``SUPPORT_KM`` has a peak of ``SUPPORT_KT`` or more within ``SUPPORT_WINDOW``.
+    A thunderstorm peak of ``REVIEW_FROM_KT`` or more leaves ``station.peaks`` when the report
+    that carried it names no thunderstorm, precipitation, dust, sand or haze
+    (``metar.weather_in_body``) and no other station within ``SUPPORT_KM`` has a peak of
+    ``SUPPORT_KT`` or more within ``SUPPORT_WINDOW``.
     Support is read from every station's peaks before any is moved. Returns the moved peaks.
     """
     support: dict[str, list[dt.datetime]] = {
