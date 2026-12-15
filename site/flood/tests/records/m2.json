@@ -1,0 +1,2334 @@
+{
+ "checks": [
+  {
+   "figures": [],
+   "name": "sources_complete",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "every chunk of each source meeting ADM0 was aggregated (GHSL tiles, Open Buildings S2 cells, WorldCover tiles; a WorldCover tile the server does not hold counts as read)",
+   "threshold": {
+    "buildings": 10,
+    "ghsl": 6,
+    "worldcover": 18
+   },
+   "unit": "chunks",
+   "value": {
+    "buildings": 10,
+    "ghsl": 6,
+    "worldcover": 18
+   }
+  },
+  {
+   "figures": [],
+   "name": "cache_limit",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "the Mozambique cache (M1's JRC files included) stayed under 12 GiB while a raw chunk was held",
+   "threshold": 12884901888,
+   "unit": "bytes",
+   "value": 3035888734
+  },
+  {
+   "figures": [],
+   "name": "provinces_sum_to_national",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "the 11 provinces' sums (ADM1 raster) equal the national figure (separate ADM0 raster) within 0.5%, for totals and for every period, band and variant in water (cells with at least one unit)",
+   "threshold": 0.005,
+   "unit": "relative difference",
+   "value": {
+    "flooded_buildings_worst": 0.0,
+    "flooded_cropland_ha_worst": 0.0,
+    "flooded_people_worst": 6.595339773409655e-16,
+    "total_buildings": 0.0,
+    "total_cropland_ha": 1.6984500419653398e-10,
+    "total_people": 6.127341701877598e-09
+   }
+  },
+  {
+   "figures": [],
+   "name": "wet_pixels_match_m1",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "pixels with a depth inside ADM0, per return period, equal M1's reader (centre-in-ADM0 by shapely) within 0.1%; M2 uses GDAL's rasterize (centre rule), so edge pixels may differ",
+   "threshold": 0.001,
+   "unit": "relative difference",
+   "value": {
+    "10": 0.0,
+    "100": 0.0,
+    "20": 0.0,
+    "200": 0.0,
+    "50": 0.0,
+    "500": 0.0,
+    "75": 0.0
+   }
+  },
+  {
+   "figures": [],
+   "name": "population_total",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "GHSL 2025 people inside ADM0 within 5% of INE's 2025 projection (34,090,466; Projec\u00e7\u00f5es da Popula\u00e7\u00e3o 2017-2050, Quadro resumo)",
+   "threshold": 0.05,
+   "unit": "relative difference",
+   "value": 0.048511610366622555
+  },
+  {
+   "figures": [],
+   "name": "coverage_reported",
+   "note": "flagged: Cabo Delgado",
+   "passed": true,
+   "proposed": false,
+   "rule": "footprints per person computed for every province and those under half the median of the provinces flagged (plan M2 step 4; reported, not a pass/fail on the data)",
+   "threshold": "flagged when under 0.1841 footprints per person",
+   "unit": "provinces flagged",
+   "value": 1
+  },
+  {
+   "figures": [],
+   "name": "outputs_written",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "province table (CSV and JSON), the national 1 km GeoTIFF and the PMTiles display layer written",
+   "threshold": 672,
+   "unit": "table rows",
+   "value": 672
+  },
+  {
+   "figures": [],
+   "name": "rice_screen",
+   "note": "ran on cropland, rice not separated (WorldCover class 40) at a placeholder depth of 1.0 m: no open rice map was found, so this is not a rice result",
+   "passed": true,
+   "proposed": false,
+   "rule": "depth-only screen produced for every province and period, labelled with what it ran on, and duration stated as not available (1 = holds)",
+   "threshold": {
+    "duration_stated": 1,
+    "labelled": 1
+   },
+   "unit": "",
+   "value": {
+    "duration_stated": 1,
+    "labelled": 1
+   }
+  },
+  {
+   "figures": [],
+   "name": "nirandjan_cross_check",
+   "note": "not done, cut first (plan M2 cut line)",
+   "passed": null,
+   "proposed": false,
+   "rule": "infrastructure exposure for Gaza and Ch\u00f3kw\u00e8 against the Nirandjan database (FR-6)",
+   "threshold": null,
+   "unit": "",
+   "value": null
+  }
+ ],
+ "created_at": "2026-12-15T23:26:03Z",
+ "figures": [],
+ "id": "m2",
+ "inputs": [
+  {
+   "bytes": 25589268,
+   "path": "data/cache/flood/mozambique/cod-ab/moz_admin_boundaries.gdb.zip",
+   "sha256": "d34f114edc0b6cbfbe0be2ec315f58e328574b587dc642c5a1f67b85f75386ad",
+   "url": "https://data.humdata.org/dataset/5e8d83a5-1210-49be-b7d9-cf286dbc15df/resource/2f9ddab9-0bdb-4a19-bf1d-38204fd141b0/download/moz_admin_boundaries.gdb.zip"
+  },
+  {
+   "bytes": 15687000,
+   "path": "data/cache/flood/mozambique/jrc/RP10/ID152_S10_E30_RP10_depth.tif",
+   "sha256": "4b579ea59152a92eb9f942de51c0a0be4d6f008d93c556aaf9bcfd6dcebe71ce",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP10/ID152_S10_E30_RP10_depth.tif"
+  },
+  {
+   "bytes": 16546513,
+   "path": "data/cache/flood/mozambique/jrc/RP20/ID152_S10_E30_RP20_depth.tif",
+   "sha256": "34cd730749ab98eac3e69c34c027aa16ef0f3f1c48ea0e6bfe37f385014f233f",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP20/ID152_S10_E30_RP20_depth.tif"
+  },
+  {
+   "bytes": 17362336,
+   "path": "data/cache/flood/mozambique/jrc/RP50/ID152_S10_E30_RP50_depth.tif",
+   "sha256": "23583261820a1527bd88dacde88d95c11232eae256fa97b6aa0368c21cff4294",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP50/ID152_S10_E30_RP50_depth.tif"
+  },
+  {
+   "bytes": 17657744,
+   "path": "data/cache/flood/mozambique/jrc/RP75/ID152_S10_E30_RP75_depth.tif",
+   "sha256": "43c2448fa1e2b1bc81a55b605e1851dea72e65949567931274fc3335815ed362",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP75/ID152_S10_E30_RP75_depth.tif"
+  },
+  {
+   "bytes": 17859549,
+   "path": "data/cache/flood/mozambique/jrc/RP100/ID152_S10_E30_RP100_depth.tif",
+   "sha256": "b66fd61a840f74ca59e4065e6f5db5b2edecaee0185854541c6b958f29830a58",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID152_S10_E30_RP100_depth.tif"
+  },
+  {
+   "bytes": 18289740,
+   "path": "data/cache/flood/mozambique/jrc/RP200/ID152_S10_E30_RP200_depth.tif",
+   "sha256": "737cb3ee361f208188043afec44872e8efdfa3ca2b8e202f077ffdcace5ed8ac",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP200/ID152_S10_E30_RP200_depth.tif"
+  },
+  {
+   "bytes": 18819169,
+   "path": "data/cache/flood/mozambique/jrc/RP500/ID152_S10_E30_RP500_depth.tif",
+   "sha256": "a1235ae4f373ddc6b9e800c3d5f9b1618543226351b6ca1403699bc492cef1f1",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID152_S10_E30_RP500_depth.tif"
+  },
+  {
+   "bytes": 1337541,
+   "path": "data/cache/flood/mozambique/jrc/Permanent_WaterBodies/ID152_S10_E30_permanent_water.tif",
+   "sha256": "ab8731aa3897331fc88358911bf138a20dcf91c163ee55e9e9b959178410701f",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/Permanent_WaterBodies/ID152_S10_E30_permanent_water.tif"
+  },
+  {
+   "bytes": 101193,
+   "path": "data/cache/flood/mozambique/jrc/Spurious_Depths/ID152_S10_E30_spurious_depth_areas.tif",
+   "sha256": "c2b1bb85c0f7c2f2234753afe926463d5d24f3a28274367803930d84aab73b7e",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/Spurious_Depths/ID152_S10_E30_spurious_depth_areas.tif"
+  },
+  {
+   "bytes": 7096182,
+   "path": "data/cache/flood/mozambique/jrc/RP10/ID153_S20_E30_RP10_depth.tif",
+   "sha256": "cc7a9991ced966cbc9a96b52b6c822eff87afd74e5839702daee894472fe563a",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP10/ID153_S20_E30_RP10_depth.tif"
+  },
+  {
+   "bytes": 7586161,
+   "path": "data/cache/flood/mozambique/jrc/RP20/ID153_S20_E30_RP20_depth.tif",
+   "sha256": "ca613d215a36fd206bf387bda76431c82b6e40a7d437bc5088c49ee9a65e380f",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP20/ID153_S20_E30_RP20_depth.tif"
+  },
+  {
+   "bytes": 8080241,
+   "path": "data/cache/flood/mozambique/jrc/RP50/ID153_S20_E30_RP50_depth.tif",
+   "sha256": "15f27a8640fdbfbea2b5cec54f7e59daa5999266e9a2612b5ef9f31471562547",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP50/ID153_S20_E30_RP50_depth.tif"
+  },
+  {
+   "bytes": 8273157,
+   "path": "data/cache/flood/mozambique/jrc/RP75/ID153_S20_E30_RP75_depth.tif",
+   "sha256": "055c930d56263c32513079080f3c1306f43be48b6fecb4f3da62ed77922d27e7",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP75/ID153_S20_E30_RP75_depth.tif"
+  },
+  {
+   "bytes": 8405661,
+   "path": "data/cache/flood/mozambique/jrc/RP100/ID153_S20_E30_RP100_depth.tif",
+   "sha256": "c336ff749e77be445fad2a9d74f49cf08e28973297b6c9bf97d78a500b7887d7",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID153_S20_E30_RP100_depth.tif"
+  },
+  {
+   "bytes": 8672913,
+   "path": "data/cache/flood/mozambique/jrc/RP200/ID153_S20_E30_RP200_depth.tif",
+   "sha256": "a516c88d4621c525e5722bab0c4172cbf3f374bda751f2d1e7f529596c23f751",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP200/ID153_S20_E30_RP200_depth.tif"
+  },
+  {
+   "bytes": 8990373,
+   "path": "data/cache/flood/mozambique/jrc/RP500/ID153_S20_E30_RP500_depth.tif",
+   "sha256": "eb52b7de4c713700f64001d5b0078c76d81b5878dd2d4c8cf673588da5aa75df",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID153_S20_E30_RP500_depth.tif"
+  },
+  {
+   "bytes": 623740,
+   "path": "data/cache/flood/mozambique/jrc/Permanent_WaterBodies/ID153_S20_E30_permanent_water.tif",
+   "sha256": "0dde094b4af5c63cae931a9c46cf44572cf9961a915e792097f1c3a64b8ea0e7",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/Permanent_WaterBodies/ID153_S20_E30_permanent_water.tif"
+  },
+  {
+   "bytes": 47803,
+   "path": "data/cache/flood/mozambique/jrc/Spurious_Depths/ID153_S20_E30_spurious_depth_areas.tif",
+   "sha256": "33dc78aa1864a4ea337d22d6c2bc1dcc04b55b0f6c73b606d70e55d3f9f05f8e",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/Spurious_Depths/ID153_S20_E30_spurious_depth_areas.tif"
+  },
+  {
+   "bytes": 7068061,
+   "path": "data/cache/flood/mozambique/jrc/RP10/ID163_S10_E40_RP10_depth.tif",
+   "sha256": "e50fc20c14fad66d3803b580b080bbab416525bef7bd2c0d9e53f927d2929f43",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP10/ID163_S10_E40_RP10_depth.tif"
+  },
+  {
+   "bytes": 7518701,
+   "path": "data/cache/flood/mozambique/jrc/RP20/ID163_S10_E40_RP20_depth.tif",
+   "sha256": "13d61b4aca899cc074aadefed0cd39b39ab6670c51d8fa7c5fc417d43768ffc0",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP20/ID163_S10_E40_RP20_depth.tif"
+  },
+  {
+   "bytes": 7971097,
+   "path": "data/cache/flood/mozambique/jrc/RP50/ID163_S10_E40_RP50_depth.tif",
+   "sha256": "c1cef36a382a1146c00a49f01c08e6b409ca0393a3f554a95a5b718abe847364",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP50/ID163_S10_E40_RP50_depth.tif"
+  },
+  {
+   "bytes": 8138523,
+   "path": "data/cache/flood/mozambique/jrc/RP75/ID163_S10_E40_RP75_depth.tif",
+   "sha256": "e308affc9921226a631c9167e8ac3bc8a3d7bb1c1238596a85a6f6c2bf6fcaeb",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP75/ID163_S10_E40_RP75_depth.tif"
+  },
+  {
+   "bytes": 8233322,
+   "path": "data/cache/flood/mozambique/jrc/RP100/ID163_S10_E40_RP100_depth.tif",
+   "sha256": "7c0869bbcdb5813e087f8a9ce75f8db416bc01ec9b530d1a593db04d07139d7c",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID163_S10_E40_RP100_depth.tif"
+  },
+  {
+   "bytes": 8515625,
+   "path": "data/cache/flood/mozambique/jrc/RP200/ID163_S10_E40_RP200_depth.tif",
+   "sha256": "ab9433daa0adb225ec90b4c9bb8f89e1fd22c5b92d1186535bc0fa70336f10ab",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP200/ID163_S10_E40_RP200_depth.tif"
+  },
+  {
+   "bytes": 8761338,
+   "path": "data/cache/flood/mozambique/jrc/RP500/ID163_S10_E40_RP500_depth.tif",
+   "sha256": "da72bc7a0c9665de72252dce2a98320fd7bc6e8d963bc754548197d01865df52",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID163_S10_E40_RP500_depth.tif"
+  },
+  {
+   "bytes": 574344,
+   "path": "data/cache/flood/mozambique/jrc/Permanent_WaterBodies/ID163_S10_E40_permanent_water.tif",
+   "sha256": "65db8743d9b87c185ac4cbb860d4299010e07ca37a847c80aa5c55891cb75f8d",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/Permanent_WaterBodies/ID163_S10_E40_permanent_water.tif"
+  },
+  {
+   "bytes": 143764,
+   "path": "data/cache/flood/mozambique/jrc/Spurious_Depths/ID163_S10_E40_spurious_depth_areas.tif",
+   "sha256": "08d4d73f9e5380498be9d9e47418416a2cd008ff620e023e9c395541a8bfadfb",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/Spurious_Depths/ID163_S10_E40_spurious_depth_areas.tif"
+  },
+  {
+   "bytes": 304128,
+   "path": "data/cache/flood/mozambique/ine/mocambique-publicacao-1.xls",
+   "sha256": "7b426480eaa17a9b093b3f6781e4f5749b0d580fd60a857168fc7c30fa5334dc",
+   "url": "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+  },
+  {
+   "bytes": 540,
+   "path": "data/cache/flood/mozambique/ghsl/copyright.txt",
+   "sha256": "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/copyright.txt"
+  }
+ ],
+ "notes": [
+  "Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.",
+  "Hazard read directly from the publisher's JRC 2.1.2 files held in the cache, not through crc-sdk: M1 showed crc-sdk reads these files identically and a country read through it takes about 205 minutes.",
+  "Every count is per JRC pixel of about 90 m: a pixel's whole exposure counts as in water when the map gives it a depth. Regional screening, not a building-level result.",
+  "Buildings are Google Open Buildings v3 centroids (all confidences); footprints are machine-detected and incomplete where the coverage check flags a province.",
+  "Rice screen: cropland, rice not separated; depth only, duration not available; the 1.0 m depth is a placeholder [P].",
+  "Outputs: the province table (CSV, JSON) is committed; the 1 km GeoTIFF (every metric and period, for analysis) and a raster PMTiles of people in water at 100 years (FR-8, for the M4 page; display classes are placeholders) stay in the cache with their checksums in this record. No page under site/ was changed.",
+  "Licences: GHSL's copyright.txt gives CC BY 4.0 while the M0 reading of the GHSL page gives 'reuse authorised with proper acknowledgment': differs, not resolved (data card ghsl-pop-2025). Open Buildings CC BY 4.0 taken (CC BY 4.0 or ODbL). WorldCover CC BY 4.0.",
+  "INE's figure was read from the Wayback Machine's copy (5 Aug 2022) of INE's own file; ine.gov.mz did not answer on 15 Dec 2026.",
+  "Nirandjan cross-check (FR-6): not done, cut first."
+ ],
+ "numbers": {
+  "bytes_downloaded": 4136821329,
+  "coverage": {
+   "flagged": [
+    "Cabo Delgado"
+   ],
+   "limit": 0.1840967051888566,
+   "median": 0.3681934103777132,
+   "national_per_person": 0.3972465567702493,
+   "per_person": {
+    "Cabo Delgado": 0.0001693214658210616,
+    "Cidade de Maputo": 0.5196770809661238,
+    "Gaza": 0.7081732663900759,
+    "Inhambane": 0.7878489292174112,
+    "Manica": 0.36294877044413076,
+    "Maputo": 0.5554807818915909,
+    "Nampula": 0.35009125198547725,
+    "Niassa": 0.44108411023919447,
+    "Sofala": 0.3541355145177396,
+    "Tete": 0.3502051610727145,
+    "Zamb\u00e9zia": 0.3681934103777132
+   }
+  },
+  "grid": {
+   "cell_pixels": 11,
+   "cells": [
+    1790,
+    1160
+   ],
+   "dx": 0.0008333333356347339,
+   "dy": 0.0008333333333325754,
+   "north": -10.467933333332908,
+   "pixels": [
+    19690,
+    12760
+   ],
+   "west": 30.211251350584277
+  },
+  "in_permanent_water_national": {
+   "buildings": 43462.0,
+   "cropland_ha": 82377.12930585304,
+   "people": 123673.23539846054
+  },
+  "not_obtained": [],
+  "outputs": {
+   "layer": {
+    "bands": [
+     "people_in_water_rp10",
+     "people_in_water_rp20",
+     "people_in_water_rp50",
+     "people_in_water_rp75",
+     "people_in_water_rp100",
+     "people_in_water_rp200",
+     "people_in_water_rp500",
+     "buildings_in_water_rp10",
+     "buildings_in_water_rp20",
+     "buildings_in_water_rp50",
+     "buildings_in_water_rp75",
+     "buildings_in_water_rp100",
+     "buildings_in_water_rp200",
+     "buildings_in_water_rp500",
+     "cropland_ha_in_water_rp10",
+     "cropland_ha_in_water_rp20",
+     "cropland_ha_in_water_rp50",
+     "cropland_ha_in_water_rp75",
+     "cropland_ha_in_water_rp100",
+     "cropland_ha_in_water_rp200",
+     "cropland_ha_in_water_rp500",
+     "rice_screen_ha_in_water_rp10",
+     "rice_screen_ha_in_water_rp20",
+     "rice_screen_ha_in_water_rp50",
+     "rice_screen_ha_in_water_rp75",
+     "rice_screen_ha_in_water_rp100",
+     "rice_screen_ha_in_water_rp200",
+     "rice_screen_ha_in_water_rp500",
+     "people_total",
+     "buildings_total",
+     "cropland_ha_total"
+    ],
+    "bytes": 18267359,
+    "cell_deg": [
+     0.009166666691982073,
+     0.00916666666665833
+    ],
+    "cells": [
+     1790,
+     1160
+    ],
+    "path": "data/cache/flood/mozambique/m2/exposure_1km.tif",
+    "sha256": "4210116da539fbdfffc507452196acb527f63db88f23db50e309ac42f66870c3"
+   },
+   "pmtiles": {
+    "bytes": 295068,
+    "classes": [
+     "under 10",
+     "10 to 100",
+     "100 to 1,000",
+     "1,000 and over"
+    ],
+    "path": "data/cache/flood/mozambique/m2/people_in_water_rp100.pmtiles",
+    "sha256": "87b345a1d1b8b6e21bc1adfeb3e8bf99e0a17ee2c5176404019f3205a8152939",
+    "tiles": 416,
+    "zooms": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "province_exposure.csv": {
+    "bytes": 40604,
+    "path": "site/flood/data/mozambique/province_exposure.csv",
+    "sha256": "e1bdc34b402ef577a6e28550a336a79407ba0c035ba4cdd0408b647f38c9a87f"
+   },
+   "province_exposure.json": {
+    "bytes": 150758,
+    "path": "site/flood/data/mozambique/province_exposure.json",
+    "sha256": "95c8d793f7de4cc61dbc3c7e389474e4844b7bb0aaa36307a27b0867cbf4aa8b"
+   }
+  },
+  "peak_cache_bytes": 3035888734,
+  "peak_rss_mb": 1877.4,
+  "population_check": {
+   "ghsl_2025_adm0": 35744249.403808594,
+   "ine_2025_projection": 34090466,
+   "ine_page": "http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050",
+   "ine_url": "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls",
+   "relative_difference": 0.048511610366622555
+  },
+  "province_sum_against_adm0": {
+   "flooded_buildings_worst": 0.0,
+   "flooded_cropland_ha_worst": 0.0,
+   "flooded_people_worst": 6.595339773409655e-16,
+   "total_buildings": 0.0,
+   "total_cropland_ha": 1.6984500419653398e-10,
+   "total_people": 6.127341701877598e-09
+  },
+  "seconds": 58.8,
+  "source_buildings": {
+   "bytes_downloaded": 1533739720,
+   "chunks": 10,
+   "chunks_missing_on_server": [],
+   "chunks_read": 10,
+   "ledger": {
+    "189": {
+     "bytes": 6891647,
+     "confidence_min": 0.65,
+     "md5_listing": "/H7BIIh5qww9CKfV3GFxAQ==",
+     "points": 281214,
+     "points_confidence_ge_0_75": 179692,
+     "points_in_grid": 27486,
+     "points_outside_grid": 253728,
+     "retrieved_at": "2026-12-15T23:06:08Z",
+     "seconds": 3.3,
+     "sha256": "e22bec2af95450c2a30e35246261c30ac2b91a0f75ec0b12ec2ec53fa9dc32ad",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:38:43.606Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/189_buildings.csv.gz"
+    },
+    "18b": {
+     "bytes": 19373035,
+     "confidence_min": 0.65,
+     "md5_listing": "pA7xT1s6VvS79tUbXnEQoQ==",
+     "points": 772193,
+     "points_confidence_ge_0_75": 586423,
+     "points_in_grid": 665194,
+     "points_outside_grid": 106999,
+     "retrieved_at": "2026-12-15T23:06:12Z",
+     "seconds": 3.6,
+     "sha256": "6df442a2acc24d8ae6e3900ea60e56663e376e51c6d39021379e7b98ed9fd4be",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:38:48.244Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/18b_buildings.csv.gz"
+    },
+    "18d": {
+     "bytes": 245959765,
+     "confidence_min": 0.65,
+     "md5_listing": "lJBoCaNb1TEk+pwV+Yt4LA==",
+     "points": 9433904,
+     "points_confidence_ge_0_75": 6471489,
+     "points_in_grid": 9433904,
+     "points_outside_grid": 0,
+     "retrieved_at": "2026-12-15T23:06:23Z",
+     "seconds": 11.1,
+     "sha256": "66a1c6a28dca09009adb428bcb504ca32b11b07cde23e38a365af87ec546b2e0",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:39:18.974Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/18d_buildings.csv.gz"
+    },
+    "18f": {
+     "bytes": 77865558,
+     "confidence_min": 0.65,
+     "md5_listing": "9jIzTP0AhJ+9J1MPGF4Ing==",
+     "points": 3001335,
+     "points_confidence_ge_0_75": 2021946,
+     "points_in_grid": 1903665,
+     "points_outside_grid": 1097670,
+     "retrieved_at": "2026-12-15T23:06:28Z",
+     "seconds": 4.2,
+     "sha256": "80ccb9a9c2869feaac05c86b04f891ae15831c7ef444fe40aa5d4a34714d2e3b",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:39:02.723Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/18f_buildings.csv.gz"
+    },
+    "191": {
+     "bytes": 183662421,
+     "confidence_min": 0.65,
+     "md5_listing": "heEYRC8fJ07bzDnQOsBTOg==",
+     "points": 7048956,
+     "points_confidence_ge_0_75": 4577746,
+     "points_in_grid": 4160890,
+     "points_outside_grid": 2888066,
+     "retrieved_at": "2026-12-15T23:06:37Z",
+     "seconds": 8.6,
+     "sha256": "0507af7cd8bf9baf9500767897fad3874808dd14230a47a78b2e9db47739d81f",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:39:44.510Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/191_buildings.csv.gz"
+    },
+    "193": {
+     "bytes": 280718512,
+     "confidence_min": 0.65,
+     "md5_listing": "Pc7VOMdphKC0yyJPC0ZXBw==",
+     "points": 10699257,
+     "points_confidence_ge_0_75": 6755090,
+     "points_in_grid": 9005573,
+     "points_outside_grid": 1693684,
+     "retrieved_at": "2026-12-15T23:06:51Z",
+     "seconds": 13.9,
+     "sha256": "d27651fb573ebad6bc38e0a1a0d5f091ca8a22f0bc734fa7a76fe56944a876f2",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:40:27.074Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/193_buildings.csv.gz"
+    },
+    "1ed": {
+     "bytes": 250934985,
+     "confidence_min": 0.65,
+     "md5_listing": "HGFX25X5+PiKqbW1Vpij0w==",
+     "points": 9547111,
+     "points_confidence_ge_0_75": 6598172,
+     "points_in_grid": 5386028,
+     "points_outside_grid": 4161083,
+     "retrieved_at": "2026-12-15T23:07:03Z",
+     "seconds": 11.2,
+     "sha256": "de5075522d68ef0c17c4d97652ee3b335395d6489516aace1bae595ee5768202",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:40:20.115Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/1ed_buildings.csv.gz"
+    },
+    "1ef": {
+     "bytes": 427354422,
+     "confidence_min": 0.65,
+     "md5_listing": "W/z5Tl42pp9iZcUVIYxzGQ==",
+     "points": 16301046,
+     "points_confidence_ge_0_75": 11252248,
+     "points_in_grid": 5316945,
+     "points_outside_grid": 10984101,
+     "retrieved_at": "2026-12-15T23:07:21Z",
+     "seconds": 18.5,
+     "sha256": "f1343058465e1c53c6ec8615fc1c2a53018e78188fc23d8fcb7e110c0fe70f81",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:35:21.328Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/1ef_buildings.csv.gz"
+    },
+    "1f1": {
+     "bytes": 6081471,
+     "confidence_min": 0.65,
+     "md5_listing": "xZmtS6CR6SIs7an3CcjjFA==",
+     "points": 248138,
+     "points_confidence_ge_0_75": 114556,
+     "points_in_grid": 248138,
+     "points_outside_grid": 0,
+     "retrieved_at": "2026-12-15T23:07:23Z",
+     "seconds": 1.8,
+     "sha256": "7cac81cad8d73d266979c63abd9a9be19baa23176a9a1268956bdc965ce0f897",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:34:58.497Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/1f1_buildings.csv.gz"
+    },
+    "1f3": {
+     "bytes": 34897904,
+     "confidence_min": 0.65,
+     "md5_listing": "6I4gVN7goPgH+4+Mg86YfQ==",
+     "points": 1398361,
+     "points_confidence_ge_0_75": 791228,
+     "points_in_grid": 1398361,
+     "points_outside_grid": 0,
+     "retrieved_at": "2026-12-15T23:07:28Z",
+     "seconds": 4.4,
+     "sha256": "b2b612984536818f65c3a300f55645edb032f17f8fe81e8a4bc0a2583be448c1",
+     "streamed_not_stored": true,
+     "updated": "2023-06-23T09:35:06.666Z",
+     "url": "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/1f3_buildings.csv.gz"
+    }
+   },
+   "peak_cache_bytes": 0
+  },
+  "source_ghsl": {
+   "bytes_downloaded": 432182597,
+   "chunks": 6,
+   "chunks_missing_on_server": [],
+   "chunks_read": 6,
+   "ledger": {
+    "R10_C22": {
+     "bytes": 176722875,
+     "cache_bytes_while_held": 2154876869,
+     "deleted_at": "2026-12-15T23:14:12Z",
+     "etag": "\"a8893bb-622de685d8c42\"",
+     "last_modified": "Tue, 24 Sep 2024 14:34:49 GMT",
+     "people_added": 2312331.962574154,
+     "people_in_tile": 103083185.53192493,
+     "people_outside_grid": 100770853.56922615,
+     "pixels_populated": 23470345,
+     "retrieved_at": "2026-12-15T23:14:08Z",
+     "sha256": "c37a29eeb8dcc1e82cc32bd8217a27754b7a2e4bb160b3513ef4449faad90b63",
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R10_C22.zip"
+    },
+    "R10_C23": {
+     "bytes": 3415042,
+     "cache_bytes_while_held": 2987328741,
+     "deleted_at": "2026-12-15T23:14:13Z",
+     "etag": "\"341c02-622de685f45aa\"",
+     "last_modified": "Tue, 24 Sep 2024 14:34:49 GMT",
+     "people_added": 102110.35694775777,
+     "people_in_tile": 1465849.91785793,
+     "people_outside_grid": 1363739.5608586199,
+     "pixels_populated": 227972,
+     "retrieved_at": "2026-12-15T23:11:59Z",
+     "sha256": "ccacaa9df7607e21e2c7ba37ba7438eadeb149a7895b7982bf8b526ec5fc16f0",
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R10_C23.zip"
+    },
+    "R11_C22": {
+     "bytes": 147392892,
+     "cache_bytes_while_held": 3035888734,
+     "deleted_at": "2026-12-15T23:17:58Z",
+     "etag": "\"8c9097c-622de68a946db\"",
+     "last_modified": "Tue, 24 Sep 2024 14:34:54 GMT",
+     "people_added": 61937716.507038176,
+     "people_in_tile": 62775996.51181607,
+     "people_outside_grid": 838280.0043060343,
+     "pixels_populated": 19932364,
+     "retrieved_at": "2026-12-15T23:17:55Z",
+     "sha256": "10ac2034b53b0cf16a26535aee75f2d885c6dbb8fbce7dc9d7f5ca41b3cb50ab",
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R11_C22.zip"
+    },
+    "R11_C23": {
+     "bytes": 33557286,
+     "cache_bytes_while_held": 2888497999,
+     "deleted_at": "2026-12-15T23:18:01Z",
+     "etag": "\"2000b26-622de68ad59a8\"",
+     "last_modified": "Tue, 24 Sep 2024 14:34:54 GMT",
+     "people_added": 2581853.85134013,
+     "people_in_tile": 25748887.818031374,
+     "people_outside_grid": 23167033.966647085,
+     "pixels_populated": 4259478,
+     "retrieved_at": "2026-12-15T23:12:54Z",
+     "sha256": "41e68956063b8a2f99177e4df1cbc30ae0ec0aa6d7735a471838a4fac4a3482f",
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R11_C23.zip"
+    },
+    "R12_C22": {
+     "bytes": 53521742,
+     "cache_bytes_while_held": 2854942863,
+     "deleted_at": "2026-12-15T23:18:04Z",
+     "etag": "\"330ad4e-622de68df008a\"",
+     "last_modified": "Tue, 24 Sep 2024 14:34:57 GMT",
+     "people_added": 13546673.691385306,
+     "people_in_tile": 24591465.59419551,
+     "people_outside_grid": 11044791.902491905,
+     "pixels_populated": 6827398,
+     "retrieved_at": "2026-12-15T23:13:21Z",
+     "sha256": "a049832a5fff8ee433e483089440b1b140c999793fbb240da711718cc381bf8c",
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R12_C22.zip"
+    },
+    "R12_C23": {
+     "bytes": 17572760,
+     "cache_bytes_while_held": 2801423275,
+     "deleted_at": "2026-12-15T23:18:05Z",
+     "etag": "\"10c2398-622de68e1c39a\"",
+     "last_modified": "Tue, 24 Sep 2024 14:34:57 GMT",
+     "people_added": 0.0,
+     "people_in_tile": 9403617.309006581,
+     "people_outside_grid": 9403617.309006581,
+     "pixels_populated": 2176595,
+     "retrieved_at": "2026-12-15T23:12:18Z",
+     "sha256": "df7453f9c6ff12900e24fa700d7c1a3d0bcde326b4b5d090b7f784fc15330252",
+     "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R12_C23.zip"
+    }
+   },
+   "peak_cache_bytes": 3035888734
+  },
+  "source_worldcover": {
+   "bytes_downloaded": 2170899012,
+   "chunks": 18,
+   "chunks_missing_on_server": [],
+   "chunks_read": 18,
+   "ledger": {
+    "S12E033": {
+     "bytes": 145151382,
+     "cache_bytes_while_held": 2026764755,
+     "deleted_at": "2026-12-15T23:12:04Z",
+     "etag": "\"cd46c9deffcfbbb90181e13ad6925ea7-18\"",
+     "hectares_in_tile": 1258792.7762658913,
+     "hectares_outside_grid": 553900.8586999029,
+     "last_modified": "Wed, 26 Oct 2022 12:45:08 GMT",
+     "retrieved_at": "2026-12-15T23:11:54Z",
+     "sha256": "ca59dd3bd4263034bba8ef04e3e7f01395635ea72893eaad602d4a2b504b2f74",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S12E033_Map.tif"
+    },
+    "S12E036": {
+     "bytes": 151725726,
+     "cache_bytes_while_held": 2078699733,
+     "deleted_at": "2026-12-15T23:12:22Z",
+     "etag": "\"244651c3576db7a72b4afe74c4460ef5-19\"",
+     "hectares_in_tile": 261565.00810385402,
+     "hectares_outside_grid": 133379.35972520337,
+     "last_modified": "Wed, 26 Oct 2022 12:46:03 GMT",
+     "retrieved_at": "2026-12-15T23:12:14Z",
+     "sha256": "0dce667a1baaa5fa162fa920df26cc3071a786e46cee971528d2cd43fcd48c55",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S12E036_Map.tif"
+    },
+    "S12E039": {
+     "bytes": 61418389,
+     "cache_bytes_while_held": 2014356320,
+     "deleted_at": "2026-12-15T23:12:37Z",
+     "etag": "\"e131975ecd473b6c6e94e4595d42da0f-8\"",
+     "hectares_in_tile": 138869.54347590543,
+     "hectares_outside_grid": 32873.063056900166,
+     "last_modified": "Wed, 26 Oct 2022 12:38:16 GMT",
+     "retrieved_at": "2026-12-15T23:12:27Z",
+     "sha256": "f8b59f44fab7745b7160e133e4d960e2a17852a22d3cbee54b6a666b858da578",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S12E039_Map.tif"
+    },
+    "S15E030": {
+     "bytes": 156050393,
+     "cache_bytes_while_held": 2003052390,
+     "deleted_at": "2026-12-15T23:10:46Z",
+     "etag": "\"13fc42eb10c3d9036b9b5e0e8c326a3e-19\"",
+     "hectares_in_tile": 1346250.5564430747,
+     "hectares_outside_grid": 31916.78895057738,
+     "last_modified": "Wed, 26 Oct 2022 12:47:16 GMT",
+     "retrieved_at": "2026-12-15T23:10:35Z",
+     "sha256": "619f862204f595b13655728147d51bba9f9ef3047458f08441847c8c379ef59f",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S15E030_Map.tif"
+    },
+    "S15E033": {
+     "bytes": 132911651,
+     "cache_bytes_while_held": 1987255816,
+     "deleted_at": "2026-12-15T23:11:12Z",
+     "etag": "\"1a3271af3081a06e4e004ad75c1819f2-16\"",
+     "hectares_in_tile": 2986476.7379744705,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:42:52 GMT",
+     "retrieved_at": "2026-12-15T23:10:56Z",
+     "sha256": "aa0a8f8fff0d05045a680c228005a8875de4fbd8654ba0628e95aacc6f9c72e2",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S15E033_Map.tif"
+    },
+    "S15E036": {
+     "bytes": 165150749,
+     "cache_bytes_while_held": 2026837026,
+     "deleted_at": "2026-12-15T23:11:30Z",
+     "etag": "\"b8d043dcfdf9c125e7081ce37d3bdf74-20\"",
+     "hectares_in_tile": 469515.69837658666,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:42:45 GMT",
+     "retrieved_at": "2026-12-15T23:11:21Z",
+     "sha256": "8ab8f6249e6306a4edabe71f7f6968a8da4504b60db4248e94ecdce92518ce59",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S15E036_Map.tif"
+    },
+    "S15E039": {
+     "bytes": 98342704,
+     "cache_bytes_while_held": 1968419668,
+     "deleted_at": "2026-12-15T23:11:45Z",
+     "etag": "\"eb74641fd4a65608e4fefd5fcaf3b224-12\"",
+     "hectares_in_tile": 312775.8213689234,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:38:09 GMT",
+     "retrieved_at": "2026-12-15T23:11:36Z",
+     "sha256": "5d1d40b8e26b11fc5bc6c6c9dbc2fe83de66d9fb6117924760dd8bb1bf61c431",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S15E039_Map.tif"
+    },
+    "S18E030": {
+     "bytes": 167873915,
+     "cache_bytes_while_held": 1968932935,
+     "deleted_at": "2026-12-15T23:08:50Z",
+     "etag": "\"2bee4fdd352deff151c8d7f1af5fbaab-21\"",
+     "hectares_in_tile": 1258970.3803940108,
+     "hectares_outside_grid": 103969.66237706039,
+     "last_modified": "Wed, 26 Oct 2022 12:48:11 GMT",
+     "retrieved_at": "2026-12-15T23:08:39Z",
+     "sha256": "904b6e514589b0f71f5e568277d461180eb14f1524780fa09b70067fa7cef4bb",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S18E030_Map.tif"
+    },
+    "S18E033": {
+     "bytes": 178145414,
+     "cache_bytes_while_held": 1985498030,
+     "deleted_at": "2026-12-15T23:09:15Z",
+     "etag": "\"181bfe0b5b6d44127c5d3f262cddafa2-22\"",
+     "hectares_in_tile": 1605845.8976123417,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:49:02 GMT",
+     "retrieved_at": "2026-12-15T23:09:02Z",
+     "sha256": "10c42fbe66adeed913f2649ad0414e1f70382df46df616c5b7f89b98e5bca819",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S18E033_Map.tif"
+    },
+    "S18E036": {
+     "bytes": 146586417,
+     "cache_bytes_while_held": 1965272714,
+     "deleted_at": "2026-12-15T23:09:35Z",
+     "etag": "\"928f7262b8b53be315310fff69af5e61-18\"",
+     "hectares_in_tile": 958132.3010972077,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:48:22 GMT",
+     "retrieved_at": "2026-12-15T23:09:25Z",
+     "sha256": "7e678dac7d44d2c400cc0099d223ecc3a62e78db46c7620f9a5808d301392b35",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S18E036_Map.tif"
+    },
+    "S18E039": {
+     "bytes": 47756800,
+     "cache_bytes_while_held": 1883222387,
+     "deleted_at": "2026-12-15T23:10:24Z",
+     "etag": "\"3f37b884c62321d5701926b12704efe2-6\"",
+     "hectares_in_tile": 182291.40903409477,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:37:13 GMT",
+     "retrieved_at": "2026-12-15T23:10:16Z",
+     "sha256": "1aba0f4f205c206158ac4cf5a6e999729f8087d11ffa7c121d81a49e8507fb5c",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S18E039_Map.tif"
+    },
+    "S21E030": {
+     "bytes": 185331883,
+     "cache_bytes_while_held": 1973497262,
+     "deleted_at": "2026-12-15T23:07:59Z",
+     "etag": "\"dda6276cf791202bc7924c266495aa39-23\"",
+     "hectares_in_tile": 1748151.2444667574,
+     "hectares_outside_grid": 74669.422624561,
+     "last_modified": "Wed, 26 Oct 2022 12:43:17 GMT",
+     "retrieved_at": "2026-12-15T23:07:46Z",
+     "sha256": "90e57700f99c3edbc87302866aa1fb6ab4c755f39fc95d8e13373352e2c9f5c9",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S21E030_Map.tif"
+    },
+    "S21E033": {
+     "bytes": 119930351,
+     "cache_bytes_while_held": 1912596619,
+     "deleted_at": "2026-12-15T23:08:19Z",
+     "etag": "\"6b7cfcb186e894a39e2b2948e9141eb1-15\"",
+     "hectares_in_tile": 562220.5409520054,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:41:06 GMT",
+     "retrieved_at": "2026-12-15T23:08:08Z",
+     "sha256": "e426e19e7f01da6e0f817f6d972e30d8c183cf9b079a39a1467e6cb36bde459a",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S21E033_Map.tif"
+    },
+    "S21E036": {
+     "bytes": 11785663,
+     "cache_bytes_while_held": 1809696885,
+     "deleted_at": "2026-12-15T23:08:29Z",
+     "etag": "\"ca5d3868a306524ae46353e3f127fcc6-2\"",
+     "hectares_in_tile": 20805.00898264814,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:35:07 GMT",
+     "retrieved_at": "2026-12-15T23:08:22Z",
+     "sha256": "c2fc25e8f534daacde7a0473629d201bb520dab7e2d516a8098274f2f6e8ba8b",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S21E036_Map.tif"
+    },
+    "S24E030": {
+     "bytes": 129443590,
+     "cache_bytes_while_held": 1911305001,
+     "deleted_at": "2026-12-15T23:07:08Z",
+     "etag": "\"bdb8058d36755bc29e12c10c443893b7-16\"",
+     "hectares_in_tile": 462820.00076599326,
+     "hectares_outside_grid": 48045.516960975714,
+     "last_modified": "Wed, 26 Oct 2022 12:52:33 GMT",
+     "retrieved_at": "2026-12-15T23:06:59Z",
+     "sha256": "626416ba75a573f9299cedec6afd8501ae3ffe11807960be3a7168bd049548e8",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24E030_Map.tif"
+    },
+    "S24E033": {
+     "bytes": 104178366,
+     "cache_bytes_while_held": 1889193885,
+     "deleted_at": "2026-12-15T23:07:32Z",
+     "etag": "\"c77b928d3e90a26c20d9f0659b211da3-13\"",
+     "hectares_in_tile": 108215.6698066257,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:39:48 GMT",
+     "retrieved_at": "2026-12-15T23:07:24Z",
+     "sha256": "8c9f0e038c931c0c96a478c9d7685350b625c748d6ecfd2559a78d71f0347a6e",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24E033_Map.tif"
+    },
+    "S27E030": {
+     "bytes": 130565928,
+     "cache_bytes_while_held": 899047913,
+     "deleted_at": "2026-12-15T23:06:23Z",
+     "etag": "\"5ee55684b67b17cc187e7319e5bc0f01-16\"",
+     "hectares_in_tile": 600291.1842667237,
+     "hectares_outside_grid": 115376.72361257859,
+     "last_modified": "Wed, 26 Oct 2022 12:40:00 GMT",
+     "retrieved_at": "2026-12-15T23:06:13Z",
+     "sha256": "746352176fe22e4ebb0dc573808af47186d25843bc3b36c0056bfa4d06865cf9",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+    },
+    "S27E033": {
+     "bytes": 38549691,
+     "cache_bytes_while_held": 1815161964,
+     "deleted_at": "2026-12-15T23:06:38Z",
+     "etag": "\"dd6256ca6ce872c6d529944debdd0516-5\"",
+     "hectares_in_tile": 206777.5927845412,
+     "hectares_outside_grid": 0.0,
+     "last_modified": "Wed, 26 Oct 2022 12:36:33 GMT",
+     "retrieved_at": "2026-12-15T23:06:30Z",
+     "sha256": "a7af3c058e8ee610a99bf21004e1eb4b9f93f5b96f51adaa3ffa45639b527dbf",
+     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E033_Map.tif"
+    }
+   },
+   "peak_cache_bytes": 2078699733
+  },
+  "totals_by_province": {
+   "Cabo Delgado": {
+    "buildings": 405.0,
+    "cropland_ha": 307050.33946278226,
+    "people": 2391899.916741819
+   },
+   "Cidade de Maputo": {
+    "buildings": 617599.0,
+    "cropland_ha": 501.6479392591864,
+    "people": 1188428.3964415577
+   },
+   "Gaza": {
+    "buildings": 1138489.0,
+    "cropland_ha": 211547.89956813725,
+    "people": 1607641.8781006308
+   },
+   "Inhambane": {
+    "buildings": 1270982.0,
+    "cropland_ha": 151582.32234246284,
+    "people": 1613230.5989963026
+   },
+   "Manica": {
+    "buildings": 1018287.0,
+    "cropland_ha": 412310.98814988136,
+    "people": 2805594.295729255
+   },
+   "Maputo": {
+    "buildings": 1732364.0,
+    "cropland_ha": 94716.13427443663,
+    "people": 3118674.9505549823
+   },
+   "Nampula": {
+    "buildings": 2368600.0,
+    "cropland_ha": 663098.6848138925,
+    "people": 6765664.627627588
+   },
+   "Niassa": {
+    "buildings": 1115869.0,
+    "cropland_ha": 546419.1165482178,
+    "people": 2529832.6874547307
+   },
+   "Sofala": {
+    "buildings": 989580.0,
+    "cropland_ha": 408344.3342797309,
+    "people": 2794354.0239041154
+   },
+   "Tete": {
+    "buildings": 1496240.0,
+    "cropland_ha": 947654.1721755927,
+    "people": 4272467.017381648
+   },
+   "Zamb\u00e9zia": {
+    "buildings": 2450865.0,
+    "cropland_ha": 1155143.3086347478,
+    "people": 6656460.791858733
+   }
+  },
+  "totals_national_adm0": {
+   "buildings": 14199280.0,
+   "cropland_ha": 4898368.947357178,
+   "people": 35744249.403808594
+  },
+  "totals_outside_provinces": {
+   "buildings": 23346904.0,
+   "cropland_ha": 8496267.027728464,
+   "people": 44736437.18449394
+  },
+  "wet_pixels_adm0": {
+   "m1_reader": {
+    "10": 6850491,
+    "100": 7756204,
+    "20": 7195093,
+    "200": 7940557,
+    "50": 7542206,
+    "500": 8158305,
+    "75": 7671619
+   },
+   "m2_raster_rule": {
+    "10": 6850491,
+    "100": 7756204,
+    "20": 7195093,
+    "200": 7940557,
+    "50": 7542206,
+    "500": 8158305,
+    "75": 7671619
+   }
+  }
+ },
+ "parameters": [
+  {
+   "name": "return_periods",
+   "source": "requirements FR-2, M1 record",
+   "tag": "S",
+   "value": [
+    10,
+    20,
+    50,
+    75,
+    100,
+    200,
+    500
+   ]
+  },
+  {
+   "name": "depth_band_edges_m",
+   "source": "requirements FR-5",
+   "tag": "S",
+   "value": [
+    0.5,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "name": "cell_pixels",
+   "source": "page_mozambique.CELL (the page's 1 km grid)",
+   "tag": "S",
+   "value": 11
+  },
+  {
+   "name": "assignment_rule",
+   "source": "a choice of this stage (statement rules 2 and 3)",
+   "tag": "I",
+   "value": "source pixel centre or building centroid in JRC pixel"
+  },
+  {
+   "name": "region_rule",
+   "source": "follows M1's centre-in-ADM0 rule",
+   "tag": "I",
+   "value": "pixel centre in polygon (GDAL rasterize)"
+  },
+  {
+   "name": "permanent_water",
+   "source": "plan M2; publisher's Permanent_WaterBodies mask",
+   "tag": "S",
+   "value": "excluded from counts in water"
+  },
+  {
+   "name": "spurious_mask",
+   "source": "requirements FR-3, plan M2",
+   "tag": "S",
+   "value": "counts with and without"
+  },
+  {
+   "name": "worldcover_cropland_class",
+   "source": "ESA WorldCover 2021 v200 product user manual, class 40 cropland",
+   "tag": "S",
+   "value": [
+    40
+   ]
+  },
+  {
+   "name": "buildings_confidence",
+   "source": "no threshold applied; minimum confidence seen is in the ledger",
+   "tag": "I",
+   "value": "all points in the v3 files"
+  },
+  {
+   "name": "population_tolerance",
+   "source": "requirements FR-5",
+   "tag": "S",
+   "value": 0.05
+  },
+  {
+   "name": "ine_2025",
+   "source": "INE projections, Quadro resumo, http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls",
+   "tag": "S",
+   "value": 34090466
+  },
+  {
+   "name": "coverage_limit",
+   "source": "plan M2 step 4 (median over provinces: I)",
+   "tag": "S",
+   "value": "half the median of the provinces' footprints per person"
+  },
+  {
+   "name": "sum_tolerance",
+   "source": "edge pixels of two rasterizations",
+   "tag": "I",
+   "value": 0.005
+  },
+  {
+   "name": "wet_tolerance",
+   "source": "edge pixels of two boundary rules",
+   "tag": "I",
+   "value": 0.001
+  },
+  {
+   "name": "pmtiles_display_edges",
+   "source": "display classes of people in water per cell; M4 decides",
+   "tag": "P",
+   "value": [
+    10.0,
+    100.0,
+    1000.0
+   ]
+  },
+  {
+   "name": "rice_depth_m",
+   "source": "placeholder: no sourced full-submergence depth was read; an FR-5 band edge",
+   "tag": "P",
+   "value": 1.0
+  },
+  {
+   "name": "rice_source",
+   "source": "no open rice map covering Mozambique found; cropland stands in",
+   "tag": "P",
+   "value": "worldcover-cropland"
+  }
+ ],
+ "passed": null,
+ "schema": "flood_lab/0.1",
+ "software": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
+  "python": "3.12.11"
+ },
+ "stage": "M2",
+ "tables": {
+  "national_by_period": {
+   "10": {
+    "all_depths": {
+     "buildings": 351248.0,
+     "cropland_ha": 406107.03373970883,
+     "people": 916240.9767487484
+    },
+    "spurious_masked": {
+     "buildings": 350545.0,
+     "cropland_ha": 404894.2577942922,
+     "people": 913337.1059690155
+    }
+   },
+   "100": {
+    "all_depths": {
+     "buildings": 608567.0,
+     "cropland_ha": 471536.82009105245,
+     "people": 1534148.2860260792
+    },
+    "spurious_masked": {
+     "buildings": 607298.0,
+     "cropland_ha": 469923.30446946854,
+     "people": 1529361.0447902875
+    }
+   },
+   "20": {
+    "all_depths": {
+     "buildings": 421284.0,
+     "cropland_ha": 433545.443312963,
+     "people": 1089413.8563475327
+    },
+    "spurious_masked": {
+     "buildings": 420358.0,
+     "cropland_ha": 432185.2989933104,
+     "people": 1085810.824415966
+    }
+   },
+   "200": {
+    "all_depths": {
+     "buildings": 672111.0,
+     "cropland_ha": 483054.50085202977,
+     "people": 1680009.0120951075
+    },
+    "spurious_masked": {
+     "buildings": 670679.0,
+     "cropland_ha": 481353.69997307844,
+     "people": 1674757.2567429335
+    }
+   },
+   "50": {
+    "all_depths": {
+     "buildings": 532930.0,
+     "cropland_ha": 457761.87263019104,
+     "people": 1350940.195034401
+    },
+    "spurious_masked": {
+     "buildings": 531814.0,
+     "cropland_ha": 456246.7108751312,
+     "people": 1346731.3944705115
+    }
+   },
+   "500": {
+    "all_depths": {
+     "buildings": 733692.0,
+     "cropland_ha": 496160.01446682867,
+     "people": 1831976.958393353
+    },
+    "spurious_masked": {
+     "buildings": 732101.0,
+     "cropland_ha": 494379.067972444,
+     "people": 1826250.1595359968
+    }
+   },
+   "75": {
+    "all_depths": {
+     "buildings": 578816.0,
+     "cropland_ha": 466057.5854805792,
+     "people": 1462952.3532751757
+    },
+    "spurious_masked": {
+     "buildings": 577625.0,
+     "cropland_ha": 464483.24579391256,
+     "people": 1458422.8274832407
+    }
+   }
+  },
+  "province_rp100": {
+   "Cabo Delgado": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 0.0,
+       "cropland_ha": 1088.6893038414419,
+       "people": 4273.951032195822
+      },
+      "0.5-1 m": {
+       "buildings": 0.0,
+       "cropland_ha": 1139.6572891883552,
+       "people": 3813.055194445711
+      },
+      "1-2 m": {
+       "buildings": 2.0,
+       "cropland_ha": 1785.4157789153978,
+       "people": 4575.07982289487
+      },
+      "over 2 m": {
+       "buildings": 16.0,
+       "cropland_ha": 3886.1295977849513,
+       "people": 5170.336166870082
+      }
+     },
+     "total": {
+      "buildings": 18.0,
+      "cropland_ha": 7899.891969730146,
+      "people": 17832.422216406485
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 0.0,
+       "cropland_ha": 1088.6893038414419,
+       "people": 4273.951032195822
+      },
+      "0.5-1 m": {
+       "buildings": 0.0,
+       "cropland_ha": 1139.6572891883552,
+       "people": 3813.055194445711
+      },
+      "1-2 m": {
+       "buildings": 2.0,
+       "cropland_ha": 1785.4157789153978,
+       "people": 4575.07982289487
+      },
+      "over 2 m": {
+       "buildings": 16.0,
+       "cropland_ha": 3886.1295977849513,
+       "people": 5170.336166870082
+      }
+     },
+     "total": {
+      "buildings": 18.0,
+      "cropland_ha": 7899.891969730146,
+      "people": 17832.422216406485
+     }
+    }
+   },
+   "Cidade de Maputo": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 3208.0,
+       "cropland_ha": 16.0337758702226,
+       "people": 9001.624299234943
+      },
+      "0.5-1 m": {
+       "buildings": 5350.0,
+       "cropland_ha": 25.301083714701235,
+       "people": 14755.427198257414
+      },
+      "1-2 m": {
+       "buildings": 9000.0,
+       "cropland_ha": 59.9850036255084,
+       "people": 24293.570973484893
+      },
+      "over 2 m": {
+       "buildings": 4149.0,
+       "cropland_ha": 45.86487512616441,
+       "people": 7525.181469948089
+      }
+     },
+     "total": {
+      "buildings": 21707.0,
+      "cropland_ha": 147.18473833659664,
+      "people": 55575.80394092534
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 3208.0,
+       "cropland_ha": 16.0337758702226,
+       "people": 9001.624299234943
+      },
+      "0.5-1 m": {
+       "buildings": 5350.0,
+       "cropland_ha": 25.301083714701235,
+       "people": 14755.427198257414
+      },
+      "1-2 m": {
+       "buildings": 9000.0,
+       "cropland_ha": 59.9850036255084,
+       "people": 24293.570973484893
+      },
+      "over 2 m": {
+       "buildings": 4149.0,
+       "cropland_ha": 45.86487512616441,
+       "people": 7525.181469948089
+      }
+     },
+     "total": {
+      "buildings": 21707.0,
+      "cropland_ha": 147.18473833659664,
+      "people": 55575.80394092534
+     }
+    }
+   },
+   "Gaza": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 25497.0,
+       "cropland_ha": 3584.720680692233,
+       "people": 35066.03200868882
+      },
+      "0.5-1 m": {
+       "buildings": 31285.0,
+       "cropland_ha": 5002.330695982557,
+       "people": 39127.52756531225
+      },
+      "1-2 m": {
+       "buildings": 43258.0,
+       "cropland_ha": 11986.732720936183,
+       "people": 53664.69711105227
+      },
+      "over 2 m": {
+       "buildings": 57606.0,
+       "cropland_ha": 84954.46653292375,
+       "people": 64158.77238127204
+      }
+     },
+     "total": {
+      "buildings": 157646.0,
+      "cropland_ha": 105528.25063053472,
+      "people": 192017.02906632537
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 25497.0,
+       "cropland_ha": 3584.720680692233,
+       "people": 35066.03200868882
+      },
+      "0.5-1 m": {
+       "buildings": 31285.0,
+       "cropland_ha": 5002.330695982557,
+       "people": 39127.52756531225
+      },
+      "1-2 m": {
+       "buildings": 43258.0,
+       "cropland_ha": 11986.732720936183,
+       "people": 53664.69711105227
+      },
+      "over 2 m": {
+       "buildings": 57606.0,
+       "cropland_ha": 84954.46653292375,
+       "people": 64158.77238127204
+      }
+     },
+     "total": {
+      "buildings": 157646.0,
+      "cropland_ha": 105528.25063053472,
+      "people": 192017.02906632537
+     }
+    }
+   },
+   "Inhambane": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 3840.0,
+       "cropland_ha": 1435.247214065399,
+       "people": 5918.381312737125
+      },
+      "0.5-1 m": {
+       "buildings": 4031.0,
+       "cropland_ha": 1791.4767530532554,
+       "people": 6279.647294896815
+      },
+      "1-2 m": {
+       "buildings": 5754.0,
+       "cropland_ha": 2116.7139632669277,
+       "people": 7957.425164766726
+      },
+      "over 2 m": {
+       "buildings": 6376.0,
+       "cropland_ha": 3874.0631603924558,
+       "people": 7788.3834258657735
+      }
+     },
+     "total": {
+      "buildings": 20001.0,
+      "cropland_ha": 9217.501090778038,
+      "people": 27943.83719826644
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 3840.0,
+       "cropland_ha": 1435.247214065399,
+       "people": 5918.007984897005
+      },
+      "0.5-1 m": {
+       "buildings": 4031.0,
+       "cropland_ha": 1791.4767530532554,
+       "people": 6279.621101239856
+      },
+      "1-2 m": {
+       "buildings": 5750.0,
+       "cropland_ha": 2116.7139632669277,
+       "people": 7957.095015533385
+      },
+      "over 2 m": {
+       "buildings": 6325.0,
+       "cropland_ha": 3871.0146006075665,
+       "people": 7766.232527429573
+      }
+     },
+     "total": {
+      "buildings": 19946.0,
+      "cropland_ha": 9214.452530993149,
+      "people": 27920.95662909982
+     }
+    }
+   },
+   "Manica": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 1120.0,
+       "cropland_ha": 1260.4390931874514,
+       "people": 3342.244170552847
+      },
+      "0.5-1 m": {
+       "buildings": 1108.0,
+       "cropland_ha": 1168.534859889187,
+       "people": 3394.9343526599696
+      },
+      "1-2 m": {
+       "buildings": 1930.0,
+       "cropland_ha": 2200.7292285542935,
+       "people": 6227.159465778794
+      },
+      "over 2 m": {
+       "buildings": 3229.0,
+       "cropland_ha": 8226.4571851613,
+       "people": 10219.114748961467
+      }
+     },
+     "total": {
+      "buildings": 7387.0,
+      "cropland_ha": 12856.160366792232,
+      "people": 23183.452737953077
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 1041.0,
+       "cropland_ha": 1208.0118472939357,
+       "people": 3073.292225773941
+      },
+      "0.5-1 m": {
+       "buildings": 1018.0,
+       "cropland_ha": 1103.6306816022843,
+       "people": 3049.1126051781466
+      },
+      "1-2 m": {
+       "buildings": 1778.0,
+       "cropland_ha": 2064.1410224875435,
+       "people": 5699.584492564609
+      },
+      "over 2 m": {
+       "buildings": 2886.0,
+       "cropland_ha": 7471.871569970623,
+       "people": 8588.810615752009
+      }
+     },
+     "total": {
+      "buildings": 6723.0,
+      "cropland_ha": 11847.655121354386,
+      "people": 20410.799939268705
+     }
+    }
+   },
+   "Maputo": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 9988.0,
+       "cropland_ha": 2789.5011134888045,
+       "people": 12879.146014442871
+      },
+      "0.5-1 m": {
+       "buildings": 11397.0,
+       "cropland_ha": 5332.111962927971,
+       "people": 15713.85531331267
+      },
+      "1-2 m": {
+       "buildings": 14017.0,
+       "cropland_ha": 12875.215406255797,
+       "people": 20522.093110251983
+      },
+      "over 2 m": {
+       "buildings": 6482.0,
+       "cropland_ha": 15575.721295068506,
+       "people": 6662.481976359879
+      }
+     },
+     "total": {
+      "buildings": 41884.0,
+      "cropland_ha": 36572.54977774108,
+      "people": 55777.5764143674
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 9988.0,
+       "cropland_ha": 2789.5011134888045,
+       "people": 12879.146014442871
+      },
+      "0.5-1 m": {
+       "buildings": 11397.0,
+       "cropland_ha": 5332.111962927971,
+       "people": 15713.85531331267
+      },
+      "1-2 m": {
+       "buildings": 14017.0,
+       "cropland_ha": 12875.215406255797,
+       "people": 20522.093110251983
+      },
+      "over 2 m": {
+       "buildings": 6482.0,
+       "cropland_ha": 15575.721295068506,
+       "people": 6662.481976359879
+      }
+     },
+     "total": {
+      "buildings": 41884.0,
+      "cropland_ha": 36572.54977774108,
+      "people": 55777.5764143674
+     }
+    }
+   },
+   "Mozambique (ADM0)": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 104775.0,
+       "cropland_ha": 41774.9711141116,
+       "people": 263603.78606944234
+      },
+      "0.5-1 m": {
+       "buildings": 118836.0,
+       "cropland_ha": 53479.892320936546,
+       "people": 296765.7020094843
+      },
+      "1-2 m": {
+       "buildings": 202984.0,
+       "cropland_ha": 127309.42259355867,
+       "people": 531038.8743972806
+      },
+      "over 2 m": {
+       "buildings": 181972.0,
+       "cropland_ha": 248972.53406244563,
+       "people": 442739.92354987195
+      }
+     },
+     "total": {
+      "buildings": 608567.0,
+      "cropland_ha": 471536.82009105245,
+      "people": 1534148.2860260792
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 104647.0,
+       "cropland_ha": 41683.69432656048,
+       "people": 263013.2824537482
+      },
+      "0.5-1 m": {
+       "buildings": 118665.0,
+       "cropland_ha": 53373.406694513746,
+       "people": 296170.84642338974
+      },
+      "1-2 m": {
+       "buildings": 202707.0,
+       "cropland_ha": 127094.49943695916,
+       "people": 530037.7096209049
+      },
+      "over 2 m": {
+       "buildings": 181279.0,
+       "cropland_ha": 247771.70401143515,
+       "people": 440139.20629224455
+      }
+     },
+     "total": {
+      "buildings": 607298.0,
+      "cropland_ha": 469923.30446946854,
+      "people": 1529361.0447902875
+     }
+    }
+   },
+   "Nampula": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 4138.0,
+       "cropland_ha": 1349.0097169326618,
+       "people": 12134.30818454249
+      },
+      "0.5-1 m": {
+       "buildings": 4280.0,
+       "cropland_ha": 1691.629918659106,
+       "people": 12152.436802039098
+      },
+      "1-2 m": {
+       "buildings": 4806.0,
+       "cropland_ha": 3005.6406538067386,
+       "people": 15551.088197736855
+      },
+      "over 2 m": {
+       "buildings": 5919.0,
+       "cropland_ha": 4771.944654511288,
+       "people": 15047.539389819489
+      }
+     },
+     "total": {
+      "buildings": 19143.0,
+      "cropland_ha": 10818.224943909794,
+      "people": 54885.37257413793
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 4133.0,
+       "cropland_ha": 1346.043339454569,
+       "people": 12132.636037829128
+      },
+      "0.5-1 m": {
+       "buildings": 4278.0,
+       "cropland_ha": 1689.0184238925576,
+       "people": 12151.933785617526
+      },
+      "1-2 m": {
+       "buildings": 4805.0,
+       "cropland_ha": 3003.0818055476993,
+       "people": 15549.372965299612
+      },
+      "over 2 m": {
+       "buildings": 5912.0,
+       "cropland_ha": 4746.351088650525,
+       "people": 15040.024793080695
+      }
+     },
+     "total": {
+      "buildings": 19128.0,
+      "cropland_ha": 10784.49465754535,
+      "people": 54873.96758182696
+     }
+    }
+   },
+   "Niassa": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 1582.0,
+       "cropland_ha": 597.284324767068,
+       "people": 3172.184292942584
+      },
+      "0.5-1 m": {
+       "buildings": 1231.0,
+       "cropland_ha": 640.7562012178823,
+       "people": 3291.0936776626695
+      },
+      "1-2 m": {
+       "buildings": 1214.0,
+       "cropland_ha": 1079.4339181371033,
+       "people": 1951.4569633404753
+      },
+      "over 2 m": {
+       "buildings": 1281.0,
+       "cropland_ha": 2121.7947578886524,
+       "people": 8187.432739120552
+      }
+     },
+     "total": {
+      "buildings": 5308.0,
+      "cropland_ha": 4439.269202010706,
+      "people": 16602.16767306628
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 1582.0,
+       "cropland_ha": 596.1651024464518,
+       "people": 3048.8915015736784
+      },
+      "0.5-1 m": {
+       "buildings": 1203.0,
+       "cropland_ha": 638.451424616389,
+       "people": 3194.7803711484958
+      },
+      "1-2 m": {
+       "buildings": 1177.0,
+       "cropland_ha": 1071.5638338876888,
+       "people": 1733.0167606307223
+      },
+      "over 2 m": {
+       "buildings": 1277.0,
+       "cropland_ha": 2088.8736750232056,
+       "people": 8185.009812743745
+      }
+     },
+     "total": {
+      "buildings": 5239.0,
+      "cropland_ha": 4395.054035973735,
+      "people": 16161.698446096641
+     }
+    }
+   },
+   "Sofala": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 24681.0,
+       "cropland_ha": 17731.40508563351,
+       "people": 70878.83788123433
+      },
+      "0.5-1 m": {
+       "buildings": 25625.0,
+       "cropland_ha": 16425.548022658564,
+       "people": 75187.21770072414
+      },
+      "1-2 m": {
+       "buildings": 65342.0,
+       "cropland_ha": 40714.72663971968,
+       "people": 188269.19565750944
+      },
+      "over 2 m": {
+       "buildings": 60363.0,
+       "cropland_ha": 68649.37840238959,
+       "people": 190685.7180057614
+      }
+     },
+     "total": {
+      "buildings": 176011.0,
+      "cropland_ha": 143521.05815040134,
+      "people": 525020.9692452293
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 24681.0,
+       "cropland_ha": 17731.40508563351,
+       "people": 70878.83788123433
+      },
+      "0.5-1 m": {
+       "buildings": 25625.0,
+       "cropland_ha": 16425.548022658564,
+       "people": 75187.21770072414
+      },
+      "1-2 m": {
+       "buildings": 65342.0,
+       "cropland_ha": 40714.72663971968,
+       "people": 188268.9906168236
+      },
+      "over 2 m": {
+       "buildings": 60362.0,
+       "cropland_ha": 68649.28982008249,
+       "people": 190683.4336184127
+      }
+     },
+     "total": {
+      "buildings": 176010.0,
+      "cropland_ha": 143520.96956809424,
+      "people": 525018.4798171947
+     }
+    }
+   },
+   "Tete": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 6238.0,
+       "cropland_ha": 4497.124630865641,
+       "people": 28269.024554567877
+      },
+      "0.5-1 m": {
+       "buildings": 10500.0,
+       "cropland_ha": 7989.342999837361,
+       "people": 47153.73091492304
+      },
+      "1-2 m": {
+       "buildings": 19710.0,
+       "cropland_ha": 20628.944513668306,
+       "people": 89253.32965722849
+      },
+      "over 2 m": {
+       "buildings": 11937.0,
+       "cropland_ha": 28101.436444996856,
+       "people": 47973.31315678
+      }
+     },
+     "total": {
+      "buildings": 48385.0,
+      "cropland_ha": 61216.848589368165,
+      "people": 212649.3982834994
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 6225.0,
+       "cropland_ha": 4492.6084584137425,
+       "people": 28191.279496804345
+      },
+      "0.5-1 m": {
+       "buildings": 10498.0,
+       "cropland_ha": 7986.058170850389,
+       "people": 47137.515414687485
+      },
+      "1-2 m": {
+       "buildings": 19702.0,
+       "cropland_ha": 20622.048085673712,
+       "people": 89215.36757149152
+      },
+      "over 2 m": {
+       "buildings": 11927.0,
+       "cropland_ha": 28042.511976080015,
+       "people": 47874.3911227434
+      }
+     },
+     "total": {
+      "buildings": 48352.0,
+      "cropland_ha": 61143.22669101786,
+      "people": 212418.55360572675
+     }
+    }
+   },
+   "Zamb\u00e9zia": {
+    "all_depths": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 24483.0,
+       "cropland_ha": 7425.516174767166,
+       "people": 78668.0523183026
+      },
+      "0.5-1 m": {
+       "buildings": 24029.0,
+       "cropland_ha": 12273.202533807606,
+       "people": 75896.77599525051
+      },
+      "1-2 m": {
+       "buildings": 37951.0,
+       "cropland_ha": 30855.884766672738,
+       "people": 118773.77827323595
+      },
+      "over 2 m": {
+       "buildings": 24614.0,
+       "cropland_ha": 28765.277156202123,
+       "people": 79321.65008911336
+      }
+     },
+     "total": {
+      "buildings": 111077.0,
+      "cropland_ha": 79319.88063144963,
+      "people": 352660.2566759024
+     }
+    },
+    "spurious_masked": {
+     "bands": {
+      "0-0.5 m": {
+       "buildings": 24452.0,
+       "cropland_ha": 7395.26840536017,
+       "people": 78549.5839710733
+      },
+      "0.5-1 m": {
+       "buildings": 23980.0,
+       "cropland_ha": 12239.822186026722,
+       "people": 75760.80017346602
+      },
+      "1-2 m": {
+       "buildings": 37876.0,
+       "cropland_ha": 30794.87517664302,
+       "people": 118558.84118087747
+      },
+      "over 2 m": {
+       "buildings": 24337.0,
+       "cropland_ha": 28439.608980117366,
+       "people": 78484.53180763246
+      }
+     },
+     "total": {
+      "buildings": 110645.0,
+      "cropland_ha": 78869.57474814728,
+      "people": 351353.75713304925
+     }
+    }
+   }
+  },
+  "rice_screen": {
+   "cells_flagged_by_period": {
+    "10": 54843,
+    "100": 64501,
+    "20": 58564,
+    "200": 66435,
+    "50": 62120,
+    "500": 68672,
+    "75": 63546
+   },
+   "depth_m": 1.0,
+   "duration": "not available: the published maps carry no duration; depth-only screen",
+   "hectares_at_or_over_depth": {
+    "Cabo Delgado": {
+     "10": {
+      "all_depths": 4175.536400443874,
+      "spurious_masked": 4175.536400443874
+     },
+     "100": {
+      "all_depths": 5671.545376700349,
+      "spurious_masked": 5671.545376700349
+     },
+     "20": {
+      "all_depths": 4717.854986583814,
+      "spurious_masked": 4717.854986583814
+     },
+     "200": {
+      "all_depths": 6042.46527988743,
+      "spurious_masked": 6042.46527988743
+     },
+     "50": {
+      "all_depths": 5281.645750868134,
+      "spurious_masked": 5281.645750868134
+     },
+     "500": {
+      "all_depths": 6468.443785325624,
+      "spurious_masked": 6468.443785325624
+     },
+     "75": {
+      "all_depths": 5509.759120599367,
+      "spurious_masked": 5509.759120599367
+     }
+    },
+    "Cidade de Maputo": {
+     "10": {
+      "all_depths": 22.08133658533916,
+      "spurious_masked": 22.08133658533916
+     },
+     "100": {
+      "all_depths": 105.8498787516728,
+      "spurious_masked": 105.8498787516728
+     },
+     "20": {
+      "all_depths": 45.470832898747176,
+      "spurious_masked": 45.470832898747176
+     },
+     "200": {
+      "all_depths": 123.7148715830408,
+      "spurious_masked": 123.7148715830408
+     },
+     "50": {
+      "all_depths": 80.37742146011442,
+      "spurious_masked": 80.37742146011442
+     },
+     "500": {
+      "all_depths": 142.3657628283836,
+      "spurious_masked": 142.3657628283836
+     },
+     "75": {
+      "all_depths": 93.76965490495786,
+      "spurious_masked": 93.76965490495786
+     }
+    },
+    "Gaza": {
+     "10": {
+      "all_depths": 84545.20086282166,
+      "spurious_masked": 84545.20086282166
+     },
+     "100": {
+      "all_depths": 96941.19925385993,
+      "spurious_masked": 96941.19925385993
+     },
+     "20": {
+      "all_depths": 90142.29846358951,
+      "spurious_masked": 90142.29846358951
+     },
+     "200": {
+      "all_depths": 99113.85625131428,
+      "spurious_masked": 99113.85625131428
+     },
+     "50": {
+      "all_depths": 94534.96293631522,
+      "spurious_masked": 94534.96293631522
+     },
+     "500": {
+      "all_depths": 101350.28848935803,
+      "spurious_masked": 101350.28848935803
+     },
+     "75": {
+      "all_depths": 96026.45126966434,
+      "spurious_masked": 96026.45126966434
+     }
+    },
+    "Inhambane": {
+     "10": {
+      "all_depths": 4299.385050981771,
+      "spurious_masked": 4296.336491196882
+     },
+     "100": {
+      "all_depths": 5990.7771236593835,
+      "spurious_masked": 5987.728563874494
+     },
+     "20": {
+      "all_depths": 4905.361216693185,
+      "spurious_masked": 4902.312656908296
+     },
+     "200": {
+      "all_depths": 6375.2234388832,
+      "spurious_masked": 6372.174879098311
+     },
+     "50": {
+      "all_depths": 5517.882095141336,
+      "spurious_masked": 5514.833535356447
+     },
+     "500": {
+      "all_depths": 6840.380308491178,
+      "spurious_masked": 6837.331748706289
+     },
+     "75": {
+      "all_depths": 5816.3094948106445,
+      "spurious_masked": 5813.260935025755
+     }
+    },
+    "Manica": {
+     "10": {
+      "all_depths": 7237.245519951917,
+      "spurious_masked": 6587.966119257733
+     },
+     "100": {
+      "all_depths": 10427.186413715594,
+      "spurious_masked": 9536.012592458166
+     },
+     "20": {
+      "all_depths": 8442.551224447787,
+      "spurious_masked": 7720.900854318403
+     },
+     "200": {
+      "all_depths": 10998.812365559861,
+      "spurious_masked": 10049.071045506746
+     },
+     "50": {
+      "all_depths": 9697.683478072286,
+      "spurious_masked": 8866.420772564597
+     },
+     "500": {
+      "all_depths": 11564.09959961567,
+      "spurious_masked": 10575.102784175426
+     },
+     "75": {
+      "all_depths": 10144.385281614028,
+      "spurious_masked": 9271.416475926526
+     }
+    },
+    "Maputo": {
+     "10": {
+      "all_depths": 20588.325400248636,
+      "spurious_masked": 20588.325400248636
+     },
+     "100": {
+      "all_depths": 28450.936701324303,
+      "spurious_masked": 28450.936701324303
+     },
+     "20": {
+      "all_depths": 23484.479146711063,
+      "spurious_masked": 23484.479146711063
+     },
+     "200": {
+      "all_depths": 29931.46319615515,
+      "spurious_masked": 29931.46319615515
+     },
+     "50": {
+      "all_depths": 26658.811570250895,
+      "spurious_masked": 26658.811570250895
+     },
+     "500": {
+      "all_depths": 31437.370826811064,
+      "spurious_masked": 31437.370826811064
+     },
+     "75": {
+      "all_depths": 27714.378216076642,
+      "spurious_masked": 27714.378216076642
+     }
+    },
+    "Nampula": {
+     "10": {
+      "all_depths": 5107.03266737517,
+      "spurious_masked": 5081.066095222719
+     },
+     "100": {
+      "all_depths": 7777.585308318026,
+      "spurious_masked": 7749.432894198224
+     },
+     "20": {
+      "all_depths": 6026.966068839654,
+      "spurious_masked": 5999.965539950877
+     },
+     "200": {
+      "all_depths": 8439.268326755613,
+      "spurious_masked": 8410.842982103117
+     },
+     "50": {
+      "all_depths": 7097.994795307517,
+      "spurious_masked": 7070.181713872589
+     },
+     "500": {
+      "all_depths": 9229.061387245543,
+      "spurious_masked": 9198.80225691013
+     },
+     "75": {
+      "all_depths": 7491.208733877167,
+      "spurious_masked": 7463.255052923225
+     }
+    },
+    "Niassa": {
+     "10": {
+      "all_depths": 2181.707851779647,
+      "spurious_masked": 2143.7174632288516
+     },
+     "100": {
+      "all_depths": 3201.2286760257557,
+      "spurious_masked": 3160.4375089108944
+     },
+     "20": {
+      "all_depths": 2532.204151859507,
+      "spurious_masked": 2492.95799669344
+     },
+     "200": {
+      "all_depths": 3439.8855932429433,
+      "spurious_masked": 3398.95270020701
+     },
+     "50": {
+      "all_depths": 2934.144958233461,
+      "spurious_masked": 2894.231192597188
+     },
+     "500": {
+      "all_depths": 3722.7872706074268,
+      "spurious_masked": 3680.351851839572
+     },
+     "75": {
+      "all_depths": 3091.0643725432456,
+      "spurious_masked": 3050.314989841543
+     }
+    },
+    "Sofala": {
+     "10": {
+      "all_depths": 70746.12737134192,
+      "spurious_masked": 70746.03878903482
+     },
+     "100": {
+      "all_depths": 109364.10504210927,
+      "spurious_masked": 109364.01645980217
+     },
+     "20": {
+      "all_depths": 88890.13818484452,
+      "spurious_masked": 88890.04960253742
+     },
+     "200": {
+      "all_depths": 114212.5722873658,
+      "spurious_masked": 114212.4837050587
+     },
+     "50": {
+      "all_depths": 102833.6867178427,
+      "spurious_masked": 102833.5981355356
+     },
+     "500": {
+      "all_depths": 119123.59212595504,
+      "spurious_masked": 119123.50354364794
+     },
+     "75": {
+      "all_depths": 106972.32744148839,
+      "spurious_masked": 106972.23885918129
+     }
+    },
+    "Tete": {
+     "10": {
+      "all_depths": 26471.591790927574,
+      "spurious_masked": 26414.288854737766
+     },
+     "100": {
+      "all_depths": 48730.38095866516,
+      "spurious_masked": 48664.56006175373
+     },
+     "20": {
+      "all_depths": 35162.308008768596,
+      "spurious_masked": 35101.22304282896
+     },
+     "200": {
+      "all_depths": 52607.95628419053,
+      "spurious_masked": 52539.90389842633
+     },
+     "50": {
+      "all_depths": 43750.14701910876,
+      "spurious_masked": 43686.731943878345
+     },
+     "500": {
+      "all_depths": 56421.59045984689,
+      "spurious_masked": 56350.34433642682
+     },
+     "75": {
+      "all_depths": 46754.46350926906,
+      "spurious_masked": 46690.21697312314
+     }
+    },
+    "Zamb\u00e9zia": {
+     "10": {
+      "all_depths": 33129.54821496084,
+      "spurious_masked": 32865.50099833496
+     },
+     "100": {
+      "all_depths": 59621.16192287486,
+      "spurious_masked": 59234.48415676039
+     },
+     "20": {
+      "all_depths": 43405.624471471645,
+      "spurious_masked": 43100.809649284
+     },
+     "200": {
+      "all_depths": 64018.96202669479,
+      "spurious_masked": 63603.53962365165
+     },
+     "50": {
+      "all_depths": 54176.85322935786,
+      "spurious_masked": 53822.199191853404
+     },
+     "500": {
+      "all_depths": 68917.80344870314,
+      "spurious_masked": 68454.56539732963
+     },
+     "75": {
+      "all_depths": 57488.537447677925,
+      "spurious_masked": 57113.31985296495
+     }
+    }
+   },
+   "hectares_total": {
+    "Cabo Delgado": 307050.33946278226,
+    "Cidade de Maputo": 501.6479392591864,
+    "Gaza": 211547.89956813725,
+    "Inhambane": 151582.32234246284,
+    "Manica": 412310.98814988136,
+    "Maputo": 94716.13427443663,
+    "Nampula": 663098.6848138925,
+    "Niassa": 546419.1165482178,
+    "Sofala": 408344.3342797309,
+    "Tete": 947654.1721755927,
+    "Zamb\u00e9zia": 1155143.3086347478
+   },
+   "label": "cropland, rice not separated",
+   "source": "worldcover-cropland"
+  }
+ },
+ "title": "Mozambique: flood exposure by province, return period and depth band"
+}

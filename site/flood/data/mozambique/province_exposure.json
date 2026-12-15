@@ -1,0 +1,6733 @@
+{
+ "buildings_footprints_complete":"false where the coverage check flags the province",
+ "cropland":"cropland, rice not separated",
+ "disclaimer":"Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.",
+ "permanent_water":"excluded",
+ "rows":[
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1185.92,
+   "depth_band":"0-0.5 m",
+   "people":3419.9,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1185.92,
+   "depth_band":"0-0.5 m",
+   "people":3419.9,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1057.91,
+   "depth_band":"0.5-1 m",
+   "people":2498.6,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1057.91,
+   "depth_band":"0.5-1 m",
+   "people":2498.6,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1759.56,
+   "depth_band":"1-2 m",
+   "people":2508.5,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1759.56,
+   "depth_band":"1-2 m",
+   "people":2508.5,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":13,
+   "buildings_footprints_complete":false,
+   "cropland_ha":2415.97,
+   "depth_band":"over 2 m",
+   "people":1387.4,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":13,
+   "buildings_footprints_complete":false,
+   "cropland_ha":2415.97,
+   "depth_band":"over 2 m",
+   "people":1387.4,
+   "province":"Cabo Delgado",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1133.81,
+   "depth_band":"0-0.5 m",
+   "people":4413.1,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1133.81,
+   "depth_band":"0-0.5 m",
+   "people":4413.1,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1092.69,
+   "depth_band":"0.5-1 m",
+   "people":2836.7,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1092.69,
+   "depth_band":"0.5-1 m",
+   "people":2836.7,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1811.81,
+   "depth_band":"1-2 m",
+   "people":3559.1,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1811.81,
+   "depth_band":"1-2 m",
+   "people":3559.1,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":13,
+   "buildings_footprints_complete":false,
+   "cropland_ha":2906.04,
+   "depth_band":"over 2 m",
+   "people":2223.7,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":13,
+   "buildings_footprints_complete":false,
+   "cropland_ha":2906.04,
+   "depth_band":"over 2 m",
+   "people":2223.7,
+   "province":"Cabo Delgado",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1098.54,
+   "depth_band":"0-0.5 m",
+   "people":4248.8,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1098.54,
+   "depth_band":"0-0.5 m",
+   "people":4248.8,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1145.29,
+   "depth_band":"0.5-1 m",
+   "people":3342.7,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1145.29,
+   "depth_band":"0.5-1 m",
+   "people":3342.7,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1783.04,
+   "depth_band":"1-2 m",
+   "people":4586.8,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1783.04,
+   "depth_band":"1-2 m",
+   "people":4586.8,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":14,
+   "buildings_footprints_complete":false,
+   "cropland_ha":3498.6,
+   "depth_band":"over 2 m",
+   "people":3726.9,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":14,
+   "buildings_footprints_complete":false,
+   "cropland_ha":3498.6,
+   "depth_band":"over 2 m",
+   "people":3726.9,
+   "province":"Cabo Delgado",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1102.97,
+   "depth_band":"0-0.5 m",
+   "people":3983.0,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1102.97,
+   "depth_band":"0-0.5 m",
+   "people":3983.0,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1139.66,
+   "depth_band":"0.5-1 m",
+   "people":3813.8,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1139.66,
+   "depth_band":"0.5-1 m",
+   "people":3813.8,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1783.83,
+   "depth_band":"1-2 m",
+   "people":4495.7,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1783.83,
+   "depth_band":"1-2 m",
+   "people":4495.7,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":16,
+   "buildings_footprints_complete":false,
+   "cropland_ha":3725.93,
+   "depth_band":"over 2 m",
+   "people":4561.4,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":16,
+   "buildings_footprints_complete":false,
+   "cropland_ha":3725.93,
+   "depth_band":"over 2 m",
+   "people":4561.4,
+   "province":"Cabo Delgado",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1088.69,
+   "depth_band":"0-0.5 m",
+   "people":4274.0,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1088.69,
+   "depth_band":"0-0.5 m",
+   "people":4274.0,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1139.66,
+   "depth_band":"0.5-1 m",
+   "people":3813.1,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1139.66,
+   "depth_band":"0.5-1 m",
+   "people":3813.1,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1785.42,
+   "depth_band":"1-2 m",
+   "people":4575.1,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1785.42,
+   "depth_band":"1-2 m",
+   "people":4575.1,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":16,
+   "buildings_footprints_complete":false,
+   "cropland_ha":3886.13,
+   "depth_band":"over 2 m",
+   "people":5170.3,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":16,
+   "buildings_footprints_complete":false,
+   "cropland_ha":3886.13,
+   "depth_band":"over 2 m",
+   "people":5170.3,
+   "province":"Cabo Delgado",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1059.57,
+   "depth_band":"0-0.5 m",
+   "people":4722.5,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1059.57,
+   "depth_band":"0-0.5 m",
+   "people":4722.5,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1141.34,
+   "depth_band":"0.5-1 m",
+   "people":3457.9,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1141.34,
+   "depth_band":"0.5-1 m",
+   "people":3457.9,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1820.8,
+   "depth_band":"1-2 m",
+   "people":5419.7,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1820.8,
+   "depth_band":"1-2 m",
+   "people":5419.7,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":16,
+   "buildings_footprints_complete":false,
+   "cropland_ha":4221.66,
+   "depth_band":"over 2 m",
+   "people":6255.7,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":16,
+   "buildings_footprints_complete":false,
+   "cropland_ha":4221.66,
+   "depth_band":"over 2 m",
+   "people":6255.7,
+   "province":"Cabo Delgado",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1073.42,
+   "depth_band":"0-0.5 m",
+   "people":5499.9,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1073.42,
+   "depth_band":"0-0.5 m",
+   "people":5499.9,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1129.3,
+   "depth_band":"0.5-1 m",
+   "people":4000.9,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":0,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1129.3,
+   "depth_band":"0.5-1 m",
+   "people":4000.9,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1815.64,
+   "depth_band":"1-2 m",
+   "people":5555.7,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1,
+   "buildings_footprints_complete":false,
+   "cropland_ha":1815.64,
+   "depth_band":"1-2 m",
+   "people":5555.7,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":17,
+   "buildings_footprints_complete":false,
+   "cropland_ha":4652.8,
+   "depth_band":"over 2 m",
+   "people":7968.0,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":17,
+   "buildings_footprints_complete":false,
+   "cropland_ha":4652.8,
+   "depth_band":"over 2 m",
+   "people":7968.0,
+   "province":"Cabo Delgado",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2038,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20.88,
+   "depth_band":"0-0.5 m",
+   "people":4109.8,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2038,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20.88,
+   "depth_band":"0-0.5 m",
+   "people":4109.8,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1643,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17.61,
+   "depth_band":"0.5-1 m",
+   "people":2207.9,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1643,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17.61,
+   "depth_band":"0.5-1 m",
+   "people":2207.9,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1160,
+   "buildings_footprints_complete":true,
+   "cropland_ha":21.95,
+   "depth_band":"1-2 m",
+   "people":1196.0,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1160,
+   "buildings_footprints_complete":true,
+   "cropland_ha":21.95,
+   "depth_band":"1-2 m",
+   "people":1196.0,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":88,
+   "buildings_footprints_complete":true,
+   "cropland_ha":0.13,
+   "depth_band":"over 2 m",
+   "people":528.0,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":88,
+   "buildings_footprints_complete":true,
+   "cropland_ha":0.13,
+   "depth_band":"over 2 m",
+   "people":528.0,
+   "province":"Cidade de Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3211,
+   "buildings_footprints_complete":true,
+   "cropland_ha":14.35,
+   "depth_band":"0-0.5 m",
+   "people":9343.8,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3211,
+   "buildings_footprints_complete":true,
+   "cropland_ha":14.35,
+   "depth_band":"0-0.5 m",
+   "people":9343.8,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4372,
+   "buildings_footprints_complete":true,
+   "cropland_ha":29.01,
+   "depth_band":"0.5-1 m",
+   "people":10326.0,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4372,
+   "buildings_footprints_complete":true,
+   "cropland_ha":29.01,
+   "depth_band":"0.5-1 m",
+   "people":10326.0,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3764,
+   "buildings_footprints_complete":true,
+   "cropland_ha":34.64,
+   "depth_band":"1-2 m",
+   "people":6510.9,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3764,
+   "buildings_footprints_complete":true,
+   "cropland_ha":34.64,
+   "depth_band":"1-2 m",
+   "people":6510.9,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":416,
+   "buildings_footprints_complete":true,
+   "cropland_ha":10.83,
+   "depth_band":"over 2 m",
+   "people":866.6,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":416,
+   "buildings_footprints_complete":true,
+   "cropland_ha":10.83,
+   "depth_band":"over 2 m",
+   "people":866.6,
+   "province":"Cidade de Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4317,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18.01,
+   "depth_band":"0-0.5 m",
+   "people":11665.3,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4317,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18.01,
+   "depth_band":"0-0.5 m",
+   "people":11665.3,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4317,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23.01,
+   "depth_band":"0.5-1 m",
+   "people":12560.4,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4317,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23.01,
+   "depth_band":"0.5-1 m",
+   "people":12560.4,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7442,
+   "buildings_footprints_complete":true,
+   "cropland_ha":52.45,
+   "depth_band":"1-2 m",
+   "people":17093.2,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7442,
+   "buildings_footprints_complete":true,
+   "cropland_ha":52.45,
+   "depth_band":"1-2 m",
+   "people":17093.2,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1943,
+   "buildings_footprints_complete":true,
+   "cropland_ha":27.93,
+   "depth_band":"over 2 m",
+   "people":3271.9,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1943,
+   "buildings_footprints_complete":true,
+   "cropland_ha":27.93,
+   "depth_band":"over 2 m",
+   "people":3271.9,
+   "province":"Cidade de Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3966,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18.59,
+   "depth_band":"0-0.5 m",
+   "people":12083.9,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3966,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18.59,
+   "depth_band":"0-0.5 m",
+   "people":12083.9,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5022,
+   "buildings_footprints_complete":true,
+   "cropland_ha":26.77,
+   "depth_band":"0.5-1 m",
+   "people":13081.1,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5022,
+   "buildings_footprints_complete":true,
+   "cropland_ha":26.77,
+   "depth_band":"0.5-1 m",
+   "people":13081.1,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8794,
+   "buildings_footprints_complete":true,
+   "cropland_ha":58.17,
+   "depth_band":"1-2 m",
+   "people":22730.0,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8794,
+   "buildings_footprints_complete":true,
+   "cropland_ha":58.17,
+   "depth_band":"1-2 m",
+   "people":22730.0,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2665,
+   "buildings_footprints_complete":true,
+   "cropland_ha":35.6,
+   "depth_band":"over 2 m",
+   "people":4606.1,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2665,
+   "buildings_footprints_complete":true,
+   "cropland_ha":35.6,
+   "depth_band":"over 2 m",
+   "people":4606.1,
+   "province":"Cidade de Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3208,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16.03,
+   "depth_band":"0-0.5 m",
+   "people":9001.6,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3208,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16.03,
+   "depth_band":"0-0.5 m",
+   "people":9001.6,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5350,
+   "buildings_footprints_complete":true,
+   "cropland_ha":25.3,
+   "depth_band":"0.5-1 m",
+   "people":14755.4,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5350,
+   "buildings_footprints_complete":true,
+   "cropland_ha":25.3,
+   "depth_band":"0.5-1 m",
+   "people":14755.4,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9000,
+   "buildings_footprints_complete":true,
+   "cropland_ha":59.99,
+   "depth_band":"1-2 m",
+   "people":24293.6,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9000,
+   "buildings_footprints_complete":true,
+   "cropland_ha":59.99,
+   "depth_band":"1-2 m",
+   "people":24293.6,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4149,
+   "buildings_footprints_complete":true,
+   "cropland_ha":45.86,
+   "depth_band":"over 2 m",
+   "people":7525.2,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4149,
+   "buildings_footprints_complete":true,
+   "cropland_ha":45.86,
+   "depth_band":"over 2 m",
+   "people":7525.2,
+   "province":"Cidade de Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3906,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9.97,
+   "depth_band":"0-0.5 m",
+   "people":10515.6,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3906,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9.97,
+   "depth_band":"0-0.5 m",
+   "people":10515.6,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4086,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23.67,
+   "depth_band":"0.5-1 m",
+   "people":11792.8,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4086,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23.67,
+   "depth_band":"0.5-1 m",
+   "people":11792.8,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10103,
+   "buildings_footprints_complete":true,
+   "cropland_ha":49.76,
+   "depth_band":"1-2 m",
+   "people":29045.2,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10103,
+   "buildings_footprints_complete":true,
+   "cropland_ha":49.76,
+   "depth_band":"1-2 m",
+   "people":29045.2,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7436,
+   "buildings_footprints_complete":true,
+   "cropland_ha":73.95,
+   "depth_band":"over 2 m",
+   "people":14704.8,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7436,
+   "buildings_footprints_complete":true,
+   "cropland_ha":73.95,
+   "depth_band":"over 2 m",
+   "people":14704.8,
+   "province":"Cidade de Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4102,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7.17,
+   "depth_band":"0-0.5 m",
+   "people":12732.2,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4102,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7.17,
+   "depth_band":"0-0.5 m",
+   "people":12732.2,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4348,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13.7,
+   "depth_band":"0.5-1 m",
+   "people":11862.0,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4348,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13.7,
+   "depth_band":"0.5-1 m",
+   "people":11862.0,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9582,
+   "buildings_footprints_complete":true,
+   "cropland_ha":46.59,
+   "depth_band":"1-2 m",
+   "people":26818.6,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9582,
+   "buildings_footprints_complete":true,
+   "cropland_ha":46.59,
+   "depth_band":"1-2 m",
+   "people":26818.6,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11475,
+   "buildings_footprints_complete":true,
+   "cropland_ha":95.78,
+   "depth_band":"over 2 m",
+   "people":27317.9,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11475,
+   "buildings_footprints_complete":true,
+   "cropland_ha":95.78,
+   "depth_band":"over 2 m",
+   "people":27317.9,
+   "province":"Cidade de Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24274,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5198.02,
+   "depth_band":"0-0.5 m",
+   "people":31840.8,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24274,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5198.02,
+   "depth_band":"0-0.5 m",
+   "people":31840.8,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23442,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7073.8,
+   "depth_band":"0.5-1 m",
+   "people":28910.4,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23442,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7073.8,
+   "depth_band":"0.5-1 m",
+   "people":28910.4,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24051,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19479.88,
+   "depth_band":"1-2 m",
+   "people":26471.0,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24051,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19479.88,
+   "depth_band":"1-2 m",
+   "people":26471.0,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":33971,
+   "buildings_footprints_complete":true,
+   "cropland_ha":65065.32,
+   "depth_band":"over 2 m",
+   "people":38395.0,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":33971,
+   "buildings_footprints_complete":true,
+   "cropland_ha":65065.32,
+   "depth_band":"over 2 m",
+   "people":38395.0,
+   "province":"Gaza",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":27068,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4551.01,
+   "depth_band":"0-0.5 m",
+   "people":34740.7,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":27068,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4551.01,
+   "depth_band":"0-0.5 m",
+   "people":34740.7,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":27636,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6232.65,
+   "depth_band":"0.5-1 m",
+   "people":35335.0,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":27636,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6232.65,
+   "depth_band":"0.5-1 m",
+   "people":35335.0,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":28421,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16935.49,
+   "depth_band":"1-2 m",
+   "people":32234.9,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":28421,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16935.49,
+   "depth_band":"1-2 m",
+   "people":32234.9,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":41895,
+   "buildings_footprints_complete":true,
+   "cropland_ha":73206.81,
+   "depth_band":"over 2 m",
+   "people":46399.2,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":41895,
+   "buildings_footprints_complete":true,
+   "cropland_ha":73206.81,
+   "depth_band":"over 2 m",
+   "people":46399.2,
+   "province":"Gaza",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":25874,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4051.19,
+   "depth_band":"0-0.5 m",
+   "people":33986.2,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":25874,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4051.19,
+   "depth_band":"0-0.5 m",
+   "people":33986.2,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":31799,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5273.05,
+   "depth_band":"0.5-1 m",
+   "people":40115.7,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":31799,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5273.05,
+   "depth_band":"0.5-1 m",
+   "people":40115.7,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":36676,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13514.7,
+   "depth_band":"1-2 m",
+   "people":44088.5,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":36676,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13514.7,
+   "depth_band":"1-2 m",
+   "people":44088.5,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":50956,
+   "buildings_footprints_complete":true,
+   "cropland_ha":81020.26,
+   "depth_band":"over 2 m",
+   "people":56408.2,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":50956,
+   "buildings_footprints_complete":true,
+   "cropland_ha":81020.26,
+   "depth_band":"over 2 m",
+   "people":56408.2,
+   "province":"Gaza",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":26420,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3818.14,
+   "depth_band":"0-0.5 m",
+   "people":35266.5,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":26420,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3818.14,
+   "depth_band":"0-0.5 m",
+   "people":35266.5,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":31313,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5071.8,
+   "depth_band":"0.5-1 m",
+   "people":39983.0,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":31313,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5071.8,
+   "depth_band":"0.5-1 m",
+   "people":39983.0,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":40765,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12541.02,
+   "depth_band":"1-2 m",
+   "people":49817.4,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":40765,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12541.02,
+   "depth_band":"1-2 m",
+   "people":49817.4,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":54616,
+   "buildings_footprints_complete":true,
+   "cropland_ha":83485.43,
+   "depth_band":"over 2 m",
+   "people":60725.0,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":54616,
+   "buildings_footprints_complete":true,
+   "cropland_ha":83485.43,
+   "depth_band":"over 2 m",
+   "people":60725.0,
+   "province":"Gaza",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":25497,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3584.72,
+   "depth_band":"0-0.5 m",
+   "people":35066.0,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":25497,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3584.72,
+   "depth_band":"0-0.5 m",
+   "people":35066.0,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":31285,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5002.33,
+   "depth_band":"0.5-1 m",
+   "people":39127.5,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":31285,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5002.33,
+   "depth_band":"0.5-1 m",
+   "people":39127.5,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":43258,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11986.73,
+   "depth_band":"1-2 m",
+   "people":53664.7,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":43258,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11986.73,
+   "depth_band":"1-2 m",
+   "people":53664.7,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":57606,
+   "buildings_footprints_complete":true,
+   "cropland_ha":84954.47,
+   "depth_band":"over 2 m",
+   "people":64158.8,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":57606,
+   "buildings_footprints_complete":true,
+   "cropland_ha":84954.47,
+   "depth_band":"over 2 m",
+   "people":64158.8,
+   "province":"Gaza",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24418,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3201.21,
+   "depth_band":"0-0.5 m",
+   "people":32778.4,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24418,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3201.21,
+   "depth_band":"0-0.5 m",
+   "people":32778.4,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":29821,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4447.1,
+   "depth_band":"0.5-1 m",
+   "people":37837.3,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":29821,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4447.1,
+   "depth_band":"0.5-1 m",
+   "people":37837.3,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":48210,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11014.08,
+   "depth_band":"1-2 m",
+   "people":60258.6,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":48210,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11014.08,
+   "depth_band":"1-2 m",
+   "people":60258.6,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":64856,
+   "buildings_footprints_complete":true,
+   "cropland_ha":88099.78,
+   "depth_band":"over 2 m",
+   "people":72851.0,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":64856,
+   "buildings_footprints_complete":true,
+   "cropland_ha":88099.78,
+   "depth_band":"over 2 m",
+   "people":72851.0,
+   "province":"Gaza",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":20690,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2802.72,
+   "depth_band":"0-0.5 m",
+   "people":28583.3,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":20690,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2802.72,
+   "depth_band":"0-0.5 m",
+   "people":28583.3,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":29258,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3844.97,
+   "depth_band":"0.5-1 m",
+   "people":37643.0,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":29258,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3844.97,
+   "depth_band":"0.5-1 m",
+   "people":37643.0,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":52103,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9569.37,
+   "depth_band":"1-2 m",
+   "people":65779.7,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":52103,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9569.37,
+   "depth_band":"1-2 m",
+   "people":65779.7,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":75106,
+   "buildings_footprints_complete":true,
+   "cropland_ha":91780.92,
+   "depth_band":"over 2 m",
+   "people":85432.9,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":75106,
+   "buildings_footprints_complete":true,
+   "cropland_ha":91780.92,
+   "depth_band":"over 2 m",
+   "people":85432.9,
+   "province":"Gaza",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3297,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1684.44,
+   "depth_band":"0-0.5 m",
+   "people":5159.0,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3297,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1684.44,
+   "depth_band":"0-0.5 m",
+   "people":5158.9,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3491,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1697.96,
+   "depth_band":"0.5-1 m",
+   "people":5027.0,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3487,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1697.96,
+   "depth_band":"0.5-1 m",
+   "people":5026.6,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4550,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2243.53,
+   "depth_band":"1-2 m",
+   "people":5817.6,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4550,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2243.53,
+   "depth_band":"1-2 m",
+   "people":5817.2,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2613,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2055.86,
+   "depth_band":"over 2 m",
+   "people":2950.9,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2562,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2052.81,
+   "depth_band":"over 2 m",
+   "people":2929.2,
+   "province":"Inhambane",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3448,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1617.97,
+   "depth_band":"0-0.5 m",
+   "people":5524.2,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3448,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1617.97,
+   "depth_band":"0-0.5 m",
+   "people":5524.2,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3649,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1718.91,
+   "depth_band":"0.5-1 m",
+   "people":5369.3,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3645,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1718.91,
+   "depth_band":"0.5-1 m",
+   "people":5368.9,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5263,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2285.1,
+   "depth_band":"1-2 m",
+   "people":6931.0,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5263,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2285.1,
+   "depth_band":"1-2 m",
+   "people":6930.9,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3553,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2620.26,
+   "depth_band":"over 2 m",
+   "people":4218.4,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3502,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2617.21,
+   "depth_band":"over 2 m",
+   "people":4196.4,
+   "province":"Inhambane",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4062,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1497.46,
+   "depth_band":"0-0.5 m",
+   "people":6186.1,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4062,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1497.46,
+   "depth_band":"0-0.5 m",
+   "people":6185.8,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3619,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1805.54,
+   "depth_band":"0.5-1 m",
+   "people":5458.9,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3619,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1805.54,
+   "depth_band":"0.5-1 m",
+   "people":5458.9,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5377,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1997.45,
+   "depth_band":"1-2 m",
+   "people":7489.0,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5373,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1997.45,
+   "depth_band":"1-2 m",
+   "people":7488.7,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5392,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3520.43,
+   "depth_band":"over 2 m",
+   "people":6449.0,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5341,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3517.38,
+   "depth_band":"over 2 m",
+   "people":6426.8,
+   "province":"Inhambane",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4020,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1451.14,
+   "depth_band":"0-0.5 m",
+   "people":6182.5,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4020,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1451.14,
+   "depth_band":"0-0.5 m",
+   "people":6182.1,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3840,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1792.48,
+   "depth_band":"0.5-1 m",
+   "people":5805.3,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3840,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1792.48,
+   "depth_band":"0.5-1 m",
+   "people":5805.3,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5498,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2082.17,
+   "depth_band":"1-2 m",
+   "people":7758.2,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5494,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2082.17,
+   "depth_band":"1-2 m",
+   "people":7757.9,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":6055,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3734.14,
+   "depth_band":"over 2 m",
+   "people":7289.6,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":6004,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3731.09,
+   "depth_band":"over 2 m",
+   "people":7267.5,
+   "province":"Inhambane",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3840,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1435.25,
+   "depth_band":"0-0.5 m",
+   "people":5918.4,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3840,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1435.25,
+   "depth_band":"0-0.5 m",
+   "people":5918.0,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4031,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1791.48,
+   "depth_band":"0.5-1 m",
+   "people":6279.6,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4031,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1791.48,
+   "depth_band":"0.5-1 m",
+   "people":6279.6,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5754,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2116.71,
+   "depth_band":"1-2 m",
+   "people":7957.4,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5750,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2116.71,
+   "depth_band":"1-2 m",
+   "people":7957.1,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":6376,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3874.06,
+   "depth_band":"over 2 m",
+   "people":7788.4,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":6325,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3871.01,
+   "depth_band":"over 2 m",
+   "people":7766.2,
+   "province":"Inhambane",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3717,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1385.4,
+   "depth_band":"0-0.5 m",
+   "people":5933.3,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3717,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1385.4,
+   "depth_band":"0-0.5 m",
+   "people":5932.7,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4111,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1792.54,
+   "depth_band":"0.5-1 m",
+   "people":6365.5,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4111,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1792.54,
+   "depth_band":"0.5-1 m",
+   "people":6365.1,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5721,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2139.19,
+   "depth_band":"1-2 m",
+   "people":7941.4,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5717,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2139.19,
+   "depth_band":"1-2 m",
+   "people":7941.0,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7654,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4236.03,
+   "depth_band":"over 2 m",
+   "people":9623.4,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7603,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4232.98,
+   "depth_band":"over 2 m",
+   "people":9601.3,
+   "province":"Inhambane",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3668,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1271.16,
+   "depth_band":"0-0.5 m",
+   "people":5925.6,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3668,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1271.16,
+   "depth_band":"0-0.5 m",
+   "people":5925.1,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4295,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1804.7,
+   "depth_band":"0.5-1 m",
+   "people":6240.8,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4295,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1804.7,
+   "depth_band":"0.5-1 m",
+   "people":6240.4,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5837,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2181.31,
+   "depth_band":"1-2 m",
+   "people":8276.7,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5833,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2181.31,
+   "depth_band":"1-2 m",
+   "people":8276.3,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9186,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4659.07,
+   "depth_band":"over 2 m",
+   "people":11888.5,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9135,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4656.02,
+   "depth_band":"over 2 m",
+   "people":11866.4,
+   "province":"Inhambane",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":878,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1481.64,
+   "depth_band":"0-0.5 m",
+   "people":2400.9,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":834,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1432.06,
+   "depth_band":"0-0.5 m",
+   "people":2217.1,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":683,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1446.31,
+   "depth_band":"0.5-1 m",
+   "people":2400.8,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":633,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1394.23,
+   "depth_band":"0.5-1 m",
+   "people":2212.0,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":898,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2548.93,
+   "depth_band":"1-2 m",
+   "people":2922.1,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":834,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2430.74,
+   "depth_band":"1-2 m",
+   "people":2589.9,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1034,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4688.32,
+   "depth_band":"over 2 m",
+   "people":3619.3,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":915,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4157.22,
+   "depth_band":"over 2 m",
+   "people":2886.2,
+   "province":"Manica",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1074,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1454.54,
+   "depth_band":"0-0.5 m",
+   "people":3156.2,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":976,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1397.8,
+   "depth_band":"0-0.5 m",
+   "people":2848.4,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":997,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1353.98,
+   "depth_band":"0.5-1 m",
+   "people":3087.0,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":919,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1282.07,
+   "depth_band":"0.5-1 m",
+   "people":2821.4,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1159,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2472.62,
+   "depth_band":"1-2 m",
+   "people":3927.6,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1056,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2358.4,
+   "depth_band":"1-2 m",
+   "people":3519.8,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1618,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5969.93,
+   "depth_band":"over 2 m",
+   "people":5281.0,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1449,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5362.5,
+   "depth_band":"over 2 m",
+   "people":4265.9,
+   "province":"Manica",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1188,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1305.14,
+   "depth_band":"0-0.5 m",
+   "people":3432.3,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1111,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1253.27,
+   "depth_band":"0-0.5 m",
+   "people":3187.4,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":965,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1310.57,
+   "depth_band":"0.5-1 m",
+   "people":3056.8,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":887,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1243.62,
+   "depth_band":"0.5-1 m",
+   "people":2797.9,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1849,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2362.52,
+   "depth_band":"1-2 m",
+   "people":5759.1,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1698,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2222.79,
+   "depth_band":"1-2 m",
+   "people":5166.0,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2434,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7335.17,
+   "depth_band":"over 2 m",
+   "people":7856.1,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2170,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6643.63,
+   "depth_band":"over 2 m",
+   "people":6550.8,
+   "province":"Manica",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1066,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1278.65,
+   "depth_band":"0-0.5 m",
+   "people":3138.0,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1017,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1229.46,
+   "depth_band":"0-0.5 m",
+   "people":2883.3,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1097,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1223.55,
+   "depth_band":"0.5-1 m",
+   "people":3506.1,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1012,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1160.47,
+   "depth_band":"0.5-1 m",
+   "people":3232.2,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1952,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2271.44,
+   "depth_band":"1-2 m",
+   "people":6157.7,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1783,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2125.45,
+   "depth_band":"1-2 m",
+   "people":5566.8,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2850,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7872.95,
+   "depth_band":"over 2 m",
+   "people":9083.7,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2548,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7145.96,
+   "depth_band":"over 2 m",
+   "people":7586.3,
+   "province":"Manica",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1120,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1260.44,
+   "depth_band":"0-0.5 m",
+   "people":3342.2,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1041,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1208.01,
+   "depth_band":"0-0.5 m",
+   "people":3073.3,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1108,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1168.53,
+   "depth_band":"0.5-1 m",
+   "people":3394.9,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1018,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1103.63,
+   "depth_band":"0.5-1 m",
+   "people":3049.1,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1930,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2200.73,
+   "depth_band":"1-2 m",
+   "people":6227.2,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1778,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2064.14,
+   "depth_band":"1-2 m",
+   "people":5699.6,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3229,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8226.46,
+   "depth_band":"over 2 m",
+   "people":10219.1,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2886,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7471.87,
+   "depth_band":"over 2 m",
+   "people":8588.8,
+   "province":"Manica",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1373,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1241.14,
+   "depth_band":"0-0.5 m",
+   "people":3589.6,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1288,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1186.77,
+   "depth_band":"0-0.5 m",
+   "people":3294.4,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1095,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1073.99,
+   "depth_band":"0.5-1 m",
+   "people":3537.8,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1003,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1025.56,
+   "depth_band":"0.5-1 m",
+   "people":3225.5,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1975,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2073.32,
+   "depth_band":"1-2 m",
+   "people":6504.8,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1812,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1939.06,
+   "depth_band":"1-2 m",
+   "people":5916.0,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4005,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8925.49,
+   "depth_band":"over 2 m",
+   "people":12560.1,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3596,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8110.01,
+   "depth_band":"over 2 m",
+   "people":10703.7,
+   "province":"Manica",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1432,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1164.68,
+   "depth_band":"0-0.5 m",
+   "people":3977.6,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1367,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1124.39,
+   "depth_band":"0-0.5 m",
+   "people":3736.7,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1187,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1059.34,
+   "depth_band":"0.5-1 m",
+   "people":3641.6,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1092,
+   "buildings_footprints_complete":true,
+   "cropland_ha":997.69,
+   "depth_band":"0.5-1 m",
+   "people":3302.8,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2000,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1885.97,
+   "depth_band":"1-2 m",
+   "people":6592.1,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1819,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1772.85,
+   "depth_band":"1-2 m",
+   "people":5979.9,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5094,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9678.13,
+   "depth_band":"over 2 m",
+   "people":16017.0,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4611,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8802.25,
+   "depth_band":"over 2 m",
+   "people":13889.2,
+   "province":"Manica",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10162,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4772.92,
+   "depth_band":"0-0.5 m",
+   "people":13862.3,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10162,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4772.92,
+   "depth_band":"0-0.5 m",
+   "people":13862.3,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8996,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7464.5,
+   "depth_band":"0.5-1 m",
+   "people":13308.8,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8996,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7464.5,
+   "depth_band":"0.5-1 m",
+   "people":13308.8,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7373,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11646.35,
+   "depth_band":"1-2 m",
+   "people":10799.2,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7373,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11646.35,
+   "depth_band":"1-2 m",
+   "people":10799.2,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1760,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8941.98,
+   "depth_band":"over 2 m",
+   "people":2393.5,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1760,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8941.98,
+   "depth_band":"over 2 m",
+   "people":2393.5,
+   "province":"Maputo",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9834,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3979.55,
+   "depth_band":"0-0.5 m",
+   "people":13627.3,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9834,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3979.55,
+   "depth_band":"0-0.5 m",
+   "people":13627.3,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10528,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6921.93,
+   "depth_band":"0.5-1 m",
+   "people":14765.5,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10528,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6921.93,
+   "depth_band":"0.5-1 m",
+   "people":14765.5,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10074,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12624.5,
+   "depth_band":"1-2 m",
+   "people":14604.8,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10074,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12624.5,
+   "depth_band":"1-2 m",
+   "people":14604.8,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2760,
+   "buildings_footprints_complete":true,
+   "cropland_ha":10859.98,
+   "depth_band":"over 2 m",
+   "people":3393.9,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2760,
+   "buildings_footprints_complete":true,
+   "cropland_ha":10859.98,
+   "depth_band":"over 2 m",
+   "people":3393.9,
+   "province":"Maputo",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10202,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3158.18,
+   "depth_band":"0-0.5 m",
+   "people":13622.9,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10202,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3158.18,
+   "depth_band":"0-0.5 m",
+   "people":13622.9,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10838,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5914.72,
+   "depth_band":"0.5-1 m",
+   "people":15173.8,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10838,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5914.72,
+   "depth_band":"0.5-1 m",
+   "people":15173.8,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":12701,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13126.99,
+   "depth_band":"1-2 m",
+   "people":18281.9,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":12701,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13126.99,
+   "depth_band":"1-2 m",
+   "people":18281.9,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4685,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13531.82,
+   "depth_band":"over 2 m",
+   "people":5194.2,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4685,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13531.82,
+   "depth_band":"over 2 m",
+   "people":5194.2,
+   "province":"Maputo",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9992,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2934.16,
+   "depth_band":"0-0.5 m",
+   "people":13095.4,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9992,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2934.16,
+   "depth_band":"0-0.5 m",
+   "people":13095.4,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11244,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5570.97,
+   "depth_band":"0.5-1 m",
+   "people":15413.7,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11244,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5570.97,
+   "depth_band":"0.5-1 m",
+   "people":15413.7,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":13452,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13056.94,
+   "depth_band":"1-2 m",
+   "people":19756.6,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":13452,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13056.94,
+   "depth_band":"1-2 m",
+   "people":19756.6,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5658,
+   "buildings_footprints_complete":true,
+   "cropland_ha":14657.43,
+   "depth_band":"over 2 m",
+   "people":5945.5,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5658,
+   "buildings_footprints_complete":true,
+   "cropland_ha":14657.43,
+   "depth_band":"over 2 m",
+   "people":5945.5,
+   "province":"Maputo",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9988,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2789.5,
+   "depth_band":"0-0.5 m",
+   "people":12879.1,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9988,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2789.5,
+   "depth_band":"0-0.5 m",
+   "people":12879.1,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11397,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5332.11,
+   "depth_band":"0.5-1 m",
+   "people":15713.9,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11397,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5332.11,
+   "depth_band":"0.5-1 m",
+   "people":15713.9,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":14017,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12875.22,
+   "depth_band":"1-2 m",
+   "people":20522.1,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":14017,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12875.22,
+   "depth_band":"1-2 m",
+   "people":20522.1,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":6482,
+   "buildings_footprints_complete":true,
+   "cropland_ha":15575.72,
+   "depth_band":"over 2 m",
+   "people":6662.5,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":6482,
+   "buildings_footprints_complete":true,
+   "cropland_ha":15575.72,
+   "depth_band":"over 2 m",
+   "people":6662.5,
+   "province":"Maputo",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8998,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2574.95,
+   "depth_band":"0-0.5 m",
+   "people":11897.8,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8998,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2574.95,
+   "depth_band":"0-0.5 m",
+   "people":11897.8,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":12189,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4794.5,
+   "depth_band":"0.5-1 m",
+   "people":16365.8,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":12189,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4794.5,
+   "depth_band":"0.5-1 m",
+   "people":16365.8,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":15664,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12488.64,
+   "depth_band":"1-2 m",
+   "people":22916.4,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":15664,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12488.64,
+   "depth_band":"1-2 m",
+   "people":22916.4,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8281,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17442.82,
+   "depth_band":"over 2 m",
+   "people":8475.0,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8281,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17442.82,
+   "depth_band":"over 2 m",
+   "people":8475.0,
+   "province":"Maputo",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8728,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2239.34,
+   "depth_band":"0-0.5 m",
+   "people":11221.8,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8728,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2239.34,
+   "depth_band":"0-0.5 m",
+   "people":11221.8,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11737,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4260.44,
+   "depth_band":"0.5-1 m",
+   "people":15822.6,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11737,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4260.44,
+   "depth_band":"0.5-1 m",
+   "people":15822.6,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":17558,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11953.02,
+   "depth_band":"1-2 m",
+   "people":25189.4,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":17558,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11953.02,
+   "depth_band":"1-2 m",
+   "people":25189.4,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10458,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19484.36,
+   "depth_band":"over 2 m",
+   "people":10981.1,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10458,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19484.36,
+   "depth_band":"over 2 m",
+   "people":10981.1,
+   "province":"Maputo",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3545,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1518.19,
+   "depth_band":"0-0.5 m",
+   "people":10018.1,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3545,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1517.75,
+   "depth_band":"0-0.5 m",
+   "people":10017.8,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2607,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1711.31,
+   "depth_band":"0.5-1 m",
+   "people":8015.3,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2607,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1709.33,
+   "depth_band":"0.5-1 m",
+   "people":8013.8,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2137,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2390.2,
+   "depth_band":"1-2 m",
+   "people":8135.0,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2136,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2385.43,
+   "depth_band":"1-2 m",
+   "people":8132.8,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2896,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2716.83,
+   "depth_band":"over 2 m",
+   "people":5550.4,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2889,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2695.63,
+   "depth_band":"over 2 m",
+   "people":5544.9,
+   "province":"Nampula",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3280,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1428.16,
+   "depth_band":"0-0.5 m",
+   "people":9931.5,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3278,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1426.31,
+   "depth_band":"0-0.5 m",
+   "people":9931.0,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3320,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1758.06,
+   "depth_band":"0.5-1 m",
+   "people":9689.5,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3320,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1757.11,
+   "depth_band":"0.5-1 m",
+   "people":9688.0,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2902,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2663.8,
+   "depth_band":"1-2 m",
+   "people":9772.7,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2901,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2660.45,
+   "depth_band":"1-2 m",
+   "people":9771.9,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3785,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3363.17,
+   "depth_band":"over 2 m",
+   "people":8625.0,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3778,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3339.51,
+   "depth_band":"over 2 m",
+   "people":8617.9,
+   "province":"Nampula",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3302,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1406.68,
+   "depth_band":"0-0.5 m",
+   "people":10002.0,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3300,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1403.72,
+   "depth_band":"0-0.5 m",
+   "people":10001.0,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4226,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1674.55,
+   "depth_band":"0.5-1 m",
+   "people":12247.3,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4226,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1672.73,
+   "depth_band":"0.5-1 m",
+   "people":12247.0,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3648,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2924.82,
+   "depth_band":"1-2 m",
+   "people":12027.9,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3647,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2921.84,
+   "depth_band":"1-2 m",
+   "people":12025.8,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4989,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4173.18,
+   "depth_band":"over 2 m",
+   "people":12416.8,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4982,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4148.35,
+   "depth_band":"over 2 m",
+   "people":12409.7,
+   "province":"Nampula",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3920,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1364.28,
+   "depth_band":"0-0.5 m",
+   "people":11409.5,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3913,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1360.85,
+   "depth_band":"0-0.5 m",
+   "people":11407.8,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":3892,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1704.38,
+   "depth_band":"0.5-1 m",
+   "people":11435.1,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":3892,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1702.03,
+   "depth_band":"0.5-1 m",
+   "people":11434.8,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4365,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2978.95,
+   "depth_band":"1-2 m",
+   "people":13921.3,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4364,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2976.49,
+   "depth_band":"1-2 m",
+   "people":13919.5,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5624,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4512.25,
+   "depth_band":"over 2 m",
+   "people":14065.4,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5617,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4486.76,
+   "depth_band":"over 2 m",
+   "people":14058.0,
+   "province":"Nampula",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4138,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1349.01,
+   "depth_band":"0-0.5 m",
+   "people":12134.3,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4133,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1346.04,
+   "depth_band":"0-0.5 m",
+   "people":12132.6,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4280,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1691.63,
+   "depth_band":"0.5-1 m",
+   "people":12152.4,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4278,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1689.02,
+   "depth_band":"0.5-1 m",
+   "people":12151.9,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4806,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3005.64,
+   "depth_band":"1-2 m",
+   "people":15551.1,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4805,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3003.08,
+   "depth_band":"1-2 m",
+   "people":15549.4,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5919,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4771.94,
+   "depth_band":"over 2 m",
+   "people":15047.5,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5912,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4746.35,
+   "depth_band":"over 2 m",
+   "people":15040.0,
+   "province":"Nampula",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4436,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1343.32,
+   "depth_band":"0-0.5 m",
+   "people":13761.7,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4431,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1342.54,
+   "depth_band":"0-0.5 m",
+   "people":13760.5,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4764,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1632.04,
+   "depth_band":"0.5-1 m",
+   "people":13492.5,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4762,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1627.38,
+   "depth_band":"0.5-1 m",
+   "people":13491.7,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5426,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3079.57,
+   "depth_band":"1-2 m",
+   "people":17118.1,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5426,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3077.11,
+   "depth_band":"1-2 m",
+   "people":17116.4,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7315,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5359.7,
+   "depth_band":"over 2 m",
+   "people":19026.5,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7307,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5333.73,
+   "depth_band":"over 2 m",
+   "people":19018.8,
+   "province":"Nampula",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4189,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1317.12,
+   "depth_band":"0-0.5 m",
+   "people":12890.2,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4189,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1316.33,
+   "depth_band":"0-0.5 m",
+   "people":12890.0,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5519,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1595.71,
+   "depth_band":"0.5-1 m",
+   "people":16504.0,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5512,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1592.24,
+   "depth_band":"0.5-1 m",
+   "people":16502.1,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":6871,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3123.84,
+   "depth_band":"1-2 m",
+   "people":21209.4,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":6871,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3120.01,
+   "depth_band":"1-2 m",
+   "people":21207.7,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8994,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6105.22,
+   "depth_band":"over 2 m",
+   "people":24062.1,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8986,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6078.79,
+   "depth_band":"over 2 m",
+   "people":24054.3,
+   "province":"Nampula",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":977,
+   "buildings_footprints_complete":true,
+   "cropland_ha":548.98,
+   "depth_band":"0-0.5 m",
+   "people":2635.7,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":971,
+   "buildings_footprints_complete":true,
+   "cropland_ha":546.64,
+   "depth_band":"0-0.5 m",
+   "people":2488.1,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":594,
+   "buildings_footprints_complete":true,
+   "cropland_ha":571.06,
+   "depth_band":"0.5-1 m",
+   "people":1795.3,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":554,
+   "buildings_footprints_complete":true,
+   "cropland_ha":568.45,
+   "depth_band":"0.5-1 m",
+   "people":1596.4,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":752,
+   "buildings_footprints_complete":true,
+   "cropland_ha":905.87,
+   "depth_band":"1-2 m",
+   "people":6167.6,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":731,
+   "buildings_footprints_complete":true,
+   "cropland_ha":897.37,
+   "depth_band":"1-2 m",
+   "people":6078.3,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":607,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1275.84,
+   "depth_band":"over 2 m",
+   "people":2343.9,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":605,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1246.35,
+   "depth_band":"over 2 m",
+   "people":2341.5,
+   "province":"Niassa",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1000,
+   "buildings_footprints_complete":true,
+   "cropland_ha":560.8,
+   "depth_band":"0-0.5 m",
+   "people":2756.1,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":999,
+   "buildings_footprints_complete":true,
+   "cropland_ha":558.67,
+   "depth_band":"0-0.5 m",
+   "people":2628.7,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":870,
+   "buildings_footprints_complete":true,
+   "cropland_ha":621.9,
+   "depth_band":"0.5-1 m",
+   "people":2198.0,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":843,
+   "buildings_footprints_complete":true,
+   "cropland_ha":619.49,
+   "depth_band":"0.5-1 m",
+   "people":2070.5,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":875,
+   "buildings_footprints_complete":true,
+   "cropland_ha":968.78,
+   "depth_band":"1-2 m",
+   "people":6654.3,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":837,
+   "buildings_footprints_complete":true,
+   "cropland_ha":960.62,
+   "depth_band":"1-2 m",
+   "people":6473.3,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":804,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1563.43,
+   "depth_band":"over 2 m",
+   "people":2546.4,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":801,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1532.33,
+   "depth_band":"over 2 m",
+   "people":2543.9,
+   "province":"Niassa",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1248,
+   "buildings_footprints_complete":true,
+   "cropland_ha":575.26,
+   "depth_band":"0-0.5 m",
+   "people":3081.2,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1248,
+   "buildings_footprints_complete":true,
+   "cropland_ha":573.27,
+   "depth_band":"0-0.5 m",
+   "people":2957.8,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1126,
+   "buildings_footprints_complete":true,
+   "cropland_ha":630.62,
+   "depth_band":"0.5-1 m",
+   "people":2835.2,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1098,
+   "buildings_footprints_complete":true,
+   "cropland_ha":628.31,
+   "depth_band":"0.5-1 m",
+   "people":2738.9,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1004,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1053.77,
+   "depth_band":"1-2 m",
+   "people":1737.3,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":966,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1046.77,
+   "depth_band":"1-2 m",
+   "people":1518.8,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1039,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1880.38,
+   "depth_band":"over 2 m",
+   "people":7969.2,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1036,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1847.46,
+   "depth_band":"over 2 m",
+   "people":7966.8,
+   "province":"Niassa",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1506,
+   "buildings_footprints_complete":true,
+   "cropland_ha":582.38,
+   "depth_band":"0-0.5 m",
+   "people":3176.5,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1506,
+   "buildings_footprints_complete":true,
+   "cropland_ha":581.26,
+   "depth_band":"0-0.5 m",
+   "people":3053.2,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1183,
+   "buildings_footprints_complete":true,
+   "cropland_ha":644.95,
+   "depth_band":"0.5-1 m",
+   "people":3224.0,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1155,
+   "buildings_footprints_complete":true,
+   "cropland_ha":642.6,
+   "depth_band":"0.5-1 m",
+   "people":3127.7,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1134,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1063.57,
+   "depth_band":"1-2 m",
+   "people":1863.7,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1097,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1055.74,
+   "depth_band":"1-2 m",
+   "people":1645.3,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1174,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2027.49,
+   "depth_band":"over 2 m",
+   "people":8074.3,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1170,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1994.57,
+   "depth_band":"over 2 m",
+   "people":8071.9,
+   "province":"Niassa",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1582,
+   "buildings_footprints_complete":true,
+   "cropland_ha":597.28,
+   "depth_band":"0-0.5 m",
+   "people":3172.2,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1582,
+   "buildings_footprints_complete":true,
+   "cropland_ha":596.17,
+   "depth_band":"0-0.5 m",
+   "people":3048.9,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1231,
+   "buildings_footprints_complete":true,
+   "cropland_ha":640.76,
+   "depth_band":"0.5-1 m",
+   "people":3291.1,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1203,
+   "buildings_footprints_complete":true,
+   "cropland_ha":638.45,
+   "depth_band":"0.5-1 m",
+   "people":3194.8,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1214,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1079.43,
+   "depth_band":"1-2 m",
+   "people":1951.5,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1177,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1071.56,
+   "depth_band":"1-2 m",
+   "people":1733.0,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1281,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2121.79,
+   "depth_band":"over 2 m",
+   "people":8187.4,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1277,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2088.87,
+   "depth_band":"over 2 m",
+   "people":8185.0,
+   "province":"Niassa",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1526,
+   "buildings_footprints_complete":true,
+   "cropland_ha":635.25,
+   "depth_band":"0-0.5 m",
+   "people":3972.2,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1511,
+   "buildings_footprints_complete":true,
+   "cropland_ha":634.0,
+   "depth_band":"0-0.5 m",
+   "people":3789.7,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1338,
+   "buildings_footprints_complete":true,
+   "cropland_ha":645.34,
+   "depth_band":"0.5-1 m",
+   "people":3524.5,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1333,
+   "buildings_footprints_complete":true,
+   "cropland_ha":643.18,
+   "depth_band":"0.5-1 m",
+   "people":3497.9,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1511,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1088.29,
+   "depth_band":"1-2 m",
+   "people":2386.0,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1451,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1082.08,
+   "depth_band":"1-2 m",
+   "people":2097.8,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1458,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2351.6,
+   "depth_band":"over 2 m",
+   "people":8656.4,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1454,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2316.88,
+   "depth_band":"over 2 m",
+   "people":8654.0,
+   "province":"Niassa",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1324,
+   "buildings_footprints_complete":true,
+   "cropland_ha":648.57,
+   "depth_band":"0-0.5 m",
+   "people":3481.7,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1309,
+   "buildings_footprints_complete":true,
+   "cropland_ha":646.38,
+   "depth_band":"0-0.5 m",
+   "people":3299.3,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1616,
+   "buildings_footprints_complete":true,
+   "cropland_ha":689.56,
+   "depth_band":"0.5-1 m",
+   "people":4427.4,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1611,
+   "buildings_footprints_complete":true,
+   "cropland_ha":688.9,
+   "depth_band":"0.5-1 m",
+   "people":4400.9,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1897,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1101.71,
+   "depth_band":"1-2 m",
+   "people":3045.2,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1837,
+   "buildings_footprints_complete":true,
+   "cropland_ha":1094.77,
+   "depth_band":"1-2 m",
+   "people":2756.9,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":1641,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2621.08,
+   "depth_band":"over 2 m",
+   "people":8889.6,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":1637,
+   "buildings_footprints_complete":true,
+   "cropland_ha":2585.58,
+   "depth_band":"over 2 m",
+   "people":8887.2,
+   "province":"Niassa",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":20670,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23029.13,
+   "depth_band":"0-0.5 m",
+   "people":70410.1,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":20670,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23029.13,
+   "depth_band":"0-0.5 m",
+   "people":70410.1,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":25671,
+   "buildings_footprints_complete":true,
+   "cropland_ha":29269.32,
+   "depth_band":"0.5-1 m",
+   "people":86015.5,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":25671,
+   "buildings_footprints_complete":true,
+   "cropland_ha":29269.32,
+   "depth_band":"0.5-1 m",
+   "people":86015.1,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":25808,
+   "buildings_footprints_complete":true,
+   "cropland_ha":45680.2,
+   "depth_band":"1-2 m",
+   "people":94623.2,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":25808,
+   "buildings_footprints_complete":true,
+   "cropland_ha":45680.19,
+   "depth_band":"1-2 m",
+   "people":94623.1,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7223,
+   "buildings_footprints_complete":true,
+   "cropland_ha":25065.93,
+   "depth_band":"over 2 m",
+   "people":39617.3,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7222,
+   "buildings_footprints_complete":true,
+   "cropland_ha":25065.85,
+   "depth_band":"over 2 m",
+   "people":39615.6,
+   "province":"Sofala",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":18039,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19641.14,
+   "depth_band":"0-0.5 m",
+   "people":58749.3,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":18039,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19641.14,
+   "depth_band":"0-0.5 m",
+   "people":58749.3,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24697,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23215.43,
+   "depth_band":"0.5-1 m",
+   "people":82286.2,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24697,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23215.43,
+   "depth_band":"0.5-1 m",
+   "people":82286.0,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":36998,
+   "buildings_footprints_complete":true,
+   "cropland_ha":50839.51,
+   "depth_band":"1-2 m",
+   "people":129490.5,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":36998,
+   "buildings_footprints_complete":true,
+   "cropland_ha":50839.51,
+   "depth_band":"1-2 m",
+   "people":129490.1,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":12903,
+   "buildings_footprints_complete":true,
+   "cropland_ha":38050.63,
+   "depth_band":"over 2 m",
+   "people":60774.3,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":12902,
+   "buildings_footprints_complete":true,
+   "cropland_ha":38050.54,
+   "depth_band":"over 2 m",
+   "people":60772.5,
+   "province":"Sofala",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24369,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18124.06,
+   "depth_band":"0-0.5 m",
+   "people":69428.2,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24369,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18124.06,
+   "depth_band":"0-0.5 m",
+   "people":69428.2,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":33245,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18400.86,
+   "depth_band":"0.5-1 m",
+   "people":93314.7,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":33245,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18400.86,
+   "depth_band":"0.5-1 m",
+   "people":93314.7,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":57131,
+   "buildings_footprints_complete":true,
+   "cropland_ha":46056.9,
+   "depth_band":"1-2 m",
+   "people":170909.1,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":57131,
+   "buildings_footprints_complete":true,
+   "cropland_ha":46056.9,
+   "depth_band":"1-2 m",
+   "people":170909.0,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":26639,
+   "buildings_footprints_complete":true,
+   "cropland_ha":56776.78,
+   "depth_band":"over 2 m",
+   "people":107598.1,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":26638,
+   "buildings_footprints_complete":true,
+   "cropland_ha":56776.7,
+   "depth_band":"over 2 m",
+   "people":107595.8,
+   "province":"Sofala",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":20706,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17843.71,
+   "depth_band":"0-0.5 m",
+   "people":63251.6,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":20706,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17843.71,
+   "depth_band":"0-0.5 m",
+   "people":63251.6,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":27688,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17090.6,
+   "depth_band":"0.5-1 m",
+   "people":78930.8,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":27688,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17090.6,
+   "depth_band":"0.5-1 m",
+   "people":78930.8,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":69848,
+   "buildings_footprints_complete":true,
+   "cropland_ha":42953.32,
+   "depth_band":"1-2 m",
+   "people":199373.5,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":69848,
+   "buildings_footprints_complete":true,
+   "cropland_ha":42953.32,
+   "depth_band":"1-2 m",
+   "people":199373.3,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":44139,
+   "buildings_footprints_complete":true,
+   "cropland_ha":64019.01,
+   "depth_band":"over 2 m",
+   "people":151997.2,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":44138,
+   "buildings_footprints_complete":true,
+   "cropland_ha":64018.92,
+   "depth_band":"over 2 m",
+   "people":151994.9,
+   "province":"Sofala",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24681,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17731.41,
+   "depth_band":"0-0.5 m",
+   "people":70878.8,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24681,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17731.41,
+   "depth_band":"0-0.5 m",
+   "people":70878.8,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":25625,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16425.55,
+   "depth_band":"0.5-1 m",
+   "people":75187.2,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":25625,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16425.55,
+   "depth_band":"0.5-1 m",
+   "people":75187.2,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":65342,
+   "buildings_footprints_complete":true,
+   "cropland_ha":40714.73,
+   "depth_band":"1-2 m",
+   "people":188269.2,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":65342,
+   "buildings_footprints_complete":true,
+   "cropland_ha":40714.73,
+   "depth_band":"1-2 m",
+   "people":188269.0,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":60363,
+   "buildings_footprints_complete":true,
+   "cropland_ha":68649.38,
+   "depth_band":"over 2 m",
+   "people":190685.7,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":60362,
+   "buildings_footprints_complete":true,
+   "cropland_ha":68649.29,
+   "depth_band":"over 2 m",
+   "people":190683.4,
+   "province":"Sofala",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":29226,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17433.16,
+   "depth_band":"0-0.5 m",
+   "people":76519.9,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":29226,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17433.16,
+   "depth_band":"0-0.5 m",
+   "people":76519.5,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":31440,
+   "buildings_footprints_complete":true,
+   "cropland_ha":15247.92,
+   "depth_band":"0.5-1 m",
+   "people":85306.2,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":31440,
+   "buildings_footprints_complete":true,
+   "cropland_ha":15247.92,
+   "depth_band":"0.5-1 m",
+   "people":85306.2,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":60606,
+   "buildings_footprints_complete":true,
+   "cropland_ha":35420.24,
+   "depth_band":"1-2 m",
+   "people":177467.5,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":60606,
+   "buildings_footprints_complete":true,
+   "cropland_ha":35420.24,
+   "depth_band":"1-2 m",
+   "people":177467.4,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":82888,
+   "buildings_footprints_complete":true,
+   "cropland_ha":78792.33,
+   "depth_band":"over 2 m",
+   "people":248855.9,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":82887,
+   "buildings_footprints_complete":true,
+   "cropland_ha":78792.24,
+   "depth_band":"over 2 m",
+   "people":248853.5,
+   "province":"Sofala",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":27636,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17092.02,
+   "depth_band":"0-0.5 m",
+   "people":75591.7,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":27636,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17092.02,
+   "depth_band":"0-0.5 m",
+   "people":75591.7,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":32740,
+   "buildings_footprints_complete":true,
+   "cropland_ha":14510.04,
+   "depth_band":"0.5-1 m",
+   "people":83784.0,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":32740,
+   "buildings_footprints_complete":true,
+   "cropland_ha":14509.99,
+   "depth_band":"0.5-1 m",
+   "people":83782.9,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":59496,
+   "buildings_footprints_complete":true,
+   "cropland_ha":28642.26,
+   "depth_band":"1-2 m",
+   "people":171447.2,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":59496,
+   "buildings_footprints_complete":true,
+   "cropland_ha":28642.26,
+   "depth_band":"1-2 m",
+   "people":171447.2,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":104262,
+   "buildings_footprints_complete":true,
+   "cropland_ha":90481.33,
+   "depth_band":"over 2 m",
+   "people":307744.9,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":104261,
+   "buildings_footprints_complete":true,
+   "cropland_ha":90481.24,
+   "depth_band":"over 2 m",
+   "people":307742.4,
+   "province":"Sofala",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11067,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11187.75,
+   "depth_band":"0-0.5 m",
+   "people":59149.8,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11053,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11186.35,
+   "depth_band":"0-0.5 m",
+   "people":59107.4,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9937,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13886.28,
+   "depth_band":"0.5-1 m",
+   "people":49814.4,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9930,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13881.39,
+   "depth_band":"0.5-1 m",
+   "people":49782.4,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5080,
+   "buildings_footprints_complete":true,
+   "cropland_ha":15231.65,
+   "depth_band":"1-2 m",
+   "people":24772.4,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5075,
+   "buildings_footprints_complete":true,
+   "cropland_ha":15222.71,
+   "depth_band":"1-2 m",
+   "people":24761.6,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":2737,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11239.94,
+   "depth_band":"over 2 m",
+   "people":10178.1,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":2732,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11191.58,
+   "depth_band":"over 2 m",
+   "people":10095.7,
+   "province":"Tete",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9026,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8252.64,
+   "depth_band":"0-0.5 m",
+   "people":46239.4,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9013,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8249.68,
+   "depth_band":"0-0.5 m",
+   "people":46206.2,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11348,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12443.62,
+   "depth_band":"0.5-1 m",
+   "people":56100.5,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11339,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12442.08,
+   "depth_band":"0.5-1 m",
+   "people":56075.4,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10451,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19058.8,
+   "depth_band":"1-2 m",
+   "people":51892.1,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10448,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19050.76,
+   "depth_band":"1-2 m",
+   "people":51871.9,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":4286,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16103.51,
+   "depth_band":"over 2 m",
+   "people":15596.8,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":4278,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16050.46,
+   "depth_band":"over 2 m",
+   "people":15507.0,
+   "province":"Tete",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7776,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5798.79,
+   "depth_band":"0-0.5 m",
+   "people":36626.9,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7763,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5795.0,
+   "depth_band":"0-0.5 m",
+   "people":36579.3,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11056,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9872.12,
+   "depth_band":"0.5-1 m",
+   "people":51629.8,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11054,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9868.9,
+   "depth_band":"0.5-1 m",
+   "people":51601.2,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":16466,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20691.34,
+   "depth_band":"1-2 m",
+   "people":79217.9,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":16458,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20684.29,
+   "depth_band":"1-2 m",
+   "people":79192.4,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7923,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23058.81,
+   "depth_band":"over 2 m",
+   "people":30012.0,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7913,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23002.44,
+   "depth_band":"over 2 m",
+   "people":29913.0,
+   "province":"Tete",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7224,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4961.48,
+   "depth_band":"0-0.5 m",
+   "people":31979.6,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7211,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4958.43,
+   "depth_band":"0-0.5 m",
+   "people":31922.8,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10429,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8756.69,
+   "depth_band":"0.5-1 m",
+   "people":49241.0,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10427,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8752.51,
+   "depth_band":"0.5-1 m",
+   "people":49216.9,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":18945,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20668.86,
+   "depth_band":"1-2 m",
+   "people":86767.6,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":18937,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20662.49,
+   "depth_band":"1-2 m",
+   "people":86737.5,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9848,
+   "buildings_footprints_complete":true,
+   "cropland_ha":26085.61,
+   "depth_band":"over 2 m",
+   "people":38975.4,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9838,
+   "buildings_footprints_complete":true,
+   "cropland_ha":26027.73,
+   "depth_band":"over 2 m",
+   "people":38876.5,
+   "province":"Tete",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":6238,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4497.12,
+   "depth_band":"0-0.5 m",
+   "people":28269.0,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":6225,
+   "buildings_footprints_complete":true,
+   "cropland_ha":4492.61,
+   "depth_band":"0-0.5 m",
+   "people":28191.3,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":10500,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7989.34,
+   "depth_band":"0.5-1 m",
+   "people":47153.7,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":10498,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7986.06,
+   "depth_band":"0.5-1 m",
+   "people":47137.5,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":19710,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20628.94,
+   "depth_band":"1-2 m",
+   "people":89253.3,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":19702,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20622.05,
+   "depth_band":"1-2 m",
+   "people":89215.4,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":11937,
+   "buildings_footprints_complete":true,
+   "cropland_ha":28101.44,
+   "depth_band":"over 2 m",
+   "people":47973.3,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":11927,
+   "buildings_footprints_complete":true,
+   "cropland_ha":28042.51,
+   "depth_band":"over 2 m",
+   "people":47874.4,
+   "province":"Tete",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":5619,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3736.92,
+   "depth_band":"0-0.5 m",
+   "people":23313.4,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":5601,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3732.81,
+   "depth_band":"0-0.5 m",
+   "people":23256.9,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":9457,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6564.17,
+   "depth_band":"0.5-1 m",
+   "people":41918.1,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":9455,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6560.66,
+   "depth_band":"0.5-1 m",
+   "people":41880.3,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":20139,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19264.58,
+   "depth_band":"1-2 m",
+   "people":88861.2,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":20131,
+   "buildings_footprints_complete":true,
+   "cropland_ha":19257.03,
+   "depth_band":"1-2 m",
+   "people":88827.8,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":17773,
+   "buildings_footprints_complete":true,
+   "cropland_ha":33343.37,
+   "depth_band":"over 2 m",
+   "people":71236.0,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":17763,
+   "buildings_footprints_complete":true,
+   "cropland_ha":33282.87,
+   "depth_band":"over 2 m",
+   "people":71127.2,
+   "province":"Tete",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":6310,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3048.97,
+   "depth_band":"0-0.5 m",
+   "people":21327.6,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":6304,
+   "buildings_footprints_complete":true,
+   "cropland_ha":3044.81,
+   "depth_band":"0-0.5 m",
+   "people":21320.9,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":8152,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5279.7,
+   "depth_band":"0.5-1 m",
+   "people":35332.3,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":8138,
+   "buildings_footprints_complete":true,
+   "cropland_ha":5276.52,
+   "depth_band":"0.5-1 m",
+   "people":35242.9,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":19719,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16482.1,
+   "depth_band":"1-2 m",
+   "people":85666.2,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":19711,
+   "buildings_footprints_complete":true,
+   "cropland_ha":16473.44,
+   "depth_band":"1-2 m",
+   "people":85640.2,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":25704,
+   "buildings_footprints_complete":true,
+   "cropland_ha":39939.49,
+   "depth_band":"over 2 m",
+   "people":100005.5,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":25694,
+   "buildings_footprints_complete":true,
+   "cropland_ha":39876.9,
+   "depth_band":"over 2 m",
+   "people":99885.1,
+   "province":"Tete",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":20266,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12012.28,
+   "depth_band":"0-0.5 m",
+   "people":61826.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":20246,
+   "buildings_footprints_complete":true,
+   "cropland_ha":11983.83,
+   "depth_band":"0-0.5 m",
+   "people":61703.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":22602,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20767.06,
+   "depth_band":"0.5-1 m",
+   "people":65199.1,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":22569,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20735.75,
+   "depth_band":"0.5-1 m",
+   "people":65109.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":22149,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20297.45,
+   "depth_band":"1-2 m",
+   "people":70306.3,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":22093,
+   "buildings_footprints_complete":true,
+   "cropland_ha":20247.43,
+   "depth_band":"1-2 m",
+   "people":70154.4,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":7503,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12832.09,
+   "depth_band":"over 2 m",
+   "people":25531.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":7350,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12618.07,
+   "depth_band":"over 2 m",
+   "people":25071.6,
+   "province":"Zamb\u00e9zia",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":21941,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9587.52,
+   "depth_band":"0-0.5 m",
+   "people":65504.4,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":21918,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9556.98,
+   "depth_band":"0-0.5 m",
+   "people":65391.6,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23593,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18180.49,
+   "depth_band":"0.5-1 m",
+   "people":69725.5,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23556,
+   "buildings_footprints_complete":true,
+   "cropland_ha":18148.35,
+   "depth_band":"0.5-1 m",
+   "people":69624.7,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":28188,
+   "buildings_footprints_complete":true,
+   "cropland_ha":25645.03,
+   "depth_band":"1-2 m",
+   "people":88256.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":28123,
+   "buildings_footprints_complete":true,
+   "cropland_ha":25588.46,
+   "depth_band":"1-2 m",
+   "people":88055.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":12220,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17760.6,
+   "depth_band":"over 2 m",
+   "people":39949.3,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":12035,
+   "buildings_footprints_complete":true,
+   "cropland_ha":17512.35,
+   "depth_band":"over 2 m",
+   "people":39398.5,
+   "province":"Zamb\u00e9zia",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23821,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8224.44,
+   "depth_band":"0-0.5 m",
+   "people":74256.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23783,
+   "buildings_footprints_complete":true,
+   "cropland_ha":8194.65,
+   "depth_band":"0-0.5 m",
+   "people":74146.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23120,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13889.59,
+   "depth_band":"0.5-1 m",
+   "people":73993.3,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23091,
+   "buildings_footprints_complete":true,
+   "cropland_ha":13859.33,
+   "depth_band":"0.5-1 m",
+   "people":73885.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":35114,
+   "buildings_footprints_complete":true,
+   "cropland_ha":29922.52,
+   "depth_band":"1-2 m",
+   "people":107874.7,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":35039,
+   "buildings_footprints_complete":true,
+   "cropland_ha":29863.76,
+   "depth_band":"1-2 m",
+   "people":107686.6,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":19034,
+   "buildings_footprints_complete":true,
+   "cropland_ha":24254.33,
+   "depth_band":"over 2 m",
+   "people":60707.0,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":18798,
+   "buildings_footprints_complete":true,
+   "cropland_ha":23958.43,
+   "depth_band":"over 2 m",
+   "people":59983.6,
+   "province":"Zamb\u00e9zia",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23953,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7745.68,
+   "depth_band":"0-0.5 m",
+   "people":75176.4,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23909,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7711.7,
+   "depth_band":"0-0.5 m",
+   "people":75056.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23635,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12831.93,
+   "depth_band":"0.5-1 m",
+   "people":74831.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23602,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12804.59,
+   "depth_band":"0.5-1 m",
+   "people":74693.0,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":36851,
+   "buildings_footprints_complete":true,
+   "cropland_ha":30543.99,
+   "depth_band":"1-2 m",
+   "people":115220.7,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":36780,
+   "buildings_footprints_complete":true,
+   "cropland_ha":30483.21,
+   "depth_band":"1-2 m",
+   "people":115058.1,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":22449,
+   "buildings_footprints_complete":true,
+   "cropland_ha":26944.55,
+   "depth_band":"over 2 m",
+   "people":71757.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":22184,
+   "buildings_footprints_complete":true,
+   "cropland_ha":26630.11,
+   "depth_band":"over 2 m",
+   "people":70953.0,
+   "province":"Zamb\u00e9zia",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24483,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7425.52,
+   "depth_band":"0-0.5 m",
+   "people":78668.1,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24452,
+   "buildings_footprints_complete":true,
+   "cropland_ha":7395.27,
+   "depth_band":"0-0.5 m",
+   "people":78549.6,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24029,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12273.2,
+   "depth_band":"0.5-1 m",
+   "people":75896.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23980,
+   "buildings_footprints_complete":true,
+   "cropland_ha":12239.82,
+   "depth_band":"0.5-1 m",
+   "people":75760.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":37951,
+   "buildings_footprints_complete":true,
+   "cropland_ha":30855.88,
+   "depth_band":"1-2 m",
+   "people":118773.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":37876,
+   "buildings_footprints_complete":true,
+   "cropland_ha":30794.88,
+   "depth_band":"1-2 m",
+   "people":118558.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24614,
+   "buildings_footprints_complete":true,
+   "cropland_ha":28765.28,
+   "depth_band":"over 2 m",
+   "people":79321.7,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24337,
+   "buildings_footprints_complete":true,
+   "cropland_ha":28439.61,
+   "depth_band":"over 2 m",
+   "people":78484.5,
+   "province":"Zamb\u00e9zia",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23729,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6794.69,
+   "depth_band":"0-0.5 m",
+   "people":74232.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23680,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6764.55,
+   "depth_band":"0-0.5 m",
+   "people":74128.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":24940,
+   "buildings_footprints_complete":true,
+   "cropland_ha":10972.12,
+   "depth_band":"0.5-1 m",
+   "people":77199.4,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":24895,
+   "buildings_footprints_complete":true,
+   "cropland_ha":10926.44,
+   "depth_band":"0.5-1 m",
+   "people":77056.7,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":40342,
+   "buildings_footprints_complete":true,
+   "cropland_ha":31155.9,
+   "depth_band":"1-2 m",
+   "people":126345.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":40266,
+   "buildings_footprints_complete":true,
+   "cropland_ha":31094.8,
+   "depth_band":"1-2 m",
+   "people":126128.7,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":30541,
+   "buildings_footprints_complete":true,
+   "cropland_ha":32863.06,
+   "depth_band":"over 2 m",
+   "people":101464.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":30221,
+   "buildings_footprints_complete":true,
+   "cropland_ha":32508.74,
+   "depth_band":"over 2 m",
+   "people":100503.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":23214,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6611.31,
+   "depth_band":"0-0.5 m",
+   "people":72272.6,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":23153,
+   "buildings_footprints_complete":true,
+   "cropland_ha":6582.27,
+   "depth_band":"0-0.5 m",
+   "people":72134.3,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":26414,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9478.27,
+   "depth_band":"0.5-1 m",
+   "people":81055.9,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":26347,
+   "buildings_footprints_complete":true,
+   "cropland_ha":9442.12,
+   "depth_band":"0.5-1 m",
+   "people":80878.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":41958,
+   "buildings_footprints_complete":true,
+   "cropland_ha":31136.06,
+   "depth_band":"1-2 m",
+   "people":127291.0,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":41880,
+   "buildings_footprints_complete":true,
+   "cropland_ha":31062.93,
+   "depth_band":"1-2 m",
+   "people":127089.2,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":38172,
+   "buildings_footprints_complete":true,
+   "cropland_ha":37781.74,
+   "depth_band":"over 2 m",
+   "people":130979.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":37804,
+   "buildings_footprints_complete":true,
+   "cropland_ha":37391.64,
+   "depth_band":"over 2 m",
+   "people":129870.8,
+   "province":"Zamb\u00e9zia",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":97174,
+   "buildings_footprints_complete":true,
+   "cropland_ha":62640.15,
+   "depth_band":"0-0.5 m",
+   "people":264833.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":97090,
+   "buildings_footprints_complete":true,
+   "cropland_ha":62557.96,
+   "depth_band":"0-0.5 m",
+   "people":264335.3,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":99670,
+   "buildings_footprints_complete":true,
+   "cropland_ha":84963.11,
+   "depth_band":"0.5-1 m",
+   "people":265193.0,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":99536,
+   "buildings_footprints_complete":true,
+   "cropland_ha":84870.24,
+   "depth_band":"0.5-1 m",
+   "people":264681.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":93959,
+   "buildings_footprints_complete":true,
+   "cropland_ha":122205.57,
+   "depth_band":"1-2 m",
+   "people":253719.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":93812,
+   "buildings_footprints_complete":true,
+   "cropland_ha":122015.15,
+   "depth_band":"1-2 m",
+   "people":253132.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":60445,
+   "buildings_footprints_complete":true,
+   "cropland_ha":136298.21,
+   "depth_band":"over 2 m",
+   "people":132495.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":60107,
+   "buildings_footprints_complete":true,
+   "cropland_ha":135450.91,
+   "depth_band":"over 2 m",
+   "people":131188.6,
+   "province":"Mozambique (ADM0)",
+   "return_period":10,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":97921,
+   "buildings_footprints_complete":true,
+   "cropland_ha":52221.5,
+   "depth_band":"0-0.5 m",
+   "people":253985.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":97784,
+   "buildings_footprints_complete":true,
+   "cropland_ha":52127.26,
+   "depth_band":"0-0.5 m",
+   "people":253404.3,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":111010,
+   "buildings_footprints_complete":true,
+   "cropland_ha":73568.69,
+   "depth_band":"0.5-1 m",
+   "people":291719.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":110855,
+   "buildings_footprints_complete":true,
+   "cropland_ha":73459.72,
+   "depth_band":"0.5-1 m",
+   "people":291198.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":128100,
+   "buildings_footprints_complete":true,
+   "cropland_ha":135340.08,
+   "depth_band":"1-2 m",
+   "people":353834.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":127890,
+   "buildings_footprints_complete":true,
+   "cropland_ha":135149.76,
+   "depth_band":"1-2 m",
+   "people":353023.0,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":84253,
+   "buildings_footprints_complete":true,
+   "cropland_ha":172415.18,
+   "depth_band":"over 2 m",
+   "people":189874.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":83829,
+   "buildings_footprints_complete":true,
+   "cropland_ha":171448.57,
+   "depth_band":"over 2 m",
+   "people":188185.4,
+   "province":"Mozambique (ADM0)",
+   "return_period":20,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":106159,
+   "buildings_footprints_complete":true,
+   "cropland_ha":45257.76,
+   "depth_band":"0-0.5 m",
+   "people":266536.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":106029,
+   "buildings_footprints_complete":true,
+   "cropland_ha":45167.35,
+   "depth_band":"0-0.5 m",
+   "people":266009.6,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":124311,
+   "buildings_footprints_complete":true,
+   "cropland_ha":59939.93,
+   "depth_band":"0.5-1 m",
+   "people":313728.6,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":124174,
+   "buildings_footprints_complete":true,
+   "cropland_ha":59835.37,
+   "depth_band":"0.5-1 m",
+   "people":313236.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":177412,
+   "buildings_footprints_complete":true,
+   "cropland_ha":133486.5,
+   "depth_band":"1-2 m",
+   "people":469065.5,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":177135,
+   "buildings_footprints_complete":true,
+   "cropland_ha":133270.99,
+   "depth_band":"1-2 m",
+   "people":468037.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":125048,
+   "buildings_footprints_complete":true,
+   "cropland_ha":219077.69,
+   "depth_band":"over 2 m",
+   "people":301609.4,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":124476,
+   "buildings_footprints_complete":true,
+   "cropland_ha":217973.0,
+   "depth_band":"over 2 m",
+   "people":299447.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":50,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":102773,
+   "buildings_footprints_complete":true,
+   "cropland_ha":43101.17,
+   "depth_band":"0-0.5 m",
+   "people":258742.9,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":102660,
+   "buildings_footprints_complete":true,
+   "cropland_ha":43010.4,
+   "depth_band":"0-0.5 m",
+   "people":258186.6,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":119343,
+   "buildings_footprints_complete":true,
+   "cropland_ha":55853.76,
+   "depth_band":"0.5-1 m",
+   "people":299265.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":119195,
+   "buildings_footprints_complete":true,
+   "cropland_ha":55754.47,
+   "depth_band":"0.5-1 m",
+   "people":298732.3,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":201606,
+   "buildings_footprints_complete":true,
+   "cropland_ha":130002.25,
+   "depth_band":"1-2 m",
+   "people":527862.4,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":201316,
+   "buildings_footprints_complete":true,
+   "cropland_ha":129778.84,
+   "depth_band":"1-2 m",
+   "people":526858.0,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":155094,
+   "buildings_footprints_complete":true,
+   "cropland_ha":237100.4,
+   "depth_band":"over 2 m",
+   "people":377081.3,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":154454,
+   "buildings_footprints_complete":true,
+   "cropland_ha":235939.54,
+   "depth_band":"over 2 m",
+   "people":374645.9,
+   "province":"Mozambique (ADM0)",
+   "return_period":75,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":104775,
+   "buildings_footprints_complete":true,
+   "cropland_ha":41774.97,
+   "depth_band":"0-0.5 m",
+   "people":263603.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":104647,
+   "buildings_footprints_complete":true,
+   "cropland_ha":41683.69,
+   "depth_band":"0-0.5 m",
+   "people":263013.3,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":118836,
+   "buildings_footprints_complete":true,
+   "cropland_ha":53479.89,
+   "depth_band":"0.5-1 m",
+   "people":296765.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":118665,
+   "buildings_footprints_complete":true,
+   "cropland_ha":53373.41,
+   "depth_band":"0.5-1 m",
+   "people":296170.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":202984,
+   "buildings_footprints_complete":true,
+   "cropland_ha":127309.42,
+   "depth_band":"1-2 m",
+   "people":531038.9,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":202707,
+   "buildings_footprints_complete":true,
+   "cropland_ha":127094.5,
+   "depth_band":"1-2 m",
+   "people":530037.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":181972,
+   "buildings_footprints_complete":true,
+   "cropland_ha":248972.53,
+   "depth_band":"over 2 m",
+   "people":442739.9,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":181279,
+   "buildings_footprints_complete":true,
+   "cropland_ha":247771.7,
+   "depth_band":"over 2 m",
+   "people":440139.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":100,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":106948,
+   "buildings_footprints_complete":true,
+   "cropland_ha":39415.58,
+   "depth_band":"0-0.5 m",
+   "people":261236.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":106776,
+   "buildings_footprints_complete":true,
+   "cropland_ha":39324.94,
+   "depth_band":"0-0.5 m",
+   "people":260597.0,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":123241,
+   "buildings_footprints_complete":true,
+   "cropland_ha":48334.74,
+   "depth_band":"0.5-1 m",
+   "people":300797.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":123095,
+   "buildings_footprints_complete":true,
+   "cropland_ha":48230.29,
+   "depth_band":"0.5-1 m",
+   "people":300277.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":209699,
+   "buildings_footprints_complete":true,
+   "cropland_ha":119594.38,
+   "depth_band":"1-2 m",
+   "people":544264.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":209388,
+   "buildings_footprints_complete":true,
+   "cropland_ha":119382.79,
+   "depth_band":"1-2 m",
+   "people":543135.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":232223,
+   "buildings_footprints_complete":true,
+   "cropland_ha":275709.8,
+   "depth_band":"over 2 m",
+   "people":573709.8,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":231420,
+   "buildings_footprints_complete":true,
+   "cropland_ha":274415.68,
+   "depth_band":"over 2 m",
+   "people":570748.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":200,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":101295,
+   "buildings_footprints_complete":true,
+   "cropland_ha":37276.5,
+   "depth_band":"0-0.5 m",
+   "people":253504.1,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":101148,
+   "buildings_footprints_complete":true,
+   "cropland_ha":37200.02,
+   "depth_band":"0-0.5 m",
+   "people":252935.0,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":125266,
+   "buildings_footprints_complete":true,
+   "cropland_ha":43665.73,
+   "depth_band":"0.5-1 m",
+   "people":300314.5,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":125078,
+   "buildings_footprints_complete":true,
+   "cropland_ha":43560.57,
+   "depth_band":"0.5-1 m",
+   "people":299679.3,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":217022,
+   "buildings_footprints_complete":true,
+   "cropland_ha":107937.87,
+   "depth_band":"1-2 m",
+   "people":546871.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":216691,
+   "buildings_footprints_complete":true,
+   "cropland_ha":107732.19,
+   "depth_band":"1-2 m",
+   "people":545740.7,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"spurious_masked"
+  },
+  {
+   "buildings":290109,
+   "buildings_footprints_complete":true,
+   "cropland_ha":307279.91,
+   "depth_band":"over 2 m",
+   "people":731287.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"all_depths"
+  },
+  {
+   "buildings":289184,
+   "buildings_footprints_complete":true,
+   "cropland_ha":305886.28,
+   "depth_band":"over 2 m",
+   "people":727895.2,
+   "province":"Mozambique (ADM0)",
+   "return_period":500,
+   "variant":"spurious_masked"
+  }
+ ],
+ "rule":"flood_lab.mozambique.exposure (statement)",
+ "variants":{
+  "all_depths":"every publisher depth",
+  "spurious_masked":"pixels in the spurious-depth mask left out"
+ }
+}

@@ -1,0 +1,673 @@
+province,return_period,depth_band,variant,people,buildings,cropland_ha,buildings_footprints_complete
+Cabo Delgado,10,0-0.5 m,all_depths,3419.9,0,1185.92,False
+Cabo Delgado,10,0-0.5 m,spurious_masked,3419.9,0,1185.92,False
+Cabo Delgado,10,0.5-1 m,all_depths,2498.6,4,1057.91,False
+Cabo Delgado,10,0.5-1 m,spurious_masked,2498.6,4,1057.91,False
+Cabo Delgado,10,1-2 m,all_depths,2508.5,1,1759.56,False
+Cabo Delgado,10,1-2 m,spurious_masked,2508.5,1,1759.56,False
+Cabo Delgado,10,over 2 m,all_depths,1387.4,13,2415.97,False
+Cabo Delgado,10,over 2 m,spurious_masked,1387.4,13,2415.97,False
+Cabo Delgado,20,0-0.5 m,all_depths,4413.1,0,1133.81,False
+Cabo Delgado,20,0-0.5 m,spurious_masked,4413.1,0,1133.81,False
+Cabo Delgado,20,0.5-1 m,all_depths,2836.7,0,1092.69,False
+Cabo Delgado,20,0.5-1 m,spurious_masked,2836.7,0,1092.69,False
+Cabo Delgado,20,1-2 m,all_depths,3559.1,5,1811.81,False
+Cabo Delgado,20,1-2 m,spurious_masked,3559.1,5,1811.81,False
+Cabo Delgado,20,over 2 m,all_depths,2223.7,13,2906.04,False
+Cabo Delgado,20,over 2 m,spurious_masked,2223.7,13,2906.04,False
+Cabo Delgado,50,0-0.5 m,all_depths,4248.8,0,1098.54,False
+Cabo Delgado,50,0-0.5 m,spurious_masked,4248.8,0,1098.54,False
+Cabo Delgado,50,0.5-1 m,all_depths,3342.7,0,1145.29,False
+Cabo Delgado,50,0.5-1 m,spurious_masked,3342.7,0,1145.29,False
+Cabo Delgado,50,1-2 m,all_depths,4586.8,4,1783.04,False
+Cabo Delgado,50,1-2 m,spurious_masked,4586.8,4,1783.04,False
+Cabo Delgado,50,over 2 m,all_depths,3726.9,14,3498.6,False
+Cabo Delgado,50,over 2 m,spurious_masked,3726.9,14,3498.6,False
+Cabo Delgado,75,0-0.5 m,all_depths,3983.0,0,1102.97,False
+Cabo Delgado,75,0-0.5 m,spurious_masked,3983.0,0,1102.97,False
+Cabo Delgado,75,0.5-1 m,all_depths,3813.8,0,1139.66,False
+Cabo Delgado,75,0.5-1 m,spurious_masked,3813.8,0,1139.66,False
+Cabo Delgado,75,1-2 m,all_depths,4495.7,2,1783.83,False
+Cabo Delgado,75,1-2 m,spurious_masked,4495.7,2,1783.83,False
+Cabo Delgado,75,over 2 m,all_depths,4561.4,16,3725.93,False
+Cabo Delgado,75,over 2 m,spurious_masked,4561.4,16,3725.93,False
+Cabo Delgado,100,0-0.5 m,all_depths,4274.0,0,1088.69,False
+Cabo Delgado,100,0-0.5 m,spurious_masked,4274.0,0,1088.69,False
+Cabo Delgado,100,0.5-1 m,all_depths,3813.1,0,1139.66,False
+Cabo Delgado,100,0.5-1 m,spurious_masked,3813.1,0,1139.66,False
+Cabo Delgado,100,1-2 m,all_depths,4575.1,2,1785.42,False
+Cabo Delgado,100,1-2 m,spurious_masked,4575.1,2,1785.42,False
+Cabo Delgado,100,over 2 m,all_depths,5170.3,16,3886.13,False
+Cabo Delgado,100,over 2 m,spurious_masked,5170.3,16,3886.13,False
+Cabo Delgado,200,0-0.5 m,all_depths,4722.5,0,1059.57,False
+Cabo Delgado,200,0-0.5 m,spurious_masked,4722.5,0,1059.57,False
+Cabo Delgado,200,0.5-1 m,all_depths,3457.9,0,1141.34,False
+Cabo Delgado,200,0.5-1 m,spurious_masked,3457.9,0,1141.34,False
+Cabo Delgado,200,1-2 m,all_depths,5419.7,2,1820.8,False
+Cabo Delgado,200,1-2 m,spurious_masked,5419.7,2,1820.8,False
+Cabo Delgado,200,over 2 m,all_depths,6255.7,16,4221.66,False
+Cabo Delgado,200,over 2 m,spurious_masked,6255.7,16,4221.66,False
+Cabo Delgado,500,0-0.5 m,all_depths,5499.9,2,1073.42,False
+Cabo Delgado,500,0-0.5 m,spurious_masked,5499.9,2,1073.42,False
+Cabo Delgado,500,0.5-1 m,all_depths,4000.9,0,1129.3,False
+Cabo Delgado,500,0.5-1 m,spurious_masked,4000.9,0,1129.3,False
+Cabo Delgado,500,1-2 m,all_depths,5555.7,1,1815.64,False
+Cabo Delgado,500,1-2 m,spurious_masked,5555.7,1,1815.64,False
+Cabo Delgado,500,over 2 m,all_depths,7968.0,17,4652.8,False
+Cabo Delgado,500,over 2 m,spurious_masked,7968.0,17,4652.8,False
+Cidade de Maputo,10,0-0.5 m,all_depths,4109.8,2038,20.88,True
+Cidade de Maputo,10,0-0.5 m,spurious_masked,4109.8,2038,20.88,True
+Cidade de Maputo,10,0.5-1 m,all_depths,2207.9,1643,17.61,True
+Cidade de Maputo,10,0.5-1 m,spurious_masked,2207.9,1643,17.61,True
+Cidade de Maputo,10,1-2 m,all_depths,1196.0,1160,21.95,True
+Cidade de Maputo,10,1-2 m,spurious_masked,1196.0,1160,21.95,True
+Cidade de Maputo,10,over 2 m,all_depths,528.0,88,0.13,True
+Cidade de Maputo,10,over 2 m,spurious_masked,528.0,88,0.13,True
+Cidade de Maputo,20,0-0.5 m,all_depths,9343.8,3211,14.35,True
+Cidade de Maputo,20,0-0.5 m,spurious_masked,9343.8,3211,14.35,True
+Cidade de Maputo,20,0.5-1 m,all_depths,10326.0,4372,29.01,True
+Cidade de Maputo,20,0.5-1 m,spurious_masked,10326.0,4372,29.01,True
+Cidade de Maputo,20,1-2 m,all_depths,6510.9,3764,34.64,True
+Cidade de Maputo,20,1-2 m,spurious_masked,6510.9,3764,34.64,True
+Cidade de Maputo,20,over 2 m,all_depths,866.6,416,10.83,True
+Cidade de Maputo,20,over 2 m,spurious_masked,866.6,416,10.83,True
+Cidade de Maputo,50,0-0.5 m,all_depths,11665.3,4317,18.01,True
+Cidade de Maputo,50,0-0.5 m,spurious_masked,11665.3,4317,18.01,True
+Cidade de Maputo,50,0.5-1 m,all_depths,12560.4,4317,23.01,True
+Cidade de Maputo,50,0.5-1 m,spurious_masked,12560.4,4317,23.01,True
+Cidade de Maputo,50,1-2 m,all_depths,17093.2,7442,52.45,True
+Cidade de Maputo,50,1-2 m,spurious_masked,17093.2,7442,52.45,True
+Cidade de Maputo,50,over 2 m,all_depths,3271.9,1943,27.93,True
+Cidade de Maputo,50,over 2 m,spurious_masked,3271.9,1943,27.93,True
+Cidade de Maputo,75,0-0.5 m,all_depths,12083.9,3966,18.59,True
+Cidade de Maputo,75,0-0.5 m,spurious_masked,12083.9,3966,18.59,True
+Cidade de Maputo,75,0.5-1 m,all_depths,13081.1,5022,26.77,True
+Cidade de Maputo,75,0.5-1 m,spurious_masked,13081.1,5022,26.77,True
+Cidade de Maputo,75,1-2 m,all_depths,22730.0,8794,58.17,True
+Cidade de Maputo,75,1-2 m,spurious_masked,22730.0,8794,58.17,True
+Cidade de Maputo,75,over 2 m,all_depths,4606.1,2665,35.6,True
+Cidade de Maputo,75,over 2 m,spurious_masked,4606.1,2665,35.6,True
+Cidade de Maputo,100,0-0.5 m,all_depths,9001.6,3208,16.03,True
+Cidade de Maputo,100,0-0.5 m,spurious_masked,9001.6,3208,16.03,True
+Cidade de Maputo,100,0.5-1 m,all_depths,14755.4,5350,25.3,True
+Cidade de Maputo,100,0.5-1 m,spurious_masked,14755.4,5350,25.3,True
+Cidade de Maputo,100,1-2 m,all_depths,24293.6,9000,59.99,True
+Cidade de Maputo,100,1-2 m,spurious_masked,24293.6,9000,59.99,True
+Cidade de Maputo,100,over 2 m,all_depths,7525.2,4149,45.86,True
+Cidade de Maputo,100,over 2 m,spurious_masked,7525.2,4149,45.86,True
+Cidade de Maputo,200,0-0.5 m,all_depths,10515.6,3906,9.97,True
+Cidade de Maputo,200,0-0.5 m,spurious_masked,10515.6,3906,9.97,True
+Cidade de Maputo,200,0.5-1 m,all_depths,11792.8,4086,23.67,True
+Cidade de Maputo,200,0.5-1 m,spurious_masked,11792.8,4086,23.67,True
+Cidade de Maputo,200,1-2 m,all_depths,29045.2,10103,49.76,True
+Cidade de Maputo,200,1-2 m,spurious_masked,29045.2,10103,49.76,True
+Cidade de Maputo,200,over 2 m,all_depths,14704.8,7436,73.95,True
+Cidade de Maputo,200,over 2 m,spurious_masked,14704.8,7436,73.95,True
+Cidade de Maputo,500,0-0.5 m,all_depths,12732.2,4102,7.17,True
+Cidade de Maputo,500,0-0.5 m,spurious_masked,12732.2,4102,7.17,True
+Cidade de Maputo,500,0.5-1 m,all_depths,11862.0,4348,13.7,True
+Cidade de Maputo,500,0.5-1 m,spurious_masked,11862.0,4348,13.7,True
+Cidade de Maputo,500,1-2 m,all_depths,26818.6,9582,46.59,True
+Cidade de Maputo,500,1-2 m,spurious_masked,26818.6,9582,46.59,True
+Cidade de Maputo,500,over 2 m,all_depths,27317.9,11475,95.78,True
+Cidade de Maputo,500,over 2 m,spurious_masked,27317.9,11475,95.78,True
+Gaza,10,0-0.5 m,all_depths,31840.8,24274,5198.02,True
+Gaza,10,0-0.5 m,spurious_masked,31840.8,24274,5198.02,True
+Gaza,10,0.5-1 m,all_depths,28910.4,23442,7073.8,True
+Gaza,10,0.5-1 m,spurious_masked,28910.4,23442,7073.8,True
+Gaza,10,1-2 m,all_depths,26471.0,24051,19479.88,True
+Gaza,10,1-2 m,spurious_masked,26471.0,24051,19479.88,True
+Gaza,10,over 2 m,all_depths,38395.0,33971,65065.32,True
+Gaza,10,over 2 m,spurious_masked,38395.0,33971,65065.32,True
+Gaza,20,0-0.5 m,all_depths,34740.7,27068,4551.01,True
+Gaza,20,0-0.5 m,spurious_masked,34740.7,27068,4551.01,True
+Gaza,20,0.5-1 m,all_depths,35335.0,27636,6232.65,True
+Gaza,20,0.5-1 m,spurious_masked,35335.0,27636,6232.65,True
+Gaza,20,1-2 m,all_depths,32234.9,28421,16935.49,True
+Gaza,20,1-2 m,spurious_masked,32234.9,28421,16935.49,True
+Gaza,20,over 2 m,all_depths,46399.2,41895,73206.81,True
+Gaza,20,over 2 m,spurious_masked,46399.2,41895,73206.81,True
+Gaza,50,0-0.5 m,all_depths,33986.2,25874,4051.19,True
+Gaza,50,0-0.5 m,spurious_masked,33986.2,25874,4051.19,True
+Gaza,50,0.5-1 m,all_depths,40115.7,31799,5273.05,True
+Gaza,50,0.5-1 m,spurious_masked,40115.7,31799,5273.05,True
+Gaza,50,1-2 m,all_depths,44088.5,36676,13514.7,True
+Gaza,50,1-2 m,spurious_masked,44088.5,36676,13514.7,True
+Gaza,50,over 2 m,all_depths,56408.2,50956,81020.26,True
+Gaza,50,over 2 m,spurious_masked,56408.2,50956,81020.26,True
+Gaza,75,0-0.5 m,all_depths,35266.5,26420,3818.14,True
+Gaza,75,0-0.5 m,spurious_masked,35266.5,26420,3818.14,True
+Gaza,75,0.5-1 m,all_depths,39983.0,31313,5071.8,True
+Gaza,75,0.5-1 m,spurious_masked,39983.0,31313,5071.8,True
+Gaza,75,1-2 m,all_depths,49817.4,40765,12541.02,True
+Gaza,75,1-2 m,spurious_masked,49817.4,40765,12541.02,True
+Gaza,75,over 2 m,all_depths,60725.0,54616,83485.43,True
+Gaza,75,over 2 m,spurious_masked,60725.0,54616,83485.43,True
+Gaza,100,0-0.5 m,all_depths,35066.0,25497,3584.72,True
+Gaza,100,0-0.5 m,spurious_masked,35066.0,25497,3584.72,True
+Gaza,100,0.5-1 m,all_depths,39127.5,31285,5002.33,True
+Gaza,100,0.5-1 m,spurious_masked,39127.5,31285,5002.33,True
+Gaza,100,1-2 m,all_depths,53664.7,43258,11986.73,True
+Gaza,100,1-2 m,spurious_masked,53664.7,43258,11986.73,True
+Gaza,100,over 2 m,all_depths,64158.8,57606,84954.47,True
+Gaza,100,over 2 m,spurious_masked,64158.8,57606,84954.47,True
+Gaza,200,0-0.5 m,all_depths,32778.4,24418,3201.21,True
+Gaza,200,0-0.5 m,spurious_masked,32778.4,24418,3201.21,True
+Gaza,200,0.5-1 m,all_depths,37837.3,29821,4447.1,True
+Gaza,200,0.5-1 m,spurious_masked,37837.3,29821,4447.1,True
+Gaza,200,1-2 m,all_depths,60258.6,48210,11014.08,True
+Gaza,200,1-2 m,spurious_masked,60258.6,48210,11014.08,True
+Gaza,200,over 2 m,all_depths,72851.0,64856,88099.78,True
+Gaza,200,over 2 m,spurious_masked,72851.0,64856,88099.78,True
+Gaza,500,0-0.5 m,all_depths,28583.3,20690,2802.72,True
+Gaza,500,0-0.5 m,spurious_masked,28583.3,20690,2802.72,True
+Gaza,500,0.5-1 m,all_depths,37643.0,29258,3844.97,True
+Gaza,500,0.5-1 m,spurious_masked,37643.0,29258,3844.97,True
+Gaza,500,1-2 m,all_depths,65779.7,52103,9569.37,True
+Gaza,500,1-2 m,spurious_masked,65779.7,52103,9569.37,True
+Gaza,500,over 2 m,all_depths,85432.9,75106,91780.92,True
+Gaza,500,over 2 m,spurious_masked,85432.9,75106,91780.92,True
+Inhambane,10,0-0.5 m,all_depths,5159.0,3297,1684.44,True
+Inhambane,10,0-0.5 m,spurious_masked,5158.9,3297,1684.44,True
+Inhambane,10,0.5-1 m,all_depths,5027.0,3491,1697.96,True
+Inhambane,10,0.5-1 m,spurious_masked,5026.6,3487,1697.96,True
+Inhambane,10,1-2 m,all_depths,5817.6,4550,2243.53,True
+Inhambane,10,1-2 m,spurious_masked,5817.2,4550,2243.53,True
+Inhambane,10,over 2 m,all_depths,2950.9,2613,2055.86,True
+Inhambane,10,over 2 m,spurious_masked,2929.2,2562,2052.81,True
+Inhambane,20,0-0.5 m,all_depths,5524.2,3448,1617.97,True
+Inhambane,20,0-0.5 m,spurious_masked,5524.2,3448,1617.97,True
+Inhambane,20,0.5-1 m,all_depths,5369.3,3649,1718.91,True
+Inhambane,20,0.5-1 m,spurious_masked,5368.9,3645,1718.91,True
+Inhambane,20,1-2 m,all_depths,6931.0,5263,2285.1,True
+Inhambane,20,1-2 m,spurious_masked,6930.9,5263,2285.1,True
+Inhambane,20,over 2 m,all_depths,4218.4,3553,2620.26,True
+Inhambane,20,over 2 m,spurious_masked,4196.4,3502,2617.21,True
+Inhambane,50,0-0.5 m,all_depths,6186.1,4062,1497.46,True
+Inhambane,50,0-0.5 m,spurious_masked,6185.8,4062,1497.46,True
+Inhambane,50,0.5-1 m,all_depths,5458.9,3619,1805.54,True
+Inhambane,50,0.5-1 m,spurious_masked,5458.9,3619,1805.54,True
+Inhambane,50,1-2 m,all_depths,7489.0,5377,1997.45,True
+Inhambane,50,1-2 m,spurious_masked,7488.7,5373,1997.45,True
+Inhambane,50,over 2 m,all_depths,6449.0,5392,3520.43,True
+Inhambane,50,over 2 m,spurious_masked,6426.8,5341,3517.38,True
+Inhambane,75,0-0.5 m,all_depths,6182.5,4020,1451.14,True
+Inhambane,75,0-0.5 m,spurious_masked,6182.1,4020,1451.14,True
+Inhambane,75,0.5-1 m,all_depths,5805.3,3840,1792.48,True
+Inhambane,75,0.5-1 m,spurious_masked,5805.3,3840,1792.48,True
+Inhambane,75,1-2 m,all_depths,7758.2,5498,2082.17,True
+Inhambane,75,1-2 m,spurious_masked,7757.9,5494,2082.17,True
+Inhambane,75,over 2 m,all_depths,7289.6,6055,3734.14,True
+Inhambane,75,over 2 m,spurious_masked,7267.5,6004,3731.09,True
+Inhambane,100,0-0.5 m,all_depths,5918.4,3840,1435.25,True
+Inhambane,100,0-0.5 m,spurious_masked,5918.0,3840,1435.25,True
+Inhambane,100,0.5-1 m,all_depths,6279.6,4031,1791.48,True
+Inhambane,100,0.5-1 m,spurious_masked,6279.6,4031,1791.48,True
+Inhambane,100,1-2 m,all_depths,7957.4,5754,2116.71,True
+Inhambane,100,1-2 m,spurious_masked,7957.1,5750,2116.71,True
+Inhambane,100,over 2 m,all_depths,7788.4,6376,3874.06,True
+Inhambane,100,over 2 m,spurious_masked,7766.2,6325,3871.01,True
+Inhambane,200,0-0.5 m,all_depths,5933.3,3717,1385.4,True
+Inhambane,200,0-0.5 m,spurious_masked,5932.7,3717,1385.4,True
+Inhambane,200,0.5-1 m,all_depths,6365.5,4111,1792.54,True
+Inhambane,200,0.5-1 m,spurious_masked,6365.1,4111,1792.54,True
+Inhambane,200,1-2 m,all_depths,7941.4,5721,2139.19,True
+Inhambane,200,1-2 m,spurious_masked,7941.0,5717,2139.19,True
+Inhambane,200,over 2 m,all_depths,9623.4,7654,4236.03,True
+Inhambane,200,over 2 m,spurious_masked,9601.3,7603,4232.98,True
+Inhambane,500,0-0.5 m,all_depths,5925.6,3668,1271.16,True
+Inhambane,500,0-0.5 m,spurious_masked,5925.1,3668,1271.16,True
+Inhambane,500,0.5-1 m,all_depths,6240.8,4295,1804.7,True
+Inhambane,500,0.5-1 m,spurious_masked,6240.4,4295,1804.7,True
+Inhambane,500,1-2 m,all_depths,8276.7,5837,2181.31,True
+Inhambane,500,1-2 m,spurious_masked,8276.3,5833,2181.31,True
+Inhambane,500,over 2 m,all_depths,11888.5,9186,4659.07,True
+Inhambane,500,over 2 m,spurious_masked,11866.4,9135,4656.02,True
+Manica,10,0-0.5 m,all_depths,2400.9,878,1481.64,True
+Manica,10,0-0.5 m,spurious_masked,2217.1,834,1432.06,True
+Manica,10,0.5-1 m,all_depths,2400.8,683,1446.31,True
+Manica,10,0.5-1 m,spurious_masked,2212.0,633,1394.23,True
+Manica,10,1-2 m,all_depths,2922.1,898,2548.93,True
+Manica,10,1-2 m,spurious_masked,2589.9,834,2430.74,True
+Manica,10,over 2 m,all_depths,3619.3,1034,4688.32,True
+Manica,10,over 2 m,spurious_masked,2886.2,915,4157.22,True
+Manica,20,0-0.5 m,all_depths,3156.2,1074,1454.54,True
+Manica,20,0-0.5 m,spurious_masked,2848.4,976,1397.8,True
+Manica,20,0.5-1 m,all_depths,3087.0,997,1353.98,True
+Manica,20,0.5-1 m,spurious_masked,2821.4,919,1282.07,True
+Manica,20,1-2 m,all_depths,3927.6,1159,2472.62,True
+Manica,20,1-2 m,spurious_masked,3519.8,1056,2358.4,True
+Manica,20,over 2 m,all_depths,5281.0,1618,5969.93,True
+Manica,20,over 2 m,spurious_masked,4265.9,1449,5362.5,True
+Manica,50,0-0.5 m,all_depths,3432.3,1188,1305.14,True
+Manica,50,0-0.5 m,spurious_masked,3187.4,1111,1253.27,True
+Manica,50,0.5-1 m,all_depths,3056.8,965,1310.57,True
+Manica,50,0.5-1 m,spurious_masked,2797.9,887,1243.62,True
+Manica,50,1-2 m,all_depths,5759.1,1849,2362.52,True
+Manica,50,1-2 m,spurious_masked,5166.0,1698,2222.79,True
+Manica,50,over 2 m,all_depths,7856.1,2434,7335.17,True
+Manica,50,over 2 m,spurious_masked,6550.8,2170,6643.63,True
+Manica,75,0-0.5 m,all_depths,3138.0,1066,1278.65,True
+Manica,75,0-0.5 m,spurious_masked,2883.3,1017,1229.46,True
+Manica,75,0.5-1 m,all_depths,3506.1,1097,1223.55,True
+Manica,75,0.5-1 m,spurious_masked,3232.2,1012,1160.47,True
+Manica,75,1-2 m,all_depths,6157.7,1952,2271.44,True
+Manica,75,1-2 m,spurious_masked,5566.8,1783,2125.45,True
+Manica,75,over 2 m,all_depths,9083.7,2850,7872.95,True
+Manica,75,over 2 m,spurious_masked,7586.3,2548,7145.96,True
+Manica,100,0-0.5 m,all_depths,3342.2,1120,1260.44,True
+Manica,100,0-0.5 m,spurious_masked,3073.3,1041,1208.01,True
+Manica,100,0.5-1 m,all_depths,3394.9,1108,1168.53,True
+Manica,100,0.5-1 m,spurious_masked,3049.1,1018,1103.63,True
+Manica,100,1-2 m,all_depths,6227.2,1930,2200.73,True
+Manica,100,1-2 m,spurious_masked,5699.6,1778,2064.14,True
+Manica,100,over 2 m,all_depths,10219.1,3229,8226.46,True
+Manica,100,over 2 m,spurious_masked,8588.8,2886,7471.87,True
+Manica,200,0-0.5 m,all_depths,3589.6,1373,1241.14,True
+Manica,200,0-0.5 m,spurious_masked,3294.4,1288,1186.77,True
+Manica,200,0.5-1 m,all_depths,3537.8,1095,1073.99,True
+Manica,200,0.5-1 m,spurious_masked,3225.5,1003,1025.56,True
+Manica,200,1-2 m,all_depths,6504.8,1975,2073.32,True
+Manica,200,1-2 m,spurious_masked,5916.0,1812,1939.06,True
+Manica,200,over 2 m,all_depths,12560.1,4005,8925.49,True
+Manica,200,over 2 m,spurious_masked,10703.7,3596,8110.01,True
+Manica,500,0-0.5 m,all_depths,3977.6,1432,1164.68,True
+Manica,500,0-0.5 m,spurious_masked,3736.7,1367,1124.39,True
+Manica,500,0.5-1 m,all_depths,3641.6,1187,1059.34,True
+Manica,500,0.5-1 m,spurious_masked,3302.8,1092,997.69,True
+Manica,500,1-2 m,all_depths,6592.1,2000,1885.97,True
+Manica,500,1-2 m,spurious_masked,5979.9,1819,1772.85,True
+Manica,500,over 2 m,all_depths,16017.0,5094,9678.13,True
+Manica,500,over 2 m,spurious_masked,13889.2,4611,8802.25,True
+Maputo,10,0-0.5 m,all_depths,13862.3,10162,4772.92,True
+Maputo,10,0-0.5 m,spurious_masked,13862.3,10162,4772.92,True
+Maputo,10,0.5-1 m,all_depths,13308.8,8996,7464.5,True
+Maputo,10,0.5-1 m,spurious_masked,13308.8,8996,7464.5,True
+Maputo,10,1-2 m,all_depths,10799.2,7373,11646.35,True
+Maputo,10,1-2 m,spurious_masked,10799.2,7373,11646.35,True
+Maputo,10,over 2 m,all_depths,2393.5,1760,8941.98,True
+Maputo,10,over 2 m,spurious_masked,2393.5,1760,8941.98,True
+Maputo,20,0-0.5 m,all_depths,13627.3,9834,3979.55,True
+Maputo,20,0-0.5 m,spurious_masked,13627.3,9834,3979.55,True
+Maputo,20,0.5-1 m,all_depths,14765.5,10528,6921.93,True
+Maputo,20,0.5-1 m,spurious_masked,14765.5,10528,6921.93,True
+Maputo,20,1-2 m,all_depths,14604.8,10074,12624.5,True
+Maputo,20,1-2 m,spurious_masked,14604.8,10074,12624.5,True
+Maputo,20,over 2 m,all_depths,3393.9,2760,10859.98,True
+Maputo,20,over 2 m,spurious_masked,3393.9,2760,10859.98,True
+Maputo,50,0-0.5 m,all_depths,13622.9,10202,3158.18,True
+Maputo,50,0-0.5 m,spurious_masked,13622.9,10202,3158.18,True
+Maputo,50,0.5-1 m,all_depths,15173.8,10838,5914.72,True
+Maputo,50,0.5-1 m,spurious_masked,15173.8,10838,5914.72,True
+Maputo,50,1-2 m,all_depths,18281.9,12701,13126.99,True
+Maputo,50,1-2 m,spurious_masked,18281.9,12701,13126.99,True
+Maputo,50,over 2 m,all_depths,5194.2,4685,13531.82,True
+Maputo,50,over 2 m,spurious_masked,5194.2,4685,13531.82,True
+Maputo,75,0-0.5 m,all_depths,13095.4,9992,2934.16,True
+Maputo,75,0-0.5 m,spurious_masked,13095.4,9992,2934.16,True
+Maputo,75,0.5-1 m,all_depths,15413.7,11244,5570.97,True
+Maputo,75,0.5-1 m,spurious_masked,15413.7,11244,5570.97,True
+Maputo,75,1-2 m,all_depths,19756.6,13452,13056.94,True
+Maputo,75,1-2 m,spurious_masked,19756.6,13452,13056.94,True
+Maputo,75,over 2 m,all_depths,5945.5,5658,14657.43,True
+Maputo,75,over 2 m,spurious_masked,5945.5,5658,14657.43,True
+Maputo,100,0-0.5 m,all_depths,12879.1,9988,2789.5,True
+Maputo,100,0-0.5 m,spurious_masked,12879.1,9988,2789.5,True
+Maputo,100,0.5-1 m,all_depths,15713.9,11397,5332.11,True
+Maputo,100,0.5-1 m,spurious_masked,15713.9,11397,5332.11,True
+Maputo,100,1-2 m,all_depths,20522.1,14017,12875.22,True
+Maputo,100,1-2 m,spurious_masked,20522.1,14017,12875.22,True
+Maputo,100,over 2 m,all_depths,6662.5,6482,15575.72,True
+Maputo,100,over 2 m,spurious_masked,6662.5,6482,15575.72,True
+Maputo,200,0-0.5 m,all_depths,11897.8,8998,2574.95,True
+Maputo,200,0-0.5 m,spurious_masked,11897.8,8998,2574.95,True
+Maputo,200,0.5-1 m,all_depths,16365.8,12189,4794.5,True
+Maputo,200,0.5-1 m,spurious_masked,16365.8,12189,4794.5,True
+Maputo,200,1-2 m,all_depths,22916.4,15664,12488.64,True
+Maputo,200,1-2 m,spurious_masked,22916.4,15664,12488.64,True
+Maputo,200,over 2 m,all_depths,8475.0,8281,17442.82,True
+Maputo,200,over 2 m,spurious_masked,8475.0,8281,17442.82,True
+Maputo,500,0-0.5 m,all_depths,11221.8,8728,2239.34,True
+Maputo,500,0-0.5 m,spurious_masked,11221.8,8728,2239.34,True
+Maputo,500,0.5-1 m,all_depths,15822.6,11737,4260.44,True
+Maputo,500,0.5-1 m,spurious_masked,15822.6,11737,4260.44,True
+Maputo,500,1-2 m,all_depths,25189.4,17558,11953.02,True
+Maputo,500,1-2 m,spurious_masked,25189.4,17558,11953.02,True
+Maputo,500,over 2 m,all_depths,10981.1,10458,19484.36,True
+Maputo,500,over 2 m,spurious_masked,10981.1,10458,19484.36,True
+Nampula,10,0-0.5 m,all_depths,10018.1,3545,1518.19,True
+Nampula,10,0-0.5 m,spurious_masked,10017.8,3545,1517.75,True
+Nampula,10,0.5-1 m,all_depths,8015.3,2607,1711.31,True
+Nampula,10,0.5-1 m,spurious_masked,8013.8,2607,1709.33,True
+Nampula,10,1-2 m,all_depths,8135.0,2137,2390.2,True
+Nampula,10,1-2 m,spurious_masked,8132.8,2136,2385.43,True
+Nampula,10,over 2 m,all_depths,5550.4,2896,2716.83,True
+Nampula,10,over 2 m,spurious_masked,5544.9,2889,2695.63,True
+Nampula,20,0-0.5 m,all_depths,9931.5,3280,1428.16,True
+Nampula,20,0-0.5 m,spurious_masked,9931.0,3278,1426.31,True
+Nampula,20,0.5-1 m,all_depths,9689.5,3320,1758.06,True
+Nampula,20,0.5-1 m,spurious_masked,9688.0,3320,1757.11,True
+Nampula,20,1-2 m,all_depths,9772.7,2902,2663.8,True
+Nampula,20,1-2 m,spurious_masked,9771.9,2901,2660.45,True
+Nampula,20,over 2 m,all_depths,8625.0,3785,3363.17,True
+Nampula,20,over 2 m,spurious_masked,8617.9,3778,3339.51,True
+Nampula,50,0-0.5 m,all_depths,10002.0,3302,1406.68,True
+Nampula,50,0-0.5 m,spurious_masked,10001.0,3300,1403.72,True
+Nampula,50,0.5-1 m,all_depths,12247.3,4226,1674.55,True
+Nampula,50,0.5-1 m,spurious_masked,12247.0,4226,1672.73,True
+Nampula,50,1-2 m,all_depths,12027.9,3648,2924.82,True
+Nampula,50,1-2 m,spurious_masked,12025.8,3647,2921.84,True
+Nampula,50,over 2 m,all_depths,12416.8,4989,4173.18,True
+Nampula,50,over 2 m,spurious_masked,12409.7,4982,4148.35,True
+Nampula,75,0-0.5 m,all_depths,11409.5,3920,1364.28,True
+Nampula,75,0-0.5 m,spurious_masked,11407.8,3913,1360.85,True
+Nampula,75,0.5-1 m,all_depths,11435.1,3892,1704.38,True
+Nampula,75,0.5-1 m,spurious_masked,11434.8,3892,1702.03,True
+Nampula,75,1-2 m,all_depths,13921.3,4365,2978.95,True
+Nampula,75,1-2 m,spurious_masked,13919.5,4364,2976.49,True
+Nampula,75,over 2 m,all_depths,14065.4,5624,4512.25,True
+Nampula,75,over 2 m,spurious_masked,14058.0,5617,4486.76,True
+Nampula,100,0-0.5 m,all_depths,12134.3,4138,1349.01,True
+Nampula,100,0-0.5 m,spurious_masked,12132.6,4133,1346.04,True
+Nampula,100,0.5-1 m,all_depths,12152.4,4280,1691.63,True
+Nampula,100,0.5-1 m,spurious_masked,12151.9,4278,1689.02,True
+Nampula,100,1-2 m,all_depths,15551.1,4806,3005.64,True
+Nampula,100,1-2 m,spurious_masked,15549.4,4805,3003.08,True
+Nampula,100,over 2 m,all_depths,15047.5,5919,4771.94,True
+Nampula,100,over 2 m,spurious_masked,15040.0,5912,4746.35,True
+Nampula,200,0-0.5 m,all_depths,13761.7,4436,1343.32,True
+Nampula,200,0-0.5 m,spurious_masked,13760.5,4431,1342.54,True
+Nampula,200,0.5-1 m,all_depths,13492.5,4764,1632.04,True
+Nampula,200,0.5-1 m,spurious_masked,13491.7,4762,1627.38,True
+Nampula,200,1-2 m,all_depths,17118.1,5426,3079.57,True
+Nampula,200,1-2 m,spurious_masked,17116.4,5426,3077.11,True
+Nampula,200,over 2 m,all_depths,19026.5,7315,5359.7,True
+Nampula,200,over 2 m,spurious_masked,19018.8,7307,5333.73,True
+Nampula,500,0-0.5 m,all_depths,12890.2,4189,1317.12,True
+Nampula,500,0-0.5 m,spurious_masked,12890.0,4189,1316.33,True
+Nampula,500,0.5-1 m,all_depths,16504.0,5519,1595.71,True
+Nampula,500,0.5-1 m,spurious_masked,16502.1,5512,1592.24,True
+Nampula,500,1-2 m,all_depths,21209.4,6871,3123.84,True
+Nampula,500,1-2 m,spurious_masked,21207.7,6871,3120.01,True
+Nampula,500,over 2 m,all_depths,24062.1,8994,6105.22,True
+Nampula,500,over 2 m,spurious_masked,24054.3,8986,6078.79,True
+Niassa,10,0-0.5 m,all_depths,2635.7,977,548.98,True
+Niassa,10,0-0.5 m,spurious_masked,2488.1,971,546.64,True
+Niassa,10,0.5-1 m,all_depths,1795.3,594,571.06,True
+Niassa,10,0.5-1 m,spurious_masked,1596.4,554,568.45,True
+Niassa,10,1-2 m,all_depths,6167.6,752,905.87,True
+Niassa,10,1-2 m,spurious_masked,6078.3,731,897.37,True
+Niassa,10,over 2 m,all_depths,2343.9,607,1275.84,True
+Niassa,10,over 2 m,spurious_masked,2341.5,605,1246.35,True
+Niassa,20,0-0.5 m,all_depths,2756.1,1000,560.8,True
+Niassa,20,0-0.5 m,spurious_masked,2628.7,999,558.67,True
+Niassa,20,0.5-1 m,all_depths,2198.0,870,621.9,True
+Niassa,20,0.5-1 m,spurious_masked,2070.5,843,619.49,True
+Niassa,20,1-2 m,all_depths,6654.3,875,968.78,True
+Niassa,20,1-2 m,spurious_masked,6473.3,837,960.62,True
+Niassa,20,over 2 m,all_depths,2546.4,804,1563.43,True
+Niassa,20,over 2 m,spurious_masked,2543.9,801,1532.33,True
+Niassa,50,0-0.5 m,all_depths,3081.2,1248,575.26,True
+Niassa,50,0-0.5 m,spurious_masked,2957.8,1248,573.27,True
+Niassa,50,0.5-1 m,all_depths,2835.2,1126,630.62,True
+Niassa,50,0.5-1 m,spurious_masked,2738.9,1098,628.31,True
+Niassa,50,1-2 m,all_depths,1737.3,1004,1053.77,True
+Niassa,50,1-2 m,spurious_masked,1518.8,966,1046.77,True
+Niassa,50,over 2 m,all_depths,7969.2,1039,1880.38,True
+Niassa,50,over 2 m,spurious_masked,7966.8,1036,1847.46,True
+Niassa,75,0-0.5 m,all_depths,3176.5,1506,582.38,True
+Niassa,75,0-0.5 m,spurious_masked,3053.2,1506,581.26,True
+Niassa,75,0.5-1 m,all_depths,3224.0,1183,644.95,True
+Niassa,75,0.5-1 m,spurious_masked,3127.7,1155,642.6,True
+Niassa,75,1-2 m,all_depths,1863.7,1134,1063.57,True
+Niassa,75,1-2 m,spurious_masked,1645.3,1097,1055.74,True
+Niassa,75,over 2 m,all_depths,8074.3,1174,2027.49,True
+Niassa,75,over 2 m,spurious_masked,8071.9,1170,1994.57,True
+Niassa,100,0-0.5 m,all_depths,3172.2,1582,597.28,True
+Niassa,100,0-0.5 m,spurious_masked,3048.9,1582,596.17,True
+Niassa,100,0.5-1 m,all_depths,3291.1,1231,640.76,True
+Niassa,100,0.5-1 m,spurious_masked,3194.8,1203,638.45,True
+Niassa,100,1-2 m,all_depths,1951.5,1214,1079.43,True
+Niassa,100,1-2 m,spurious_masked,1733.0,1177,1071.56,True
+Niassa,100,over 2 m,all_depths,8187.4,1281,2121.79,True
+Niassa,100,over 2 m,spurious_masked,8185.0,1277,2088.87,True
+Niassa,200,0-0.5 m,all_depths,3972.2,1526,635.25,True
+Niassa,200,0-0.5 m,spurious_masked,3789.7,1511,634.0,True
+Niassa,200,0.5-1 m,all_depths,3524.5,1338,645.34,True
+Niassa,200,0.5-1 m,spurious_masked,3497.9,1333,643.18,True
+Niassa,200,1-2 m,all_depths,2386.0,1511,1088.29,True
+Niassa,200,1-2 m,spurious_masked,2097.8,1451,1082.08,True
+Niassa,200,over 2 m,all_depths,8656.4,1458,2351.6,True
+Niassa,200,over 2 m,spurious_masked,8654.0,1454,2316.88,True
+Niassa,500,0-0.5 m,all_depths,3481.7,1324,648.57,True
+Niassa,500,0-0.5 m,spurious_masked,3299.3,1309,646.38,True
+Niassa,500,0.5-1 m,all_depths,4427.4,1616,689.56,True
+Niassa,500,0.5-1 m,spurious_masked,4400.9,1611,688.9,True
+Niassa,500,1-2 m,all_depths,3045.2,1897,1101.71,True
+Niassa,500,1-2 m,spurious_masked,2756.9,1837,1094.77,True
+Niassa,500,over 2 m,all_depths,8889.6,1641,2621.08,True
+Niassa,500,over 2 m,spurious_masked,8887.2,1637,2585.58,True
+Sofala,10,0-0.5 m,all_depths,70410.1,20670,23029.13,True
+Sofala,10,0-0.5 m,spurious_masked,70410.1,20670,23029.13,True
+Sofala,10,0.5-1 m,all_depths,86015.5,25671,29269.32,True
+Sofala,10,0.5-1 m,spurious_masked,86015.1,25671,29269.32,True
+Sofala,10,1-2 m,all_depths,94623.2,25808,45680.2,True
+Sofala,10,1-2 m,spurious_masked,94623.1,25808,45680.19,True
+Sofala,10,over 2 m,all_depths,39617.3,7223,25065.93,True
+Sofala,10,over 2 m,spurious_masked,39615.6,7222,25065.85,True
+Sofala,20,0-0.5 m,all_depths,58749.3,18039,19641.14,True
+Sofala,20,0-0.5 m,spurious_masked,58749.3,18039,19641.14,True
+Sofala,20,0.5-1 m,all_depths,82286.2,24697,23215.43,True
+Sofala,20,0.5-1 m,spurious_masked,82286.0,24697,23215.43,True
+Sofala,20,1-2 m,all_depths,129490.5,36998,50839.51,True
+Sofala,20,1-2 m,spurious_masked,129490.1,36998,50839.51,True
+Sofala,20,over 2 m,all_depths,60774.3,12903,38050.63,True
+Sofala,20,over 2 m,spurious_masked,60772.5,12902,38050.54,True
+Sofala,50,0-0.5 m,all_depths,69428.2,24369,18124.06,True
+Sofala,50,0-0.5 m,spurious_masked,69428.2,24369,18124.06,True
+Sofala,50,0.5-1 m,all_depths,93314.7,33245,18400.86,True
+Sofala,50,0.5-1 m,spurious_masked,93314.7,33245,18400.86,True
+Sofala,50,1-2 m,all_depths,170909.1,57131,46056.9,True
+Sofala,50,1-2 m,spurious_masked,170909.0,57131,46056.9,True
+Sofala,50,over 2 m,all_depths,107598.1,26639,56776.78,True
+Sofala,50,over 2 m,spurious_masked,107595.8,26638,56776.7,True
+Sofala,75,0-0.5 m,all_depths,63251.6,20706,17843.71,True
+Sofala,75,0-0.5 m,spurious_masked,63251.6,20706,17843.71,True
+Sofala,75,0.5-1 m,all_depths,78930.8,27688,17090.6,True
+Sofala,75,0.5-1 m,spurious_masked,78930.8,27688,17090.6,True
+Sofala,75,1-2 m,all_depths,199373.5,69848,42953.32,True
+Sofala,75,1-2 m,spurious_masked,199373.3,69848,42953.32,True
+Sofala,75,over 2 m,all_depths,151997.2,44139,64019.01,True
+Sofala,75,over 2 m,spurious_masked,151994.9,44138,64018.92,True
+Sofala,100,0-0.5 m,all_depths,70878.8,24681,17731.41,True
+Sofala,100,0-0.5 m,spurious_masked,70878.8,24681,17731.41,True
+Sofala,100,0.5-1 m,all_depths,75187.2,25625,16425.55,True
+Sofala,100,0.5-1 m,spurious_masked,75187.2,25625,16425.55,True
+Sofala,100,1-2 m,all_depths,188269.2,65342,40714.73,True
+Sofala,100,1-2 m,spurious_masked,188269.0,65342,40714.73,True
+Sofala,100,over 2 m,all_depths,190685.7,60363,68649.38,True
+Sofala,100,over 2 m,spurious_masked,190683.4,60362,68649.29,True
+Sofala,200,0-0.5 m,all_depths,76519.9,29226,17433.16,True
+Sofala,200,0-0.5 m,spurious_masked,76519.5,29226,17433.16,True
+Sofala,200,0.5-1 m,all_depths,85306.2,31440,15247.92,True
+Sofala,200,0.5-1 m,spurious_masked,85306.2,31440,15247.92,True
+Sofala,200,1-2 m,all_depths,177467.5,60606,35420.24,True
+Sofala,200,1-2 m,spurious_masked,177467.4,60606,35420.24,True
+Sofala,200,over 2 m,all_depths,248855.9,82888,78792.33,True
+Sofala,200,over 2 m,spurious_masked,248853.5,82887,78792.24,True
+Sofala,500,0-0.5 m,all_depths,75591.7,27636,17092.02,True
+Sofala,500,0-0.5 m,spurious_masked,75591.7,27636,17092.02,True
+Sofala,500,0.5-1 m,all_depths,83784.0,32740,14510.04,True
+Sofala,500,0.5-1 m,spurious_masked,83782.9,32740,14509.99,True
+Sofala,500,1-2 m,all_depths,171447.2,59496,28642.26,True
+Sofala,500,1-2 m,spurious_masked,171447.2,59496,28642.26,True
+Sofala,500,over 2 m,all_depths,307744.9,104262,90481.33,True
+Sofala,500,over 2 m,spurious_masked,307742.4,104261,90481.24,True
+Tete,10,0-0.5 m,all_depths,59149.8,11067,11187.75,True
+Tete,10,0-0.5 m,spurious_masked,59107.4,11053,11186.35,True
+Tete,10,0.5-1 m,all_depths,49814.4,9937,13886.28,True
+Tete,10,0.5-1 m,spurious_masked,49782.4,9930,13881.39,True
+Tete,10,1-2 m,all_depths,24772.4,5080,15231.65,True
+Tete,10,1-2 m,spurious_masked,24761.6,5075,15222.71,True
+Tete,10,over 2 m,all_depths,10178.1,2737,11239.94,True
+Tete,10,over 2 m,spurious_masked,10095.7,2732,11191.58,True
+Tete,20,0-0.5 m,all_depths,46239.4,9026,8252.64,True
+Tete,20,0-0.5 m,spurious_masked,46206.2,9013,8249.68,True
+Tete,20,0.5-1 m,all_depths,56100.5,11348,12443.62,True
+Tete,20,0.5-1 m,spurious_masked,56075.4,11339,12442.08,True
+Tete,20,1-2 m,all_depths,51892.1,10451,19058.8,True
+Tete,20,1-2 m,spurious_masked,51871.9,10448,19050.76,True
+Tete,20,over 2 m,all_depths,15596.8,4286,16103.51,True
+Tete,20,over 2 m,spurious_masked,15507.0,4278,16050.46,True
+Tete,50,0-0.5 m,all_depths,36626.9,7776,5798.79,True
+Tete,50,0-0.5 m,spurious_masked,36579.3,7763,5795.0,True
+Tete,50,0.5-1 m,all_depths,51629.8,11056,9872.12,True
+Tete,50,0.5-1 m,spurious_masked,51601.2,11054,9868.9,True
+Tete,50,1-2 m,all_depths,79217.9,16466,20691.34,True
+Tete,50,1-2 m,spurious_masked,79192.4,16458,20684.29,True
+Tete,50,over 2 m,all_depths,30012.0,7923,23058.81,True
+Tete,50,over 2 m,spurious_masked,29913.0,7913,23002.44,True
+Tete,75,0-0.5 m,all_depths,31979.6,7224,4961.48,True
+Tete,75,0-0.5 m,spurious_masked,31922.8,7211,4958.43,True
+Tete,75,0.5-1 m,all_depths,49241.0,10429,8756.69,True
+Tete,75,0.5-1 m,spurious_masked,49216.9,10427,8752.51,True
+Tete,75,1-2 m,all_depths,86767.6,18945,20668.86,True
+Tete,75,1-2 m,spurious_masked,86737.5,18937,20662.49,True
+Tete,75,over 2 m,all_depths,38975.4,9848,26085.61,True
+Tete,75,over 2 m,spurious_masked,38876.5,9838,26027.73,True
+Tete,100,0-0.5 m,all_depths,28269.0,6238,4497.12,True
+Tete,100,0-0.5 m,spurious_masked,28191.3,6225,4492.61,True
+Tete,100,0.5-1 m,all_depths,47153.7,10500,7989.34,True
+Tete,100,0.5-1 m,spurious_masked,47137.5,10498,7986.06,True
+Tete,100,1-2 m,all_depths,89253.3,19710,20628.94,True
+Tete,100,1-2 m,spurious_masked,89215.4,19702,20622.05,True
+Tete,100,over 2 m,all_depths,47973.3,11937,28101.44,True
+Tete,100,over 2 m,spurious_masked,47874.4,11927,28042.51,True
+Tete,200,0-0.5 m,all_depths,23313.4,5619,3736.92,True
+Tete,200,0-0.5 m,spurious_masked,23256.9,5601,3732.81,True
+Tete,200,0.5-1 m,all_depths,41918.1,9457,6564.17,True
+Tete,200,0.5-1 m,spurious_masked,41880.3,9455,6560.66,True
+Tete,200,1-2 m,all_depths,88861.2,20139,19264.58,True
+Tete,200,1-2 m,spurious_masked,88827.8,20131,19257.03,True
+Tete,200,over 2 m,all_depths,71236.0,17773,33343.37,True
+Tete,200,over 2 m,spurious_masked,71127.2,17763,33282.87,True
+Tete,500,0-0.5 m,all_depths,21327.6,6310,3048.97,True
+Tete,500,0-0.5 m,spurious_masked,21320.9,6304,3044.81,True
+Tete,500,0.5-1 m,all_depths,35332.3,8152,5279.7,True
+Tete,500,0.5-1 m,spurious_masked,35242.9,8138,5276.52,True
+Tete,500,1-2 m,all_depths,85666.2,19719,16482.1,True
+Tete,500,1-2 m,spurious_masked,85640.2,19711,16473.44,True
+Tete,500,over 2 m,all_depths,100005.5,25704,39939.49,True
+Tete,500,over 2 m,spurious_masked,99885.1,25694,39876.9,True
+Zambézia,10,0-0.5 m,all_depths,61826.9,20266,12012.28,True
+Zambézia,10,0-0.5 m,spurious_masked,61703.2,20246,11983.83,True
+Zambézia,10,0.5-1 m,all_depths,65199.1,22602,20767.06,True
+Zambézia,10,0.5-1 m,spurious_masked,65109.2,22569,20735.75,True
+Zambézia,10,1-2 m,all_depths,70306.3,22149,20297.45,True
+Zambézia,10,1-2 m,spurious_masked,70154.4,22093,20247.43,True
+Zambézia,10,over 2 m,all_depths,25531.8,7503,12832.09,True
+Zambézia,10,over 2 m,spurious_masked,25071.6,7350,12618.07,True
+Zambézia,20,0-0.5 m,all_depths,65504.4,21941,9587.52,True
+Zambézia,20,0-0.5 m,spurious_masked,65391.6,21918,9556.98,True
+Zambézia,20,0.5-1 m,all_depths,69725.5,23593,18180.49,True
+Zambézia,20,0.5-1 m,spurious_masked,69624.7,23556,18148.35,True
+Zambézia,20,1-2 m,all_depths,88256.2,28188,25645.03,True
+Zambézia,20,1-2 m,spurious_masked,88055.2,28123,25588.46,True
+Zambézia,20,over 2 m,all_depths,39949.3,12220,17760.6,True
+Zambézia,20,over 2 m,spurious_masked,39398.5,12035,17512.35,True
+Zambézia,50,0-0.5 m,all_depths,74256.9,23821,8224.44,True
+Zambézia,50,0-0.5 m,spurious_masked,74146.9,23783,8194.65,True
+Zambézia,50,0.5-1 m,all_depths,73993.3,23120,13889.59,True
+Zambézia,50,0.5-1 m,spurious_masked,73885.2,23091,13859.33,True
+Zambézia,50,1-2 m,all_depths,107874.7,35114,29922.52,True
+Zambézia,50,1-2 m,spurious_masked,107686.6,35039,29863.76,True
+Zambézia,50,over 2 m,all_depths,60707.0,19034,24254.33,True
+Zambézia,50,over 2 m,spurious_masked,59983.6,18798,23958.43,True
+Zambézia,75,0-0.5 m,all_depths,75176.4,23953,7745.68,True
+Zambézia,75,0-0.5 m,spurious_masked,75056.9,23909,7711.7,True
+Zambézia,75,0.5-1 m,all_depths,74831.9,23635,12831.93,True
+Zambézia,75,0.5-1 m,spurious_masked,74693.0,23602,12804.59,True
+Zambézia,75,1-2 m,all_depths,115220.7,36851,30543.99,True
+Zambézia,75,1-2 m,spurious_masked,115058.1,36780,30483.21,True
+Zambézia,75,over 2 m,all_depths,71757.8,22449,26944.55,True
+Zambézia,75,over 2 m,spurious_masked,70953.0,22184,26630.11,True
+Zambézia,100,0-0.5 m,all_depths,78668.1,24483,7425.52,True
+Zambézia,100,0-0.5 m,spurious_masked,78549.6,24452,7395.27,True
+Zambézia,100,0.5-1 m,all_depths,75896.8,24029,12273.2,True
+Zambézia,100,0.5-1 m,spurious_masked,75760.8,23980,12239.82,True
+Zambézia,100,1-2 m,all_depths,118773.8,37951,30855.88,True
+Zambézia,100,1-2 m,spurious_masked,118558.8,37876,30794.88,True
+Zambézia,100,over 2 m,all_depths,79321.7,24614,28765.28,True
+Zambézia,100,over 2 m,spurious_masked,78484.5,24337,28439.61,True
+Zambézia,200,0-0.5 m,all_depths,74232.2,23729,6794.69,True
+Zambézia,200,0-0.5 m,spurious_masked,74128.9,23680,6764.55,True
+Zambézia,200,0.5-1 m,all_depths,77199.4,24940,10972.12,True
+Zambézia,200,0.5-1 m,spurious_masked,77056.7,24895,10926.44,True
+Zambézia,200,1-2 m,all_depths,126345.8,40342,31155.9,True
+Zambézia,200,1-2 m,spurious_masked,126128.7,40266,31094.8,True
+Zambézia,200,over 2 m,all_depths,101464.9,30541,32863.06,True
+Zambézia,200,over 2 m,spurious_masked,100503.2,30221,32508.74,True
+Zambézia,500,0-0.5 m,all_depths,72272.6,23214,6611.31,True
+Zambézia,500,0-0.5 m,spurious_masked,72134.3,23153,6582.27,True
+Zambézia,500,0.5-1 m,all_depths,81055.9,26414,9478.27,True
+Zambézia,500,0.5-1 m,spurious_masked,80878.8,26347,9442.12,True
+Zambézia,500,1-2 m,all_depths,127291.0,41958,31136.06,True
+Zambézia,500,1-2 m,spurious_masked,127089.2,41880,31062.93,True
+Zambézia,500,over 2 m,all_depths,130979.8,38172,37781.74,True
+Zambézia,500,over 2 m,spurious_masked,129870.8,37804,37391.64,True
+Mozambique (ADM0),10,0-0.5 m,all_depths,264833.1,97174,62640.15,True
+Mozambique (ADM0),10,0-0.5 m,spurious_masked,264335.3,97090,62557.96,True
+Mozambique (ADM0),10,0.5-1 m,all_depths,265193.0,99670,84963.11,True
+Mozambique (ADM0),10,0.5-1 m,spurious_masked,264681.2,99536,84870.24,True
+Mozambique (ADM0),10,1-2 m,all_depths,253719.1,93959,122205.57,True
+Mozambique (ADM0),10,1-2 m,spurious_masked,253132.1,93812,122015.15,True
+Mozambique (ADM0),10,over 2 m,all_depths,132495.8,60445,136298.21,True
+Mozambique (ADM0),10,over 2 m,spurious_masked,131188.6,60107,135450.91,True
+Mozambique (ADM0),20,0-0.5 m,all_depths,253985.8,97921,52221.5,True
+Mozambique (ADM0),20,0-0.5 m,spurious_masked,253404.3,97784,52127.26,True
+Mozambique (ADM0),20,0.5-1 m,all_depths,291719.1,111010,73568.69,True
+Mozambique (ADM0),20,0.5-1 m,spurious_masked,291198.2,110855,73459.72,True
+Mozambique (ADM0),20,1-2 m,all_depths,353834.2,128100,135340.08,True
+Mozambique (ADM0),20,1-2 m,spurious_masked,353023.0,127890,135149.76,True
+Mozambique (ADM0),20,over 2 m,all_depths,189874.7,84253,172415.18,True
+Mozambique (ADM0),20,over 2 m,spurious_masked,188185.4,83829,171448.57,True
+Mozambique (ADM0),50,0-0.5 m,all_depths,266536.7,106159,45257.76,True
+Mozambique (ADM0),50,0-0.5 m,spurious_masked,266009.6,106029,45167.35,True
+Mozambique (ADM0),50,0.5-1 m,all_depths,313728.6,124311,59939.93,True
+Mozambique (ADM0),50,0.5-1 m,spurious_masked,313236.2,124174,59835.37,True
+Mozambique (ADM0),50,1-2 m,all_depths,469065.5,177412,133486.5,True
+Mozambique (ADM0),50,1-2 m,spurious_masked,468037.8,177135,133270.99,True
+Mozambique (ADM0),50,over 2 m,all_depths,301609.4,125048,219077.69,True
+Mozambique (ADM0),50,over 2 m,spurious_masked,299447.8,124476,217973.0,True
+Mozambique (ADM0),75,0-0.5 m,all_depths,258742.9,102773,43101.17,True
+Mozambique (ADM0),75,0-0.5 m,spurious_masked,258186.6,102660,43010.4,True
+Mozambique (ADM0),75,0.5-1 m,all_depths,299265.8,119343,55853.76,True
+Mozambique (ADM0),75,0.5-1 m,spurious_masked,298732.3,119195,55754.47,True
+Mozambique (ADM0),75,1-2 m,all_depths,527862.4,201606,130002.25,True
+Mozambique (ADM0),75,1-2 m,spurious_masked,526858.0,201316,129778.84,True
+Mozambique (ADM0),75,over 2 m,all_depths,377081.3,155094,237100.4,True
+Mozambique (ADM0),75,over 2 m,spurious_masked,374645.9,154454,235939.54,True
+Mozambique (ADM0),100,0-0.5 m,all_depths,263603.8,104775,41774.97,True
+Mozambique (ADM0),100,0-0.5 m,spurious_masked,263013.3,104647,41683.69,True
+Mozambique (ADM0),100,0.5-1 m,all_depths,296765.7,118836,53479.89,True
+Mozambique (ADM0),100,0.5-1 m,spurious_masked,296170.8,118665,53373.41,True
+Mozambique (ADM0),100,1-2 m,all_depths,531038.9,202984,127309.42,True
+Mozambique (ADM0),100,1-2 m,spurious_masked,530037.7,202707,127094.5,True
+Mozambique (ADM0),100,over 2 m,all_depths,442739.9,181972,248972.53,True
+Mozambique (ADM0),100,over 2 m,spurious_masked,440139.2,181279,247771.7,True
+Mozambique (ADM0),200,0-0.5 m,all_depths,261236.7,106948,39415.58,True
+Mozambique (ADM0),200,0-0.5 m,spurious_masked,260597.0,106776,39324.94,True
+Mozambique (ADM0),200,0.5-1 m,all_depths,300797.8,123241,48334.74,True
+Mozambique (ADM0),200,0.5-1 m,spurious_masked,300277.1,123095,48230.29,True
+Mozambique (ADM0),200,1-2 m,all_depths,544264.7,209699,119594.38,True
+Mozambique (ADM0),200,1-2 m,spurious_masked,543135.1,209388,119382.79,True
+Mozambique (ADM0),200,over 2 m,all_depths,573709.8,232223,275709.8,True
+Mozambique (ADM0),200,over 2 m,spurious_masked,570748.1,231420,274415.68,True
+Mozambique (ADM0),500,0-0.5 m,all_depths,253504.1,101295,37276.5,True
+Mozambique (ADM0),500,0-0.5 m,spurious_masked,252935.0,101148,37200.02,True
+Mozambique (ADM0),500,0.5-1 m,all_depths,300314.5,125266,43665.73,True
+Mozambique (ADM0),500,0.5-1 m,spurious_masked,299679.3,125078,43560.57,True
+Mozambique (ADM0),500,1-2 m,all_depths,546871.2,217022,107937.87,True
+Mozambique (ADM0),500,1-2 m,spurious_masked,545740.7,216691,107732.19,True
+Mozambique (ADM0),500,over 2 m,all_depths,731287.2,290109,307279.91,True
+Mozambique (ADM0),500,over 2 m,spurious_masked,727895.2,289184,305886.28,True

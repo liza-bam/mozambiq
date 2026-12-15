@@ -1889,6 +1889,13 @@
     "verdict": "pass"
    },
    {
+    "checks": 9,
+    "id": "m2",
+    "stage": "M2",
+    "title": "Mozambique: flood exposure by province, return period and depth band",
+    "verdict": "not judged"
+   },
+   {
     "checks": 22,
     "id": "v-plausibility",
     "stage": "B2a",
@@ -1972,6 +1979,19 @@
    },
    {
     "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
+    },
+    "id": "esa-worldcover-2021",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)"
+   },
+   {
+    "facts": {
      "confirmed": 5,
      "differs": 0,
      "not applicable": 4,
@@ -2043,6 +2063,32 @@
    },
    {
     "facts": {
+     "confirmed": 7,
+     "differs": 1,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "ghsl-pop-2025",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "GHSL GHS-POP R2023A, epoch 2025, 3 arc-seconds, WGS84 (Mozambique tiles)"
+   },
+   {
+    "facts": {
+     "confirmed": 6,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 2
+    },
+    "id": "google-open-buildings-v3",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "Google Open Buildings v3, building centroids per S2 level-4 cell (Mozambique cells)"
+   },
+   {
+    "facts": {
      "confirmed": 19,
      "differs": 0,
      "not applicable": 9,
@@ -2089,6 +2135,19 @@
     "second_reader": null,
     "stage": "F0",
     "title": "Interruption Cost Estimate (ICE) Calculator 2.x"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
+    },
+    "id": "ine-mozambique-projections",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "INE Mozambique, Projecções da População 2017-2050 (IV RGPH 2017), national file"
    },
    {
     "facts": {
