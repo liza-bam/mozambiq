@@ -1,7 +1,7 @@
 # Mozambique river flood: status at the pause of 15 December 2026
 
-Written 2026-12-15 before travel. Everything below is on branch `flood/m0` (pushed to GitHub, not merged into
-`main`) unless it says otherwise. Nothing is running: no downloads, builds, agents or local servers. The Texas
+Written 2026-12-15 before travel. Everything below was built on branch `flood/m0` and merged into `main` on
+2026-12-15 (merge `06974e6`, published to GitHub Pages) unless it says otherwise. Nothing is running: no downloads, builds, agents or local servers. The Texas
 hail and wind work is separate, in worktree `wt-texas` on `hail/next`; its status is in `status-2026-12-15.md`.
 
 ## Where the work stands
@@ -31,7 +31,6 @@ root the JRC servers use); the flood gallery sorts stages F, C, M by number.
 | EWDS account for GloFAS downloads | M0 inventory §6 | Needed by M7, not Scope A |
 | Accept the staged JRC regression re-run on the validation page | `just validation-accept jrc-flood` | Optional; nothing changed |
 | Upstream note: crc-sdk's own HTTPS fails on the macOS certificate bundle | MZ1 report | After review, through `local/upstream-review.md` |
-| Merge `flood/m0` into `main` | GitHub | After you have looked at the page; `just regen` then `just ci` first |
 
 ## Next
 
