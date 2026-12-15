@@ -211,10 +211,10 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "panel height, Sandia's peak is the 5-min maximum of 3-s samples.",
         "- Regional screening: results are pooled over the study area's stations; they are not plant-specific.",
         "",
-        "## 10. Decisions for Yuri",
+        "## 10. Decisions (Yuri, 2026-12-15)",
         "",
-        "- J-b [P]: take the MRMS-era conditional gust table (§8) as V.1's input, with all eras as the sensitivity.",
-        "- J-c [P]: treat hail first and wind first as two cases in V.1 and the measures (M), not as a probability, until an "
+        "- J-b, agreed: the MRMS-era conditional gust table (§8) is V.1's input, with all eras as the sensitivity.",
+        "- J-c, agreed: hail first and wind first are two cases in V.1 and the measures (M), not a probability, until an "
         "operator's rule is sourced for a given plant.",
         "",
         "## 11. Rebuild",

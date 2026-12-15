@@ -128,10 +128,10 @@ Full AWS years 2021-2025, study-area stations, years with peak-wind remarks only
 - Gust and thresholds are taken as the same quantity (3-s, 10 m) [P]; VDE does not state its reference, Rohr's is at panel height, Sandia's peak is the 5-min maximum of 3-s samples.
 - Regional screening: results are pooled over the study area's stations; they are not plant-specific.
 
-## 10. Decisions for Yuri
+## 10. Decisions (Yuri, 2026-12-15)
 
-- J-b [P]: take the MRMS-era conditional gust table (§8) as V.1's input, with all eras as the sensitivity.
-- J-c [P]: treat hail first and wind first as two cases in V.1 and the measures (M), not as a probability, until an operator's rule is sourced for a given plant.
+- J-b, agreed: the MRMS-era conditional gust table (§8) is V.1's input, with all eras as the sensitivity.
+- J-c, agreed: hail first and wind first are two cases in V.1 and the measures (M), not a probability, until an operator's rule is sourced for a given plant.
 
 ## 11. Rebuild
 

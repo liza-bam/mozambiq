@@ -96,7 +96,9 @@ Research run 1 (re-run, checked 2026-12-13 in `docs/research/tx-wind-run1-checke
 Estimate: 3–4 hours of agent time.
 
 J.1 and J.2 built 2026-12-15 on `hail/next` (start agreed by Yuri the same day): `src/crc_lab/joint/`, `just joint`,
-report 9 (`docs/reports/9-joint-hail-wind.md`), algorithms §49. V.1 and V.2 wait for review of report 9 (J-b, J-c).
+report 9 (`docs/reports/9-joint-hail-wind.md`), algorithms §49. J-b and J-c agreed by Yuri on 2026-12-15 (report 9 §10):
+V.1 takes the MRMS-era gust-given-MESH table (all eras the sensitivity) and runs hail first and wind first as two
+cases. V.1 starts with the R6 test; R13 enters V.1 as a sensitivity.
 
 ### CA and M (after research run 4)
 
