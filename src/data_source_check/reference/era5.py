@@ -27,7 +27,9 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request
+
+from data_source_check.core.http import urlopen
 
 USER_AGENT = "data-source-check"
 HTTPS = "https://storage.googleapis.com/"

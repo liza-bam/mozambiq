@@ -16,9 +16,11 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 import numpy as np
+
+from data_source_check.core.http import urlopen
 
 from ..adapters.crc import jrc_flood as framework
 from ..core import compare

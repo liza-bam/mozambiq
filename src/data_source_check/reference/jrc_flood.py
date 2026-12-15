@@ -27,9 +27,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 import numpy as np
+
+from data_source_check.core.http import urlopen
 
 USER_AGENT = "data-source-check"
 ROOT = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata"

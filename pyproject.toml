@@ -15,6 +15,7 @@ dependencies = [
     "xarray>=2024.6",
     "h3>=4.1",
     "plotly>=5.22,<7",
+    "certifi>=2026.10.23",
 ]
 
 [project.optional-dependencies]
