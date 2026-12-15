@@ -35,6 +35,8 @@
 | M11 | Walkthroughs and the checking page | FR-28, FR-29 | 12:00 |
 |  | **Scope B total** |  | **115:00** |
 
+Proposed, not scheduled: M1b, a GloFAS v5.0 check of the JRC maps (3:00, plus 4:00 conditional), described at the end of this plan.
+
 **Run order:** M0 → M1 → M2 → M3 → M4 → owner review → M5 → M6 → M7 → M8 → parameter freeze → M9 → M10 → M11. M6 and M7 do not depend on each other and may be swapped.
 
 ---
@@ -284,3 +286,38 @@ Work in this order; the cut line removes from the end.
 - The 2026 score will be most sensitive to the Elefantes release case and to dike crest levels.
 - Scores will differ between satellite sources by as much as between model variants.
 - Modelled affected population will exceed reported counts, because reports count people registered or assisted.
+
+---
+
+## Proposed addition, not approved: M1b, GloFAS v5.0 check of the JRC maps (3:00, plus 4:00 if part 2 runs)
+
+**Status:** proposal of 15 Dec 2026 for the owner's decision. Not in the schedule or the totals above. Q12 (15 Dec 2026) deferred comparing flows between GloFAS versions ("not right now", not a rule); this stage is that comparison. If accepted, it needs a new FR and a Q12 update in the requirements.
+
+**Why.** The JRC maps 2.1.2 are built on the GloFAS v4.0 reanalysis, and no JRC map built on v5.0 has been published or announced (searched 15 Dec 2026: JRC catalogue, JRC download folder and changelog, CEMS wiki, CEMS talks of Sep and Dec 2025). The countrywide result (M1, M2) labels JRC maps by v4.0 return periods. The Chókwè model (M7 to M10) uses v5.0 return levels. Rebuilding the global maps on v5.0 is out of scope: the JRC method runs LISFLOOD-FP at points every 2 km on every river above 500 km², for 7 return periods. This stage instead measures how far the v4.0 return periods differ from v5.0 in Mozambique. Where they differ, it relabels the JRC scenarios by their v5.0 return period, with no hydraulic runs.
+
+**Part 1: does v5.0 change the answer? (3:00)**
+
+1. Tests first: annual maxima from a synthetic daily series; a fitted return level matches a hand computation; v4.0 and v5.0 extracts share the same grid cell (both 0.05°).
+2. Download annual maxima of daily discharge from both reanalyses on the common period 1980 to 2025, for the Mozambique bounding box, from the Early Warning Data Store. Pin version and download date.
+3. Check points: Combomune, the Elefantes below Massingir, Chókwè, Xai-Xai, and the largest gauged or named reaches on the Zambezi, Save, Búzi, Púnguè, Licungo and Rovuma (one cell each, chosen on the drainage network by upstream area; record the cell and its upstream area for both versions).
+4. Fit the same distribution to both versions with CRC's fit (as in FR-14), on unadjusted maxima. Do not use GloFAS's published v5.0 thresholds here, because they are trend-adjusted. Show them beside the fit as context only.
+5. For each point, tabulate the v4.0 and v5.0 flows at 10, 20, 50, 100 and 500 years, the ratio v5/v4 with intervals, and the v5.0 return period of each v4.0 flow ("the JRC 100-year map is a v5.0 *n*-year map here").
+6. Note where reservoir modelling changed between versions (Massingir, Cahora Bassa, Kariba upstream). v5.0 models many more reservoirs, so a large ratio below a dam is expected and is not an error.
+
+**Decision rule (proposed, owner to confirm).** If every ratio at 10 to 100 years lies within the fit's 90% interval, or within ±15% where the interval is narrower, the countrywide result keeps the v4.0 labels and states that they are consistent with v5.0 at the checked points. Otherwise part 2 runs for the river systems that fail.
+
+**Part 2: relabel the JRC scenarios by v5.0 return period (4:00, only if part 1 fails somewhere)**
+
+1. Tests first: relabelling is the identity where v4.0 and v5.0 flows are equal; relabelled depth never decreases with return period in any cell (FR-21 rule).
+2. Map each JRC river reach to its GloFAS cell, and so to its river system from part 1. Use the coarsest assignment that holds: one shift per river system, not per pixel.
+3. For each failing system, assign each JRC map its v5.0 return period from the part 1 table. Interpolate depth between the bracketing JRC maps (in log return period) to produce depths at the standard return periods.
+4. Write the relabelled maps as a lab product, never as a JRC release: own data card, the JRC licence carried over (ODbL, see requirements §6), "derived from JRC 2.1.2 by return-period relabelling to GloFAS v5.0" in provenance. crc-sdk still reads only 2.1.2. The lab reads the relabelled rasters as its own files.
+5. Rerun the M2 province table for the affected provinces only. Show v4.0-labelled and v5.0-relabelled exposure side by side.
+6. Rescore the M3 Chókwè comparison with the relabelled maps. Report whether the best-matching return period moves.
+
+**Pass:** part 1 table with intervals produced, and the decision written down. If part 2 runs: tests pass, both exposure tables shown.\
+**Fallback:** the v4.0 reanalysis is no longer downloadable for the full period (it is a legacy version produced for 10 months after 9 Dec 2026): use the check points' v4.0 return levels from any pinned earlier extract, or stop and ask.\
+**Cut:** the northern rivers (Licungo, Rovuma); then part 2 step 6.\
+**Limitation to print if part 2 runs:** relabelling changes which flood a map stands for, not its shape. The inundated area still comes from v4.0-era hydrographs and JRC's terrain and channels. Where v5.0 changes flood volume or duration, not just peak, the relabelled map is an approximation.
+
+**Where it would sit:** after M1, before M2, in Scope A. Part 1 can also run at any later stage stop. If it waits until after M2, M2 is rerun only for the provinces part 2 touches.

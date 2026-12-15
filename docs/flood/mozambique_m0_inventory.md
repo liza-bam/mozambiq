@@ -48,7 +48,7 @@ Every call named in requirements §4 exists in crc-sdk and crc-framework 1.2.0 w
 
 | Plan says | Repo has | Adopted |
 | --- | --- | --- |
-| Stage prefix M | Reports `docs/flood/reports/M1-my-building.md` and `M2-my-building-coastal-map.md` already use M1 and M2 | Records, checks, tests and recipes use `m<n>` (none exist); reports use `MZ<n>-<slug>.md` to avoid the clash. Owner to confirm (section 6) |
+| Stage prefix M | Reports `docs/flood/reports/M1-my-building.md` and `M2-my-building-coastal-map.md` already use M1 and M2 | Records, checks, tests and recipes use `m<n>` (none exist); reports use `MZ<n>-<slug>.md` to avoid the clash (decided 15 Dec 2026) |
 | Gallery orders the stages | `_stage_key` sorts F stages by number and every other stage as text (C10 before C2; M10 would come before M2) | Make the key sort by letter, then number; test in `tests/flood/test_gallery.py`. Done in M4 |
 | Tags "sourced, inferred, placeholder, verified" | `S`, `I`, `P`, `V` | The repo's letters |
 | `flood_lab/mozambique/` calls the JRC provider | Only `sources/` and `risk/` may import crc-sdk (`tests/flood/test_package_rules.py`) | Provider calls in `flood_lab/sources/jrc_mozambique.py`; the rest in `flood_lab/mozambique/` |
@@ -96,9 +96,9 @@ there is no EWDS account on this machine.
 
 1. **EWDS account** for GloFAS downloads (M0 step 5, M7). Needed by M7, not by Scope A.
 2. **Population source unreachable.** Neither WorldPop nor GHSL could be reached from this network
-   (stop-and-ask item 1). Options: retry later or from another network; a mirror (Earth Engine, source.coop),
-   not yet verified. Q4's default is WorldPop.
-3. **Report prefix:** `MZ<n>` for Mozambique reports, since M1 and M2 are taken?
+   (stop-and-ask item 1). Decided 15 Dec 2026: retry later, at the latest before M2 starts; Q4's default
+   (WorldPop) stands.
+3. **Report prefix:** `MZ<n>` for Mozambique reports, since M1 and M2 are taken. Decided 15 Dec 2026.
 4. **Requests to send:** drafts in Appendix A (ARA-Sul, DNGRH, Mathe and Persson; Fathom only if Q8 is decided
    for it).
 5. Licence conflicts recorded as "differs", to be resolved before anything ships: JRC maps (ODbL against CC BY),

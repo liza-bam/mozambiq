@@ -307,7 +307,7 @@ Rules:
 | Q10 | Should 2013 be the main tuning event, with 2000 used for water level only? Satellite truth for 2000 is thin and the terrain has changed most since then. | Decided 14 Dec 2026: yes, 2013 is the tuning event and 2000 a water-level check |
 | Q11 | Will the owner contact the authors of Mathe and Persson 2026 for the ARA-Sul gauge series at Pafuri, Chókwè and Massingir and for their model layers? Decided 14 Dec 2026: yes, the owner will contact them. Their data is "available on request". Ask also for the gauge zero elevation at Chókwè, which the level check needs. | Build proceeds without it |
 
-| Q12 | Can JRC flood maps built on GloFAS v5.0 be used? None was found on 15 Dec 2026; the owner is checking. | Maps 2.1.2 (on v4.0) through crc-sdk. If a v5.0-based release appears, M1 records it and stops to ask: crc-sdk 1.2.0 refuses any release other than 2.1.2. Flows are not compared between GloFAS versions (decided 15 Dec 2026) |
+| Q12 | Can JRC flood maps built on GloFAS v5.0 be used? None was found on 15 Dec 2026; the owner is checking. | Maps 2.1.2 (on v4.0) through crc-sdk. If a v5.0-based release appears, M1 records it and stops to ask: crc-sdk 1.2.0 refuses any release other than 2.1.2. Flows are not compared between GloFAS versions for now (decided 15 Dec 2026 as "not right now", not as a rule); the comparison is proposed as M1b in the implementation plan |
 
 ## 13. Deferred and later items
 
