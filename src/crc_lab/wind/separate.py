@@ -231,8 +231,9 @@ def review(
     """Move unsupported dry thunderstorm peaks out of the samples, to a review list [D] 2026-12-14.
 
     A thunderstorm peak of ``REVIEW_FROM_KT`` or more leaves ``station.peaks`` when the report
-    that carried it names no thunderstorm, precipitation, dust, sand or haze
-    (``metar.weather_in_body``) and no other station within ``SUPPORT_KM`` has a peak of
+    that carried it names no thunderstorm, precipitation, dust, sand or haze in its body and gives
+    no begin or end time of a thunderstorm or rain in its remarks (``metar.weather_named``; the
+    remarks count since 2026-12-15) and no other station within ``SUPPORT_KM`` has a peak of
     ``SUPPORT_KT`` or more within ``SUPPORT_WINDOW``.
     Support is read from every station's peaks before any is moved. Returns the moved peaks.
     """
@@ -248,7 +249,7 @@ def review(
             for p in st.peaks
             if p["class"] == "T"
             and p["speed_kt"] >= REVIEW_FROM_KT
-            and not metar.weather_in_body(p["metar"])
+            and not metar.weather_named(p["metar"])
         ]
         if not candidates or sid not in where:
             continue

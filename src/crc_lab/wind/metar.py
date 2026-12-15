@@ -92,6 +92,22 @@ def weather_in_body(text: str) -> bool:
     return any(code in token for token in body(text).split()[2:] for code in WEATHER_CODES)
 
 
+#: [D] 2026-12-15: a begin or end time of a thunderstorm or of rain in the remarks (FMH-1 12.7.1.e:
+#: ``TSB45``, ``RAB0355E20``, ``SHRAE39``) shows weather at the station since the last routine report,
+#: even when the body names none (Lubbock 22 April 2001: ``TSE45RAB0355E20``)
+_WX_REMARK = re.compile(r"(?<![A-Z])(?:TS|(?:TS|SH|FZ)?RA)(?:[BE]\d{2,4})+")
+
+
+def weather_in_remarks(text: str) -> bool:
+    """The remarks give a begin or end time of a thunderstorm or of rain."""
+    return bool(_WX_REMARK.search(remarks(text)))
+
+
+def weather_named(text: str) -> bool:
+    """The report names weather: in the body (``weather_in_body``) or as a begin or end time in the remarks."""
+    return weather_in_body(text) or weather_in_remarks(text)
+
+
 def thunder_times(text: str, report: dt.datetime) -> list[dt.datetime]:
     """Begin and end times of thunderstorms written in the remarks."""
     times = []

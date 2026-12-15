@@ -44,3 +44,22 @@ def test_blowing_dust_or_haze_counts_as_weather():
     stations, where = _stations(neighbour_kt=26)
     stations["A"].peaks[0]["metar"] = dust
     assert separate.review(stations, where, haversine_km) == []
+
+
+def test_thunder_or_rain_times_in_the_remarks_count_as_weather():
+    lubbock = "METAR KLBB 220453Z 15020G24KT 9SM OVC026 19/17 A2982 RMK AO2 PK WND 16055/0355 TSE45RAB0355E20 SLP051 OCNL LTG"
+    stations, where = _stations(neighbour_kt=26)
+    stations["A"].peaks[0]["metar"] = lubbock
+    assert separate.review(stations, where, haversine_km) == []
+
+
+def test_remark_weather_times():
+    from crc_lab.wind import metar
+
+    assert metar.weather_in_remarks("METAR X RMK AO2 TSE45RAB0355E20")
+    assert metar.weather_in_remarks("METAR X RMK AO2 PK WND 17052/0120 RAE39 SLP1")
+    assert metar.weather_in_remarks("METAR X RMK AO2 SHRAB05")
+    assert metar.weather_in_remarks("METAR X RMK AO2 TSRAB10")
+    assert not metar.weather_in_remarks("METAR X RMK AO2 PK WND 27068/1428 WSHFT 1350 PRESFR")
+    assert not metar.weather_in_remarks("METAR X RMK AO2 LTG DSNT ALQDS RAEMMB")
+    assert not metar.weather_in_remarks("METAR X 10SM CLR TSB05")  # body only, no remarks

@@ -221,7 +221,7 @@ def high_peaks(met: pd.DataFrame) -> list[dict[str, Any]]:
                 if near["sustained_kt"].isna().all()
                 else int(near["sustained_kt"].max()),
                 "maintenance": str(r["rem"]).rstrip(" ;=").endswith("$"),
-                "weather": metar.weather_in_body(str(r["rem"])),
+                "weather": metar.weather_named(str(r["rem"])),
                 "thunder": metar.thunder_in_body(str(r["rem"])),
                 "text": str(r["rem"])[:200],
             }
@@ -609,13 +609,16 @@ def report(d: dict[str, Any]) -> str:
         "sand and haze in the report count as weather, so Lubbock on 15 April 2003 (four peaks of 51 to 58 kt in blowing "
         "dust) and Holloman on 1 July 2013 (70 kt in haze with a squall) stay in the sample. Peaks whose report names "
         "only a squall or low visibility stay on the list until someone reviews them; the list is the place to put one "
-        "back."
+        "back. Since 2026-12-15 (Yuri, second change) a begin or end time of a thunderstorm or of rain in the remarks "
+        "also counts as weather (`TSE45RAB0355E20`, `RAE39`): Lubbock on 22 April 2001, Clayton on 28 March 2025, "
+        "Victoria on 19 March 2012 and seven other peaks return, and the list goes from 21 to 10 peaks."
     )
     w(
         "- Effect, against the same day's build without the rule (`--no-review`): the station curves of Fayetteville NW "
         "Arkansas (1 in 50 years 42.2 to 30.4 m/s), Guymon (46.6 to 36.8) and Corpus Christi NAS (55.2 to 41.0) fall; "
-        "the regions South Central (34.25 to 33.52) and North Central (35.88 to 35.84) move. Of the 250 plants, 33 in South Central go from "
-        "34.2 to 33.5 m/s and 78 in North Central from 35.9 to 35.8; the rest are unchanged at one decimal."
+        "the region South Central (34.25 to 33.52) moves. Of the 250 plants, 33 in South Central go from 34.2 to 33.5 m/s; "
+        "the rest are unchanged at one decimal. North Central (35.88) is back at its value without the rule once the "
+        "remarks count, so its 78 plants return from 35.8 to 35.9 m/s."
     )
     w("")
     return "\n".join(out) + "\n"
