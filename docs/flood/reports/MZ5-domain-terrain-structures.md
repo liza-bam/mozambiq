@@ -137,6 +137,20 @@ Table: `site/flood/data/mozambique/m5_structures.csv`.
 - Q13 (GloFAS v4.0 or v5.0 for 2026): open, due before the M8 freeze; M5 sized the channel with GEOGLOWS v2 and does not answer it.
 - Dike lines: none in OSM; a source for the Chókwè dike alignment (imagery tracing, ARA-Sul or the irrigation scheme) is needed before M8 replaces the fallback.
 
+Found at the owner's review (16 Dec 2026). M5 is merged with these carried into M8:
+
+- **Channel depth looks too deep.** The Limpopo median is 12.8 m at the 2-year flow, with a maximum of 30 m, and the
+  bed falls below sea level (−8 to −20 m) more than 100 km from the coast. Likely causes: SWORD widths that are too
+  narrow (99 nodes at exactly 42 m), and GEOGLOWS having no reservoirs. Research question R2 asks for measured
+  geometry. M8 sets the depth from it, or tunes it within a logged range.
+- **One crest level per structure.** A line weir carries one level along its whole length, so on a sloping
+  floodplain the level can sit below the ground. For example, on R452 (`osm-way-194293178`) the crest is 23.94 m
+  where the profile shows ground at 28–31 m. M8 should give each vertex its own crest level, read along the line.
+- **An exclusion to check.** `osm-way-196934756` (R452, height 3.05 m) is excluded as "not raised enough". Check
+  the rule against its profile.
+- **Dikes and FABDEM** go to Claude Research as R1 and R3. Channel geometry is R2
+  (`docs/research/mozambique-m5-research-prompts.md`).
+
 ## Parameters
 
 | Name | Value | Tag | Source |
