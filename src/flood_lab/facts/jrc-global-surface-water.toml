@@ -1,0 +1,96 @@
+id = "jrc-global-surface-water"
+title = "JRC Global Surface Water 1984-2021 (v1.4), transitions layer, tile 30E_20S"
+publisher = "European Commission Joint Research Centre and Google (Pekel et al. 2016, Nature 540, 418-422)"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-12 (permanent-water mask)"]
+known_biases = "Built from Landsat 1984 to 2021 at 30 m; transitions compare the first and the last year of the record only. Water under vegetation and narrow channels are missed. The permanent-water mask (classes 1, 2 and 7) describes the end of the record (2021), not 2000 or 2013: water that became permanent after 2000 (for example new reservoirs) is masked from the 2000 extent too."
+
+[[fact]]
+name = "identifier"
+claimed = "Google Inundation History or JRC Global Surface Water for the permanent-water mask (requirements section 6)"
+observed = "JRC Global Surface Water v1.4 (1984-2021), transitions layer, 10 x 10 degree tile transitions_30E_20Sv1_4_2021.tif."
+outcome = "confirmed"
+source_url = "https://global-surface-water.appspot.com/download"
+passage = "Data download page lists the 2021 release (v1.4) per 10 x 10 degree tile and layer"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://storage.googleapis.com/global-surface-water/downloads2021/transitions/transitions_30E_20Sv1_4_2021.tif, read whole without login."
+outcome = "confirmed"
+source_url = "https://global-surface-water.appspot.com/download"
+passage = "HTTP/2 200, content-length 15495684, Last-Modified Thu, 29 Sep 2022 17:56:16 GMT"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Confirm (requirements section 6)"
+observed = "Free of charge, without restriction of use, under the Copernicus programme; publications must cite the dataset and Pekel et al. 2016; map attribution 'Source: EC JRC/Google'."
+outcome = "confirmed"
+source_url = "https://global-surface-water.appspot.com/download"
+passage = "All data here is produced under the Copernicus Programme and is provided free of charge, without restriction of use. For the full license information see the Copernicus Regulation. ... If you are using the data as a layer in a published map, please include the following attribution text: 'Source: EC JRC/Google'"
+note = "Some secondary catalogues list CC BY 4.0; the JRC download page is primary. Read by a subagent (Sonnet) on 16 Dec 2026."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band 'transition', unsigned 8-bit: 0 not water, 1 permanent, 2 new permanent, 3 lost permanent, 4 seasonal, 5 new seasonal, 6 lost seasonal, 7 seasonal to permanent, 8 permanent to seasonal, 9 ephemeral permanent, 10 ephemeral seasonal, 255 no data."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/global-surface-water/downloads_ancillary/DataUsersGuidev2021.pdf"
+passage = "Data Users Guide v2021, transitions class table (values 1 to 10 are discrete; 255 No data)"
+note = "The lab's mask is classes 1, 2 and 7: water permanent in the last year of the record."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global; tile 30E_20S covers 30 to 40 E and 20 to 30 S, the whole Chókwè domain."
+outcome = "confirmed"
+source_url = "https://global-surface-water.appspot.com/download"
+passage = "tile naming <lon><lat> of the north-west corner, 10 degrees"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Landsat record March 1984 to December 2021."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/global-surface-water/downloads_ancillary/DataUsersGuidev2021.pdf"
+passage = "Data Users Guide v2021: 1984-2021"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "v1.4, 2021 (the download page also announces a 1984-2024 release, not used)."
+outcome = "confirmed"
+source_url = "https://global-surface-water.appspot.com/download"
+passage = "Last updated: 15-10-2026"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of the tile below and in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://global-surface-water.appspot.com/download"
+passage = "local sha256"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m6/gsw/transitions_30E_20Sv1_4_2021.tif"
+url = "https://storage.googleapis.com/global-surface-water/downloads2021/transitions/transitions_30E_20Sv1_4_2021.tif"
+bytes = 15495684
+sha256 = "edfd02ad00a426e1ca6a6901b66b3e8d7db281826ef4237697f7cb65dd102f8a"
+fetched_at = "2026-12-16T23:08:44Z"

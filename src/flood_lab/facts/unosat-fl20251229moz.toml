@@ -1,0 +1,96 @@
+id = "unosat-fl20251229moz"
+title = "UNITAR/UNOSAT FL20251229MOZ, satellite-detected water extents of 23 and 24 January 2026 (Gaza, Maputo), shapefiles"
+publisher = "UNITAR Operational Satellite Applications Programme (UNOSAT), via HDX"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-11 (2026 extents, held out)"]
+known_biases = "Sentinel-1 radar of 23 and 24 Jan 2026, seven to eight days after the reported peak: a recession snapshot. The layers are total water extent (permanent water included; the lab removes JRC Global Surface Water permanent water). 'Preliminary ... not yet validated in the field'; radar misses water under vegetation and in built-up areas. Water_Clas and Sensor_ID are coded values whose domains are not in the shapefiles."
+
+[[fact]]
+name = "identifier"
+claimed = "UNOSAT products for 2026 (requirements section 6, satellite table)"
+observed = "UNOSAT code FL20251229MOZ (GDACS 1103694); archive FL20251231MOZ_SHP.zip with layers S1_20260123_WaterExtent_Maputo, S1_20260124_WaterExtent_Maputo_Gaza and their AnalysisExtent footprints (Sofala layers lie outside the domain)."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "UNOSAT code: FL20251229MOZ, GDACS ID: 1103694"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://unosat.org/static/unosat_filesystem/4231/FL20251231MOZ_SHP.zip, no login."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "HTTP 200, 47,066,427 bytes, Last-Modified Mon, 26 Jan 2026 11:15:05 GMT"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Free with attribution; confirm each (requirements section 6)"
+observed = "CC BY-SA (HDX dataset licence)."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/api/3/action/package_show?id=water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "license_id 'cc-by-sa', license_title 'Creative Commons Attribution Share-Alike (CC BY-SA)'"
+note = "UNOSAT's own terms page could not be read (JavaScript)."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Water_Clas, Sensor_ID (coded), Sensor_Dat, Confidence, Field_Vali, Water_Stat, Area_m2, StaffID, EventCode; one multipolygon per layer; EPSG:4326."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "pyogrio column list (M6 record notes)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Analysed area about 64,000 km² in Gaza, Maputo and Maputo City; the 24 Jan analysis extent spans 31.84 to 35.67 E, 22.43 to 26.88 S."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "Within the analysed area of approximately 64,000 km², an estimated 4,800 km² of land appears to be affected by floodwaters"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Sentinel-1 images of 23 and 24 January 2026."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "cumulative satellite-detected water extent derived from Sentinel-1 imagery acquired on 23 and 24 January 2026"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "HDX dataset date 2026-01-26, last modified 2026-02-03."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "dataset_date 2026-01-26"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 below and in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://data.humdata.org/dataset/water-extents-from-23-to-24-january-2026-in-gaza-maputo-and-maputo-city-provinces-mozambiq"
+passage = "local sha256"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m6/holdout_2026/unosat/4231_FL20251231MOZ_SHP.zip"
+url = "https://unosat.org/static/unosat_filesystem/4231/FL20251231MOZ_SHP.zip"
+bytes = 47066427
+sha256 = "54bc83cc2292ee4a6cabc8fc2f813766716b1458c3feb4f0617afedcfdd2df89"
+fetched_at = "2026-12-16T23:09:34Z"

@@ -1,0 +1,89 @@
+id = "flexth-code"
+title = "FLEXTH, flood extent enhancement and water depth estimation tool (JRC), commit a409e3b"
+publisher = "European Commission Joint Research Centre (Betterle and Salamon 2024, NHESS 24, 2817-2836)"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-12 (depth from extents)"]
+known_biases = "FLEXTH estimates a water level from the elevations along the flood's border and subtracts the terrain; it assumes a level water surface within reach of the border points, so depths follow the DTM's errors (here GLO-30 corrected for trees and buildings, a surface model, with crests averaged by 30 m pixels). Border pixels next to no-data are not used, and the flood is propagated into no-data areas up to a distance that grows with the flood's size (10 km at most). Where the estimated level lies below the terrain it assigns a nominal 10 cm. Defaults were tuned by its authors on 20 m data in Europe and elsewhere; they are kept unchanged here."
+
+[[fact]]
+name = "identifier"
+claimed = "FLEXTH code (JRC) for depth from extents (requirements section 6)"
+observed = "Repository floods/floods-river/flexth on code.europa.eu, commit a409e3ba14ba6833539f1a6f6076bdb865cd5207 (2025-07-14), VERSION 1.3.0; script FLEXTH.py."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth"
+passage = "git rev-parse HEAD a409e3ba14ba6833539f1a6f6076bdb865cd5207"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://code.europa.eu/floods/floods-river/flexth.git, cloned without login into the cache; not vendored."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth"
+passage = "git ls-remote: main a409e3ba"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Open code; confirm licence (requirements section 6)"
+observed = "EUPL-1.2 (Licence.txt; Notice.txt: Copyright (C) 2023 European Union, Licensed under the EUPL, Version 1.2)."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth/-/raw/main/Licence.txt"
+passage = "EUROPEAN UNION PUBLIC LICENCE v. 1.2"
+note = "Copyleft: the lab calls the script from the cache and does not redistribute it."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Inputs flood.tif, dtm.tif, exclusion.tif, permanent_water.tif (same projected grid); outputs WD_*.tif (depth in cm, uint16, 0 no data, 9999 on permanent water) and WL_*.tif (level, float32)."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth/-/raw/main/FLEXTH.py"
+passage = "WD.tif :  flood extent with water depth estimates (in cm)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Any area; inputs must be in a projected reference system."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth/-/raw/main/FLEXTH.py"
+passage = "in a suitable PROJECTED reference system"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Not applicable: code."
+outcome = "not applicable"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "VERSION file: 1.2.1, then 1.3.0 (flood border subsampling option); no git tags."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth/-/raw/main/VERSION"
+passage = "1.3.0  Includes the flood border subsampling option"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "The commit hash pins the code; the SHA-256 of FLEXTH.py is in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://code.europa.eu/floods/floods-river/flexth"
+passage = "a409e3ba14ba6833539f1a6f6076bdb865cd5207"
+note = ""
+verdict_note = ""

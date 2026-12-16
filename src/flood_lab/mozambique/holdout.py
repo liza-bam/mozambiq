@@ -6,8 +6,8 @@ truth lies under a hold-out root (``holdout_roots``):
 - the EMSR857 cache of stage M3 (``$FLOOD_CACHE/mozambique/ems/``);
 - the M6 cache and site folders named ``holdout_2026`` (GFM, UNOSAT 2026, EMS extents on the
   M6 grid, their FLEXTH depth, outlines and the 2026 acquisition table);
-- files derived from 2026 truth: the M3 and M6 records, the M3 score tables and the page data
-  under ``site/mozambique/``.
+- files derived from 2026 truth: the M3 and M6 records and reports, the M3 score tables, the
+  2026 figures of M6 and the page data under ``site/mozambique/``.
 
 Tuning code is any module matching ``TUNING_PATTERNS`` (M8 writes them). Two guards apply to it:
 
@@ -73,6 +73,10 @@ def holdout_roots() -> list[Path]:
         records / "m3.json",
         records / "m6.json",
         site / "mozambique",
+        site / "flood" / "tests" / "figures" / "m6" / HOLDOUT_DIR,
+        paths.DOCS / "figures" / "m6" / HOLDOUT_DIR,
+        paths.DOCS / "reports" / "MZ3-chokwe-score.md",
+        paths.DOCS / "reports" / "MZ6-satellite-truth-depth.md",
     ]
 
 
