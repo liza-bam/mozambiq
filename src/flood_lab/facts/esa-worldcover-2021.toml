@@ -1,0 +1,89 @@
+id = "esa-worldcover-2021"
+title = "ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)"
+publisher = "European Space Agency (ESA WorldCover consortium)"
+checked_on = "2026-12-15"
+stage = "M2"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-5"]
+known_biases = "Land cover from Sentinel-1 and Sentinel-2 for 2021, one class per 10 m pixel; small fields, fallow and mixed cropland and grassland are confused, and the class says nothing about which crop: rice is not separated, so the M2 rice screen runs on all cropland and is labelled so."
+
+[[fact]]
+name = "identifier"
+claimed = "ESA WorldCover 2021 v200 (M0 inventory section 4)"
+observed = "Tiles ESA_WorldCover_10m_2021_v200_<tile>_Map.tif on the public AWS bucket; the 18 tiles of 3 x 3 degrees meeting COD-AB ADM0 were read."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "HTTP/1.1 200 OK, Content-Length: 130565928 (HEAD, 15 Dec 2026)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_<N|S><lat><E|W><lon>_Map.tif, named by the tile's south-west corner."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "S27E030: bounds left 30.0, bottom -27.0, right 33.0, top -24.0 (read from the file)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "CC BY 4.0 (M0 inventory section 4 [S])"
+observed = "Not read again in M2."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "The M0 reading stands; attribution required."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band, uint8 class codes, nodata 0, 36000 x 36000 pixels per tile, COG blocks 1024 x 1024. M2 takes class 40 (cropland) as hectares per pixel on a sphere."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "rasterio: shape (36000, 36000), dtype uint8, nodata 0.0, block (1024, 1024)"
+note = "Class 40 = cropland is from the WorldCover legend (product user manual), not re-read here."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global land; the tiles over Mozambique are listed with their checksums in the M2 record (numbers.source_worldcover.ledger)."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "18 tiles meeting ADM0, S27E030 to S12E039"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Imagery of 2021 (the product year)."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "v200/2021/map/ESA_WorldCover_10m_2021_v200_..."
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Version v200 (the 2021 map)."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "v200/2021"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 and size of each tile as downloaded are in the M2 record (numbers.source_worldcover.ledger); tiles were deleted after aggregation."
+outcome = "confirmed"
+source_url = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+passage = "see the M2 record"
+note = ""
+verdict_note = ""

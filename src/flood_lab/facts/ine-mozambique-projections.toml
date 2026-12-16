@@ -1,0 +1,96 @@
+id = "ine-mozambique-projections"
+title = "INE Mozambique, Projecções da População 2017-2050 (IV RGPH 2017), national file"
+publisher = "Instituto Nacional de Estatística (INE), Moçambique"
+checked_on = "2026-12-15"
+stage = "M2"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-5"]
+known_biases = "A projection from the 2017 census, made before 2021 (file last saved 30 Mar 2021); not a count of 2025. Read from the Wayback Machine's copy of INE's own file (captured 5 Aug 2022), because ine.gov.mz did not answer on 15 Dec 2026; a later INE revision, if any, is not reflected."
+
+[[fact]]
+name = "identifier"
+claimed = "national total INE projects for 2025 (FR-5)"
+observed = "Workbook 'mocambique-publicacao-1.xls' linked from INE's page 'Projecções da População 2017-2050'; sheet 'Quadro resumo': 'QUADRO 00. População projectada por área de residência. Moçambique, 2017-2050'."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20230328001756/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050"
+passage = "QUADRO 00. População projectada por área de residência. Moçambique, 2017-2050"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "INE page http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050 links one national and eleven provincial .xls files. ine.gov.mz timed out on 15 Dec 2026; the page was read from the Wayback copy of 28 Mar 2023 and the national file from the copy of 5 Aug 2022."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+passage = "href .../iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls/view (and maputo-cidade.xls, maputo-provincia.xls, gaza.xls, ...)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = ""
+observed = "No licence stated in the file or on the page read."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "Used only for one comparison figure, cited."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Quadro resumo: years 2017 to 2050 by row; columns Total, Urbana, Rural, each Total, Homens, Mulheres."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+passage = "Anos | Total (Total, Homens, Mulheres) | Urbana (...) | Rural (...); row 2025: 34090466, 16524089, 17566377, 11947742, 5826107, 6121635, 22142724, 10697982, 11444742"
+note = "The M2 check uses Total / Total of 2025: 34,090,466."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Mozambique, national (this file); provinces in the other eleven files (not read)."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+passage = "População projectada por área de residência. Moçambique, 2017-2050"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Projection years 2017 to 2050, one sheet per year."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+passage = "sheets: Indice, Quadro resumo, 2017, 2018, ..., 2050, Indicadores"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "File properties: last saved 30 Mar 2021 (by Abdulai Dade); based on the IV RGPH 2017 census."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+passage = "Last Saved Time/Date: Tue Mar 30 13:54:33 2021"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of the copy held (below); INE states none."
+outcome = "confirmed"
+source_url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+passage = "sha256 7b426480eaa17a9b093b3f6781e4f5749b0d580fd60a857168fc7c30fa5334dc (304128 bytes)"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/ine/mocambique-publicacao-1.xls"
+url = "http://web.archive.org/web/20220805150431id_/http://www.ine.gov.mz/iv-rgph-2017/projeccoes-da-populacao-2017-2050/mocambique-publicacao-1.xls"
+bytes = 304128
+sha256 = "7b426480eaa17a9b093b3f6781e4f5749b0d580fd60a857168fc7c30fa5334dc"
+fetched_at = "2026-12-15T23:08:02Z"

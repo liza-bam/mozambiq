@@ -375,6 +375,12 @@ flood-m1 *args:
     uv run --extra flood python -m flood_lab.checks.m1_jrc_hazard {{args}}
     uv run python -m flood_lab.gallery
 
+# Mozambique M2: exposure by province (GHSL people, Open Buildings, WorldCover cropland) on the JRC
+# maps. Fetch first with `just flood-m2 --fetch ghsl,buildings,worldcover` (chunks, raw files deleted)
+flood-m2 *args:
+    uv run --extra flood python -m flood_lab.checks.m2_exposure {{args}}
+    uv run python -m flood_lab.gallery
+
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)
 flood-c1:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.c1_hazard

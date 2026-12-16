@@ -95,8 +95,10 @@ there is no EWDS account on this machine.
 
 1. **EWDS account** for GloFAS downloads (M0 step 5, M7). Needed by M7, not by Scope A.
 2. **Population source unreachable.** Neither WorldPop nor GHSL could be reached from this network
-   (stop-and-ask item 1). Decided 15 Dec 2026: retry later, at the latest before M2 starts; Q4's default
-   (WorldPop) stands.
+   (stop-and-ask item 1). Decided 15 Dec 2026: retry later, at the latest before M2 starts. Retried the same
+   day from two networks: GHSL reached (GHS_POP_E2025_GLOBE_R2023A, 3 arc-second tiles); WorldPop's data host
+   (data.worldpop.org) still closes every connection without a response. Decided then: M2 uses GHSL 2025
+   (Q4), WorldPop to be retried later as a cross-check.
 3. **Report prefix:** `MZ<n>` for Mozambique reports, since M1 and M2 are taken. Decided 15 Dec 2026.
 4. **Requests to send:** drafts in Appendix A (ARA-Sul, DNGRH, Mathe and Persson; Fathom only if Q8 is decided
    for it).

@@ -1,0 +1,96 @@
+id = "ghsl-pop-2025"
+title = "GHSL GHS-POP R2023A, epoch 2025, 3 arc-seconds, WGS84 (Mozambique tiles)"
+publisher = "European Commission, Joint Research Centre (Global Human Settlement Layer)"
+checked_on = "2026-12-15"
+stage = "M2"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-5"]
+known_biases = "Modelled, not counted: census or projected totals per administrative unit are spread over pixels by built-up volume from satellite imagery, so people follow buildings; dispersed rural settlement with little detected built-up is understated and the share by pixel is uncertain. The 2025 epoch is a projection from the input census (the input metadata spreadsheet in each tile zip names it). R2023A is a release of 2023; nothing after it is reflected."
+
+[[fact]]
+name = "identifier"
+claimed = "GHSL GHS-POP 2025 (R2023A) for M2 (requirements Q4, decided 15 Dec 2026)"
+observed = "Product GHS_POP_E2025_GLOBE_R2023A_4326_3ss, version V1-0: epoch 2025, release R2023A, EPSG:4326 at 3 arc-seconds."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/"
+passage = "Index of /ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0: GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0.zip (12G), copyright.txt, tiles/"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "Tiles of 10 x 10 degrees under tiles/, named ..._R<row>_C<col>.zip; Mozambique meets R10 to R12, C22 and C23 (six tiles). Each zip holds the GeoTIFF, GHSL_Data_Package_2023_light.pdf and GHS_POP_GLOBE_R2023A_input_metadata.xlsx."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/"
+passage = "GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R12_C22.zip 2024-09-24 14:34 51M (directory page of 15 Dec 2026)"
+note = "The JRC server was slow on 15 Dec 2026 (directory pages took about 60 s), but answered."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Reuse authorised with proper acknowledgment (GHSL page, M0 inventory section 4 [S]); CC BY 4.0 per secondary text [L]: differs"
+observed = "copyright.txt in the product folder licenses the dataset under CC BY 4.0. The GHSL page read in M0 says reuse is authorised with proper acknowledgment. The two wordings differ; not resolved here (requirements Q4: settle before anything ships)."
+outcome = "differs"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/copyright.txt"
+passage = "(c) European Union, 1995-2026 ... Any copyright and/or sui generis right on the dataset is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence [2]. Reuse is allowed provided appropriate credit is given and any changes are indicated."
+note = "copyright.txt last modified 5 Mar 2026 (server header); kept in the cache with its checksum."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band, float64, no nodata stated; residential population per pixel. Tile R12_C22: 12000 x 12000 pixels of 0.00083333333 degrees, west edge 29.992083, north edge -20.900416, tiled 256 x 256, LZW."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R12_C22.zip"
+passage = "rasterio profile: dtype float64, nodata None, width 12000, height 12000, transform (0.0008333333300326924, 0, 29.992083236938157, 0, -0.000833333329979504, -20.90041637964893)"
+note = "Read from the file. The grid lies 0.002 pixel from the JRC flood maps' grid, so the M2 assignment is one to one."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global land in tiles; the six tiles meeting Mozambique were read in full and every populated pixel inside the M2 grid kept (M2 record, source_ghsl)."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/"
+passage = "R10_C22 169M, R10_C23 3.3M, R11_C22 141M, R11_C23 32M, R12_C22 51M, R12_C23 17M (directory page)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = "population for 2025, the year compared with INE's projection (FR-5)"
+observed = "Epoch 2025 (E2025 in the product name): a projection, not an observation."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/"
+passage = "GHS_POP_E2025_GLOBE_R2023A_4326_3ss"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Release R2023A, version V1-0; tile zips dated 24 Sep 2024 on the server, the GeoTIFF inside dated 30 Apr 2023."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/"
+passage = "GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R12_C22.zip 2024-09-24 14:34; zip entry GHS_POP_E2025_GLOBE_R2023A_4326_3ss_V1_0_R12_C22.tif 04-30-2023"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "The publisher states no checksum. SHA-256 and size of each tile zip as downloaded are in the M2 record (numbers.source_ghsl.ledger); the zips were deleted after aggregation."
+outcome = "confirmed"
+source_url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/tiles/"
+passage = "R12_C22.zip sha256 a049832a5fff8ee433e483089440b1b140c999793fbb240da711718cc381bf8c (53521742 bytes), first download of 15 Dec 2026"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/ghsl/copyright.txt"
+url = "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_3ss/V1-0/copyright.txt"
+bytes = 540
+sha256 = "f20723519a580fb35b3499870f0b1baea54f483195105416e547f0014f1610d2"
+fetched_at = "2026-12-15T22:57:13Z"
