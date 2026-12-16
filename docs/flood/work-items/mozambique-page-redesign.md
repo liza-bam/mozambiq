@@ -4,7 +4,7 @@ Date: 2026-12-15
 Branch: `design/mozambique-map` (worktree `wt-mozmap`)
 Status: Released 16 Dec 2026, PR #6 (merge `b4807c2`); design follow-ups released the same day, PR #7 (merge
 `09db209`). Live checks pass (`just mozambique-checks https://shlyakh.github.io/crc-lab/`): 75 of 75.
-**Next pass (owner, 16 Dec 2026): start at "Next pass: a story told with maps" at the end of this file.**
+**Next pass (owner, 16 Dec 2026): build the v2 story from `mozambique-story-maps-design.md` (linked under "Next pass: a story told with maps").**
 
 ## Decisions taken (owner, 15 Dec 2026)
 
@@ -275,6 +275,11 @@ Left over:
 - "Look closer" still says "Later stages… model the floods here in detail".
 
 ## Next pass: a story told with maps (owner, 16 Dec 2026)
+
+**Design answers (Claude Design, 16 Dec 2026):** `mozambique-story-maps-design.md`, beside this file, with the
+frames on the design canvas "Mozambique flood story frames", page "v2 · a story told with maps". Build from that
+document; it refines G9 to G15. One owner rule overrides it: the story tells only what the lab built (16 Dec 2026),
+so the outside-context sentences in its beat 6 and the research-ledger entries in its §8 are not built.
 
 ### Why
 
