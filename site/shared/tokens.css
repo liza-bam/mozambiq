@@ -19,6 +19,17 @@
   --c1-dark: #3d6fb0; --c2-dark: #5b93dd; --c3-dark: #8fc0ff; --c4-dark: #d4e7ff;
   /* the dark background those classes sit on: the story's title card and its social image (flood_lab.page_mozambique) */
   --hero-bg: #0e1420;
+  /* permanent water (lakes, reservoirs, wide rivers) on that dark background, so lakes do not read as flood depth */
+  --water-dark: #2c3442;
+  /* the Mozambique story, one colour per meaning (docs/flood/work-items/mozambique-story-maps-design.md §2):
+     observed by a satellite (outlines, misses) in ink; people in an orange ramp, drawn as circles when summed;
+     cropland in a green ramp, drawn as squares when summed; the edge of a satellite image's footprint in grey */
+  --obs: #0b0b0b;
+  --people-0: #fbe3c0; --people-1: #f3b46f; --people-2: #df7d33; --people-3: #b24a10; --people-4: #6c2705;
+  --people-mark: #c95c1a;
+  --crop-0: #e2ebc6; --crop-1: #b9ce83; --crop-2: #83a34a; --crop-3: #4b6b21;
+  --crop-mark: #4a6b21;
+  --coverage-edge: #9a988f;
   --report: #eb6834; --nodata: #c3c2b7;
 
   /* type */
