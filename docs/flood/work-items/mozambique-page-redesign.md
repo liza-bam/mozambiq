@@ -136,6 +136,12 @@ for t in smoke smoke-validation smoke-flood smoke-citywide; do node tools/$t.mjs
 
 Look at the screenshots, not only the exit codes. Known and expected until G1-G8 land: [P] markers.
 
+Since the design follow-ups (16 Dec 2026), one recipe runs the Mozambique release checks against a served site root:
+`just mozambique-checks http://127.0.0.1:8000/ /tmp/mozambique-checks` (or the live root
+`https://shlyakh.github.io/crc-lab/`). It runs the copy linter of the scrolly-data-story skill on both pages' HTML and
+scripts, the scroll QA `tools/qa-scrolly-mozambique.mjs` on the story at 1440 x 1000, 390 x 844 and 320 x 780 (fails on
+sideways scroll, console errors, or a card taller than 75% of the screen or cut off at the top), and both smoke tests.
+
 ### R5. Ship
 
 1. Commit R2-R4 on `design/mozambique-map`; open a PR to `main` titled "Mozambique: map-first page and scroll story";
