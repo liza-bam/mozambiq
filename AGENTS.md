@@ -115,6 +115,17 @@ none of them).
   and the checks a design change must pass).
 - Work one phase at a time. Stop after each phase for review. Write a short report in `docs/reports/`.
 - Never invent a number. If a data source cannot be reached, say so and stop.
+- Research (owner, 16 Dec 2026). A quick search for a known paper, dataset or licence page is done in the session.
+  Anything more, such as an exhaustive search, a question with no obvious source, or facts that set a model input,
+  goes to Claude Research. To do that:
+  1. Write a self-contained prompt in `docs/research/<project>-<topic>-research-prompts.md`, with what is known,
+     what is needed, and the rule that each statement comes with a URL and a short quote.
+  2. The owner runs it. The report is saved unedited as `docs/research/deep-research/<project>-<topic>-<date>.md`
+     and listed in that folder's README.
+  3. The statements that set a parameter are checked at their sources in a `docs/research/<topic>-checked.md` note
+     before use. Until then each one is a lead.
+  Do not replace this with a long web search of your own. Skills that write interactive stories or blogs
+  (`.claude/skills/scrolly-data-story/`) do no research at all: a story tells only what the project built.
 - Pin `crc-sdk` and `crc-framework`; record versions in every output. Log upstream changes in `CHANGELOG-upstream.md`.
   Released versions only, one release at a time: `just upstream-check` lists what is newer than the pins,
   `just upstream-bump <package> <version>` moves one (`tools/upstream.py`), `just release-check` gives the first

@@ -10,6 +10,9 @@ How to use:
 3. Check the statements that set a parameter at their source, in a `-checked.md` note, as was done for
    `mozambique-massingir-releases-checked.md`.
 
+Received: R1 as `deep-research/mozambique-dikes-2026-12-16.md` and R2 as
+`deep-research/mozambique-channel-geometry-2026-12-16.md` (16 Dec 2026); R3 not yet. Neither is checked.
+
 Until a statement is checked, it stays a lead. M8 (the SFINCS build) is the first stage that needs the answers.
 
 ---
