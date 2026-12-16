@@ -177,4 +177,6 @@ details.values th:first-child { text-align: left; }
 @media (max-width: 360px) {
   .stage-chip { font-size: 11px; padding: 4px 10px; }
   .scrolly-card h2 { font-size: var(--t-m); }
+  .chips { gap: 4px; }
+  .chip { padding: 3px 8px; font-size: 11px; }
 }

@@ -413,6 +413,21 @@ The data sits on the JRC 3 arc-second grid (about 90 m) for the whole country. I
   - Cell-level results say "screening".
   - New outputs get data cards only if a new source comes in; none is planned.
 
+### Built (story v2, branch `design/mozambique-story-v2`, 16 Dec 2026)
+
+Spec: `mozambique-story-maps-design.md`. Generator: `src/flood_lab/mozambique/story_layers.py`, called by
+`page_mozambique.build()`; every share and count on the page comes from `meta.json` (`story`).
+
+- Totals: people and cropland in flooded land, clipped to the country, equal the M2 record (`spurious_masked`) at
+  every period; `meta.json` `story.checks` holds both numbers, and the build stops if they differ.
+- Hot spots: the province stands in for the river basin in the design's "one per basin" rule, because the lab
+  has no basin layer (open question). The rule and its result are in `meta.json` `story.hotspots`.
+- Rice: FAO WaPOR's 2025 rice map of the Chókwè scheme is open data (data card
+  `fao-wapor-rice-chokwe-2025`; its licence is stated two ways, see the card). Beat 6 compares the screen
+  with it there; the country-wide screen keeps the wording "possible rice fields", with no rice total in a heading.
+- Dropped at the owner's word: beat 6's outside context and the research ledger. Days from peak for the 2026
+  outline are still [P] in beat 1.
+
 ### Questions for Claude Design
 
 1. Colour: people and depth on one map. Bivariate, or people only inside the flood outline? It must read in light
@@ -443,11 +458,11 @@ Left over from the design follow-ups (PR #7). Not scheduled; take them with the 
 
 | # | Task | For | Notes |
 |---|---|---|---|
-| F1 | Story at 320 px: the stage pill reaches the + button | Claude Design | Shorter pill or zoom buttons lower on narrow screens |
-| F2 | Story at 320 px: chapter 7's button sits below the fold | Claude Design | |
-| F3 | Story at 320 px: chapter 7's card covers 74% of the screen and the second satellite step 73%, against a 75% limit | Claude Design | Trim or split before new text makes them fail |
+| F1 | Story at 320 px: the stage pill reaches the + button | Claude Design | Done in story v2: the pill stops short of the buttons and ends in an ellipsis |
+| F2 | Story at 320 px: chapter 7's button sits below the fold | Claude Design | Still open in story v2: the "Explore the flood map" button comes into view only as the last card scrolls up |
+| F3 | Story at 320 px: chapter 7's card covers 74% of the screen and the second satellite step 73%, against a 75% limit | Claude Design | Done in story v2: beat 7 is split in two and the colour sentence that repeated the key is gone; the tallest card at 320 px is 69% |
 | F4 | Social images (`social_map.png`, `social_story.png`) carry no title or headline figure | Claude Design, then Claude Code | Text needs a font in the generator, which is a new dependency (a font library or a bundled font file): ask the owner first |
 | F5 | Map page "Look closer" still says "Later stages… model the floods here in detail" | Claude Design (copy) | M3 has scored the JRC maps; say what is done and what M5 to M9 add |
-| F6 | The dark hero and social images colour lakes (Lake Malawi, Cahora Bassa) as flood depth | Claude Code (generator) | Mask permanent water, or draw it in its own colour as the light map does (`country_water.png`) |
+| F6 | The dark hero and social images colour lakes (Lake Malawi, Cahora Bassa) as flood depth | Claude Code (generator) | Done in story v2: permanent water is drawn in `--water-dark`, its own palette index, and a test checks it |
 | F7 | The map setup code is duplicated in `mozambique.js` and `story/story.js` | Claude Code | Already under "Open after release"; one shared file |
 

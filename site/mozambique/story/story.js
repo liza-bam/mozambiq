@@ -195,7 +195,7 @@
 
   // ---------- 6. fields ----------
   $("b6b-text").innerHTML = `Where that cropland lies under ${R.depth_m} m of water or more, the study's rice screen flags it: <b>${int(R.total_ha)} ha</b>, `
-    + `${pct(R.share_of_cropland_in_water)} of the cropland on flooded land. The land-cover map does not separate rice, so the screen marks possible rice fields, not rice fields.`;
+    + `${pct(R.share_of_cropland_in_water)} of the cropland on flooded land. The land-cover map does not separate rice, so the screen marks possible rice fields, not a map of rice.`;
   $("b6c-text").innerHTML = RC
     ? `At Chókwè the screen can be checked against a rice map. FAO's map of the irrigation scheme for 2025 has <b>${int(RC.fao_rice_ha)} ha</b> of rice; the screen flags <b>${int(RC.screen_ha)} ha</b> there. `
       + `${pct(RC.share_of_fao_rice_flagged)} of FAO's rice lies on pixels the screen flags, and ${pct(RC.share_of_screen_on_fao_rice)} of what the screen flags lies on FAO's rice.`
@@ -205,8 +205,7 @@
   // ---------- 7. the satellite check ----------
   {
     const s = SAT.scores;
-    $("sat-text").innerHTML = `Dark blue: both agree. Light blue: the map has water the satellite did not see. Black: the satellite saw water the map missed. `
-      + `Against the published map for a flood that comes once in <b>${SAT.period}</b> years, agreement is <b>${s.csi.toFixed(2)}</b> on a scale where 1 is perfect.`;
+    $("sat-text").innerHTML = `Against the published map for a flood that comes once in <b>${SAT.period}</b> years, agreement is <b>${s.csi.toFixed(2)}</b> on a scale where 1 is perfect.`;
     const swOf = (id) => { const x = SAT.image.legend.find((l) => l.id === id); return x ? sw(x.token, "inline") : ""; };
     $("sat-try").innerHTML = `<b>Try this:</b> follow the river and compare where the map missed water ${swOf("miss")} with where it drew water the satellite saw dry ${swOf("false_alarm")}.`;
     const iv = SAT.intervals;
@@ -504,7 +503,7 @@
   reducedMotion.addEventListener?.("change", () => { if (map) for (const id of Object.keys(OPACITY)) setTransition(id); });
   scrolly = Scrolly.create({ root: document.querySelector(".scrolly"), onStep });
   paint();
-  addEventListener("resize", () => { if (map) map.jumpTo(map.cameraForBounds(PLACES[state.place], { padding: pad() })); });
-  window.__mozambiqueStory = { state, meta: M, layers: L, map: () => map, scrolly, hero: heroState, heroFrameMs: FRAME_MS, fadeMs: FADE_MS, flyMs: FLY_MS, places: PLACES };
+  addEventListener("resize", () => { const cam = map && PLACES[state.place] && map.cameraForBounds(PLACES[state.place], { padding: pad() }); if (cam) map.jumpTo(cam); });
+  window.__mozambiqueStory = { state, meta: M, layers: L, map: () => map, scrolly, hero: heroState, heroFrameMs: FRAME_MS, fadeMs: FADE_MS, flyMs: FLY_MS, places: PLACES, managed: () => Object.keys(OPACITY) };
   document.body.dataset.ready = "1";
 })();
