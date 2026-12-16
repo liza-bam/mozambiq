@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T15:14:34Z",
+ "built_at": "2026-12-16T15:18:29Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -389,6 +389,24 @@
    ]
   }
  },
+ "social": {
+  "map": {
+   "file": "social_map.png",
+   "size": [
+    1200,
+    630
+   ],
+   "background": "--page"
+  },
+  "story": {
+   "file": "social_story.png",
+   "size": [
+    1200,
+    630
+   ],
+   "background": "--hero-bg"
+  }
+ },
  "parameters": {
   "cell_pixels": 11,
   "chokwe_box": [
@@ -455,6 +473,8 @@
   "layers.json": 13074,
   "provinces.geojson": 163572,
   "satellite_outcomes_2216.png": 20393,
+  "social_map.png": 39660,
+  "social_story.png": 22956,
   "story_hero_country_rp10.png": 61395,
   "story_hero_country_rp100.png": 62489,
   "story_hero_country_rp20.png": 61736,
@@ -463,5 +483,5 @@
   "story_hero_country_rp500.png": 63370,
   "story_hero_country_rp75.png": 62283
  },
- "seconds": 25.5
+ "seconds": 22.9
 }

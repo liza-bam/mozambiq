@@ -242,6 +242,7 @@ def test_site_check_passes_and_reports_faults(tmp_path: Path) -> None:
     (copy / "chokwe_rp20.png").unlink()
     (copy / "story_hero_country_rp20.png").unlink()
     shutil.copy(copy / "country_rp50.png", copy / "story_hero_country_rp50.png")  # light palette
+    shutil.copy(copy / "country_rp10.png", copy / "social_story.png")  # wrong size and palette
     (copy / "stray.png").write_bytes(b"")
     meta = json.loads((copy / "meta.json").read_text(encoding="utf-8"))
     meta["from_record"][0]["value"] += 1
@@ -252,6 +253,8 @@ def test_site_check_passes_and_reports_faults(tmp_path: Path) -> None:
     assert any("differs from m1.json" in f for f in found)
     assert any("missing" in f and "story_hero_country_rp20.png" in f for f in found)
     assert any("story_hero_country_rp50.png" in f and "dark tokens" in f for f in found)
+    assert any("social_story.png" in f and "size" in f for f in found)
+    assert any("social_story.png" in f and "palette" in f for f in found)
 
 
 # ---------------------------------------------------------------------------- redesign fields
@@ -364,6 +367,56 @@ def test_story_hero_images_are_the_country_images_in_the_dark_tokens() -> None: 
         assert (pm.png_read(hero) == pm.png_read(country)).all()  # same cells, other colours
     light = pm.token_colours(tokens, pm.CLASS_TOKENS)
     assert set(colours.values()).isdisjoint(light.values())
+
+
+# ---------------------------------------------------------------------------- social images
+def test_pool_max_keeps_the_deepest_class_of_each_block() -> None:
+    index = np.array([[0, 1, 0, 0], [2, 0, 0, 3], [0, 0, 0, 0], [0, 4, 0, 0]], dtype=np.uint8)
+    assert pm.pool_max(index, 2, 2).tolist() == [[2, 3], [4, 0]]
+    assert pm.pool_max(index, 1, 1).tolist() == [[4]]
+    assert pm.pool_max(index, 4, 4).tolist() == index.tolist()
+
+
+def test_social_image_lays_panels_side_by_side_on_the_background() -> None:
+    palette = [(9, 9, 9, 255), (1, 1, 1, 255)]
+    png = pm.social_image([np.ones((10, 5), np.uint8)] * 2, palette, (100, 30), margin=5, gap=4)
+    assert pm.png_size(png) == (100, 30) and pm.png_palette(png) == palette
+    canvas = pm.png_read(png)
+    assert int(canvas.sum()) == 2 * 20 * 10  # two panels of 20 x 10, the rest background
+    assert canvas[:5].sum() == 0 and canvas[-5:].sum() == 0
+    with pytest.raises(ValueError, match="wide"):
+        pm.social_image([np.ones((10, 50), np.uint8)], palette, (100, 30), margin=5, gap=4)
+
+
+def test_social_images_are_drawn_from_the_page_images_in_the_tokens() -> None:
+    tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
+    names = [*pm.CLASS_TOKENS, pm.WATER_TOKEN, *pm.DARK_TOKENS, *pm.SOCIAL_BACKGROUND.values()]
+    palettes = pm.social_palettes(pm.token_colours(tokens, names))
+    panels = pm.social_panels(DATA)
+    assert set(META["social"]) == {"map", "story"}
+    for page, item in META["social"].items():
+        png = (DATA / item["file"]).read_bytes()
+        assert pm.png_size(png) == (1200, 630) == tuple(item["size"])
+        assert png == pm.social_image(panels[page], palettes[page])
+
+
+@pytest.mark.parametrize(("page", "html"), [("map", "index.html"), ("story", "story/index.html")])
+def test_pages_name_their_social_image(page: str, html: str) -> None:
+    text = (paths.ROOT / "site" / "mozambique" / html).read_text(encoding="utf-8")
+    tag = lambda attr, name: re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', text)  # noqa: E731
+    image = tag("property", "og:image")
+    assert image and image.group(1).endswith(f"/mozambique/data/{META['social'][page]['file']}")
+    assert image.group(1).startswith("https://")
+    for name in ("og:title", "og:description", "og:url"):
+        assert tag("property", name) and tag("property", name).group(1)
+    card = tag("name", "twitter:card")
+    assert card and card.group(1) == "summary_large_image"
+    assert tag("property", "og:image:width").group(1) == "1200"
+    assert tag("property", "og:image:height").group(1) == "630"
+    # the alt text names the periods the generator drew (step 14), not others
+    alt = tag("property", "og:image:alt").group(1)
+    drawn = [PERIODS[0], 100, PERIODS[-1]] if page == "story" else [100]
+    assert re.findall(r"\b(\d+)(?:,| and| years)", alt) == [str(p) for p in drawn]
 
 
 # ---------------------------------------------------------------------------- satellite (M3)
