@@ -167,7 +167,8 @@ radar-r-north:
 radar-r-lightning-north:
     CRC_RADAR_AREA=north uv run python -m crc_lab.radar.lightning --workers 8
 
-# Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar)
+# Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar);
+# risk_layer also reads the statewide v1 loss and composite (after statewide, components texas)
 impacts:
     uv run python -m crc_lab.impacts.build
     uv run python -m crc_lab.risk_layer

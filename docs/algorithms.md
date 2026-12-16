@@ -1345,6 +1345,23 @@ only; no sensitivities statewide (`--quick`).
 `north_reproduction`; `just radar-r-texas`), `impacts/composite.py` and `measures.py` (`use_area`,
 `plant_seeds_for`), `impacts/report13.py` (`just statewide`); report 13.
 
+**Risk tab (S.5, decision S-e).** After report 13's review the hail page's Risk tab shows v1 with v0 as the
+comparison. `risk_layer.py` reads the statewide `radar_r_texas/plant_loss_v1.parquet` and `v1_loss.json` and
+`composite_texas/plant_composite.parquet` and `summary.json` (it stops, naming `just statewide` or
+`just components texas`, when one is missing or holds other plants) and writes per plant:
+
+    v1_usd, v1_100_usd   v1 main case on the plant's band event set: EAL and 1-in-100 year loss (as Stage R)
+    v1_ratio             v1_usd / plant value
+    v0r_usd, v0r_100_usd v0 on the same radar events (the like-for-like comparison)
+    comp_usd (+ hail, wind, tornado)   composite EAL of §51 statewide; wind and tornado [P], wind convective only
+    v1 curve             pv_hail_v1.damage_ratio(D, base_case(plant), gusts) on the 2.5 mm grid of the v0 curve,
+                         gusts = the gust-given-hail table recorded in v1_loss.json (as Stage R tabulates it)
+
+The map measures "Expected hail loss (v1, radar)" ($ million a year, the default) and its share of plant value
+come first and have no bias-correction basis; the report-based measures stay, labelled v0 (storm reports), with
+their three bases. Every v1 figure is labelled regional screening. Totals equal report 13's to per-plant rounding
+(test). The Methods tab's `curves.json` stays v0.
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |

@@ -46,8 +46,11 @@ let d = await data();
 check("page ready, Risk tab first", d.ready === "1" && d.tab === "risk" && !d.error, d);
 check("table lists every plant", d.rows === String(await ev("__risk.data.totals.plants")), d.rows);
 const legend = await ev("document.getElementById('risk-legend').innerText");
-check("legend on the map has a unit and numeric ranges", /% per year/.test(legend) && /<\s*[\d.]+/.test(legend) && /≥\s*[\d.]+/.test(legend) && /[\d.]+ – [\d.]+/.test(legend), legend);
-check("legend names the data period and the size scale", /1996–\d{4}/.test(legend) && /CAPACITY, MW AC/i.test(legend), legend);
+check("legend on the map has a unit and numeric ranges", /per year/.test(legend) && /<\s*[\d.]+/.test(legend) && /≥\s*[\d.]+/.test(legend) && /[\d.]+ – [\d.]+/.test(legend), legend);
+check("legend names the v1 radar event set, regional screening, and the size scale", /Radar event set/.test(legend) && /regional screening/.test(legend) && /CAPACITY, MW AC/i.test(legend), legend);
+// S-e: the tab opens on v1 (radar); the foot totals it and the note gives v1 first, then the v0 totals
+{ const t = JSON.parse(await ev("JSON.stringify(__risk.data.totals)")); const f = await ev("document.querySelector('#plants tfoot').innerText"); const note = await ev("document.getElementById('table-note').innerText");
+  check("opens on v1 (radar): foot total and note, v1 before v0", d.measure === "v1_usd" && f.includes((t.v1_usd / 1e6).toFixed(2)) && /v1 on the radar event set/.test(note) && note.indexOf("v1") < note.indexOf("v0") && /storm reports/.test(note), [d.measure, f, note]); }
 check("scale bar present", (await ev("document.querySelector('.maplibregl-ctrl-scale')?.textContent || ''")).includes("km"));
 await shot("n1-overview");
 
@@ -62,6 +65,8 @@ check("name tag and circle label on the map", tags.includes(sel.name) && /report
 check("circle label matches the plant's report count", tags.includes(`${sel.reports} reports`), tags);
 const detail = await ev("document.getElementById('risk-detail').innerText");
 check("detail shows the same plant with both bases", detail.includes(sel.name) && /as reported/i.test(detail) && /bias-corrected/i.test(detail), detail.slice(0, 200));
+check("detail shows v1 first, v0 on the same events, the composite and the v1 assumptions", /v1, radar event set \(band /.test(detail) && detail.indexOf("v1, radar event set") < detail.indexOf("v0 on the same radar events") && detail.indexOf("v0 on the same radar events") < detail.indexOf("as reported") && /composite/i.test(detail) && /no hurricanes/i.test(detail) && /Assumptions behind the loss \(v1\)/i.test(detail) && /regional screening/i.test(detail), detail.slice(0, 600));
+check("plant damage chart draws v1 with the v0 curve dashed", (await ev("document.querySelectorAll('#ch-curve path').length")) >= 2 && !!(await ev("document.querySelector('#ch-curve path[stroke-dasharray]')")) && /v1/.test(await ev("document.getElementById('ch-curve').innerText")), await ev("document.getElementById('ch-curve').innerText"));
 check("selected row is marked", (await ev("document.querySelector('#plants tr.sel')?.dataset.id")) === first);
 check("address carries the selection", (await ev("location.hash")).includes(`plant=${first}`));
 await shot("n2-selected");
@@ -84,7 +89,7 @@ check("loss total in the table foot, as reported", (await foot()).includes((tota
 await ev("document.querySelector('#basis [data-basis=\"1\"]').click()"); await sleep(600); d = await data();
 check("basis switch sets bias-corrected", d.basis === "1" && (await ev("document.querySelector('#basis [data-basis=\"1\"]').getAttribute('aria-checked')")) === "true", d.basis);
 check("loss total in the table foot, bias-corrected", (await foot()).includes((totals.loss_usd_c / 1e6).toFixed(2)), await foot());
-check("legend follows the measure and the basis", /\$ million per year/.test(await ev("document.getElementById('risk-legend').innerText")) && /bias-corrected/.test(await ev("document.getElementById('risk-legend').innerText")));
+check("legend follows the measure and the basis, with the reports' period", /\$ million per year/.test(await ev("document.getElementById('risk-legend').innerText")) && /bias-corrected/.test(await ev("document.getElementById('risk-legend').innerText")) && /1996–\d{4}/.test(await ev("document.getElementById('risk-legend').innerText")) && /v0/.test(await ev("document.getElementById('risk-legend').innerText")));
 const top = JSON.parse(await ev("JSON.stringify([...__risk.data.plants].sort((a, b) => (b.loss_usd_c ?? -1) - (a.loss_usd_c ?? -1))[0].id)"));
 check("table sorted by the active basis, largest first", (await ev("document.querySelector('#plants tbody tr').dataset.id")) === top);
 await ev("document.querySelector('#plants thead th[data-sort=\"name\"]').click()"); await sleep(300);

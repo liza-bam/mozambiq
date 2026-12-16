@@ -36,8 +36,16 @@ def test_committed_plant_files_agree() -> None:
     assert payload["totals"]["plants"] == len(plants) == len(detail)
     assert payload["totals"]["loss_usd"] == sum(p["loss_usd"] for p in plants)
     assert payload["totals"]["loss_usd_c"] == sum(p["loss_usd_c"] or 0 for p in plants)
+    for key in ("v1_usd", "v1_100_usd", "v0r_usd", "v0r_100_usd", "comp_usd"):
+        assert payload["totals"][key] == sum(p[key] for p in plants)
     ids = [m["id"] for m in payload["measures"]]
-    assert ids[0] == "loss_ratio" and len(set(ids)) == len(ids)
+    # S-e: v1 (radar) first, the page opens on it; the report-based v0 measures stay
+    assert ids[:2] == ["v1_usd", "v1_ratio"] and len(set(ids)) == len(ids)
+    assert {"loss_ratio", "loss_usd", "p2in", "radar_days"} <= set(ids)
+    by_id = {m["id"]: m for m in payload["measures"]}
+    assert not by_id["v1_usd"]["has_basis"] and not by_id["v1_ratio"]["has_basis"]
+    assert by_id["loss_usd"]["has_basis"] and "v0" in by_id["loss_usd"]["label"]
+    assert "v1" in by_id["v1_usd"]["label"] and payload["v1"]["label"] == "regional screening"
     for m in payload["measures"]:
         assert m["breaks"] == sorted(set(m["breaks"])) and 1 <= len(m["breaks"]) <= 4
         values = [p[f] * m["scale"] for p in plants for f in m["fields"] if p[f] is not None]
@@ -52,6 +60,13 @@ def test_committed_plant_files_agree() -> None:
         assert d["more"]["hail_size_largest_mm"] == max(r[2] for r in d["reports"])
         assert len(d["curve"]["d_mm"]) == len(d["curve"]["damage_ratio"])
         assert d["curve"]["damage_ratio"] == sorted(d["curve"]["damage_ratio"])
+        assert len(d["curve"]["v1_damage_ratio"]) == len(d["curve"]["d_mm"])
+        assert p["v1_ratio"] == pytest.approx(p["v1_usd"] / p["value"], rel=1e-4, abs=1e-6)
+        assert p["v1_100_usd"] >= p["v1_usd"] >= 0 and p["v0r_usd"] >= 0
+        # the composite holds the hail v1 loss on modules plus wind and tornado
+        assert p["comp_usd"] == pytest.approx(
+            p["comp_hail_usd"] + p["comp_wind_usd"] + p["comp_tornado_usd"], abs=2
+        )
         if p["factor"] is not None:
             assert p["factor_warning"] == (p["factor"] > payload["factor_warning_above"])
             assert p["loss_ratio_c"] == pytest.approx(p["loss_ratio"] * p["factor"], rel=0.02)
@@ -68,6 +83,50 @@ def test_plant_curves_match_the_curve_module_at_the_spec_vector() -> None:
     curve = detail[tracker["id"]]["curve"]
     at_50 = curve["damage_ratio"][curve["d_mm"].index(50.0)]
     assert at_50 == pytest.approx(hc.pv_plant_hail(50.0), abs=1e-5)
+
+
+def test_plant_v1_curves_match_the_v1_module() -> None:
+    """The shipped v1 curve is pv_plant_hail_v1's main case with the plant's glass, mounting and
+    tilt and the gust given hail recorded in plants.json (as Stage R builds its impacts)."""
+    import numpy as np
+
+    from crc_lab.impacts import pv_hail_v1 as v1
+
+    payload = json.loads((SITE / "plants.json").read_text())
+    detail = json.loads((SITE / "plants_detail.json").read_text())
+    g = payload["v1"]["gust_given_hail"]
+    gusts = v1.Gusts.from_table(g["share_below_floor"], g["peak_quantiles_ms"], g["floor_ms"])
+    tracker = next(
+        p for p in payload["plants"] if p["mount"] == "tracker" and p["glass"] == "glass_glass_2.0"
+    )
+    curve = detail[tracker["id"]]["curve"]
+    case = v1.Case(glass_class=tracker["glass"])
+    expected = v1.damage_ratio(np.asarray(curve["d_mm"]), case, gusts)
+    assert curve["v1_damage_ratio"] == pytest.approx(list(expected), abs=1e-5)
+
+
+def test_plant_totals_match_report_13() -> None:
+    """The Risk tab's v1, radar v0 and composite totals are report 13's, to per-plant rounding."""
+    payload = json.loads((SITE / "plants.json").read_text())
+    report_file = SITE.parents[2] / "docs" / "reports" / "13-statewide.data.json"
+    report = json.loads(report_file.read_text())
+    totals, n = payload["totals"], payload["totals"]["plants"]
+    assert totals["v1_usd"] == pytest.approx(report["plants"]["state"]["v1_eal_usd"], abs=n)
+    assert totals["v0r_usd"] == pytest.approx(report["plants"]["state"]["v0_eal_usd"], abs=n)
+    assert totals["comp_usd"] == pytest.approx(report["composite"]["state"]["eal_usd"], abs=n)
+
+
+def test_missing_statewide_files_stop_with_the_command(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit, match="just statewide"):
+        risk_layer.build(tmp_path, tmp_path / "events.parquet", tmp_path, tmp_path)
+    (tmp_path / risk_layer.V1_TABLE).parent.mkdir(parents=True)
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    pq.write_table(pa.table({"asset_id": ["x"]}), tmp_path / risk_layer.V1_TABLE)
+    (tmp_path / risk_layer.V1_SUMMARY).write_text("{}")
+    with pytest.raises(SystemExit, match="just components texas"):
+        risk_layer.build(tmp_path, tmp_path / "events.parquet", tmp_path, tmp_path)
 
 
 def same(a: object, b: object) -> None:

@@ -28,14 +28,16 @@ export function histogram(el, { title, sub, bins, idle }) {
 }
 
 // A curve y(x) from shipped values, with the plant's reports marked on it. marks: [{ x, count }]
-export function curve(el, { title, sub, xs, ys, marks, xUnit, idle, yFmt }) {
-  const h = 132, x0 = 30, y0 = 104, top = 8, xmax = xs[xs.length - 1], ymax = niceMax(Math.max(...ys) * 100) / 100;
+// compare: optional { ys, label, tip } drawn as a dashed grey line on the same axes (no marks on it).
+export function curve(el, { title, sub, xs, ys, marks, xUnit, idle, yFmt, compare }) {
+  const h = 132, x0 = 30, y0 = 104, top = 8, xmax = xs[xs.length - 1], ymax = niceMax(Math.max(...ys, ...(compare?.ys ?? [])) * 100) / 100;
   const X = (v) => x0 + ((W - x0 - 6) * Math.min(v, xmax)) / xmax, Y = (v) => y0 - ((y0 - top) * v) / ymax;
   const at = (v) => { const c = Math.min(v, xmax); let i = 1; while (i < xs.length - 1 && xs[i] < c) i++; const f = (c - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + f * (ys[i] - ys[i - 1]); }; // position along the shipped polyline
   let s = `<line x1="${x0}" x2="${W}" y1="${y0}" y2="${y0}" stroke="var(--rule-2)"/>`;
   for (const t of [ymax / 2, ymax]) s += `<line x1="${x0}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${x0 - 4}" y="${Y(t) + 3}" text-anchor="end" class="ch-tick">${(t * 100).toFixed(0)}%</text>`;
   for (const t of [25, 50, 75, 100]) if (t <= xmax) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${y0}" y2="${y0 + 3}" stroke="var(--rule-2)"/><text x="${X(t)}" y="${y0 + 15}" text-anchor="middle" class="ch-tick">${t}</text>`;
   s += `<text x="${W}" y="${y0 + 25}" text-anchor="end" class="ch-tick">${esc(xUnit)}</text>`;
+  if (compare) s += `<path d="${xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(compare.ys[i]).toFixed(1)}`).join("")}" fill="none" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round" data-tip="${esc(compare.tip ?? compare.label)}"/>`;
   s += `<path d="${xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join("")}" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round"/>`;
   const big = Math.max(1, ...marks.map((m) => m.count));
   for (const m of [...marks].sort((a, b) => b.count - a.count)) {
