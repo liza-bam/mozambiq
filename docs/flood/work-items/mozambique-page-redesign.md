@@ -4,6 +4,7 @@ Date: 2026-12-15
 Branch: `design/mozambique-map` (worktree `wt-mozmap`)
 Status: Released 16 Dec 2026, PR #6 (merge `b4807c2`). Live smoke tests pass: map page 22 of 22, story 28 of 28.
 UI follow-ups found at the release review are listed at the end of this file.
+**Next pass (owner, 16 Dec 2026): start at "Next pass: design follow-ups" at the end of this file.**
 
 ## Decisions taken (owner, 15 Dec 2026)
 
@@ -210,4 +211,44 @@ found item 7. Worth adopting (MIT; credit in the file header):
 13. **Social image** (1200 x 630, `og:image`) for the story and the map page, built by the generator from the hero
     image and the headline figure, with its own template (not Acadia's).
 
+## Next pass: design follow-ups (owner, 16 Dec 2026)
+
+The owner handed the follow-ups above to Claude Code. Work on a new branch from `main` (for example
+`design/mozambique-followups`), in this order, one commit per numbered group. Stop and ask the owner only where a
+step says so.
+
+0. **Install the skill.** `tools/scrolly-data-story/` is a stack-neutral skill for scroll stories. It was written in
+   the design session from StanAlt/interactivedatastory (MIT) and the Mozambique story. Move it to
+   `.claude/skills/scrolly-data-story/` (empty folders for it may already exist; the design session could not write
+   inside `.claude/`), keep `LICENSE-interactivedatastory` with it, and read its `SKILL.md`. Its scripts are used
+   below. Delete `tools/scrolly-data-story/` after the move.
+1. **The empty band (item 1).** Set `--scrolly-top: 0px` in `site/mozambique/story/story.css`; delete both
+   `.scrolly-step:first-child` rules in `site/shared/scrolly/scrolly.css` (the skill's copy of the engine already
+   has this fix, version 0.1.1: copy its `scrolly.css` and `scrolly.js` over the site's if nothing else differs).
+2. **Cards that do not fit (item 7).** Split chapter 5's limits over two steps; on phones move chapter 6's
+   paragraph after the tiles into "Show the code"; shorten chapter 7's exposure note (item 5 does this). Done when
+   `qa-scrolly` (step 3) reports no card over 75% of the screen at 320 x 780.
+3. **Checks (items 8 and 9).** Run the skill's `scripts/qa-scrolly.cjs` against the story at its three default
+   sizes, and `scripts/check-copy.mjs` on `site/mozambique/story/index.html`, `story.js` and
+   `site/mozambique/index.html`, `mozambique.js`. Wire both into the same place the smoke tests run (a `just`
+   recipe or the R4 commands) so they run before every release. Add a `copy-rules.json` only if a word needs
+   allowing; say which and why in the commit.
+4. **Map page on phones (items 3 and 5).** A sheet "peek" that shows the headline figure on the first screen at
+   390 px; a one-line "Overview" pill on phones; the exposure note as a one-line caption plus a "Limits of these
+   counts" disclosure, on both pages.
+5. **Story text structure (items 10 and 11).** Each chapter card gets a figure caption (definitions, period, what
+   the figure does not show, "Source:") and a "Try this" line; add a "Read the chart values" table under the
+   return-period bars on both pages. All numbers from `meta.json`, as now.
+6. **Animated title card (item 12).** Cycle the title-card image through the return periods (the generator writes
+   one dark-palette image per period, extending G8); plays on its own, stops for good on the first input, pauses
+   off-screen; under reduced motion, instant steps and a Pause button.
+7. **Social images (item 13).** The generator writes a 1200 x 630 PNG per page (title, headline figure from
+   `meta.json`, the hero image); both pages get `og:image`, `og:title`, `og:description` and
+   `twitter:card=summary_large_image`.
+8. **Stand-ins (item 4): ask the owner** whether to hide `[Context, sourced later: ...]` stand-ins behind a draft
+   flag now or keep them visible until the context is researched (the skill's `references/research-ledger.md` is
+   the method for that research). Do not research or invent the context in this pass.
+9. **Release** as in R4 and R5: regenerate, page tests, both smoke tests, `qa-scrolly` at three widths, copy check,
+   read the screenshots; PR to `main`; merge only when the owner approves; then run the checks against the live
+   URLs and update the status line at the top of this file.
 

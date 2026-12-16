@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Story title]</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="[One sentence: the question this story answers.]">
+<!-- Starter page for scrolly-data-story. Copy assets/scrolly/ next to it (or into the site's shared folder) and fix
+     the three paths below. Every figure is a <span data-n="field:which">, filled from DATA_URL; the page types no
+     number. Replace each [bracket]; a figure the data file lacks shows [P]. -->
+<link rel="stylesheet" href="scrolly/scrolly.css">
+<style>
+  :root { --scrolly-top: 0px; --ink: #111; --ink-2: #4a4a4a; --mute: #6b6b6b; --page: #f8f8f6; --rule: #e2e1dc;
+          --accent: #1c5cab; --font: Inter, "Helvetica Neue", Arial, sans-serif; }
+  body { margin: 0; font: 16px/1.55 var(--font); color: var(--ink); background: var(--page); }
+  .progress { position: sticky; top: 0; height: 3px; background: var(--rule); z-index: 20; }
+  #progress-bar { height: 3px; width: 0; background: var(--accent); }
+  .title-card { min-height: 92svh; display: grid; place-content: center start; padding: 48px 6vw; gap: 20px; }
+  .title-card h1 { margin: 0; font-size: clamp(40px, 5vw, 72px); line-height: 1.03; letter-spacing: -.03em; max-width: 14ch; }
+  .big { font-size: clamp(36px, 3.6vw, 52px); font-weight: 800; color: var(--accent); }
+  .scrolly-stage { background: #eceae4; }
+  #map { position: absolute; inset: 0; }
+  .chip { position: absolute; top: 14px; right: 56px; margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 14px; font-size: 13px; }
+  .scrolly-card { display: flex; flex-direction: column; gap: 10px; }
+  .scrolly-card p { margin: 0; color: var(--ink-2); }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute) !important; }
+  .scrolly-card h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+  .caption { font-size: 13px !important; color: var(--mute) !important; }
+  .try { font-size: 14px !important; font-weight: 600; color: var(--ink) !important; }
+  .p { color: #6b3a06; background: #fbf1e1; border-radius: 3px; padding: 0 4px; }
+  .standin { font-style: italic; opacity: .8; }
+  @media (max-width: 760px) { .chip { right: auto; left: 12px; } }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+
+<section class="title-card">
+  <h1>[The question, as a title]</h1>
+  <p><span class="standin">[Context, sourced later: why this matters.]</span> [What the story shows.]</p>
+  <p><span class="big"><span data-n="headline:default"></span> [unit]</span> [what the headline figure counts]</p>
+</section>
+
+<section class="scrolly" aria-label="The story, told over a map">
+  <div class="scrolly-stage">
+    <div id="map" role="img" aria-label="[What the map shows; it changes with the story]"></div>
+    <p class="chip" id="chip" aria-live="polite"></p>
+  </div>
+  <div class="scrolly-steps">
+    <div class="scrolly-step" data-view="overview" data-param="min">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 2 · [Kind of evidence]</p>
+        <h2>[The finding, plainly]</h2>
+        <p>[What the data is, what it shows: <b><span data-n="headline:min"></span> [unit]</b>.]</p>
+        <p class="caption">[Definitions, period, what this does not show.] Source: [data publisher].</p>
+        <p class="try">Try this: [one concrete thing to do on the map].</p>
+      </div>
+    </div>
+    <div class="scrolly-step" data-view="detail" data-param="default">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 3 · [A closer look]</p>
+        <h2>[The finding in the detail view]</h2>
+        <p>[Text.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="scrolly/scrolly.js"></script>
+<script src="scrolly/maplibre-stage.js"></script>
+<script type="module">
+  // Data file shape (written by the pipeline): { "params": [10, 100, 500], "default": 100,
+  //   "views": { "overview": [w, s, e, n], "detail": [w, s, e, n] }, "figures": { "headline": { "10": 123, ... } } }
+  const DATA_URL = "data/story.json";
+  const LIB = "https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.mjs";
+  const STYLE = "https://tiles.openfreemap.org/styles/positron";
+  const D = await fetch(DATA_URL).then((r) => r.json());
+  const fmt = (v) => Number(v).toLocaleString("en-GB");
+  const P = { min: D.params[0], default: D.default, max: D.params[D.params.length - 1] };
+  for (const el of document.querySelectorAll("[data-n]")) {
+    const [field, which] = el.dataset.n.split(":");
+    const v = D.figures?.[field]?.[String(P[which] ?? which)];
+    if (v == null) { el.textContent = "[P]"; el.classList.add("p"); } else el.textContent = fmt(v);
+  }
+  const narrow = () => matchMedia("(max-width: 760px)").matches;
+  const pad = () => narrow() ? { top: 48, left: 16, right: 16, bottom: Math.round(innerHeight * 0.5) }
+                             : { top: 48, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + 472) };
+  const box = (v) => { const b = D.views[v]; return [[b[0], b[1]], [b[2], b[3]]]; };
+  let stage = null;
+  try {
+    const lib = await import(LIB); const maplibregl = lib.default || lib;
+    const map = new maplibregl.Map({ container: "map", style: STYLE, bounds: box("overview"), fitBoundsOptions: { padding: pad() },
+      scrollZoom: false, cooperativeGestures: true, attributionControl: { compact: true } });
+    await new Promise((res) => map.on("load", res));
+    // Add the story's sources and layers here, with stable ids; steps toggle them with `visible`.
+    stage = ScrollyMapLibre.create(map, { padding: pad });
+  } catch (e) { document.getElementById("chip").textContent = "The map could not be loaded; the text works without it."; }
+  let view = null;
+  Scrolly.create({ root: document.querySelector(".scrolly"), onStep: (i, el, info) => {
+    const param = P[el.dataset.param] ?? P.default;
+    document.getElementById("chip").textContent = `${param} · ${el.dataset.view}`;
+    if (stage && el.dataset.view !== view) stage.apply({ bounds: box(el.dataset.view) }, info);
+    view = el.dataset.view;
+  } });
+  const bar = document.getElementById("progress-bar");
+  addEventListener("scroll", () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = `${h > 0 ? 100 * scrollY / h : 0}%`; }, { passive: true });
+</script>
+</body>
+</html>
