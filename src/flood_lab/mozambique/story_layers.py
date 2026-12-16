@@ -554,9 +554,25 @@ def window_flooded(run: dict[str, Any], found: Any, box: Sequence[float]) -> dic
     flooded = ~np.isnan(d) & ~water & ~spur & adm0
     crop = np.asarray(npz_memmap(m2_folder() / "worldcover.npz")[top : top + win.height,
                       left : left + win.width], np.float64)  # fmt: skip
+    people = np.asarray(npz_memmap(m2_folder() / "ghsl.npz")[top : top + win.height,
+                        left : left + win.width], np.float64)  # fmt: skip
     km2 = ex.row_area_km2(win.north - np.arange(win.height) * grid.dy, grid.dy, grid.dx)
-    return {"depth": d, "flooded": flooded, "crop_ha": crop, "pixel_ha": km2[:, None] * 100.0,
+    return {"depth": d, "flooded": flooded, "crop_ha": crop, "people": people,
+            "water": water & adm0, "adm0": adm0, "pixel_ha": km2[:, None] * 100.0,
             "rice_depth_m": run["rice_depth_m"]}  # fmt: skip
+
+
+def place_index(w: dict[str, Any]) -> np.ndarray:
+    """Statement step 6 for any window: depth classes at 100 years, permanent water (10), and
+    people per km² classes (5 to 9) where people live in flooded land."""
+    from flood_lab.page_mozambique import classify
+
+    pw = np.where(w["flooded"], w["people"], 0.0)
+    density = pw / (w["pixel_ha"] / 100.0)
+    pc = classify_edges(np.where(pw > 0, density, np.nan), POP_EDGES)
+    index = classify(np.where(w["adm0"] & ~w["water"], w["depth"], np.nan))
+    index[w["water"]] = 10
+    return np.where(pc > 0, 4 + pc, index).astype(np.uint8)
 
 
 #: share of a 90 m pixel that is cropland, for the Chókwè rice-screen image

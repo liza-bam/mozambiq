@@ -1251,6 +1251,7 @@ def province_block(m2: dict[str, Any], national: float, names: Sequence[str]) ->
         "province_sum": sum(values.values()),
         "top": {
             "count": PROVINCE_TOP,
+            "count_words": NUMBER_WORDS[PROVINCE_TOP],
             "names": top,
             "people": top_people,
             "share": round(share, 3),
@@ -1521,8 +1522,19 @@ def build_story(found: Any, m2: dict[str, Any], m3: dict[str, Any], colours: dic
                 "name": "Chókwè and Guijá",
                 "why": "the place with the satellite check",
                 "bounds": list(CHOKWE),
+                "people": round(float(np.where(w["flooded"], w["people"], 0.0).sum())),
+                "cropland_ha": round(float(np.where(w["flooded"], w["crop_ha"], 0.0).sum())),
+                "image": "hotspot_chokwe.png",
             },  # fmt: skip
         }
+        put("hotspot_chokwe.png", _image(sl.place_index(w), ch_repeats,
+                                         _palette(colours, hot_entries)))  # fmt: skip
+        layers.append(image_layer(
+            "hotspot-chokwe", "hotspot_chokwe.png", hot_entries, "Chókwè and Guijá: people in "
+            "flooded land over depth, 90 m, 1 in 100 years", chokwe["bounds"],
+            {"rows": int(chk_idx.shape[0]), "cols": int(chk_idx.shape[1]),
+             "row_deg": chokwe["row_deg"], "pixels_per_cell": 1,
+             "row_repeats": "".join(str(r) for r in ch_repeats)}, view="chokwe"))  # fmt: skip
 
         # observed floods (design §3 `observed_<event>`, `coverage_<event>`; §6)
         zip_path = sl.ems_2216()
@@ -1567,6 +1579,12 @@ def build_story(found: Any, m2: dict[str, Any], m3: dict[str, Any], colours: dic
 
         story = {
             "design": STORY_DESIGN,
+            "events_summary": {
+                "count": len(events),
+                "count_words": NUMBER_WORDS[len(events)],
+                "first_year": min(e["year"] for e in events),
+                "shown": sum(e["state"] == "shown" for e in events),
+            },
             "variant": EXPOSURE_VARIANT,
             "clipped_to": "Mozambique (COD-AB ADM0): a pixel counts when its centre is inside, "
             "M2's rule",

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T23:17:40Z",
+ "built_at": "2026-12-16T23:24:33Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -391,6 +391,12 @@
  },
  "story": {
   "design": "docs/flood/work-items/mozambique-story-maps-design.md",
+  "events_summary": {
+   "count": 3,
+   "count_words": "three",
+   "first_year": 2000,
+   "shown": 1
+  },
   "variant": "spurious_masked",
   "clipped_to": "Mozambique (COD-AB ADM0): a pixel counts when its centre is inside, M2's rule",
   "checks": {
@@ -654,6 +660,7 @@
    "province_sum": 1529362,
    "top": {
     "count": 4,
+    "count_words": "four",
     "names": [
      "Sofala",
      "Zambézia",
@@ -870,7 +877,10 @@
      -25.0,
      33.5,
      -24.0
-    ]
+    ],
+    "people": 141702,
+    "cropland_ha": 55203,
+    "image": "hotspot_chokwe.png"
    }
   },
   "events": [
@@ -1004,7 +1014,8 @@
   "hotspot_2_frame.png": 62186,
   "hotspot_3.png": 45721,
   "hotspot_3_frame.png": 62091,
-  "layers.json": 37449,
+  "hotspot_chokwe.png": 105485,
+  "layers.json": 39804,
   "observed_2026.png": 155746,
   "people_in_flood_cells_rp10.geojson": 29066,
   "people_in_flood_cells_rp100.geojson": 36803,
