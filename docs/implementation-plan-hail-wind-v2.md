@@ -139,6 +139,7 @@ After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
 | R13 (new, proposed by the run 3 check) | Night check: about 40% of significant MESH falls at night against 30% of reports, and the Fort Bend hail fell at 07:30–08:30 UTC; the conversion is fitted on night pairs as a sensitivity (report 7 §13) |
 | R6 (tested 2026-12-15, Yuri agreed) | MYRORSS MESH = Witt formula, tested against GridRad-Severe SHI on 145 days of 2010-2011: exponent bracket 0.376-0.819 holds Witt's 0.5, not MESH75's 0.206 (report `8r6-myrorss-witt.md`); the era map stays as it is |
 | CA-a..CA-f, M-a..M-f (2026-12-16, Yuri) | Agreed as proposed in `docs/plan-components-measures.md`; CA started the same day |
+| S-a..S-e (2026-12-16, Yuri) | Agreed as proposed in `docs/plan-statewide.md` (statewide v1: northern conversion and bands kept, bands added south of 31 N, tropical cyclones out, no new lightning pull, Risk tab on v0 until report 13); Stage S started |
 | M (2026-12-16, Yuri) | Report 12 reviewed and accepted as it stands; CA and M go to main |
 | CA-g (2026-12-16, Yuri) | After report 11: a year's damage is capped at each component's value (the module cap), Stage R's plant cap stays the check |
 | V-a, V-b, V-c (2026-12-15, Yuri) | Agreed as proposed in report 10 §9: v1 (hail first, NWS trigger) is the main hail curve in the study area, v0 the comparison; the 4.0 mm factor stays [P]; "stow faces away from the wind" is a v1 case and becomes a measure in M |
