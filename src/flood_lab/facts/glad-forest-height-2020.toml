@@ -1,0 +1,96 @@
+id = "glad-forest-height-2020"
+title = "GLAD Global Land Cover and Land Use Change 2000-2020: forest height 2020 (tile 20S_030E)"
+publisher = "University of Maryland, Global Land Analysis and Discovery (Potapov et al. 2022)"
+checked_on = "2026-12-16"
+stage = "M5"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-9"]
+known_biases = "Height of woody vegetation of 3 m or more, modelled from Landsat with GEDI lidar for calibration; 0 elsewhere. The model saturates at tall heights and is noisy for sparse savanna trees; height over settlements may include buildings. Used only as the bound on how far a tree pixel may be lowered."
+
+[[fact]]
+name = "identifier"
+claimed = ""
+observed = "Forest height 2020, 10 x 10 degree tile 2020_20S_030E.tif (north-west corner 20 S, 30 E)."
+outcome = "confirmed"
+source_url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/"
+passage = "2020_20S_030E.tif 2022-04-15 22:51 117M"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_<NW corner>.tif"
+outcome = "confirmed"
+source_url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_20S_030E.tif"
+passage = "HTTP/2 200, content-length: 122208574, last-modified: Fri, 15 Apr 2022 22:51:14 GMT"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = ""
+observed = "Free, no restrictions on redistribution or use with the citation required by CC BY."
+outcome = "confirmed"
+source_url = "https://glad.umd.edu/dataset/GLCLUC2020"
+passage = "available online, with no charges for access and no restrictions on subsequent redistribution or use, as long as the proper citation is provided as specified by the Creative Commons Attribution License (CC BY)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band, uint8 height in metres, 0.00025 degree pixels, 40000 x 40000, EPSG:4326, no nodata value set; in the Chókwè box values 0 to 14."
+outcome = "confirmed"
+source_url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_20S_030E.tif"
+passage = "rasterio: dtype uint8, nodata None, width 40000, height 40000, transform (0.00025, 0, 30.0, 0, -0.00025, -20.0)"
+note = "The 2019 product page codes 101 to 103 as water, snow and no data; values above 60 are treated so, none were found in the box."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "20 to 30 S, 30 to 40 E."
+outcome = "confirmed"
+source_url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_20S_030E.tif"
+passage = "transform origin 30.0 E, -20.0; 40000 pixels of 0.00025 degree"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Year 2020."
+outcome = "confirmed"
+source_url = "https://glad.umd.edu/dataset/GLCLUC2020"
+passage = "The forest height was mapped globally for woody vegetation of ≥ 3 m ... The same model was applied to estimate forest height for the years 2000 and 2020."
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "GLCLUC 2000-2020; file dated 15 Apr 2022."
+outcome = "confirmed"
+source_url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/"
+passage = "2022-04-15 22:51"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 below."
+outcome = "confirmed"
+source_url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_20S_030E.tif"
+passage = "122208574 bytes as stated by the server"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m5/glad/2020_20S_030E.tif"
+url = "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_20S_030E.tif"
+bytes = 122208574
+sha256 = "e73ef00e426a55b036ba2ac8c60f0f45611adbab943f63fb49cfa4845959592b"
+fetched_at = "2026-12-16T17:04:46Z"

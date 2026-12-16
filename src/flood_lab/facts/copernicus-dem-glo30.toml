@@ -1,12 +1,12 @@
 id = "copernicus-dem-glo30"
-title = "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)"
+title = "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033; M5 adds S24 E032 and S24 E033)"
 publisher = "European Space Agency (Copernicus DEM), served on the AWS open-data registry"
 checked_on = "2026-12-16"
 stage = "M3"
 level = "facts"
 second_reader_stage = ""
-used_for = ["FR-7"]
-known_biases = "A surface model, not bare earth (requirements section 6): heights include trees and buildings, which the M3 terrain-fill baseline uses uncorrected (plan M3 step 5; the vegetation and building correction comes in M5). Averaged from 1 to 3 arc-seconds onto the JRC grid, so channels and dikes narrower than about 90 m are smoothed."
+used_for = ["FR-7", "FR-9"]
+known_biases = "A surface model, not bare earth (requirements section 6): heights include trees and buildings, which the M3 terrain-fill baseline uses uncorrected (plan M3 step 5; the vegetation and building correction comes in M5, which applies it from ESA WorldCover and GLAD forest height: see docs/flood/reports/MZ5-domain-terrain-structures.md). Averaged from 1 to 3 arc-seconds onto the JRC grid, so channels and dikes narrower than about 90 m are smoothed."
 
 [[fact]]
 name = "identifier"
@@ -101,3 +101,17 @@ url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_
 bytes = 48066752
 sha256 = "b618b095b8428462813916abade9488be1c63fac182039fefec97d886a14bae4"
 fetched_at = "2026-12-16T04:49:02Z"
+
+[[file]]
+path = "mozambique/glo30/Copernicus_DSM_COG_10_S24_00_E032_00_DEM.tif"
+url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S24_00_E032_00_DEM/Copernicus_DSM_COG_10_S24_00_E032_00_DEM.tif"
+bytes = 43552653
+sha256 = "40ed223af7872a691f135e0d0642dbbf50763de48328cd46a741936fbb2829c3"
+fetched_at = "2026-12-16T17:02:44Z"
+
+[[file]]
+path = "mozambique/glo30/Copernicus_DSM_COG_10_S24_00_E033_00_DEM.tif"
+url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S24_00_E033_00_DEM/Copernicus_DSM_COG_10_S24_00_E033_00_DEM.tif"
+bytes = 46774231
+sha256 = "189e6e3909e3d3a7c82fbf4fd6aa1c7364bdeb5a3cf8a36ad1271dd64f38b855"
+fetched_at = "2026-12-16T17:02:49Z"

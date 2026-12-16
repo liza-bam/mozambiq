@@ -414,6 +414,12 @@ flood-m3 *args:
     uv run --extra flood python -m flood_lab.checks.m3_chokwe_score {{args}}
     uv run python -m flood_lab.gallery
 
+# Mozambique M5: Chókwè domain, GLO-30 corrected for trees and buildings, SWORD channel sized from the
+# GEOGLOWS 2-year flow, OSM structures with a DEM embankment detector. `--fetch` first (about 3.5 GB)
+flood-m5 *args:
+    uv run --extra flood --with matplotlib python -m flood_lab.checks.m5_domain_terrain {{args}}
+    uv run python -m flood_lab.gallery
+
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)
 flood-c1:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.c1_hazard

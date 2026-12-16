@@ -1,0 +1,96 @@
+id = "fabdem-v1-2"
+title = "FABDEM v1-2 (benchmark-only): tile archive S30E030-S20E040"
+publisher = "University of Bristol / Fathom (Hawker et al. 2022), data.bris research data repository"
+checked_on = "2026-12-16"
+stage = "M5"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-9 (benchmark only, plan M5 step 9)"]
+known_biases = "Benchmark-only in this project (requirements section 6): GLO-30 with forests and buildings removed by a machine-learning correction trained on lidar elsewhere; its errors in African savanna are not known here. Never used as model terrain, never written to docs/ or site/; only summary statistics of the comparison are in the M5 record. Licence CC BY-NC-SA 4.0: non-commercial, and anything derived from it must carry the same licence, which is why no FABDEM-derived figure or raster is committed."
+
+[[fact]]
+name = "identifier"
+claimed = "FABDEM as a comparator, benchmark-only (requirements section 6)"
+observed = "FABDEM V1-2, 10 x 10 degree archive S30E030-S20E040_FABDEM_V1-2.zip holding 1 x 1 degree GeoTIFFs (S24E032, S24E033, S25E032, S25E033 read)."
+outcome = "confirmed"
+source_url = "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn"
+passage = "href=\"https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/S30E030-S20E040_FABDEM_V1-2.zip\""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/<range>_FABDEM_V1-2.zip"
+outcome = "confirmed"
+source_url = "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/S30E030-S20E040_FABDEM_V1-2.zip"
+passage = "HTTP/1.1 200 OK, Content-Length: 841003207, Last-Modified: Wed, 07 Dec 2022 16:03:04 GMT"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Non-commercial: benchmark-only (requirements section 6)"
+observed = "CC BY-NC-SA 4.0; commercial use on request to Fathom."
+outcome = "confirmed"
+source_url = "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn"
+passage = "licensed under a Creative Commons \"CC BY-NC-SA 4.0\" license. For commercial use queries, please contact fabdem@fathom.global"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band of heights per 1 x 1 degree tile."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "Read through GDAL /vsizip/ onto the M5 grid; tags not recorded."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Archive covers 30 to 20 S, 30 to 40 E."
+outcome = "confirmed"
+source_url = "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/S30E030-S20E040_FABDEM_V1-2.zip"
+passage = "S25E032_FABDEM_V1-2.tif 17530712 bytes; S25E033 17569037; S24E032 17547529; S24E033 15775982 (unzip -l)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Inherits GLO-30's acquisition years."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "V1-2; archive members dated 3 Oct 2022."
+outcome = "confirmed"
+source_url = "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/S30E030-S20E040_FABDEM_V1-2.zip"
+passage = "10-03-2022 17:30 S25E032_FABDEM_V1-2.tif"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of the archive below (benchmark folder of the cache)."
+outcome = "confirmed"
+source_url = "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/S30E030-S20E040_FABDEM_V1-2.zip"
+passage = "841003207 bytes as stated by the server"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m5/benchmark/fabdem/S30E030-S20E040_FABDEM_V1-2.zip"
+url = "https://data.bris.ac.uk/datasets/s5hqmjcdj8yo2ibzi9b4ew3sn/S30E030-S20E040_FABDEM_V1-2.zip"
+bytes = 841003207
+sha256 = "402e9de30c849a7e8aab8e8d12ca8cc6a19d04d774da46f3561b00daf93fe283"
+fetched_at = "2026-12-16T17:02:00Z"

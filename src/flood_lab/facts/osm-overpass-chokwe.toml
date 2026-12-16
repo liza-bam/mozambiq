@@ -1,0 +1,96 @@
+id = "osm-overpass-chokwe"
+title = "OpenStreetMap ways in the Chókwè domain box (dikes, dams and weirs, canals and drains, roads, railways, rivers) via Overpass"
+publisher = "OpenStreetMap contributors, served by the Overpass API (overpass-api.de)"
+checked_on = "2026-12-16"
+stage = "M5"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-9", "FR-10"]
+known_biases = "Volunteer mapping: what is absent may simply be unmapped. No dike (man_made=dyke or embankment tags) is mapped inside the domain; road and railway embankments are not tagged, so their height comes from the DEM. Canal and drain mapping in the Chókwè irrigation scheme is dense near Chókwè and Lionde and sparse elsewhere."
+
+[[fact]]
+name = "identifier"
+claimed = "OSM for dikes and canals (requirements section 6)"
+observed = "One Overpass query (src/flood_lab/mozambique/structures.py QUERY) for the box 32.0 to 33.6 E, 25.0 to 23.3 S; answer saved as JSON with the query and the database timestamp."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "\"timestamp_osm_base\": \"2026-12-16T17:02:06Z\"; 521 elements"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://overpass-api.de/api/interpreter (POST, data=<query>)."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "\"generator\": \"Overpass API 0.7.62.11 87bfad18\""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "ODbL, share-alike (requirements section 6)"
+observed = "ODbL."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "\"copyright\": \"The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.\""
+note = "Share-alike: the M5 structure table derived from these ways is offered under ODbL with attribution to OpenStreetMap contributors."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Ways with tags and node geometry (out tags geom)."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "{\"type\": \"way\", \"id\": 44166539, \"tags\": {\"waterway\": \"dam\"}, \"geometry\": [...]}"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "The query box; 226 roads, 159 canals and drains, 54 railways, 41 dams and weirs, 41 rivers, 0 dikes."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "Counter({'road': 226, 'canal': 159, 'railway': 54, 'dam_or_weir': 41, 'river': 41})"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Database state at 2026-12-16T17:02:06Z."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "\"timestamp_osm_base\": \"2026-12-16T17:02:06Z\""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Live database; pinned by the timestamp above."
+outcome = "not applicable"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of the saved answer below."
+outcome = "confirmed"
+source_url = "https://overpass-api.de/api/interpreter"
+passage = "1510120 bytes saved 2026-12-16T17:03:50Z"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m5/osm/structures.json"
+url = "https://overpass-api.de/api/interpreter"
+bytes = 1510120
+sha256 = "440a33cfa3f136858442ca5d40c9d6153bc860521ab56ea1ad9ee38d3705d3a0"
+fetched_at = "2026-12-16T17:03:50Z"

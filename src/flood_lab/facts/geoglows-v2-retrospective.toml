@@ -1,0 +1,89 @@
+id = "geoglows-v2-retrospective"
+title = "GEOGLOWS ECMWF Streamflow Service v2, retrospective daily flow (Limpopo and Elefantes reaches)"
+publisher = "GEOGLOWS ECMWF Streamflow Service (ECMWF, BYU and partners)"
+checked_on = "2026-12-16"
+stage = "M5"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-9"]
+known_biases = "A simulation, not gauged flow: ERA5 runoff routed on TDX-Hydro reaches with no reservoirs, so the Elefantes below Massingir is unregulated in it. The series is a moving product: retrieved on 16 Dec 2026 (1940-01-01 to 2026-12-01). Its return-period endpoint failed (a server error naming a missing 'logpearson3' variable), so the 2-year flow is computed here from the daily series. Used in M5 only to size the channel; M7 builds the flow envelope."
+
+[[fact]]
+name = "identifier"
+claimed = "a 2-year flow from a source that can be named and cited (owner's brief for M5)"
+observed = "REST API v2 (service version 2.3.0), endpoint retrospectivedaily/{river_id}; river ids looked up with getriverid."
+outcome = "confirmed"
+source_url = "https://geoglows.ecmwf.int/documentation"
+passage = "\"title\": \"GEOGLOWS Data Service\", ... \"version\": \"2.3.0\" ... \"/v2/retrospectivedaily/{river_id}\": ... \"simulated daily streamflow data based on the ERA-5 dataset\""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/<river_id>?format=csv"
+outcome = "confirmed"
+source_url = "https://geoglows.ecmwf.int/documentation"
+passage = "\"/v2/retrospectivedaily/{river_id}\""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Not verified (requirements section 6)"
+observed = "Data under CC BY 4.0; software BSD-3-Clause."
+outcome = "confirmed"
+source_url = "https://geoglows.ecmwf.int/license"
+passage = "The GEOGLOWS ECMWF Streamflow Service Data (the data) is made available under the Creative Commons CC BY 4.0 License"
+note = "Attribution: 'Contains information from the GEOGLOWS ECMWF Streamflow Service which is made available under the Creative Commons CC BY 4.0 License.'"
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "CSV: time (UTC day), flow in m³/s under a column named by the river id."
+outcome = "confirmed"
+source_url = "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120691550?format=csv"
+passage = "time,120691550 / 1940-01-01 00:00:00+00:00,731.56"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global river reaches; the Limpopo main stem and the Elefantes inside the M5 domain."
+outcome = "confirmed"
+source_url = "https://geoglows.ecmwf.int/api/v2/getriverid?lat=-24.41&lon=32.88"
+passage = "{\"river_id\":120691550} (mean flow 233.7 m³/s)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "1 Jan 1940 to 1 Dec 2026 at retrieval."
+outcome = "confirmed"
+source_url = "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120691550?format=csv"
+passage = "2026-12-01 00:00:00+00:00,116.79 (last row, 16 Dec 2026)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Retrospective v2 as served on 16 Dec 2026; no dataset version beyond the API's 2.3.0 is stated."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of each CSV in the M5 record inputs."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "A moving product: the checksum pins the copy, not the product."
+verdict_note = ""
