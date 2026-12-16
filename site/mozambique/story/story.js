@@ -52,9 +52,57 @@
   }
   $("disclaimer").textContent = M.disclaimer;
 
+  // ---------- title card: the flood for every return period, in turn ----------
+  // Plays on its own from the default period; stops for good, back on the default period (the figure beside it), on the
+  // first pointer, key, wheel or scroll input; pauses off-screen and in a hidden tab. Under reduced motion it steps
+  // without a fade and shows a Pause button. Without story_hero_files it shows one image and does not play.
   const hero = $("hero-img");
-  if (M.story_hero) hero.src = DATA + M.story_hero;
-  else { hero.src = DATA + layerOf("depth", "country").files[String(RP.default)]; hero.classList.add("tinted"); }
+  const heroFiles = M.story_hero_files || null;
+  const heroUrl = (rp) => (heroFiles ? DATA + heroFiles[String(rp)] : M.story_hero ? DATA + M.story_hero : DATA + layerOf("depth", "country").files[String(rp)]);
+  if (!heroFiles && !M.story_hero) hero.classList.add("tinted");
+  const heroState = { rp: RP.default, playing: false, stopped: !heroFiles, paused: false, onScreen: true };
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const FRAME_MS = 1600;
+  let heroTimer = null, heroFade = null;
+  function showHero(rp) {
+    heroState.rp = rp;
+    hero.src = heroUrl(rp);
+    hero.alt = `Mozambique with the once-in-${rp}-years river flood drawn in light blue`;
+    $("hero-rp").innerHTML = `<b>Once in ${rp} years</b> · ${int(landOf(rp))} km² ${hasLand ? "of land under water" : "with a flood depth"}`;
+  }
+  function heroStep() {
+    const next = L.periods[(L.periods.indexOf(heroState.rp) + 1) % L.periods.length];
+    if (reducedMotion.matches) { showHero(next); return; }
+    hero.classList.add("fading");
+    clearTimeout(heroFade);
+    heroFade = setTimeout(() => { showHero(next); hero.classList.remove("fading"); }, 250);
+  }
+  function heroRun() {
+    const go = !heroState.stopped && !heroState.paused && heroState.onScreen && !document.hidden;
+    if (go && !heroTimer) heroTimer = setInterval(heroStep, FRAME_MS);
+    if (!go && heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    heroState.playing = !!heroTimer;
+  }
+  const STOP_ON = ["pointerdown", "keydown", "wheel", "touchstart", "scroll"];
+  function heroStop(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#hero-pause")) return;
+    heroState.stopped = true; heroRun();
+    clearTimeout(heroFade); hero.classList.remove("fading");
+    if (heroState.rp !== RP.default) showHero(RP.default);
+    $("hero-pause").hidden = true;
+    for (const t of STOP_ON) removeEventListener(t, heroStop, { capture: true });
+  }
+  showHero(RP.default);
+  if (heroFiles) {
+    for (const rp of L.periods) new Image().src = heroUrl(rp);
+    for (const t of STOP_ON) addEventListener(t, heroStop, { capture: true, passive: true });
+    new IntersectionObserver((es) => { heroState.onScreen = es.some((x) => x.isIntersecting); heroRun(); }).observe(document.querySelector(".hero"));
+    document.addEventListener("visibilitychange", heroRun);
+    const pause = $("hero-pause");
+    pause.hidden = !reducedMotion.matches;
+    pause.onclick = () => { heroState.paused = !heroState.paused; pause.textContent = heroState.paused ? "Play" : "Pause"; pause.setAttribute("aria-pressed", String(heroState.paused)); heroRun(); };
+    heroRun();
+  }
 
   $("chokwe-title").textContent = `${chokweTitle}, on the Limpopo`;
   {
@@ -297,6 +345,6 @@
   const scrolly = Scrolly.create({ root: document.querySelector(".scrolly"), onStep });
   paint();
   addEventListener("resize", () => { if (stage) stage.apply({ bounds: bbox(state.view) }, { reduced: true }); });
-  window.__mozambiqueStory = { state, meta: M, layers: L, map: () => map, scrolly };
+  window.__mozambiqueStory = { state, meta: M, layers: L, map: () => map, scrolly, hero: heroState, heroFrameMs: FRAME_MS };
   document.body.dataset.ready = "1";
 })();

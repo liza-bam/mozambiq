@@ -38,7 +38,14 @@
     <p class="hero-note" id="disclaimer"></p>
     <a class="scroll-cue" href="#chapter-2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>Scroll to start</a>
   </div>
-  <div class="hero-map"><img id="hero-img" alt="Mozambique with the once-in-100-years river flood drawn in light blue"></div>
+  <!-- The title card cycles through the return periods (one dark-palette image per period, from the generator); it plays
+       on its own, stops for good on the first pointer, key, wheel or scroll input, pauses off-screen, and under reduced
+       motion steps without a fade and shows a Pause button. -->
+  <figure class="hero-map">
+    <img id="hero-img" alt="Mozambique with the once-in-100-years river flood drawn in light blue">
+    <figcaption class="hero-cap"><span id="hero-rp"></span>
+      <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false" hidden>Pause</button></figcaption>
+  </figure>
 </section>
 
 <section class="scrolly" aria-label="The story, told over a map">

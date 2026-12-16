@@ -240,6 +240,8 @@ def test_site_check_passes_and_reports_faults(tmp_path: Path) -> None:
     copy = tmp_path / "data"
     shutil.copytree(DATA, copy)
     (copy / "chokwe_rp20.png").unlink()
+    (copy / "story_hero_country_rp20.png").unlink()
+    shutil.copy(copy / "country_rp50.png", copy / "story_hero_country_rp50.png")  # light palette
     (copy / "stray.png").write_bytes(b"")
     meta = json.loads((copy / "meta.json").read_text(encoding="utf-8"))
     meta["from_record"][0]["value"] += 1
@@ -248,6 +250,8 @@ def test_site_check_passes_and_reports_faults(tmp_path: Path) -> None:
     assert any("missing" in f and "chokwe_rp20.png" in f for f in found)
     assert any("not in layers.json" in f and "stray.png" in f for f in found)
     assert any("differs from m1.json" in f for f in found)
+    assert any("missing" in f and "story_hero_country_rp20.png" in f for f in found)
+    assert any("story_hero_country_rp50.png" in f and "dark tokens" in f for f in found)
 
 
 # ---------------------------------------------------------------------------- redesign fields
@@ -345,17 +349,19 @@ def test_chokwe_events_are_the_requirements_three_floods() -> None:  # G7
     assert META["chokwe_events"] == years == list(CHOKWE_EVENT_YEARS)
 
 
-def test_story_hero_is_the_100_year_country_image_in_the_dark_tokens() -> None:  # G8
-    name = META["story_hero"]
-    hero = (DATA / name).read_bytes()
-    country = (DATA / _layer("depth-country")["files"]["100"]).read_bytes()
+def test_story_hero_images_are_the_country_images_in_the_dark_tokens() -> None:  # G8, step 6
+    files = META["story_hero_files"]
+    assert sorted(map(int, files)) == PERIODS
+    assert META["story_hero"] == files["100"] == pm.STORY_HERO
     tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
     colours = pm.token_colours(tokens, pm.DARK_TOKENS)
-    assert pm.png_palette(hero) == [(0, 0, 0, 0)] + [
-        (*pm.rgb(colours[t]), 255) for t in pm.DARK_TOKENS
-    ]
-    assert pm.png_size(hero) == pm.png_size(country)
-    assert (pm.png_read(hero) == pm.png_read(country)).all()  # same cells, other colours
+    dark = [(0, 0, 0, 0)] + [(*pm.rgb(colours[t]), 255) for t in pm.DARK_TOKENS]
+    for p in PERIODS:
+        hero = (DATA / files[str(p)]).read_bytes()
+        country = (DATA / _layer("depth-country")["files"][str(p)]).read_bytes()
+        assert pm.png_palette(hero) == dark
+        assert pm.png_size(hero) == pm.png_size(country)
+        assert (pm.png_read(hero) == pm.png_read(country)).all()  # same cells, other colours
     light = pm.token_colours(tokens, pm.CLASS_TOKENS)
     assert set(colours.values()).isdisjoint(light.values())
 

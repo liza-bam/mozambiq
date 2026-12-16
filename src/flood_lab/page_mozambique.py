@@ -16,8 +16,9 @@ and ADM1 (``flood_lab.mozambique.boundary``, cached copy) and the stage M1 recor
   stop at the box edge;
 - ``provinces.geojson``: the 11 provinces' outlines, simplified for display, and a label point each;
 - ``layers.json``: the page's manifest of sources and layers (not ``site/layers.json``);
-- ``story_hero_country_rp100.png``: the 100-year country image again, in the dark-background
-  classes ``--c1-dark`` to ``--c4-dark`` (the story's title card only);
+- ``story_hero_country_rp<T>.png``: the country images again, one per return period, in the
+  dark-background classes ``--c1-dark`` to ``--c4-dark`` (the story's title card only, which
+  cycles through them; ``story_hero`` names the default period's);
 - ``meta.json``: every number the page states, the disclaimer, the limitations and a reference
   value the tests and the smoke test reproduce through the page.
 
@@ -135,7 +136,8 @@ CLASS_TOKENS = ("--c1", "--c2", "--c3", "--c4")
 WATER_TOKEN = "--mute"
 #: the same classes for a dark background: the story's title card image only
 DARK_TOKENS = ("--c1-dark", "--c2-dark", "--c3-dark", "--c4-dark")
-STORY_HERO = "story_hero_country_rp100.png"
+STORY_HERO_NAME = "story_hero_country_rp{period}.png"
+STORY_HERO = STORY_HERO_NAME.format(period=100)  # the default period's, read by older pages
 #: share of a country cell's pixels in the permanent-water mask for the cell to show as water
 WATER_SHARE = 0.5
 SIMPLIFY_DEG = 0.005
@@ -767,8 +769,11 @@ def build(
         put(f"{view}_water.png", _image(grid["water"].astype(np.uint8), repeats, water_palette))
         frame: dict[str, Any] = {}
         if view == "country":
-            k = PERIODS.index(DEFAULT_PERIOD)
-            put(STORY_HERO, _image(grid["classes"][k], repeats, dark_palette))
+            for k, p in enumerate(PERIODS):
+                put(
+                    STORY_HERO_NAME.format(period=p),
+                    _image(grid["classes"][k], repeats, dark_palette),
+                )
             cut = frame_mask(grid["bounds"], grid["water"].shape, chokwe["bounds"])
             frame = {"frame_files": {}, "frame_water": f"{view}_frame_water.png"}
             for k, p in enumerate(PERIODS):
@@ -1005,7 +1010,8 @@ def build(
         "crc": crc,
         "exposure": exposure(m2),
         "chokwe_events": list(CHOKWE_EVENT_YEARS),
-        "story_hero": STORY_HERO,
+        "story_hero": STORY_HERO_NAME.format(period=DEFAULT_PERIOD),
+        "story_hero_files": {str(p): STORY_HERO_NAME.format(period=p) for p in PERIODS},
         "satellite": sat,
         "parameters": {
             "cell_pixels": CELL,
@@ -1080,24 +1086,31 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
                 found.append(f"{where}/{name}: size {png_size(png)}, the manifest says {size}")
             if png_palette(png) != palettes[layer["group"]]:
                 found.append(f"{where}/{name}: palette differs from site/shared/tokens.css")
-    hero = meta.get("story_hero")
-    if hero:
-        named.add(hero)
     image = (meta.get("satellite") or {}).get("image")
     if image:
         named.add(image["file"])
         if not (data / image["file"]).is_file():
             found.append(f"missing: {where}/{image['file']}")
-        country = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
-        path, twin = data / hero, data / country["files"][str(DEFAULT_PERIOD)]
+    # the story's title-card images: one per period in the dark tokens, each the size of its twin
+    country = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
+    heroes = dict(meta.get("story_hero_files") or {})
+    if meta.get("story_hero"):
+        heroes.setdefault(str(DEFAULT_PERIOD), meta["story_hero"])
+        if heroes[str(DEFAULT_PERIOD)] != meta["story_hero"]:
+            found.append(f"{where}/meta.json: story_hero is not the default period's hero image")
+    for period, hero in heroes.items():
+        named.add(hero)
+        path, twin = data / hero, data / country["files"].get(period, "")
         if not path.is_file():
             found.append(f"missing: {where}/{hero}")
-        else:
-            png = path.read_bytes()
-            if twin.is_file() and png_size(png) != png_size(twin.read_bytes()):
-                found.append(f"{where}/{hero}: size differs from {twin.name}")
-            if png_palette(png) != palettes["dark"]:
-                found.append(f"{where}/{hero}: palette differs from the dark tokens")
+            continue
+        png = path.read_bytes()
+        if not twin.is_file():
+            found.append(f"{where}/{hero}: no country image for period {period}")
+        elif png_size(png) != png_size(twin.read_bytes()):
+            found.append(f"{where}/{hero}: size differs from {twin.name}")
+        if png_palette(png) != palettes["dark"]:
+            found.append(f"{where}/{hero}: palette differs from the dark tokens")
     present = {p.name for p in data.iterdir() if p.is_file()}
     found += [f"not in layers.json: {where}/{n}" for n in sorted(present - named)]
     for item in meta["from_record"]:

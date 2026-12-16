@@ -50,8 +50,23 @@ const heroWant = landOf(DEF).toLocaleString("en-GB");
 const heroGot = await ev("document.querySelector('.hero-figure [data-n^=\"land:\"]').textContent");
 check("the hero figure is the land under water at the default period", heroGot === heroWant, [heroGot, heroWant]);
 check("the disclaimer is printed", (await ev("document.getElementById('disclaimer').textContent")) === META.disclaimer);
-if (META.story_hero) check("the title card shows the dark-palette hero image", (await ev("document.getElementById('hero-img').getAttribute('src')")).endsWith(META.story_hero) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0);
+const HEROES = Object.values(META.story_hero_files || (META.story_hero ? { [DEF]: META.story_hero } : {}));
+const heroSrc = () => ev("document.getElementById('hero-img').getAttribute('src')");
+if (HEROES.length) check("the title card shows a dark-palette hero image", HEROES.includes((await heroSrc()).split("/").pop()) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0, await heroSrc());
 await shot("story-hero-1440");
+// the animated title card (follow-up step 6): plays through the periods, pauses off-screen, stops for good on input
+if (META.story_hero_files) {
+  const ms = await ev("window.__mozambiqueStory.heroFrameMs");
+  const seen = new Set();
+  for (let k = 0; k < 4; k++) { seen.add((await heroSrc()).split("/").pop()); await sleep(ms); }
+  check("the title card plays through the return periods on its own", (await ev("window.__mozambiqueStory.hero.playing")) && seen.size >= 3, [...seen]);
+  check("its caption names the period shown and its land figure from meta.json", await ev(`(() => { const rp = window.__mozambiqueStory.hero.rp; const want = ${JSON.stringify(Object.fromEntries(RPS.map((rp) => [rp, landOf(rp).toLocaleString("en-GB")])))}[rp]; return document.getElementById('hero-rp').textContent.includes('Once in ' + rp + ' years') && document.getElementById('hero-rp').textContent.includes(want); })()`));
+  check("the Pause button is hidden without reduced motion", await ev("document.getElementById('hero-pause').hidden"));
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Shift", code: "ShiftLeft" }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Shift", code: "ShiftLeft" });
+  await sleep(400);
+  const after = await heroSrc(); await sleep(ms * 1.5);
+  check("the first key press stops it for good, on the default period", !(await ev("window.__mozambiqueStory.hero.playing")) && (await ev("window.__mozambiqueStory.hero.stopped")) && after.endsWith(META.story_hero_files[String(DEF)]) && (await heroSrc()) === after, [after, await heroSrc()]);
+}
 // 3. chapters
 // chapter 2 has three steps; chapters 3, 5 and 6 two each (so that each card fits a phone); chapter 4 one, three with M3
 const STEPS = META.satellite ? 13 : 11;
@@ -112,6 +127,17 @@ await toStep(3);
 const top = await ev("(() => { const c = document.querySelector('.scrolly-step.is-active .scrolly-card'); return c ? c.getBoundingClientRect().top - innerHeight / 2 : null; })()");
 check("at 390 px the active card starts below half the screen", top != null && top > 0, top);
 await shot("story-chapter3-390");
+if (META.story_hero_files) {
+  // reduced motion: the title card steps without a fade and shows a Pause button; scrolling away pauses it
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await size(1440, 900); await open();
+  check("under reduced motion the title card still plays, with a visible Pause button", (await ev("window.__mozambiqueStory.hero.playing")) && !(await ev("document.getElementById('hero-pause').hidden")));
+  await ev("document.getElementById('hero-pause').click()"); await sleep(300);
+  const held = await heroSrc(); await sleep((await ev("window.__mozambiqueStory.heroFrameMs")) * 1.5);
+  check("Pause holds the image", !(await ev("window.__mozambiqueStory.hero.playing")) && (await heroSrc()) === held && (await ev("document.getElementById('hero-pause').textContent")) === "Play");
+  await shot("story-hero-reduced-1440");
+  await send("Emulation.setEmulatedMedia", { features: [] });
+}
 check("no console messages or script errors", messages.length === 0, messages);
 ws.close(); chrome.kill();
 if (failures.length) { console.error(`${failures.length} check(s) failed`); process.exit(1); }
