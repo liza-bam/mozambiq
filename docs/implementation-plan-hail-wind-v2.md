@@ -103,7 +103,7 @@ cases. V.1 starts with the R6 test; R13 enters V.1 as a sensitivity.
 V.1 and V.2 built 2026-12-15 (evening, at Yuri's go): `pv_plant_hail_v1` (`src/crc_lab/impacts/pv_hail_v1.py` and
 `.json`), its cases on the Stage R band event sets (`pv_hail_v1_loss.py`, `stage_r.py` writes `v1_loss.json`), report 10
 (`docs/reports/10-hail-damage-v1.md`), algorithms §50. R6 tested the same day (report `8r6-myrorss-witt.md`: consistent
-with Witt). Decisions V-a to V-c wait in report 10 §9. R13 (night conversion as a sensitivity) is not yet in the v1 cases.
+with Witt). Decisions V-a to V-c agreed the same evening (report 10 §9). R13 (night conversion as a sensitivity) is not yet in the v1 cases.
 
 ### CA and M (after research run 4)
 
@@ -137,7 +137,8 @@ After report 7 (Yuri, 2026-12-13; built in Stage R2, branch `hail/stage-r2`):
 | R-h (2026-12-14, Yuri) | Study area: bands of longitude are the main radar loss (edges 99°W and 96°W [P], 1° buffer; report 8 §5), one domain D1 the comparison; GOES GLM is the main lightning source for R3, NLDN the comparison (report 8 §2b; licences in `docs/data-sources-licences.md`) |
 | R2-ok | Accepted as they are: Oklahoma-strip reports stay out (no times outside Texas); the eight undecodable MYRORSS days stay gaps (listed in the card) |
 | R13 (new, proposed by the run 3 check) | Night check: about 40% of significant MESH falls at night against 30% of reports, and the Fort Bend hail fell at 07:30–08:30 UTC; the conversion is fitted on night pairs as a sensitivity (report 7 §13) |
-| R6 (open) | MYRORSS MESH = Witt formula is an assumption without a source (run 3 #55); test proposed in report 7 §11 |
+| R6 (tested 2026-12-15, Yuri agreed) | MYRORSS MESH = Witt formula, tested against GridRad-Severe SHI on 145 days of 2010-2011: exponent bracket 0.376-0.819 holds Witt's 0.5, not MESH75's 0.206 (report `8r6-myrorss-witt.md`); the era map stays as it is |
+| V-a, V-b, V-c (2026-12-15, Yuri) | Agreed as proposed in report 10 §9: v1 (hail first, NWS trigger) is the main hail curve in the study area, v0 the comparison; the 4.0 mm factor stays [P]; "stow faces away from the wind" is a v1 case and becomes a measure in M |
 
 ## Decisions for Yuri
 

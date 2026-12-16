@@ -311,12 +311,13 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "- Stow chance: vendor validation figures, the lead-time shares read as shares of detected reports [I], time needed and actuation [P].",
         "- Regional screening: the event set is regional; plant values are not engineering assessments.",
         "",
-        "## 9. Decisions for Yuri",
+        "## 9. Decisions (Yuri, 2026-12-15)",
         "",
-        "- V-a [P]: take v1 (hail first, NWS trigger) as the main hail curve for the study area, v0 kept as the comparison.",
-        "- V-b [P]: the 4.0 mm energy factor (3, range 2-5) stays a placeholder until a ratio is published; no plant is assigned 4.0 mm by the vintage rule.",
-        "- V-c [P]: stow direction. v1 reproduces Fort Bend only with the face away from the wind (§6). Keep a uniform direction as the main case "
-        'and add "stow away from the wind" as a case here and as a measure in M (a control rule, no hardware cost)?',
+        "- V-a, agreed: v1 (hail first, NWS trigger) is the main hail curve for the study area; v0 stays as the comparison.",
+        "- V-b, agreed: the 4.0 mm energy factor (3, range 2-5) stays a placeholder until a ratio is published; no plant is assigned 4.0 mm by the vintage rule.",
+        '- V-c, agreed: the direction stays uniform in the main case; "stow faces away from the wind" is a case here (§5) and becomes a measure in M '
+        "(a control rule, no hardware cost).",
+        "- R6, agreed: the era map stays as it is; R6 is recorded as tested (§7).",
         "",
         "## 10. Rebuild",
         "",
