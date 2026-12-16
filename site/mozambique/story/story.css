@@ -3,7 +3,7 @@
    colours (--hero-*) are used on this page only and live here for that reason. */
 :root {
   --hero-bg: #0e1420; --hero-ink: #f4f6fa; --hero-ink-2: #c9d1dd; --hero-mute: #8c97a8; --hero-rule: #233047; --hero-accent: #8fc0ff;
-  --scrolly-top: var(--top);
+  --scrolly-top: 0px; /* the site header scrolls away, so nothing stays fixed above the stage */
   --scrolly-card-bg: var(--surface);
   --scrolly-card-w: 440px;
 }
@@ -17,7 +17,7 @@ button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .standin { color: inherit; opacity: .8; font-style: italic; }
 
-.progress { position: sticky; top: var(--top); height: 3px; background: var(--rule); z-index: 20; }
+.progress { position: sticky; top: 0; height: 3px; background: var(--rule); z-index: 20; }
 #progress-bar { height: 3px; width: 0; background: var(--accent); }
 
 /* ---------- 1. title card ---------- */

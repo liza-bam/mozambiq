@@ -55,5 +55,5 @@
       destroy() { io.disconnect(); },
     };
   }
-  global.Scrolly = { create, version: "0.1.0" };
+  global.Scrolly = { create, version: "0.1.1" };
 })(window);
