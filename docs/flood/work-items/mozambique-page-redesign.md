@@ -290,7 +290,7 @@ Each step should change what the map shows, not only where it looks.
 
 | # | Beat | Map shows | View | New layer? |
 |---|---|---|---|---|
-| 1 | **It happened.** January 2026 at Chókwè | Satellite flood outline of 18 Jan 2026 (EMS 2216) over the town and fields | Chókwè | the outline exists (M3) |
+| 1 | **It happened, three times.** February 2000, January 2013, January 2026 at Chókwè | The three observed flood outlines over the town and fields, one per step or overlaid | Chókwè | 2026 exists (M3); 2000 and 2013 come from M6 (see below) |
 | 2 | **Where people live** | Population density, the whole country | Country | yes: population |
 | 3 | **Where the rivers flood** | JRC depth, one return period (today's chapter 2, brief) | Country | no |
 | 4 | **Where the two meet** | Only flooded land, coloured by people living in it; the rest of the country fades out | Country | yes: people in flooded land |
@@ -309,6 +309,39 @@ clusters of people in flooded land at the 100-year period, at most one per river
 at 100 years: 525,018; 351,354; 212,419; 192,017; Mozambique 1,529,361). Which places inside them come out
 is unknown until the layer is built; do not write captions for Beira, the Zambezi delta or anywhere else before
 then. Chókwè stays in as the place with the satellite check, whatever the ranking says.
+
+### The three observed floods (owner, 16 Dec 2026: "all 3 flood events on the map")
+
+The study tests its model against three floods at Chókwè: February 2000, January 2013 and January 2026
+(requirements §1). All three belong on the map, starting with beat 1. Beat 7, "How good is the map?", can then score
+the JRC map against each event that has an outline, not only 2026.
+
+What exists and what does not, as of 16 Dec 2026:
+
+| Event | Outline | Water level at Chókwè (requirements §14) | Source of the outline |
+|---|---|---|---|
+| January 2026 | Yes: EMS product 2216 (18 Jan 2026), used in M3 | | Copernicus EMS EMSR857 |
+| January 2013 | Not yet: stage M6 builds it | 9.8 m against 10 m in 2000 (Lusa via RTP) | Candidates (requirements §6): Landsat, ASTER, MODIS, Copernicus EMS or UNOSAT or Charter products |
+| February 2000 | Not yet: stage M6 builds it | about 10 m | Candidates: the Radarsat-1 extent published in the 2014 NHESS paper, MODIS (from late February), the Global Flood Database |
+
+Rules for showing them:
+- Each outline states its sensor, its date and how many days it is from the flood peak. An image taken days after the
+  peak shows less water than the peak did, and the caption says so.
+- Each outline also states how much of the Chókwè domain it covers. A partial outline is drawn as partial, with its
+  coverage edge, never filled in.
+- Sources stay separate (FR-11): where an event has two outlines, they are not merged into one.
+- An event with no usable outline after M6 is shown as "no satellite outline found" with its water level, not
+  dropped quietly.
+- The three outlines sit on today's terrain and dikes. The page says the town and the fields have changed since
+  2000.
+- Scoring the JRC map against 2000 and 2013 is display only. The 2013 outline is the model's tuning event in M8, and
+  nothing on the page feeds back into tuning.
+
+Order of work:
+- The design can start now with 2026 and placeholders for the other two.
+- G15 (outlines for 2000 and 2013, with their metadata in `meta.json`) waits for M6.
+- If the page work runs ahead of M6, the story ships with 2026 only and the two events marked "outline in
+  preparation" behind the draft flag.
 
 ### Data that exists (M2, stage `m2`, record `site/flood/tests/records/m2.json`)
 
@@ -336,6 +369,9 @@ The data sits on the JRC 3 arc-second grid (about 90 m) for the whole country. I
 - G12. Hot spots: the selection rule, each place's bounds, people and cropland in flooded land, and a 90 m image of
   people and depth for each, in `meta.json` and `layers.json`.
 - G13. Cropland image (country), and cropland inside the flood zone; at Chókwè, at 90 m.
+- G15. The 2000 and 2013 outlines from M6's truth set, as images in the Chókwè view. With each in `meta.json`: the
+  source, sensor, date, days from the peak, and the share of the domain covered. Also each event's score against
+  the JRC map where M6 gives an outline. Blocked until M6.
 - G14. Tests: each image's totals equal the M2 record's, within rounding; the hot-spot rule is reproducible; no
   number on the page that is not in `meta.json`.
 - The existing rules hold:
