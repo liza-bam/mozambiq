@@ -86,7 +86,17 @@ details.code pre { margin: 0; padding: 12px; background: var(--hover); border-ra
 details.limits-of { font-size: var(--t-xs); color: var(--ink-2); }
 details.limits-of summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
 details.limits-of ul { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
-.narrow-only, details.code > .narrow-only { display: none; }
+/* figure caption, "Try this", "Read the chart values" */
+details.caption, details.values { font-size: var(--t-xs); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 6px; }
+details.caption summary, details.values summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+.cap { display: flex; flex-direction: column; gap: 4px; }
+.cap p { font-size: var(--t-xs); line-height: 1.45; }
+.sw.inline { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 2px; vertical-align: baseline; }
+.scrolly-card .try { font-size: var(--t-s); color: var(--ink); }
+details.values table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+details.values th, details.values td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--rule); font-weight: 400; }
+details.values thead th { font-weight: 600; color: var(--ink); vertical-align: bottom; }
+details.values th:first-child { text-align: left; }
 .btn { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px;
   background: var(--ink); color: var(--page); font-weight: 600; font-size: var(--t-s); }
 .btn:hover { text-decoration: none; background: var(--c4); }
@@ -107,9 +117,6 @@ details.limits-of ul { margin: 4px 0 0; padding-left: 18px; display: flex; flex-
   .stage-msg { left: 12px; right: 12px; max-width: none; }
   .scrolly-card h2 { font-size: var(--t-l); }
   .bars { gap: 5px; }
-  .wide-only { display: none; }
-  .narrow-only { display: block; }
-  details.code > .narrow-only { display: flex; }
   .tiles li { padding: 8px 10px; }
   .tiles .n { font-size: var(--t-m); }
 }

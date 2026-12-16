@@ -313,6 +313,9 @@ def test_exposure_is_the_m2_national_rows_and_infrastructure_has_no_value() -> N
     assert M2["numbers"]["coverage"]["flagged"] == ["Cabo Delgado"] == e["buildings_incomplete_in"]
     assert "Cabo Delgado" in caveats and "Open Buildings v3" in caveats
     assert "rice not separated" in caveats
+    # the story's and the map page's "Source:" link for the counts
+    assert e["report"].endswith("/docs/flood/reports/MZ2-exposure.md")
+    assert (paths.ROOT / "docs" / "flood" / "reports" / "MZ2-exposure.md").is_file()
 
 
 def test_chokwe_land_grows_and_equals_a_hand_count_of_its_pixels() -> None:  # G6

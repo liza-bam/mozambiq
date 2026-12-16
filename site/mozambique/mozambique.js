@@ -95,6 +95,11 @@
         + `<span class="v">${int(v)}</span><span class="bar" style="height:${h}px"></span><span class="t">${rp}</span></button>`;
     }).join("");
     $("rp-axis").textContent = `${hasLand ? "Land under water" : "Area with a flood depth"}, km², for each return period in years. Bars start at zero.`;
+    // "Read the chart values": the chart's numbers as a table, from meta.json; the chosen period is marked
+    $("rp-table").innerHTML = `<table><thead><tr><th scope="col">Once in … years</th><th scope="col">${hasLand ? "Land under water, km²" : "Area with a flood depth, km²"}</th>`
+      + `${hasLand ? `<th scope="col">With permanent water, km²</th>` : ""}</tr></thead><tbody>`
+      + L.periods.map((rp) => `<tr${rp === state.rp ? ' class="on"' : ""}><th scope="row">${rp}</th><td>${int(chartValue(rp))}</td>${hasLand ? `<td>${int(per(rp).area_km2)}</td>` : ""}</tr>`).join("")
+      + `</tbody></table>`;
   }
   $("rp").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.rp = Number(b.dataset.id); render(); } };
   $("rp").onkeydown = (e) => {
@@ -127,9 +132,10 @@
     }).join("");
     // a one-line caption; the caveats and the notes of items not computed go into "Limits of these counts"
     const limits = [...(E.caveats || []), ...E.items.filter((it) => it.note).map((it) => it.note)];
-    $("exposure-note").textContent = E.status === "placeholder"
-      ? `Placeholders: these counts come with stage ${E.stage} of the study.`
-      : `In water once in ${state.rp} years, from stage ${E.stage} of the study.`;
+    $("exposure-note").innerHTML = E.status === "placeholder"
+      ? `Placeholders: these counts come with stage ${esc(E.stage)} of the study.`
+      : `In water once in ${state.rp} years, from stage ${esc(E.stage)} of the study.`
+        + (E.report ? ` Source: <a href="${esc(E.report)}" target="_blank" rel="noopener">how the counts were made ↗</a>` : "");
     $("exposure-caveats").innerHTML = limits.map((l) => `<li>${esc(l)}</li>`).join("");
     $("exposure-limits").hidden = E.status === "placeholder" || !limits.length;
   }

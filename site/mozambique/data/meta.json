@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T13:50:39Z",
+ "built_at": "2026-12-16T15:09:36Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -213,6 +213,7 @@
    "id": "m2",
    "file": "site/flood/tests/records/m2.json"
   },
+  "report": "https://github.com/shlyakh/crc-lab/blob/main/docs/flood/reports/MZ2-exposure.md",
   "created_at": "2026-12-15T23:26:03Z",
   "variant": "all_depths",
   "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
@@ -447,5 +448,5 @@
   "satellite_outcomes_2216.png": 20393,
   "story_hero_country_rp100.png": 62489
  },
- "seconds": 21.0
+ "seconds": 24.3
 }

@@ -49,12 +49,16 @@
   </div>
 
   <div class="scrolly-steps">
+    <!-- Each chapter: kicker, heading, text, a figure caption ("About this figure": definitions, period, what it does not
+         show, Source; written by story.js from meta.json and layers.json) and a "Try this" line. -->
     <!-- 2. Where the rivers flood -->
     <div class="scrolly-step" id="chapter-2" data-rp="min" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 2 · Where the rivers flood</p>
         <h2>Blue is where the river flood maps put water</h2>
         <p>In a flood that comes once in <span data-n="rp:min"></span> years on average, <b><span data-n="land:min"></span> km²</b> of <span class="land-word">land</span> is under water. Darker blue is deeper.</p>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-country"></div></details>
+        <p class="try"><b>Try this:</b> keep scrolling and watch the blue spread along the same rivers as the flood gets rarer.</p>
       </div>
     </div>
     <div class="scrolly-step" data-rp="default" data-view="country">
@@ -71,14 +75,22 @@
     </div>
 
     <!-- 3. How often, how much -->
-    <div class="scrolly-step" id="chapter-3" data-rp="default" data-view="country" data-chart="1">
+    <div class="scrolly-step" id="chapter-3" data-rp="default" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 3 · How often, how much</p>
         <h2>A rarer flood reaches more land, but less than you might expect</h2>
         <p>The most frequent flood on the map covers <b><span data-n="land:min"></span> km²</b>; the rarest, <b><span data-n="land:max"></span> km²</b>. Rarer floods add land, but far less than their rarity suggests: the same floodplains fill first.</p>
+      </div>
+    </div>
+    <div class="scrolly-step" id="chapter-3-chart" data-rp="default" data-view="country" data-chart="1">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 3 · How often, how much</p>
         <div class="bars" id="bars" role="group" aria-label="Pick a return period"></div>
-        <p class="fine">Land under water, km², by return period in years. Bars start at zero. Click a bar to see it on the map.</p>
+        <p class="fine">Land under water, km², by return period in years. Bars start at zero.</p>
         <p class="fine land-missing" hidden>[P] Bars include permanent lakes and rivers until the land-only figures are generated.</p>
+        <details class="values"><summary>Read the chart values</summary><div id="bars-table"></div></details>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-chart"></div></details>
+        <p class="try"><b>Try this:</b> click the <span data-n="rp:max"></span> bar, then the <span data-n="rp:min"></span> bar, and compare the floodplains on the map.</p>
       </div>
     </div>
 
@@ -88,6 +100,8 @@
         <p class="kicker">Chapter 4 · A closer look</p>
         <h2 id="chokwe-title"></h2>
         <p id="chokwe-text"></p>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-chokwe"></div></details>
+        <p class="try"><b>Try this:</b> zoom in with the + button to see single 90 m pixels along the river.</p>
       </div>
     </div>
     <div class="scrolly-step" id="chapter-4-satellite" data-rp="sat" data-view="chokwe" data-layer="satellite">
@@ -96,6 +110,7 @@
         <h2>How the map compares with the 2026 flood</h2>
         <p id="sat-text"></p>
         <ul class="sat-legend" id="sat-legend"></ul>
+        <p class="try" id="sat-try" hidden></p>
       </div>
     </div>
     <div class="scrolly-step" data-rp="sat" data-view="chokwe" data-layer="satellite">
@@ -103,7 +118,7 @@
         <p class="kicker">Chapter 4 · Against the satellite</p>
         <p id="sat-match"></p>
         <ul class="tiles" id="sat-tiles"></ul>
-        <p class="fine" id="sat-links"></p>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-satellite"></div></details>
       </div>
     </div>
 
@@ -119,6 +134,8 @@
       <div class="scrolly-card">
         <p class="kicker">Chapter 5 · What this map leaves out</p>
         <ul class="limits" id="limits-more"></ul>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-limits"></div></details>
+        <p class="try"><b>Try this:</b> on the <a href="../">flood map</a>, turn the permanent-water layer off and on to see which water is there all year.</p>
       </div>
     </div>
 
@@ -128,10 +145,17 @@
         <p class="kicker">Chapter 6 · How it was made</p>
         <h2>One call to Climate Risk Commons. Checked pixel by pixel.</h2>
         <p id="crc-text"></p>
-        <p class="wide-only" id="crc-more"></p>
         <ul class="tiles" id="crc-tiles"></ul>
-        <details class="code" id="crc-code"><summary>Show the code</summary><div id="crc-code-body"></div><div class="narrow-only" id="crc-more-narrow"></div></details>
-        <p class="fine wide-only" id="crc-links"></p>
+      </div>
+    </div>
+    <div class="scrolly-step" id="chapter-6-code" data-rp="default" data-view="chokwe">
+      <div class="scrolly-card wide">
+        <p class="kicker">Chapter 6 · How it was made</p>
+        <p id="crc-more"></p>
+        <details class="code" id="crc-code"><summary>Show the code</summary><div id="crc-code-body"></div></details>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-crc"></div></details>
+        <p class="try" id="crc-try"></p>
+        <p class="fine" id="crc-links"></p>
       </div>
     </div>
 
@@ -140,10 +164,11 @@
       <div class="scrolly-card">
         <p class="kicker">Chapter 7 · What comes next</p>
         <h2>From where the water goes to who is in its way</h2>
-        <p>People, buildings and cropland inside these floods, counted for the whole country. Later stages model the Limpopo around Chókwè in detail.</p>
+        <p>People, buildings and cropland inside these floods, counted for the whole country.</p>
         <ul class="tiles" id="exposure"></ul>
         <p class="fine" id="exposure-note"></p>
         <details class="limits-of" id="exposure-limits" hidden><summary>Limits of these counts</summary><ul id="exposure-caveats"></ul></details>
+        <p class="try"><b>Try this:</b> on the flood map, pick a return period and watch these counts change.</p>
         <a class="btn" href="../">Explore the flood map yourself</a>
       </div>
     </div>

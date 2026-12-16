@@ -53,10 +53,10 @@ check("the disclaimer is printed", (await ev("document.getElementById('disclaime
 if (META.story_hero) check("the title card shows the dark-palette hero image", (await ev("document.getElementById('hero-img').getAttribute('src')")).endsWith(META.story_hero) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0);
 await shot("story-hero-1440");
 // 3. chapters
-// chapter 2 has three steps, chapter 5 two (its limitations split so each card fits a phone), chapter 4 two with M3
-const STEPS = META.satellite ? 11 : 9;
+// chapter 2 has three steps; chapters 3, 5 and 6 two each (so that each card fits a phone); chapter 4 one, three with M3
+const STEPS = META.satellite ? 13 : 11;
 const at = async (id) => ev(`[...document.querySelectorAll('.scrolly-step')].indexOf(document.getElementById('${id}'))`);
-const CH4 = await at("chapter-4"), CH4SAT = await at("chapter-4-satellite"), CH6 = await at("chapter-6"), CH7 = await at("chapter-7");
+const CH4 = await at("chapter-4"), CH4SAT = await at("chapter-4-satellite"), CH3CHART = await at("chapter-3-chart"), CH6 = await at("chapter-6-code"), CH7 = await at("chapter-7");
 check(`${STEPS} scroll steps in seven chapters`, (await ev("document.querySelectorAll('.scrolly-step').length")) === STEPS);
 check("seven return-period bars", (await ev("document.querySelectorAll('#bars button').length")) === RPS.length && RPS.length === 7);
 // 4, 5. steps in order, state follows each step, map layers
@@ -79,11 +79,20 @@ for (let i = 0; i < STEPS; i++) {
     check("it states the M3 scores from meta.json", (await ev("document.getElementById('sat-tiles').textContent")).includes(META.satellite.scores.csi.toFixed(2)) && (await ev("document.getElementById('sat-text').textContent")).includes(META.satellite.observed_km2.toLocaleString("en-GB")) && (await ev("document.getElementById('sat-match').textContent")).includes(`${Math.round(100 * META.satellite.scores.hit_rate)}%`));
     await shot("story-chapter4-satellite-1440");
   }
-  if (i === 3) await shot("story-chapter3-1440");
+  if (i === CH3CHART) await shot("story-chapter3-1440");
   if (i === CH6) { await ev("document.getElementById('crc-code').open = true"); await sleep(300); await shot("story-chapter6-1440"); }
   if (i === CH7) await shot("story-chapter7-1440");
 }
 check(`the active step follows 0..${STEPS - 1} in order`, order.join() === [...Array(STEPS).keys()].join(), order);
+// chapter text structure: a filled figure caption in every chapter, a "Try this" line in every chapter
+const capChapters = await ev(`JSON.stringify([...document.querySelectorAll('details.caption .cap')].filter((c) => c.textContent.includes('Source:')).map((c) => c.closest('.scrolly-card').querySelector('.kicker').textContent.split(' · ')[0]))`);
+const tryChapters = await ev(`JSON.stringify([...document.querySelectorAll('.scrolly-card .try')].filter((t) => !t.hidden && t.textContent.startsWith('Try this:')).map((t) => t.closest('.scrolly-card').querySelector('.kicker').textContent.split(' · ')[0]))`);
+const want = ["Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7"];
+check("chapters 2 to 6 have a figure caption ending in a Source (chapter 7: its counts' note and limits)", want.slice(0, 5).every((c) => JSON.parse(capChapters).includes(c)), capChapters);
+check("every chapter 2 to 7 has a Try this line", want.every((c) => JSON.parse(tryChapters).includes(c)), tryChapters);
+const table = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#bars-table tbody tr')].map((r) => [r.cells[0].textContent, r.cells[1].textContent]))"));
+check("Read the chart values: one row per return period with the chart's value from meta.json", JSON.stringify(table) === JSON.stringify(RPS.map((rp) => [String(rp), landOf(rp).toLocaleString("en-GB")])), table);
+if (META.exposure && META.exposure.report) check("chapter 7 names the source of the counts", (await ev("document.querySelector('#exposure-note a').href")) === META.exposure.report);
 // 6. limits and sources
 check("every limitation is printed, over chapter 5's two steps", (await ev("document.querySelectorAll('#limits li, #limits-more li').length")) === META.limitations.length);
 const distinct = new Set(LAYERS.layers.map((l) => l.source_id)).size;

@@ -44,6 +44,9 @@ check("the 100-year image has the reference number of wet 1 km cells", ref === M
 const area = META.computed.periods["100"].area_km2.toLocaleString("en-GB");
 check("the panel states the 100-year area from meta.json", (await ev("document.getElementById('rp-figure').textContent")).includes(`${area} km²`), area);
 check("the legend has the publisher's four depth classes", (await ev("document.querySelectorAll('#legend .row').length")) === 4 + 2);
+const table = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#rp-table tbody tr')].map((r) => [r.cells[0].textContent, r.cells[1].textContent, r.className]))"));
+const landOf = (rp) => META.computed.periods[String(rp)].land_km2 ?? META.computed.periods[String(rp)].area_km2;
+check("Read the chart values: one row per return period from meta.json, the chosen one marked", JSON.stringify(table) === JSON.stringify(LAYERS.periods.map((rp) => [String(rp), landOf(rp).toLocaleString("en-GB"), rp === 100 ? "on" : ""])), table);
 const s0 = LAYERS.sources[0];
 check("three layers to switch, and each source shows when its data was added, and Draft", (await ev("document.querySelectorAll('#layers li').length")) === 3 && (await ev("document.querySelectorAll('#sources li').length")) === 3 && (await ev("document.getElementById('sources').textContent")).includes("Data added 15 Dec 2026") === (s0.added === "2026-12-15") && (await ev("document.querySelectorAll('#sources .status').length")) === 3);
 const mapOk = await ev("!!window.__mozambique.map() && !!window.__mozambique.map().getLayer('depth-country')");

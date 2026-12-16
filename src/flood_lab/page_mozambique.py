@@ -621,6 +621,7 @@ def exposure(m2: dict[str, Any]) -> dict[str, Any]:
         "status": "done",
         "stage": m2["id"].upper(),
         "record": {"id": m2["id"], "file": "site/flood/tests/records/m2.json"},
+        "report": f"{GITHUB}/docs/flood/reports/MZ2-exposure.md",
         "created_at": m2["created_at"],
         "variant": EXPOSURE_VARIANT,
         "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
