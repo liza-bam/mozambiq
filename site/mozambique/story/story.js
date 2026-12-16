@@ -1,0 +1,183 @@
+// Mozambique river flood, story. Reads ../data/layers.json and ../data/meta.json (the map page's files, written by
+// python -m flood_lab.page_mozambique) and types no number: every figure is a <span data-n="kind:which"> filled here.
+// It computes only date text and bar heights. Steps carry data-rp ("min" | "default" | "max") and data-view
+// ("country" | "chokwe"); scrolly.js says which step is active and this file sets the map to match.
+// Fields from the 15 Dec 2026 redesign (land_km2, reference_area, crc, exposure, chokwe_land_km2, chokwe_events,
+// story_hero) are read when the generator has written them and replaced by stand-ins or [P] otherwise.
+"use strict";
+(async () => {
+  const LIB = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.mjs";
+  const LIB_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css";
+  const STYLE = "https://tiles.openfreemap.org/styles/positron";
+  const DATA = "../data/";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const int = (v) => Number(v).toLocaleString("en-GB");
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const day = (iso) => { const d = new Date(`${String(iso).slice(0, 10)}T00:00:00Z`); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  const list = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+  const narrow = () => matchMedia("(max-width: 760px)").matches;
+
+  let L, M;
+  try {
+    [L, M] = await Promise.all(["layers.json", "meta.json"].map((f) => fetch(DATA + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+  } catch (e) {
+    document.body.dataset.error = "data";
+    $("disclaimer").textContent = `The story's data did not load (${e.message}). Run python -m flood_lab.page_mozambique.`;
+    return;
+  }
+  const sources = new Map(L.sources.map((s) => [s.id, s]));
+  const per = (rp) => M.computed.periods[String(rp)];
+  const hasLand = L.periods.every((rp) => per(rp).land_km2 != null);
+  const landOf = (rp) => (hasLand ? per(rp).land_km2 : per(rp).area_km2);
+  const RP = { min: L.periods[0], default: L.default_period, max: L.periods[L.periods.length - 1] };
+  const rpOf = (which) => RP[which] ?? Number(which);
+  const chokweTitle = L.views.chokwe.title;
+  const jrc = sources.get("jrc-flood-maps");
+  const layerOf = (group, view) => L.layers.find((l) => l.group === group && (l.view == null || l.view === view));
+  const state = { rp: RP.default, view: "country" };
+
+  // ---------- numbers and text ----------
+  for (const el of document.querySelectorAll("[data-n]")) {
+    const [kind, which] = el.dataset.n.split(":");
+    const rp = rpOf(which);
+    el.textContent = kind === "rp" ? String(rp) : kind === "land" ? int(landOf(rp)) : "";
+  }
+  if (!hasLand) {
+    for (const el of document.querySelectorAll(".land-missing")) el.hidden = false;
+    for (const el of document.querySelectorAll(".land-word")) el.textContent = el.textContent.replace("land under water", "area with a flood depth").replace(/^land$/, "area, lakes and rivers included,");
+  }
+  $("disclaimer").textContent = M.disclaimer;
+
+  const hero = $("hero-img");
+  if (M.story_hero) hero.src = DATA + M.story_hero;
+  else { hero.src = DATA + layerOf("depth", "country").files[String(RP.default)]; hero.classList.add("tinted"); }
+
+  $("chokwe-title").textContent = `${chokweTitle}, on the Limpopo`;
+  {
+    const ev = Array.isArray(M.chokwe_events) && M.chokwe_events.length ? `The river flooded here in ${list(M.chokwe_events)}. ` : "";
+    const c = per(RP.default).chokwe_land_km2;
+    $("chokwe-text").innerHTML = `${esc(ev)}Here the map shows every 90 m pixel of the published map, not 1 km squares.`
+      + (c != null ? ` Once in ${RP.default} years, <b>${int(c)} km²</b> of land in this box is under water.` : "")
+      + ` <span class="standin">[Context, sourced later: who lives and farms here.]</span>`;
+  }
+  $("limits").innerHTML = M.limitations.map((l) => `<li>${esc(l)}</li>`).join("");
+
+  {
+    const sdk = M.versions["crc-sdk (M1)"];
+    $("crc-text").textContent = `Every flood depth in this story comes from the ${jrc.short} (${jrc.provider}), read through Climate Risk Commons in a single call. `
+      + `A second, independent reader checked the result before anything was drawn, and every figure here is generated from that read: none is typed by hand.`;
+    const tiles = [["1", "call to crc-sdk"], [sdk, "crc-sdk version"]];
+    if (M.crc) tiles.push([int(M.crc.matched_pixels), "pixels matched"], [day(M.crc.checked_on), "checked on"]);
+    else tiles.push(["[P]", "pixels matched (from the check record)"], [day(M.built_at), "page data built"]);
+    $("crc-tiles").innerHTML = tiles.map(([n, k]) => `<li><span class="n${n === "[P]" ? " p" : ""}">${esc(n)}</span><span class="k">${esc(k)}</span></li>`).join("");
+    $("crc-code-body").innerHTML = M.crc
+      ? `<pre><code>${esc(M.crc.call)}</code></pre><p class="fine">The call as it ran, written by the page generator.</p>`
+      : `<p class="placeholder">[P] The exact call appears here once the page generator writes it from the code that ran.</p>`;
+    $("crc-links").innerHTML = `Built with Climate Risk Commons · <a href="${esc(M.how_computed)}" target="_blank" rel="noopener">How computed ↗</a> · `
+      + `<a href="${esc(M.generator)}" target="_blank" rel="noopener">The generator ↗</a> · <a href="../../flood/tests/">Test gallery</a>`;
+  }
+  {
+    const E = M.exposure || { status: "placeholder", stage: "M2", items: [
+      { id: "people", label: "People" }, { id: "buildings", label: "Buildings" },
+      { id: "cropland", label: "Cropland (ha)" }, { id: "infrastructure", label: "Infrastructure" }] };
+    $("exposure").innerHTML = E.items.map((it) => {
+      const v = it.values ? it.values[String(RP.default)] : undefined;
+      return `<li><span class="n${v == null ? " p" : ""}">${v == null ? "[P]" : int(v)}</span><span class="k">${esc(it.label)}</span></li>`;
+    }).join("");
+  }
+  $("sources").innerHTML = [...new Set(L.layers.map((l) => l.source_id))].map((id) => {
+    const s = sources.get(id);
+    return `<li>${esc(s.title)}, ${esc(s.provider)}. <span class="meta">Data added ${day(s.added)}. Licence: ${esc(s.licence)}.</span> `
+      + `<span class="status">${esc(s.status === "draft" ? "Draft" : s.status)}</span></li>`;
+  }).join("");
+  $("foot").innerHTML = `Built ${esc(M.built_at.slice(0, 10))} from the stage ${esc(M.record.id.toUpperCase())} check. `
+    + `<a href="../">Flood map</a> · <a href="${esc(M.how_computed)}" target="_blank" rel="noopener">How computed ↗</a>`;
+
+  // ---------- return-period bars (chapter 3) ----------
+  function bars() {
+    const max = Math.max(...L.periods.map(landOf));
+    $("bars").innerHTML = L.periods.map((rp) => {
+      const v = landOf(rp), h = Math.max(2, Math.round((v / max) * 86));
+      return `<button type="button" data-rp="${rp}" aria-pressed="${state.rp === rp}" aria-label="Once in ${rp} years: ${int(v)} km²">`
+        + `<span class="v">${int(v)}</span><span class="bar" style="height:${h}px"></span><span class="t">${rp}</span></button>`;
+    }).join("");
+  }
+  $("bars").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.rp = Number(b.dataset.rp); bars(); paint(); } };
+
+  // ---------- map ----------
+  let map = null, stage = null;
+  const pad = () => {
+    if (narrow()) return { top: 48, left: 16, right: 16, bottom: Math.round(innerHeight * 0.5) };
+    const card = Math.min(560, innerWidth * 0.4);
+    return { top: 48, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + card + 32) };
+  };
+  const bbox = (v) => { const b = L.views[v].bounds; return [[b[0], b[1]], [b[2], b[3]]]; };
+  const imageUrl = (view, group) => { const l = layerOf(group, view); return DATA + (l.files ? l.files[String(state.rp)] : l.file); };
+  async function makeMap() {
+    const link = document.createElement("link"); link.rel = "stylesheet"; link.href = LIB_CSS;
+    const cssReady = new Promise((res) => { link.onload = res; link.onerror = res; setTimeout(res, 5000); });
+    document.head.appendChild(link);
+    let lib;
+    try { lib = await import(LIB); } catch (e) { return false; }
+    await cssReady;
+    const maplibregl = lib.default || lib;
+    map = new maplibregl.Map({ container: "map", style: STYLE, bounds: bbox("country"), fitBoundsOptions: { padding: pad() },
+      scrollZoom: false, dragRotate: false, cooperativeGestures: true,
+      attributionControl: { compact: true, customAttribution: `Flood depth: JRC / Copernicus EMS global river flood maps ${M.versions.jrc_maps} · Boundaries: OCHA COD-AB` } });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    const ok = await new Promise((res) => { map.on("load", () => res(true)); map.on("error", () => {}); setTimeout(() => res(map.loaded()), 15000); });
+    if (!ok) return false;
+    document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
+    const before = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id;
+    for (const view of ["country", "chokwe"]) for (const group of ["depth", "water"]) {
+      const l = layerOf(group, view), id = `${group}-${view}`;
+      map.addSource(id, { type: "image", url: imageUrl(view, group), coordinates: l.coordinates });
+      map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" },
+        paint: { "raster-resampling": "nearest", "raster-fade-duration": 300, "raster-opacity": group === "depth" ? 0.9 : 0.85 } }, before);
+    }
+    const geo = await fetch(DATA + layerOf("provinces").file).then((r) => r.json());
+    map.addSource("provinces", { type: "geojson", data: geo });
+    map.addLayer({ id: "provinces", type: "line", source: "provinces", filter: ["==", ["get", "kind"], "outline"],
+      paint: { "line-color": css("--ink-2"), "line-width": 1, "line-opacity": 0.6 } }, before);
+    const b = L.views.chokwe.bounds;
+    map.addSource("chokwe-box", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString",
+      coordinates: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], [b[0], b[1]]] } } });
+    map.addLayer({ id: "chokwe-box", type: "line", source: "chokwe-box", paint: { "line-color": css("--ink"), "line-width": 1.5, "line-dasharray": [3, 2] } });
+    stage = ScrollyMapLibre.create(map, { padding: pad, duration: 1400 });
+    return true;
+  }
+  let shownRp = null;
+  function paint() {
+    const v = state.view;
+    $("stage-chip").innerHTML = `<b>1 in ${state.rp} years</b> · ${v === "chokwe" ? `${esc(chokweTitle)} · 90 m pixels` : "whole country · about 1 km"}`;
+    if (!map || !map.getSource("depth-country")) return;
+    if (shownRp !== state.rp) { for (const view of ["country", "chokwe"]) map.getSource(`depth-${view}`).updateImage({ url: imageUrl(view, "depth") }); shownRp = state.rp; }
+    const vis = { "depth-country": v === "country", "water-country": v === "country", "depth-chokwe": v === "chokwe", "water-chokwe": v === "chokwe", "chokwe-box": v === "country" };
+    stage.apply({ visible: vis }, { reduced: true });
+  }
+  function onStep(i, el, info) {
+    state.rp = rpOf(el.dataset.rp || "default");
+    const view = el.dataset.view || "country", moved = view !== state.view;
+    state.view = view;
+    bars(); paint();
+    if (stage && (moved || i === 0)) stage.apply({ bounds: bbox(view) }, info);
+    document.body.dataset.step = String(i);
+  }
+
+  // ---------- progress bar ----------
+  const bar = $("progress-bar");
+  const progress = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = `${h > 0 ? (100 * scrollY) / h : 0}%`; };
+  addEventListener("scroll", progress, { passive: true }); progress();
+
+  bars(); paint();
+  const ok = await makeMap();
+  if (!ok) $("stage-msg").textContent = "The map could not be loaded: the map library or the background map did not answer. The story's text and figures work without it.";
+  const scrolly = Scrolly.create({ root: document.querySelector(".scrolly"), onStep });
+  paint();
+  addEventListener("resize", () => { if (stage) stage.apply({ bounds: bbox(state.view) }, { reduced: true }); });
+  window.__mozambiqueStory = { state, meta: M, layers: L, map: () => map, scrolly };
+  document.body.dataset.ready = "1";
+})();

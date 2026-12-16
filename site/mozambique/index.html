@@ -13,50 +13,73 @@
 <body>
 <!-- Every number and every file on this page comes from data/meta.json and data/layers.json
      (python -m flood_lab.page_mozambique, from the JRC tiles and the stage M1 record); none is typed here.
-     The page computes nothing but the date text of each layer and, for its smoke test, a count of the
-     coloured cells of one image (window.__mozambique.countWet). -->
+     The page computes nothing but the date text of each layer, the bar heights of the return-period chart and,
+     for its smoke test, a count of the coloured cells of one image (window.__mozambique.countWet).
+     Layout: map-first (decisions in docs/flood/work-items/mozambique-page-redesign.md). -->
 <header class="top" data-project="mozambique">
   <div class="top-right"><span class="draft-badge">Draft</span></div>
 </header>
 <script src="../shared/site-header.js"></script>
 <p class="draft-note" id="disclaimer">Loading…</p>
 
-<section class="band">
-  <h1>Where do Mozambique's rivers flood, by how much and how often?</h1>
-  <p class="q" id="lede">Loading…</p>
-</section>
-
 <main>
-  <aside class="pane" aria-label="Return period, layers and legend">
-    <div class="sec">
-      <h2 class="lab" id="rp-label">Flood that comes once in</h2>
-      <div class="seg" id="rp" role="group" aria-labelledby="rp-label"></div>
-      <p class="fig" id="rp-figure"></p>
-    </div>
-    <div class="sec">
-      <h2 class="lab" id="view-label">Where to look</h2>
-      <div class="seg" id="view" role="group" aria-labelledby="view-label"></div>
-    </div>
-    <div class="sec">
-      <h2 class="lab">Layers</h2>
-      <ul class="layers" id="layers"></ul>
-    </div>
-    <div class="sec">
-      <h2 class="lab">Legend</h2>
-      <div class="legend" id="legend"></div>
-    </div>
-  </aside>
   <div class="mapwrap">
-    <div id="map" role="region" aria-label="Map of Mozambique with river flood depth for the return period chosen on the left"></div>
+    <div id="map" role="region" aria-label="Map of Mozambique with river flood depth for the return period chosen in the panel"></div>
+    <p class="chip" id="detail-chip" aria-live="polite"></p>
     <p class="map-msg" id="map-msg" role="status"></p>
+    <details class="maplegend" id="maplegend" open>
+      <summary>Legend and layers</summary>
+      <div class="legend" id="legend"></div>
+      <ul class="layers" id="layers"></ul>
+    </details>
   </div>
+
+  <aside class="pane" aria-label="The question, the answer and the return period">
+    <h1>Where do Mozambique's rivers flood, and how often?</h1>
+    <p class="lede" id="lede">Loading…</p>
+
+    <div class="figure" id="rp-figure"></div>
+    <p class="compare" id="compare" hidden></p>
+
+    <div class="sec">
+      <h2 class="lab" id="rp-label">Flood that comes once in … years</h2>
+      <div class="bars" id="rp" role="group" aria-labelledby="rp-label"></div>
+      <p class="axis" id="rp-axis"></p>
+    </div>
+
+    <div class="sec">
+      <h2 class="lab">Look closer</h2>
+      <p class="place" id="place"></p>
+      <button type="button" class="btn" id="to-chokwe"></button>
+    </div>
+
+    <div class="sec">
+      <h2 class="lab">Who and what is exposed</h2>
+      <ul class="exposure" id="exposure"></ul>
+      <p class="fine" id="exposure-note"></p>
+    </div>
+
+    <p class="fine" id="computed-link"></p>
+  </aside>
 </main>
 
-<section class="notes" aria-labelledby="notes-title">
-  <h2 id="notes-title">Read this map with</h2>
-  <ul class="limits" id="limits"></ul>
-  <p class="foot" id="foot"></p>
-</section>
+<div class="below">
+  <details class="card" id="how-made">
+    <summary>How this map was made</summary>
+    <div id="how-made-body"></div>
+  </details>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">Read this map with</h2>
+    <ul class="limits" id="limits"></ul>
+  </section>
+
+  <section class="notes" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ul class="sources" id="sources"></ul>
+    <p class="foot" id="foot"></p>
+  </section>
+</div>
 <script src="mozambique.js"></script>
 </body>
 </html>

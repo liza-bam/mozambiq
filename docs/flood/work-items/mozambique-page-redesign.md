@@ -1,0 +1,153 @@
+# Mozambique page redesign: generator work for Claude Code
+
+Date: 2026-12-15
+Branch: `design/mozambique-map` (worktree `wt-mozmap`)
+Status (16 Dec 2026): the owner asked to release the redesign to production (merge to `main`, which publishes
+`site/` to GitHub Pages). The page side is DONE and uncommitted in this worktree; the generator side (G1-G8, D1)
+is NOT started. **Start at "Release to production" at the end of this file**; G1-G8 below are its step R2.
+
+## Decisions taken (owner, 15 Dec 2026)
+
+1. Reader: the general public, at publication quality. The page must also show how easy the work is with
+   Climate Risk Commons (CRC), then grow into the analytical solution (exposure: people, buildings, cropland,
+   infrastructure).
+2. Headline number: **flooded land excluding permanent water**, at the chosen return period. Permanent water
+   (25,177 km², the same at every return period: Lake Cahora Bassa, Lake Niassa, river channels) stays on the
+   map and in the legend but leaves the headline. Today's 63,043 km² at 100 years overstates land flooded by
+   about two thirds.
+3. A familiar-area comparison next to the headline ("about the size of ..."), from a cited source.
+4. "How this map was made" card under the map, collapsed by default: the CRC call used, plus proof numbers
+   (one call, pixels matched against the independent reader, check date). May later shrink to a footer link.
+   This is a deliberate exception to design-guide section 1 (no code on Analyse pages); record it there (D1).
+5. Chókwè and Guijá: the view toggle goes; the box is drawn on the country map, clicking flies in, and the
+   90 m image replaces the 1 km one by zoom level (G6, G7).
+6. Exposure slots are laid out now and show [P] placeholders until stage M2 writes the numbers.
+7. A scrollytelling story variant follows (`site/mozambique/story/`), as a placeholder for the later publication:
+   seven chapters, light map stage with a dark title card only (G8); outside context comes later, stand-ins for now.
+   Its scroll engine is written in `site/shared/scrolly/` with no crc-lab dependencies, to split out later.
+
+Rule kept: the page types and computes no number; everything below lands in `data/meta.json` with a test.
+
+## Generator tasks (`src/flood_lab/page_mozambique.py`, `tests/flood/test_mozambique_page.py`)
+
+G1. **Land area per period.** Add `computed.periods.<rp>.land_km2 = area_km2 - area_in_permanent_water_km2`
+    for every period. Expected from the current record: 10 → 30,547; 20 → 33,331; 50 → 36,136; 75 → 37,182;
+    100 → 37,866; 200 → 39,358; 500 → 41,121 km². Test: equals the subtraction for every period and does not
+    decrease with return period.
+
+G2. **Reference area for the comparison.** Add a `reference_area` block to `meta.json`:
+    `{name, km2, source_title, source_url, read_on}`, from a primary source (a national statistics office or
+    the CIA World Factbook), recorded in `src/flood_lab/facts/` like the other facts. Pick a place a general
+    reader knows whose area is near the 100-year land figure. Also write `ratio_100 = land_km2(100) / km2`,
+    rounded to one decimal. Test: the ratio matches the two stored numbers.
+
+G3. **CRC call for the "How this map was made" card.** Add a `crc` block:
+    `{call, sdk_version, matched_pixels, compared_with, checked_on}`. `call` is the exact crc-sdk expression
+    used in check 0, taken from the code that ran it (not retyped); `matched_pixels` (110,392 in check 0) comes
+    from the record. Test: `matched_pixels` equals the record's value; `call` appears verbatim in the source
+    that ran it.
+
+G4. **Exposure placeholders.** Add
+    `exposure: {status: "placeholder", stage: "M2", items: [{id: "people", label: "People"},
+    {id: "buildings", label: "Buildings"}, {id: "cropland", label: "Cropland (ha)"},
+    {id: "infrastructure", label: "Infrastructure"}]}` with no values. When M2 lands it fills `value` per
+    period and flips `status`. Test: status is "placeholder" and no item carries a value while M2 is not done.
+
+G5. Run `python -m flood_lab.page_mozambique`, the page tests and `node tools/smoke-mozambique.mjs`; commit
+    the regenerated `site/mozambique/data/` in this branch.
+
+G6. **Chókwè land per period.** Add `computed.periods.<rp>.chokwe_land_km2`: area of wet 90 m pixels inside the
+    Chókwè and Guijá box, excluding permanent water, from the same pixel areas used for the country figure.
+    Test: does not decrease with return period; a hand-computed pixel area matches.
+
+G7. **Flood years for the Chókwè note.** Add `chokwe_events: [2000, 2013, 2026]` taken from the event list the
+    requirements and plan already use (one place, not retyped in the generator). Test: matches that list.
+
+G8. **Dark hero image for the story.** One extra PNG, `story_hero_country_rp100.png` (country view, 100-year),
+    drawn with a palette tinted for a dark basemap; its colours defined as tokens beside the others, not in the
+    page. Only the story's title card uses it; every live chapter uses the shared light palette.
+    Test: palette entries match the dark tokens; size and bounds match the country image.
+
+## Doc task
+
+D1. Add one line to `docs/design-guide.md` section 1: the Mozambique page may show the CRC call in a collapsed
+    "How this map was made" card, because demonstrating CRC is one of its purposes.
+
+## Note for the page side
+
+The page reads `land_km2`, `reference_area`, `crc` and `exposure` if present and falls back to today's
+fields if not, so the page work and the generator work can land in either order.
+
+
+## Release to production (16 Dec 2026)
+
+Owner's request: roll the redesign into production. Do the steps in order; stop and ask the owner only if a test
+fails for a reason this file does not explain. Nothing here is committed yet.
+
+### R1. What the design session changed (review, then commit as the first commit)
+
+| File | Change |
+|---|---|
+| `site/mozambique/index.html`, `mozambique.css`, `mozambique.js` | Map page rebuilt map-first: floating panel (question, headline, clickable return-period bar chart, Chókwè, exposure [P]), legend and layers bottom right, "How this map was made", limits and sources below the map; phone: map first, panel as a sheet. The "Where to look" toggle is gone: the Chókwè box is clickable and the 90 m layers take over by zoom. Reads the G1-G7 fields when present, falls back otherwise. Links to the story. |
+| `site/mozambique/story/index.html`, `story.css`, `story.js` | New scrolling story, seven chapters over a pinned live map, same data files as the map page, no typed numbers (every figure is a `<span data-n>`). Text in [square brackets] is a stand-in for outside context (owner: add researched, sourced context later). |
+| `site/shared/scrolly/` (`scrolly.js`, `scrolly.css`, `maplibre-stage.js`, `README.md`) | Framework-free scroll engine, no crc-lab imports, to be split out into its own repo after this ships. Method credited to StanAlt/interactivedatastory (MIT). |
+| `site/shared/site-header.js` | Mozambique project gains a second page, "Story" (`mozambique/story/`). |
+| `tools/smoke-mozambique.mjs` | Two checks changed for the new layout: layer dates are checked in `#sources`, and the Chókwè view is reached with `#to-chokwe` (plus a check that the panel says so). |
+
+Suggested commit: `mozambique: map-first page, scroll story, shared scrolly engine`.
+
+### R2. Generator work: G1-G8 and D1 above
+
+One commit per task or one for all, as you prefer. After G5 the page shows land-only figures, the comparison, the
+CRC call and the Chókwè area without any page change; check that with the smoke tests in R4.
+G2 detail added: also write `periods.<rp>.reference_ratio` for every period (the page shows the comparison at
+every return period when it exists, and only at 100 years from `ratio_100` otherwise).
+G8: the story reads `meta.story_hero` (file name under `data/`); without it the story brightens the normal
+100-year image with a CSS filter.
+
+### R3. A smoke test for the story: `tools/smoke-mozambique-story.mjs`
+
+Copy the shape of `tools/smoke-mozambique.mjs` (same Chrome/CDP harness, default URL
+`http://127.0.0.1:8000/mozambique/story/`) and check:
+1. `document.body.dataset.ready === "1"`; the header marks "Mozambique river flood" and "Story".
+2. Every `[data-n]` span is filled (no empty one), and the hero figure equals `land_km2` (or `area_km2` before G1) of
+   the default period, formatted en-GB.
+3. Seven chapters: `.scrolly-step` count is 8 (chapter 2 has three steps); `#bars button` count is 7.
+4. Scroll each step to the middle of the screen: `document.body.dataset.step` follows 0..7 in order, and
+   `window.__mozambiqueStory.state` matches the step's `data-rp`/`data-view`.
+5. With the map up: at chapter 4 `depth-chokwe` is visible and `depth-country` hidden; at chapter 2's last step the
+   depth image is the 500-year file.
+6. `#limits li` count equals `meta.limitations.length`; `#sources li` count equals the number of distinct sources.
+7. No sideways scroll at 390 px; at 390 px the active card's top is below half the viewport height.
+8. No console messages or script errors; no lab person named (same regex as the map page's test).
+Screenshots: hero, chapter 3 and chapter 6 at 1440 px; chapter 3 at 390 px.
+
+### R4. Run everything, from the worktree
+
+```
+python -m flood_lab.page_mozambique
+pytest tests/flood/test_mozambique_page.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site &
+node tools/smoke-mozambique.mjs /tmp/smoke-moz
+node tools/smoke-mozambique-story.mjs /tmp/smoke-moz-story
+# the shared header changed for every page: also run the other page smokes, each with the server URL as needed
+for t in smoke smoke-validation smoke-flood smoke-citywide; do node tools/$t.mjs /tmp/smoke-$t http://127.0.0.1:8000/; done
+```
+
+Look at the screenshots, not only the exit codes. Known and expected until G1-G8 land: [P] markers.
+
+### R5. Ship
+
+1. Commit R2-R4 on `design/mozambique-map`; open a PR to `main` titled "Mozambique: map-first page and scroll story";
+   in the body, list R1's table, the G tasks done, and the smoke results.
+2. Merge (owner approves the PR); Pages republishes `site/`.
+3. Check the live pages load and pass: run both smoke tests against
+   `https://shlyakh.github.io/crc-lab/mozambique/` and `https://shlyakh.github.io/crc-lab/mozambique/story/`.
+4. Update this file's status line to "Released <date>, PR #<n>".
+
+### Open after release (not blocking)
+
+- Outside context for the story (chapters 1 and 4) with a source ledger, replacing the [bracketed] stand-ins.
+- The story's satellite comparison (chapter 4) waits for stage M3; exposure tiles wait for M2.
+- Split `site/shared/scrolly/` into its own repo once the story has shipped.
+- The map setup code is duplicated in `mozambique.js` and `story/story.js`; factor it into one shared file when next touched.
