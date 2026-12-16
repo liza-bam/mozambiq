@@ -155,6 +155,21 @@ def test_outline_simplifies_and_drops_specks() -> None:
     assert len(shapely.get_parts(shape)) == 1
 
 
+def test_outline_on_majority_blocks() -> None:
+    m = np.zeros((9, 9), dtype=bool)
+    m[0:3, 0:3] = True  # a full block
+    m[3, 3] = m[3, 4] = True  # 2 of 9 in the middle block: below the majority
+    c = xt.coarsen(m, 3)
+    assert c.tolist() == [[True, False, False], [False, False, False], [False, False, False]]
+    g = xt.UtmGrid(west=0.0, north=270.0, res=30.0, width=9, height=9)
+    shape = xt.outline(m, g, tolerance_m=10.0, min_area_m2=100.0, block=3)
+    assert shape.area == pytest.approx(90.0 * 90.0)
+    hole = np.ones((30, 30), dtype=bool)
+    hole[10:12, 10:12] = False  # a 60 m hole, under the area floor
+    s = xt.outline(hole, xt.UtmGrid(0.0, 900.0, 30.0, 30, 30), tolerance_m=1.0, min_area_m2=5000.0)
+    assert s.area == pytest.approx(900.0 * 900.0)
+
+
 def test_share_of_domain() -> None:
     dom = np.zeros((10, 10), dtype=bool)
     dom[:, :5] = True

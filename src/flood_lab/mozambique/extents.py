@@ -127,13 +127,16 @@ def to_lonlat(geometry: Any) -> Any:
 
 
 def rasterize_utm(geometry: Any, grid: UtmGrid) -> np.ndarray:
-    """Pixels whose centre lies in ``geometry`` (given in the grid's CRS)."""
+    """Pixels whose centre lies in ``geometry`` (given in the grid's CRS), or in any geometry of
+    a sequence (burnt one by one, without a union)."""
     from rasterio import features
 
-    if geometry is None or geometry.is_empty:
+    parts = list(geometry) if isinstance(geometry, (list, tuple, np.ndarray)) else [geometry]
+    parts = [g for g in parts if g is not None and not g.is_empty]
+    if not parts:
         return np.zeros((grid.height, grid.width), dtype=bool)
     return features.rasterize(
-        [(geometry, 1)],
+        [(g, 1) for g in parts],
         out_shape=(grid.height, grid.width),
         transform=grid.transform(),
         fill=0,
@@ -230,22 +233,41 @@ def share(mask: np.ndarray, within: np.ndarray) -> float:
     return float((mask & within).sum()) / n if n else 0.0
 
 
-def outline(mask: np.ndarray, grid: UtmGrid, *, tolerance_m: float, min_area_m2: float) -> Any:
-    """Polygons of ``mask`` in the grid's CRS, specks under ``min_area_m2`` dropped, simplified."""
+def coarsen(mask: np.ndarray, block: int) -> np.ndarray:
+    """Block majority: a ``block`` x ``block`` cell is set when more than half its pixels are
+    (edges padded with unset pixels)."""
+    if block == 1:
+        return mask
+    h, w = mask.shape
+    H, W = -(-h // block) * block, -(-w // block) * block
+    pad = np.zeros((H, W), dtype=bool)
+    pad[:h, :w] = mask
+    counts = pad.reshape(H // block, block, W // block, block).sum(axis=(1, 3))
+    return counts * 2 > block * block
+
+
+def outline(
+    mask: np.ndarray, grid: UtmGrid, *, tolerance_m: float, min_area_m2: float, block: int = 1
+) -> Any:
+    """Polygons of ``mask`` in the grid's CRS: traced on ``block`` x ``block`` majority cells,
+    patches and holes under ``min_area_m2`` dropped, simplified. For display only."""
     import shapely
+    from affine import Affine
     from rasterio import features
 
-    if not mask.any():
+    m = coarsen(mask, block)
+    if not m.any():
         return shapely.Polygon()
-    shapes = [
-        shapely.geometry.shape(g)
-        for g, v in features.shapes(
-            mask.astype(np.uint8), mask=mask, transform=grid.transform(), connectivity=4
-        )
-        if v == 1
-    ]
-    kept = [p for p in shapes if p.area >= min_area_m2]
-    if not kept:
-        return shapely.Polygon()
-    merged = shapely.union_all(kept)
-    return shapely.make_valid(shapely.simplify(merged, tolerance_m, preserve_topology=True))
+    transform = grid.transform() @ Affine.scale(block)
+    kept = []
+    for g, v in features.shapes(m.astype(np.uint8), mask=m, transform=transform, connectivity=4):
+        if v != 1:
+            continue
+        poly = shapely.geometry.shape(g)
+        if poly.area < min_area_m2:
+            continue
+        holes = [r for r in poly.interiors if shapely.Polygon(r).area >= min_area_m2]
+        kept.append(shapely.Polygon(poly.exterior, holes))
+    # polygons traced from one raster do not overlap: no union and no repair needed
+    simple = [shapely.simplify(p, tolerance_m, preserve_topology=True) for p in kept]
+    return shapely.MultiPolygon([p for p in simple if not p.is_empty and p.geom_type == "Polygon"])
