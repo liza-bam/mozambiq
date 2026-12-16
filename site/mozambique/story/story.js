@@ -85,8 +85,13 @@
       { id: "cropland", label: "Cropland (ha)" }, { id: "infrastructure", label: "Infrastructure" }] };
     $("exposure").innerHTML = E.items.map((it) => {
       const v = it.values ? it.values[String(RP.default)] : undefined;
+      if (v == null && it.note) return `<li title="${esc(it.note)}"><span class="n">–</span><span class="k">${esc(it.label)}: not computed</span></li>`;
       return `<li><span class="n${v == null ? " p" : ""}">${v == null ? "[P]" : int(v)}</span><span class="k">${esc(it.label)}</span></li>`;
     }).join("");
+    $("exposure-note").textContent = E.status === "placeholder"
+      ? `Placeholders: these counts come with stage ${E.stage} of the study.`
+      : [`In water once in ${RP.default} years (stage ${E.stage}).`, ...(E.caveats || []),
+        ...E.items.filter((it) => it.note).map((it) => it.note)].join(" ");
   }
   $("sources").innerHTML = [...new Set(L.layers.map((l) => l.source_id))].map((id) => {
     const s = sources.get(id);

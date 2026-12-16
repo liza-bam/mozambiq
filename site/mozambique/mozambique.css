@@ -80,9 +80,11 @@ ul.layers { list-style: none; margin: 0; padding: 6px 12px 10px; display: flex; 
 .btn:hover { background: var(--ink); color: var(--page); }
 
 ul.exposure { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.exposure li { border: 1px dashed var(--rule-2); border-radius: var(--radius); padding: 6px 8px; display: flex; flex-direction: column; }
+.exposure li { border: 1px solid var(--rule); border-radius: var(--radius); padding: 6px 8px; display: flex; flex-direction: column; }
 .exposure .n { font-size: var(--t-m); font-weight: 700; }
 .exposure .n.p { color: var(--warn-ink); }
+.exposure .n.na { color: var(--mute); }
+.exposure li:has(.n.p) { border: 1px dashed var(--rule-2); }
 .exposure .k { font-size: var(--t-xs); color: var(--mute); }
 .fine { margin: 0; font-size: var(--t-xs); color: var(--mute); }
 

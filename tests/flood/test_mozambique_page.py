@@ -5,15 +5,19 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
+import textwrap
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from flood_lab import facts, paths
 from flood_lab import page_mozambique as pm
-from flood_lab import paths
+from flood_lab.checks import m1_jrc_hazard as pm_m1
+from flood_lab.mozambique import CHOKWE_EVENT_YEARS
 
 DATA = paths.ROOT / "site" / "mozambique" / "data"
 RECORD = json.loads((paths.RECORDS / "m1.json").read_text(encoding="utf-8"))
@@ -215,3 +219,110 @@ def test_site_check_passes_and_reports_faults(tmp_path: Path) -> None:
     assert any("missing" in f and "chokwe_rp20.png" in f for f in found)
     assert any("not in layers.json" in f and "stray.png" in f for f in found)
     assert any("differs from m1.json" in f for f in found)
+
+
+# ---------------------------------------------------------------------------- redesign fields
+M2 = json.loads((paths.RECORDS / "m2.json").read_text(encoding="utf-8"))
+
+
+def _periods() -> list[dict]:
+    return [META["computed"]["periods"][str(p)] for p in PERIODS]
+
+
+def test_land_is_area_less_permanent_water_and_grows_with_return_period() -> None:  # G1
+    for p in _periods():
+        assert p["land_km2"] == p["area_km2"] - p["area_in_permanent_water_km2"]
+    land = [p["land_km2"] for p in _periods()]
+    assert land == sorted(land)
+
+
+def test_reference_area_comes_from_its_facts_file_and_the_ratios_follow() -> None:  # G2
+    ref = META["reference_area"]
+    assert {"name", "km2", "source_title", "source_url", "read_on", "ratio_100"} <= set(ref)
+    source = facts.load(paths.FACTS / "cbs-netherlands-area.toml")
+    land = source.fact("land_area")
+    assert land is not None and land.outcome == "confirmed"
+    assert f'"Land_218":{ref["km2"]}' in land.passage.replace(".0,", ",")
+    assert ref["read_on"] == source.checked_on
+    land100 = META["computed"]["periods"]["100"]["land_km2"]
+    assert ref["ratio_100"] == round(land100 / ref["km2"], 1)
+    for p in _periods():
+        assert p["reference_ratio"] == round(p["land_km2"] / ref["km2"], 1)
+
+
+def test_crc_call_is_the_code_that_ran_and_the_count_is_the_records() -> None:  # G3
+    crc = META["crc"]
+    box = RECORD["tables"]["test_box"]
+    assert crc["matched_pixels"] == box["rows_crc_sdk"] == box["deliverable_reader"] == 110392
+    assert box["agree"] and crc["box"] == box["bounds"] == list(pm_m1.TEST_BOX)
+    assert crc["sdk_version"] == RECORD["software"]["crc-sdk"]
+    assert crc["checked_on"] == RECORD["created_at"][:10]
+    source = (paths.ROOT / crc["file"]).read_text(encoding="utf-8")
+    first, last = crc["lines"]
+    written = "\n".join(source.splitlines()[first - 1 : last])
+    assert textwrap.dedent(written) == crc["call"]
+    indent = written[: len(written) - len(written.lstrip())]
+    assert textwrap.indent(crc["call"], indent) in source  # verbatim, as it stands in the file
+    assert "JRC(product=JRC.Product.GLOFAS).select(" in crc["call"] and ".read()" in crc["call"]
+    assert crc == {**crc, **pm.crc_call()}  # the committed page data is the current code
+
+
+def test_exposure_is_the_m2_national_rows_and_infrastructure_has_no_value() -> None:  # G4
+    e = META["exposure"]
+    assert e["status"] == "done" and e["stage"] == "M2" and e["variant"] == "all_depths"
+    assert e["permanent_water"] == "excluded" and "not applied" in e["spurious_depth_mask"]
+    table = M2["tables"]["national_by_period"]
+    keys = {"people": "people", "buildings": "buildings", "cropland": "cropland_ha"}
+    items = {it["id"]: it for it in e["items"]}
+    assert list(items) == ["people", "buildings", "cropland", "infrastructure"]
+    for item_id, key in keys.items():
+        for p in PERIODS:
+            assert items[item_id]["values"][str(p)] == round(table[str(p)]["all_depths"][key])
+    assert "values" not in items["infrastructure"] and "value" not in items["infrastructure"]
+    assert "not computed" in items["infrastructure"]["note"].lower()
+    caveats = " ".join(e["caveats"])
+    assert M2["numbers"]["coverage"]["flagged"] == ["Cabo Delgado"] == e["buildings_incomplete_in"]
+    assert "Cabo Delgado" in caveats and "Open Buildings v3" in caveats
+    assert "rice not separated" in caveats
+
+
+def test_chokwe_land_grows_and_equals_a_hand_count_of_its_pixels() -> None:  # G6
+    land = [p["chokwe_land_km2"] for p in _periods()]
+    assert land == sorted(land) and land[0] > 0
+    depth, water = _layer("depth-chokwe"), _layer("water-chokwe")
+    grid = depth["grid"]
+    first = np.cumsum([0, *map(int, grid["row_repeats"])])[:-1]
+    wet = pm.png_read((DATA / depth["files"]["100"]).read_bytes())[first] > 0
+    lake = pm.png_read((DATA / water["file"]).read_bytes())[first] > 0
+    _, _, _, north = depth["bounds"]
+    dy = grid["row_deg"]
+    tops = north - np.arange(grid["rows"]) * dy
+    r = pm.EARTH_RADIUS_KM
+    row_km2 = (
+        r * r * math.radians(dy) * np.abs(np.sin(np.radians(tops)) - np.sin(np.radians(tops - dy)))
+    )
+    by_hand = float(((wet & ~lake) * row_km2[:, None]).sum())
+    assert round(by_hand) == META["computed"]["periods"]["100"]["chokwe_land_km2"]
+
+
+def test_chokwe_events_are_the_requirements_three_floods() -> None:  # G7
+    text = (paths.ROOT / "docs" / "flood" / "mozambique_requirements.md").read_text("utf-8")
+    sentence = re.search(r"three observed floods at Chókwè on the Limpopo: ([^.]+)\.", text)
+    assert sentence is not None
+    years = [int(y) for y in re.findall(r"\b(\d{4})\b", sentence.group(1))]
+    assert META["chokwe_events"] == years == list(CHOKWE_EVENT_YEARS)
+
+
+def test_story_hero_is_the_100_year_country_image_in_the_dark_tokens() -> None:  # G8
+    name = META["story_hero"]
+    hero = (DATA / name).read_bytes()
+    country = (DATA / _layer("depth-country")["files"]["100"]).read_bytes()
+    tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
+    colours = pm.token_colours(tokens, pm.DARK_TOKENS)
+    assert pm.png_palette(hero) == [(0, 0, 0, 0)] + [
+        (*pm.rgb(colours[t]), 255) for t in pm.DARK_TOKENS
+    ]
+    assert pm.png_size(hero) == pm.png_size(country)
+    assert (pm.png_read(hero) == pm.png_read(country)).all()  # same cells, other colours
+    light = pm.token_colours(tokens, pm.CLASS_TOKENS)
+    assert set(colours.values()).isdisjoint(light.values())

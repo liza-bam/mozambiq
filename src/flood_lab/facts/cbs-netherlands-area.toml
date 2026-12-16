@@ -1,0 +1,106 @@
+id = "cbs-netherlands-area"
+title = "CBS StatLine, Regionale kerncijfers Nederland (table 70072ned): land area of the Netherlands, 2026"
+publisher = "Centraal Bureau voor de Statistiek (CBS), Netherlands"
+checked_on = "2026-12-16"
+stage = "M4"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-8"]
+known_biases = "Used only for one comparison beside the Mozambique page's headline ('about N times the land area of the Netherlands'), never in a calculation. CBS's land figure leaves out inland and tidal water (the table's WaterTotaal_219), as the page's headline leaves out permanent water. The figure is CBS's land-use file for the year; it moves by a few km² between years."
+
+[[fact]]
+name = "identifier"
+claimed = "a familiar area from a primary source (national statistics office) near the 100-year land figure (work item G2)"
+observed = "CBS StatLine table 70072ned 'Regionale kerncijfers Nederland', topic Land_218 'Land' (km²), region NL01 'Nederland', period 2026JJ00."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/TableInfos?$format=json"
+passage = "'Title': 'Regionale kerncijfers Nederland', 'Identifier': '70072ned', 'Period': 'Jaarcijfers 1995 - 2026', 'Modified': '2026-10-16T02:00:00', 'Source': 'CBS.'"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "CBS's OData API, the table's TypedDataSet filtered to the Netherlands; the same table is shown at https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70072ned/table."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=RegioS%20eq%20'NL01%20%20'&$select=RegioS,Perioden,TotaleOppervlakte_217,Land_218,WaterTotaal_219&$format=json"
+passage = "{\"odata.metadata\":...,\"value\":[{\"RegioS\":\"NL01  \",\"Perioden\":\"1995JJ00\",... (one row per year, 1995 to 2026)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = ""
+observed = "Not read: neither the table's metadata nor the data rows state a licence."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "Used only for one comparison figure, cited with a link to CBS."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "TotaleOppervlakte_217 'Totale oppervlakte' (km², land and water), Land_218 'Land' (km², all land groups), WaterTotaal_219 'Water totaal' (km², inland and tidal water)."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/DataProperties?$format=json"
+passage = "Land_218 | Land | km² | Totale oppervlakte land. Dit totaal omvat alle land-hoofdgroepen: Verkeersterrein, Bebouwd terrein, Semi-bebouwd terrein, Recreatief terrein, Agrarisch terrein en Natuurlijk terrein."
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "land_area"
+claimed = ""
+observed = "Land area of the Netherlands in 2026: 33,626.0 km² (total with water 41,543.37 km²)."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=RegioS%20eq%20'NL01%20%20'&$select=RegioS,Perioden,TotaleOppervlakte_217,Land_218,WaterTotaal_219&$format=json"
+passage = "\"RegioS\":\"NL01  \",\"Perioden\":\"2026JJ00\",\"TotaleOppervlakte_217\":41543.37,\"Land_218\":33626.0,\"WaterTotaal_219\":7917.37"
+note = "flood_lab.page_mozambique reads the land figure from this passage."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "The Netherlands (region NL01); the table also has parts of the country, provinces, COROP regions and municipalities (not read)."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/RegioS?$filter=Key%20eq%20'NL01%20%20'&$format=json"
+passage = "{'Key': 'NL01  ', 'Title': 'Nederland', 'Description': '', 'CategoryGroupID': None}"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Years 1995 to 2026; the 2026 period has status Definitief and its notes name no provisional land-use figures."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/Perioden?$format=json"
+passage = "{'Key': '2026JJ00', 'Title': '2026', 'Description': 'Uitkomsten zijn voorlopig over:\\r\\nBedrijfsvestigingen\\r\\nSociale zekerheid\\r\\nWOZ-waarde\\r\\n', 'Status': 'Definitief'}"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Table modified 16 Oct 2026 (TableInfos Modified and MetaDataModified)."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/TableInfos?$format=json"
+passage = "'Modified': '2026-10-16T02:00:00', 'MetaDataModified': '2026-10-16T02:00:00'"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "CBS states no checksum. The response read (Netherlands rows only) is kept in the cache with its SHA-256 below."
+outcome = "confirmed"
+source_url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=RegioS%20eq%20'NL01%20%20'&$select=RegioS,Perioden,TotaleOppervlakte_217,Land_218,WaterTotaal_219&$format=json"
+passage = "sha256 63309a9c80e98ad4a704a4c422497e8f60223f5f56abf954a385c5c833b82734 (4518 bytes), read 16 Dec 2026"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "netherlands/cbs/70072ned_NL01_area.json"
+url = "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=RegioS%20eq%20'NL01%20%20'&$select=RegioS,Perioden,TotaleOppervlakte_217,Land_218,WaterTotaal_219&$format=json"
+bytes = 4518
+sha256 = "63309a9c80e98ad4a704a4c422497e8f60223f5f56abf954a385c5c833b82734"
+fetched_at = "2026-12-16T11:28:01Z"

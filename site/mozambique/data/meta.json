@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-15T12:58:10Z",
+ "built_at": "2026-12-16T11:43:55Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -99,49 +99,70 @@
     "wet_cells_1km": 116619,
     "area_km2": 55724,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 300280
+    "land_km2": 30547,
+    "reference_ratio": 0.9,
+    "chokwe_wet_pixels": 300280,
+    "chokwe_land_km2": 2020
    },
    "20": {
     "wet_pixels": 7195093,
     "wet_cells_1km": 118665,
     "area_km2": 58508,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 332106
+    "land_km2": 33331,
+    "reference_ratio": 1.0,
+    "chokwe_wet_pixels": 332106,
+    "chokwe_land_km2": 2268
    },
    "50": {
     "wet_pixels": 7542206,
     "wet_cells_1km": 120961,
     "area_km2": 61313,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 362921
+    "land_km2": 36136,
+    "reference_ratio": 1.1,
+    "chokwe_wet_pixels": 362921,
+    "chokwe_land_km2": 2509
    },
    "75": {
     "wet_pixels": 7671619,
     "wet_cells_1km": 121806,
     "area_km2": 62359,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 374255
+    "land_km2": 37182,
+    "reference_ratio": 1.1,
+    "chokwe_wet_pixels": 374255,
+    "chokwe_land_km2": 2597
    },
    "100": {
     "wet_pixels": 7756204,
     "wet_cells_1km": 122394,
     "area_km2": 63043,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 381247
+    "land_km2": 37866,
+    "reference_ratio": 1.1,
+    "chokwe_wet_pixels": 381247,
+    "chokwe_land_km2": 2652
    },
    "200": {
     "wet_pixels": 7940557,
     "wet_cells_1km": 123605,
     "area_km2": 64535,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 394709
+    "land_km2": 39358,
+    "reference_ratio": 1.2,
+    "chokwe_wet_pixels": 394709,
+    "chokwe_land_km2": 2757
    },
    "500": {
     "wet_pixels": 8158305,
     "wet_cells_1km": 125201,
     "area_km2": 66298,
     "area_in_permanent_water_km2": 25177,
-    "chokwe_wet_pixels": 408784
+    "land_km2": 41121,
+    "reference_ratio": 1.2,
+    "chokwe_wet_pixels": 408784,
+    "chokwe_land_km2": 2867
    }
   },
   "permanent_water_km2": 25192,
@@ -149,9 +170,118 @@
    "wet_pixels": "pixels with a depth whose centre is inside ADM0; equals the M1 record (checked at build)",
    "wet_cells_1km": "cells of 11 x 11 pixels with at least one such pixel",
    "area_km2": "sum of those pixels' areas on a sphere of radius 6371.0088 km",
-   "area_in_permanent_water_km2": "the part of area_km2 in the publisher's permanent-water mask"
+   "area_in_permanent_water_km2": "the part of area_km2 in the publisher's permanent-water mask",
+   "land_km2": "area_km2 less area_in_permanent_water_km2",
+   "reference_ratio": "land_km2 over reference_area.km2, one decimal",
+   "chokwe_wet_pixels": "wet pixels in the Chókwè box whose centre is inside ADM0",
+   "chokwe_land_km2": "the areas of those pixels outside the permanent-water mask"
   }
  },
+ "reference_area": {
+  "name": "the Netherlands' dry land",
+  "km2": 33626,
+  "source_title": "CBS, Statistics Netherlands: Regionale kerncijfers Nederland, land, 2026",
+  "source_url": "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70072ned/table",
+  "read_on": "2026-12-16",
+  "facts": "src/flood_lab/facts/cbs-netherlands-area.toml",
+  "ratio_100": 1.1
+ },
+ "crc": {
+  "call": "plan = JRC(product=JRC.Product.GLOFAS).select(\n    area=Bounds(west=west, south=south, east=east, north=north)\n)\nresult = plan.read()",
+  "file": "src/flood_lab/sources/jrc_mozambique.py",
+  "function": "read_piece",
+  "lines": [
+   111,
+   114
+  ],
+  "sdk_version": "1.2.0",
+  "matched_pixels": 110392,
+  "matched_path": "tables.test_box.rows_crc_sdk",
+  "box": [
+   32.85,
+   -24.7,
+   33.15,
+   -24.35
+  ],
+  "compared_with": "the lab's independent reader of the publisher's files",
+  "checked_on": "2026-12-15"
+ },
+ "exposure": {
+  "status": "done",
+  "stage": "M2",
+  "record": {
+   "id": "m2",
+   "file": "site/flood/tests/records/m2.json"
+  },
+  "created_at": "2026-12-15T23:26:03Z",
+  "variant": "all_depths",
+  "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
+  "permanent_water": "excluded",
+  "buildings_incomplete_in": [
+   "Cabo Delgado"
+  ],
+  "caveats": [
+   "Counts are per map pixel of about 90 m: everything in a pixel counts as in water when the map gives it a depth. Permanent lakes and rivers are left out.",
+   "Buildings in Cabo Delgado are undercounted: the building footprints used (Google Open Buildings v3) are largely missing there.",
+   "Cropland is all cropland, rice not separated: no open map of rice fields was found."
+  ],
+  "items": [
+   {
+    "id": "people",
+    "label": "People",
+    "values": {
+     "10": 916241,
+     "20": 1089414,
+     "50": 1350940,
+     "75": 1462952,
+     "100": 1534148,
+     "200": 1680009,
+     "500": 1831977
+    },
+    "path": "tables.national_by_period.<rp>.all_depths.people"
+   },
+   {
+    "id": "buildings",
+    "label": "Buildings",
+    "values": {
+     "10": 351248,
+     "20": 421284,
+     "50": 532930,
+     "75": 578816,
+     "100": 608567,
+     "200": 672111,
+     "500": 733692
+    },
+    "path": "tables.national_by_period.<rp>.all_depths.buildings"
+   },
+   {
+    "id": "cropland",
+    "label": "Cropland (ha)",
+    "values": {
+     "10": 406107,
+     "20": 433545,
+     "50": 457762,
+     "75": 466058,
+     "100": 471537,
+     "200": 483055,
+     "500": 496160
+    },
+    "path": "tables.national_by_period.<rp>.all_depths.cropland_ha"
+   },
+   {
+    "id": "infrastructure",
+    "label": "Infrastructure",
+    "status": "not computed",
+    "note": "Not computed in stage M2: the infrastructure cross-check was cut."
+   }
+  ]
+ },
+ "chokwe_events": [
+  2000,
+  2013,
+  2026
+ ],
+ "story_hero": "story_hero_country_rp100.png",
  "parameters": {
   "cell_pixels": 11,
   "chokwe_box": [
@@ -208,7 +338,8 @@
   "country_rp75.png": 62283,
   "country_water.png": 8760,
   "layers.json": 12747,
-  "provinces.geojson": 163572
+  "provinces.geojson": 163572,
+  "story_hero_country_rp100.png": 62489
  },
- "seconds": 20.5
+ "seconds": 22.2
 }

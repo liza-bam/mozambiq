@@ -1934,6 +1934,19 @@
   "sources": [
    {
     "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
+    },
+    "id": "cbs-netherlands-area",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M4",
+    "title": "CBS StatLine, Regionale kerncijfers Nederland (table 70072ned): land area of the Netherlands, 2026"
+   },
+   {
+    "facts": {
      "confirmed": 6,
      "differs": 0,
      "not applicable": 1,
