@@ -1,19 +1,18 @@
-// Scroll QA for a scroll story at three screen sizes (Chrome DevTools protocol, no npm dependencies).
-// Adapted from the scrolly-data-story skill's scripts/qa-scrolly.cjs (.claude/skills/scrolly-data-story/), itself
-// adapted from StanAlt/interactivedatastory scripts/qa-scrolly.cjs (MIT, see the skill's LICENSE-interactivedatastory).
-// Same loop and checks as the skill's script; Playwright is replaced by the Chrome/CDP harness of
-// tools/smoke-mozambique*.mjs, because this repo's browser checks carry no npm dependencies.
+// Scroll QA for a scroll story at three screen sizes. Drives a local Chrome over the DevTools protocol: Node 22+
+// and Chrome, no npm install. Adapted from StanAlt/interactivedatastory scripts/qa-scrolly.cjs (MIT, see
+// LICENSE-interactivedatastory beside SKILL.md); Playwright is replaced by plain CDP so it runs without dependencies.
 //
-//   node tools/qa-scrolly-mozambique.mjs <out dir> [url] [--sizes 1440x1000,390x844,320x780]
+//   node qa-scrolly.mjs <out dir> <url> [--sizes 1440x1000,390x844,320x780]
 //        [--stages ".scrolly"] [--steps ".scrolly-step"] [--cards ".scrolly-card"] [--figures "#bars"]
 //        [--card-max 0.75] [--wait 1800]
 //
+// CHROME (path to the browser binary; default: Google Chrome on macOS) and CDP_PORT (default 9349) may be set.
 // A page that sets document.body.dataset.ready (or .error) is waited for, up to 30 s; others from their load event.
 // For each size: scrolls every step of every stage to the middle of the screen, waits, screenshots; then each figure.
 // Fails (exit 2) on sideways scroll, console errors, or an active card taller than card-max x screen height or whose
 // top is above the screen. Read every screenshot afterwards: the checks do not see design faults.
-// Console errors from hosts in QA_IGNORE (comma-separated substrings) are not counted; the background-map host
-// (openfreemap) and favicon requests are ignored as in the smoke tests.
+// Console errors from hosts in QA_IGNORE (comma-separated substrings) are not counted, for hosts blocked in a
+// sandbox (a tile server, say); favicon requests are always ignored.
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -22,8 +21,8 @@ const flags = new Map();
 const pos = [];
 for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) flags.set(argv[i].slice(2), argv[++i]); else pos.push(argv[i]);
 const opt = (name, fallback) => flags.get(name) ?? fallback;
-const [OUT, URL = "http://127.0.0.1:8000/mozambique/story/"] = pos;
-if (!OUT) { console.error("usage: node tools/qa-scrolly-mozambique.mjs <out dir> [url] [--sizes ...] [--figures sel,sel] [--card-max 0.75]"); process.exit(2); }
+const [OUT, URL] = pos;
+if (!OUT || !URL) { console.error("usage: node qa-scrolly.mjs <out dir> <url> [--sizes ...] [--figures sel,sel] [--card-max 0.75]"); process.exit(2); }
 const sizes = opt("sizes", "1440x1000,390x844,320x780").split(",").map((s) => s.split("x").map(Number));
 const stages = opt("stages", ".scrolly").split(",");
 const stepSel = opt("steps", ".scrolly-step");
@@ -31,7 +30,7 @@ const cardSel = opt("cards", ".scrolly-card");
 const figures = opt("figures", "").split(",").filter(Boolean);
 const cardMax = Number(opt("card-max", "0.75"));
 const wait = Number(opt("wait", "1800"));
-const ignore = ["openfreemap", "favicon", ...(process.env.QA_IGNORE || "").split(",").filter(Boolean)];
+const ignore = ["favicon", ...(process.env.QA_IGNORE || "").split(",").filter(Boolean)];
 
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const port = Number(process.env.CDP_PORT) || 9349; mkdirSync(OUT, { recursive: true });

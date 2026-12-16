@@ -1,6 +1,6 @@
 ---
 name: scrolly-data-story
-description: Builds a scroll-driven data story (scrollytelling) on any static site from numbers a pipeline computes, plus researched, sourced context. Use for a data story, interactive article or blog, a scrolling map story, or turning analysis results or a dashboard into a story.
+description: Builds a scroll-driven data story (scrollytelling) on any static site from what a project's own pipeline built: its data files, records and reports. No outside research. Use for a data story, interactive article or blog, a scrolling map story, or turning analysis results or a dashboard into a story.
 ---
 
 # Scrolly data story
@@ -11,15 +11,17 @@ no framework and no build step.
 
 It adapts the method of [StanAlt/interactivedatastory](https://github.com/StanAlt/interactivedatastory) (MIT; see
 `LICENSE-interactivedatastory`). That skill researches a topic and builds a React feature for one site. This one
-assumes the **core numbers come from the user's own pipeline** and only the context comes from research. It ships a
-framework-free engine in `assets/scrolly/`.
+tells **only what the user's own pipeline built**, and does no fresh research. It ships a framework-free engine in
+`assets/scrolly/`.
 
 Two rules run through every phase:
 
 1. **No typed numbers.** Every figure on the page is read from a data file the pipeline writes (JSON). The page
    only formats it. A number that is missing shows `[P]`, never a guess.
-2. **No unsourced context.** Every fact that does not come from the pipeline comes from a source in the ledger
-   (`references/research-ledger.md`). Until it does, it is a visible `[Context, sourced later: ...]` stand-in.
+2. **Only what was built.** Every statement comes from the project's own outputs: a data file, a record, a report,
+   or a source those outputs already cite (with the citation). Nothing is researched for the story. A chapter that
+   needs a fact the project has not produced is cut or rewritten, or the fact goes back to the pipeline as a
+   request. It never becomes a stand-in or a guess.
 
 ## Phase 1 · Brief
 
@@ -31,20 +33,26 @@ Write down, before anything else:
   comes from. A figure with no field becomes a request to the pipeline owner, not a number in the page.
 - **5 to 7 chapters,** each with one thing the reader sees or does on the stage. Use a different interaction per
   chapter, such as scrubbing a parameter, flying to a place, a clickable chart or a before-and-after.
+- **Every step changes what the stage shows,** not only where it looks: a new layer, a new parameter value, an
+  outline, a different quantity. Write the stage state of each step in a table (step, layer, parameter, view) before
+  writing copy. Two steps in a row with the same layer are a fault: merge them, or move the second into a plain
+  figure. A map that only zooms in and out between the same picture tells the reader nothing new.
+- **Inventory what the pipeline already has** that the stage could show (each layer, table and record, and its
+  caveat) before choosing chapters. The best chapters often show outputs that exist but were never drawn.
 - **The stage:** a map when position matters (`assets/scrolly/maplibre-stage.js`). Otherwise use a chart, or a
   normal static figure. A story does not need a scrolling stage for every chapter.
 - **The close:** where the reader goes next, such as an explorer page, a method page or a contact.
 
 When the request is vague, propose the brief and ask once before building. A story is costly to redo.
 
-## Phase 2 · Numbers and context
+## Phase 2 · Numbers
 
 - **Computed numbers.** Read the data files and note each field, its unit, and what it does and does not count,
   such as a total that includes permanent water. A figure that misleads a general reader, like a total that mixes
   categories, goes back to the pipeline as a request for the right field. The page never does the arithmetic.
-- **Context.** Research with `references/research-ledger.md`: newest events first, one source object per fact
-  with its date and denominator, and blocked fetches reported to the user. Without time or access for research,
-  write stand-ins and list them in the delivery summary.
+- **Context** comes from the project's own documents (requirements, reports, data cards) and the sources they
+  cite. Quote it with the document it came from. If the story seems to need more, say so to the user and propose a
+  narrower chapter instead.
 
 ## Phase 3 · Narrative and copy
 
@@ -90,10 +98,11 @@ mount effect.
 
 ## Phase 6 · Test and QA
 
-1. Serve the site and run `node scripts/qa-scrolly.cjs <url> --figures "<chart selectors>"` from a folder with
-   Playwright installed (`npm i playwright`). It steps through every step at 1440×1000, 390×844 and 320×780,
-   screenshots each one, and fails on sideways scroll, console errors, or a card that does not fit.
-   `QA_IGNORE=host1,host2` skips console errors from hosts blocked in a sandbox.
+1. Serve the site and run `node scripts/qa-scrolly.mjs <out dir> <url> --figures "<chart selectors>"`. It needs
+   Node 22 or later and a local Chrome (set `CHROME` if it is not at the macOS default), and no npm install. It
+   steps through every step at 1440×1000, 390×844 and 320×780, screenshots each one, and fails on sideways scroll,
+   console errors, or a card that does not fit. `QA_IGNORE=host1,host2` skips console errors from hosts blocked in
+   a sandbox.
 2. **Read every screenshot.** The checks do not see a hidden subject, a clipped label or an unreadable colour.
 3. Probe states, not only pixels. After each interaction, assert the property that carries the meaning, such as
    the right layer being visible or a status outline surviving selection.
@@ -104,13 +113,13 @@ mount effect.
 
 Work on a branch. Merge the main branch in, run all checks again, push the branch, open a PR, and **merge only
 when the user approves**. After the merge, run the QA against the live URL. Tell the user what was verified, what
-could not be (a blocked CDN, a map that did not load in a sandbox), and what is still `[P]` or a stand-in.
+could not be (a blocked CDN, a map that did not load in a sandbox), and what is still `[P]`.
 
 ## Delivery summary
 
 - The page URL(s), the branch or PR, and the merge status.
 - Figures shown, each with its data field. Requests made to the pipeline owner.
-- Stand-ins and `[P]` markers still visible, and what would close each one.
+- `[P]` markers still visible, and the pipeline request that would close each one.
 - QA results per width, and anything checked only by reading screenshots.
 
 ## Files
@@ -122,6 +131,5 @@ could not be (a blocked CDN, a map that did not load in a sandbox), and what is 
 | `assets/story-template.html` | Starter page: markup, `data-n` filling, `[P]`, progress bar, a map stage |
 | `references/scrollytelling.md` | Stage forms, layout, phone rules, honesty rules, QA traps |
 | `references/copy-rules.md` | Voice, banned words and frames, chapter text structure |
-| `references/research-ledger.md` | Researching context: search order, source objects, blocked fetches |
 | `scripts/check-copy.mjs` | Copy linter (from interactivedatastory, plus project word lists) |
-| `scripts/qa-scrolly.cjs` | Scroll QA at three widths, with the card-fit check |
+| `scripts/qa-scrolly.mjs` | Scroll QA at three widths over Chrome's DevTools protocol, with the card-fit check |
