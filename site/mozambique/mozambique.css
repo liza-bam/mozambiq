@@ -94,7 +94,7 @@ ul.exposure { list-style: none; margin: 0; padding: 0; display: grid; grid-templ
 .card summary { cursor: pointer; padding: var(--s3) var(--s4); font-weight: 700; font-size: var(--t-l); }
 .card > div { padding: 0 var(--s4) var(--s4); display: flex; flex-direction: column; gap: var(--s2); font-size: var(--t-s); color: var(--ink-2); }
 .card p { margin: 0; }
-.card pre { margin: 0; padding: var(--s3); background: var(--hover); border-radius: var(--radius); overflow-x: auto; font: var(--t-s)/1.5 var(--font-mono); color: var(--ink); }
+.card pre { margin: 0; padding: var(--s3); background: var(--hover); border-radius: var(--radius); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--t-s)/1.5 var(--font-mono); color: var(--ink); }
 .card .p { font-weight: 600; color: var(--warn-ink); }
 .notes h2 { margin: 0 0 var(--s2); font-size: var(--t-l); font-weight: 700; }
 .limits, .sources { margin: 0; padding-left: 18px; font-size: var(--t-s); color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; }

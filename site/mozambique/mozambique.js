@@ -58,14 +58,14 @@
     const sdk = M.versions["crc-sdk (M1)"];
     const body = [];
     if (M.crc) {
-      body.push(`<p>The flood depths come from one call to Climate Risk Commons (crc-sdk ${esc(M.crc.sdk_version)}):</p>`);
+      body.push(`<p>Climate Risk Commons (crc-sdk ${esc(M.crc.sdk_version)}) reads these flood maps with one call:</p>`);
       body.push(`<pre><code>${esc(M.crc.call)}</code></pre>`);
       body.push(`<p>Checked on ${esc(day(M.crc.checked_on))}: all ${int(M.crc.matched_pixels)} pixels it returned match ${esc(M.crc.compared_with)}.</p>`);
     } else {
       body.push(`<p>The flood depths are read from the ${esc(jrc.short)} through Climate Risk Commons (crc-sdk ${esc(sdk)}), in one call, and checked pixel by pixel against an independent reader.</p>`);
       body.push(`<p><span class="p">[P]</span> The exact call and the check's figures appear here once the page generator writes them.</p>`);
     }
-    body.push(`<p>Everything else on this page, the images, the areas and the chart, is generated from that read and the stage ${esc(M.record.id.toUpperCase())} record; no number is typed by hand. `
+    body.push(`<p>Reading the whole country through Climate Risk Commons is slow, so the images, the areas and the chart are drawn from the same published files by that independent reader, and generated from them and the stage ${esc(M.record.id.toUpperCase())} record; no number is typed by hand. `
       + `<a href="${esc(M.how_computed)}" target="_blank" rel="noopener">How computed ↗</a> · <a href="${esc(M.generator)}" target="_blank" rel="noopener">The generator ↗</a></p>`);
     $("how-made-body").innerHTML = body.join("");
   }

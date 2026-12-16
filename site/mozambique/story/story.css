@@ -79,7 +79,7 @@ ul.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template
 details.code { border: 1px solid var(--rule-2); border-radius: 8px; background: var(--surface); }
 details.code summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: var(--t-s); min-height: 44px; display: flex; align-items: center; }
 details.code > div { padding: 0 14px 12px; display: flex; flex-direction: column; gap: 8px; }
-details.code pre { margin: 0; padding: 12px; background: var(--hover); border-radius: var(--radius); overflow-x: auto; font: var(--t-s)/1.5 var(--font-mono); color: var(--ink); }
+details.code pre { margin: 0; padding: 12px; background: var(--hover); border-radius: var(--radius); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--t-s)/1.5 var(--font-mono); color: var(--ink); }
 .btn { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px;
   background: var(--ink); color: var(--page); font-weight: 600; font-size: var(--t-s); }
 .btn:hover { text-decoration: none; background: var(--c4); }

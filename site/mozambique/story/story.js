@@ -67,8 +67,9 @@
 
   {
     const sdk = M.versions["crc-sdk (M1)"];
-    $("crc-text").textContent = `Every flood depth in this story comes from the ${jrc.short} (${jrc.provider}), read through Climate Risk Commons in a single call. `
-      + `A second, independent reader checked the result before anything was drawn, and every figure here is generated from that read: none is typed by hand.`;
+    $("crc-text").textContent = `Every flood depth in this story comes from the ${jrc.short} (${jrc.provider}). Climate Risk Commons reads them with the single call below, `
+      + `and a second, independent reader of the published files returned the same depths. Reading the whole country through Climate Risk Commons is slow, so the maps and figures here are drawn from those same published files `
+      + `by that independent reader, and generated from them and the stage records: none is typed by hand.`;
     const tiles = [["1", "call to crc-sdk"], [sdk, "crc-sdk version"]];
     if (M.crc) tiles.push([int(M.crc.matched_pixels), "pixels matched"], [day(M.crc.checked_on), "checked on"]);
     else tiles.push(["[P]", "pixels matched (from the check record)"], [day(M.built_at), "page data built"]);
