@@ -45,7 +45,7 @@ const area = META.computed.periods["100"].area_km2.toLocaleString("en-GB");
 check("the panel states the 100-year area from meta.json", (await ev("document.getElementById('rp-figure').textContent")).includes(`${area} km²`), area);
 check("the legend has the publisher's four depth classes", (await ev("document.querySelectorAll('#legend .row').length")) === 4 + 2);
 const s0 = LAYERS.sources[0];
-check("each layer shows when its data was added, and Draft", (await ev("document.querySelectorAll('#layers li').length")) === 3 && (await ev("document.getElementById('layers').textContent")).includes("Data added 15 Dec 2026") === (s0.added === "2026-12-15") && (await ev("document.querySelectorAll('#layers .status').length")) === 3);
+check("three layers to switch, and each source shows when its data was added, and Draft", (await ev("document.querySelectorAll('#layers li').length")) === 3 && (await ev("document.querySelectorAll('#sources li').length")) === 3 && (await ev("document.getElementById('sources').textContent")).includes("Data added 15 Dec 2026") === (s0.added === "2026-12-15") && (await ev("document.querySelectorAll('#sources .status').length")) === 3);
 const mapOk = await ev("!!window.__mozambique.map() && !!window.__mozambique.map().getLayer('depth-country')");
 check("the map drew the country depth layer", mapOk);
 if (mapOk) check("the country depth and water layers are visible, the Chókwè ones hidden", (await ev("['depth-country','water-country','depth-chokwe','water-chokwe'].map((l) => window.__mozambique.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,visible,none,none");
@@ -53,7 +53,7 @@ await shot("mozambique-1440");
 await ev("document.querySelector('#rp button[data-id=\"500\"]').click()");
 await sleep(800);
 check("choosing 500 years changes the legend and the figure", (await ev("document.getElementById('legend').textContent")).includes("1 in 500 years") && (await ev("document.getElementById('rp-figure').textContent")).includes(META.computed.periods["500"].area_km2.toLocaleString("en-GB")));
-await ev("document.querySelector('#view button[data-id=\"chokwe\"]').click()");
+await ev("document.getElementById('to-chokwe').click()");
 await sleep(2500);
 if (mapOk) {
   check("the Chókwè view shows the 90 m layers", (await ev("['depth-country','depth-chokwe','water-chokwe'].map((l) => window.__mozambique.map().getLayoutProperty(l, 'visibility')).join()")) === "none,visible,visible");
@@ -61,6 +61,7 @@ if (mapOk) {
   const ctr = JSON.parse(c);
   check("the map moved to Chókwè and Guijá", ctr.lng > 32.5 && ctr.lng < 33.5 && ctr.lat > -25 && ctr.lat < -24, ctr);
 }
+check("the Chókwè view says so in the panel", (await ev("window.__mozambique.state.view")) === "chokwe" && (await ev("document.getElementById('to-chokwe').textContent")).startsWith("Back"));
 await shot("mozambique-chokwe-1440");
 await ev("document.querySelector('#layers input[data-group=water]').click()");
 check("the permanent-water layer can be turned off", !mapOk || (await ev("window.__mozambique.map().getLayoutProperty('water-chokwe', 'visibility')")) === "none");

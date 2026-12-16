@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the rivers reach the sea: Mozambique river floods (draft story)</title>
+<meta name="description" content="Draft. A scrolling story on where Mozambique's rivers flood, how often and by how much, from the JRC global river flood maps, checked against Climate Risk Commons.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/scrolly/scrolly.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="../../shared/site-header.css">
+</head>
+<body>
+<!-- Mozambique river flood, story. Reads the same files as the map page (../data/meta.json and ../data/layers.json,
+     written by python -m flood_lab.page_mozambique); no number is typed here: every figure is a <span data-n>
+     filled from meta.json. Text in [square brackets] stands in for outside context, to be researched and sourced.
+     Scroll engine: ../../shared/scrolly/ (framework-free; method after StanAlt/interactivedatastory, MIT).
+     Decisions: docs/flood/work-items/mozambique-page-redesign.md. -->
+<header class="top" data-project="mozambique">
+  <div class="top-right"><span class="draft-badge">Draft</span></div>
+</header>
+<script src="../../shared/site-header.js"></script>
+<div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+
+<!-- 1. Title card: the only dark screen -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow">A data story · Mozambique river floods</p>
+    <h1 id="hero-title">Where the rivers reach the sea</h1>
+    <p class="hero-lede"><span class="standin">[Context, sourced later: the large rivers that cross into Mozambique from its neighbours on their way to the Indian Ocean.]</span>
+      This story maps where they flood, how often, and what it could mean for the people who live beside them.</p>
+    <div class="hero-figure">
+      <span class="big"><span data-n="land:default"></span> km²</span>
+      <span class="what">of <span class="land-word">land under water</span> in a river flood that comes once in <span data-n="rp:default"></span> years</span>
+    </div>
+    <p class="hero-note land-missing" hidden>[P] Includes permanent lakes and rivers until the land-only figures are generated.</p>
+    <p class="hero-note" id="disclaimer"></p>
+    <a class="scroll-cue" href="#chapter-2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>Scroll to start</a>
+  </div>
+  <div class="hero-map"><img id="hero-img" alt="Mozambique with the once-in-100-years river flood drawn in light blue"></div>
+</section>
+
+<section class="scrolly" aria-label="The story, told over a map">
+  <div class="scrolly-stage">
+    <div id="map" role="img" aria-label="Map of Mozambique showing modelled river flood depth; it changes with the story"></div>
+    <p class="stage-chip" id="stage-chip" aria-live="polite"></p>
+    <p class="stage-msg" id="stage-msg" role="status"></p>
+  </div>
+
+  <div class="scrolly-steps">
+    <!-- 2. Where the rivers flood -->
+    <div class="scrolly-step" id="chapter-2" data-rp="min" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 2 · Where the rivers flood</p>
+        <h2>Blue is where the river flood maps put water</h2>
+        <p>In a flood that comes once in <span data-n="rp:min"></span> years on average, <b><span data-n="land:min"></span> km²</b> of <span class="land-word">land</span> is under water. Darker blue is deeper.</p>
+      </div>
+    </div>
+    <div class="scrolly-step" data-rp="default" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 2 · Where the rivers flood</p>
+        <p>Once in <span data-n="rp:default"></span> years: <b><span data-n="land:default"></span> km²</b>. Most of the water sits on a few wide floodplains in the centre and the south.</p>
+      </div>
+    </div>
+    <div class="scrolly-step" data-rp="max" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 2 · Where the rivers flood</p>
+        <p>Once in <span data-n="rp:max"></span> years, the rarest flood on the map: <b><span data-n="land:max"></span> km²</b>.</p>
+      </div>
+    </div>
+
+    <!-- 3. How often, how much -->
+    <div class="scrolly-step" data-rp="default" data-view="country" data-chart="1">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 3 · How often, how much</p>
+        <h2>A rarer flood reaches more land, but less than you might expect</h2>
+        <p>The most frequent flood on the map covers <b><span data-n="land:min"></span> km²</b>; the rarest, <b><span data-n="land:max"></span> km²</b>. Rarer floods add land, but far less than their rarity suggests: the same floodplains fill first.</p>
+        <div class="bars" id="bars" role="group" aria-label="Pick a return period"></div>
+        <p class="fine">Land under water, km², by return period in years. Bars start at zero. Click a bar to see it on the map.</p>
+        <p class="fine land-missing" hidden>[P] Bars include permanent lakes and rivers until the land-only figures are generated.</p>
+      </div>
+    </div>
+
+    <!-- 4. Chókwè and Guijá -->
+    <div class="scrolly-step" data-rp="default" data-view="chokwe">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 4 · A closer look</p>
+        <h2 id="chokwe-title"></h2>
+        <p id="chokwe-text"></p>
+        <p class="placeholder">[P] Next: the satellite view of the 2026 flood laid over this map, to see how well the published map did here.</p>
+      </div>
+    </div>
+
+    <!-- 5. What this map leaves out -->
+    <div class="scrolly-step" data-rp="default" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 5 · What this map leaves out</p>
+        <h2>Read it as a screen, not a forecast</h2>
+        <ul class="limits" id="limits"></ul>
+      </div>
+    </div>
+
+    <!-- 6. How it was made -->
+    <div class="scrolly-step" data-rp="default" data-view="chokwe">
+      <div class="scrolly-card wide">
+        <p class="kicker">Chapter 6 · How it was made</p>
+        <h2>One call to Climate Risk Commons. Checked pixel by pixel.</h2>
+        <p id="crc-text"></p>
+        <ul class="tiles" id="crc-tiles"></ul>
+        <details class="code" id="crc-code"><summary>Show the code</summary><div id="crc-code-body"></div></details>
+        <p class="fine" id="crc-links"></p>
+      </div>
+    </div>
+
+    <!-- 7. What comes next -->
+    <div class="scrolly-step" data-rp="default" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 7 · What comes next</p>
+        <h2>From where the water goes to who is in its way</h2>
+        <p>People, buildings and cropland inside these floods, counted for the whole country. Later stages model the Limpopo around Chókwè in detail.</p>
+        <ul class="tiles" id="exposure"></ul>
+        <p class="fine" id="exposure-note"></p>
+        <a class="btn" href="../">Explore the flood map yourself</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <h2>Sources</h2>
+  <ul class="sources" id="sources"></ul>
+  <p class="fine" id="foot"></p>
+  <p class="fine">Scroll method after <a href="https://github.com/StanAlt/interactivedatastory" target="_blank" rel="noopener">StanAlt/interactivedatastory ↗</a> (MIT).</p>
+</footer>
+
+<script src="../../shared/scrolly/scrolly.js"></script>
+<script src="../../shared/scrolly/maplibre-stage.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

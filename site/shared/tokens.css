@@ -14,6 +14,9 @@
   --ok: #1f7a4d; --bad: #b42318;
   /* data: one sequential blue in five ordinal classes, the storm-report orange, no-value grey */
   --c0: #86b6ef; --c1: #5598e7; --c2: #2a78d6; --c3: #1c5cab; --c4: #0d366b;
+  /* the same depth classes on a dark background, deeper is lighter (the Mozambique story's title card image,
+     drawn by flood_lab.page_mozambique); only the dark-on-light classes above are used on live maps */
+  --c1-dark: #3d6fb0; --c2-dark: #5b93dd; --c3-dark: #8fc0ff; --c4-dark: #d4e7ff;
   --report: #eb6834; --nodata: #c3c2b7;
 
   /* type */

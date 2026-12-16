@@ -17,6 +17,8 @@ Three kinds of reader, three layers. Every page belongs to one layer of one proj
   Requirement IDs (FD4, FS6, C-2), repository paths and source citations belong in Evidence or Method.
 - Every figure on an Analyse page carries a small "How computed ↗" link into Evidence or Method. The explanation stays
   one click away and never stands between the reader and the answer.
+- Exception (owner, 15 Dec 2026): the Mozambique page (`site/mozambique/`, and its story) may show the crc-sdk call in a
+  collapsed "How this map was made" card, because demonstrating Climate Risk Commons is one of its purposes.
 - What already holds everywhere, and does not change: every number is generated from records, never typed; limits are
   stated beside the numbers they qualify; placeholders carry [P]; drafts say Draft.
 

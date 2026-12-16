@@ -6,6 +6,7 @@ One card per source whose facts were read from the primary source (FS6). Require
 
 | Source | Level (FS7) | Confirmed | Differs | Not checked | Not applicable | Stage |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [CBS StatLine, Regionale kerncijfers Nederland (table 70072ned): land area of the Netherlands, 2026](cbs-netherlands-area.md) | facts checked: 1 confirmed, 7 read with no claim, 1 not checked | 8 | 0 | 1 | 0 | M4 |
 | [Census block groups, 2010 and 2020 vintages (TIGERweb map services), Kings County](census-block-groups.md) | facts checked: 6 read with no claim, 1 not checked | 6 | 0 | 1 | 1 | F8 |
 | [COD-AB Mozambique administrative boundaries (HDX cod-ab-moz)](cod-ab-mozambique.md) | facts confirmed (7 read with no claim) | 8 | 0 | 0 | 0 | M1 |
 | [Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)](copernicus-dem-glo30.md) | facts checked: 1 confirmed, 4 read with no claim, 3 not checked | 5 | 0 | 3 | 0 | M3 |

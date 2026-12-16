@@ -13,8 +13,14 @@ and ADM1 (``flood_lab.mozambique.boundary``, cached copy) and the stage M1 recor
 - ``country_water.png``, ``chokwe_water.png``: the publisher's permanent water bodies;
 - ``provinces.geojson``: the 11 provinces' outlines, simplified for display, and a label point each;
 - ``layers.json``: the page's manifest of sources and layers (not ``site/layers.json``);
+- ``story_hero_country_rp100.png``: the 100-year country image again, in the dark-background
+  classes ``--c1-dark`` to ``--c4-dark`` (the story's title card only);
 - ``meta.json``: every number the page states, the disclaimer, the limitations and a reference
   value the tests and the smoke test reproduce through the page.
+
+It also reads the stage M2 record ``site/flood/tests/records/m2.json`` (exposure), the facts file
+``src/flood_lab/facts/cbs-netherlands-area.toml`` (the comparison area) and the source of
+``flood_lab.sources.jrc_mozambique`` (the crc-sdk call shown on the page).
 
 Transformation statement:
 
@@ -44,16 +50,28 @@ Transformation statement:
 8. Dates per source: ``added`` is the day its first data file was first committed, ``updated``
    the day any of its data files last changed; today (UTC) when a file is new or differs from
    the last commit.
+9. Land: ``land_km2`` is ``area_km2`` less ``area_in_permanent_water_km2`` (both rounded), per
+   period. In the Chókwè box, ``chokwe_land_km2`` sums the areas of its wet pixels (centre inside
+   ADM0) outside the permanent-water mask, with the pixel areas of step 6.
+10. Comparison: ``reference_ratio`` is ``land_km2`` over the reference area's km², rounded to one
+   decimal; the reference area is read from its facts file's ``land_area`` passage.
+11. Exposure: the national rows of the M2 record (``tables.national_by_period``, variant
+   ``EXPOSURE_VARIANT``), rounded to whole numbers. Infrastructure was not computed in M2.
+12. The crc-sdk call: the statements of ``read_piece`` in ``flood_lab.sources.jrc_mozambique``
+   from the ``select`` to the ``read``, as written there (dedented); ``matched_pixels`` is the
+   M1 record's crc-sdk row count on check 0's box, which equals the reader's.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import re
 import struct
 import subprocess
+import textwrap
 import time
 import zlib
 from collections.abc import Iterable, Sequence
@@ -65,13 +83,25 @@ import numpy as np
 from lab_common.io import write_text_atomic
 
 from . import paths
+from .facts import load as load_facts
+from .mozambique import CHOKWE_EVENT_YEARS, jrc_files
 from .mozambique import boundary as moz_boundary
-from .mozambique import jrc_files
 from .reference.jrc_maps import PERIODS, Tiff, as_depths, depth_name
 
 OUT = paths.ROOT / "site" / "mozambique" / "data"
 TOKENS = paths.ROOT / "site" / "shared" / "tokens.css"
 RECORD = paths.RECORDS / "m1.json"
+M2_RECORD = paths.RECORDS / "m2.json"
+#: the M2 figures shown: the record's main table (MZ2, "National, by return period (all depths)");
+#: the spurious-depth mask is not applied
+EXPOSURE_VARIANT = "all_depths"
+#: the familiar area beside the headline (work item G2)
+REFERENCE_FACTS = paths.FACTS / "cbs-netherlands-area.toml"
+REFERENCE_NAME = "the Netherlands' dry land"
+REFERENCE_PAGE = "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/70072ned/table"
+#: the code that read check 0's box through crc-sdk in M1, and its function
+CRC_CODE = paths.ROOT / "src" / "flood_lab" / "sources" / "jrc_mozambique.py"
+CRC_FUNCTION = "read_piece"
 TILES = ("ID152_S10_E30", "ID153_S20_E30", "ID163_S10_E40")
 #: pixels of 3 arc-seconds per side of a country cell (about 1 km)
 CELL = 11
@@ -82,6 +112,9 @@ EDGES = (1.0, 3.0, 10.0)
 CLASS_LABELS = ("under 1 m", "1 to 3 m", "3 to 10 m", "over 10 m")
 CLASS_TOKENS = ("--c1", "--c2", "--c3", "--c4")
 WATER_TOKEN = "--mute"
+#: the same classes for a dark background: the story's title card image only
+DARK_TOKENS = ("--c1-dark", "--c2-dark", "--c3-dark", "--c4-dark")
+STORY_HERO = "story_hero_country_rp100.png"
 #: share of a country cell's pixels in the permanent-water mask for the cell to show as water
 WATER_SHARE = 0.5
 SIMPLIFY_DEG = 0.005
@@ -407,10 +440,13 @@ def box_grid(mosaic: Mosaic, adm0: Any, box: Sequence[float]) -> dict[str, Any]:
     depths, water = mosaic.read(c0, r0, c1, r1)
     inside = _inside(adm0, mosaic, c0, r0, ~np.isnan(depths).all(axis=0) | water)
     classes = np.stack([classify(np.where(inside, d, np.nan)) for d in depths])
+    water &= inside
+    row_km2 = _row_areas(mosaic, r0, r1)[:, None]
     return {
         "classes": classes,
-        "water": water & inside,
+        "water": water,
         "wet_pixels": classes.astype(bool).sum(axis=(1, 2)),
+        "land_km2": [float((((k > 0) & ~water) * row_km2).sum()) for k in classes],
         "bounds": (
             mosaic.left + c0 * mosaic.dx,
             mosaic.top - r1 * mosaic.dy,
@@ -470,6 +506,110 @@ def git_dates(root: Path, files: Sequence[Path], today: str) -> dict[str, str]:
     return {"added": added, "updated": updated}
 
 
+# ---------------------------------------------------------------------------- facts, call, exposure
+def _shown(path: Path) -> str:
+    return str(path.relative_to(paths.ROOT)) if path.is_relative_to(paths.ROOT) else path.name
+
+
+def reference_area(path: Path = REFERENCE_FACTS) -> dict[str, Any]:
+    """The comparison area from its facts file: km² from the ``land_area`` passage."""
+    source = load_facts(path)
+    fact = source.fact("land_area")
+    if fact is None or fact.outcome != "confirmed":
+        raise ValueError(f"{path.name}: no confirmed land_area fact")
+    found = re.search(r'"Land_218":([0-9]+(?:\.[0-9]+)?)', fact.passage)
+    if not found:
+        raise ValueError(f"{path.name}: land_area passage names no Land_218 value")
+    value = float(found.group(1))
+    return {
+        "name": REFERENCE_NAME,
+        "km2": int(value) if value.is_integer() else value,
+        "source_title": "CBS, Statistics Netherlands: Regionale kerncijfers Nederland, land, 2026",
+        "source_url": REFERENCE_PAGE,
+        "read_on": source.checked_on,
+        "facts": _shown(path),
+    }
+
+
+def crc_call(path: Path = CRC_CODE, function: str = CRC_FUNCTION) -> dict[str, Any]:
+    """The crc-sdk call as written in ``function``: from the statement that calls ``select``
+    to the one that calls ``read``, dedented (statement step 12)."""
+    text = path.read_text(encoding="utf-8")
+    tree = ast.parse(text)
+    node = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == function)
+
+    def calls(stmt: ast.stmt, attr: str) -> bool:
+        return any(
+            isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr == attr
+            for c in ast.walk(stmt)
+        )
+
+    statements = [s for s in ast.walk(node) if isinstance(s, ast.Assign)]
+    first = next(s for s in statements if calls(s, "select"))
+    last = next(s for s in statements if calls(s, "read") and s.lineno > first.lineno)
+    lines = text.splitlines()[first.lineno - 1 : last.end_lineno]
+    return {
+        "call": textwrap.dedent("\n".join(lines)),
+        "file": _shown(path),
+        "function": function,
+        "lines": [first.lineno, last.end_lineno],
+    }
+
+
+EXPOSURE_ITEMS = (
+    ("people", "People", "people"),
+    ("buildings", "Buildings", "buildings"),
+    ("cropland", "Cropland (ha)", "cropland_ha"),
+)
+
+
+def exposure(m2: dict[str, Any]) -> dict[str, Any]:
+    """National exposure per period from the M2 record (statement step 11)."""
+    table = m2["tables"]["national_by_period"]
+    flagged = m2["numbers"]["coverage"]["flagged"]
+    items: list[dict[str, Any]] = [
+        {
+            "id": item_id,
+            "label": label,
+            "values": {str(p): round(table[str(p)][EXPOSURE_VARIANT][key]) for p in PERIODS},
+            "path": f"tables.national_by_period.<rp>.{EXPOSURE_VARIANT}.{key}",
+        }
+        for item_id, label, key in EXPOSURE_ITEMS
+    ]
+    items.append(
+        {
+            "id": "infrastructure",
+            "label": "Infrastructure",
+            "status": "not computed",
+            "note": "Not computed in stage M2: the infrastructure cross-check was cut.",
+        }
+    )
+    caveats = [
+        "Counts are per map pixel of about 90 m: everything in a pixel counts as in water when the "
+        "map gives it a depth. Permanent lakes and rivers are left out.",
+    ]
+    if flagged:
+        caveats.append(
+            f"Buildings in {', '.join(flagged)} are undercounted: the building footprints used "
+            "(Google Open Buildings v3) are largely missing there."
+        )
+    caveats.append(
+        "Cropland is all cropland, rice not separated: no open map of rice fields was found."
+    )
+    return {
+        "status": "done",
+        "stage": m2["id"].upper(),
+        "record": {"id": m2["id"], "file": "site/flood/tests/records/m2.json"},
+        "created_at": m2["created_at"],
+        "variant": EXPOSURE_VARIANT,
+        "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
+        "permanent_water": "excluded",
+        "buildings_incomplete_in": list(flagged),
+        "caveats": caveats,
+        "items": items,
+    }
+
+
 # ---------------------------------------------------------------------------- the build
 def _at(document: Any, path: str) -> Any:
     for part in path.split("."):
@@ -490,6 +630,7 @@ def build(
     jrc_root: Path | None = None,
     record_path: Path = RECORD,
     out: Path = OUT,
+    m2_path: Path = M2_RECORD,
     tokens_path: Path = TOKENS,
     root: Path = paths.ROOT,
 ) -> dict[str, Any]:
@@ -500,9 +641,13 @@ def build(
     if list(numbers["tiles_meeting_adm0"]) != list(TILES):
         raise ValueError(f"M1 names tiles {numbers['tiles_meeting_adm0']}, this page {TILES}")
     found = moz_boundary.load(live=False)
-    colours = token_colours(tokens_path.read_text(encoding="utf-8"), [*CLASS_TOKENS, WATER_TOKEN])
+    m2 = json.loads(m2_path.read_text(encoding="utf-8"))
+    colours = token_colours(
+        tokens_path.read_text(encoding="utf-8"), [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS]
+    )
     depth_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS]
     water_palette = [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)]
+    dark_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in DARK_TOKENS]
 
     mosaic = Mosaic(jrc_root)
     try:
@@ -542,6 +687,9 @@ def build(
             put(name, _image(grid["classes"][k], repeats, depth_palette))
             files[str(p)] = name
         put(f"{view}_water.png", _image(grid["water"].astype(np.uint8), repeats, water_palette))
+        if view == "country":
+            k = PERIODS.index(DEFAULT_PERIOD)
+            put(STORY_HERO, _image(grid["classes"][k], repeats, dark_palette))
         views[view] = {
             "files": files,
             "water": f"{view}_water.png",
@@ -682,15 +830,33 @@ def build(
     ]
     for item in from_record:
         item["value"] = _at(record, item["path"])
-    per_period = {
-        str(p): {
+    reference = reference_area()
+    per_period: dict[str, dict[str, Any]] = {}
+    for k, p in enumerate(PERIODS):
+        area = round(float(country["area_km2"][k]))
+        in_water = round(float(country["area_in_water_km2"][k]))
+        per_period[str(p)] = {
             "wet_pixels": int(country["wet_pixels"][k]),
             "wet_cells_1km": int(np.count_nonzero(country["classes"][k])),
-            "area_km2": round(float(country["area_km2"][k])),
-            "area_in_permanent_water_km2": round(float(country["area_in_water_km2"][k])),
+            "area_km2": area,
+            "area_in_permanent_water_km2": in_water,
+            "land_km2": area - in_water,
+            "reference_ratio": round((area - in_water) / reference["km2"], 1),
             "chokwe_wet_pixels": int(chokwe["wet_pixels"][k]),
+            "chokwe_land_km2": round(chokwe["land_km2"][k]),
         }
-        for k, p in enumerate(PERIODS)
+    reference["ratio_100"] = per_period[str(DEFAULT_PERIOD)]["reference_ratio"]
+    test_box = record["tables"]["test_box"]
+    if not (test_box["agree"] and test_box["rows_crc_sdk"] == test_box["deliverable_reader"]):
+        raise ValueError("M1 record: crc-sdk and the reader differ on check 0's box")
+    crc = {
+        **crc_call(),
+        "sdk_version": record["software"]["crc-sdk"],
+        "matched_pixels": test_box["rows_crc_sdk"],
+        "matched_path": "tables.test_box.rows_crc_sdk",
+        "box": test_box["bounds"],
+        "compared_with": "the lab's independent reader of the publisher's files",
+        "checked_on": record["created_at"][:10],
     }
     meta = {
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -717,8 +883,17 @@ def build(
                 f"{EARTH_RADIUS_KM} km",
                 "area_in_permanent_water_km2": "the part of area_km2 in the publisher's "
                 "permanent-water mask",
+                "land_km2": "area_km2 less area_in_permanent_water_km2",
+                "reference_ratio": "land_km2 over reference_area.km2, one decimal",
+                "chokwe_wet_pixels": "wet pixels in the Chókwè box whose centre is inside ADM0",
+                "chokwe_land_km2": "the areas of those pixels outside the permanent-water mask",
             },
         },
+        "reference_area": reference,
+        "crc": crc,
+        "exposure": exposure(m2),
+        "chokwe_events": list(CHOKWE_EVENT_YEARS),
+        "story_hero": STORY_HERO,
         "parameters": {
             "cell_pixels": CELL,
             "chokwe_box": list(CHOKWE),
@@ -757,10 +932,11 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
     meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
     record = json.loads((root / meta["record"]["file"]).read_text(encoding="utf-8"))
     tokens = (tokens_path or root / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
-    colours = token_colours(tokens, [*CLASS_TOKENS, WATER_TOKEN])
+    colours = token_colours(tokens, [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS])
     palettes = {
         "depth": [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS],
         "water": [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)],
+        "dark": [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in DARK_TOKENS],
     }
     found: list[str] = []
     named = {"layers.json", "meta.json"}
@@ -789,6 +965,19 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
                 found.append(f"{where}/{name}: size {png_size(png)}, the manifest says {size}")
             if png_palette(png) != palettes[layer["group"]]:
                 found.append(f"{where}/{name}: palette differs from site/shared/tokens.css")
+    hero = meta.get("story_hero")
+    if hero:
+        named.add(hero)
+        country = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
+        path, twin = data / hero, data / country["files"][str(DEFAULT_PERIOD)]
+        if not path.is_file():
+            found.append(f"missing: {where}/{hero}")
+        else:
+            png = path.read_bytes()
+            if twin.is_file() and png_size(png) != png_size(twin.read_bytes()):
+                found.append(f"{where}/{hero}: size differs from {twin.name}")
+            if png_palette(png) != palettes["dark"]:
+                found.append(f"{where}/{hero}: palette differs from the dark tokens")
     present = {p.name for p in data.iterdir() if p.is_file()}
     found += [f"not in layers.json: {where}/{n}" for n in sorted(present - named)]
     for item in meta["from_record"]:
