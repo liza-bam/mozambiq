@@ -157,6 +157,10 @@ From the live screenshots at 1440 and 390 px. Not fixed; the owner continues the
 
 1. Story, scrolled views: an empty band about 44 px high at the top of the screen. The stage is offset by the
    header height, but the header scrolls away (seen at 1440 and 390 px).
+   Two causes found 16 Dec 2026: (a) `--scrolly-top` is set to the header height in `story/story.css`, but the
+   header scrolls away, so it should be 0; (b) `site/shared/scrolly/scrolly.css` gives the first step `min-height:
+   90svh` (100svh on phones), so with the first step at mid-screen the stage has not reached its sticky position
+   yet: delete both `.scrolly-step:first-child` rules (fixed the same way in the scrolly-data-story skill).
 2. Chókwè and Guijá at 90 m (map page and story chapter 6): the depth image ends in a hard straight edge at the
    box's east side (33.5° E) while the flood plainly continues, which reads as a data edge. Options: draw the box
    outline at that zoom, keep the 1 km country layer visible outside the box, or soften the edge.
@@ -177,4 +181,33 @@ From the live screenshots at 1440 and 390 px. Not fixed; the owner continues the
    **Done 16 Dec 2026:** `meta.satellite` (scores with intervals, terrain-fill baseline, paired difference, from the M3
    record) and `satellite_outcomes_2216.png` (M3's outcome map re-spaced to Mercator rows); the story's chapter 4 has a
    second step that shows it in place of the depth layers, and "Look closer" states it in one sentence.
+
+7. Story at 320 x 780 (live site, checked 16 Dec 2026 in the browser): the chapter 6 card is 836 px tall, so its top
+   is cut off under the header (card top at -36 px); chapter 7 is 710 px and chapter 5 is 601 px, covering nearly all
+   of the map. Not seen at 390 px. Fix: split chapter 5's limits over two steps, shorten chapter 6 on phones (move the
+   paragraph after the tiles into "Show the code"), and let a card taller than about 60% of the viewport scroll inside
+   itself. Found with StanAlt's `qa-scrolly.cjs` (item 8).
+
+### From a review of StanAlt/interactivedatastory's build phases (16 Dec 2026)
+
+Its copy linter (`scripts/check-copy.mjs`) passes on the story as it was on 15 Dec; its scroll QA
+(`scripts/qa-scrolly.cjs`) runs on the story unchanged, given `--stages ".scrolly" --steps ".scrolly-step"`, and
+found item 7. Worth adopting (MIT; credit in the file header):
+
+8. **Scroll QA at three widths.** Add `qa-scrolly` (or the same loop in `tools/smoke-mozambique-story.mjs`): scroll
+   every step to mid-screen and screenshot at 1440 x 1000, 390 x 844 and 320 x 780; fail on sideways scroll or console
+   errors; also fail when an active card is taller than the viewport.
+9. **Copy linter in the checks**, on `site/mozambique/story/index.html` and `story.js` (and on any outside-context
+   text when item 4 is done): banned words, em dashes, "it's not X, it's Y", runs of three short sentences.
+10. **Chapter text structure:** each chapter gets a figure caption (definitions, period, what the figure does not
+    show, then "Source:") and a "Try this" line that tells the reader what to do ("Click the 500 bar and watch the
+    Zambezi delta").
+11. **"Read the chart values"**: a small table under the return-period bars (story chapter 3 and the map page), for
+    screen readers and for readers who want the numbers.
+12. **Animated title card from real data:** cycle the hero image through the return periods; plays on its own,
+    stops for good on the first pointer, key or scroll input, pauses off-screen; under reduced motion, instant steps
+    and a visible Pause button.
+13. **Social image** (1200 x 630, `og:image`) for the story and the map page, built by the generator from the hero
+    image and the headline figure, with its own template (not Acadia's).
+
 
