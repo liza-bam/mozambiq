@@ -434,6 +434,13 @@ flood-m5 *args:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.m5_domain_terrain {{args}}
     uv run python -m flood_lab.gallery
 
+# Mozambique M6: satellite inventory for 2000, 2013 and 2026, one extent layer per source (EMSR857, GFM,
+# UNOSAT, lab Landsat water maps; the Global Flood Database benchmark-only), the JRC GSW permanent-water
+# mask, and FLEXTH depth from each extent (called from the cache). `--fetch` first (about 1 GB)
+flood-m6 *args:
+    uv run --extra flood --with matplotlib --with opencv-python-headless==5.1.0.95 --with astropy==8.0.3 python -m flood_lab.checks.m6_truth_set {{args}}
+    uv run python -m flood_lab.gallery
+
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)
 flood-c1:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.c1_hazard
