@@ -39,12 +39,13 @@ def test_manifest_has_sources_and_layers_of_the_agreed_shape() -> None:
         assert source_keys <= set(s), s["id"]
         assert s["status"] == "draft" and s["origin"] == "crc-lab"
     ids = {s["id"] for s in MANIFEST["sources"]}
-    assert ids == {"jrc-flood-maps", "cod-ab-moz"}
+    assert ids == {"jrc-flood-maps", "cod-ab-moz", "crc-lab-story", "ghsl-pop", "copernicus-ems"}
     for layer in MANIFEST["layers"]:
         assert {"id", "source_id", "title", "bounds", "kind", "legend"} <= set(layer)
         assert ("file" in layer) != ("files" in layer), layer["id"]
         assert layer["source_id"] in ids
-    groups = {(x["group"], x["view"]) for x in MANIFEST["layers"]}
+    # the map page's layers; the story's are in group "story" (tests under "story v2")
+    groups = {(x["group"], x["view"]) for x in MANIFEST["layers"] if x["group"] != "story"}
     assert groups == {("depth", "country"), ("depth", "chokwe"), ("water", "country"),
                       ("water", "chokwe"), ("provinces", None)}  # fmt: skip
     for view in ("country", "chokwe"):
@@ -305,15 +306,16 @@ def test_crc_call_is_the_code_that_ran_and_the_count_is_the_records() -> None:  
 
 def test_exposure_is_the_m2_national_rows_and_infrastructure_has_no_value() -> None:  # G4
     e = META["exposure"]
-    assert e["status"] == "done" and e["stage"] == "M2" and e["variant"] == "all_depths"
-    assert e["permanent_water"] == "excluded" and "not applied" in e["spurious_depth_mask"]
+    # the variant every story layer uses (design §1.4)
+    assert e["status"] == "done" and e["stage"] == "M2" and e["variant"] == "spurious_masked"
+    assert e["permanent_water"] == "excluded" and e["spurious_depth_mask"].startswith("applied")
     table = M2["tables"]["national_by_period"]
     keys = {"people": "people", "buildings": "buildings", "cropland": "cropland_ha"}
     items = {it["id"]: it for it in e["items"]}
     assert list(items) == ["people", "buildings", "cropland", "infrastructure"]
     for item_id, key in keys.items():
         for p in PERIODS:
-            assert items[item_id]["values"][str(p)] == round(table[str(p)]["all_depths"][key])
+            assert items[item_id]["values"][str(p)] == round(table[str(p)]["spurious_masked"][key])
     assert "values" not in items["infrastructure"] and "value" not in items["infrastructure"]
     assert "not computed" in items["infrastructure"]["note"].lower()
     caveats = " ".join(e["caveats"])
@@ -357,16 +359,28 @@ def test_story_hero_images_are_the_country_images_in_the_dark_tokens() -> None: 
     assert sorted(map(int, files)) == PERIODS
     assert META["story_hero"] == files["100"] == pm.STORY_HERO
     tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
-    colours = pm.token_colours(tokens, pm.DARK_TOKENS)
+    colours = pm.token_colours(tokens, [*pm.DARK_TOKENS, pm.WATER_DARK_TOKEN])
     dark = [(0, 0, 0, 0)] + [(*pm.rgb(colours[t]), 255) for t in pm.DARK_TOKENS]
+    dark.append((*pm.rgb(colours[pm.WATER_DARK_TOKEN]), 255))
+    lake = pm.png_read((DATA / _layer("water-country")["file"]).read_bytes()) > 0
+    assert lake.any()
     for p in PERIODS:
         hero = (DATA / files[str(p)]).read_bytes()
         country = (DATA / _layer("depth-country")["files"][str(p)]).read_bytes()
         assert pm.png_palette(hero) == dark
         assert pm.png_size(hero) == pm.png_size(country)
-        assert (pm.png_read(hero) == pm.png_read(country)).all()  # same cells, other colours
+        h, c = pm.png_read(hero), pm.png_read(country)
+        assert (h[~lake] == c[~lake]).all()  # same cells, other colours
+        # F6: permanent water (Lake Niassa, Cahora Bassa) in its own colour, never a depth class
+        assert (h[lake] == len(dark) - 1).all()
     light = pm.token_colours(tokens, pm.CLASS_TOKENS)
     assert set(colours.values()).isdisjoint(light.values())
+
+
+def test_dark_index_draws_permanent_water_over_the_depth() -> None:  # F6
+    classes = np.array([[0, 1, 4], [2, 3, 0]], dtype=np.uint8)
+    water = np.array([[False, True, True], [False, False, True]])
+    assert pm.dark_index(classes, water).tolist() == [[0, 5, 5], [2, 3, 5]]
 
 
 # ---------------------------------------------------------------------------- social images
@@ -390,7 +404,13 @@ def test_social_image_lays_panels_side_by_side_on_the_background() -> None:
 
 def test_social_images_are_drawn_from_the_page_images_in_the_tokens() -> None:
     tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
-    names = [*pm.CLASS_TOKENS, pm.WATER_TOKEN, *pm.DARK_TOKENS, *pm.SOCIAL_BACKGROUND.values()]
+    names = [
+        *pm.CLASS_TOKENS,
+        pm.WATER_TOKEN,
+        *pm.DARK_TOKENS,
+        pm.WATER_DARK_TOKEN,
+        *pm.SOCIAL_BACKGROUND.values(),
+    ]
     palettes = pm.social_palettes(pm.token_colours(tokens, names))
     panels = pm.social_panels(DATA)
     assert set(META["social"]) == {"map", "story"}
@@ -434,9 +454,11 @@ def test_satellite_block_copies_the_m3_record() -> None:
         assert sat["scores"][k] == round(v, 3)
         assert sat["intervals"][k]["low"] <= sat["scores"][k] <= sat["intervals"][k]["high"]
     assert sat["terrain_fill"]["csi"] == round(s["terrain_fill"]["scores"]["csi"], 3)
-    # the page's colours are M3's
-    for _, key, _, token in pm.OUTCOMES:
-        assert m3check.MAP_TOKENS[key] == token
+    # the story's colours (design §2): a hit is the model's blue, a miss is ink (what the
+    # satellite saw), a false alarm the faint blue; M3's own figure keeps M3's colours
+    tokens = {key: token for _, key, _, token in pm.OUTCOMES}
+    assert tokens == {"hit": "--c3", "miss": "--obs", "false_alarm": "--c0"}
+    assert set(m3check.MAP_TOKENS) >= set(tokens)
 
 
 def test_satellite_image_keeps_m3s_hits_misses_and_false_alarms() -> None:
@@ -457,3 +479,214 @@ def test_satellite_image_keeps_m3s_hits_misses_and_false_alarms() -> None:
     )
     b = m3["numbers"]["figure_crop"]["bounds"]
     assert all(math.isclose(x, y, abs_tol=1e-8) for x, y in zip((w, s_, e, n), b, strict=True))
+
+
+# ---------------------------------------------------------------------------- story v2
+# design: docs/flood/work-items/mozambique-story-maps-design.md (§3 layers, §7 checks)
+STORY = META["story"]
+
+
+def _features(name: str) -> list[dict]:
+    return json.loads((DATA / name).read_text(encoding="utf-8"))["features"]
+
+
+def _story_layer(layer_id: str) -> dict:
+    return next(x for x in MANIFEST["layers"] if x["id"] == layer_id and x["group"] == "story")
+
+
+def test_story_totals_are_the_m2_record_clipped_to_the_country() -> None:
+    nat = M2["tables"]["national_by_period"]
+    checks = STORY["checks"]
+    assert STORY["variant"] == checks["variant"] == "spurious_masked"
+    for p in PERIODS:
+        c = checks["people_in_water"][str(p)]
+        assert c["here"] == c["record"] == round(nat[str(p)]["spurious_masked"]["people"], 3)
+    crop = checks["cropland_ha_in_water"]
+    assert crop["here"] == crop["record"] == round(nat["100"]["spurious_masked"]["cropland_ha"], 3)
+    pop = checks["people_total"]
+    assert abs(pop["here"] - M2["numbers"]["totals_national_adm0"]["people"]) < 1.0
+    # an unclipped layer (the whole bounding box, neighbours included) would be far above
+    assert STORY["people"]["by_period"]["100"]["total"] == round(
+        nat["100"]["spurious_masked"]["people"]
+    )
+
+
+@pytest.mark.parametrize("p", PERIODS)
+def test_people_circles_add_up_to_the_m2_record(p: int) -> None:  # design §7
+    block = STORY["people"]["by_period"][str(p)]
+    feats = _features(block["file"])
+    values = [f["properties"]["people"] for f in feats]
+    assert sum(values) == block["shown"] and len(feats) == block["cells"]
+    assert min(values) >= STORY["people"]["min_people"]
+    assert values == sorted(values, reverse=True)  # largest first: small circles drawn on top
+    record = round(M2["tables"]["national_by_period"][str(p)]["spurious_masked"]["people"])
+    assert block["total"] == block["record"] == record
+    # each circle is rounded to a whole person; what is not drawn is written as dropped
+    assert abs(block["shown"] + block["dropped"] - record) <= 0.5 * block["cells"] + 1
+    assert _story_layer("people-cells")["files"][str(p)] == block["file"]
+
+
+def test_cropland_squares_add_up_to_the_m2_record() -> None:  # design §7
+    c = STORY["cropland"]
+    feats = _features(c["file"])
+    assert sum(f["properties"]["ha"] for f in feats) == c["shown_ha"] and len(feats) == c["cells"]
+    record = round(M2["tables"]["national_by_period"]["100"]["spurious_masked"]["cropland_ha"])
+    assert c["total_ha"] == c["record_ha"] == record
+    assert abs(c["shown_ha"] + c["dropped_ha"] - record) <= 0.5 * c["cells"] + 1
+
+
+def test_province_shading_is_the_m2_table_and_the_share_is_written() -> None:  # design §4 (4b)
+    b = STORY["provinces"]
+    table = M2["tables"]["province_rp100"]
+    names = [r["name"] for r in b["ranked"]]
+    assert sorted(names) == sorted(META["provinces"]["names"])
+    for r in b["ranked"]:
+        assert r["people"] == round(table[r["name"]]["spurious_masked"]["total"]["people"])
+        assert r["class"] == int(np.digitize(r["people"], b["edges"][1:]))
+    people = [r["people"] for r in b["ranked"]]
+    assert people == sorted(people, reverse=True)
+    top = b["top"]
+    assert top["names"] == names[:4] and top["people"] == sum(people[:4])
+    assert b["national"] == round(
+        M2["tables"]["national_by_period"]["100"]["spurious_masked"]["people"]
+    )
+    assert top["share"] == round(top["people"] / b["national"], 3)
+    assert top["words"] == pm.share_words(top["people"] / b["national"])
+
+
+@pytest.mark.parametrize(
+    ("share", "words"),
+    [(0.837, "more than four in five"), (0.8, "four in five"), (0.41, "more than two in five")],
+)  # fmt: skip
+def test_share_words_round_down_to_fifths(share: float, words: str) -> None:
+    assert pm.share_words(share) == words
+    with pytest.raises(ValueError):
+        pm.share_words(0.05)
+
+
+def test_big_cells_sum_blocks_and_pad_the_edges() -> None:
+    from flood_lab.mozambique import story_layers as sl
+
+    v = np.arange(1, 1 + 5 * 3, dtype=float).reshape(5, 3)
+    out = sl.big_cells(v, big=2)
+    assert out.shape == (3, 2)
+    assert out.sum() == v.sum()
+    assert out[0, 0] == 1 + 2 + 4 + 5 and out[2, 1] == 15
+
+
+def test_hotspot_rule_is_reproducible_and_takes_one_per_province() -> None:
+    from flood_lab.mozambique import story_layers as sl
+
+    people = np.array([[9.0, 9.0, 1.0], [7.0, 0.0, 8.0]])
+    # by_province[r, c, k]: people of the cell in province k (slot 0: no province)
+    by = np.zeros((2, 3, 4))
+    by[0, 0, 1] = by[0, 1, 1] = 1.0  # two cells of 9 in province A: the tie goes to (0, 0)
+    by[1, 2, 1] = 1.0  # 8 in A as well: skipped
+    by[1, 0, 2] = 1.0  # 7 in B
+    by[0, 2, 3] = 1.0  # 1 in C
+    picked = sl.pick_hotspots(people, by, ["A", "B", "C"], n=3)
+    assert [(h["row"], h["col"], h["province"]) for h in picked] == [
+        (0, 0, "A"), (1, 0, "B"), (0, 2, "C")]  # fmt: skip
+    assert picked == sl.pick_hotspots(people.copy(), by.copy(), ["A", "B", "C"], n=3)
+
+
+def test_hotspots_in_meta_are_the_largest_cells_and_equal_the_circles() -> None:  # design §7
+    h = STORY["hotspots"]
+    places = h["places"]
+    assert [p["rank"] for p in places] == [1, 2, 3] and h["parameters"]["one_per"] == "province"
+    assert len({p["province"] for p in places}) == len(places)
+    circles = {f["properties"]["id"]: f["properties"]["people"]
+               for f in _features(STORY["people"]["by_period"]["100"]["file"])}  # fmt: skip
+    for p in places:
+        assert circles[f"r{p['cell']['row']}c{p['cell']['col']}"] == p["people"]
+        assert p["name"] == f"{p['district']}, {p['province']}"
+        assert p["province"] in META["provinces"]["names"]  # named from COD-AB, not typed
+        lay = _story_layer(f"hotspot-{p['rank']}")
+        assert lay["file"] == p["image"] and lay["frame_file"] == p["frame"]
+        w, s, e, n = p["window"]
+        cw, cs, ce, cn = p["cell"]["bounds"]
+        assert w < cw < ce < e and s < cs < cn < n
+    people = [p["people"] for p in places]
+    assert people == sorted(people, reverse=True)
+    # the first place is the largest circle of all
+    assert people[0] == max(circles.values())
+
+
+def test_hotspot_images_hold_depth_people_and_water_classes() -> None:
+    for p in STORY["hotspots"]["places"]:
+        index = pm.png_read((DATA / p["image"]).read_bytes())
+        assert set(np.unique(index)) <= set(range(11))
+        assert (index >= 5).any() and (index <= 4).any()  # people over depth
+        frame = pm.png_read((DATA / p["frame"]).read_bytes())
+        full = pm.png_read((DATA / _layer("depth-country")["files"]["100"]).read_bytes())
+        assert frame.shape == full.shape and (frame <= full).all() and (frame < full).any()
+
+
+def test_observed_raster_marks_inside_and_edge() -> None:
+    import shapely
+
+    from flood_lab.mozambique import story_layers as sl
+
+    square = shapely.box(0.0, 0.0, 10.0, 10.0)
+    out = sl.observed_raster(square, (0.0, 0.0, 10.0, 10.0), step=1.0)
+    idx = out["index"]
+    assert idx.shape == (10, 10) and out["bounds"] == [0.0, 0.0, 10.0, 10.0]
+    assert (idx[1:-1, 1:-1] == 1).all()
+    assert (idx[0] == 2).all() and (idx[:, 0] == 2).all() and (idx[-1] == 2).all()
+
+
+def test_events_list_the_three_floods_and_show_those_with_an_outline() -> None:  # design §6
+    from flood_lab.mozambique import CHOKWE_EVENTS
+
+    text = (paths.ROOT / "docs" / "flood" / "mozambique_requirements.md").read_text("utf-8")
+    sentence = re.search(r"three observed floods at Chókwè on the Limpopo: ([^.]+)\.", text)
+    assert sentence is not None
+    assert [f"{m} {y}" for m, y in CHOKWE_EVENTS] == re.findall(
+        r"[A-Z][a-z]+ \d{4}", sentence.group(1)
+    )
+    events = STORY["events"]
+    assert [(e["month"], e["year"]) for e in events] == list(CHOKWE_EVENTS)
+    for e in events:
+        assert e["state"] in {"shown", "in_preparation", "not_found"}
+        if e["state"] == "shown":
+            assert (DATA / e["image"]).is_file() and (DATA / e["coverage"]).is_file()
+            assert e["days_from_peak"] is None  # [P] on the page until G15 writes it
+    shown = next(e for e in events if e["state"] == "shown")
+    assert shown["observed_km2"] == META["satellite"]["observed_km2"]
+
+
+def test_rice_screen_is_named_for_what_it_is_and_checked_against_fao() -> None:  # design §8
+    r = STORY["rice_screen"]
+    assert "not rice fields" in r["what"] and r["depth_m"] == M2["tables"]["rice_screen"]["depth_m"]
+    rec = M2["tables"]["rice_screen"]["hectares_at_or_over_depth"]
+    assert abs(r["total_ha"] - sum(v["100"]["spurious_masked"] for v in rec.values())) <= 1
+    c = r["check"]
+    assert c is not None and (paths.ROOT / c["facts"]).is_file()
+    for key in ("share_of_fao_rice_flagged", "share_of_screen_on_fao_rice",
+                "share_of_fao_rice_on_cropland"):  # fmt: skip
+        assert 0 <= c[key] <= 1
+    assert c["fao_rice_ha"] > 0 and c["screen_ha"] <= c["cropland_ha"]
+
+
+def test_story_images_use_the_story_tokens() -> None:  # design §2
+    tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
+    want = {"--obs": "#0b0b0b", "--people-0": "#fbe3c0", "--people-4": "#6c2705",
+            "--people-mark": "#c95c1a", "--crop-0": "#e2ebc6", "--crop-3": "#4b6b21",
+            "--crop-mark": "#4a6b21", "--coverage-edge": "#9a988f"}  # fmt: skip
+    assert pm.token_colours(tokens, want) == want
+    for layer in MANIFEST["layers"]:
+        if layer["group"] == "story" and layer["kind"] == "image":
+            assert layer["palette"][0] == [None, 0]
+
+
+def test_site_check_finds_a_story_palette_fault(tmp_path: Path) -> None:
+    copy = tmp_path / "data"
+    shutil.copytree(DATA, copy)
+    shutil.copy(copy / "country_rp100.png", copy / "population_country.png")
+    cells = json.loads((copy / "people_in_flood_cells_rp100.geojson").read_text(encoding="utf-8"))
+    cells["features"][0]["properties"]["people"] += 1000
+    (copy / "people_in_flood_cells_rp100.geojson").write_text(json.dumps(cells), encoding="utf-8")
+    found = pm.faults(copy, paths.ROOT)
+    assert any("population_country.png" in f for f in found)
+    assert any("circles add up to" in f for f in found)
+    assert any("hot spot 1 differs from its circle" in f for f in found)
