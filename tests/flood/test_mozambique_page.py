@@ -161,6 +161,35 @@ def test_country_images_cover_the_boundary_and_chokwe_the_box() -> None:
     assert _layer("depth-chokwe")["grid"]["pixels_per_cell"] == 1
 
 
+def test_frame_mask_takes_cells_whose_centre_is_inside() -> None:
+    # a 4 x 4 grid of 1-degree cells over 0..4 E, 0..4 N; centres at 0.5, 1.5, 2.5, 3.5
+    cut = pm.frame_mask((0.0, 0.0, 4.0, 4.0), (4, 4), (1.0, 1.0, 3.0, 2.6))
+    expected = np.zeros((4, 4), dtype=bool)
+    expected[1:3, 1:3] = (
+        True  # rows from the north: centres 3.5, 2.5, 1.5, 0.5; 2.5 and 1.5 are inside
+    )
+    assert (cut == expected).all()
+
+
+def test_frame_images_are_the_country_images_less_the_chokwe_image() -> None:
+    depth, water = _layer("depth-country"), _layer("water-country")
+    grid = depth["grid"]
+    cut = pm.frame_mask(
+        depth["bounds"], (grid["rows"], grid["cols"]), _layer("depth-chokwe")["bounds"]
+    )
+    assert cut.any() and not cut.all()
+    rows = pm.expand_rows(cut.astype(np.uint8), [int(r) for r in grid["row_repeats"]]).astype(bool)
+    pairs = [(depth["files"][p], depth["frame_files"][p]) for p in depth["files"]]
+    pairs.append((water["file"], water["frame_file"]))
+    for full, frame in pairs:
+        a = pm.png_read((DATA / full).read_bytes())
+        b = pm.png_read((DATA / frame).read_bytes())
+        assert a.shape == b.shape, frame
+        assert (b[rows] == 0).all(), frame  # nothing left under the 90 m image
+        assert (b[~rows] == a[~rows]).all(), frame  # unchanged outside it
+        assert (a[rows] != 0).any(), full  # the cut removed something
+
+
 def test_row_repeats_space_rows_evenly_in_web_mercator() -> None:
     north, row_deg, rows = -10.0, 0.01, 1700
     repeats = pm.row_repeats(north, row_deg, rows)

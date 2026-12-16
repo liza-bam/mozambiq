@@ -39,7 +39,7 @@
    "licence": "Open Database License 1.0 (README); CC BY 4.0 (copyright statement)",
    "status": "draft",
    "added": "2026-12-15",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "caveats": [
     "The published maps assume no flood protection: dikes and levees are not in them.",
     "They cover rivers draining 500 km² or more; flooding from smaller streams and from rain falling on the spot is not shown.",
@@ -82,6 +82,15 @@
     "100": "country_rp100.png",
     "200": "country_rp200.png",
     "500": "country_rp500.png"
+   },
+   "frame_files": {
+    "10": "country_frame_rp10.png",
+    "20": "country_frame_rp20.png",
+    "50": "country_frame_rp50.png",
+    "75": "country_frame_rp75.png",
+    "100": "country_frame_rp100.png",
+    "200": "country_frame_rp200.png",
+    "500": "country_frame_rp500.png"
    },
    "bounds": [
     30.211251351,
@@ -155,6 +164,7 @@
    "view": "country",
    "kind": "image",
    "file": "country_water.png",
+   "frame_file": "country_frame_water.png",
    "bounds": [
     30.211251351,
     -26.876266667,

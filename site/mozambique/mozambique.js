@@ -128,7 +128,7 @@
     if (!map) { $("detail-chip").textContent = ""; return; }
     if (state.view === "chokwe") {
       const c = per(state.rp).chokwe_land_km2;
-      $("detail-chip").innerHTML = `<b>Detail</b> · 90 m pixels · ${esc(chokweTitle)}${c != null ? ` · ${int(c)} km² of land under water` : ""}`;
+      $("detail-chip").innerHTML = `<b>Detail</b> · ${esc(chokweTitle)} · 90 m inside the dashed box, about 1 km outside${c != null ? ` · ${int(c)} km² of land under water` : ""}`;
     } else {
       $("detail-chip").innerHTML = `<b>Overview</b> · about 1 km cells · zoom into the dashed box for 90 m`;
     }
@@ -161,7 +161,7 @@
     rows.push(`<div class="gap"></div>`);
     for (const c of w.classes) rows.push(`<div class="row"><i style="background:var(${c.token})"></i>${esc(w.title)}: ${esc(c.label)}</div>`);
     rows.push(`<div class="row"><i class="line"></i>Province outline</div>`);
-    rows.push(`<p class="fig">${state.view === "country" ? "Each square is about 1 km and shows the deepest water in it." : "Each square is one 90 m pixel of the published map."}</p>`);
+    rows.push(`<p class="fig">${state.view === "country" ? "Each square is about 1 km and shows the deepest water in it." : "Inside the dashed box each square is one 90 m pixel of the published map; outside it, about 1 km squares showing the deepest water in each."}</p>`);
     $("legend").innerHTML = rows.join("");
   }
 
@@ -175,6 +175,10 @@
   function imageUrl(view, group) {
     const l = layerOf(group, view);
     return `data/${l.files ? l.files[String(state.rp)] : l.file}`;
+  }
+  function frameUrl(group) {
+    const l = layerOf(group, "country");
+    return `data/${l.frame_files ? l.frame_files[String(state.rp)] : l.frame_file}`;
   }
   async function makeMap() {
     const link = document.createElement("link"); link.rel = "stylesheet"; link.href = LIB_CSS;
@@ -192,6 +196,14 @@
     document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
     const before = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id;
     for (const view of VIEWS) {
+      // around the 90 m images: the country images with the Chókwè box cut out, drawn beneath them
+      if (view === "chokwe") for (const group of ["depth", "water"]) {
+        const l = layerOf(group, "country"), id = `${group}-frame`;
+        if (!l.frame_files && !l.frame_file) continue;
+        map.addSource(id, { type: "image", url: frameUrl(group), coordinates: l.coordinates });
+        map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" },
+          paint: { "raster-resampling": "nearest", "raster-fade-duration": 0, "raster-opacity": group === "depth" ? 0.9 : 0.85 } }, before);
+      }
       for (const group of ["depth", "water"]) {
         const l = layerOf(group, view), id = `${group}-${view}`;
         map.addSource(id, { type: "image", url: imageUrl(view, group), coordinates: l.coordinates });
@@ -242,6 +254,7 @@
     if (!map || !map.getSource("depth-country")) return;
     if (shownRp !== state.rp) {
       for (const view of VIEWS) map.getSource(`depth-${view}`).updateImage({ url: imageUrl(view, "depth") });
+      if (map.getSource("depth-frame")) map.getSource("depth-frame").updateImage({ url: frameUrl("depth") });
       shownRp = state.rp;
     }
     for (const view of VIEWS) {
@@ -249,7 +262,12 @@
       map.setLayoutProperty(`water-${view}`, "visibility", state.show.water && state.view === view ? "visible" : "none");
     }
     for (const id of ["provinces", "province-names"]) map.setLayoutProperty(id, "visibility", state.show.provinces ? "visible" : "none");
-    for (const id of ["chokwe-box", "chokwe-label", "chokwe-hit"]) map.setLayoutProperty(id, "visibility", state.view === "country" ? "visible" : "none");
+    for (const group of ["depth", "water"]) {
+      if (map.getLayer(`${group}-frame`)) map.setLayoutProperty(`${group}-frame`, "visibility", state.show[group] && state.view === "chokwe" ? "visible" : "none");
+    }
+    // the dashed box stays in the detail view, where it marks the edge of the 90 m images
+    for (const id of ["chokwe-label", "chokwe-hit"]) map.setLayoutProperty(id, "visibility", state.view === "country" ? "visible" : "none");
+    map.setLayoutProperty("chokwe-box", "visibility", "visible");
   }
 
   // ---------- the smoke test's count: coloured cells of one image, one output row per grid row ----------

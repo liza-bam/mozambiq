@@ -61,6 +61,7 @@ if (mapOk) {
   const ctr = JSON.parse(c);
   check("the map moved to Chókwè and Guijá", ctr.lng > 32.5 && ctr.lng < 33.5 && ctr.lat > -25 && ctr.lat < -24, ctr);
 }
+if (mapOk) check("around the box the country layer continues, with the box cut out, and the dashed outline stays", (await ev("['depth-frame','water-frame','chokwe-box','chokwe-label'].map((l) => window.__mozambique.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,visible,visible,none");
 check("the Chókwè view says so in the panel", (await ev("window.__mozambique.state.view")) === "chokwe" && (await ev("document.getElementById('to-chokwe').textContent")).startsWith("Back"));
 await shot("mozambique-chokwe-1440");
 await ev("document.querySelector('#layers input[data-group=water]').click()");

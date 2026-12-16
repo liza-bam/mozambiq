@@ -11,6 +11,9 @@ and ADM1 (``flood_lab.mozambique.boundary``, cached copy) and the stage M1 recor
 - ``chokwe_rp<T>.png``: flood depth at full resolution (3 arc-seconds, about 90 m) over the box
   ``CHOKWE`` (Chókwè and Guijá);
 - ``country_water.png``, ``chokwe_water.png``: the publisher's permanent water bodies;
+- ``country_frame_rp<T>.png``, ``country_frame_water.png``: the country images with every cell whose
+  centre lies inside the Chókwè image cleared, shown around the 90 m images so the flood does not
+  stop at the box edge;
 - ``provinces.geojson``: the 11 provinces' outlines, simplified for display, and a label point each;
 - ``layers.json``: the page's manifest of sources and layers (not ``site/layers.json``);
 - ``story_hero_country_rp100.png``: the 100-year country image again, in the dark-background
@@ -617,6 +620,19 @@ def _at(document: Any, path: str) -> Any:
     return document
 
 
+def frame_mask(
+    bounds: Sequence[float], shape: tuple[int, int], inner: Sequence[float]
+) -> np.ndarray:
+    """Cells of a grid over ``bounds`` (west, south, east, north) with their centre in ``inner``."""
+    west, south, east, north = bounds
+    rows, cols = shape
+    lon = west + (np.arange(cols) + 0.5) * (east - west) / cols
+    lat = north - (np.arange(rows) + 0.5) * (north - south) / rows
+    in_lon = (lon >= inner[0]) & (lon <= inner[2])
+    in_lat = (lat >= inner[1]) & (lat <= inner[3])
+    return in_lat[:, None] & in_lon[None, :]
+
+
 def _image(index: np.ndarray, repeats: Sequence[int], palette: list[tuple[int, ...]]) -> bytes:
     return png_indexed(expand_rows(index, repeats), palette)  # type: ignore[arg-type]
 
@@ -687,10 +703,20 @@ def build(
             put(name, _image(grid["classes"][k], repeats, depth_palette))
             files[str(p)] = name
         put(f"{view}_water.png", _image(grid["water"].astype(np.uint8), repeats, water_palette))
+        frame: dict[str, Any] = {}
         if view == "country":
             k = PERIODS.index(DEFAULT_PERIOD)
             put(STORY_HERO, _image(grid["classes"][k], repeats, dark_palette))
+            cut = frame_mask(grid["bounds"], grid["water"].shape, chokwe["bounds"])
+            frame = {"frame_files": {}, "frame_water": f"{view}_frame_water.png"}
+            for k, p in enumerate(PERIODS):
+                name = f"{view}_frame_rp{p}.png"
+                put(name, _image(np.where(cut, 0, grid["classes"][k]), repeats, depth_palette))
+                frame["frame_files"][str(p)] = name
+            water = np.where(cut, 0, grid["water"].astype(np.uint8))
+            put(frame["frame_water"], _image(water, repeats, water_palette))
         views[view] = {
+            **frame,
             "files": files,
             "water": f"{view}_water.png",
             "bounds": [round(v, 9) for v in grid["bounds"]],
@@ -769,6 +795,7 @@ def build(
                 "view": view,
                 "kind": "image",
                 "files": v["files"],
+                **({"frame_files": v["frame_files"]} if "frame_files" in v else {}),
                 "bounds": v["bounds"],
                 "coordinates": v["coordinates"],
                 "grid": v["grid"],
@@ -784,6 +811,7 @@ def build(
                 "view": view,
                 "kind": "image",
                 "file": v["water"],
+                **({"frame_file": v["frame_water"]} if "frame_water" in v else {}),
                 "bounds": v["bounds"],
                 "coordinates": v["coordinates"],
                 "grid": v["grid"],
@@ -950,6 +978,8 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
         if layer["source_id"] not in source_ids:
             found.append(f"{where}/layers.json: layer {layer['id']} names no source")
         files = list(layer.get("files", {}).values()) or [layer["file"]]
+        files += list(layer.get("frame_files", {}).values())
+        files += [layer["frame_file"]] if "frame_file" in layer else []
         for name in files:
             named.add(name)
             path = data / name

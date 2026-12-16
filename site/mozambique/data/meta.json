@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T11:43:55Z",
+ "built_at": "2026-12-16T12:17:12Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -329,6 +329,14 @@
   "chokwe_rp500.png": 78508,
   "chokwe_rp75.png": 80686,
   "chokwe_water.png": 16962,
+  "country_frame_rp10.png": 59934,
+  "country_frame_rp100.png": 60976,
+  "country_frame_rp20.png": 60244,
+  "country_frame_rp200.png": 61355,
+  "country_frame_rp50.png": 60554,
+  "country_frame_rp500.png": 61865,
+  "country_frame_rp75.png": 60763,
+  "country_frame_water.png": 8647,
   "country_rp10.png": 61395,
   "country_rp100.png": 62489,
   "country_rp20.png": 61736,
@@ -337,9 +345,9 @@
   "country_rp500.png": 63370,
   "country_rp75.png": 62283,
   "country_water.png": 8760,
-  "layers.json": 12747,
+  "layers.json": 13074,
   "provinces.geojson": 163572,
   "story_hero_country_rp100.png": 62489
  },
- "seconds": 22.2
+ "seconds": 23.6
 }

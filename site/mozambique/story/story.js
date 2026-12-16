@@ -122,6 +122,9 @@
   };
   const bbox = (v) => { const b = L.views[v].bounds; return [[b[0], b[1]], [b[2], b[3]]]; };
   const imageUrl = (view, group) => { const l = layerOf(group, view); return DATA + (l.files ? l.files[String(state.rp)] : l.file); };
+  // the country images with the Chókwè box cut out, drawn around the 90 m images
+  const frameUrl = (group) => { const l = layerOf(group, "country"); return DATA + (l.frame_files ? l.frame_files[String(state.rp)] : l.frame_file); };
+  const hasFrame = (group) => { const l = layerOf(group, "country"); return !!(l.frame_files || l.frame_file); };
   async function makeMap() {
     const link = document.createElement("link"); link.rel = "stylesheet"; link.href = LIB_CSS;
     const cssReady = new Promise((res) => { link.onload = res; link.onerror = res; setTimeout(res, 5000); });
@@ -138,9 +141,10 @@
     if (!ok) return false;
     document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
     const before = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id;
-    for (const view of ["country", "chokwe"]) for (const group of ["depth", "water"]) {
-      const l = layerOf(group, view), id = `${group}-${view}`;
-      map.addSource(id, { type: "image", url: imageUrl(view, group), coordinates: l.coordinates });
+    for (const view of ["country", "frame", "chokwe"]) for (const group of ["depth", "water"]) {
+      if (view === "frame" && !hasFrame(group)) continue;
+      const l = layerOf(group, view === "frame" ? "country" : view), id = `${group}-${view}`;
+      map.addSource(id, { type: "image", url: view === "frame" ? frameUrl(group) : imageUrl(view, group), coordinates: l.coordinates });
       map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" },
         paint: { "raster-resampling": "nearest", "raster-fade-duration": 300, "raster-opacity": group === "depth" ? 0.9 : 0.85 } }, before);
     }
@@ -158,10 +162,16 @@
   let shownRp = null;
   function paint() {
     const v = state.view;
-    $("stage-chip").innerHTML = `<b>1 in ${state.rp} years</b> · ${v === "chokwe" ? `${esc(chokweTitle)} · 90 m pixels` : "whole country · about 1 km"}`;
+    $("stage-chip").innerHTML = `<b>1 in ${state.rp} years</b> · ${v === "chokwe" ? `${esc(chokweTitle)} · 90 m inside the box, about 1 km outside` : "whole country · about 1 km"}`;
     if (!map || !map.getSource("depth-country")) return;
-    if (shownRp !== state.rp) { for (const view of ["country", "chokwe"]) map.getSource(`depth-${view}`).updateImage({ url: imageUrl(view, "depth") }); shownRp = state.rp; }
-    const vis = { "depth-country": v === "country", "water-country": v === "country", "depth-chokwe": v === "chokwe", "water-chokwe": v === "chokwe", "chokwe-box": v === "country" };
+    if (shownRp !== state.rp) {
+      for (const view of ["country", "chokwe"]) map.getSource(`depth-${view}`).updateImage({ url: imageUrl(view, "depth") });
+      if (map.getSource("depth-frame")) map.getSource("depth-frame").updateImage({ url: frameUrl("depth") });
+      shownRp = state.rp;
+    }
+    // the dashed box stays in the detail view, where it marks the edge of the 90 m images
+    const vis = { "depth-country": v === "country", "water-country": v === "country", "depth-chokwe": v === "chokwe", "water-chokwe": v === "chokwe", "chokwe-box": true };
+    for (const group of ["depth", "water"]) if (map.getLayer(`${group}-frame`)) vis[`${group}-frame`] = v === "chokwe";
     stage.apply({ visible: vis }, { reduced: true });
   }
   function onStep(i, el, info) {
