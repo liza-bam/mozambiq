@@ -1,6 +1,6 @@
 # Report 13: statewide hail v1, composite and measures (Stage S)
 
-Branch `hail/next` · **draft for review**, 2026-12-16 · **regional screening**. Every number is read from `docs/reports/13-statewide.data.json`, written by `python -m crc_lab.impacts.report13` from the statewide run's outputs (`CRC_RADAR_AREA=texas`; `docs/reports/8-radar-hail-texas.data.json`, `data/assets/radar_r_texas/v1_loss.json`, `data/assets/composite_texas/summary.json`, `data/assets/measures_texas/summary.json`) and the published data files of reports 10, 11 and 12. Plan: `docs/plan-statewide.md` (decisions S-a to S-e agreed by Yuri on 2026-12-16). Tags: [S] sourced, [L] literature lead, [I] inferred, [P] placeholder or proposal, [D] Yuri's decision. Wind and tornado curves are placeholders [P]. Thunderstorm wind is convective only: tropical cyclones are not in the gust fits (S-c), so coastal plants' wind loss leaves out hurricane winds.
+Branch `hail/next` · **reviewed and accepted by Yuri on 2026-12-16**, built 2026-12-16 · **regional screening**. Every number is read from `docs/reports/13-statewide.data.json`, written by `python -m crc_lab.impacts.report13` from the statewide run's outputs (`CRC_RADAR_AREA=texas`; `docs/reports/8-radar-hail-texas.data.json`, `data/assets/radar_r_texas/v1_loss.json`, `data/assets/composite_texas/summary.json`, `data/assets/measures_texas/summary.json`) and the published data files of reports 10, 11 and 12. Plan: `docs/plan-statewide.md` (decisions S-a to S-e agreed by Yuri on 2026-12-16). Tags: [S] sourced, [L] literature lead, [I] inferred, [P] placeholder or proposal, [D] Yuri's decision. Wind and tornado curves are placeholders [P]. Thunderstorm wind is convective only: tropical cyclones are not in the gust fits (S-c), so coastal plants' wind loss leaves out hurricane winds.
 
 ## In short
 
@@ -165,7 +165,7 @@ North reproduction against `data/assets/radar_r_north` (the study area's own run
 - **Band edges** [P], from box means that include pixels outside Texas; the environmental weights are fitted in the north and applied to southern swaths [I].
 - The one-domain run over the whole state (domain L_D1) is a comparison only: the state is not homogeneous in hail frequency; the plants' loss is their band's.
 - Report 8's sensitivities were not run statewide (`--quick`); the size-conversion range of report 12 is the north's.
-- Regional screening: a cell is about 253 km²; plant losses are screening values, not a site assessment. The Risk tab stays on v0 until this report is reviewed (S-e).
+- Regional screening: a cell is about 253 km²; plant losses are screening values, not a site assessment. After this review the Risk tab shows v1, with v0 as the comparison (S-e).
 
 ## 9. Rebuild
 

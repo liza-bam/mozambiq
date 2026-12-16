@@ -154,7 +154,7 @@ def collect(root: Path) -> dict[str, Any]:
     prof = r["hail_profile"]
     return {
         "built": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-        "label": "regional screening; draft for review",
+        "label": "regional screening; reviewed by Yuri 2026-12-16",
         "inputs": {
             "radar_data": str(RADAR_DATA),
             "radar_built": r["built"],
@@ -251,7 +251,7 @@ def render(d: dict[str, Any], data_path: Path) -> str:
     w += [
         "# Report 13: statewide hail v1, composite and measures (Stage S)",
         "",
-        f"Branch `hail/next` · **draft for review**, {d['built'][:10]} · **regional screening**. Every number is read from `{data_path}`, "
+        f"Branch `hail/next` · **reviewed and accepted by Yuri on 2026-12-16**, built {d['built'][:10]} · **regional screening**. Every number is read from `{data_path}`, "
         "written by `python -m crc_lab.impacts.report13` from the statewide run's outputs (`CRC_RADAR_AREA=texas`; "
         f"`{d['inputs']['radar_data']}`, `{d['inputs']['v1_loss']}`, `{d['inputs']['composite']}`, `{d['inputs']['measures']}`) "
         "and the published data files of reports 10, 11 and 12. Plan: `docs/plan-statewide.md` (decisions S-a to S-e agreed by Yuri on 2026-12-16). "
@@ -507,7 +507,7 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "- **Band edges** [P], from box means that include pixels outside Texas; the environmental weights are fitted in the north and applied to southern swaths [I].",
         "- The one-domain run over the whole state (domain L_D1) is a comparison only: the state is not homogeneous in hail frequency; the plants' loss is their band's.",
         "- Report 8's sensitivities were not run statewide (`--quick`); the size-conversion range of report 12 is the north's.",
-        "- Regional screening: a cell is about 253 km²; plant losses are screening values, not a site assessment. The Risk tab stays on v0 until this report is reviewed (S-e).",
+        "- Regional screening: a cell is about 253 km²; plant losses are screening values, not a site assessment. After this review the Risk tab shows v1, with v0 as the comparison (S-e).",
         "",
         "## 9. Rebuild",
         "",
