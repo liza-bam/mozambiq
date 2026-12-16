@@ -431,3 +431,18 @@ As in step 9 of the previous pass:
 - PR to `main`, merged only when the owner approves.
 - `just mozambique-checks` against the local site and then the live one.
 - New smoke checks: each beat shows its own layer, and the hot-spot numbers match `meta.json`.
+
+## Future tasks (owner, 16 Dec 2026)
+
+Left over from the design follow-ups (PR #7). Not scheduled; take them with the next pass, or on their own.
+
+| # | Task | For | Notes |
+|---|---|---|---|
+| F1 | Story at 320 px: the stage pill reaches the + button | Claude Design | Shorter pill or zoom buttons lower on narrow screens |
+| F2 | Story at 320 px: chapter 7's button sits below the fold | Claude Design | |
+| F3 | Story at 320 px: chapter 7's card covers 74% of the screen and the second satellite step 73%, against a 75% limit | Claude Design | Trim or split before new text makes them fail |
+| F4 | Social images (`social_map.png`, `social_story.png`) carry no title or headline figure | Claude Design, then Claude Code | Text needs a font in the generator, which is a new dependency (a font library or a bundled font file): ask the owner first |
+| F5 | Map page "Look closer" still says "Later stages… model the floods here in detail" | Claude Design (copy) | M3 has scored the JRC maps; say what is done and what M5 to M9 add |
+| F6 | The dark hero and social images colour lakes (Lake Malawi, Cahora Bassa) as flood depth | Claude Code (generator) | Mask permanent water, or draw it in its own colour as the light map does (`country_water.png`) |
+| F7 | The map setup code is duplicated in `mozambique.js` and `story/story.js` | Claude Code | Already under "Open after release"; one shared file |
+
