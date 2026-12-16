@@ -153,7 +153,9 @@ sideways scroll, console errors, or a card taller than 75% of the screen or cut 
 
 ### Open after release (not blocking)
 
-- Outside context for the story (chapters 1 and 4) with a source ledger, replacing the [bracketed] stand-ins.
+- ~~Outside context for the story (chapters 1 and 4) with a source ledger, replacing the [bracketed] stand-ins.~~
+  Dropped 16 Dec 2026 (owner): the story tells only what the lab built, with no fresh research. The two stand-ins and
+  the `?draft=1` flag are removed, and the skill's research ledger is deleted.
 - The story's satellite comparison (chapter 4) waits for stage M3; exposure tiles wait for M2.
 - Split `site/shared/scrolly/` into its own repo once the story has shipped.
 - The map setup code is duplicated in `mozambique.js` and `story/story.js`; factor it into one shared file when next touched.
@@ -310,6 +312,33 @@ at 100 years: 525,018; 351,354; 212,419; 192,017; Mozambique 1,529,361). Which p
 is unknown until the layer is built; do not write captions for Beira, the Zambezi delta or anywhere else before
 then. Chókwè stays in as the place with the satellite check, whatever the ranking says.
 
+### Checked against the skill's `references/scrollytelling.md` (16 Dec 2026)
+
+The skill has a new rule, written after this pass's "Why": every step changes what the stage shows, not only the
+camera. The arc above follows it. The other rules add these points:
+
+- **Chapters:** the skill asks for 5 to 7. Beat 8 (limits, method, the crc-sdk call) becomes plain text after the
+  stage, with no map step. That leaves seven mapped beats.
+- **One interaction per chapter**, each different:
+  - Beat 1: switch between events (before and after on one camera).
+  - Beat 2: none; the layer fades in.
+  - Beat 4: scrub the return period.
+  - Beat 4b: click a province bar.
+  - Beat 5: fly between the hot spots.
+  - Beat 6: cropland, then cropland in the flood zone, on one camera.
+  - Beat 7: swap the model layer for the outcome layer.
+- **One colour, one meaning, for the whole story.** Write the legend before drawing:
+  - observed flood outlines (beats 1 and 7) look different from modelled depth (beats 3 to 5);
+  - population and cropland each get a colour that is not the depth blue.
+- **Label models as models.** GHSL population is modelled, and so is JRC depth; the satellite outlines are
+  observed. Each caption says which.
+- **Detail views keep the coarse layer outside them**, as Chókwè does now (item 2): each hot spot at 90 m sits over
+  the 1 km layer, never a hard edge.
+- **A chip on the stage names each new state**, for example "people in flooded land · 1 in 100 years · whole
+  country".
+- **No outside context.** Place names and every caption come from the generator's data and the project's own
+  documents.
+
 ### The three observed floods (owner, 16 Dec 2026: "all 3 flood events on the map")
 
 The study tests its model against three floods at Chókwè: February 2000, January 2013 and January 2026
@@ -402,3 +431,18 @@ As in step 9 of the previous pass:
 - PR to `main`, merged only when the owner approves.
 - `just mozambique-checks` against the local site and then the live one.
 - New smoke checks: each beat shows its own layer, and the hot-spot numbers match `meta.json`.
+
+## Future tasks (owner, 16 Dec 2026)
+
+Left over from the design follow-ups (PR #7). Not scheduled; take them with the next pass, or on their own.
+
+| # | Task | For | Notes |
+|---|---|---|---|
+| F1 | Story at 320 px: the stage pill reaches the + button | Claude Design | Shorter pill or zoom buttons lower on narrow screens |
+| F2 | Story at 320 px: chapter 7's button sits below the fold | Claude Design | |
+| F3 | Story at 320 px: chapter 7's card covers 74% of the screen and the second satellite step 73%, against a 75% limit | Claude Design | Trim or split before new text makes them fail |
+| F4 | Social images (`social_map.png`, `social_story.png`) carry no title or headline figure | Claude Design, then Claude Code | Text needs a font in the generator, which is a new dependency (a font library or a bundled font file): ask the owner first |
+| F5 | Map page "Look closer" still says "Later stages… model the floods here in detail" | Claude Design (copy) | M3 has scored the JRC maps; say what is done and what M5 to M9 add |
+| F6 | The dark hero and social images colour lakes (Lake Malawi, Cahora Bassa) as flood depth | Claude Code (generator) | Mask permanent water, or draw it in its own colour as the light map does (`country_water.png`) |
+| F7 | The map setup code is duplicated in `mozambique.js` and `story/story.js` | Claude Code | Already under "Open after release"; one shared file |
+

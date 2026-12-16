@@ -13,6 +13,9 @@ for stages that are maps or charts rather than dots per unit.
 | A before and an after | Two steps on the same camera, one layer each |
 | A comparison of model and observation | A step that swaps the model layer for an outcome layer (hits, misses, false alarms) |
 
+Every step changes what the stage shows (layer, parameter, outline, quantity), not only the camera. A run of
+steps over the same picture is a fault; the reader scrolls and learns nothing from the stage.
+
 Use a scrolling stage only when position or continuity matters. A plain figure in the flow of the text is often
 clearer.
 
@@ -45,7 +48,7 @@ clearer.
 - **Phones (below 760px):** the stage stays pinned, and cards rise over its lower part. Frame the subject in the
   top half (`padding.bottom ≈ 50%` of the height).
 - **Every card must fit:** under 75% of the screen height, top never above the screen. Split long cards over two
-  steps. Move method detail into a `<details>`. `qa-scrolly.cjs` enforces this.
+  steps. Move method detail into a `<details>`. `qa-scrolly.mjs` enforces this.
 - Check 1440, 390 and 320px. 320px finds what 390px misses: long cards, headings that wrap to four lines,
   legends that collide.
 
