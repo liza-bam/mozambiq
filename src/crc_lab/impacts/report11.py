@@ -151,7 +151,7 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         f"in {ho['plant_years_over_module_value_v1']:,} of {ho['plant_years']:,} plant-years ({ho['plants_with_years_over_module_value_v1']} plants) several hail events in one year add up "
         f"to more than {P['hail_module_share']:g} of plant value. Stage R adds the events of a year and caps the sum at the plant's value, so its year loss can exceed the modules' value "
         "(modules replaced after one storm and broken again by the next); the plan's cap at each component's value removes that part. The build checks that the gap is exactly this "
-        "excess. Which cap to keep is a question for review (§9). In the full composite hail is "
+        "excess. The component cap is the decided rule (CA-g [D], Yuri, 2026-12-16) and Stage R's plant cap is the check (§9). In the full composite hail is "
         f"{money(ho['hail_in_full_composite_eal_usd'])} after sharing capped years with wind and tornado.",
         "",
         "## 6. Wind and tornado against the expectation (crc_lab.wind.indicative)",
@@ -235,7 +235,7 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "- **One thunderstorm gust a year** (the annual maximum, CA-b [D]): smaller gusts in the same year are ignored; a wind event set is a later stage.",
         "- **Tornado on the whole footprint (share 1) [P]**: an upper bound for large plants; the crossing model's own placeholders apply (report 7w).",
         "- **Downtime tiers [P]** anchored on few claims (run 4 §4b); one outage a year; linear recovery; no component-specific repair times (none found).",
-        "- **Cap rule**: CA.2 caps each component at its value a year; Stage R caps the plant. The two differ by the hail loss above the modules' value in years of several events (§5). Proposed: keep the component cap as the main rule (a component cannot lose more than its value without a second replacement, which the model does not track) and report Stage R's as the check; or lift the module cap to follow Stage R. For review.",
+        "- **Cap rule** (decided, CA-g [D], Yuri, 2026-12-16): each component is capped at its value a year (CA.2), the main rule, since a component cannot lose more than its value without a second replacement, which the model does not track; Stage R's plant cap is kept as the check. The two differ by the hail loss above the modules' value in years of several events (§5).",
         "- **Shares** from one cost study (S&L Case 16) [I]; the component ratios do not depend on the shares, so hail moves with the module share (§7).",
         "- Regional screening: the event sets and gust regions are regional; plant values are not engineering assessments.",
         "",

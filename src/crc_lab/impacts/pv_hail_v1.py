@@ -199,7 +199,9 @@ class Case:
     module_cost_share: float | None = None
     wind_trigger_ms: float | None = None
     directions: int = 36
-    #: "uniform": the face at a uniform angle to the wind [P]; "away": facing away from the wind (VDE)
+    #: "uniform": the face at a uniform angle to the wind [P]; "away": facing away from the wind (VDE);
+    #: "sheltered_side": a single-axis tracker turns its face to whichever of its two sides (east or west)
+    #: has the wind behind it, the wind at a uniform angle to the axis (decision M-a) [P]
     direction: str = "uniform"
     extra: dict[str, Any] = field(default_factory=dict)
 
@@ -232,7 +234,15 @@ def damage_ratio(d_mm: np.ndarray, case: Case, gusts: Gusts, path: Path = PARAME
     else:
         p = p_stow(case.trigger, case.time_needed_min, case.actuation, path)["p_stow"]
     phis = (np.arange(case.directions) + 0.5) * 2 * math.pi / case.directions
-    cos_phis = np.cos(phis) if case.direction == "uniform" else np.array([-1.0])
+    if case.direction == "uniform":
+        cos_phis = np.cos(phis)
+    elif case.direction == "sheltered_side":
+        # the two faces are at phi and phi + pi to the wind's origin; the tracker picks the one turned away
+        cos_phis = -np.abs(np.cos(phis))
+    elif case.direction == "away":
+        cos_phis = np.array([-1.0])
+    else:
+        raise ValueError(f"unknown direction {case.direction!r}")
     out = np.zeros_like(d)
     for g, w in zip(gusts.values, gusts.weights, strict=True):
         u = drift * g

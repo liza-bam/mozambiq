@@ -213,6 +213,10 @@ hail-v1:
 components:
     uv run python -m crc_lab.impacts.composite
 
+# Stage M: resilience measures against the CA composite, avoided loss and break-even cost, report 12 (after radar-r-north with the measure cases, and components; about a minute)
+measures:
+    uv run python -m crc_lab.impacts.measures
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area

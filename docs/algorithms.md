@@ -1261,6 +1261,53 @@ handful of claims and are applied to every hazard alike.
 `flood_lab.risk.components`, CA-f), `src/crc_lab/impacts/composite.py` (`just components`), `report11.py`;
 Stage R writes `plant_year_loss.parquet` (`stage_r.write_year_losses`); report 11.
 
+## 52. Resilience measures: avoided loss and break-even cost (Stage M)
+
+**For:** the value of a resilience measure for a solar plant as avoided expected annual loss and the largest
+cost at which it pays back (break-even), against the Stage CA composite (`51); report 12.
+
+**Rule.** A measure m is a hail case of Stage R (``pv_hail_v1_loss.CASES``; changes for trackers only, or a glass
+class replaced), run on the same band event sets as the base v1 (hail first, NWS trigger, direction uniform).
+Per plant, with the composite's wind and tornado draws (the same seed, so the same years) in base and measure:
+
+    L_base(y), L_m(y)   = composite plant loss (`51, component cap [D] CA-g) with hail years of v1 and of m
+    avoided EAL         = mean_y L_base - mean_y L_m                       not clipped [D] M-c
+    avoided 1 in 100    = q_0.99(L_base) - q_0.99(L_m)
+    avoided revenue     = mean_y Rev_base - mean_y Rev_m                    CA.3, a separate line
+    break-even (r, T)   = avoided EAL x (1 - (1 + r)^-T) / r               r = 7% [S] FEMA, 3.1% "not a FEMA rate";
+                                                                         T = 15, 20, 30 years [P]
+    c/W AC              = break-even / (AC MW x 1e6) x 100                 study area: over the AC MW of the plants
+                                                                         the measure applies to
+    cost, c/W AC        = c/W DC x ILR,  ILR 1.3 to 1.34 [S]               source c/W read as DC [P]; M2, M4 only [D] M-f
+    FM4                 = PV_r,T(avoided of T years drawn from the synthetic years) / break-even,
+                          10,000 draws, equal mass, fixed seed               study area, 7%, 20 years
+
+Measures: M1 tracker stows on the face with the wind behind it (``direction="sheltered_side"``, [D] M-a: of the two
+faces of a single-axis tracker, the one turned away; wind at a uniform angle to the axis); upper bound: report
+10's "away"; M2 tracker stow tilt 75° (new build, M-b); M3 vendor alert, and p_stow 0.95; M4 2.0/2.0 glass-glass
+replaced by 3.2/2.0 glass-glass (4.0 mm as a sensitivity, V-b), as if fitted now (its benefit starts at
+repowering); M5 hail first against wind first (base: the wind-first case). Combinations are cases of their own,
+never sums. M6 (wind dampers) and M7 (spare module stock) are not valued (M-d, M-e).
+
+Checks in the build: the base composite equals Stage CA's per-plant EAL to 1e-9; a plant a measure does not
+apply to (fixed plants for M1-M3 and M5; glass classes other than 2.0/2.0 for M4) has identical hail years in base
+and measure, so its avoided loss is exactly 0. Tests: a measure equal to the base gives 0; combinations are not
+summed; the PV factor against the closed form and the series; break-even linear in the avoided loss; negative
+avoided loss passes through.
+
+**Parameters:** ``src/crc_lab/impacts/measures.json`` (rates, lives, ILR, costs, measures; each with tag and
+source); the cases in ``pv_hail_v1_loss.py``; ``pv_hail_v1.json`` (glass classes, p_stow).
+
+**Weakness.** Everything of `50 and `51 (hail v1 placeholders, wind and tornado [P]); M1's rule is a model of a
+control rule nobody has observed in the field; break-even is not a cost-benefit verdict: costs are found only for
+M2 (vendor, modelled, basis unstated; FM forum directional) and M4 (literature lead) and are read as DC; project
+lives [P]; M4's timing (repowering) is not modelled; the radar-to-size conversion (report 8 `8) moves the hail
+loss, and with it every avoided loss, far more than any measure does.
+
+**Code:** ``src/crc_lab/impacts/measures.py`` (``just measures``), ``benefit_cost.py`` (copied from
+``flood_lab/risk/benefit_cost.py``, CA-f), ``report12.py``; the cases are computed by Stage R
+(``stage_r.run_bands``, ``write_year_losses``); report 12.
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |

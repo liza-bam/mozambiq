@@ -149,7 +149,9 @@ def money(x: float) -> str:
 
 def render(d: dict[str, Any], data_path: Path) -> str:
     L_ = d["loss"]
-    v0, cases = L_["v0"], L_["cases"]
+    v0 = L_["v0"]
+    # Stage M's cases (report 12) are computed by Stage R beside these and left out here
+    cases = {k: c for k, c in L_["cases"].items() if not L.is_measure(k)}
     main = cases["v1"]
     P = L_["inputs"]["p_stow_main"]
     g = L_["inputs"]["gust_given_hail_mrms"]

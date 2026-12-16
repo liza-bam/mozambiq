@@ -74,7 +74,7 @@ With the hail curve on modules only (no wind, no tornado):
 | v0, plant capped at its value | $621.9 M | $621.9 M |
 | v1, modules capped at their value (CA.2, the main rule here) | $1,155.0 M | |
 
-The first two agree to 1e-9 in every plant-year (the build stops otherwise); components sum to the plant to 4e-16 (relative). The third is lower by $10.2 M (0.9%): in 7,152 of 1,460,000 plant-years (140 plants) several hail events in one year add up to more than 0.4 of plant value. Stage R adds the events of a year and caps the sum at the plant's value, so its year loss can exceed the modules' value (modules replaced after one storm and broken again by the next); the plan's cap at each component's value removes that part. The build checks that the gap is exactly this excess. Which cap to keep is a question for review (§9). In the full composite hail is $1,154.6 M after sharing capped years with wind and tornado.
+The first two agree to 1e-9 in every plant-year (the build stops otherwise); components sum to the plant to 4e-16 (relative). The third is lower by $10.2 M (0.9%): in 7,152 of 1,460,000 plant-years (140 plants) several hail events in one year add up to more than 0.4 of plant value. Stage R adds the events of a year and caps the sum at the plant's value, so its year loss can exceed the modules' value (modules replaced after one storm and broken again by the next); the plan's cap at each component's value removes that part. The build checks that the gap is exactly this excess. The component cap is the decided rule (CA-g [D], Yuri, 2026-12-16) and Stage R's plant cap is the check (§9). In the full composite hail is $1,154.6 M after sharing capped years with wind and tornado.
 
 ## 6. Wind and tornado against the expectation (crc_lab.wind.indicative)
 
@@ -142,7 +142,7 @@ Lost revenue is 1.4% of the expected annual loss: at $23/MWh a plant earns about
 - **One thunderstorm gust a year** (the annual maximum, CA-b [D]): smaller gusts in the same year are ignored; a wind event set is a later stage.
 - **Tornado on the whole footprint (share 1) [P]**: an upper bound for large plants; the crossing model's own placeholders apply (report 7w).
 - **Downtime tiers [P]** anchored on few claims (run 4 §4b); one outage a year; linear recovery; no component-specific repair times (none found).
-- **Cap rule**: CA.2 caps each component at its value a year; Stage R caps the plant. The two differ by the hail loss above the modules' value in years of several events (§5). Proposed: keep the component cap as the main rule (a component cannot lose more than its value without a second replacement, which the model does not track) and report Stage R's as the check; or lift the module cap to follow Stage R. For review.
+- **Cap rule** (decided, CA-g [D], Yuri, 2026-12-16): each component is capped at its value a year (CA.2), the main rule, since a component cannot lose more than its value without a second replacement, which the model does not track; Stage R's plant cap is kept as the check. The two differ by the hail loss above the modules' value in years of several events (§5).
 - **Shares** from one cost study (S&L Case 16) [I]; the component ratios do not depend on the shares, so hail moves with the module share (§7).
 - Regional screening: the event sets and gust regions are regional; plant values are not engineering assessments.
 

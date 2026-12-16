@@ -36,7 +36,61 @@ CASES: list[tuple[str, dict[str, Any], str]] = [
     ("v1, 18 min needed to stow", {"time_needed_min": 18.0}, "mrms"),
     ("v1, gusts of all eras", {}, "all_eras"),
     ("v1, v0's stow chance 0.8", {"p_stow": 0.8}, "mrms"),
+    # Stage M (docs/plan-components-measures.md, M): changes to trackers only ("trackers") or a glass class
+    # replaced at repowering ("glass": old -> new key of pv_hail_v1.json); fixed plants keep the base case
+    # for M1-M3. M3 with the vendor alert, M5 (wind first) and M1's upper bound ("away") are the cases above.
+    ("M1 stow with the wind behind it", {"trackers": {"direction": "sheltered_side"}}, "mrms"),
+    ("M2 stow at 75°", {"trackers": {"stow_tilt_deg": 75.0}}, "mrms"),
+    ("M3 stow chance 0.95", {"trackers": {"p_stow": 0.95}}, "mrms"),
+    (
+        "M4 3.2/2.0 glass-glass at repowering",
+        {"glass": {"glass_glass_2.0": "glass_glass_3_2_2_0"}},
+        "mrms",
+    ),
+    (
+        "M4 4.0 mm glass at repowering (sensitivity)",
+        {"glass": {"glass_glass_2.0": "glass_glass_4_0"}},
+        "mrms",
+    ),
+    ("M1+M2", {"trackers": {"direction": "sheltered_side", "stow_tilt_deg": 75.0}}, "mrms"),
+    ("M1+M3", {"trackers": {"direction": "sheltered_side", "trigger": "vendor_alert"}}, "mrms"),
+    (
+        "M2+M4",
+        {"trackers": {"stow_tilt_deg": 75.0}, "glass": {"glass_glass_2.0": "glass_glass_3_2_2_0"}},
+        "mrms",
+    ),
+    (
+        "M1+M2+M3+M4",
+        {
+            "trackers": {
+                "direction": "sheltered_side",
+                "stow_tilt_deg": 75.0,
+                "trigger": "vendor_alert",
+            },
+            "glass": {"glass_glass_2.0": "glass_glass_3_2_2_0"},
+        },
+        "mrms",
+    ),
 ]
+
+
+def is_measure(name: str) -> bool:
+    """A Stage M case (report 12), left out of report 10's cases."""
+    return name.startswith("M")
+
+
+def case_for(row: Any, change: dict[str, Any]) -> v1.Case:
+    """The plant's base case with a CASES change: plain Case fields apply to every plant; "trackers"
+    holds fields for trackers only; "glass" maps a plant's glass class to another (repowering)."""
+    change = dict(change)
+    trackers = change.pop("trackers", {})
+    glass = change.pop("glass", {})
+    case = replace(base_case(row), **change)
+    if case.tracker and trackers:
+        case = replace(case, **trackers)
+    if case.glass_class in glass:
+        case = replace(case, glass_class=glass[case.glass_class])
+    return case
 
 
 def gust_samples(root: Path) -> dict[str, v1.Gusts]:
@@ -73,7 +127,7 @@ def alternatives(root: Path, plants: pd.DataFrame) -> dict[str, tuple[pd.DataFra
         impacts: dict[str, Any] = {}
         names = []
         for r in plants.itertuples():
-            case = replace(base_case(r), **change)
+            case = case_for(r, change)
             key = f"{name}[{case.glass_class}, {'tracker' if case.tracker else f'fixed {case.stow_tilt_deg:g}'}]"
             if key not in impacts:
                 impacts[key] = crc_adapter.tabulated(v1.table(case, gusts[gust_key]))

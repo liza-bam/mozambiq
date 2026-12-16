@@ -80,3 +80,28 @@ def test_gust_table_weights():
     g = v1.Gusts.from_table(0.3, {"q10": 14.0, "q50": 18.5, "q90": 26.0, "q99": 33.0}, 13.2, n=20)
     assert g.weights.sum() == pytest.approx(1.0)
     assert g.values.max() <= 33.0 and (g.values[:20] <= 13.2).all()
+
+
+def test_sheltered_side_lies_between_away_and_uniform():
+    """M-a: a tracker picks the east or west face with the wind behind it."""
+    g = v1.Gusts(np.array([20.0]), np.array([1.0]))
+    d = np.array([40.0, 50.0, 60.0, 75.0, 90.0])
+    r = {
+        k: v1.damage_ratio(d, v1.Case(glass_class="glass_glass_2.0", direction=k), g)
+        for k in ("uniform", "sheltered_side", "away")
+    }
+    assert np.all(r["away"] <= r["sheltered_side"] + 1e-12)
+    assert np.all(r["sheltered_side"] <= r["uniform"] + 1e-12)
+    calm = v1.Gusts.calm()
+    same = [
+        v1.damage_ratio(d, v1.Case(glass_class="glass_glass_2.0", direction=k), calm)
+        for k in ("uniform", "sheltered_side")
+    ]
+    np.testing.assert_allclose(same[0], same[1], rtol=0, atol=1e-15)
+
+
+def test_unknown_direction_is_an_error():
+    with pytest.raises(ValueError):
+        v1.damage_ratio(
+            np.array([50.0]), v1.Case(glass_class="glass_glass_2.0", direction="x"), v1.Gusts.calm()
+        )

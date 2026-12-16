@@ -156,7 +156,9 @@ none of them).
   (tabulated `ImpactExpression`s), `build.py` (`just impacts`: loss per plant, report 5, plant panel fields)
 - Stage CA: `src/crc_lab/assets/components.py` + `components.json` (a plant as components: value shares, hazards,
   downtime tiers), `src/crc_lab/impacts/composite.py` (`just components`: loss by component and hazard per simulated
-  year, lost revenue; report 11 via `report11.py`)
+  year, lost revenue; report 11 via `report11.py`); Stage M: `measures.py` + `measures.json` (`just measures`: avoided loss and
+  break-even cost of resilience measures against the composite; `benefit_cost.py` copied from the flood lab, CA-f; report 12 via
+  `report12.py`)
 - `docs/algorithms.md` (every calculation: formula, averaging, parameters, weakness; update it when an algorithm
   changes), `docs/plan-radar-loss-and-buildings.md` (draft plan for Phases 7 and 8);
   `src/crc_lab/assets/regional.py` (bias correction per region, the third basis)

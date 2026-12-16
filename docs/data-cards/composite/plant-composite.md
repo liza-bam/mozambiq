@@ -4,8 +4,8 @@
 | --- | --- |
 | What | Expected annual loss per plant by component (CA.1) and hazard (hail, thunderstorm wind, tornado), 1-in-100-year plant loss, downtime and lost revenue (CA.3, a separate line) |
 | Files | `data/assets/composite/plant_composite.parquet` (one row per plant), `data/assets/composite/plant_year.parquet` (plant x simulated year), `data/assets/composite/summary.json`; `docs/reports/11-components.data.json` |
-| Built | 2026-12-16T12:03:42+00:00 by `python -m crc_lab.impacts.composite`; crc-sdk 1.2.0, crc-framework 1.2.0; seed 20261216 |
-| Inputs | hail: `data/assets/radar_r_north/plant_year_loss.parquet` (Stage R band event sets, case v1, built 2026-12-16T11:19:57+00:00); wind: `data/wind/summary.json` (built 2026-12-15T10:49:20+00:00); tornado: `data/tornado/plant_crossing.parquet` (built 2026-12-16T11:52:09+00:00, extent texas, centred boxes True); AC capacity: `data/assets/solar_tx.parquet`; shares: `src/crc_lab/assets/components.json` |
+| Built | 2026-12-16T12:25:51+00:00 by `python -m crc_lab.impacts.composite`; crc-sdk 1.2.0, crc-framework 1.2.0; seed 20261216 |
+| Inputs | hail: `data/assets/radar_r_north/plant_year_loss.parquet` (Stage R band event sets, case v1, built 2026-12-16T12:14:40+00:00); wind: `data/wind/summary.json` (built 2026-12-15T10:49:20+00:00); tornado: `data/tornado/plant_crossing.parquet` (built 2026-12-16T11:52:09+00:00, extent texas, centred boxes True); AC capacity: `data/assets/solar_tx.parquet`; shares: `src/crc_lab/assets/components.json` |
 | Coverage | 146 plants of the northern Texas study area 31-36.5 N 93.5-103.1 W, $30,257.8 M; 10,000 simulated years |
 | Licence | derived from NOAA (SPC, MRMS, MYRORSS, Storm Events), NCEI GHCNh, USPVDB and EIA data (public domain; attribution asked) |
 | Label | regional screening; draft for review |

@@ -266,11 +266,71 @@ def wind_plant_ratio(v: np.ndarray, tracker: bool) -> np.ndarray:
     return wc.pv_tracker_wind_v0(v) if tracker else wc.pv_fixed_wind_v0(v)
 
 
+@dataclass
+class Draws:
+    """One plant's wind and tornado years, independent of hail (the same for every hail case)."""
+
+    fit: dict[str, Any]
+    fit_gumbel: dict[str, Any]
+    gust: np.ndarray
+    wind_ratio: np.ndarray
+    wind_ratio_gumbel: np.ndarray
+    p_ge: list[float]
+    ef: np.ndarray
+
+
+def plant_seeds(plants: int) -> list[np.random.SeedSequence]:
+    """One seed per plant, in the order of the plants sorted by asset_id (fixed ``SEED``)."""
+    return np.random.SeedSequence(SEED).spawn(plants)
+
+
+def plant_draws(
+    seed: np.random.SeedSequence,
+    asset_id: str,
+    tracker: bool,
+    wind: Mapping[str, Any],
+    tornado: pd.DataFrame,
+    n_years: int,
+) -> Draws:
+    """The plant's annual-maximum gusts (GEV main, Gumbel at the same probability levels) and highest
+    EF crossings for ``n_years`` years. Spawns the seed's two children: call once per seed."""
+    rng_w, rng_t = (np.random.default_rng(s) for s in seed.spawn(2))
+    u = rng_w.random(n_years)
+    fit = plant_gust_fit(wind, asset_id, WIND_FAMILY)
+    fit_g = plant_gust_fit(wind, asset_id, "gumbel")
+    gust = gust_quantiles(fit, u)
+    p_ge = [float(tornado.loc[asset_id, f"p_ge_ef{k}"]) for k in range(EF_CLASSES)]
+    return Draws(
+        fit=fit,
+        fit_gumbel=fit_g,
+        gust=gust,
+        wind_ratio=wind_plant_ratio(gust, tracker),
+        wind_ratio_gumbel=wind_plant_ratio(gust_quantiles(fit_g, u), tracker),
+        p_ge=p_ge,
+        ef=highest_ef(p_ge, n_years, rng_t),
+    )
+
+
+def year_ratios(
+    year_loss: np.ndarray, value: float, d: Draws, table: Sequence[comp.Component] = comp.COMPONENTS
+) -> dict[str, dict[str, np.ndarray]]:
+    """Component ratios per hazard of one plant's years: hail from a hail case's year losses, wind and
+    tornado from the plant's draws."""
+    return {
+        "hail": hail_ratios(year_loss, value),
+        "wind": wind_ratios(d.wind_ratio, table),
+        "tornado": tornado_ratios(d.ef, table),
+    }
+
+
 # --- build -------------------------------------------------------------------------------------
 
 
 def year_losses(path: Path, case: str) -> dict[str, np.ndarray]:
+    """One hail case's plant losses per simulated year (Stage R, ``plant_year_loss.parquet``)."""
     t = pd.read_parquet(path, filters=[("case", "==", case)]).sort_values(["asset_id", "year"])
+    if t.empty:
+        raise SystemExit(f"{path}: no year losses for the case {case!r} (re-run Stage R)")
     out = {str(a): g["loss_usd"].to_numpy(float) for a, g in t.groupby("asset_id", observed=True)}
     n = {len(v) for v in out.values()}
     if len(n) != 1:
@@ -317,7 +377,7 @@ def build(root: Path) -> dict[str, Any]:
         else {}
     )
 
-    seeds = np.random.SeedSequence(SEED).spawn(len(plants))
+    seeds = plant_seeds(len(plants))
     sens_tables = {
         f"{x.name} {s:g}": comp.with_share(table, x.name, s)
         for x in table
@@ -339,22 +399,13 @@ def build(root: Path) -> dict[str, Any]:
     gumbel_wind_usd = 0.0
     for i, p in enumerate(plants.itertuples()):
         value = float(p.value_usd)
-        rng_w, rng_t = (np.random.default_rng(s) for s in seeds[i].spawn(2))
         y1, y0 = years_v1[p.asset_id], years_v0[p.asset_id]
-        h1 = hail_ratios(y1, value)
-        u = rng_w.random(n_years)
-        fit = plant_gust_fit(wind, p.asset_id, WIND_FAMILY)
-        fit_g = plant_gust_fit(wind, p.asset_id, "gumbel")
-        gust = gust_quantiles(fit, u)
-        w_ratio = wind_plant_ratio(gust, bool(p.tracker))
-        w_ratio_g = wind_plant_ratio(gust_quantiles(fit_g, u), bool(p.tracker))
-        p_ge = [float(tornado.loc[p.asset_id, f"p_ge_ef{k}"]) for k in range(EF_CLASSES)]
-        ef = highest_ef(p_ge, n_years, rng_t)
-        ratios = {
-            "hail": h1,
-            "wind": wind_ratios(w_ratio, table),
-            "tornado": tornado_ratios(ef, table),
-        }
+        dr = plant_draws(seeds[i], p.asset_id, bool(p.tracker), wind, tornado, n_years)
+        fit, fit_g, gust, w_ratio, w_ratio_g, p_ge, ef = (
+            dr.fit, dr.fit_gumbel, dr.gust, dr.wind_ratio, dr.wind_ratio_gumbel, dr.p_ge, dr.ef
+        )  # fmt: skip
+        ratios = year_ratios(y1, value, dr, table)
+        h1 = ratios["hail"]
         main = compose(value, ratios, table)
         plant_loss = main.plant
         rel = np.abs(main.by_component().sum(axis=0) - plant_loss) / np.maximum(plant_loss, 1.0)
