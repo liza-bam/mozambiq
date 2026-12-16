@@ -154,6 +154,9 @@ none of them).
 - `src/crc_lab/impacts/` — Phase 5: `hail_v0.json` (the spec's parameters), `hail_curves.py` (the four v0 curves; numpy only,
   no crc imports, liftable into crc-sdk), `annual.py` (events to a year's damage ratio, capped), `crc_adapter.py`
   (tabulated `ImpactExpression`s), `build.py` (`just impacts`: loss per plant, report 5, plant panel fields)
+- Stage CA: `src/crc_lab/assets/components.py` + `components.json` (a plant as components: value shares, hazards,
+  downtime tiers), `src/crc_lab/impacts/composite.py` (`just components`: loss by component and hazard per simulated
+  year, lost revenue; report 11 via `report11.py`)
 - `docs/algorithms.md` (every calculation: formula, averaging, parameters, weakness; update it when an algorithm
   changes), `docs/plan-radar-loss-and-buildings.md` (draft plan for Phases 7 and 8);
   `src/crc_lab/assets/regional.py` (bias correction per region, the third basis)

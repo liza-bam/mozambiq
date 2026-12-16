@@ -1,0 +1,221 @@
+{
+  "schema": "plant-components/v0",
+  "as_of": "2026-12-16",
+  "asset": "utility-scale solar plant (northern Texas study area)",
+  "basis": "replacement-cost shares of plant value at the Sargent & Lundy Case 16 cost structure (EIA capital cost report, run 4 §4a); plan CA.1, decision CA-a [D] agreed by Yuri 2026-12-16",
+  "source": "docs/plan-components-measures.md CA.1; docs/research/tx-costs-insurance-run4-checked.md §4a",
+  "tags": {
+    "S": "sourced",
+    "L": "literature lead",
+    "I": "inferred",
+    "P": "placeholder or proposal",
+    "D": "Yuri's decision"
+  },
+  "components": [
+    {
+      "name": "modules",
+      "label": "Modules, with installation",
+      "share": 0.4,
+      "range": [
+        0.36,
+        0.44
+      ],
+      "hazards": [
+        "hail",
+        "wind",
+        "tornado"
+      ],
+      "tag": "I",
+      "evidence": "S&L supply 32.0% [S] + installation [I]; today's value (the module share of hail v0 and v1)"
+    },
+    {
+      "name": "racking",
+      "label": "Tracker or fixed racking (structure, piers, drives)",
+      "share": 0.15,
+      "range": [
+        0.12,
+        0.2
+      ],
+      "hazards": [
+        "wind",
+        "tornado"
+      ],
+      "tag": "I",
+      "evidence": "S&L bucket 19.9% [S], split [I]"
+    },
+    {
+      "name": "inverters",
+      "label": "Inverters",
+      "share": 0.06,
+      "range": [
+        0.05,
+        0.07
+      ],
+      "hazards": [
+        "tornado"
+      ],
+      "tag": "I",
+      "evidence": "S&L supply 4.6% [S] + installation [I]"
+    },
+    {
+      "name": "electrical_bos",
+      "label": "Electrical BOS (collection, combiners, SCADA)",
+      "share": 0.06,
+      "range": [
+        0.04,
+        0.08
+      ],
+      "hazards": [
+        "tornado"
+      ],
+      "tag": "I",
+      "evidence": "remainder of the BOP bucket [I]"
+    },
+    {
+      "name": "substation",
+      "label": "Substation and main transformer",
+      "share": 0.06,
+      "range": [
+        0.05,
+        0.07
+      ],
+      "hazards": [
+        "tornado"
+      ],
+      "tag": "I",
+      "evidence": "S&L 4.7% [S] + installation [I]"
+    },
+    {
+      "name": "tie_line",
+      "label": "Tie line",
+      "share": 0.01,
+      "range": [
+        0.01,
+        0.05
+      ],
+      "hazards": [],
+      "tag": "S",
+      "evidence": "S&L 1.1% [S]; none in storm loss"
+    },
+    {
+      "name": "remainder",
+      "label": "Remainder (civil, indirects, fee, contingency, owner's)",
+      "share": 0.26,
+      "range": null,
+      "hazards": [],
+      "tag": "S",
+      "evidence": "S&L 26.7% [S]; folds in the O&M building (no source)"
+    }
+  ],
+  "hazards": {
+    "hail": {
+      "curve": "pv_plant_hail_v1 (main case 'v1', report 10), year losses of the Stage R band event sets",
+      "to_component": "plant damage ratio / module share in the curve (0.40); no new physics",
+      "tag": "D",
+      "source": "decision V-a [D] 2026-12-15; plan CA.2"
+    },
+    "wind": {
+      "curve": "pv_tracker_wind_v0 or pv_fixed_wind_v0 (wind_v0.json), c F(v) with c = 0.55",
+      "split": {
+        "modules": 0.4,
+        "racking": 0.15
+      },
+      "split_tag": "P",
+      "input": "annual-maximum thunderstorm 3-s gust drawn per year from the plant's gust region (index flood, data/wind/summary.json)",
+      "tag": "P",
+      "source": "plan CA.2, decision CA-b [D]; curves [P] (requirements-wind-impact-v0.md)"
+    },
+    "tornado": {
+      "curve": "pv_plant_tornado_v0 r(EF) (wind_v0.json), applied as each exposed component's ratio",
+      "footprint_share": 1,
+      "footprint_share_tag": "P",
+      "input": "highest EF crossing the footprint per year, Poisson per EF class from data/tornado/plant_crossing.parquet (Stage T)",
+      "tag": "P",
+      "source": "plan CA.2; run 5 §4a keeps r(EF) [P]; share 1 of the footprint as crc_lab.wind.indicative"
+    },
+    "independence": {
+      "value": "hazards drawn independently of hail and of each other",
+      "tag": "P",
+      "source": "plan CA.2"
+    },
+    "combination": {
+      "value": "per component and year, ratios added and capped at 1 of the component's value; a capped year is shared among the hazards pro rata",
+      "tag": "P",
+      "source": "plan CA.2 (cap); pro-rata sharing [P] (not stated in the plan)"
+    }
+  },
+  "downtime": {
+    "note": "lost revenue is a separate line, never added to the value-based loss (decision CA-c [D])",
+    "tiers": [
+      {
+        "from": 0,
+        "to": 0.005,
+        "days": 0,
+        "tag": "S",
+        "source": "cell cracks: Kiwa, no module over 3% power loss (run 4 claim 67)"
+      },
+      {
+        "from": 0.005,
+        "to": 0.05,
+        "days": 30,
+        "tag": "P",
+        "source": "no source"
+      },
+      {
+        "from": 0.05,
+        "to": 0.15,
+        "days": 90,
+        "tag": "L",
+        "source": "about 90 days for partial damage (Fighting Jays; run 4 claims 62, 64)"
+      },
+      {
+        "from": 0.15,
+        "to": 0.3,
+        "days": 200,
+        "tag": "S",
+        "source": "S in part: about 200 days for near-total module loss (Scottsbluff; run 4 claim 60)"
+      },
+      {
+        "from": 0.3,
+        "to": null,
+        "days": 240,
+        "tag": "S",
+        "source": "240 days mean of nat-cat solar claims, ground-up (AXIS; run 4 claim 57)"
+      }
+    ],
+    "tier_basis": "the year's plant damage ratio (all hazards, after the component caps); one outage a year [P]",
+    "days_factors": {
+      "value": [
+        0.5,
+        1.5
+      ],
+      "tag": "P",
+      "source": "plan CA.3 sensitivity"
+    },
+    "output_lost_at_start": {
+      "value": "min(1, damage ratio / 0.55)",
+      "ratio_at_full_loss": 0.55,
+      "tag": "P",
+      "source": "plan CA.3"
+    },
+    "recovery": {
+      "value": "linear to full output over the days out: effective days = days x L0 / 2",
+      "tag": "P",
+      "source": "plan CA.3 (run 4 §4b)"
+    },
+    "capacity_factor": {
+      "value": 0.25,
+      "tag": "S",
+      "source": "run 4 claim 40 (new plants); EIA-923 generation per plant not built"
+    },
+    "price_usd_per_mwh": {
+      "value": 23,
+      "tag": "S",
+      "source": "ERCOT standalone solar value $23/MWh (2025), run 4 claim 40; no hub average until sourced (CA-c [D])"
+    }
+  },
+  "not_modelled": [
+    "co-located batteries (EIA-860): recorded on the plant only (CA-d [D])",
+    "insurance layer (CA-e [D]: later, as scenarios)"
+  ]
+}

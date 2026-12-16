@@ -1213,6 +1213,54 @@ of gust and direction between events.
 **Code:** `src/crc_lab/impacts/pv_hail_v1.py`, `pv_hail_v1.json`, `pv_hail_v1_loss.py` (cases on the Stage R
 event set), `report10.py`; report 10.
 
+## 51. A solar plant as components (Stage CA)
+
+**For:** expected annual loss of a plant by component and hazard (hail, thunderstorm wind, tornado), the
+1-in-100-year plant loss, and downtime and lost revenue as a separate line.
+
+**Rule.** Per plant and simulated year y (the 10,000 years of the Stage R band event sets):
+
+    shares s_c         = modules 0.40, racking 0.15, inverters 0.06, electrical BOS 0.06, substation 0.06,
+                         tie line 0.01, remainder 0.26 (sum 1)                   S&L Case 16 [S] split [I], CA-a [D]
+    hail    r_mod      = L_v1(y) / V / 0.40                     L_v1 = Stage R's year loss (v1 main case,
+                                                                 events added, capped at V); 0.40 the module
+                                                                 share v1 carries [P]; no new physics [D] V-a
+    wind    V_g(y)     = Q_region(u_y),  u_y ~ U(0, 1)          the plant's gust region, index x growth curve
+                                                                 (GEV main, Gumbel sensitivity), §38
+            r_mod = r_rack = c F(V_g) x (w_c / c) / s_c = F(V_g)  v0 tracker (1P) or fixed curve, c = 0.55,
+                                                                 split w = 0.40 : 0.15 [P]
+    tornado k(y)       = highest k with N_k > 0,  N_k ~ Poisson(lambda_k - lambda_{k+1}),
+                         lambda_k = -ln(1 - P(EF >= k))          Stage T rates (§40), so P(k(y) >= k) = P(EF >= k)
+            r_c        = r(k(y)) x 1   on modules, racking, inverters, BOS, substation   r(EF) v0 [P], share 1 [P]
+    combine R_c(y)     = min(1, sum_h r_{c,h}(y));  loss_{c,h} = r_{c,h} R_c / sum_h r_{c,h} x s_c x V   pro rata [P]
+    plant   L(y)       = sum_c sum_h loss_{c,h}(y);   EAL = mean_y L;   1 in 100 = 0.99 quantile of L(y)
+    downtime D(y)      = 0, 30, 90, 200, 240 days for L/V in [0, 0.005), [0.005, 0.05), [0.05, 0.15),
+                         [0.15, 0.30), [0.30, 1]                [S] Kiwa, [P], [L], [S in part], [S] AXIS; x0.5, x1.5 [P]
+            MWh lost   = AC MW x 0.25 x 24 x D x min(1, (L/V) / 0.55) / 2   capacity factor [S], linear recovery [P]
+            revenue    = MWh lost x $23/MWh                       ERCOT solar value 2025 [S]; never added to L
+
+Hazards are drawn independently of hail and of each other [P] with a fixed seed (one generator per plant from
+`SeedSequence(20261216)`). Checks in the build: the hail-only composite with Stage R's cap (the plant's value,
+no component cap) gives back Stage R's v1 and v0 year losses in every plant-year to 1e-9 and `v1_loss.json`'s
+totals; the hail-only composite with the module cap differs from it by exactly the hail loss above 0.40 of value;
+components sum to the plant in every year; the wind and tornado means are compared with the expectations of
+`crc_lab.wind.indicative` (same formulas, the plant's own gust region and crossing rates).
+
+**Parameters:** `src/crc_lab/assets/components.json` (shares, ranges, hazards, the wind split, the tornado
+footprint share, downtime tiers, capacity factor, price; each with tag and source); `wind_v0.json` (curves [P]);
+`pv_hail_v1.json` (module share 0.40).
+
+**Weakness.** Every wind and tornado curve is [P], so are the split, the 1P tracker type and the footprint share
+of 1 (an upper bound for large plants); independence of hail and wind ignores that both come from the same
+storms (report 9); one thunderstorm gust and one outage a year; the cap at a component's value removes the hail
+loss Stage R allows above the modules' value in years with several events (report 11 §5); the component ratios
+do not change with the shares, so hail moves with the module share in the sensitivity; downtime tiers rest on a
+handful of claims and are applied to every hazard alike.
+
+**Code:** `src/crc_lab/assets/components.py` (table; `Component` and `check_shares` copied from
+`flood_lab.risk.components`, CA-f), `src/crc_lab/impacts/composite.py` (`just components`), `report11.py`;
+Stage R writes `plant_year_loss.parquet` (`stage_r.write_year_losses`); report 11.
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |

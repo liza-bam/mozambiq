@@ -717,6 +717,10 @@ def run_bands(
     }
     per_plant = []
     alt_rows: dict[str, list[dict[str, Any]]] = {k: [] for k in (alternatives or {})}
+    # Stage CA: each plant's capped loss per simulated year, "v0" and every alternative
+    year_losses: dict[str, dict[str, np.ndarray]] = {"v0": {}} | {
+        k: {} for k in (alternatives or {})
+    }
     for name, core in bands().items():
         dom = area.grown(core, BAND_BUFFER_DEG)
         swaths.DOMAINS[f"{name}_D0"] = core
@@ -753,12 +757,14 @@ def run_bands(
                 provenance={"band": name},
             )  # fmt: skip
             eal = {a: pp[a]["eal_usd"] for a in sub["asset_id"]}
+            year_losses["v0"].update({a: pp[a]["year_loss_usd"] for a in sub["asset_id"]})
             for alt, (alt_plants, alt_impacts) in (alternatives or {}).items():
                 alt_sub = alt_plants.set_index("asset_id").loc[list(sub["asset_id"])].reset_index()
                 _, _, _, pa_ = events.loss(
                     sim, tg, alt_sub, alt_impacts, label=f"bands-{name}-{alt}",
                     description=f"band {name}, {alt}", provenance={"band": name, "impact": alt},
                 )  # fmt: skip
+                year_losses[alt].update({x: pa_[x]["year_loss_usd"] for x in sub["asset_id"]})
                 alt_rows[alt].extend(
                     {"asset_id": x, "band": name, "eal_usd": pa_[x]["eal_usd"], "loss_1_in_100_usd": pa_[x]["loss_1_in_100_usd"]}
                     for x in sub["asset_id"]
@@ -789,6 +795,7 @@ def run_bands(
     out["per_plant"] = per_plant
     if alternatives:
         out["alternatives"] = alt_rows
+    out["year_losses"] = year_losses
     return out
 
 
@@ -993,6 +1000,7 @@ def main(argv: list[str] | None = None) -> int:
             cat, era_main, weights, grid, conv, mrms_years, plants, impacts, a.years, pp, alts
         )
         alt_rows = results["bands"].pop("alternatives", {})
+        write_year_losses(root, results["bands"].pop("year_losses"), a.years)
         if alt_rows:
             write_v1(root, results, plants, alt_rows)
         pd.DataFrame(results["bands"]["per_plant"]).to_parquet(
@@ -1078,6 +1086,31 @@ def main(argv: list[str] | None = None) -> int:
     cards.write_all(root, results)
     print(json.dumps({k: results[k] for k in ("event_set", "timings_s")}, default=str))
     return 0
+
+
+def write_year_losses(
+    root: Path, year_losses: dict[str, dict[str, np.ndarray]], years: int
+) -> None:
+    """Stage CA input: each plant's loss per simulated year, capped at its value, for v0 and every v1
+    case on the band event sets (``plant_year_loss.parquet``: asset_id, case, year, loss_usd; the
+    mean over years of a plant's rows is its ``eal_usd``)."""
+    import os
+
+    frames = [
+        pd.DataFrame(
+            {"asset_id": asset, "case": case, "year": np.arange(years, dtype=np.int32), "loss_usd": np.asarray(loss, float)}
+        )
+        for case, per in year_losses.items()
+        for asset, loss in per.items()
+    ]  # fmt: skip
+    if not frames:
+        return
+    df = pd.concat(frames, ignore_index=True)
+    df["case"] = df["case"].astype("category")
+    path = root / OUT / "plant_year_loss.parquet"
+    tmp = path.with_suffix(".parquet.part")
+    df.to_parquet(tmp, index=False)
+    os.replace(tmp, path)
 
 
 def write_v1(root: Path, results: dict, plants: pd.DataFrame, alt_rows: dict) -> None:

@@ -335,7 +335,10 @@ def loss(
     description: str,
     provenance: dict[str, str],
 ):
-    """EventSet and EventLossTable for the plant pixels; annual loss per plant (capped at value)."""
+    """EventSet and EventLossTable for the plant pixels; annual loss per plant (capped at value).
+
+    ``per_plant[asset]["year_loss_usd"]`` holds the capped loss of every simulated year (its mean is
+    ``eal_usd``)."""
     import pyarrow as pa
 
     from crc_event_loss import (
@@ -402,5 +405,6 @@ def loss(
             "eal_usd_uncapped": float(total.mean()),
             "loss_1_in_100_usd": float(np.quantile(capped, 0.99)),
             "years_with_loss_share": float((capped > 0).mean()),
+            "year_loss_usd": capped,  # per simulated year, capped (Stage CA reads these)
         }
     return events, elt, annual, per_plant

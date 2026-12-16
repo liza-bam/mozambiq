@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Built | 2026-12-14 by `python -m crc_lab.radar.stage_r` into `data/assets/radar_r/` (git-ignored) |
+| Built | 2026-12-16 by `python -m crc_lab.radar.stage_r` into `data/assets/radar_r/` (git-ignored) |
 | Inputs | the four radar and environment cuts above, NOAA Storm Events (Texas table), GHS-POP, the plant table |
 | Contents | `swaths.parquet` (one row per swath: era, day, anchor, area, max MESH, orientation, length, width, range, beam height, environment, weight), `swath_pixels.npz`, `pairs.parquet`, `event_set.json` (crc_event_loss EventSet), `event_loss_table.parquet`, `plant_loss.parquet`, `validation_targets.parquet` |
 | Licence | derived from NOAA and JRC data; CC BY 4.0 applies through GHS-POP to the mask |

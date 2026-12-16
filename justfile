@@ -209,6 +209,10 @@ hail-v1:
     CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r
     uv run python -m crc_lab.impacts.report10
 
+# Stage CA: plants as components, loss by component and hazard, lost revenue, report 11 (after hail-v1, tornado --extent texas --centred, wind-indicative; seconds)
+components:
+    uv run python -m crc_lab.impacts.composite
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area

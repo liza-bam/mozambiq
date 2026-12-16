@@ -1,0 +1,570 @@
+{
+ "built":"2026-12-16T12:03:42+00:00",
+ "label":"regional screening; draft for review",
+ "versions":{
+  "crc-sdk":"1.2.0",
+  "crc-framework":"1.2.0"
+ },
+ "seed":20261216,
+ "synthetic_years":10000,
+ "inputs":{
+  "hail_year_losses":"data/assets/radar_r_north/plant_year_loss.parquet",
+  "hail_case":"v1",
+  "v1_loss_built":"2026-12-16T11:19:57+00:00",
+  "event_set":10000,
+  "area":"northern Texas study area 31-36.5 N 93.5-103.1 W",
+  "wind":"data/wind/summary.json",
+  "wind_built":"2026-12-15T10:49:20+00:00",
+  "wind_family_main":"gev",
+  "tornado":"data/tornado/plant_crossing.parquet",
+  "tornado_built":"2026-12-16T11:52:09+00:00",
+  "tornado_extent":"texas",
+  "tornado_centred":true,
+  "assets":"data/assets/solar_tx.parquet",
+  "components":"src/crc_lab/assets/components.json",
+  "wind_curves":"src/crc_lab/impacts/wind_v0.json"
+ },
+ "parameters":{
+  "components":[
+   {
+    "name":"modules",
+    "label":"Modules, with installation",
+    "share":0.4,
+    "range":[
+     0.36,
+     0.44
+    ],
+    "hazards":[
+     "hail",
+     "wind",
+     "tornado"
+    ],
+    "tag":"I",
+    "evidence":"S&L supply 32.0% [S] + installation [I]; today's value (the module share of hail v0 and v1)"
+   },
+   {
+    "name":"racking",
+    "label":"Tracker or fixed racking (structure, piers, drives)",
+    "share":0.15,
+    "range":[
+     0.12,
+     0.2
+    ],
+    "hazards":[
+     "wind",
+     "tornado"
+    ],
+    "tag":"I",
+    "evidence":"S&L bucket 19.9% [S], split [I]"
+   },
+   {
+    "name":"inverters",
+    "label":"Inverters",
+    "share":0.06,
+    "range":[
+     0.05,
+     0.07
+    ],
+    "hazards":[
+     "tornado"
+    ],
+    "tag":"I",
+    "evidence":"S&L supply 4.6% [S] + installation [I]"
+   },
+   {
+    "name":"electrical_bos",
+    "label":"Electrical BOS (collection, combiners, SCADA)",
+    "share":0.06,
+    "range":[
+     0.04,
+     0.08
+    ],
+    "hazards":[
+     "tornado"
+    ],
+    "tag":"I",
+    "evidence":"remainder of the BOP bucket [I]"
+   },
+   {
+    "name":"substation",
+    "label":"Substation and main transformer",
+    "share":0.06,
+    "range":[
+     0.05,
+     0.07
+    ],
+    "hazards":[
+     "tornado"
+    ],
+    "tag":"I",
+    "evidence":"S&L 4.7% [S] + installation [I]"
+   },
+   {
+    "name":"tie_line",
+    "label":"Tie line",
+    "share":0.01,
+    "range":[
+     0.01,
+     0.05
+    ],
+    "hazards":[],
+    "tag":"S",
+    "evidence":"S&L 1.1% [S]; none in storm loss"
+   },
+   {
+    "name":"remainder",
+    "label":"Remainder (civil, indirects, fee, contingency, owner's)",
+    "share":0.26,
+    "range":null,
+    "hazards":[],
+    "tag":"S",
+    "evidence":"S&L 26.7% [S]; folds in the O&M building (no source)"
+   }
+  ],
+  "hazards":{
+   "hail":{
+    "curve":"pv_plant_hail_v1 (main case 'v1', report 10), year losses of the Stage R band event sets",
+    "to_component":"plant damage ratio / module share in the curve (0.40); no new physics",
+    "tag":"D",
+    "source":"decision V-a [D] 2026-12-15; plan CA.2"
+   },
+   "wind":{
+    "curve":"pv_tracker_wind_v0 or pv_fixed_wind_v0 (wind_v0.json), c F(v) with c = 0.55",
+    "split":{
+     "modules":0.4,
+     "racking":0.15
+    },
+    "split_tag":"P",
+    "input":"annual-maximum thunderstorm 3-s gust drawn per year from the plant's gust region (index flood, data/wind/summary.json)",
+    "tag":"P",
+    "source":"plan CA.2, decision CA-b [D]; curves [P] (requirements-wind-impact-v0.md)"
+   },
+   "tornado":{
+    "curve":"pv_plant_tornado_v0 r(EF) (wind_v0.json), applied as each exposed component's ratio",
+    "footprint_share":1,
+    "footprint_share_tag":"P",
+    "input":"highest EF crossing the footprint per year, Poisson per EF class from data/tornado/plant_crossing.parquet (Stage T)",
+    "tag":"P",
+    "source":"plan CA.2; run 5 \u00a74a keeps r(EF) [P]; share 1 of the footprint as crc_lab.wind.indicative"
+   },
+   "independence":{
+    "value":"hazards drawn independently of hail and of each other",
+    "tag":"P",
+    "source":"plan CA.2"
+   },
+   "combination":{
+    "value":"per component and year, ratios added and capped at 1 of the component's value; a capped year is shared among the hazards pro rata",
+    "tag":"P",
+    "source":"plan CA.2 (cap); pro-rata sharing [P] (not stated in the plan)"
+   }
+  },
+  "hail_module_share":0.4,
+  "wind_c":0.55,
+  "wind_split":{
+   "modules":0.4,
+   "racking":0.15
+  },
+  "ef_damage_ratio":[
+   0.02,
+   0.15,
+   0.4,
+   0.8,
+   1.0
+  ],
+  "tornado_footprint_share":1.0,
+  "tornado_exposed_share":0.73,
+  "downtime":{
+   "note":"lost revenue is a separate line, never added to the value-based loss (decision CA-c [D])",
+   "tiers":[
+    {
+     "from":0,
+     "to":0.005,
+     "days":0,
+     "tag":"S",
+     "source":"cell cracks: Kiwa, no module over 3% power loss (run 4 claim 67)"
+    },
+    {
+     "from":0.005,
+     "to":0.05,
+     "days":30,
+     "tag":"P",
+     "source":"no source"
+    },
+    {
+     "from":0.05,
+     "to":0.15,
+     "days":90,
+     "tag":"L",
+     "source":"about 90 days for partial damage (Fighting Jays; run 4 claims 62, 64)"
+    },
+    {
+     "from":0.15,
+     "to":0.3,
+     "days":200,
+     "tag":"S",
+     "source":"S in part: about 200 days for near-total module loss (Scottsbluff; run 4 claim 60)"
+    },
+    {
+     "from":0.3,
+     "to":null,
+     "days":240,
+     "tag":"S",
+     "source":"240 days mean of nat-cat solar claims, ground-up (AXIS; run 4 claim 57)"
+    }
+   ],
+   "tier_basis":"the year's plant damage ratio (all hazards, after the component caps); one outage a year [P]",
+   "days_factors":{
+    "value":[
+     0.5,
+     1.5
+    ],
+    "tag":"P",
+    "source":"plan CA.3 sensitivity"
+   },
+   "output_lost_at_start":{
+    "value":"min(1, damage ratio / 0.55)",
+    "ratio_at_full_loss":0.55,
+    "tag":"P",
+    "source":"plan CA.3"
+   },
+   "recovery":{
+    "value":"linear to full output over the days out: effective days = days x L0 / 2",
+    "tag":"P",
+    "source":"plan CA.3 (run 4 \u00a74b)"
+   },
+   "capacity_factor":{
+    "value":0.25,
+    "tag":"S",
+    "source":"run 4 claim 40 (new plants); EIA-923 generation per plant not built"
+   },
+   "price_usd_per_mwh":{
+    "value":23,
+    "tag":"S",
+    "source":"ERCOT standalone solar value $23/MWh (2025), run 4 claim 40; no hub average until sourced (CA-c [D])"
+   }
+  },
+  "not_modelled":[
+   "co-located batteries (EIA-860): recorded on the plant only (CA-d [D])",
+   "insurance layer (CA-e [D]: later, as scenarios)"
+  ]
+ },
+ "portfolio":{
+  "plants":146,
+  "value_usd":30257788512.0,
+  "eal_usd":1279506417.6929622,
+  "by_hazard":{
+   "hail":1154585164.6907704,
+   "wind":108938413.0730798,
+   "tornado":15982839.929112077
+  },
+  "loss_1_in_100_usd_sum":9721503302.410683,
+  "lost_revenue_eal_usd":18421649.371082105
+ },
+ "component_hazard_eal_usd":{
+  "modules":{
+   "hail":1154585164.6907704,
+   "wind":79201462.45094576,
+   "tornado":8716962.892845135
+  },
+  "racking":{
+   "hail":null,
+   "wind":29736950.622134008,
+   "tornado":3302557.0002691806
+  },
+  "inverters":{
+   "hail":null,
+   "wind":null,
+   "tornado":1321106.67866592
+  },
+  "electrical_bos":{
+   "hail":null,
+   "wind":null,
+   "tornado":1321106.67866592
+  },
+  "substation":{
+   "hail":null,
+   "wind":null,
+   "tornado":1321106.67866592
+  },
+  "tie_line":{
+   "hail":null,
+   "wind":null,
+   "tornado":null
+  },
+  "remainder":{
+   "hail":null,
+   "wind":null,
+   "tornado":null
+  }
+ },
+ "component_eal_usd":{
+  "modules":1242503590.0345614,
+  "racking":33039507.622403186,
+  "inverters":1321106.67866592,
+  "electrical_bos":1321106.67866592,
+  "substation":1321106.67866592,
+  "tie_line":0.0,
+  "remainder":0.0
+ },
+ "by_band":{
+  "B1":{
+   "plants":59,
+   "value_usd":15106004400.0,
+   "eal_usd":678490587.1329659,
+   "by_hazard":{
+    "hail":595399983.3421688,
+    "wind":78735192.92877896,
+    "tornado":4355410.862018237
+   },
+   "loss_1_in_100_usd_sum":4903806407.26275,
+   "lost_revenue_eal_usd":9759931.881075824
+  },
+  "B2":{
+   "plants":66,
+   "value_usd":9671354328.0,
+   "eal_usd":446459382.47260237,
+   "by_hazard":{
+    "hail":416254236.65413374,
+    "wind":24692956.014796954,
+    "tornado":5512189.803671598
+   },
+   "loss_1_in_100_usd_sum":3307643389.960761,
+   "lost_revenue_eal_usd":6576384.280528469
+  },
+  "B3":{
+   "plants":21,
+   "value_usd":5480429784.0,
+   "eal_usd":154556448.08739394,
+   "by_hazard":{
+    "hail":142930944.69446787,
+    "wind":5510264.129503866,
+    "tornado":6115239.26342224
+   },
+   "loss_1_in_100_usd_sum":1510053505.187173,
+   "lost_revenue_eal_usd":2085333.2094778111
+  }
+ },
+ "by_mounting":{
+  "fixed":{
+   "plants":20,
+   "value_usd":911172336.0,
+   "eal_usd":29751008.969017807,
+   "by_hazard":{
+    "hail":28931894.77625221,
+    "wind":5207.46989183894,
+    "tornado":813906.7228737624
+   },
+   "loss_1_in_100_usd_sum":254557876.7361482,
+   "lost_revenue_eal_usd":459306.44489086757
+  },
+  "tracker":{
+   "plants":126,
+   "value_usd":29346616176.0,
+   "eal_usd":1249755408.7239444,
+   "by_hazard":{
+    "hail":1125653269.9145184,
+    "wind":108933205.60318793,
+    "tornado":15168933.206238313
+   },
+   "loss_1_in_100_usd_sum":9466945425.674536,
+   "lost_revenue_eal_usd":17962342.926191237
+  }
+ },
+ "hail_only":{
+  "stage_r_cap_v1_eal_usd":1165240936.6370652,
+  "stage_r_cap_v0_eal_usd":621947216.9124062,
+  "v1_loss_json_v1_eal_usd":1165240936.637066,
+  "v1_loss_json_v0_eal_usd":621947216.9124062,
+  "module_cap_v1_eal_usd":1155046920.9970284,
+  "excess_over_module_value_v1_usd":10194015.640037673,
+  "plant_years_over_module_value_v1":7152,
+  "plants_with_years_over_module_value_v1":140,
+  "plant_years":1460000,
+  "max_relative_component_sum_error":3.650277280368127e-16,
+  "hail_in_full_composite_eal_usd":1154585164.6907704
+ },
+ "wind_check":{
+  "family":"gev",
+  "expected_usd":107603406.00853874,
+  "simulated_usd":109035502.6117414,
+  "composite_wind_eal_usd":108938413.0730798,
+  "expected_gumbel_usd":149419761.73916084,
+  "composite_wind_gumbel_eal_usd":152615479.30610478,
+  "rp50_reconstruction_max_rel_error":2.220446049250313e-16,
+  "by_region":{
+   "R1":{
+    "plants":71,
+    "trackers":54,
+    "expected_ratio_tracker":0.002611504555572435,
+    "expected_ratio_fixed":2.0741636214774443e-05
+   },
+   "R12":{
+    "plants":15,
+    "trackers":15,
+    "expected_ratio_tracker":0.006907205425927808,
+    "expected_ratio_fixed":null
+   },
+   "R13":{
+    "plants":12,
+    "trackers":11,
+    "expected_ratio_tracker":0.0029821666544258287,
+    "expected_ratio_fixed":1.1478200567726958e-05
+   },
+   "R7":{
+    "plants":18,
+    "trackers":16,
+    "expected_ratio_tracker":0.00038234517797771636,
+    "expected_ratio_fixed":5.049811047892872e-07
+   },
+   "R8":{
+    "plants":18,
+    "trackers":18,
+    "expected_ratio_tracker":0.0027797331768991454,
+    "expected_ratio_fixed":null
+   },
+   "R9":{
+    "plants":12,
+    "trackers":12,
+    "expected_ratio_tracker":0.007444246033630486,
+    "expected_ratio_fixed":null
+   }
+  },
+  "region_names":{
+   "R12":"TX-02 Low Rolling Plains",
+   "R8":"TX-05 Trans Pecos + NM-07 Southeastern Plains",
+   "R13":"TX-06 Edwards Plateau",
+   "R9":"TX-01 High Plains",
+   "R1":"TX-03 North Central",
+   "R7":"TX-04 East Texas"
+  },
+  "indicative_statewide_pooled":{
+   "gev":{
+    "tracker_1P":0.003240534014822385,
+    "tracker_2P":0.008602887981720214,
+    "tracker_1P_all_stowed":0.0002527514090521054,
+    "fixed":5.421816765588738e-05
+   },
+   "gumbel":{
+    "tracker_1P":0.005001679141521525,
+    "tracker_2P":0.011313508166376862,
+    "tracker_1P_all_stowed":0.0010336813613471077,
+    "fixed":0.00035957924443201923
+   }
+  }
+ },
+ "tornado_check":{
+  "expected_plant_ratio_usd":23490249.779835857,
+  "expected_exposed_usd":17147882.339280177,
+  "simulated_exposed_usd":16073464.59043536,
+  "composite_tornado_eal_usd":15982839.929112077,
+  "plant_years_with_crossing":5170,
+  "expected_plant_years_with_crossing":5307.426114675487,
+  "indicative_max_rel_difference":2.2166090612530322e-16,
+  "expected_ratio_median":0.00035296169996878183,
+  "expected_ratio_max":0.002528365092914425
+ },
+ "share_sensitivity":{
+  "modules 0.36":{
+   "hail":1039126648.2216932,
+   "wind":101018266.8279852,
+   "tornado":15111143.639827559
+  },
+  "modules 0.44":{
+   "hail":1270043681.1598477,
+   "wind":116858559.31817438,
+   "tornado":16854536.218396585
+  },
+  "racking 0.12":{
+   "hail":1154585164.6907704,
+   "wind":102991022.94865304,
+   "tornado":15322328.52905824
+  },
+  "racking 0.2":{
+   "hail":1154585164.6907704,
+   "wind":118850729.94712448,
+   "tornado":17083692.26253514
+  },
+  "inverters 0.05":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":15762655.482667748
+  },
+  "inverters 0.07":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":16203024.37555639
+  },
+  "electrical_bos 0.04":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":15542471.036223441
+  },
+  "electrical_bos 0.08":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":16423208.822000718
+  },
+  "substation 0.05":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":15762655.482667748
+  },
+  "substation 0.07":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":16203024.37555639
+  },
+  "tie_line 0.01":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":15982839.929112071
+  },
+  "tie_line 0.05":{
+   "hail":1154585164.6907704,
+   "wind":108938413.07307981,
+   "tornado":15982839.929112071
+  }
+ },
+ "lost_revenue":{
+  "eal_usd":18421649.371082105,
+  "eal_usd_days_x0.5":9210824.685541052,
+  "eal_usd_days_x1.5":27632474.056623157,
+  "hail_only_eal_usd":17134621.709480926,
+  "lost_mwh_per_year":800941.2770035698,
+  "capacity_ac_mw":23265.2,
+  "days_out_mean":37.30963698630137,
+  "plant_years_by_tier":[
+   {
+    "from":0,
+    "to":0.005,
+    "days":0,
+    "plant_years":795854
+   },
+   {
+    "from":0.005,
+    "to":0.05,
+    "days":30,
+    "plant_years":361305
+   },
+   {
+    "from":0.05,
+    "to":0.15,
+    "days":90,
+    "plant_years":163208
+   },
+   {
+    "from":0.15,
+    "to":0.3,
+    "days":200,
+    "plant_years":114193
+   },
+   {
+    "from":0.3,
+    "to":null,
+    "days":240,
+    "plant_years":25440
+   }
+  ],
+  "plant_years":1460000
+ }
+}
