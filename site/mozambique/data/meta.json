@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T13:50:39Z",
+ "built_at": "2026-12-16T15:18:29Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -213,6 +213,7 @@
    "id": "m2",
    "file": "site/flood/tests/records/m2.json"
   },
+  "report": "https://github.com/shlyakh/crc-lab/blob/main/docs/flood/reports/MZ2-exposure.md",
   "created_at": "2026-12-15T23:26:03Z",
   "variant": "all_depths",
   "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
@@ -282,6 +283,15 @@
   2026
  ],
  "story_hero": "story_hero_country_rp100.png",
+ "story_hero_files": {
+  "10": "story_hero_country_rp10.png",
+  "20": "story_hero_country_rp20.png",
+  "50": "story_hero_country_rp50.png",
+  "75": "story_hero_country_rp75.png",
+  "100": "story_hero_country_rp100.png",
+  "200": "story_hero_country_rp200.png",
+  "500": "story_hero_country_rp500.png"
+ },
  "satellite": {
   "record": {
    "id": "m3",
@@ -379,6 +389,24 @@
    ]
   }
  },
+ "social": {
+  "map": {
+   "file": "social_map.png",
+   "size": [
+    1200,
+    630
+   ],
+   "background": "--page"
+  },
+  "story": {
+   "file": "social_story.png",
+   "size": [
+    1200,
+    630
+   ],
+   "background": "--hero-bg"
+  }
+ },
  "parameters": {
   "cell_pixels": 11,
   "chokwe_box": [
@@ -445,7 +473,15 @@
   "layers.json": 13074,
   "provinces.geojson": 163572,
   "satellite_outcomes_2216.png": 20393,
-  "story_hero_country_rp100.png": 62489
+  "social_map.png": 39660,
+  "social_story.png": 22956,
+  "story_hero_country_rp10.png": 61395,
+  "story_hero_country_rp100.png": 62489,
+  "story_hero_country_rp20.png": 61736,
+  "story_hero_country_rp200.png": 62859,
+  "story_hero_country_rp50.png": 62076,
+  "story_hero_country_rp500.png": 63370,
+  "story_hero_country_rp75.png": 62283
  },
- "seconds": 21.0
+ "seconds": 22.9
 }

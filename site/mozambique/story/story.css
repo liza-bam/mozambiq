@@ -1,9 +1,10 @@
 /* Mozambique river flood, story. Tokens: ../../shared/tokens.css; scroll layout: ../../shared/scrolly/scrolly.css;
    header: ../../shared/site-header.css. Reading type scale (--t-*). The title card is the only dark screen; its
-   colours (--hero-*) are used on this page only and live here for that reason. */
+   text colours (--hero-*) are used on this page only and live here for that reason; its background --hero-bg is in
+   tokens.css, because the page generator draws the story's social image on it. */
 :root {
-  --hero-bg: #0e1420; --hero-ink: #f4f6fa; --hero-ink-2: #c9d1dd; --hero-mute: #8c97a8; --hero-rule: #233047; --hero-accent: #8fc0ff;
-  --scrolly-top: var(--top);
+  --hero-ink: #f4f6fa; --hero-ink-2: #c9d1dd; --hero-mute: #8c97a8; --hero-rule: #233047; --hero-accent: #8fc0ff;
+  --scrolly-top: 0px; /* the site header scrolls away, so nothing stays fixed above the stage */
   --scrolly-card-bg: var(--surface);
   --scrolly-card-w: 440px;
 }
@@ -15,9 +16,11 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
-.standin { color: inherit; opacity: .8; font-style: italic; }
+/* stand-ins for outside context not yet sourced: hidden unless the page is opened with ?draft=1 (story.js sets .draft) */
+.standin { display: none; color: inherit; opacity: .8; font-style: italic; }
+html.draft .standin { display: inline; }
 
-.progress { position: sticky; top: var(--top); height: 3px; background: var(--rule); z-index: 20; }
+.progress { position: sticky; top: 0; height: 3px; background: var(--rule); z-index: 20; }
 #progress-bar { height: 3px; width: 0; background: var(--accent); }
 
 /* ---------- 1. title card ---------- */
@@ -33,8 +36,15 @@ button { font: inherit; color: inherit; }
 .hero-note { margin: 0; font-size: var(--t-xs); color: var(--hero-mute); }
 .scroll-cue { display: inline-flex; align-items: center; gap: 10px; color: var(--hero-ink); font-weight: 600; font-size: var(--t-s); margin-top: 12px; min-height: 44px; }
 .scroll-cue:hover { color: var(--hero-accent); text-decoration: none; }
-.hero-map { display: flex; justify-content: center; align-items: center; height: min(80svh, 820px); }
-.hero-map img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.hero-map { margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; height: min(80svh, 820px); }
+.hero-map img { max-width: 100%; max-height: calc(100% - 44px); min-height: 0; object-fit: contain; transition: opacity .25s; }
+.hero-map img.fading { opacity: .25; }
+.hero-cap { display: flex; flex-wrap: wrap; justify-content: center; text-align: center; align-items: center; gap: 4px 12px; min-height: 34px; font-size: var(--t-s); color: var(--hero-ink-2); }
+.hero-cap b { color: var(--hero-ink); }
+.hero-pause { background: transparent; border: 1px solid var(--hero-mute); color: var(--hero-ink); border-radius: 999px; padding: 4px 14px;
+  min-height: 32px; font-size: var(--t-xs); font-weight: 600; cursor: pointer; }
+.hero-pause:hover { border-color: var(--hero-accent); color: var(--hero-accent); }
+@media (prefers-reduced-motion: reduce) { .hero-map img { transition: none; } }
 /* Stand-in tint until the generator writes a dark-palette hero image (G8): lighten the light-palette blues. */
 .hero-map img.tinted { filter: brightness(1.7) saturate(.85); }
 
@@ -83,6 +93,20 @@ details.code { border: 1px solid var(--rule-2); border-radius: 8px; background: 
 details.code summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: var(--t-s); min-height: 44px; display: flex; align-items: center; }
 details.code > div { padding: 0 14px 12px; display: flex; flex-direction: column; gap: 8px; }
 details.code pre { margin: 0; padding: 12px; background: var(--hover); border-radius: var(--radius); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--t-s)/1.5 var(--font-mono); color: var(--ink); }
+details.limits-of { font-size: var(--t-xs); color: var(--ink-2); }
+details.limits-of summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+details.limits-of ul { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+/* figure caption, "Try this", "Read the chart values" */
+details.caption, details.values { font-size: var(--t-xs); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 6px; }
+details.caption summary, details.values summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+.cap { display: flex; flex-direction: column; gap: 4px; }
+.cap p { font-size: var(--t-xs); line-height: 1.45; }
+.sw.inline { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 2px; vertical-align: baseline; }
+.scrolly-card .try { font-size: var(--t-s); color: var(--ink); }
+details.values table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+details.values th, details.values td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--rule); font-weight: 400; }
+details.values thead th { font-weight: 600; color: var(--ink); vertical-align: bottom; }
+details.values th:first-child { text-align: left; }
 .btn { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px;
   background: var(--ink); color: var(--page); font-weight: 600; font-size: var(--t-s); }
 .btn:hover { text-decoration: none; background: var(--c4); }
@@ -97,10 +121,12 @@ details.code pre { margin: 0; padding: 12px; background: var(--hover); border-ra
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding: 24px 20px 32px; gap: 8px; }
-  .hero-map { order: -1; height: 38svh; }
+  .hero-map { order: -1; height: 42svh; gap: 4px; }
   .hero-text { gap: 14px; }
   .stage-chip { right: auto; left: 12px; top: 10px; }
   .stage-msg { left: 12px; right: 12px; max-width: none; }
   .scrolly-card h2 { font-size: var(--t-l); }
   .bars { gap: 5px; }
+  .tiles li { padding: 8px 10px; }
+  .tiles .n { font-size: var(--t-m); }
 }

@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where the rivers reach the sea: Mozambique river floods (draft story)</title>
 <meta name="description" content="Draft. A scrolling story on where Mozambique's rivers flood, how often and by how much, from the JRC global river flood maps, checked against Climate Risk Commons.">
+<!-- social cards: the image is written by python -m flood_lab.page_mozambique (meta.json "social") -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where the rivers reach the sea: Mozambique river floods (draft story)">
+<meta property="og:description" content="Draft. A scrolling story on where Mozambique's rivers flood, how often and by how much, from the JRC global river flood maps, checked against Climate Risk Commons.">
+<meta property="og:url" content="https://shlyakh.github.io/crc-lab/mozambique/story/">
+<meta property="og:image" content="https://shlyakh.github.io/crc-lab/mozambique/data/social_story.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three maps of Mozambique, light blue on dark, showing modelled river flood depth for floods that come once in 10, 100 and 500 years.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../shared/tokens.css">
 <link rel="stylesheet" href="../../shared/scrolly/scrolly.css">
@@ -14,7 +24,9 @@
 <body>
 <!-- Mozambique river flood, story. Reads the same files as the map page (../data/meta.json and ../data/layers.json,
      written by python -m flood_lab.page_mozambique); no number is typed here: every figure is a <span data-n>
-     filled from meta.json. Text in [square brackets] stands in for outside context, to be researched and sourced.
+     filled from meta.json. Text in [square brackets] (class "standin") stands in for outside context, to be researched and sourced;
+     it is hidden on the public page and shown with ?draft=1 (owner's decision, 16 Dec 2026), and the text around it
+     reads without it.
      Scroll engine: ../../shared/scrolly/ (framework-free; method after StanAlt/interactivedatastory, MIT).
      Decisions: docs/flood/work-items/mozambique-page-redesign.md. -->
 <header class="top" data-project="mozambique">
@@ -29,7 +41,7 @@
     <p class="eyebrow">A data story · Mozambique river floods</p>
     <h1 id="hero-title">Where the rivers reach the sea</h1>
     <p class="hero-lede"><span class="standin">[Context, sourced later: the large rivers that cross into Mozambique from its neighbours on their way to the Indian Ocean.]</span>
-      This story maps where they flood, how often, and what it could mean for the people who live beside them.</p>
+      This story maps where Mozambique's rivers flood, how often, and what it could mean for the people who live beside them.</p>
     <div class="hero-figure">
       <span class="big"><span data-n="land:default"></span> km²</span>
       <span class="what">of <span class="land-word">land under water</span> in a river flood that comes once in <span data-n="rp:default"></span> years</span>
@@ -38,7 +50,14 @@
     <p class="hero-note" id="disclaimer"></p>
     <a class="scroll-cue" href="#chapter-2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>Scroll to start</a>
   </div>
-  <div class="hero-map"><img id="hero-img" alt="Mozambique with the once-in-100-years river flood drawn in light blue"></div>
+  <!-- The title card cycles through the return periods (one dark-palette image per period, from the generator); it plays
+       on its own, stops for good on the first pointer, key, wheel or scroll input, pauses off-screen, and under reduced
+       motion steps without a fade and shows a Pause button. -->
+  <figure class="hero-map">
+    <img id="hero-img" alt="Mozambique with the once-in-100-years river flood drawn in light blue">
+    <figcaption class="hero-cap"><span id="hero-rp"></span>
+      <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false" hidden>Pause</button></figcaption>
+  </figure>
 </section>
 
 <section class="scrolly" aria-label="The story, told over a map">
@@ -49,12 +68,16 @@
   </div>
 
   <div class="scrolly-steps">
+    <!-- Each chapter: kicker, heading, text, a figure caption ("About this figure": definitions, period, what it does not
+         show, Source; written by story.js from meta.json and layers.json) and a "Try this" line. -->
     <!-- 2. Where the rivers flood -->
     <div class="scrolly-step" id="chapter-2" data-rp="min" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 2 · Where the rivers flood</p>
         <h2>Blue is where the river flood maps put water</h2>
         <p>In a flood that comes once in <span data-n="rp:min"></span> years on average, <b><span data-n="land:min"></span> km²</b> of <span class="land-word">land</span> is under water. Darker blue is deeper.</p>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-country"></div></details>
+        <p class="try"><b>Try this:</b> keep scrolling and watch the blue spread along the same rivers as the flood gets rarer.</p>
       </div>
     </div>
     <div class="scrolly-step" data-rp="default" data-view="country">
@@ -71,65 +94,100 @@
     </div>
 
     <!-- 3. How often, how much -->
-    <div class="scrolly-step" data-rp="default" data-view="country" data-chart="1">
+    <div class="scrolly-step" id="chapter-3" data-rp="default" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 3 · How often, how much</p>
         <h2>A rarer flood reaches more land, but less than you might expect</h2>
         <p>The most frequent flood on the map covers <b><span data-n="land:min"></span> km²</b>; the rarest, <b><span data-n="land:max"></span> km²</b>. Rarer floods add land, but far less than their rarity suggests: the same floodplains fill first.</p>
+      </div>
+    </div>
+    <div class="scrolly-step" id="chapter-3-chart" data-rp="default" data-view="country" data-chart="1">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 3 · How often, how much</p>
         <div class="bars" id="bars" role="group" aria-label="Pick a return period"></div>
-        <p class="fine">Land under water, km², by return period in years. Bars start at zero. Click a bar to see it on the map.</p>
+        <p class="fine">Land under water, km², by return period in years. Bars start at zero.</p>
         <p class="fine land-missing" hidden>[P] Bars include permanent lakes and rivers until the land-only figures are generated.</p>
+        <details class="values"><summary>Read the chart values</summary><div id="bars-table"></div></details>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-chart"></div></details>
+        <p class="try"><b>Try this:</b> click the <span data-n="rp:max"></span> bar, then the <span data-n="rp:min"></span> bar, and compare the floodplains on the map.</p>
       </div>
     </div>
 
     <!-- 4. Chókwè and Guijá -->
-    <div class="scrolly-step" data-rp="default" data-view="chokwe">
+    <div class="scrolly-step" id="chapter-4" data-rp="default" data-view="chokwe">
       <div class="scrolly-card">
         <p class="kicker">Chapter 4 · A closer look</p>
         <h2 id="chokwe-title"></h2>
         <p id="chokwe-text"></p>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-chokwe"></div></details>
+        <p class="try"><b>Try this:</b> zoom in with the + button to see single 90 m pixels along the river.</p>
+      </div>
+    </div>
+    <div class="scrolly-step" id="chapter-4-satellite" data-rp="sat" data-view="chokwe" data-layer="satellite">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 4 · Against the satellite</p>
+        <h2>How the map compares with the 2026 flood</h2>
+        <p id="sat-text"></p>
+        <ul class="sat-legend" id="sat-legend"></ul>
+        <p class="try" id="sat-try" hidden></p>
       </div>
     </div>
     <div class="scrolly-step" data-rp="sat" data-view="chokwe" data-layer="satellite">
       <div class="scrolly-card">
         <p class="kicker">Chapter 4 · Against the satellite</p>
-        <h2>How the map compares with the 2026 flood</h2>
-        <p id="sat-text"></p>
+        <p id="sat-match"></p>
         <ul class="tiles" id="sat-tiles"></ul>
-        <ul class="sat-legend" id="sat-legend"></ul>
-        <p class="fine" id="sat-links"></p>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-satellite"></div></details>
       </div>
     </div>
 
     <!-- 5. What this map leaves out -->
-    <div class="scrolly-step" data-rp="default" data-view="country">
+    <div class="scrolly-step" id="chapter-5" data-rp="default" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 5 · What this map leaves out</p>
         <h2>Read it as a screen, not a forecast</h2>
         <ul class="limits" id="limits"></ul>
       </div>
     </div>
+    <div class="scrolly-step" data-rp="default" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 5 · What this map leaves out</p>
+        <ul class="limits" id="limits-more"></ul>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-limits"></div></details>
+        <p class="try"><b>Try this:</b> on the <a href="../">flood map</a>, turn the permanent-water layer off and on to see which water is there all year.</p>
+      </div>
+    </div>
 
     <!-- 6. How it was made -->
-    <div class="scrolly-step" data-rp="default" data-view="chokwe">
+    <div class="scrolly-step" id="chapter-6" data-rp="default" data-view="chokwe">
       <div class="scrolly-card wide">
         <p class="kicker">Chapter 6 · How it was made</p>
         <h2>One call to Climate Risk Commons. Checked pixel by pixel.</h2>
         <p id="crc-text"></p>
         <ul class="tiles" id="crc-tiles"></ul>
+      </div>
+    </div>
+    <div class="scrolly-step" id="chapter-6-code" data-rp="default" data-view="chokwe">
+      <div class="scrolly-card wide">
+        <p class="kicker">Chapter 6 · How it was made</p>
+        <p id="crc-more"></p>
         <details class="code" id="crc-code"><summary>Show the code</summary><div id="crc-code-body"></div></details>
+        <details class="caption"><summary>About this figure</summary><div class="cap" id="cap-crc"></div></details>
+        <p class="try" id="crc-try"></p>
         <p class="fine" id="crc-links"></p>
       </div>
     </div>
 
     <!-- 7. What comes next -->
-    <div class="scrolly-step" data-rp="default" data-view="country">
+    <div class="scrolly-step" id="chapter-7" data-rp="default" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 7 · What comes next</p>
         <h2>From where the water goes to who is in its way</h2>
-        <p>People, buildings and cropland inside these floods, counted for the whole country. Later stages model the Limpopo around Chókwè in detail.</p>
+        <p>People, buildings and cropland inside these floods, counted for the whole country.</p>
         <ul class="tiles" id="exposure"></ul>
         <p class="fine" id="exposure-note"></p>
+        <details class="limits-of" id="exposure-limits" hidden><summary>Limits of these counts</summary><ul id="exposure-caveats"></ul></details>
+        <p class="try"><b>Try this:</b> on the flood map, pick a return period and watch these counts change.</p>
         <a class="btn" href="../">Explore the flood map yourself</a>
       </div>
     </div>

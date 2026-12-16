@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mozambique river flood: map (draft)</title>
 <meta name="description" content="Draft. River flood depth across Mozambique from the JRC global river flood maps, for return periods of 10 to 500 years, with a closer view of Chókwè and Guijá on the Limpopo.">
+<!-- social cards: the image is written by python -m flood_lab.page_mozambique (meta.json "social") -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mozambique river flood: map (draft)">
+<meta property="og:description" content="Draft. River flood depth across Mozambique from the JRC global river flood maps, for return periods of 10 to 500 years, with a closer view of Chókwè and Guijá on the Limpopo.">
+<meta property="og:url" content="https://shlyakh.github.io/crc-lab/mozambique/">
+<meta property="og:image" content="https://shlyakh.github.io/crc-lab/mozambique/data/social_map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two maps of modelled river flood depth in Mozambique for a flood that comes once in 100 years: the whole country and the Chókwè and Guijá area on the Limpopo.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../shared/tokens.css">
 <link rel="stylesheet" href="mozambique.css">
@@ -45,6 +55,7 @@
       <h2 class="lab" id="rp-label">Flood that comes once in … years</h2>
       <div class="bars" id="rp" role="group" aria-labelledby="rp-label"></div>
       <p class="axis" id="rp-axis"></p>
+      <details class="values"><summary>Read the chart values</summary><div id="rp-table"></div></details>
     </div>
 
     <div class="sec">
@@ -57,6 +68,7 @@
       <h2 class="lab">Who and what is exposed</h2>
       <ul class="exposure" id="exposure"></ul>
       <p class="fine" id="exposure-note"></p>
+      <details class="limits-of" id="exposure-limits" hidden><summary>Limits of these counts</summary><ul id="exposure-caveats"></ul></details>
     </div>
 
     <p class="fine" id="computed-link"></p>

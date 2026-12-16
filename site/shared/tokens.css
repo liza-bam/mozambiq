@@ -17,6 +17,8 @@
   /* the same depth classes on a dark background, deeper is lighter (the Mozambique story's title card image,
      drawn by flood_lab.page_mozambique); only the dark-on-light classes above are used on live maps */
   --c1-dark: #3d6fb0; --c2-dark: #5b93dd; --c3-dark: #8fc0ff; --c4-dark: #d4e7ff;
+  /* the dark background those classes sit on: the story's title card and its social image (flood_lab.page_mozambique) */
+  --hero-bg: #0e1420;
   --report: #eb6834; --nodata: #c3c2b7;
 
   /* type */

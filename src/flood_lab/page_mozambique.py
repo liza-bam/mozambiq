@@ -16,8 +16,11 @@ and ADM1 (``flood_lab.mozambique.boundary``, cached copy) and the stage M1 recor
   stop at the box edge;
 - ``provinces.geojson``: the 11 provinces' outlines, simplified for display, and a label point each;
 - ``layers.json``: the page's manifest of sources and layers (not ``site/layers.json``);
-- ``story_hero_country_rp100.png``: the 100-year country image again, in the dark-background
-  classes ``--c1-dark`` to ``--c4-dark`` (the story's title card only);
+- ``story_hero_country_rp<T>.png``: the country images again, one per return period, in the
+  dark-background classes ``--c1-dark`` to ``--c4-dark`` (the story's title card only, which
+  cycles through them; ``story_hero`` names the default period's);
+- ``social_map.png``, ``social_story.png``: the 1200 x 630 social images of the map page and the
+  story (``og:image``), drawn from the images above (step 14);
 - ``meta.json``: every number the page states, the disclaimer, the limitations and a reference
   value the tests and the smoke test reproduce through the page.
 
@@ -68,6 +71,15 @@ Transformation statement:
    three decimals; the outcome map is M3's figure (same 3 arc-second grid, rows checked), its
    hits, misses and false alarms kept and the rest made transparent, re-spaced to Mercator rows
    as in step 5.
+14. Social images: ``SOCIAL_SIZE`` pixels on a token background (``--page`` for the map page,
+   ``--hero-bg`` for the story), with panels of equal height (``SOCIAL_MARGIN`` above and below)
+   side by side, centred, ``SOCIAL_GAP`` apart: for the map page the country and Chókwè images at
+   the default period with their permanent water drawn over the depth (as on the map); for the
+   story the dark title-card images at the shortest, default and longest return periods. Each
+   panel is the image read back from its PNG and shrunk by taking the largest class index in each
+   block of pixels that falls on one output pixel (deeper wins, as in step 2). No text is drawn:
+   no font library is among the dependencies; the pages' ``og:title`` and ``og:description``
+   carry the words.
 """
 
 from __future__ import annotations
@@ -135,7 +147,8 @@ CLASS_TOKENS = ("--c1", "--c2", "--c3", "--c4")
 WATER_TOKEN = "--mute"
 #: the same classes for a dark background: the story's title card image only
 DARK_TOKENS = ("--c1-dark", "--c2-dark", "--c3-dark", "--c4-dark")
-STORY_HERO = "story_hero_country_rp100.png"
+STORY_HERO_NAME = "story_hero_country_rp{period}.png"
+STORY_HERO = STORY_HERO_NAME.format(period=100)  # the default period's, read by older pages
 #: share of a country cell's pixels in the permanent-water mask for the cell to show as water
 WATER_SHARE = 0.5
 SIMPLIFY_DEG = 0.005
@@ -144,6 +157,11 @@ EARTH_RADIUS_KM = 6371.0088
 #: rows of cells read at a time
 STRIP_CELLS = 24
 DEFAULT_PERIOD = 100
+SOCIAL_SIZE = (1200, 630)
+SOCIAL_MARGIN = 40
+SOCIAL_GAP = 40
+SOCIAL_FILES = {"map": "social_map.png", "story": "social_story.png"}
+SOCIAL_BACKGROUND = {"map": "--page", "story": "--hero-bg"}
 GITHUB = "https://github.com/shlyakh/crc-lab/blob/main"
 
 DISCLAIMER = (
@@ -621,6 +639,7 @@ def exposure(m2: dict[str, Any]) -> dict[str, Any]:
         "status": "done",
         "stage": m2["id"].upper(),
         "record": {"id": m2["id"], "file": "site/flood/tests/records/m2.json"},
+        "report": f"{GITHUB}/docs/flood/reports/MZ2-exposure.md",
         "created_at": m2["created_at"],
         "variant": EXPOSURE_VARIANT,
         "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
@@ -694,6 +713,66 @@ def _image(index: np.ndarray, repeats: Sequence[int], palette: list[tuple[int, .
     return png_indexed(expand_rows(index, repeats), palette)  # type: ignore[arg-type]
 
 
+def pool_max(index: np.ndarray, height: int, width: int) -> np.ndarray:
+    """``index`` resized to ``height`` x ``width``: each output pixel takes the largest value of the
+    block of input pixels that falls on it (step 14)."""
+    h, w = index.shape
+    rows = (np.arange(height) * h) // height
+    cols = (np.arange(width) * w) // width
+    return np.maximum.reduceat(np.maximum.reduceat(index, rows, axis=0), cols, axis=1)
+
+
+def social_image(
+    panels: Sequence[np.ndarray],
+    palette: Sequence[tuple[int, int, int, int]],
+    size: tuple[int, int] = SOCIAL_SIZE,
+    margin: int = SOCIAL_MARGIN,
+    gap: int = SOCIAL_GAP,
+) -> bytes:
+    """Panels of palette indices side by side on palette entry 0, as an indexed PNG (step 14)."""
+    width, height = size
+    tall = height - 2 * margin
+    widths = [max(1, round(p.shape[1] * tall / p.shape[0])) for p in panels]
+    total = sum(widths) + gap * (len(panels) - 1)
+    if total > width - 2 * margin:
+        raise ValueError(f"social image panels are {total} px wide, more than {width - 2 * margin}")
+    canvas = np.zeros((height, width), dtype=np.uint8)
+    x = (width - total) // 2
+    for panel, w in zip(panels, widths, strict=True):
+        canvas[margin : margin + tall, x : x + w] = pool_max(panel, tall, w)
+        x += w + gap
+    return png_indexed(canvas, palette)
+
+
+def social_palettes(colours: dict[str, str]) -> dict[str, list[tuple[int, int, int, int]]]:
+    """Palette of each social image: its background, then the classes its panels use."""
+    return {
+        "map": [(*rgb(colours[SOCIAL_BACKGROUND["map"]]), 255)]
+        + [(*rgb(colours[t]), 255) for t in (*CLASS_TOKENS, WATER_TOKEN)],
+        "story": [(*rgb(colours[SOCIAL_BACKGROUND["story"]]), 255)]
+        + [(*rgb(colours[t]), 255) for t in DARK_TOKENS],
+    }
+
+
+def social_panels(data: Path) -> dict[str, list[np.ndarray]]:
+    """The panels of each social image, read back from the page's images (step 14)."""
+    water_index = 1 + len(CLASS_TOKENS)
+
+    def with_water(depth: str, water: str) -> np.ndarray:
+        d, w = png_read((data / depth).read_bytes()), png_read((data / water).read_bytes())
+        return np.where(w > 0, water_index, d).astype(np.uint8)
+
+    p = str(DEFAULT_PERIOD)
+    story = [STORY_HERO_NAME.format(period=rp) for rp in (PERIODS[0], DEFAULT_PERIOD, PERIODS[-1])]
+    return {
+        "map": [
+            with_water(f"country_rp{p}.png", "country_water.png"),
+            with_water(f"chokwe_rp{p}.png", "chokwe_water.png"),
+        ],
+        "story": [png_read((data / name).read_bytes()) for name in story],
+    }
+
+
 def _corners(bounds: Sequence[float]) -> list[list[float]]:
     w, s, e, n = (round(v, 9) for v in bounds)
     return [[w, n], [e, n], [e, s], [w, s]]
@@ -720,7 +799,13 @@ def build(
     m3 = json.loads(m3_path.read_text(encoding="utf-8"))
     colours = token_colours(
         tokens_path.read_text(encoding="utf-8"),
-        [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS, *(t for *_, t in OUTCOMES)],
+        [
+            *CLASS_TOKENS,
+            WATER_TOKEN,
+            *DARK_TOKENS,
+            *(t for *_, t in OUTCOMES),
+            *SOCIAL_BACKGROUND.values(),
+        ],
     )
     depth_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS]
     water_palette = [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)]
@@ -766,8 +851,11 @@ def build(
         put(f"{view}_water.png", _image(grid["water"].astype(np.uint8), repeats, water_palette))
         frame: dict[str, Any] = {}
         if view == "country":
-            k = PERIODS.index(DEFAULT_PERIOD)
-            put(STORY_HERO, _image(grid["classes"][k], repeats, dark_palette))
+            for k, p in enumerate(PERIODS):
+                put(
+                    STORY_HERO_NAME.format(period=p),
+                    _image(grid["classes"][k], repeats, dark_palette),
+                )
             cut = frame_mask(grid["bounds"], grid["water"].shape, chokwe["bounds"])
             frame = {"frame_files": {}, "frame_water": f"{view}_frame_water.png"}
             for k, p in enumerate(PERIODS):
@@ -969,6 +1057,16 @@ def build(
         "legend": [{"index": i, "id": k, "label": lab, "token": t} for i, k, lab, t in OUTCOMES],
     }
 
+    # the social images, drawn from the images written above (step 14)
+    panels, social_pal, social = social_panels(out), social_palettes(colours), {}
+    for page, name in SOCIAL_FILES.items():
+        put(name, social_image(panels[page], social_pal[page]))
+        social[page] = {
+            "file": name,
+            "size": list(SOCIAL_SIZE),
+            "background": SOCIAL_BACKGROUND[page],
+        }
+
     meta = {
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "record": {"id": record["id"], "file": "site/flood/tests/records/m1.json"},
@@ -1004,8 +1102,10 @@ def build(
         "crc": crc,
         "exposure": exposure(m2),
         "chokwe_events": list(CHOKWE_EVENT_YEARS),
-        "story_hero": STORY_HERO,
+        "story_hero": STORY_HERO_NAME.format(period=DEFAULT_PERIOD),
+        "story_hero_files": {str(p): STORY_HERO_NAME.format(period=p) for p in PERIODS},
         "satellite": sat,
+        "social": social,
         "parameters": {
             "cell_pixels": CELL,
             "chokwe_box": list(CHOKWE),
@@ -1044,7 +1144,9 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
     meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
     record = json.loads((root / meta["record"]["file"]).read_text(encoding="utf-8"))
     tokens = (tokens_path or root / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
-    colours = token_colours(tokens, [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS])
+    colours = token_colours(
+        tokens, [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS, *SOCIAL_BACKGROUND.values()]
+    )
     palettes = {
         "depth": [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS],
         "water": [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)],
@@ -1079,24 +1181,44 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
                 found.append(f"{where}/{name}: size {png_size(png)}, the manifest says {size}")
             if png_palette(png) != palettes[layer["group"]]:
                 found.append(f"{where}/{name}: palette differs from site/shared/tokens.css")
-    hero = meta.get("story_hero")
-    if hero:
-        named.add(hero)
     image = (meta.get("satellite") or {}).get("image")
     if image:
         named.add(image["file"])
         if not (data / image["file"]).is_file():
             found.append(f"missing: {where}/{image['file']}")
-        country = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
-        path, twin = data / hero, data / country["files"][str(DEFAULT_PERIOD)]
+    # the story's title-card images: one per period in the dark tokens, each the size of its twin
+    country = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
+    heroes = dict(meta.get("story_hero_files") or {})
+    if meta.get("story_hero"):
+        heroes.setdefault(str(DEFAULT_PERIOD), meta["story_hero"])
+        if heroes[str(DEFAULT_PERIOD)] != meta["story_hero"]:
+            found.append(f"{where}/meta.json: story_hero is not the default period's hero image")
+    for period, hero in heroes.items():
+        named.add(hero)
+        path, twin = data / hero, data / country["files"].get(period, "")
         if not path.is_file():
             found.append(f"missing: {where}/{hero}")
-        else:
-            png = path.read_bytes()
-            if twin.is_file() and png_size(png) != png_size(twin.read_bytes()):
-                found.append(f"{where}/{hero}: size differs from {twin.name}")
-            if png_palette(png) != palettes["dark"]:
-                found.append(f"{where}/{hero}: palette differs from the dark tokens")
+            continue
+        png = path.read_bytes()
+        if not twin.is_file():
+            found.append(f"{where}/{hero}: no country image for period {period}")
+        elif png_size(png) != png_size(twin.read_bytes()):
+            found.append(f"{where}/{hero}: size differs from {twin.name}")
+        if png_palette(png) != palettes["dark"]:
+            found.append(f"{where}/{hero}: palette differs from the dark tokens")
+    # the social images: named in meta.json, 1200 x 630, palettes from the tokens
+    social_pal = social_palettes(colours)
+    for page, item in (meta.get("social") or {}).items():
+        named.add(item["file"])
+        path = data / item["file"]
+        if not path.is_file():
+            found.append(f"missing: {where}/{item['file']}")
+            continue
+        png = path.read_bytes()
+        if png_size(png) != SOCIAL_SIZE:
+            found.append(f"{where}/{item['file']}: size {png_size(png)}, not {SOCIAL_SIZE}")
+        if page in social_pal and png_palette(png) != social_pal[page]:
+            found.append(f"{where}/{item['file']}: palette differs from site/shared/tokens.css")
     present = {p.name for p in data.iterdir() if p.is_file()}
     found += [f"not in layers.json: {where}/{n}" for n in sorted(present - named)]
     for item in meta["from_record"]:

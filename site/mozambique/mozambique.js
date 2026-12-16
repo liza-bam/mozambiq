@@ -95,6 +95,11 @@
         + `<span class="v">${int(v)}</span><span class="bar" style="height:${h}px"></span><span class="t">${rp}</span></button>`;
     }).join("");
     $("rp-axis").textContent = `${hasLand ? "Land under water" : "Area with a flood depth"}, km², for each return period in years. Bars start at zero.`;
+    // "Read the chart values": the chart's numbers as a table, from meta.json; the chosen period is marked
+    $("rp-table").innerHTML = `<table><thead><tr><th scope="col">Once in … years</th><th scope="col">${hasLand ? "Land under water, km²" : "Area with a flood depth, km²"}</th>`
+      + `${hasLand ? `<th scope="col">With permanent water, km²</th>` : ""}</tr></thead><tbody>`
+      + L.periods.map((rp) => `<tr${rp === state.rp ? ' class="on"' : ""}><th scope="row">${rp}</th><td>${int(chartValue(rp))}</td>${hasLand ? `<td>${int(per(rp).area_km2)}</td>` : ""}</tr>`).join("")
+      + `</tbody></table>`;
   }
   $("rp").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.rp = Number(b.dataset.id); render(); } };
   $("rp").onkeydown = (e) => {
@@ -125,18 +130,24 @@
       if (v == null && it.note) return `<li title="${esc(it.note)}"><span class="n na">–</span><span class="k">${esc(it.label)}: not computed</span></li>`;
       return `<li><span class="n${v == null ? " p" : ""}">${v == null ? "[P]" : int(v)}</span><span class="k">${esc(it.label)}</span></li>`;
     }).join("");
-    $("exposure-note").textContent = E.status === "placeholder"
-      ? `Placeholders: these counts come with stage ${E.stage} of the study.`
-      : [`In water at the return period chosen above (stage ${E.stage}).`, ...(E.caveats || []),
-        ...E.items.filter((it) => it.note).map((it) => it.note)].join(" ");
+    // a one-line caption; the caveats and the notes of items not computed go into "Limits of these counts"
+    const limits = [...(E.caveats || []), ...E.items.filter((it) => it.note).map((it) => it.note)];
+    $("exposure-note").innerHTML = E.status === "placeholder"
+      ? `Placeholders: these counts come with stage ${esc(E.stage)} of the study.`
+      : `In water once in ${state.rp} years, from stage ${esc(E.stage)} of the study.`
+        + (E.report ? ` Source: <a href="${esc(E.report)}" target="_blank" rel="noopener">how the counts were made ↗</a>` : "");
+    $("exposure-caveats").innerHTML = limits.map((l) => `<li>${esc(l)}</li>`).join("");
+    $("exposure-limits").hidden = E.status === "placeholder" || !limits.length;
   }
   function chip() {
     if (!map) { $("detail-chip").textContent = ""; return; }
     if (state.view === "chokwe") {
       const c = per(state.rp).chokwe_land_km2;
-      $("detail-chip").innerHTML = `<b>Detail</b> · ${esc(chokweTitle)} · 90 m inside the dashed box, about 1 km outside${c != null ? ` · ${int(c)} km² of land under water` : ""}`;
+      // on phones the chip keeps to one line: the parts in .wide-only are dropped there
+      $("detail-chip").innerHTML = `<b>Detail</b> · 90 m<span class="wide-only"> inside the dashed box, about 1 km outside</span>`
+        + `${c != null ? ` · ${int(c)} km²<span class="wide-only"> of land under water</span>` : ""}<span class="wide-only"> · ${esc(chokweTitle)}</span>`;
     } else {
-      $("detail-chip").innerHTML = `<b>Overview</b> · about 1 km cells · zoom into the dashed box for 90 m`;
+      $("detail-chip").innerHTML = `<b>Overview</b> · about 1 km cells<span class="wide-only"> · zoom into the dashed box for 90 m</span>`;
     }
   }
 

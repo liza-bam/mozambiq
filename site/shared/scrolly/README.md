@@ -39,4 +39,7 @@ The method (sticky stage plus steps, the -50% observer margin, pass-through card
 follows [StanAlt/interactivedatastory](https://github.com/StanAlt/interactivedatastory) (MIT). No code or text
 from its Acadia features is used.
 
-Version 0.1.0.
+Version 0.1.1: the first step has the normal step height, so the stage pins as soon as the first step is active
+(0.1.0 gave it 90svh, which left an empty band above the stage). `--scrolly-top` is the height of whatever stays
+**fixed** above the stage; a header that scrolls away counts as 0. Same files as the scrolly-data-story skill's
+`assets/scrolly/` (`.claude/skills/scrolly-data-story/`).

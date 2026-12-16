@@ -44,6 +44,9 @@ check("the 100-year image has the reference number of wet 1 km cells", ref === M
 const area = META.computed.periods["100"].area_km2.toLocaleString("en-GB");
 check("the panel states the 100-year area from meta.json", (await ev("document.getElementById('rp-figure').textContent")).includes(`${area} km²`), area);
 check("the legend has the publisher's four depth classes", (await ev("document.querySelectorAll('#legend .row').length")) === 4 + 2);
+const table = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#rp-table tbody tr')].map((r) => [r.cells[0].textContent, r.cells[1].textContent, r.className]))"));
+const landOf = (rp) => META.computed.periods[String(rp)].land_km2 ?? META.computed.periods[String(rp)].area_km2;
+check("Read the chart values: one row per return period from meta.json, the chosen one marked", JSON.stringify(table) === JSON.stringify(LAYERS.periods.map((rp) => [String(rp), landOf(rp).toLocaleString("en-GB"), rp === 100 ? "on" : ""])), table);
 const s0 = LAYERS.sources[0];
 check("three layers to switch, and each source shows when its data was added, and Draft", (await ev("document.querySelectorAll('#layers li').length")) === 3 && (await ev("document.querySelectorAll('#sources li').length")) === 3 && (await ev("document.getElementById('sources').textContent")).includes("Data added 15 Dec 2026") === (s0.added === "2026-12-15") && (await ev("document.querySelectorAll('#sources .status').length")) === 3);
 const mapOk = await ev("!!window.__mozambique.map() && !!window.__mozambique.map().getLayer('depth-country')");
@@ -66,11 +69,14 @@ check("the Chókwè view says so in the panel", (await ev("window.__mozambique.s
 await shot("mozambique-chokwe-1440");
 await ev("document.querySelector('#layers input[data-group=water]').click()");
 check("the permanent-water layer can be turned off", !mapOk || (await ev("window.__mozambique.map().getLayoutProperty('water-chokwe', 'visibility')")) === "none");
+if (META.exposure && META.exposure.status === "done") check("the exposure note is one line, its caveats under Limits of these counts", (await ev("document.querySelectorAll('#exposure-limits li').length")) === (META.exposure.caveats || []).length + META.exposure.items.filter((x) => x.note).length && !(await ev("document.getElementById('exposure-limits').open")));
 check("no lab person named", !(await ev("/Yuri|Shlyakht/.test(document.body.innerText)")));
 await size(390, 844); await open();
 const overflow = await ev("document.documentElement.scrollWidth - document.documentElement.clientWidth");
 check("no sideways scroll of the page at 390 px", overflow <= 0, overflow);
 check("at 390 px the map comes first, with height", await ev("(() => { const m = document.querySelector('.mapwrap').getBoundingClientRect(), p = document.querySelector('.pane').getBoundingClientRect(); return m.height > 300 && m.top < p.top; })()"));
+check("at 390 px the headline figure is on the first screen (the sheet's peek)", await ev("document.querySelector('#rp-figure .big').getBoundingClientRect().bottom <= innerHeight"), await ev("document.querySelector('#rp-figure .big').getBoundingClientRect().bottom"));
+check("at 390 px the Overview pill is one line", await ev("(() => { const c = document.getElementById('detail-chip'); return !c.textContent || c.getBoundingClientRect().height < 2 * parseFloat(getComputedStyle(c).lineHeight || 20) + 12; })()"), await ev("document.getElementById('detail-chip').getBoundingClientRect().height"));
 await shot("mozambique-390");
 check("no console messages or script errors", messages.length === 0, messages);
 ws.close(); chrome.kill();

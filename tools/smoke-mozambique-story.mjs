@@ -50,10 +50,28 @@ const heroWant = landOf(DEF).toLocaleString("en-GB");
 const heroGot = await ev("document.querySelector('.hero-figure [data-n^=\"land:\"]').textContent");
 check("the hero figure is the land under water at the default period", heroGot === heroWant, [heroGot, heroWant]);
 check("the disclaimer is printed", (await ev("document.getElementById('disclaimer').textContent")) === META.disclaimer);
-if (META.story_hero) check("the title card shows the dark-palette hero image", (await ev("document.getElementById('hero-img').getAttribute('src')")).endsWith(META.story_hero) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0);
+const HEROES = Object.values(META.story_hero_files || (META.story_hero ? { [DEF]: META.story_hero } : {}));
+const heroSrc = () => ev("document.getElementById('hero-img').getAttribute('src')");
+if (HEROES.length) check("the title card shows a dark-palette hero image", HEROES.includes((await heroSrc()).split("/").pop()) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0, await heroSrc());
 await shot("story-hero-1440");
+// the animated title card (follow-up step 6): plays through the periods, pauses off-screen, stops for good on input
+if (META.story_hero_files) {
+  const ms = await ev("window.__mozambiqueStory.heroFrameMs");
+  const seen = new Set();
+  for (let k = 0; k < 4; k++) { seen.add((await heroSrc()).split("/").pop()); await sleep(ms); }
+  check("the title card plays through the return periods on its own", (await ev("window.__mozambiqueStory.hero.playing")) && seen.size >= 3, [...seen]);
+  check("its caption names the period shown and its land figure from meta.json", await ev(`(() => { const rp = window.__mozambiqueStory.hero.rp; const want = ${JSON.stringify(Object.fromEntries(RPS.map((rp) => [rp, landOf(rp).toLocaleString("en-GB")])))}[rp]; return document.getElementById('hero-rp').textContent.includes('Once in ' + rp + ' years') && document.getElementById('hero-rp').textContent.includes(want); })()`));
+  check("the Pause button is hidden without reduced motion", await ev("document.getElementById('hero-pause').hidden"));
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Shift", code: "ShiftLeft" }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Shift", code: "ShiftLeft" });
+  await sleep(400);
+  const after = await heroSrc(); await sleep(ms * 1.5);
+  check("the first key press stops it for good, on the default period", !(await ev("window.__mozambiqueStory.hero.playing")) && (await ev("window.__mozambiqueStory.hero.stopped")) && after.endsWith(META.story_hero_files[String(DEF)]) && (await heroSrc()) === after, [after, await heroSrc()]);
+}
 // 3. chapters
-const STEPS = META.satellite ? 9 : 8;
+// chapter 2 has three steps; chapters 3, 5 and 6 two each (so that each card fits a phone); chapter 4 one, three with M3
+const STEPS = META.satellite ? 13 : 11;
+const at = async (id) => ev(`[...document.querySelectorAll('.scrolly-step')].indexOf(document.getElementById('${id}'))`);
+const CH4 = await at("chapter-4"), CH4SAT = await at("chapter-4-satellite"), CH3CHART = await at("chapter-3-chart"), CH6 = await at("chapter-6-code"), CH7 = await at("chapter-7");
 check(`${STEPS} scroll steps in seven chapters`, (await ev("document.querySelectorAll('.scrolly-step').length")) === STEPS);
 check("seven return-period bars", (await ev("document.querySelectorAll('#bars button').length")) === RPS.length && RPS.length === 7);
 // 4, 5. steps in order, state follows each step, map layers
@@ -69,19 +87,29 @@ for (let i = 0; i < STEPS; i++) {
   const got = JSON.parse(await ev("JSON.stringify([window.__mozambiqueStory.state.rp, window.__mozambiqueStory.state.view])"));
   check(`step ${i}: the story state is ${rp} years, ${view}`, got[0] === rp && got[1] === view, got);
   if (mapOk && i === 2) check("at chapter 2's last step the depth image is the 500-year file", (await ev("window.__mozambiqueStory.map().getSource('depth-country').url")).endsWith(LAYERS.layers.find((l) => l.id === "depth-country").files[String(MAX)]));
-  if (mapOk && i === 4) check("at chapter 4 the 90 m Chókwè depth shows and the country one is hidden", (await ev("['depth-chokwe','depth-country'].map((l) => window.__mozambiqueStory.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,none");
-  if (mapOk && META.satellite && i === 5) {
+  if (mapOk && i === CH4) check("at chapter 4 the 90 m Chókwè depth shows and the country one is hidden", (await ev("['depth-chokwe','depth-country'].map((l) => window.__mozambiqueStory.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,none");
+  if (mapOk && META.satellite && i === CH4SAT + 1) check("chapter 4's second satellite step keeps the outcome map", (await ev("window.__mozambiqueStory.map().getLayoutProperty('satellite', 'visibility')")) === "visible");
+  if (mapOk && META.satellite && i === CH4SAT) {
     check("chapter 4's satellite step shows the outcome map instead of the depth", (await ev("['satellite','depth-chokwe','depth-frame'].map((l) => window.__mozambiqueStory.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,none,none");
-    check("it states the M3 scores from meta.json", (await ev("document.getElementById('sat-tiles').textContent")).includes(META.satellite.scores.csi.toFixed(2)) && (await ev("document.getElementById('sat-text').textContent")).includes(META.satellite.observed_km2.toLocaleString("en-GB")));
+    check("it states the M3 scores from meta.json", (await ev("document.getElementById('sat-tiles').textContent")).includes(META.satellite.scores.csi.toFixed(2)) && (await ev("document.getElementById('sat-text').textContent")).includes(META.satellite.observed_km2.toLocaleString("en-GB")) && (await ev("document.getElementById('sat-match').textContent")).includes(`${Math.round(100 * META.satellite.scores.hit_rate)}%`));
     await shot("story-chapter4-satellite-1440");
   }
-  if (i === 3) await shot("story-chapter3-1440");
-  if (i === STEPS - 2) { await ev("document.getElementById('crc-code').open = true"); await sleep(300); await shot("story-chapter6-1440"); }
-  if (i === STEPS - 1) await shot("story-chapter7-1440");
+  if (i === CH3CHART) await shot("story-chapter3-1440");
+  if (i === CH6) { await ev("document.getElementById('crc-code').open = true"); await sleep(300); await shot("story-chapter6-1440"); }
+  if (i === CH7) await shot("story-chapter7-1440");
 }
 check(`the active step follows 0..${STEPS - 1} in order`, order.join() === [...Array(STEPS).keys()].join(), order);
+// chapter text structure: a filled figure caption in every chapter, a "Try this" line in every chapter
+const capChapters = await ev(`JSON.stringify([...document.querySelectorAll('details.caption .cap')].filter((c) => c.textContent.includes('Source:')).map((c) => c.closest('.scrolly-card').querySelector('.kicker').textContent.split(' · ')[0]))`);
+const tryChapters = await ev(`JSON.stringify([...document.querySelectorAll('.scrolly-card .try')].filter((t) => !t.hidden && t.textContent.startsWith('Try this:')).map((t) => t.closest('.scrolly-card').querySelector('.kicker').textContent.split(' · ')[0]))`);
+const want = ["Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7"];
+check("chapters 2 to 6 have a figure caption ending in a Source (chapter 7: its counts' note and limits)", want.slice(0, 5).every((c) => JSON.parse(capChapters).includes(c)), capChapters);
+check("every chapter 2 to 7 has a Try this line", want.every((c) => JSON.parse(tryChapters).includes(c)), tryChapters);
+const table = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#bars-table tbody tr')].map((r) => [r.cells[0].textContent, r.cells[1].textContent]))"));
+check("Read the chart values: one row per return period with the chart's value from meta.json", JSON.stringify(table) === JSON.stringify(RPS.map((rp) => [String(rp), landOf(rp).toLocaleString("en-GB")])), table);
+if (META.exposure && META.exposure.report) check("chapter 7 names the source of the counts", (await ev("document.querySelector('#exposure-note a').href")) === META.exposure.report);
 // 6. limits and sources
-check("every limitation is printed", (await ev("document.querySelectorAll('#limits li').length")) === META.limitations.length);
+check("every limitation is printed, over chapter 5's two steps", (await ev("document.querySelectorAll('#limits li, #limits-more li').length")) === META.limitations.length);
 const distinct = new Set(LAYERS.layers.map((l) => l.source_id)).size;
 check("one line per distinct source", (await ev("document.querySelectorAll('#sources li').length")) === distinct, distinct);
 if (META.crc) check("chapter 6 shows the crc-sdk call from meta.json", (await ev("document.querySelector('#crc-code-body code').textContent")) === META.crc.call);
@@ -90,6 +118,7 @@ if (META.exposure && META.exposure.status === "done") {
   check("chapter 7 shows the M2 exposure at the default period", (await ev("document.getElementById('exposure').textContent")).includes(ppl), ppl);
 }
 // 8. no lab person named
+check("no stand-in for outside context shows on the public page", !(await ev("document.body.innerText.includes('[Context')")) && (await ev("document.querySelectorAll('.standin').length")) > 0);
 check("no lab person named", !(await ev("/Yuri|Shlyakht/.test(document.body.innerText)")));
 // 7. phone
 await size(390, 844); await open();
@@ -99,6 +128,20 @@ await toStep(3);
 const top = await ev("(() => { const c = document.querySelector('.scrolly-step.is-active .scrolly-card'); return c ? c.getBoundingClientRect().top - innerHeight / 2 : null; })()");
 check("at 390 px the active card starts below half the screen", top != null && top > 0, top);
 await shot("story-chapter3-390");
+// stand-ins show with ?draft=1 (owner's decision of 16 Dec 2026)
+await size(1440, 900); await open(`${URL}${URL.includes("?") ? "&" : "?"}draft=1`);
+check("with ?draft=1 every stand-in shows", (await ev("document.body.innerText.includes('[Context, sourced later:')")) && (await ev("[...document.querySelectorAll('.standin')].every((e) => e.offsetParent !== null || e.getClientRects().length > 0)")));
+if (META.story_hero_files) {
+  // reduced motion: the title card steps without a fade and shows a Pause button; scrolling away pauses it
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await size(1440, 900); await open();
+  check("under reduced motion the title card still plays, with a visible Pause button", (await ev("window.__mozambiqueStory.hero.playing")) && !(await ev("document.getElementById('hero-pause').hidden")));
+  await ev("document.getElementById('hero-pause').click()"); await sleep(300);
+  const held = await heroSrc(); await sleep((await ev("window.__mozambiqueStory.heroFrameMs")) * 1.5);
+  check("Pause holds the image", !(await ev("window.__mozambiqueStory.hero.playing")) && (await heroSrc()) === held && (await ev("document.getElementById('hero-pause').textContent")) === "Play");
+  await shot("story-hero-reduced-1440");
+  await send("Emulation.setEmulatedMedia", { features: [] });
+}
 check("no console messages or script errors", messages.length === 0, messages);
 ws.close(); chrome.kill();
 if (failures.length) { console.error(`${failures.length} check(s) failed`); process.exit(1); }
