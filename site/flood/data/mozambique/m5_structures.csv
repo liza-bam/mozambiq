@@ -1,0 +1,607 @@
+id,source,kind,name,osm_tags,length_in_domain_m,found_by,dem_match_share,profiles,crest_m,height_m,height_low_side_m,height_p25_m,height_p75_m,crest_tag,decision
+osm-way-22731893,OpenStreetMap,road,Avenida Eduardo Mondlane,highway=primary;ref=N221;surface=asphalt,826.0,traced only,0.0,4,34.27,3.6,4.18,1.96,4.94,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-37623006,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,177.0,both,1.0,1,41.98,-2.93,0.75,-2.93,-2.93,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44105745,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,3127.0,traced only,0.0,14,31.53,0.74,1.72,0.01,1.21,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166538,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,118.0,traced only,0.0,1,36.21,1.15,9.21,1.15,1.15,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166539,OpenStreetMap,dam_or_weir,,waterway=dam,737.0,traced only,0.12,4,33.54,0.4,3.56,-0.98,1.61,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-44166540,OpenStreetMap,road,N221,bridge=yes;highway=secondary;ref=N221;surface=concrete,767.0,traced only,0.077,4,33.12,0.58,3.24,-0.91,1.69,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166542,OpenStreetMap,road,N221,bridge=yes;highway=primary;ref=N221;surface=asphalt,531.0,traced only,0.111,3,25.3,-0.3,3.8,-1.01,0.56,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166544,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,20973.0,traced only,0.186,89,16.58,0.14,2.26,-0.42,0.83,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166549,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,59.0,traced only,0.0,1,34.07,3.12,8.21,3.12,3.12,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166553,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,88.0,traced only,0.0,1,36.55,2.28,6.55,2.28,2.28,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44166554,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,236.0,traced only,0.0,1,36.86,7.31,7.62,7.31,7.31,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-44195224,OpenStreetMap,road,,highway=tertiary;surface=paved,1062.0,traced only,0.0,5,8.72,0.18,0.53,-0.07,0.5,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-76618191,OpenStreetMap,road,R445,highway=tertiary;ref=R445,25634.0,traced only,0.015,109,51.25,0.22,1.51,-0.26,0.76,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-76618196,OpenStreetMap,road,R447,highway=tertiary;ref=R447,501.0,traced only,0.0,3,140.15,-13.56,19.99,-14.37,-8.9,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-158101939,OpenStreetMap,railway,,bridge=yes;railway=rail,737.0,traced only,0.0,4,33.12,0.09,3.18,-1.01,0.96,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-169388244,OpenStreetMap,road,Avenida Eduardo Mondlane,highway=primary;ref=N221;surface=asphalt,796.0,traced only,0.0,4,31.77,1.68,1.92,1.33,1.7,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-169388246,OpenStreetMap,road,,highway=tertiary;surface=asphalt,944.0,traced only,0.0,4,32.25,0.91,3.98,0.54,1.22,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-169388248,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,59.0,traced only,0.0,1,30.39,-0.38,0.94,-0.38,-0.38,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-169391296,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-169393429,OpenStreetMap,canal,ICEP - Canal Central de Chókwè,waterway=canal,51652.0,traced only,0.42,219,29.12,0.76,1.8,-0.15,1.55,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-179185600,OpenStreetMap,road,R412,highway=secondary;ref=R412;surface=unpaved,23540.0,traced only,0.006,100,28.01,0.05,0.6,-0.13,0.38,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189348,OpenStreetMap,railway,,railway=rail,885.0,traced only,0.0,4,31.04,-0.2,0.49,-0.62,0.58,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189349,OpenStreetMap,railway,,railway=abandoned,236.0,traced only,0.0,1,30.6,-0.64,0.34,-0.64,-0.64,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189350,OpenStreetMap,railway,,railway=rail,2271.0,traced only,0.0,10,27.89,0.1,0.58,-0.02,0.45,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189351,OpenStreetMap,railway,,railway=rail,767.0,traced only,0.0,4,28.26,-0.02,1.01,-0.5,0.14,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189353,OpenStreetMap,railway,,railway=rail,265.0,traced only,0.0,2,30.68,0.12,0.66,0.06,0.18,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189354,OpenStreetMap,railway,,railway=rail,885.0,traced only,0.0,4,31.04,-0.38,0.49,-1.02,0.58,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189356,OpenStreetMap,railway,,railway=rail,3894.0,traced only,0.076,17,28.31,0.14,0.82,-0.04,0.63,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179189358,OpenStreetMap,railway,,railway=rail,796.0,traced only,0.0,4,28.19,0.39,0.79,-0.34,1.17,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190498,OpenStreetMap,railway,,railway=rail,236.0,traced only,0.0,1,35.92,2.01,2.05,2.01,2.01,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190502,OpenStreetMap,railway,,bridge=viaduct;railway=rail,118.0,both,0.75,1,33.57,0.74,1.03,0.74,0.74,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190514,OpenStreetMap,railway,,railway=rail,590.0,traced only,0.0,3,35.74,1.66,2.08,1.22,1.83,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190515,OpenStreetMap,railway,,railway=rail,1711.0,traced only,0.379,8,35.09,1.51,1.96,1.14,2.73,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190517,OpenStreetMap,railway,,railway=rail,826.0,traced only,0.0,4,35.29,1.41,2.59,1.12,1.82,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190520,OpenStreetMap,railway,,railway=rail,472.0,traced only,0.0,2,34.9,1.02,1.32,0.94,1.1,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190529,OpenStreetMap,railway,,railway=rail,4631.0,traced only,0.0,20,28.52,0.07,0.72,-0.12,0.41,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179190530,OpenStreetMap,railway,,railway=rail,708.0,traced only,0.0,3,35.37,1.61,1.8,1.1,2.06,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179193397,OpenStreetMap,railway,,railway=rail,2183.0,traced only,0.0,10,35.61,-0.08,2.01,-0.35,0.76,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-179193398,OpenStreetMap,railway,,railway=rail,18791.0,traced only,0.0,80,34.72,0.43,1.07,0.14,0.78,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-184937843,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,19204.0,traced only,0.363,82,83.65,-0.63,3.63,-2.94,0.65,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194266343,OpenStreetMap,road,,highway=tertiary;surface=unpaved,4041.0,traced only,0.0,18,30.76,0.25,0.46,0.04,0.4,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194266345,OpenStreetMap,road,,highway=tertiary;surface=unpaved,1121.0,traced only,0.0,5,28.67,0.02,0.4,-0.01,0.19,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194266541,OpenStreetMap,road,,highway=tertiary;surface=unpaved,1121.0,traced only,0.0,5,31.05,0.31,1.04,0.28,0.35,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194267383,OpenStreetMap,canal,Canal de Chókwè-Lionde,waterway=canal,10649.0,traced only,0.44,46,26.17,1.27,3.77,0.74,1.63,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194270899,OpenStreetMap,canal,,waterway=canal,7080.0,traced only,0.496,30,27.01,0.39,1.04,0.16,0.9,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194271257,OpenStreetMap,canal,,waterway=canal,2684.0,traced only,0.033,12,26.85,1.02,1.3,0.53,1.1,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194271259,OpenStreetMap,canal,,waterway=drain,3687.0,traced only,0.336,16,27.23,0.99,1.47,0.61,1.89,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194273029,OpenStreetMap,canal,,waterway=drain,5133.0,traced only,0.017,22,25.67,-0.25,0.23,-0.98,-0.02,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194273030,OpenStreetMap,canal,,waterway=drain,2802.0,traced only,0.0,12,27.67,0.58,1.49,0.46,1.36,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194273031,OpenStreetMap,canal,,waterway=drain,3422.0,traced only,0.0,15,28.13,0.03,1.36,-0.26,0.48,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194273032,OpenStreetMap,canal,,waterway=drain,3599.0,traced only,0.0,16,28.07,0.23,1.29,-0.01,0.99,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194273686,OpenStreetMap,canal,,waterway=canal,40324.0,traced only,0.01,171,17.75,-0.02,0.34,-0.67,0.36,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194273687,OpenStreetMap,canal,,waterway=drain,6549.0,both,0.5,28,25.18,0.8,1.56,0.59,1.07,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-194273688,OpenStreetMap,canal,,waterway=drain,7935.0,both,0.807,34,24.82,1.36,1.85,0.7,1.61,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-194273689,OpenStreetMap,canal,,waterway=drain,5664.0,both,0.958,24,25.73,1.05,1.29,0.82,1.17,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-194273690,OpenStreetMap,canal,,waterway=canal,236.0,traced only,0.0,1,19.24,0.97,1.3,0.97,0.97,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194274016,OpenStreetMap,canal,,waterway=drain,1121.0,traced only,0.0,5,25.02,-0.07,0.43,-0.09,0.08,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194274017,OpenStreetMap,canal,,waterway=drain,4838.0,traced only,0.0,21,24.24,0.01,0.63,-0.14,0.3,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194274018,OpenStreetMap,canal,,waterway=drain,4425.0,traced only,0.14,19,21.43,0.2,0.93,-0.12,0.5,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194291524,OpenStreetMap,canal,,waterway=drain,206.0,traced only,0.0,1,28.6,1.42,1.74,1.42,1.42,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194291525,OpenStreetMap,canal,,waterway=drain,236.0,traced only,0.0,1,28.16,1.16,1.56,1.16,1.16,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194291526,OpenStreetMap,canal,,waterway=drain,2979.0,traced only,0.0,13,27.83,1.39,4.77,1.2,1.56,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194292275,OpenStreetMap,canal,,waterway=drain,678.0,traced only,0.0,3,27.25,-0.96,0.16,-0.97,-0.82,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194292276,OpenStreetMap,canal,,waterway=drain,855.0,traced only,0.0,4,27.62,-0.15,0.32,-0.24,0.09,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194292277,OpenStreetMap,canal,,waterway=drain,855.0,traced only,0.0,4,26.12,-0.1,0.28,-0.53,0.3,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194292278,OpenStreetMap,canal,,waterway=drain,206.0,traced only,0.0,1,28.36,-0.09,1.06,-0.09,-0.09,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194292279,OpenStreetMap,canal,,waterway=drain,649.0,traced only,0.0,3,27.33,0.14,0.58,0.0,0.38,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194292280,OpenStreetMap,canal,,waterway=drain,501.0,traced only,0.0,3,28.93,-0.2,1.36,-0.32,0.09,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194293174,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,6047.0,traced only,0.224,26,21.75,0.65,0.91,0.39,0.83,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194293175,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,5251.0,traced only,0.0,23,19.28,0.09,0.67,-0.18,0.55,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194293176,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,59.0,traced only,0.0,1,21.86,2.18,2.52,2.18,2.18,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194293178,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,2655.0,both,0.522,12,23.94,1.24,3.3,-0.06,1.95,P,line weir at the DEM crest (placeholder)
+osm-way-194293181,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,2153.0,traced only,0.0,10,19.32,-0.06,0.37,-0.1,0.14,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194293186,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,59.0,traced only,0.0,1,18.84,0.59,0.77,0.59,0.59,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194293187,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,1327.0,traced only,0.0,6,27.02,-0.67,3.72,-0.81,0.3,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-194293401,OpenStreetMap,canal,,waterway=canal,29587.0,traced only,0.162,126,21.98,1.45,2.19,0.84,1.88,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294957,OpenStreetMap,canal,,waterway=drain,177.0,traced only,0.0,1,18.55,-0.35,0.12,-0.35,-0.35,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294958,OpenStreetMap,canal,,waterway=drain,5516.0,traced only,0.0,24,19.53,0.9,1.37,0.54,1.27,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294959,OpenStreetMap,canal,,waterway=drain,118.0,traced only,0.0,1,20.83,1.14,1.44,1.14,1.14,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294960,OpenStreetMap,canal,,waterway=drain,15693.0,traced only,0.0,67,16.33,0.78,1.46,-0.01,1.42,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294961,OpenStreetMap,canal,,waterway=drain,1740.0,traced only,0.0,8,19.07,1.06,1.42,0.83,1.59,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294962,OpenStreetMap,canal,,waterway=drain,1681.0,traced only,0.0,8,17.83,0.23,0.84,0.14,0.42,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194294963,OpenStreetMap,canal,,waterway=drain,4218.0,traced only,0.0,18,17.08,0.64,0.9,0.48,0.99,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194295490,OpenStreetMap,canal,,waterway=canal,15546.0,traced only,0.078,66,24.81,0.91,1.21,0.58,1.36,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194295491,OpenStreetMap,canal,,waterway=drain,177.0,traced only,0.0,1,21.86,0.26,1.37,0.26,0.26,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194296474,OpenStreetMap,canal,,waterway=drain,5457.0,traced only,0.0,24,23.71,0.1,0.31,0.02,0.24,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194296475,OpenStreetMap,canal,,waterway=drain,8496.0,traced only,0.0,36,23.17,0.16,0.56,-0.04,0.44,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-194296476,OpenStreetMap,canal,,waterway=drain,1947.0,traced only,0.0,9,23.73,0.26,0.48,0.24,0.38,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196893829,OpenStreetMap,road,412,highway=tertiary;surface=unpaved,6578.0,traced only,0.094,28,29.77,0.08,0.85,-0.19,0.54,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-196931003,OpenStreetMap,canal,,waterway=drain,4071.0,traced only,0.0,18,25.57,-0.31,0.9,-0.96,0.09,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196932390,OpenStreetMap,canal,,waterway=drain,1947.0,traced only,0.0,9,28.53,0.23,0.51,0.06,0.51,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196932493,OpenStreetMap,canal,,waterway=drain,5605.0,traced only,0.005,24,25.66,-0.42,0.24,-0.83,-0.03,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196934702,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,9882.0,both,0.633,42,26.42,1.67,2.34,0.72,2.52,P,line weir at the DEM crest (placeholder)
+osm-way-196934755,OpenStreetMap,road,,highway=tertiary,147.0,traced only,0.0,1,21.88,2.02,2.6,2.02,2.02,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-196934756,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,59.0,traced only,0.0,1,22.19,3.05,3.28,3.05,3.05,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-196934757,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,59.0,traced only,0.0,1,22.48,1.73,3.77,1.73,1.73,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-196935229,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,15929.0,traced only,0.143,68,14.34,0.75,1.7,-0.04,1.18,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-196935230,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,295.0,both,1.0,2,18.51,2.32,4.22,2.22,2.42,P,line weir at the DEM crest (placeholder)
+osm-way-196935231,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,295.0,both,1.0,2,18.57,2.39,4.29,2.35,2.43,P,line weir at the DEM crest (placeholder)
+osm-way-196936029,OpenStreetMap,road,R452,bridge=viaduct;highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-196936030,OpenStreetMap,road,R452,bridge=viaduct;highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-196936031,OpenStreetMap,road,R452,bridge=yes;highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-196936032,OpenStreetMap,canal,,waterway=drain,2153.0,traced only,0.055,10,20.77,0.33,0.52,-0.0,0.47,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196937356,OpenStreetMap,canal,,waterway=drain,6991.0,traced only,0.0,30,21.57,0.81,1.05,0.69,1.1,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196937358,OpenStreetMap,canal,,waterway=drain,1327.0,traced only,0.0,6,21.71,0.53,1.4,0.15,0.74,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196937360,OpenStreetMap,canal,,waterway=drain,1121.0,traced only,0.158,5,20.52,0.63,1.08,0.53,0.72,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196937363,OpenStreetMap,canal,,waterway=drain,5044.0,traced only,0.246,22,21.0,0.98,1.51,0.72,1.23,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196937365,OpenStreetMap,canal,,waterway=drain,6991.0,traced only,0.051,30,22.78,-1.49,2.48,-2.86,0.41,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-196937367,OpenStreetMap,road,R452,bridge=yes;highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-198165565,OpenStreetMap,canal,,waterway=drain,5251.0,traced only,0.0,23,18.35,0.45,1.01,0.22,0.6,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198167631,OpenStreetMap,canal,,waterway=drain,177.0,both,0.833,1,27.58,0.99,1.27,0.99,0.99,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-198167633,OpenStreetMap,canal,,waterway=drain,206.0,both,0.714,1,27.81,0.26,1.9,0.26,0.26,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198167635,OpenStreetMap,canal,,waterway=drain,206.0,both,0.714,1,27.0,-0.37,-0.37,-0.37,-0.37,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198963587,OpenStreetMap,canal,,waterway=drain,1062.0,traced only,0.0,5,21.58,-4.03,1.07,-4.76,-3.23,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198963590,OpenStreetMap,canal,,waterway=drain,2360.0,traced only,0.0,10,22.82,0.83,1.7,0.54,1.75,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198963592,OpenStreetMap,canal,,waterway=drain,6047.0,traced only,0.0,26,21.24,0.45,0.74,0.03,0.59,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198963593,OpenStreetMap,canal,,waterway=drain,118.0,traced only,0.0,1,21.14,-0.6,-0.15,-0.6,-0.6,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198965005,OpenStreetMap,canal,,waterway=drain,1180.0,traced only,0.0,5,20.75,0.2,0.3,0.19,0.49,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198965029,OpenStreetMap,canal,,waterway=drain,8053.0,both,0.912,35,23.49,1.44,2.27,0.56,1.76,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-198967128,OpenStreetMap,road,208,bridge=yes;highway=primary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-198967129,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,354.0,traced only,0.0,2,28.47,1.36,2.79,1.13,1.6,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-198967634,OpenStreetMap,canal,,waterway=drain,501.0,traced only,0.294,3,30.75,-1.39,0.56,-1.52,-0.42,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198967636,OpenStreetMap,canal,,waterway=drain,619.0,traced only,0.429,3,29.32,-0.05,0.23,-0.33,0.01,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198967637,OpenStreetMap,canal,,waterway=drain,265.0,traced only,0.0,2,31.25,1.22,1.71,0.64,1.79,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198967638,OpenStreetMap,canal,,waterway=drain,9705.0,traced only,0.149,42,27.03,-0.46,-0.12,-2.19,0.06,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-198967639,OpenStreetMap,canal,,waterway=drain,7965.0,traced only,0.467,34,29.91,0.5,2.5,-0.44,2.51,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-199223613,OpenStreetMap,canal,,waterway=drain,2330.0,traced only,0.0,10,28.46,0.7,1.38,-0.16,1.13,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-199223615,OpenStreetMap,canal,,waterway=drain,2153.0,traced only,0.0,10,28.75,0.69,1.02,0.33,0.85,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-199226040,OpenStreetMap,dam_or_weir,,waterway=weir,59.0,both,1.0,1,35.72,5.72,5.72,5.72,5.72,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-199226512,OpenStreetMap,canal,,waterway=drain,1121.0,traced only,0.026,5,31.81,-0.77,0.1,-1.59,-0.54,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-199226513,OpenStreetMap,canal,,waterway=canal,1652.0,traced only,0.446,7,34.69,0.62,1.8,0.43,2.02,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-199231615,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,1593.0,traced only,0.444,7,34.19,1.71,2.61,0.63,2.22,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-199231616,OpenStreetMap,road,208,bridge=yes;highway=secondary;ref=N221;surface=asphalt,88.0,both,0.667,1,32.91,0.08,0.54,0.08,0.08,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-199237890,OpenStreetMap,dam_or_weir,,waterway=weir,29.0,traced only,0.0,1,29.06,1.09,1.46,1.09,1.09,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-199237891,OpenStreetMap,dam_or_weir,,waterway=weir,29.0,traced only,0.0,1,28.01,0.15,0.54,0.15,0.15,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-199237895,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,1386.0,traced only,0.0,6,29.34,-0.49,0.58,-0.67,-0.17,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-199237896,OpenStreetMap,canal,,waterway=drain,3540.0,traced only,0.0,15,28.12,-0.06,0.21,-0.23,0.22,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-199239804,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,8024.0,traced only,0.268,34,42.14,-0.37,2.58,-0.99,0.26,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-199914163,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,18850.0,traced only,0.106,80,35.33,0.63,2.38,0.12,1.03,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-201849417,OpenStreetMap,road,R441,highway=tertiary;ref=R441,4425.0,traced only,0.0,19,39.46,-0.15,0.95,-0.52,0.44,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-208907122,OpenStreetMap,road,,highway=tertiary,6903.0,both,0.543,30,45.47,-1.15,3.27,-5.52,0.17,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-221052397,OpenStreetMap,road,N220,highway=secondary;ref=N220;surface=asphalt,11593.0,traced only,0.288,50,12.0,0.83,2.1,-0.37,1.38,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-221600884,OpenStreetMap,road,R452,bridge=viaduct;highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-221607706,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,3894.0,traced only,0.303,17,23.53,1.54,2.12,1.06,2.4,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225610999,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,59.0,traced only,0.0,1,20.93,0.41,1.99,0.41,0.41,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225611000,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,10560.0,traced only,0.464,45,17.6,1.63,2.26,1.01,1.85,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225773060,OpenStreetMap,road,,highway=tertiary,118.0,traced only,0.0,1,10.67,1.18,1.21,1.18,1.18,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225773061,OpenStreetMap,road,,highway=tertiary,16667.0,traced only,0.032,71,16.04,0.2,0.94,-0.49,0.78,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225773062,OpenStreetMap,road,,bridge=yes;highway=tertiary,88.0,traced only,0.0,1,9.83,0.23,0.38,0.23,0.23,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225773063,OpenStreetMap,road,,bridge=yes;highway=tertiary,88.0,traced only,0.0,1,11.14,1.38,1.47,1.38,1.38,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225773712,OpenStreetMap,road,,highway=tertiary,9617.0,traced only,0.0,41,14.67,-0.04,1.82,-0.82,0.97,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-225933995,OpenStreetMap,road,412,highway=tertiary;ref=412,9794.0,traced only,0.127,42,35.62,0.09,1.56,-0.45,1.24,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-239492427,OpenStreetMap,railway,,railway=rail,11475.0,traced only,0.427,49,90.43,-0.94,3.84,-3.86,-0.03,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-239492441,OpenStreetMap,railway,,railway=rail,7640.0,traced only,0.394,33,44.1,-0.8,2.55,-2.45,-0.03,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-242966170,OpenStreetMap,dam_or_weir,,waterway=dam,147.0,traced only,0.0,1,120.99,4.99,13.87,4.99,4.99,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-242966735,OpenStreetMap,dam_or_weir,,waterway=dam,147.0,traced only,0.0,1,116.0,0.0,21.5,0.0,0.0,P,excluded: no crest above the ground on both sides in the DEM
+osm-way-243183626,OpenStreetMap,canal,,waterway=drain,1150.0,traced only,0.077,5,88.19,-3.4,-2.07,-3.62,-1.33,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-243183627,OpenStreetMap,canal,,waterway=drain,1268.0,both,0.512,6,89.12,-1.64,1.84,-2.11,-1.26,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-243189303,OpenStreetMap,canal,,waterway=drain,2212.0,traced only,0.0,10,30.05,0.75,1.63,0.34,1.23,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-243189926,OpenStreetMap,canal,,waterway=drain,147.0,traced only,0.0,1,26.37,0.87,1.09,0.87,0.87,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-243189927,OpenStreetMap,canal,,waterway=drain,4100.0,traced only,0.0,18,25.99,-0.5,0.08,-0.81,-0.12,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-244136930,OpenStreetMap,road,,highway=tertiary,10855.0,traced only,0.0,46,33.96,0.33,2.31,-0.29,1.19,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-245174861,OpenStreetMap,canal,,waterway=drain,5723.0,traced only,0.01,25,26.01,0.66,1.06,0.56,0.93,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175442,OpenStreetMap,canal,,waterway=drain,855.0,traced only,0.0,4,24.42,0.16,0.4,0.11,0.27,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175443,OpenStreetMap,canal,,waterway=drain,472.0,traced only,0.0,2,24.66,0.0,0.26,-0.07,0.07,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175444,OpenStreetMap,canal,,waterway=drain,855.0,traced only,0.0,4,24.68,0.44,0.56,0.33,0.51,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175445,OpenStreetMap,canal,,waterway=drain,4661.0,traced only,0.0,20,24.91,0.33,0.8,0.03,0.6,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175446,OpenStreetMap,canal,,waterway=drain,7876.0,traced only,0.079,34,25.66,0.71,0.85,0.38,0.88,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175447,OpenStreetMap,canal,,waterway=drain,708.0,traced only,0.0,3,24.56,0.24,0.89,0.19,0.32,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175448,OpenStreetMap,canal,,waterway=drain,826.0,traced only,0.0,4,25.07,-0.07,0.16,-0.1,0.01,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175449,OpenStreetMap,canal,,waterway=drain,472.0,traced only,0.0,2,24.84,0.0,0.39,-0.07,0.08,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175559,OpenStreetMap,canal,,waterway=drain,1858.0,traced only,0.0,8,24.84,0.26,0.39,0.19,0.34,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175560,OpenStreetMap,canal,,waterway=drain,1799.0,traced only,0.0,8,24.8,0.26,0.44,0.03,0.32,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245175561,OpenStreetMap,canal,,waterway=drain,2006.0,traced only,0.0,9,25.44,0.15,0.6,0.08,0.65,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245176317,OpenStreetMap,canal,,waterway=drain,295.0,traced only,0.4,2,26.53,0.64,1.01,0.5,0.77,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180795,OpenStreetMap,canal,,waterway=drain,914.0,traced only,0.0,4,24.03,-0.0,0.42,-0.14,0.12,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180796,OpenStreetMap,canal,,waterway=drain,1976.0,traced only,0.0,9,26.7,0.09,0.54,0.03,0.26,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180798,OpenStreetMap,canal,,waterway=drain,3687.0,traced only,0.0,16,25.48,0.24,0.74,0.22,0.46,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180799,OpenStreetMap,canal,,waterway=drain,1003.0,traced only,0.0,5,24.08,0.19,0.37,-0.02,0.5,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180800,OpenStreetMap,canal,,waterway=drain,1032.0,traced only,0.0,5,27.13,0.29,0.86,0.27,0.35,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180801,OpenStreetMap,canal,,waterway=drain,2094.0,traced only,0.0,9,26.09,0.33,0.71,0.24,0.37,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180802,OpenStreetMap,canal,,waterway=drain,1003.0,traced only,0.0,5,26.03,-0.12,0.18,-0.16,-0.08,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180803,OpenStreetMap,canal,,waterway=drain,2124.0,traced only,0.0,9,25.85,0.33,0.69,0.2,0.51,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180804,OpenStreetMap,canal,,waterway=drain,914.0,traced only,0.0,4,24.02,-1.21,0.23,-1.25,-1.19,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180805,OpenStreetMap,canal,,waterway=drain,2006.0,traced only,0.0,9,23.58,0.19,0.3,0.02,0.29,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245180806,OpenStreetMap,canal,,waterway=drain,1003.0,traced only,0.0,5,24.54,0.03,0.43,-0.05,0.05,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181135,OpenStreetMap,canal,,waterway=drain,767.0,traced only,0.0,4,25.22,-0.26,1.4,-0.39,-0.1,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181136,OpenStreetMap,canal,,waterway=drain,1003.0,traced only,0.0,5,25.64,-0.04,0.99,-0.05,-0.01,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181496,OpenStreetMap,canal,,waterway=drain,826.0,traced only,0.107,4,22.2,-0.13,0.35,-0.26,0.06,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181497,OpenStreetMap,canal,,waterway=drain,118.0,traced only,0.0,1,23.23,1.12,1.26,1.12,1.12,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181498,OpenStreetMap,canal,,waterway=drain,944.0,traced only,0.0,4,25.01,-0.1,0.07,-0.47,0.31,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181499,OpenStreetMap,canal,,waterway=drain,2596.0,traced only,0.0,11,22.04,0.22,0.4,0.03,0.32,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181500,OpenStreetMap,canal,,waterway=drain,4484.0,traced only,0.02,19,22.81,0.56,0.82,0.24,0.63,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181501,OpenStreetMap,canal,,waterway=drain,4602.0,traced only,0.321,20,23.49,0.96,1.12,0.81,1.07,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181502,OpenStreetMap,canal,,waterway=drain,1357.0,traced only,0.065,6,22.73,0.24,0.54,0.17,0.3,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181795,OpenStreetMap,canal,,waterway=drain,1563.0,traced only,0.0,7,22.63,-0.14,0.32,-0.33,-0.09,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245181796,OpenStreetMap,canal,,waterway=drain,3186.0,traced only,0.028,14,23.1,0.24,0.57,0.01,0.38,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245182572,OpenStreetMap,canal,,waterway=drain,1091.0,traced only,0.243,5,24.01,0.96,1.27,0.43,1.63,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245182783,OpenStreetMap,canal,,waterway=drain,3953.0,traced only,0.052,17,20.8,0.21,0.44,0.1,0.26,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245182786,OpenStreetMap,canal,,waterway=drain,737.0,traced only,0.0,4,20.21,-0.13,0.38,-0.22,-0.0,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-245182787,OpenStreetMap,canal,,waterway=drain,2625.0,traced only,0.0,12,20.3,-0.07,0.58,-0.11,0.05,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-247066196,OpenStreetMap,canal,,waterway=drain,3481.0,traced only,0.136,15,18.21,0.25,1.78,-3.5,0.52,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359735,OpenStreetMap,canal,,waterway=drain,1445.0,traced only,0.0,7,23.08,-0.08,0.23,-0.13,0.12,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359736,OpenStreetMap,canal,,waterway=drain,7788.0,traced only,0.0,33,23.32,0.38,0.63,0.19,0.83,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359737,OpenStreetMap,canal,,waterway=drain,1445.0,traced only,0.0,7,23.18,0.4,0.94,-0.07,0.53,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359738,OpenStreetMap,canal,,waterway=drain,1032.0,traced only,0.0,5,23.28,0.22,0.62,0.21,0.3,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359739,OpenStreetMap,canal,,waterway=canal,7434.0,traced only,0.0,32,23.62,0.25,0.42,0.15,0.35,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359741,OpenStreetMap,canal,,waterway=drain,2330.0,traced only,0.0,10,23.02,0.19,0.58,0.09,0.69,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359743,OpenStreetMap,canal,,waterway=drain,501.0,traced only,0.0,3,22.77,0.02,0.76,-0.22,0.14,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359745,OpenStreetMap,canal,,waterway=drain,2507.0,traced only,0.0,11,22.92,0.1,0.34,-0.05,0.38,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-250359747,OpenStreetMap,canal,,waterway=drain,1032.0,traced only,0.0,5,22.98,0.11,0.64,-0.08,0.37,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-309879181,OpenStreetMap,road,R445,bridge=yes;highway=tertiary;ref=R445,118.0,traced only,0.0,1,117.4,1.4,19.55,1.4,1.4,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-314837206,OpenStreetMap,canal,,waterway=drain,2271.0,traced only,0.0,10,13.87,-0.08,0.39,-0.26,0.07,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-314837208,OpenStreetMap,canal,,waterway=drain,4130.0,both,0.629,18,15.94,0.76,1.24,0.49,0.99,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-314837209,OpenStreetMap,canal,,waterway=drain,1357.0,traced only,0.0,6,13.56,0.06,0.33,-0.12,0.22,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-314837210,OpenStreetMap,canal,,waterway=drain,2065.0,traced only,0.0,9,13.9,0.06,0.38,0.01,0.15,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-314837211,OpenStreetMap,canal,,waterway=drain,1121.0,traced only,0.0,5,14.14,0.29,0.62,0.06,0.41,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-314837212,OpenStreetMap,canal,,waterway=drain,6637.0,traced only,0.129,29,14.11,0.11,0.48,-0.29,0.33,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-328372267,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,59.0,traced only,0.0,1,29.9,0.03,3.61,0.03,0.03,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-410680726,OpenStreetMap,railway,,railway=rail,22478.0,traced only,0.039,96,25.91,0.27,0.65,-0.07,0.47,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459884534,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,914.0,both,1.0,4,17.48,1.42,2.54,0.75,1.97,P,line weir at the DEM crest (placeholder)
+osm-way-459884535,OpenStreetMap,road,R859,bridge=yes;highway=tertiary;ref=R859;surface=asphalt,59.0,both,1.0,1,17.09,2.03,2.45,2.03,2.03,P,line weir at the DEM crest (placeholder)
+osm-way-459886513,OpenStreetMap,road,R412,highway=secondary;ref=R412;surface=asphalt,147.0,traced only,0.0,1,32.69,2.84,2.94,2.84,2.84,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459886823,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,118.0,traced only,0.0,1,10.15,1.12,2.1,1.12,1.12,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459886825,OpenStreetMap,road,N221,bridge=yes;highway=primary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-459889773,OpenStreetMap,road,208,highway=primary;ref=208;surface=asphalt,914.0,both,0.871,4,20.65,1.37,7.76,1.18,1.68,P,line weir at the DEM crest (placeholder)
+osm-way-459889774,OpenStreetMap,road,208,highway=primary;ref=208;surface=asphalt,177.0,traced only,0.0,1,20.31,3.91,4.25,3.91,3.91,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459889775,OpenStreetMap,road,208,highway=primary;ref=208;surface=asphalt,118.0,traced only,0.0,1,19.75,-0.11,1.74,-0.11,-0.11,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459889776,OpenStreetMap,road,,highway=tertiary;surface=unpaved,1416.0,traced only,0.0,6,20.86,1.48,2.78,0.18,1.56,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459889779,OpenStreetMap,road,208,highway=primary;ref=208;surface=asphalt,59.0,traced only,0.0,1,21.68,0.92,3.32,0.92,0.92,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459889780,OpenStreetMap,road,208,highway=primary;ref=208;surface=asphalt,826.0,traced only,0.0,4,20.27,1.02,2.2,0.8,1.2,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459889781,OpenStreetMap,road,208,bridge=yes;highway=primary;ref=208;surface=asphalt,88.0,traced only,0.0,1,20.1,2.61,3.72,2.61,2.61,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459889782,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,9735.0,both,0.545,42,28.94,0.88,2.43,-0.69,1.97,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459890362,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,2242.0,traced only,0.474,10,30.24,1.62,2.59,0.96,1.99,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-459890363,OpenStreetMap,road,N221,bridge=yes;highway=primary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-459901283,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-473430507,OpenStreetMap,road,R445,highway=tertiary;ref=R445,265.0,traced only,0.0,2,125.23,5.24,18.34,3.99,6.49,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-475127129,OpenStreetMap,road,,highway=tertiary,20855.0,traced only,0.04,89,26.66,0.1,1.58,-0.54,0.62,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-475966027,OpenStreetMap,road,,highway=tertiary,59.0,traced only,0.0,1,35.9,7.02,14.4,7.02,7.02,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-475966028,OpenStreetMap,road,,highway=tertiary,59.0,traced only,0.0,1,35.11,4.74,8.73,4.74,4.74,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-475966029,OpenStreetMap,road,,highway=tertiary,88.0,traced only,0.0,1,33.46,4.38,10.67,4.38,4.38,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-477180799,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-477180800,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-477180801,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-477180802,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-487531490,OpenStreetMap,road,R412,highway=secondary;ref=R412;surface=unpaved,147.0,traced only,0.0,1,30.97,0.77,1.67,0.77,0.77,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-537930585,OpenStreetMap,canal,,waterway=drain,855.0,traced only,0.0,4,27.1,-2.16,-0.0,-2.41,-2.02,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-559554899,OpenStreetMap,road,R445,bridge=yes;highway=tertiary;ref=R445,177.0,traced only,0.0,1,126.72,1.67,10.72,1.67,1.67,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-559554900,OpenStreetMap,road,R445,highway=tertiary;ref=R445,885.0,traced only,0.0,4,138.38,6.14,17.4,4.23,6.94,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-601771371,OpenStreetMap,road,,highway=tertiary;surface=unpaved,206.0,traced only,0.0,1,31.6,1.28,1.34,1.28,1.28,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-604219817,OpenStreetMap,road,R412,highway=secondary;ref=R412;surface=unpaved,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-604691017,OpenStreetMap,railway,,railway=disused,265.0,traced only,0.0,2,27.38,-0.04,0.58,-0.14,0.05,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-604991644,OpenStreetMap,road,N101,bridge=yes;highway=primary;ref=N101;surface=asphalt,29.0,both,1.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-604991647,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,8673.0,traced only,0.167,37,28.86,0.71,1.42,0.34,1.01,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618498353,OpenStreetMap,road,N221,bridge=yes;highway=primary;ref=N221;surface=asphalt,59.0,traced only,0.0,1,23.33,-3.35,0.53,-3.35,-3.35,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618498354,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,16991.0,traced only,0.259,72,26.59,0.25,3.01,-1.28,1.81,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618555603,OpenStreetMap,road,N221,bridge=yes;highway=secondary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-618555604,OpenStreetMap,road,N221,highway=secondary;ref=N221;surface=asphalt,1947.0,traced only,0.0,9,35.23,0.48,1.98,0.12,2.07,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618555605,OpenStreetMap,road,R445,highway=tertiary;ref=R445,88.0,traced only,0.0,1,36.85,-1.08,1.77,-1.08,-1.08,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618555606,OpenStreetMap,road,R445,highway=tertiary;ref=R445,88.0,traced only,0.0,1,36.56,-1.25,1.11,-1.25,-1.25,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618593322,OpenStreetMap,road,N101,bridge=yes;highway=primary;ref=N101;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-618593324,OpenStreetMap,road,N101,highway=primary;ref=N101;surface=asphalt,4897.0,traced only,0.0,21,23.77,0.83,1.12,0.03,2.16,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-618593328,OpenStreetMap,road,N221,bridge=yes;highway=primary;ref=N221;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-618593332,OpenStreetMap,road,N221,highway=primary;ref=N221;surface=asphalt,4336.0,traced only,0.408,19,26.41,-0.41,1.78,-1.35,0.42,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-682624747,OpenStreetMap,canal,,waterway=canal,88.0,traced only,0.0,1,33.97,3.07,3.22,3.07,3.07,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-682624748,OpenStreetMap,canal,,waterway=canal,118.0,traced only,0.0,1,38.6,4.28,5.9,4.28,4.28,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-682835114,OpenStreetMap,canal,,waterway=drain,88.0,traced only,0.0,1,26.63,-0.11,0.65,-0.11,-0.11,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-682835115,OpenStreetMap,canal,,waterway=drain,206.0,traced only,0.0,1,18.0,-8.76,-3.1,-8.76,-8.76,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-683826763,OpenStreetMap,canal,Canal de Chókwè-Lionde,waterway=canal,7021.0,both,1.0,30,24.04,1.0,1.56,0.8,1.26,P,line weir at the DEM crest of the canal bank (placeholder)
+osm-way-683826764,OpenStreetMap,canal,Canal de Chókwè-Lionde,waterway=canal,29.0,both,1.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-686650482,OpenStreetMap,dam_or_weir,,waterway=dam,796.0,traced only,0.0,4,42.96,1.18,1.81,0.96,1.74,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-686650484,OpenStreetMap,dam_or_weir,,waterway=dam,1976.0,both,0.657,9,49.62,1.6,2.26,0.09,1.64,P,line weir at the DEM crest (placeholder); gates not modelled
+osm-way-686947077,OpenStreetMap,dam_or_weir,,waterway=dam,472.0,traced only,0.0,2,48.07,-0.74,0.02,-0.83,-0.65,P,excluded: no crest above the ground on both sides in the DEM
+osm-way-701691672,OpenStreetMap,canal,,waterway=drain,236.0,traced only,0.0,1,98.58,-2.19,-0.9,-2.19,-2.19,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1198947067,OpenStreetMap,railway,,railway=rail,796.0,traced only,0.296,4,85.33,-0.81,3.13,-1.01,-0.57,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947068,OpenStreetMap,railway,,railway=rail,206.0,both,0.571,1,86.57,-1.48,3.16,-1.48,-1.48,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947069,OpenStreetMap,railway,,railway=rail,619.0,traced only,0.238,3,86.15,0.03,3.66,-0.75,0.55,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947070,OpenStreetMap,railway,,railway=rail,531.0,traced only,0.222,3,85.39,-2.12,4.05,-2.18,-0.94,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947071,OpenStreetMap,railway,,railway=rail,501.0,both,0.647,3,86.8,1.24,3.82,0.94,1.69,P,line weir at the DEM crest (placeholder)
+osm-way-1198947072,OpenStreetMap,railway,,railway=rail,354.0,both,0.583,2,87.07,-0.21,4.0,-0.84,0.42,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947073,OpenStreetMap,railway,,railway=rail,324.0,both,0.909,2,86.27,-1.02,2.12,-1.45,-0.6,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947074,OpenStreetMap,railway,,railway=rail,206.0,both,1.0,1,85.21,-1.76,1.87,-1.76,-1.76,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947075,OpenStreetMap,railway,,railway=rail,177.0,both,1.0,1,85.33,-1.31,2.63,-1.31,-1.31,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947076,OpenStreetMap,railway,,railway=rail,236.0,both,1.0,1,87.16,-0.24,1.02,-0.24,-0.24,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947077,OpenStreetMap,railway,,railway=rail,236.0,both,1.0,1,87.16,-0.24,1.02,-0.24,-0.24,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1198947079,OpenStreetMap,railway,,railway=rail,383.0,traced only,0.154,2,84.17,-0.85,2.93,-1.57,-0.13,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1378668260,OpenStreetMap,road,,highway=tertiary,6372.0,traced only,0.0,27,29.38,0.03,0.57,-0.33,0.51,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1383020431,OpenStreetMap,road,R412,highway=secondary;ref=R412;surface=unpaved,2153.0,traced only,0.0,10,30.53,0.99,1.42,0.75,1.29,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1383020432,OpenStreetMap,road,R412,bridge=yes;highway=secondary;ref=R412;surface=unpaved,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1465188452,OpenStreetMap,canal,,waterway=canal,5546.0,traced only,0.149,24,86.68,-1.86,5.31,-3.5,-1.03,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1469099692,OpenStreetMap,dam_or_weir,,waterway=dam,1711.0,traced only,0.0,8,20.44,-2.8,2.62,-2.91,-2.45,P,excluded: no crest above the ground on both sides in the DEM
+osm-way-1472696857,OpenStreetMap,canal,,waterway=ditch,88.0,traced only,0.0,1,30.96,-5.07,3.96,-5.07,-5.07,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1474000433,OpenStreetMap,canal,,waterway=canal,1003.0,traced only,0.0,5,78.7,-1.59,2.21,-2.13,-1.05,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1474000434,OpenStreetMap,canal,,waterway=canal,206.0,traced only,0.0,1,54.87,-2.3,2.87,-2.3,-2.3,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1530623137,OpenStreetMap,road,,highway=tertiary,885.0,traced only,0.0,4,11.4,1.14,1.61,1.02,1.66,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1530623138,OpenStreetMap,road,,bridge=yes;highway=tertiary,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150863,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150864,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150865,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150866,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150867,OpenStreetMap,road,R859,highway=tertiary;ref=R859;surface=asphalt,3805.0,traced only,0.0,17,20.82,2.35,5.5,1.6,2.88,P,excluded: not raised enough in the DEM to act as an embankment
+osm-way-1584150868,OpenStreetMap,road,R859,bridge=yes;highway=tertiary;ref=R859;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150871,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584150872,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584260074,OpenStreetMap,canal,,waterway=drain,767.0,traced only,0.0,4,17.83,-0.22,1.0,-0.55,0.07,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1584260075,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584568213,OpenStreetMap,canal,,waterway=drain,2419.0,traced only,0.171,11,23.9,-2.58,2.16,-2.73,-1.88,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1584568301,OpenStreetMap,road,R452,bridge=yes;highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584568302,OpenStreetMap,road,R452,highway=tertiary;ref=R452;surface=asphalt,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+osm-way-1584568303,OpenStreetMap,canal,,waterway=drain,4867.0,traced only,0.248,21,22.91,0.95,1.14,0.72,1.11,P,excluded: canal banks not raised in the DEM; conveyance not modelled
+osm-way-1584568304,OpenStreetMap,canal,,waterway=drain,29.0,traced only,0.0,0,,,,,,,excluded: no profile on the terrain
+dem-79,DEM embankment detector,dem_ridge,ridge at 32.4426 E 23.5098 S,,1540.0,DEM only,,0,93.99,3.22,,,,P,listed for review against imagery; not in the model
+dem-201,DEM embankment detector,dem_ridge,ridge at 32.4827 E 23.5230 S,,1561.0,DEM only,,0,104.9,2.66,,,,P,listed for review against imagery; not in the model
+dem-498,DEM embankment detector,dem_ridge,ridge at 32.4598 E 23.5468 S,,1244.0,DEM only,,0,83.47,2.66,,,,P,listed for review against imagery; not in the model
+dem-566,DEM embankment detector,dem_ridge,ridge at 32.4495 E 23.5636 S,,3745.0,DEM only,,0,92.76,3.34,,,,P,listed for review against imagery; not in the model
+dem-597,DEM embankment detector,dem_ridge,ridge at 32.4534 E 23.5539 S,,1214.0,DEM only,,0,80.47,1.93,,,,P,listed for review against imagery; not in the model
+dem-792,DEM embankment detector,dem_ridge,ridge at 32.2343 E 23.5999 S,,11114.0,DEM only,,0,186.22,2.75,,,,P,listed for review against imagery; not in the model
+dem-974,DEM embankment detector,dem_ridge,ridge at 32.4731 E 23.5721 S,,1037.0,DEM only,,0,77.91,1.67,,,,P,listed for review against imagery; not in the model
+dem-1268,DEM embankment detector,dem_ridge,ridge at 32.4405 E 23.5802 S,,1059.0,DEM only,,0,100.97,1.9,,,,P,listed for review against imagery; not in the model
+dem-1570,DEM embankment detector,dem_ridge,ridge at 32.2557 E 23.5969 S,,1870.0,DEM only,,0,178.92,2.13,,,,P,listed for review against imagery; not in the model
+dem-1690,DEM embankment detector,dem_ridge,ridge at 32.4942 E 23.6106 S,,3978.0,DEM only,,0,79.93,2.42,,,,P,listed for review against imagery; not in the model
+dem-1706,DEM embankment detector,dem_ridge,ridge at 32.4819 E 23.6079 S,,3578.0,DEM only,,0,82.32,2.78,,,,P,listed for review against imagery; not in the model
+dem-1967,DEM embankment detector,dem_ridge,ridge at 32.4723 E 23.6217 S,,4477.0,DEM only,,0,87.9,2.76,,,,P,listed for review against imagery; not in the model
+dem-2035,DEM embankment detector,dem_ridge,ridge at 32.4880 E 23.6102 S,,1360.0,DEM only,,0,75.76,2.29,,,,P,listed for review against imagery; not in the model
+dem-2240,DEM embankment detector,dem_ridge,ridge at 32.2587 E 23.6178 S,,1268.0,DEM only,,0,175.69,1.79,,,,P,listed for review against imagery; not in the model
+dem-2413,DEM embankment detector,dem_ridge,ridge at 32.4907 E 23.6255 S,,1388.0,DEM only,,0,79.6,2.0,,,,P,listed for review against imagery; not in the model
+dem-2954,DEM embankment detector,dem_ridge,ridge at 32.5027 E 23.6512 S,,1157.0,DEM only,,0,78.12,3.25,,,,P,listed for review against imagery; not in the model
+dem-3207,DEM embankment detector,dem_ridge,ridge at 32.5003 E 23.6598 S,,1037.0,DEM only,,0,71.01,3.99,,,,P,listed for review against imagery; not in the model
+dem-3234,DEM embankment detector,dem_ridge,ridge at 32.4927 E 23.6632 S,,1710.0,DEM only,,0,76.64,2.11,,,,P,listed for review against imagery; not in the model
+dem-3269,DEM embankment detector,dem_ridge,ridge at 32.4709 E 23.6596 S,,1019.0,DEM only,,0,99.25,4.27,,,,P,listed for review against imagery; not in the model
+dem-3288,DEM embankment detector,dem_ridge,ridge at 32.2534 E 23.7290 S,,15381.0,DEM only,,0,182.88,3.67,,,,P,listed for review against imagery; not in the model
+dem-4007,DEM embankment detector,dem_ridge,ridge at 32.4868 E 23.6944 S,,1283.0,DEM only,,0,69.38,2.27,,,,P,listed for review against imagery; not in the model
+dem-4389,DEM embankment detector,dem_ridge,ridge at 32.5018 E 23.7081 S,,1257.0,DEM only,,0,70.13,1.73,,,,P,listed for review against imagery; not in the model
+dem-4425,DEM embankment detector,dem_ridge,ridge at 32.4557 E 23.7072 S,,1622.0,DEM only,,0,90.85,2.96,,,,P,listed for review against imagery; not in the model
+dem-5118,DEM embankment detector,dem_ridge,ridge at 32.5542 E 23.7617 S,,8404.0,DEM only,,0,142.91,3.03,,,,P,listed for review against imagery; not in the model
+dem-5520,DEM embankment detector,dem_ridge,ridge at 32.4959 E 23.7440 S,,1213.0,DEM only,,0,70.69,2.24,,,,P,listed for review against imagery; not in the model
+dem-5643,DEM embankment detector,dem_ridge,ridge at 32.5172 E 23.7463 S,,1007.0,DEM only,,0,103.24,5.37,,,,P,listed for review against imagery; not in the model
+dem-5702,DEM embankment detector,dem_ridge,ridge at 32.4951 E 23.7541 S,,2130.0,DEM only,,0,77.04,2.59,,,,P,listed for review against imagery; not in the model
+dem-5741,DEM embankment detector,dem_ridge,ridge at 32.4870 E 23.7527 S,,1531.0,DEM only,,0,85.6,2.44,,,,P,listed for review against imagery; not in the model
+dem-6050,DEM embankment detector,dem_ridge,ridge at 32.5406 E 23.9324 S,,38267.0,DEM only,,0,110.41,4.14,,,,P,listed for review against imagery; not in the model
+dem-6070,DEM embankment detector,dem_ridge,ridge at 32.5130 E 23.7679 S,,1366.0,DEM only,,0,70.55,2.3,,,,P,listed for review against imagery; not in the model
+dem-6133,DEM embankment detector,dem_ridge,ridge at 32.5189 E 23.7675 S,,1009.0,DEM only,,0,63.12,2.06,,,,P,listed for review against imagery; not in the model
+dem-6454,DEM embankment detector,dem_ridge,ridge at 32.3205 E 23.7985 S,,4831.0,DEM only,,0,161.9,3.29,,,,P,listed for review against imagery; not in the model
+dem-7352,DEM embankment detector,dem_ridge,ridge at 32.6196 E 23.8341 S,,11003.0,DEM only,,0,100.35,4.81,,,,P,listed for review against imagery; not in the model
+dem-7515,DEM embankment detector,dem_ridge,ridge at 32.5231 E 23.8116 S,,1649.0,DEM only,,0,63.89,2.57,,,,P,listed for review against imagery; not in the model
+dem-7686,DEM embankment detector,dem_ridge,ridge at 32.3357 E 23.8672 S,,12255.0,DEM only,,0,152.04,4.73,,,,P,listed for review against imagery; not in the model
+dem-7838,DEM embankment detector,dem_ridge,ridge at 32.2020 E 23.8142 S,,1180.0,DEM only,,0,97.64,2.09,,,,P,listed for review against imagery; not in the model
+dem-7938,DEM embankment detector,dem_ridge,ridge at 32.5445 E 23.8165 S,,1006.0,DEM only,,0,78.16,4.23,,,,P,listed for review against imagery; not in the model
+dem-8049,DEM embankment detector,dem_ridge,ridge at 32.1995 E 23.8189 S,,1377.0,DEM only,,0,101.37,3.1,,,,P,listed for review against imagery; not in the model
+dem-8123,DEM embankment detector,dem_ridge,ridge at 32.3715 E 23.8577 S,,9528.0,DEM only,,0,145.7,3.66,,,,P,listed for review against imagery; not in the model
+dem-8170,DEM embankment detector,dem_ridge,ridge at 32.1825 E 23.8240 S,,2417.0,DEM only,,0,100.77,2.58,,,,P,listed for review against imagery; not in the model
+dem-8299,DEM embankment detector,dem_ridge,ridge at 32.1826 E 23.8288 S,,3103.0,DEM only,,0,132.97,5.93,,,,P,listed for review against imagery; not in the model
+dem-8497,DEM embankment detector,dem_ridge,ridge at 32.2174 E 23.8332 S,,2126.0,DEM only,,0,98.69,2.5,,,,P,listed for review against imagery; not in the model
+dem-8593,DEM embankment detector,dem_ridge,ridge at 32.5612 E 23.8330 S,,1401.0,DEM only,,0,66.55,2.49,,,,P,listed for review against imagery; not in the model
+dem-8632,DEM embankment detector,dem_ridge,ridge at 32.5581 E 23.8350 S,,1733.0,DEM only,,0,66.15,2.16,,,,P,listed for review against imagery; not in the model
+dem-8641,DEM embankment detector,dem_ridge,ridge at 32.5704 E 23.8509 S,,7385.0,DEM only,,0,68.82,3.34,,,,P,listed for review against imagery; not in the model
+dem-9087,DEM embankment detector,dem_ridge,ridge at 32.5921 E 23.8582 S,,3478.0,DEM only,,0,65.16,2.3,,,,P,listed for review against imagery; not in the model
+dem-9189,DEM embankment detector,dem_ridge,ridge at 32.5635 E 23.8499 S,,1010.0,DEM only,,0,63.01,1.69,,,,P,listed for review against imagery; not in the model
+dem-9531,DEM embankment detector,dem_ridge,ridge at 32.2841 E 23.8772 S,,5452.0,DEM only,,0,88.96,2.19,,,,P,listed for review against imagery; not in the model
+dem-10016,DEM embankment detector,dem_ridge,ridge at 32.5917 E 23.9018 S,,5934.0,DEM only,,0,72.75,3.73,,,,P,listed for review against imagery; not in the model
+dem-10098,DEM embankment detector,dem_ridge,ridge at 32.1843 E 23.8777 S,,5470.0,DEM only,,0,97.16,2.44,,,,P,listed for review against imagery; not in the model
+dem-10208,DEM embankment detector,dem_ridge,ridge at 32.2236 E 23.8759 S,,2242.0,DEM only,,0,89.79,2.05,,,,P,listed for review against imagery; not in the model
+dem-10310,DEM embankment detector,dem_ridge,ridge at 32.2293 E 23.8799 S,,2211.0,DEM only,,0,91.72,2.58,,,,P,listed for review against imagery; not in the model
+dem-10380,DEM embankment detector,dem_ridge,ridge at 32.1853 E 23.8810 S,,1793.0,DEM only,,0,99.24,3.03,,,,P,listed for review against imagery; not in the model
+dem-10479,DEM embankment detector,dem_ridge,ridge at 32.2542 E 23.8877 S,,3652.0,DEM only,,0,88.63,2.43,,,,P,listed for review against imagery; not in the model
+dem-10638,DEM embankment detector,dem_ridge,ridge at 32.6005 E 23.9054 S,,4248.0,DEM only,,0,62.57,3.16,,,,P,listed for review against imagery; not in the model
+dem-10906,DEM embankment detector,dem_ridge,ridge at 32.5966 E 23.8997 S,,1505.0,DEM only,,0,59.59,3.89,,,,P,listed for review against imagery; not in the model
+dem-10993,DEM embankment detector,dem_ridge,ridge at 32.3103 E 23.8976 S,,1347.0,DEM only,,0,118.76,3.41,,,,P,listed for review against imagery; not in the model
+dem-11127,DEM embankment detector,dem_ridge,ridge at 32.2760 E 23.9035 S,,1063.0,DEM only,,0,80.99,1.92,,,,P,listed for review against imagery; not in the model
+dem-11167,DEM embankment detector,dem_ridge,ridge at 32.4412 E 23.9693 S,,20852.0,DEM only,,0,128.9,5.79,,,,P,listed for review against imagery; not in the model
+dem-11529,DEM embankment detector,dem_ridge,ridge at 32.6355 E 23.9193 S,,1789.0,DEM only,,0,92.54,2.0,,,,P,listed for review against imagery; not in the model
+dem-11667,DEM embankment detector,dem_ridge,ridge at 32.2682 E 23.9198 S,,1056.0,DEM only,,0,82.58,1.91,,,,P,listed for review against imagery; not in the model
+dem-11701,DEM embankment detector,dem_ridge,ridge at 32.2871 E 23.9236 S,,1650.0,DEM only,,0,87.93,4.47,,,,P,listed for review against imagery; not in the model
+dem-11870,DEM embankment detector,dem_ridge,ridge at 32.3565 E 23.9247 S,,1479.0,DEM only,,0,114.49,5.5,,,,P,listed for review against imagery; not in the model
+dem-11882,DEM embankment detector,dem_ridge,ridge at 32.5784 E 23.9419 S,,4786.0,DEM only,,0,67.84,2.92,,,,P,listed for review against imagery; not in the model
+dem-11919,DEM embankment detector,dem_ridge,ridge at 32.5883 E 23.9435 S,,3588.0,DEM only,,0,63.36,3.02,,,,P,listed for review against imagery; not in the model
+dem-12665,DEM embankment detector,dem_ridge,ridge at 32.2401 E 23.9599 S,,3318.0,DEM only,,0,132.2,6.28,,,,P,listed for review against imagery; not in the model
+dem-12863,DEM embankment detector,dem_ridge,ridge at 32.2809 E 23.9558 S,,1009.0,DEM only,,0,79.63,3.1,,,,P,listed for review against imagery; not in the model
+dem-13034,DEM embankment detector,dem_ridge,ridge at 32.6021 E 23.9629 S,,1331.0,DEM only,,0,80.68,3.18,,,,P,listed for review against imagery; not in the model
+dem-13379,DEM embankment detector,dem_ridge,ridge at 32.3343 E 23.9729 S,,1084.0,DEM only,,0,79.4,2.82,,,,P,listed for review against imagery; not in the model
+dem-13669,DEM embankment detector,dem_ridge,ridge at 32.3655 E 23.9809 S,,2401.0,DEM only,,0,78.54,2.05,,,,P,listed for review against imagery; not in the model
+dem-13753,DEM embankment detector,dem_ridge,ridge at 32.5961 E 23.9976 S,,4889.0,DEM only,,0,64.28,3.49,,,,P,listed for review against imagery; not in the model
+dem-14157,DEM embankment detector,dem_ridge,ridge at 32.5985 E 24.0139 S,,5802.0,DEM only,,0,59.4,3.54,,,,P,listed for review against imagery; not in the model
+dem-14304,DEM embankment detector,dem_ridge,ridge at 32.3836 E 24.0310 S,,11650.0,DEM only,,0,121.06,6.86,,,,P,listed for review against imagery; not in the model
+dem-14323,DEM embankment detector,dem_ridge,ridge at 32.4482 E 24.0110 S,,4066.0,DEM only,,0,81.14,3.78,,,,P,listed for review against imagery; not in the model
+dem-14428,DEM embankment detector,dem_ridge,ridge at 32.3784 E 24.0031 S,,1520.0,DEM only,,0,84.8,2.24,,,,P,listed for review against imagery; not in the model
+dem-14570,DEM embankment detector,dem_ridge,ridge at 32.3356 E 24.0122 S,,1365.0,DEM only,,0,107.44,2.25,,,,P,listed for review against imagery; not in the model
+dem-14647,DEM embankment detector,dem_ridge,ridge at 32.4204 E 24.0119 S,,1391.0,DEM only,,0,72.34,1.98,,,,P,listed for review against imagery; not in the model
+dem-14826,DEM embankment detector,dem_ridge,ridge at 32.6164 E 24.0198 S,,1387.0,DEM only,,0,60.32,2.25,,,,P,listed for review against imagery; not in the model
+dem-14890,DEM embankment detector,dem_ridge,ridge at 32.3351 E 24.0231 S,,1350.0,DEM only,,0,119.8,1.85,,,,P,listed for review against imagery; not in the model
+dem-14913,DEM embankment detector,dem_ridge,ridge at 32.6192 E 24.0522 S,,6047.0,DEM only,,0,59.65,2.95,,,,P,listed for review against imagery; not in the model
+dem-14959,DEM embankment detector,dem_ridge,ridge at 32.4458 E 24.0211 S,,1245.0,DEM only,,0,71.59,3.02,,,,P,listed for review against imagery; not in the model
+dem-14964,DEM embankment detector,dem_ridge,ridge at 32.6500 E 24.0326 S,,3231.0,DEM only,,0,95.76,4.02,,,,P,listed for review against imagery; not in the model
+dem-15095,DEM embankment detector,dem_ridge,ridge at 32.6014 E 24.0273 S,,1164.0,DEM only,,0,58.5,1.85,,,,P,listed for review against imagery; not in the model
+dem-15567,DEM embankment detector,dem_ridge,ridge at 32.6097 E 24.0419 S,,1891.0,DEM only,,0,59.96,3.21,,,,P,listed for review against imagery; not in the model
+dem-15630,DEM embankment detector,dem_ridge,ridge at 32.5242 E 24.0656 S,,5670.0,DEM only,,0,113.25,3.28,,,,P,listed for review against imagery; not in the model
+dem-15632,DEM embankment detector,dem_ridge,ridge at 32.6075 E 24.0554 S,,4450.0,DEM only,,0,65.28,3.28,,,,P,listed for review against imagery; not in the model
+dem-16297,DEM embankment detector,dem_ridge,ridge at 32.6133 E 24.0606 S,,1622.0,DEM only,,0,52.3,1.93,,,,P,listed for review against imagery; not in the model
+dem-16530,DEM embankment detector,dem_ridge,ridge at 32.4418 E 24.0816 S,,4460.0,DEM only,,0,106.1,5.06,,,,P,listed for review against imagery; not in the model
+dem-16642,DEM embankment detector,dem_ridge,ridge at 32.6161 E 24.0727 S,,1274.0,DEM only,,0,51.22,2.42,,,,P,listed for review against imagery; not in the model
+dem-16693,DEM embankment detector,dem_ridge,ridge at 32.6117 E 24.0848 S,,4361.0,DEM only,,0,63.37,2.86,,,,P,listed for review against imagery; not in the model
+dem-16974,DEM embankment detector,dem_ridge,ridge at 32.6163 E 24.0842 S,,1251.0,DEM only,,0,53.91,2.18,,,,P,listed for review against imagery; not in the model
+dem-17039,DEM embankment detector,dem_ridge,ridge at 32.6616 E 24.0877 S,,1353.0,DEM only,,0,79.42,1.47,,,,P,listed for review against imagery; not in the model
+dem-17096,DEM embankment detector,dem_ridge,ridge at 32.6320 E 24.0858 S,,1009.0,DEM only,,0,50.1,1.6,,,,P,listed for review against imagery; not in the model
+dem-17625,DEM embankment detector,dem_ridge,ridge at 32.5319 E 24.0998 S,,1222.0,DEM only,,0,105.61,2.72,,,,P,listed for review against imagery; not in the model
+dem-18112,DEM embankment detector,dem_ridge,ridge at 32.6766 E 24.1256 S,,6057.0,DEM only,,0,86.02,5.84,,,,P,listed for review against imagery; not in the model
+dem-18223,DEM embankment detector,dem_ridge,ridge at 32.6100 E 24.1224 S,,4914.0,DEM only,,0,66.87,3.1,,,,P,listed for review against imagery; not in the model
+dem-18270,DEM embankment detector,dem_ridge,ridge at 32.6562 E 24.1176 S,,2080.0,DEM only,,0,77.32,4.7,,,,P,listed for review against imagery; not in the model
+dem-18282,DEM embankment detector,dem_ridge,ridge at 32.7635 E 24.1874 S,,18933.0,DEM only,,0,81.42,2.75,,,,P,listed for review against imagery; not in the model
+dem-18353,DEM embankment detector,dem_ridge,ridge at 32.5184 E 24.1177 S,,1148.0,DEM only,,0,59.05,3.55,,,,P,listed for review against imagery; not in the model
+dem-18598,DEM embankment detector,dem_ridge,ridge at 32.4691 E 24.1263 S,,1373.0,DEM only,,0,89.61,3.75,,,,P,listed for review against imagery; not in the model
+dem-18618,DEM embankment detector,dem_ridge,ridge at 32.6154 E 24.1242 S,,1103.0,DEM only,,0,50.93,3.98,,,,P,listed for review against imagery; not in the model
+dem-18687,DEM embankment detector,dem_ridge,ridge at 32.6630 E 24.1295 S,,2147.0,DEM only,,0,49.24,3.09,,,,P,listed for review against imagery; not in the model
+dem-19052,DEM embankment detector,dem_ridge,ridge at 32.5937 E 24.1369 S,,1177.0,DEM only,,0,61.54,5.21,,,,P,listed for review against imagery; not in the model
+dem-19317,DEM embankment detector,dem_ridge,ridge at 32.6503 E 24.1431 S,,1170.0,DEM only,,0,48.31,1.59,,,,P,listed for review against imagery; not in the model
+dem-19780,DEM embankment detector,dem_ridge,ridge at 32.6997 E 24.1578 S,,2317.0,DEM only,,0,53.54,4.55,,,,P,listed for review against imagery; not in the model
+dem-19839,DEM embankment detector,dem_ridge,ridge at 32.6668 E 24.1649 S,,6604.0,DEM only,,0,50.88,2.3,,,,P,listed for review against imagery; not in the model
+dem-19844,DEM embankment detector,dem_ridge,ridge at 32.6898 E 24.1609 S,,3137.0,DEM only,,0,56.85,5.0,,,,P,listed for review against imagery; not in the model
+dem-20243,DEM embankment detector,dem_ridge,ridge at 32.5508 E 24.1649 S,,2057.0,DEM only,,0,57.78,2.94,,,,P,listed for review against imagery; not in the model
+dem-20257,DEM embankment detector,dem_ridge,ridge at 32.5443 E 24.1646 S,,2394.0,DEM only,,0,61.92,3.0,,,,P,listed for review against imagery; not in the model
+dem-20291,DEM embankment detector,dem_ridge,ridge at 32.6533 E 24.1621 S,,1365.0,DEM only,,0,49.36,1.9,,,,P,listed for review against imagery; not in the model
+dem-20442,DEM embankment detector,dem_ridge,ridge at 32.7440 E 24.1911 S,,8227.0,DEM only,,0,52.75,3.1,,,,P,listed for review against imagery; not in the model
+dem-20542,DEM embankment detector,dem_ridge,ridge at 32.9713 E 24.1693 S,,1294.0,DEM only,,0,40.06,1.93,,,,P,listed for review against imagery; not in the model
+dem-20637,DEM embankment detector,dem_ridge,ridge at 33.0343 E 24.1693 S,,1192.0,DEM only,,0,37.5,1.68,,,,P,listed for review against imagery; not in the model
+dem-20649,DEM embankment detector,dem_ridge,ridge at 32.7155 E 24.1737 S,,3187.0,DEM only,,0,51.97,3.36,,,,P,listed for review against imagery; not in the model
+dem-20931,DEM embankment detector,dem_ridge,ridge at 32.7875 E 24.1970 S,,6721.0,DEM only,,0,63.7,2.57,,,,P,listed for review against imagery; not in the model
+dem-20944,DEM embankment detector,dem_ridge,ridge at 32.5655 E 24.1968 S,,11025.0,DEM only,,0,89.54,4.47,,,,P,listed for review against imagery; not in the model
+dem-21318,DEM embankment detector,dem_ridge,ridge at 32.7389 E 24.1986 S,,7306.0,DEM only,,0,50.88,3.0,,,,P,listed for review against imagery; not in the model
+dem-21445,DEM embankment detector,dem_ridge,ridge at 32.7195 E 24.1907 S,,3797.0,DEM only,,0,58.77,4.03,,,,P,listed for review against imagery; not in the model
+dem-21875,DEM embankment detector,dem_ridge,ridge at 32.4923 E 24.1897 S,,1784.0,DEM only,,0,68.13,2.19,,,,P,listed for review against imagery; not in the model
+dem-22018,DEM embankment detector,dem_ridge,ridge at 32.7260 E 24.1931 S,,1416.0,DEM only,,0,54.32,5.24,,,,P,listed for review against imagery; not in the model
+dem-22074,DEM embankment detector,dem_ridge,ridge at 32.7188 E 24.1946 S,,1444.0,DEM only,,0,51.77,2.84,,,,P,listed for review against imagery; not in the model
+dem-22445,DEM embankment detector,dem_ridge,ridge at 33.0723 E 24.2311 S,,8001.0,DEM only,,0,40.0,3.07,,,,P,listed for review against imagery; not in the model
+dem-22565,DEM embankment detector,dem_ridge,ridge at 32.7542 E 24.2229 S,,6741.0,DEM only,,0,53.99,3.15,,,,P,listed for review against imagery; not in the model
+dem-22676,DEM embankment detector,dem_ridge,ridge at 32.6702 E 24.2075 S,,2518.0,DEM only,,0,70.0,1.99,,,,P,listed for review against imagery; not in the model
+dem-22818,DEM embankment detector,dem_ridge,ridge at 32.7469 E 24.2099 S,,1114.0,DEM only,,0,44.12,2.33,,,,P,listed for review against imagery; not in the model
+dem-23121,DEM embankment detector,dem_ridge,ridge at 32.7713 E 24.2186 S,,1446.0,DEM only,,0,58.04,6.78,,,,P,listed for review against imagery; not in the model
+dem-23208,DEM embankment detector,dem_ridge,ridge at 32.7686 E 24.2222 S,,1452.0,DEM only,,0,43.66,2.21,,,,P,listed for review against imagery; not in the model
+dem-23286,DEM embankment detector,dem_ridge,ridge at 32.6818 E 24.2215 S,,1943.0,DEM only,,0,58.94,2.54,,,,P,listed for review against imagery; not in the model
+dem-23468,DEM embankment detector,dem_ridge,ridge at 32.6985 E 24.2344 S,,2919.0,DEM only,,0,53.62,1.79,,,,P,listed for review against imagery; not in the model
+dem-23606,DEM embankment detector,dem_ridge,ridge at 33.0377 E 24.2355 S,,2695.0,DEM only,,0,38.42,2.15,,,,P,listed for review against imagery; not in the model
+dem-23915,DEM embankment detector,dem_ridge,ridge at 32.7851 E 24.2483 S,,3303.0,DEM only,,0,55.19,3.26,,,,P,listed for review against imagery; not in the model
+dem-24169,DEM embankment detector,dem_ridge,ridge at 33.0206 E 24.2474 S,,2198.0,DEM only,,0,36.71,1.72,,,,P,listed for review against imagery; not in the model
+dem-24188,DEM embankment detector,dem_ridge,ridge at 32.7785 E 24.2490 S,,1545.0,DEM only,,0,40.1,2.25,,,,P,listed for review against imagery; not in the model
+dem-24505,DEM embankment detector,dem_ridge,ridge at 32.7103 E 24.2531 S,,1723.0,DEM only,,0,49.61,1.88,,,,P,listed for review against imagery; not in the model
+dem-24658,DEM embankment detector,dem_ridge,ridge at 32.7890 E 24.2717 S,,6738.0,DEM only,,0,53.25,3.06,,,,P,listed for review against imagery; not in the model
+dem-24786,DEM embankment detector,dem_ridge,ridge at 32.8369 E 24.2603 S,,2746.0,DEM only,,0,54.05,2.29,,,,P,listed for review against imagery; not in the model
+dem-25293,DEM embankment detector,dem_ridge,ridge at 32.7974 E 24.2650 S,,1391.0,DEM only,,0,44.24,2.78,,,,P,listed for review against imagery; not in the model
+dem-25308,DEM embankment detector,dem_ridge,ridge at 33.1048 E 24.2791 S,,4829.0,DEM only,,0,35.27,3.58,,,,P,listed for review against imagery; not in the model
+dem-25961,DEM embankment detector,dem_ridge,ridge at 32.8422 E 24.3305 S,,11409.0,DEM only,,0,47.36,2.59,,,,P,listed for review against imagery; not in the model
+dem-26534,DEM embankment detector,dem_ridge,ridge at 32.8050 E 24.2933 S,,3659.0,DEM only,,0,48.84,2.95,,,,P,listed for review against imagery; not in the model
+dem-26740,DEM embankment detector,dem_ridge,ridge at 33.1608 E 24.2980 S,,3126.0,DEM only,,0,29.39,1.75,,,,P,listed for review against imagery; not in the model
+dem-27351,DEM embankment detector,dem_ridge,ridge at 32.8184 E 24.3020 S,,1626.0,DEM only,,0,43.38,2.56,,,,P,listed for review against imagery; not in the model
+dem-27378,DEM embankment detector,dem_ridge,ridge at 32.7833 E 24.3008 S,,1250.0,DEM only,,0,39.34,2.02,,,,P,listed for review against imagery; not in the model
+dem-27856,DEM embankment detector,dem_ridge,ridge at 32.8277 E 24.3210 S,,4930.0,DEM only,,0,46.65,2.82,,,,P,listed for review against imagery; not in the model
+dem-27999,DEM embankment detector,dem_ridge,ridge at 32.5242 E 24.3112 S,,8401.0,DEM only,,0,97.73,1.93,,,,P,listed for review against imagery; not in the model
+dem-28155,DEM embankment detector,dem_ridge,ridge at 32.4573 E 24.3199 S,,2456.0,DEM only,,0,102.77,2.51,,,,P,listed for review against imagery; not in the model
+dem-28387,DEM embankment detector,dem_ridge,ridge at 32.5696 E 24.3150 S,,1017.0,DEM only,,0,86.53,1.8,,,,P,listed for review against imagery; not in the model
+dem-29179,DEM embankment detector,dem_ridge,ridge at 32.4828 E 24.3273 S,,1715.0,DEM only,,0,96.85,1.59,,,,P,listed for review against imagery; not in the model
+dem-29217,DEM embankment detector,dem_ridge,ridge at 32.8337 E 24.3330 S,,2376.0,DEM only,,0,45.76,2.96,,,,P,listed for review against imagery; not in the model
+dem-29471,DEM embankment detector,dem_ridge,ridge at 32.8546 E 24.3307 S,,1261.0,DEM only,,0,38.3,1.54,,,,P,listed for review against imagery; not in the model
+dem-29553,DEM embankment detector,dem_ridge,ridge at 32.6552 E 24.3306 S,,2298.0,DEM only,,0,65.71,1.92,,,,P,listed for review against imagery; not in the model
+dem-29597,DEM embankment detector,dem_ridge,ridge at 32.5290 E 24.3337 S,,2193.0,DEM only,,0,89.73,1.59,,,,P,listed for review against imagery; not in the model
+dem-29636,DEM embankment detector,dem_ridge,ridge at 32.8457 E 24.3703 S,,9124.0,DEM only,,0,46.25,2.59,,,,P,listed for review against imagery; not in the model
+dem-29966,DEM embankment detector,dem_ridge,ridge at 32.4954 E 24.3324 S,,1772.0,DEM only,,0,94.27,1.56,,,,P,listed for review against imagery; not in the model
+dem-30147,DEM embankment detector,dem_ridge,ridge at 32.8150 E 24.3500 S,,3422.0,DEM only,,0,38.9,1.87,,,,P,listed for review against imagery; not in the model
+dem-30481,DEM embankment detector,dem_ridge,ridge at 32.6249 E 24.3424 S,,2681.0,DEM only,,0,71.76,1.97,,,,P,listed for review against imagery; not in the model
+dem-30531,DEM embankment detector,dem_ridge,ridge at 32.8877 E 24.3812 S,,9776.0,DEM only,,0,80.78,4.02,,,,P,listed for review against imagery; not in the model
+dem-32154,DEM embankment detector,dem_ridge,ridge at 32.5160 E 24.3571 S,,2740.0,DEM only,,0,94.76,2.19,,,,P,listed for review against imagery; not in the model
+dem-32914,DEM embankment detector,dem_ridge,ridge at 32.6651 E 24.3609 S,,1945.0,DEM only,,0,62.93,1.57,,,,P,listed for review against imagery; not in the model
+dem-33139,DEM embankment detector,dem_ridge,ridge at 32.6827 E 24.3618 S,,2562.0,DEM only,,0,60.43,1.72,,,,P,listed for review against imagery; not in the model
+dem-34060,DEM embankment detector,dem_ridge,ridge at 32.5703 E 24.3747 S,,2807.0,DEM only,,0,81.74,1.94,,,,P,listed for review against imagery; not in the model
+dem-34162,DEM embankment detector,dem_ridge,ridge at 32.6516 E 24.3706 S,,1240.0,DEM only,,0,65.1,1.37,,,,P,listed for review against imagery; not in the model
+dem-36679,DEM embankment detector,dem_ridge,ridge at 32.8747 E 24.3916 S,,1297.0,DEM only,,0,37.26,1.66,,,,P,listed for review against imagery; not in the model
+dem-36998,DEM embankment detector,dem_ridge,ridge at 32.8744 E 24.4000 S,,2237.0,DEM only,,0,38.32,2.84,,,,P,listed for review against imagery; not in the model
+dem-37063,DEM embankment detector,dem_ridge,ridge at 32.9247 E 24.4029 S,,3537.0,DEM only,,0,43.34,2.31,,,,P,listed for review against imagery; not in the model
+dem-37930,DEM embankment detector,dem_ridge,ridge at 32.5901 E 24.4245 S,,6484.0,DEM only,,0,75.82,2.15,,,,P,listed for review against imagery; not in the model
+dem-38285,DEM embankment detector,dem_ridge,ridge at 32.9211 E 24.4126 S,,3384.0,DEM only,,0,48.98,2.97,,,,P,listed for review against imagery; not in the model
+dem-38634,DEM embankment detector,dem_ridge,ridge at 32.8683 E 24.4237 S,,4802.0,DEM only,,0,40.56,2.75,,,,P,listed for review against imagery; not in the model
+dem-40733,DEM embankment detector,dem_ridge,ridge at 32.8639 E 24.4310 S,,2779.0,DEM only,,0,43.45,2.82,,,,P,listed for review against imagery; not in the model
+dem-41097,DEM embankment detector,dem_ridge,ridge at 32.9733 E 24.4296 S,,3369.0,DEM only,,0,42.54,2.48,,,,P,listed for review against imagery; not in the model
+dem-41425,DEM embankment detector,dem_ridge,ridge at 32.9069 E 24.4274 S,,3710.0,DEM only,,0,36.71,1.84,,,,P,listed for review against imagery; not in the model
+dem-41430,DEM embankment detector,dem_ridge,ridge at 32.9324 E 24.4251 S,,1550.0,DEM only,,0,40.48,5.43,,,,P,listed for review against imagery; not in the model
+dem-41554,DEM embankment detector,dem_ridge,ridge at 32.9579 E 24.4255 S,,1016.0,DEM only,,0,33.14,2.66,,,,P,listed for review against imagery; not in the model
+dem-41646,DEM embankment detector,dem_ridge,ridge at 32.9508 E 24.4308 S,,5607.0,DEM only,,0,38.08,2.35,,,,P,listed for review against imagery; not in the model
+dem-42494,DEM embankment detector,dem_ridge,ridge at 33.0308 E 24.4472 S,,5642.0,DEM only,,0,39.37,2.19,,,,P,listed for review against imagery; not in the model
+dem-43718,DEM embankment detector,dem_ridge,ridge at 32.9443 E 24.4415 S,,2020.0,DEM only,,0,40.32,2.01,,,,P,listed for review against imagery; not in the model
+dem-44571,DEM embankment detector,dem_ridge,ridge at 32.9510 E 24.4445 S,,1013.0,DEM only,,0,29.75,2.52,,,,P,listed for review against imagery; not in the model
+dem-44757,DEM embankment detector,dem_ridge,ridge at 32.9091 E 24.4482 S,,2577.0,DEM only,,0,38.73,2.92,,,,P,listed for review against imagery; not in the model
+dem-44784,DEM embankment detector,dem_ridge,ridge at 32.6369 E 24.4471 S,,1410.0,DEM only,,0,62.05,2.33,,,,P,listed for review against imagery; not in the model
+dem-44867,DEM embankment detector,dem_ridge,ridge at 32.6547 E 24.4544 S,,3051.0,DEM only,,0,60.26,2.02,,,,P,listed for review against imagery; not in the model
+dem-44879,DEM embankment detector,dem_ridge,ridge at 32.8647 E 24.4532 S,,2003.0,DEM only,,0,38.44,1.49,,,,P,listed for review against imagery; not in the model
+dem-44885,DEM embankment detector,dem_ridge,ridge at 33.0020 E 24.4523 S,,2675.0,DEM only,,0,33.15,1.69,,,,P,listed for review against imagery; not in the model
+dem-45459,DEM embankment detector,dem_ridge,ridge at 32.9753 E 24.4749 S,,8352.0,DEM only,,0,44.03,2.77,,,,P,listed for review against imagery; not in the model
+dem-46433,DEM embankment detector,dem_ridge,ridge at 33.0015 E 24.4600 S,,1581.0,DEM only,,0,30.88,1.43,,,,P,listed for review against imagery; not in the model
+dem-46512,DEM embankment detector,dem_ridge,ridge at 32.9818 E 24.4666 S,,3743.0,DEM only,,0,41.72,2.88,,,,P,listed for review against imagery; not in the model
+dem-46583,DEM embankment detector,dem_ridge,ridge at 33.4760 E 24.4621 S,,1418.0,DEM only,,0,19.64,2.02,,,,P,listed for review against imagery; not in the model
+dem-47110,DEM embankment detector,dem_ridge,ridge at 33.0166 E 24.4650 S,,1287.0,DEM only,,0,30.64,1.58,,,,P,listed for review against imagery; not in the model
+dem-47933,DEM embankment detector,dem_ridge,ridge at 32.9497 E 24.4702 S,,1414.0,DEM only,,0,34.44,1.84,,,,P,listed for review against imagery; not in the model
+dem-47972,DEM embankment detector,dem_ridge,ridge at 32.9223 E 24.4684 S,,1767.0,DEM only,,0,33.76,2.21,,,,P,listed for review against imagery; not in the model
+dem-47977,DEM embankment detector,dem_ridge,ridge at 33.0144 E 24.4688 S,,1092.0,DEM only,,0,28.7,1.31,,,,P,listed for review against imagery; not in the model
+dem-48445,DEM embankment detector,dem_ridge,ridge at 32.9035 E 24.4704 S,,1131.0,DEM only,,0,34.97,2.13,,,,P,listed for review against imagery; not in the model
+dem-49042,DEM embankment detector,dem_ridge,ridge at 33.2235 E 24.4821 S,,2142.0,DEM only,,0,18.99,1.75,,,,P,listed for review against imagery; not in the model
+dem-49140,DEM embankment detector,dem_ridge,ridge at 32.9525 E 24.4756 S,,1131.0,DEM only,,0,33.08,1.56,,,,P,listed for review against imagery; not in the model
+dem-49650,DEM embankment detector,dem_ridge,ridge at 32.9565 E 24.4802 S,,1083.0,DEM only,,0,30.89,1.55,,,,P,listed for review against imagery; not in the model
+dem-49811,DEM embankment detector,dem_ridge,ridge at 33.0423 E 24.4823 S,,1074.0,DEM only,,0,27.24,1.47,,,,P,listed for review against imagery; not in the model
+dem-50598,DEM embankment detector,dem_ridge,ridge at 32.9977 E 24.4907 S,,1970.0,DEM only,,0,32.02,2.24,,,,P,listed for review against imagery; not in the model
+dem-50960,DEM embankment detector,dem_ridge,ridge at 33.0567 E 24.5068 S,,7694.0,DEM only,,0,34.88,2.56,,,,P,listed for review against imagery; not in the model
+dem-51076,DEM embankment detector,dem_ridge,ridge at 33.0546 E 24.4917 S,,1125.0,DEM only,,0,28.3,2.41,,,,P,listed for review against imagery; not in the model
+dem-51191,DEM embankment detector,dem_ridge,ridge at 32.6779 E 24.5315 S,,9708.0,DEM only,,0,57.29,2.02,,,,P,listed for review against imagery; not in the model
+dem-51729,DEM embankment detector,dem_ridge,ridge at 32.9613 E 24.4963 S,,1027.0,DEM only,,0,31.12,1.75,,,,P,listed for review against imagery; not in the model
+dem-51914,DEM embankment detector,dem_ridge,ridge at 33.4814 E 24.4972 S,,1188.0,DEM only,,0,12.79,1.96,,,,P,listed for review against imagery; not in the model
+dem-52376,DEM embankment detector,dem_ridge,ridge at 33.0386 E 24.5047 S,,4674.0,DEM only,,0,35.08,2.55,,,,P,listed for review against imagery; not in the model
+dem-53643,DEM embankment detector,dem_ridge,ridge at 33.0597 E 24.5114 S,,1069.0,DEM only,,0,30.08,2.01,,,,P,listed for review against imagery; not in the model
+dem-53767,DEM embankment detector,dem_ridge,ridge at 33.1240 E 24.5180 S,,3220.0,DEM only,,0,37.64,2.57,,,,P,listed for review against imagery; not in the model
+dem-53932,DEM embankment detector,dem_ridge,ridge at 33.4836 E 24.5137 S,,1310.0,DEM only,,0,8.04,1.27,,,,P,listed for review against imagery; not in the model
+dem-54342,DEM embankment detector,dem_ridge,ridge at 33.4065 E 24.5145 S,,1840.0,DEM only,,0,10.34,1.56,,,,P,listed for review against imagery; not in the model
+dem-55065,DEM embankment detector,dem_ridge,ridge at 33.0472 E 24.5212 S,,1269.0,DEM only,,0,30.33,2.28,,,,P,listed for review against imagery; not in the model
+dem-55322,DEM embankment detector,dem_ridge,ridge at 32.9157 E 24.5288 S,,1984.0,DEM only,,0,34.72,1.77,,,,P,listed for review against imagery; not in the model
+dem-55572,DEM embankment detector,dem_ridge,ridge at 32.8505 E 24.5251 S,,1123.0,DEM only,,0,36.5,1.63,,,,P,listed for review against imagery; not in the model
+dem-55829,DEM embankment detector,dem_ridge,ridge at 33.1198 E 24.5354 S,,5157.0,DEM only,,0,31.91,3.6,,,,P,listed for review against imagery; not in the model
+dem-56104,DEM embankment detector,dem_ridge,ridge at 33.0112 E 24.5306 S,,1844.0,DEM only,,0,34.36,1.73,,,,P,listed for review against imagery; not in the model
+dem-56832,DEM embankment detector,dem_ridge,ridge at 33.4113 E 24.5522 S,,6679.0,DEM only,,0,16.02,1.96,,,,P,listed for review against imagery; not in the model
+dem-56874,DEM embankment detector,dem_ridge,ridge at 32.8176 E 24.5331 S,,2093.0,DEM only,,0,39.26,2.12,,,,P,listed for review against imagery; not in the model
+dem-57059,DEM embankment detector,dem_ridge,ridge at 33.1057 E 24.5331 S,,1168.0,DEM only,,0,28.29,1.75,,,,P,listed for review against imagery; not in the model
+dem-57097,DEM embankment detector,dem_ridge,ridge at 33.0972 E 24.5328 S,,1151.0,DEM only,,0,31.31,1.97,,,,P,listed for review against imagery; not in the model
+dem-57341,DEM embankment detector,dem_ridge,ridge at 33.0899 E 24.5363 S,,3276.0,DEM only,,0,32.13,2.35,,,,P,listed for review against imagery; not in the model
+dem-57841,DEM embankment detector,dem_ridge,ridge at 33.1257 E 24.5537 S,,6081.0,DEM only,,0,31.07,2.15,,,,P,listed for review against imagery; not in the model
+dem-57892,DEM embankment detector,dem_ridge,ridge at 33.4324 E 24.5383 S,,1128.0,DEM only,,0,16.14,1.98,,,,P,listed for review against imagery; not in the model
+dem-58062,DEM embankment detector,dem_ridge,ridge at 32.7520 E 24.5472 S,,2054.0,DEM only,,0,46.41,2.08,,,,P,listed for review against imagery; not in the model
+dem-58734,DEM embankment detector,dem_ridge,ridge at 33.3731 E 24.5555 S,,3449.0,DEM only,,0,19.55,1.83,,,,P,listed for review against imagery; not in the model
+dem-59718,DEM embankment detector,dem_ridge,ridge at 33.1291 E 24.5550 S,,1469.0,DEM only,,0,26.39,1.92,,,,P,listed for review against imagery; not in the model
+dem-59821,DEM embankment detector,dem_ridge,ridge at 33.0095 E 24.5561 S,,1205.0,DEM only,,0,29.16,1.52,,,,P,listed for review against imagery; not in the model
+dem-59873,DEM embankment detector,dem_ridge,ridge at 33.3975 E 24.5549 S,,1477.0,DEM only,,0,16.16,1.86,,,,P,listed for review against imagery; not in the model
+dem-61420,DEM embankment detector,dem_ridge,ridge at 33.1528 E 24.5759 S,,2621.0,DEM only,,0,29.0,2.03,,,,P,listed for review against imagery; not in the model
+dem-61488,DEM embankment detector,dem_ridge,ridge at 33.1627 E 24.5755 S,,2926.0,DEM only,,0,28.8,2.4,,,,P,listed for review against imagery; not in the model
+dem-61573,DEM embankment detector,dem_ridge,ridge at 33.0847 E 24.5681 S,,1243.0,DEM only,,0,29.25,1.93,,,,P,listed for review against imagery; not in the model
+dem-61752,DEM embankment detector,dem_ridge,ridge at 33.3764 E 24.5759 S,,3498.0,DEM only,,0,14.15,1.74,,,,P,listed for review against imagery; not in the model
+dem-63155,DEM embankment detector,dem_ridge,ridge at 33.0598 E 24.5742 S,,1117.0,DEM only,,0,27.27,1.67,,,,P,listed for review against imagery; not in the model
+dem-63431,DEM embankment detector,dem_ridge,ridge at 33.1801 E 24.5795 S,,2034.0,DEM only,,0,25.62,1.71,,,,P,listed for review against imagery; not in the model
+dem-63694,DEM embankment detector,dem_ridge,ridge at 33.2289 E 24.5914 S,,4572.0,DEM only,,0,38.62,3.0,,,,P,listed for review against imagery; not in the model
+dem-63737,DEM embankment detector,dem_ridge,ridge at 33.1621 E 24.6148 S,,12080.0,DEM only,,0,27.86,2.23,,,,P,listed for review against imagery; not in the model
+dem-64244,DEM embankment detector,dem_ridge,ridge at 33.3753 E 24.5837 S,,1100.0,DEM only,,0,15.0,1.25,,,,P,listed for review against imagery; not in the model
+dem-64283,DEM embankment detector,dem_ridge,ridge at 33.2165 E 24.5941 S,,3444.0,DEM only,,0,29.23,2.83,,,,P,listed for review against imagery; not in the model
+dem-65072,DEM embankment detector,dem_ridge,ridge at 33.3613 E 24.5906 S,,1494.0,DEM only,,0,15.6,1.41,,,,P,listed for review against imagery; not in the model
+dem-65178,DEM embankment detector,dem_ridge,ridge at 33.1104 E 24.5910 S,,1145.0,DEM only,,0,26.24,1.38,,,,P,listed for review against imagery; not in the model
+dem-65312,DEM embankment detector,dem_ridge,ridge at 33.3585 E 24.5948 S,,2636.0,DEM only,,0,18.34,1.71,,,,P,listed for review against imagery; not in the model
+dem-66417,DEM embankment detector,dem_ridge,ridge at 33.3448 E 24.6076 S,,4393.0,DEM only,,0,17.44,1.87,,,,P,listed for review against imagery; not in the model
+dem-66606,DEM embankment detector,dem_ridge,ridge at 33.2308 E 24.6020 S,,1454.0,DEM only,,0,23.53,1.58,,,,P,listed for review against imagery; not in the model
+dem-68502,DEM embankment detector,dem_ridge,ridge at 33.0270 E 24.6275 S,,3346.0,DEM only,,0,27.71,1.31,,,,P,listed for review against imagery; not in the model
+dem-68734,DEM embankment detector,dem_ridge,ridge at 33.2372 E 24.6224 S,,1740.0,DEM only,,0,24.1,2.1,,,,P,listed for review against imagery; not in the model
+dem-68840,DEM embankment detector,dem_ridge,ridge at 33.2979 E 24.6384 S,,5538.0,DEM only,,0,33.69,3.22,,,,P,listed for review against imagery; not in the model
+dem-68873,DEM embankment detector,dem_ridge,ridge at 33.2302 E 24.6283 S,,4082.0,DEM only,,0,27.64,2.5,,,,P,listed for review against imagery; not in the model
+dem-69313,DEM embankment detector,dem_ridge,ridge at 33.4129 E 24.6256 S,,1294.0,DEM only,,0,13.68,1.49,,,,P,listed for review against imagery; not in the model
+dem-71048,DEM embankment detector,dem_ridge,ridge at 32.8397 E 24.6457 S,,1366.0,DEM only,,0,33.94,1.82,,,,P,listed for review against imagery; not in the model
+dem-71376,DEM embankment detector,dem_ridge,ridge at 32.7859 E 24.6517 S,,2290.0,DEM only,,0,41.69,1.77,,,,P,listed for review against imagery; not in the model
+dem-71401,DEM embankment detector,dem_ridge,ridge at 33.4167 E 24.6454 S,,1961.0,DEM only,,0,13.34,1.67,,,,P,listed for review against imagery; not in the model
+dem-71496,DEM embankment detector,dem_ridge,ridge at 33.2698 E 24.6485 S,,1385.0,DEM only,,0,22.84,1.55,,,,P,listed for review against imagery; not in the model
+dem-72409,DEM embankment detector,dem_ridge,ridge at 33.0911 E 24.6615 S,,1403.0,DEM only,,0,26.14,1.52,,,,P,listed for review against imagery; not in the model
+dem-72580,DEM embankment detector,dem_ridge,ridge at 33.1032 E 24.6580 S,,1268.0,DEM only,,0,24.6,1.42,,,,P,listed for review against imagery; not in the model
+dem-72746,DEM embankment detector,dem_ridge,ridge at 33.3004 E 24.6631 S,,2678.0,DEM only,,0,19.79,1.42,,,,P,listed for review against imagery; not in the model
+dem-73238,DEM embankment detector,dem_ridge,ridge at 33.3182 E 24.6646 S,,1255.0,DEM only,,0,12.51,2.88,,,,P,listed for review against imagery; not in the model
+dem-73288,DEM embankment detector,dem_ridge,ridge at 33.3406 E 24.6710 S,,3394.0,DEM only,,0,22.41,2.63,,,,P,listed for review against imagery; not in the model
+dem-73365,DEM embankment detector,dem_ridge,ridge at 33.1403 E 24.6686 S,,3715.0,DEM only,,0,23.82,1.71,,,,P,listed for review against imagery; not in the model
+dem-73472,DEM embankment detector,dem_ridge,ridge at 32.8069 E 24.6804 S,,3544.0,DEM only,,0,38.75,2.19,,,,P,listed for review against imagery; not in the model
+dem-73948,DEM embankment detector,dem_ridge,ridge at 33.2595 E 24.6762 S,,1185.0,DEM only,,0,20.91,1.44,,,,P,listed for review against imagery; not in the model
+dem-74003,DEM embankment detector,dem_ridge,ridge at 33.3571 E 24.6790 S,,2620.0,DEM only,,0,22.25,2.13,,,,P,listed for review against imagery; not in the model
+dem-74047,DEM embankment detector,dem_ridge,ridge at 33.1987 E 24.6743 S,,1540.0,DEM only,,0,21.95,1.37,,,,P,listed for review against imagery; not in the model
+dem-74051,DEM embankment detector,dem_ridge,ridge at 33.3613 E 24.6971 S,,7803.0,DEM only,,0,21.19,2.04,,,,P,listed for review against imagery; not in the model
+dem-74175,DEM embankment detector,dem_ridge,ridge at 32.9346 E 24.6781 S,,1323.0,DEM only,,0,27.8,1.46,,,,P,listed for review against imagery; not in the model
+dem-74511,DEM embankment detector,dem_ridge,ridge at 33.2839 E 24.6836 S,,1469.0,DEM only,,0,20.7,1.57,,,,P,listed for review against imagery; not in the model
+dem-74529,DEM embankment detector,dem_ridge,ridge at 33.1430 E 24.6892 S,,7760.0,DEM only,,0,32.05,2.46,,,,P,listed for review against imagery; not in the model
+dem-74532,DEM embankment detector,dem_ridge,ridge at 33.2800 E 24.6812 S,,1178.0,DEM only,,0,22.2,1.53,,,,P,listed for review against imagery; not in the model
+dem-74533,DEM embankment detector,dem_ridge,ridge at 33.2824 E 24.6834 S,,1367.0,DEM only,,0,21.74,1.62,,,,P,listed for review against imagery; not in the model
+dem-74738,DEM embankment detector,dem_ridge,ridge at 32.8803 E 24.6853 S,,1094.0,DEM only,,0,29.95,1.7,,,,P,listed for review against imagery; not in the model
+dem-75147,DEM embankment detector,dem_ridge,ridge at 33.4058 E 24.7214 S,,10482.0,DEM only,,0,21.31,1.9,,,,P,listed for review against imagery; not in the model
+dem-75356,DEM embankment detector,dem_ridge,ridge at 33.2092 E 24.6909 S,,1181.0,DEM only,,0,21.34,1.65,,,,P,listed for review against imagery; not in the model
+dem-75745,DEM embankment detector,dem_ridge,ridge at 33.3639 E 24.6986 S,,1103.0,DEM only,,0,18.11,1.5,,,,P,listed for review against imagery; not in the model
+dem-75849,DEM embankment detector,dem_ridge,ridge at 33.0094 E 24.6967 S,,1089.0,DEM only,,0,24.86,1.25,,,,P,listed for review against imagery; not in the model
+dem-75906,DEM embankment detector,dem_ridge,ridge at 33.1339 E 24.6979 S,,1239.0,DEM only,,0,22.15,1.26,,,,P,listed for review against imagery; not in the model
+dem-77087,DEM embankment detector,dem_ridge,ridge at 33.1022 E 24.7139 S,,1111.0,DEM only,,0,23.12,1.41,,,,P,listed for review against imagery; not in the model
+dem-77236,DEM embankment detector,dem_ridge,ridge at 33.4003 E 24.7255 S,,3938.0,DEM only,,0,19.43,2.04,,,,P,listed for review against imagery; not in the model
+dem-77348,DEM embankment detector,dem_ridge,ridge at 33.3953 E 24.7199 S,,1470.0,DEM only,,0,11.76,1.44,,,,P,listed for review against imagery; not in the model
+dem-77905,DEM embankment detector,dem_ridge,ridge at 33.4057 E 24.7338 S,,2472.0,DEM only,,0,18.19,1.92,,,,P,listed for review against imagery; not in the model
+dem-78281,DEM embankment detector,dem_ridge,ridge at 33.1185 E 24.7350 S,,1031.0,DEM only,,0,23.67,1.46,,,,P,listed for review against imagery; not in the model
+dem-78554,DEM embankment detector,dem_ridge,ridge at 33.4461 E 24.7380 S,,2132.0,DEM only,,0,24.72,4.7,,,,P,listed for review against imagery; not in the model
+dem-78828,DEM embankment detector,dem_ridge,ridge at 33.3845 E 24.7531 S,,3500.0,DEM only,,0,15.38,1.72,,,,P,listed for review against imagery; not in the model
+dem-79273,DEM embankment detector,dem_ridge,ridge at 33.3865 E 24.7494 S,,1487.0,DEM only,,0,15.12,1.55,,,,P,listed for review against imagery; not in the model
+dem-79299,DEM embankment detector,dem_ridge,ridge at 33.4310 E 24.7438 S,,1015.0,DEM only,,0,16.84,1.38,,,,P,listed for review against imagery; not in the model
+dem-79335,DEM embankment detector,dem_ridge,ridge at 33.2215 E 24.7628 S,,6976.0,DEM only,,0,51.08,3.4,,,,P,listed for review against imagery; not in the model
+dem-79533,DEM embankment detector,dem_ridge,ridge at 33.1365 E 24.7981 S,,10831.0,DEM only,,0,49.58,2.55,,,,P,listed for review against imagery; not in the model
+dem-79747,DEM embankment detector,dem_ridge,ridge at 33.4553 E 24.7636 S,,4121.0,DEM only,,0,18.29,2.22,,,,P,listed for review against imagery; not in the model
+dem-80102,DEM embankment detector,dem_ridge,ridge at 33.4864 E 24.7666 S,,3254.0,DEM only,,0,17.25,2.08,,,,P,listed for review against imagery; not in the model
+dem-80373,DEM embankment detector,dem_ridge,ridge at 33.4228 E 24.7616 S,,1289.0,DEM only,,0,14.55,1.36,,,,P,listed for review against imagery; not in the model
+dem-80387,DEM embankment detector,dem_ridge,ridge at 33.0820 E 24.7624 S,,5549.0,DEM only,,0,33.61,3.87,,,,P,listed for review against imagery; not in the model
+dem-80734,DEM embankment detector,dem_ridge,ridge at 33.3888 E 24.7626 S,,1211.0,DEM only,,0,13.46,1.25,,,,P,listed for review against imagery; not in the model
+dem-81001,DEM embankment detector,dem_ridge,ridge at 33.3915 E 24.7680 S,,1019.0,DEM only,,0,12.7,1.16,,,,P,listed for review against imagery; not in the model
+dem-81021,DEM embankment detector,dem_ridge,ridge at 33.3731 E 24.7678 S,,1061.0,DEM only,,0,16.04,1.41,,,,P,listed for review against imagery; not in the model
+dem-81156,DEM embankment detector,dem_ridge,ridge at 33.3941 E 24.7701 S,,1484.0,DEM only,,0,12.9,1.3,,,,P,listed for review against imagery; not in the model
+dem-81510,DEM embankment detector,dem_ridge,ridge at 33.0964 E 24.7763 S,,1659.0,DEM only,,0,25.8,1.74,,,,P,listed for review against imagery; not in the model
+dem-82056,DEM embankment detector,dem_ridge,ridge at 33.3933 E 24.7835 S,,1097.0,DEM only,,0,12.56,1.44,,,,P,listed for review against imagery; not in the model
+dem-82550,DEM embankment detector,dem_ridge,ridge at 33.0753 E 24.7906 S,,1006.0,DEM only,,0,24.4,1.52,,,,P,listed for review against imagery; not in the model
+dem-82986,DEM embankment detector,dem_ridge,ridge at 33.3452 E 24.8168 S,,5027.0,DEM only,,0,55.4,6.52,,,,P,listed for review against imagery; not in the model
+dem-83884,DEM embankment detector,dem_ridge,ridge at 33.4365 E 24.8250 S,,2297.0,DEM only,,0,12.43,1.55,,,,P,listed for review against imagery; not in the model
+dem-83936,DEM embankment detector,dem_ridge,ridge at 33.4705 E 24.8202 S,,1680.0,DEM only,,0,11.03,1.52,,,,P,listed for review against imagery; not in the model
+dem-84158,DEM embankment detector,dem_ridge,ridge at 33.3973 E 24.8513 S,,6343.0,DEM only,,0,55.64,7.6,,,,P,listed for review against imagery; not in the model
