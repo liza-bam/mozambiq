@@ -118,6 +118,7 @@ if (META.exposure && META.exposure.status === "done") {
   check("chapter 7 shows the M2 exposure at the default period", (await ev("document.getElementById('exposure').textContent")).includes(ppl), ppl);
 }
 // 8. no lab person named
+check("no stand-in for outside context shows on the public page", !(await ev("document.body.innerText.includes('[Context')")) && (await ev("document.querySelectorAll('.standin').length")) > 0);
 check("no lab person named", !(await ev("/Yuri|Shlyakht/.test(document.body.innerText)")));
 // 7. phone
 await size(390, 844); await open();
@@ -127,6 +128,9 @@ await toStep(3);
 const top = await ev("(() => { const c = document.querySelector('.scrolly-step.is-active .scrolly-card'); return c ? c.getBoundingClientRect().top - innerHeight / 2 : null; })()");
 check("at 390 px the active card starts below half the screen", top != null && top > 0, top);
 await shot("story-chapter3-390");
+// stand-ins show with ?draft=1 (owner's decision of 16 Dec 2026)
+await size(1440, 900); await open(`${URL}${URL.includes("?") ? "&" : "?"}draft=1`);
+check("with ?draft=1 every stand-in shows", (await ev("document.body.innerText.includes('[Context, sourced later:')")) && (await ev("[...document.querySelectorAll('.standin')].every((e) => e.offsetParent !== null || e.getClientRects().length > 0)")));
 if (META.story_hero_files) {
   // reduced motion: the title card steps without a fade and shows a Pause button; scrolling away pauses it
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });

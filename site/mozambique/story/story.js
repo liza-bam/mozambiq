@@ -5,6 +5,8 @@
 // Fields from the 15 Dec 2026 redesign (land_km2, reference_area, crc, exposure, chokwe_land_km2, chokwe_events,
 // story_hero) are read when the generator has written them and replaced by stand-ins or [P] otherwise.
 "use strict";
+// [Context, sourced later: ...] stand-ins (class "standin") show only with ?draft=1; story.css hides them otherwise
+if (new URLSearchParams(location.search).get("draft") === "1") document.documentElement.classList.add("draft");
 (async () => {
   const LIB = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.mjs";
   const LIB_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css";
