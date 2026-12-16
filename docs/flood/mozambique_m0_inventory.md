@@ -78,7 +78,7 @@ Read by a Sonnet agent on 15 Dec 2026; quotes and URLs in the session notes. [S]
 | Nirandjan 2024 curves; CISI and GERD exposure | CC BY 4.0 (Zenodo) | [S] | Yes |
 | OSM / HOT | ODbL v1.0 | [S] | Not tried |
 
-**EMSR857 at Chókwè.** AOI 01 "Chibabel" covers the whole study box and Guijá: first estimate 2212 (image
+**EMSR857 at Chókwè.** AOI 01 "Chibabel" covers the Limpopo corridor through the study box and Guijá (corrected in M3, 16 Dec 2026: 10.5% of the box, the corridor from Macarretane downstream; the whole box was stated here before): first estimate 2212 (image
 16 Jan), delineation 2216 (SAR, 18 Jan 14:55 UTC), monitoring 2243, 2270, 2278, 2285 (20 to 25 Jan). AOI 11
 "Barragem de Macarretane" has grading products 2244 and 2290. AOI 06 "Palmeira" touches the box. The
 delineation of 18 Jan is two to three days after the peak (15 to 16 Jan); M6 ranks it with the other

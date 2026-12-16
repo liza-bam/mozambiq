@@ -8,7 +8,8 @@ One card per source whose facts were read from the primary source (FS6). Require
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [Census block groups, 2010 and 2020 vintages (TIGERweb map services), Kings County](census-block-groups.md) | facts checked: 6 read with no claim, 1 not checked | 6 | 0 | 1 | 1 | F8 |
 | [COD-AB Mozambique administrative boundaries (HDX cod-ab-moz)](cod-ab-mozambique.md) | facts confirmed (7 read with no claim) | 8 | 0 | 0 | 0 | M1 |
-| [Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)](copernicus-ems-emsr857.md) | facts checked: 8 not checked | 0 | 0 | 8 | 0 | M1 |
+| [Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)](copernicus-dem-glo30.md) | facts checked: 1 confirmed, 4 read with no claim, 3 not checked | 5 | 0 | 3 | 0 | M3 |
+| [Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)](copernicus-ems-emsr857.md) | facts checked: 1 confirmed, 7 read with no claim, 1 not checked | 8 | 0 | 1 | 0 | M3 |
 | [DELUGE: Towards Continental-Scale Daily Pluvial Flood Damage Prediction via Interpretable Conditioning on Foundation Model Embeddings (arXiv 2607.16050), section 3.1.1](deluge-claim-date-rule.md) | facts confirmed (4 read with no claim) | 10 | 0 | 0 | 3 | F0 |
 | [ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)](esa-worldcover-2021.md) | facts checked: 1 confirmed, 6 read with no claim, 1 not checked | 7 | 0 | 1 | 0 | M2 |
 | [FEMA benefit-cost analysis: discount rate, BCA Toolkit, project useful life](fema-bca.md) | facts checked: 2 confirmed, 3 read with no claim, 3 not checked | 5 | 0 | 3 | 4 | F0 |

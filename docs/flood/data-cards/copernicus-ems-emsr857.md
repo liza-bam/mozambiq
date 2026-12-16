@@ -2,24 +2,29 @@
 
 # Data card: Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)
 
-Level of check (FS7): **facts checked: 8 not checked**. Facts read from the primary source on 2026-12-15 in stage M1: 0 confirmed, 0 differs, 8 not checked, 0 not applicable.
+Level of check (FS7): **facts checked: 1 confirmed, 7 read with no claim, 1 not checked**. Facts read from the primary source on 2026-12-16 in stage M3: 8 confirmed, 0 differs, 1 not checked, 0 not applicable. Of the confirmed, 7 had no claim in the requirements to confirm: they were read from the source and are shown as "read, no claim".
 
 | | |
 | --- | --- |
 | Publisher | European Commission, Copernicus Emergency Management Service (rapid mapping) |
 | Used for | FR-4, FR-7, FR-11 |
-| Licence | M0 found only secondary text: free, full and open under Regulation (EU) 2021/696, credit &\#x27;Copernicus EMS (© European Union)&\#x27;; no primary licence page reachable. (not checked) |
-| Coverage in space | Areas of interest only; AOI 01 covers the Chókwè study box (M0). (not checked) |
-| Coverage in time | Images of 16 to 25 Jan 2026 (M0). (not checked) |
-| Release | Products are versioned per product number; not read in M1. (not checked) |
+| Licence | Not read at a primary page in M3. M0 found only secondary text: free, full and open under Regulation (EU) 2021/696, credit &\#x27;Copernicus EMS (© European Union)&\#x27;. (not checked) |
+| Coverage in space | Areas of interest only. AOI 01 &\#x27;Chibabel&\#x27; is the Limpopo corridor from 32.85 to 33.78 E and 24.37 to 25.18 S (dashboard extent); it covers about 10.5% of the Chókwè box (32.5 to 33.5 E, 25 to 24 S), and about half of the AOI lies inside the box, so it does not cover the whole box as the M0 inventory wrote. AOI 06 &\#x27;Palmeira&\#x27; meets the box only in the extended AOI of monitoring products 2275 and 2277 (version 2 of 2275 names the correction of the AOI extent). (read, no claim) |
+| Coverage in time | Post-event images of 16 to 25 Jan 2026 in the delivered products of AOIs 01 and 06 (Sentinel-1, COSMO-SkyMed Second Generation, ICEYE); the pre-event reference named in the source tables is ESRI World Imagery of 6 May 2024. (read, no claim) |
+| Release | Versioned per product: every AOI 01 product is version 1 except monitoring 2 (2270), version 2; AOI 06 monitoring 3 (2275) is version 2, &\#x27;Correction of the AOI extent&\#x27;. (read, no claim) |
 
 ## Files fetched
 
-No file fetched for this source.
+Paths are relative to `data/cache/flood/` (not committed).
+
+| File | Bytes | SHA-256 | Fetched at | Address |
+| --- | ---: | --- | --- | --- |
+| mozambique/ems/activation\_EMSR857.json | 170,343 | 2b5094c56c208c05c70391f7d54f03bf180a909952c1ca551722873ce20f7231 | 2026-12-16T04:57:24Z | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857> |
+| mozambique/ems/products/EMSR857/AOI01/DEL\_PRODUCT/EMSR857\_AOI01\_DEL\_PRODUCT\_v1.zip | 26,555,992 | 9385902a1193a7c869d0571a376421839772781c128a287bdece3a87447aedec | 2026-12-16T04:47:09Z | <https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip> |
 
 ## Known biases
 
-Satellite delineations at the image&\#x27;s time, not at the peak: the AOI 01 delineation (2216) is from SAR of 18 Jan 2026 14:55 UTC, two to three days after the peak of 15 to 16 Jan. SAR misses water under vegetation and in built-up areas. Only mapped areas of interest are covered.
+Satellite delineations at the image&\#x27;s time, not at the peak: the AOI 01 delineation (2216) is from COSMO-SkyMed Second Generation radar of 18 Jan 2026 14:55 UTC, two to three days after the peak of 15 to 16 Jan. Radar misses water under vegetation and in built-up areas. Only mapped areas of interest are covered, and AOI 01 is the Limpopo corridor, about a tenth of the Chókwè box. Each product also carries a flood &\#x27;modelled&\#x27; by the service (det\_method &\#x27;Modelling&\#x27;) around the observed one; the dashboard&\#x27;s &\#x27;Flooded area&\#x27; figure is the union of the two, not the observed extent.
 
 ## Facts
 
@@ -27,15 +32,62 @@ Claimed is what docs/flood/requirements.md says; observed is what the primary so
 
 | Fact | Claimed | Observed | Outcome | Address | Note |
 | --- | --- | --- | --- | --- | --- |
-| Identifier | EMSR857, the 2026 extent (requirements section 6) | Not re-read in M1. M0 inventory section 4 (read through the public dashboard API on 15 Dec 2026): AOI 01 &\#x27;Chibabel&\#x27; covers the Chókwè box and Guijá: first estimate 2212 (image 16 Jan), delineation 2216 (SAR, 18 Jan 14:55 UTC), monitoring 2243, 2270, 2278, 2285 (20 to 25 Jan); AOI 11 &\#x27;Barragem de Macarretane&\#x27; grading 2244 and 2290; AOI 06 &\#x27;Palmeira&\#x27; touches the box. | not checked | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/?limit=300&offset=0> | Product facts copied from the M0 inventory; the primary answer is to be quoted when M3 downloads the products. |
-| Address | – | Public dashboard API of rapidmapping.emergency.copernicus.eu; product zips download without login (M0 inventory section 4). | not checked | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/?limit=300&offset=0> | – |
-| Licence | Free with attribution; confirm (requirements section 6) | M0 found only secondary text: free, full and open under Regulation (EU) 2021/696, credit &\#x27;Copernicus EMS (© European Union)&\#x27;; no primary licence page reachable. | not checked | <https://data.europa.eu/data/datasets/f3b5a55c-c935-5a99-a567-35cf076290bc?locale=en> | Licence not read at a primary page (M0 inventory section 4, tag \[L\]); to be resolved before anything ships. |
-| Fields | – | Vector flood delineation per product; product zips carry a floodDepth layer (M0), to be opened in M3. | not checked | – | – |
-| Coverage in space | – | Areas of interest only; AOI 01 covers the Chókwè study box (M0). | not checked | – | – |
-| Coverage in time | – | Images of 16 to 25 Jan 2026 (M0). | not checked | – | – |
-| Release | – | Products are versioned per product number; not read in M1. | not checked | – | – |
-| Checksum | – | No product downloaded in M1. | not checked | – | – |
+| Identifier | EMSR857, the 2026 extent (requirements section 6) | Activation EMSR857 &\#x27;Flood in Mozambique and South Africa&\#x27;, riverine flood, event time 2026-01-10T23:00, activated 2026-01-17T07:38, GDACS FL1103694, closed. AOI 01 &\#x27;Chibabel&\#x27;: first estimate 2212 (Sentinel-1, 16 Jan 16:22 and 16:23), delineation 2216 (COSMO-SkyMed Second Generation, 18 Jan 14:55), monitoring 2243 (CSG, 20 Jan 03:56), 2270 (CSG, 23 Jan 14:49; version 2), 2278 (Sentinel-1, 24 Jan 03:10), 2285 (ICEYE, 25 Jan 10:49). AOI 06 &\#x27;Palmeira&\#x27;: 2215, 2219, 2224, 2275 (version 2, &\#x27;Correction of the AOI extent&\#x27;), 2277 delivered; 2225 and 2286 not produced. | confirmed | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857> | The full answer is stored with its checksum in the cache and its product list is copied into the M3 record (numbers.products). |
+| Address | – | Public dashboard API; each product&\#x27;s downloadPath is a zip under https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI&lt;nn&gt;/&lt;TYPE&gt;\_&lt;STEP&gt;/, downloaded without login. | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip> | HEAD requests are refused (HTTP 405); the files were fetched whole. |
+| Licence | Free with attribution; confirm (requirements section 6) | Not read at a primary page in M3. M0 found only secondary text: free, full and open under Regulation (EU) 2021/696, credit &\#x27;Copernicus EMS (© European Union)&\#x27;. | not checked | <https://data.europa.eu/data/datasets/f3b5a55c-c935-5a99-a567-35cf076290bc?locale=en> | Licence not read at a primary page (M0 inventory section 4, tag \[L\]); to be resolved before anything ships. |
+| Fields | – | Each delineation zip holds GeoJSON and shapefile layers areaOfInterestA, imageFootprintA (obj\_type &\#x27;Image Footprint&\#x27; or &\#x27;Not Analysed - No data&\#x27;), observedEventA (det\_method &\#x27;Semi-automatic extraction&\#x27;, notation &\#x27;Flooded area&\#x27;), modelledEventA (det\_method &\#x27;Modelling&\#x27;), floodDepthA (a GeoTIFF in EPSG:32736 at about 29 m, band description &\#x27;EMSR857\_AOI01\_FABDEM&\#x27;, values 0.15 to 6.0 in 2216, no unit stated), a source table and a summary spreadsheet; monitoring zips add maximumFloodExtentA. No hydrography or reference-water layer. First estimates hold only areaOfInterestA, imageFootprintA and observedEventA. | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip> | M3 scores against observedEventA only. The depth raster is described in the M3 record (numbers.masks) and not used. |
+| Coverage in space | – | Areas of interest only. AOI 01 &\#x27;Chibabel&\#x27; is the Limpopo corridor from 32.85 to 33.78 E and 24.37 to 25.18 S (dashboard extent); it covers about 10.5% of the Chókwè box (32.5 to 33.5 E, 25 to 24 S), and about half of the AOI lies inside the box, so it does not cover the whole box as the M0 inventory wrote. AOI 06 &\#x27;Palmeira&\#x27; meets the box only in the extended AOI of monitoring products 2275 and 2277 (version 2 of 2275 names the correction of the AOI extent). | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857> | Shares computed in the M3 record (numbers.aoi\_against\_box). The area of interest differs between the products of one AOI; each is scored on its own. |
+| Coverage in time | – | Post-event images of 16 to 25 Jan 2026 in the delivered products of AOIs 01 and 06 (Sentinel-1, COSMO-SkyMed Second Generation, ICEYE); the pre-event reference named in the source tables is ESRI World Imagery of 6 May 2024. | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857> | – |
+| Release | – | Versioned per product: every AOI 01 product is version 1 except monitoring 2 (2270), version 2; AOI 06 monitoring 3 (2275) is version 2, &\#x27;Correction of the AOI extent&\#x27;. | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857> | – |
+| Checksum | – | SHA-256 and size of the stored API answer and of every product zip are in the M3 record (inputs; numbers.products). | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip> | – |
+| flooded area figure | – | The dashboard&\#x27;s &\#x27;Flooded area&\#x27; statistic of each delineation equals the area of the union of the observed and the service&\#x27;s modelled flood polygons (to the reported hectare), not the observed extent: for 2216, 113,524.2 ha stated, against 87,858 ha observed. | read, no claim | <https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857> | Areas on the WGS84 ellipsoid in the M3 record (numbers.area\_against\_api). |
 
 ### Passages
 
-No passage recorded.
+<details><summary>Passage: Identifier</summary>
+
+<pre>&quot;code&quot;: &quot;EMSR857&quot;, &quot;name&quot;: &quot;Flood in  Mozambique and South Africa&quot;, ... &quot;id&quot;: 2216, &quot;type&quot;: &quot;DEL&quot;, ... &quot;sensorName&quot;: &quot;COSMO-SkyMed Second Generation&quot;, ... &quot;acquisitionTime&quot;: &quot;2026-01-18T14:55:00&quot;</pre>
+
+</details>
+
+<details><summary>Passage: Address</summary>
+
+<pre>HTTP 200, 26,555,992 bytes, Last-Modified: Mon, 19 Jan 2026 05:38:18 GMT (download of 16 Dec 2026)</pre>
+
+</details>
+
+<details><summary>Passage: Fields</summary>
+
+<pre>EMSR857_AOI01_DEL_PRODUCT_observedEventA_v1.json, ..._modelledEventA_v1.json, ..._floodDepthA_v1.tif, ..._imageFootprintA_v1.json, ..._areaOfInterestA_v1.json, ..._source_v1.dbf (zip listing)</pre>
+
+</details>
+
+<details><summary>Passage: Coverage in space</summary>
+
+<pre>&quot;name&quot;: &quot;Chibabel&quot;, &quot;extent&quot;: &quot;POLYGON ((33.4521274229185 -25.09923276582557, 33.395833 -25.076389, ...))&quot;</pre>
+
+</details>
+
+<details><summary>Passage: Coverage in time</summary>
+
+<pre>&quot;acquisitionTime&quot;: &quot;2026-01-16T16:22:00&quot; ... &quot;acquisitionTime&quot;: &quot;2026-01-25T10:49:00&quot; (AOI 01)</pre>
+
+</details>
+
+<details><summary>Passage: Release</summary>
+
+<pre>&quot;downloadPath&quot;: &quot;https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT02/EMSR857_AOI01_DEL_MONIT02_v2.zip&quot;</pre>
+
+</details>
+
+<details><summary>Passage: Checksum</summary>
+
+<pre>sha256 9385902a1193a7c869d0571a376421839772781c128a287bdece3a87447aedec (2216)</pre>
+
+</details>
+
+<details><summary>Passage: flooded area figure</summary>
+
+<pre>&quot;Flooded area&quot;: {&quot;None&quot;: {&quot;unit&quot;: &quot;ha&quot;, &quot;total&quot;: &quot;NA&quot;, &quot;affected&quot;: 113524.2}} (product 2216)</pre>
+
+</details>

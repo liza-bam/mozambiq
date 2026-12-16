@@ -386,6 +386,12 @@ flood-m2 *args:
     uv run --extra flood python -m flood_lab.checks.m2_exposure {{args}}
     uv run python -m flood_lab.gallery
 
+# Mozambique M3: the JRC maps scored against the EMSR857 extents at Chókwè (CSI, hit rate, false
+# alarm ratio, bias, FSS; block bootstrap), with a GLO-30 terrain-fill baseline. `--fetch` first
+flood-m3 *args:
+    uv run --extra flood python -m flood_lab.checks.m3_chokwe_score {{args}}
+    uv run python -m flood_lab.gallery
+
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)
 flood-c1:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.c1_hazard

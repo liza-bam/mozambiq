@@ -1,0 +1,103 @@
+id = "copernicus-dem-glo30"
+title = "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)"
+publisher = "European Space Agency (Copernicus DEM), served on the AWS open-data registry"
+checked_on = "2026-12-16"
+stage = "M3"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-7"]
+known_biases = "A surface model, not bare earth (requirements section 6): heights include trees and buildings, which the M3 terrain-fill baseline uses uncorrected (plan M3 step 5; the vegetation and building correction comes in M5). Averaged from 1 to 3 arc-seconds onto the JRC grid, so channels and dikes narrower than about 90 m are smoothed."
+
+[[fact]]
+name = "identifier"
+claimed = "GLO-30 terrain for the Chókwè domain (plan M0 step 7, M3 step 5)"
+observed = "Tiles Copernicus_DSM_COG_10_S25_00_E032_00_DEM and Copernicus_DSM_COG_10_S25_00_E033_00_DEM, one Cloud Optimized GeoTIFF each."
+outcome = "confirmed"
+source_url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E032_00_DEM/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+passage = "HTTP 200, 44,693,889 bytes, Last-Modified: Mon, 09 May 2022 15:01:31 GMT (download of 16 Dec 2026)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://copernicus-dem-30m.s3.amazonaws.com/<name>/<name>.tif, the tile named by the latitude and longitude of its south-west corner in whole degrees."
+outcome = "confirmed"
+source_url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E033_00_DEM/Copernicus_DSM_COG_10_S25_00_E033_00_DEM.tif"
+passage = "S25_00_E033_00: bounds left 32.99986, bottom -24.99986, right 33.99986, top -23.99986 (read from the file with rasterio)"
+note = "Bounds are offset by half a pixel because the file is pixel-is-point (AREA_OR_POINT=Point); the strip from -25.0 to -24.99986 lies in the next tile south, not downloaded, so the southern row of the Chókwè box is averaged from the part held."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Open (requirements section 6)"
+observed = "Not read again in M3. M0 inventory section 4: 'ESA User License', no version stated; attribution required."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "The M0 reading stands; no primary licence page was read in M3."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "One band, float32 heights in metres, no nodata value set, 3600 x 3600 pixels of 1 arc-second per tile, EPSG:4326."
+outcome = "confirmed"
+source_url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E032_00_DEM/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+passage = "rasterio: shape (3600, 3600), dtype float32, nodata None, res 0.000277778, crs EPSG:4326, tags AREA_OR_POINT=Point"
+note = "The vertical datum is not stated in the file's tags; M3 uses height differences only."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global land; the two tiles cover 32 to 34 E, 25 to 24 S (within half a pixel), which holds the Chókwè box (32.5 to 33.5 E, 25 to 24 S) except a strip of 0.5 arc-second at its southern edge."
+outcome = "confirmed"
+source_url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E032_00_DEM/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+passage = "BoundingBox(left=31.99986, bottom=-24.99986, right=32.99986, top=-23.99986)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Not stated in the file; the tiles were last modified on the server on 9 May 2022."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "Acquisition years of the source radar data were not read."
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Not stated in the file name or tags; server Last-Modified 9 May 2022 for both tiles."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 and size of both tiles as downloaded are below and in the M3 record (inputs)."
+outcome = "confirmed"
+source_url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E032_00_DEM/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+passage = "sha256 d97a5a006c8c400f7b8910082f4af2c5a1210472a53b9fb4161688edc5060957 (E032), b618b095b8428462813916abade9488be1c63fac182039fefec97d886a14bae4 (E033)"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/glo30/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E032_00_DEM/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+bytes = 44693889
+sha256 = "d97a5a006c8c400f7b8910082f4af2c5a1210472a53b9fb4161688edc5060957"
+fetched_at = "2026-12-16T04:48:59Z"
+
+[[file]]
+path = "mozambique/glo30/Copernicus_DSM_COG_10_S25_00_E033_00_DEM.tif"
+url = "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E033_00_DEM/Copernicus_DSM_COG_10_S25_00_E033_00_DEM.tif"
+bytes = 48066752
+sha256 = "b618b095b8428462813916abade9488be1c63fac182039fefec97d886a14bae4"
+fetched_at = "2026-12-16T04:49:02Z"
