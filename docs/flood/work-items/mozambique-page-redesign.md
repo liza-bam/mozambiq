@@ -174,4 +174,7 @@ From the live screenshots at 1440 and 390 px. Not fixed; the owner continues the
    the 18 Jan 2026 satellite outline (MZ3). Data for a satellite comparison (story chapter 4) exists: score table
    `site/flood/data/mozambique/chokwe_scores.json` and the hits, misses and false alarms map
    `docs/flood/figures/m3/m3_outcomes_2216.png`; the generator would need to carry them into `meta.json`.
+   **Done 16 Dec 2026:** `meta.satellite` (scores with intervals, terrain-fill baseline, paired difference, from the M3
+   record) and `satellite_outcomes_2216.png` (M3's outcome map re-spaced to Mercator rows); the story's chapter 4 has a
+   second step that shows it in place of the depth layers, and "Look closer" states it in one sentence.
 

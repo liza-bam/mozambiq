@@ -355,3 +355,43 @@ def test_story_hero_is_the_100_year_country_image_in_the_dark_tokens() -> None: 
     assert (pm.png_read(hero) == pm.png_read(country)).all()  # same cells, other colours
     light = pm.token_colours(tokens, pm.CLASS_TOKENS)
     assert set(colours.values()).isdisjoint(light.values())
+
+
+# ---------------------------------------------------------------------------- satellite (M3)
+def test_satellite_block_copies_the_m3_record() -> None:
+    from flood_lab.checks import m3_chokwe_score as m3check
+
+    meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
+    sat = meta["satellite"]
+    m3 = json.loads(pm.M3_RECORD.read_text(encoding="utf-8"))
+    s = m3["tables"]["scores"][pm.SATELLITE_PRODUCT]
+    best = s["best"][pm.EXPOSURE_VARIANT]
+    row = s["rows"][f"{pm.EXPOSURE_VARIANT}/{best['period']}"]
+    assert sat["period"] == best["period"] and sat["acquired"] == s["acquired"]
+    for k, v in row["scores"].items():
+        assert sat["scores"][k] == round(v, 3)
+        assert sat["intervals"][k]["low"] <= sat["scores"][k] <= sat["intervals"][k]["high"]
+    assert sat["terrain_fill"]["csi"] == round(s["terrain_fill"]["scores"]["csi"], 3)
+    # the page's colours are M3's
+    for _, key, _, token in pm.OUTCOMES:
+        assert m3check.MAP_TOKENS[key] == token
+
+
+def test_satellite_image_keeps_m3s_hits_misses_and_false_alarms() -> None:
+    meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
+    m3 = json.loads(pm.M3_RECORD.read_text(encoding="utf-8"))
+    s = m3["tables"]["scores"][pm.SATELLITE_PRODUCT]
+    counts = s["rows"][f"{pm.EXPOSURE_VARIANT}/{s['best'][pm.EXPOSURE_VARIANT]['period']}"][
+        "counts"
+    ]
+    figure = pm.png_read(pm.M3_OUTCOMES.read_bytes())
+    for index, key in ((1, "hits"), (2, "misses"), (3, "false_alarms")):
+        assert int((figure == index).sum()) == counts[key]  # M3's figure is its score
+    page = pm.png_read((DATA / meta["satellite"]["image"]["file"]).read_bytes())
+    assert set(np.unique(page)) <= {0, 1, 2, 3}
+    assert page.shape[1] == figure.shape[1] and page.shape[0] >= figure.shape[0]
+    w, s_, e, n = (
+        meta["satellite"]["image"]["coordinates"][i][j] for i, j in ((0, 0), (2, 1), (1, 0), (0, 1))
+    )
+    b = m3["numbers"]["figure_crop"]["bounds"]
+    assert all(math.isclose(x, y, abs_tol=1e-8) for x, y in zip((w, s_, e, n), b, strict=True))

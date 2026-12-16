@@ -76,6 +76,9 @@ ul.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template
 .tiles .n { font-size: var(--t-l); font-weight: 800; color: var(--ink); }
 .tiles .n.p { color: var(--warn-ink); }
 .tiles .k { font-size: var(--t-xs); color: var(--mute); }
+ul.sat-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: var(--t-xs); color: var(--ink-2); }
+.sat-legend li { display: flex; align-items: center; gap: 8px; }
+.sat-legend .sw { width: 14px; height: 14px; border-radius: 3px; flex: none; }
 details.code { border: 1px solid var(--rule-2); border-radius: 8px; background: var(--surface); }
 details.code summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: var(--t-s); min-height: 44px; display: flex; align-items: center; }
 details.code > div { padding: 0 14px 12px; display: flex; flex-direction: column; gap: 8px; }

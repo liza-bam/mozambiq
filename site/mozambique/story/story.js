@@ -32,12 +32,13 @@
   const per = (rp) => M.computed.periods[String(rp)];
   const hasLand = L.periods.every((rp) => per(rp).land_km2 != null);
   const landOf = (rp) => (hasLand ? per(rp).land_km2 : per(rp).area_km2);
-  const RP = { min: L.periods[0], default: L.default_period, max: L.periods[L.periods.length - 1] };
+  const SAT = M.satellite || null;
+  const RP = { min: L.periods[0], default: L.default_period, max: L.periods[L.periods.length - 1], sat: SAT ? SAT.period : L.default_period };
   const rpOf = (which) => RP[which] ?? Number(which);
   const chokweTitle = L.views.chokwe.title;
   const jrc = sources.get("jrc-flood-maps");
   const layerOf = (group, view) => L.layers.find((l) => l.group === group && (l.view == null || l.view === view));
-  const state = { rp: RP.default, view: "country" };
+  const state = { rp: RP.default, view: "country", layer: null };
 
   // ---------- numbers and text ----------
   for (const el of document.querySelectorAll("[data-n]")) {
@@ -62,6 +63,29 @@
     $("chokwe-text").innerHTML = `${esc(ev)}Here the map shows every 90 m pixel of the published map, not 1 km squares.`
       + (c != null ? ` Once in ${RP.default} years, <b>${int(c)} km²</b> of land in this box is under water.` : "")
       + ` <span class="standin">[Context, sourced later: who lives and farms here.]</span>`;
+  }
+  // chapter 4, second step: the published map against the satellite outline (stage M3)
+  {
+    const pct = (x) => `${Math.round(100 * x)}%`;
+    if (SAT) {
+      const s = SAT.scores, iv = SAT.intervals;
+      $("sat-text").innerHTML = `On ${esc(day(SAT.acquired))}, ${esc(SAT.sensors.join(", "))} radar imaged the flood for the ${esc(SAT.service)}. `
+        + `Along the stretch of the Limpopo it mapped (${pct(SAT.share_of_box)} of this box), the satellite saw <b>${int(SAT.observed_km2)} km²</b> under water. `
+        + `Of the seven published maps, the flood that comes once in <b>${SAT.period}</b> years matches it best: it covers <b>${pct(s.hit_rate)}</b> of what the satellite saw flooded, `
+        + `but also floods land the satellite saw dry, <b>${pct(s.false_alarm_ratio)}</b> of the map's flood there.`;
+      const tiles = [
+        [s.csi.toFixed(2), `agreement (critical success index; 95% range ${iv.csi.low.toFixed(2)}–${iv.csi.high.toFixed(2)})`],
+        [SAT.terrain_fill.csi.toFixed(2), "agreement of a terrain-only guess, for comparison"],
+        [pct(s.hit_rate), "of the satellite's flood is on the map"],
+        [pct(s.false_alarm_ratio), "of the map's flood was seen dry"],
+      ];
+      $("sat-tiles").innerHTML = tiles.map(([n, k]) => `<li><span class="n">${esc(n)}</span><span class="k">${esc(k)}</span></li>`).join("");
+      $("sat-legend").innerHTML = SAT.image.legend.map((x) => `<li><span class="sw" style="background:var(${esc(x.token)})"></span>${esc(x.label)}</li>`).join("");
+      $("sat-links").innerHTML = `The image was taken a few days after the river's peak, so some water may already have drained. `
+        + `<a href="${esc(SAT.product_url)}" target="_blank" rel="noopener">The satellite outline ↗</a> · <a href="${esc(SAT.report)}" target="_blank" rel="noopener">How it was scored ↗</a>`;
+    } else {
+      $("sat-text").innerHTML = `<span class="placeholder">[P] The satellite comparison appears here once the page generator writes it.</span>`;
+    }
   }
   $("limits").innerHTML = M.limitations.map((l) => `<li>${esc(l)}</li>`).join("");
 
@@ -135,7 +159,7 @@
     const maplibregl = lib.default || lib;
     map = new maplibregl.Map({ container: "map", style: STYLE, bounds: bbox("country"), fitBoundsOptions: { padding: pad() },
       scrollZoom: false, dragRotate: false, cooperativeGestures: true,
-      attributionControl: { compact: true, customAttribution: `Flood depth: JRC / Copernicus EMS global river flood maps ${M.versions.jrc_maps} · Boundaries: OCHA COD-AB` } });
+      attributionControl: { compact: true, customAttribution: `Flood depth: JRC / Copernicus EMS global river flood maps ${M.versions.jrc_maps} · Boundaries: OCHA COD-AB${SAT ? " · Satellite outline: Copernicus EMS (© European Union)" : ""}` } });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const ok = await new Promise((res) => { map.on("load", () => res(true)); map.on("error", () => {}); setTimeout(() => res(map.loaded()), 15000); });
     if (!ok) return false;
@@ -147,6 +171,11 @@
       map.addSource(id, { type: "image", url: view === "frame" ? frameUrl(group) : imageUrl(view, group), coordinates: l.coordinates });
       map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" },
         paint: { "raster-resampling": "nearest", "raster-fade-duration": 300, "raster-opacity": group === "depth" ? 0.9 : 0.85 } }, before);
+    }
+    if (SAT) {
+      map.addSource("satellite", { type: "image", url: DATA + SAT.image.file, coordinates: SAT.image.coordinates });
+      map.addLayer({ id: "satellite", type: "raster", source: "satellite", layout: { visibility: "none" },
+        paint: { "raster-resampling": "nearest", "raster-fade-duration": 300, "raster-opacity": 0.95 } }, before);
     }
     const geo = await fetch(DATA + layerOf("provinces").file).then((r) => r.json());
     map.addSource("provinces", { type: "geojson", data: geo });
@@ -172,12 +201,17 @@
     // the dashed box stays in the detail view, where it marks the edge of the 90 m images
     const vis = { "depth-country": v === "country", "water-country": v === "country", "depth-chokwe": v === "chokwe", "water-chokwe": v === "chokwe", "chokwe-box": true };
     for (const group of ["depth", "water"]) if (map.getLayer(`${group}-frame`)) vis[`${group}-frame`] = v === "chokwe";
+    // the satellite step: the outcome map replaces the depth images, whose blues it would otherwise share
+    const sat = state.layer === "satellite" && !!map.getLayer("satellite");
+    vis.satellite = sat;
+    if (sat) { vis["depth-chokwe"] = false; vis["depth-frame"] = false; }
     stage.apply({ visible: vis }, { reduced: true });
   }
   function onStep(i, el, info) {
     state.rp = rpOf(el.dataset.rp || "default");
     const view = el.dataset.view || "country", moved = view !== state.view;
     state.view = view;
+    state.layer = el.dataset.layer || null;
     bars(); paint();
     if (stage && (moved || i === 0)) stage.apply({ bounds: bbox(view) }, info);
     document.body.dataset.step = String(i);

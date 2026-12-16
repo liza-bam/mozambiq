@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-16T12:17:12Z",
+ "built_at": "2026-12-16T13:50:39Z",
  "record": {
   "id": "m1",
   "file": "site/flood/tests/records/m1.json"
@@ -282,6 +282,103 @@
   2026
  ],
  "story_hero": "story_hero_country_rp100.png",
+ "satellite": {
+  "record": {
+   "id": "m3",
+   "file": "site/flood/tests/records/m3.json"
+  },
+  "report": "https://github.com/shlyakh/crc-lab/blob/main/docs/flood/reports/MZ3-chokwe-score.md",
+  "product": 2216,
+  "service": "Copernicus Emergency Management Service, activation EMSR857",
+  "product_url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip",
+  "acquired": "2026-01-18T14:55:00",
+  "sensors": [
+   "COSMO-SkyMed Second Generation"
+  ],
+  "observed_km2": 601,
+  "share_of_box": 0.105,
+  "period": 10,
+  "scores": {
+   "bias": 1.429,
+   "csi": 0.657,
+   "false_alarm_ratio": 0.326,
+   "hit_rate": 0.963
+  },
+  "intervals": {
+   "bias": {
+    "low": 1.372,
+    "high": 1.492
+   },
+   "csi": {
+    "low": 0.628,
+    "high": 0.685
+   },
+   "false_alarm_ratio": {
+    "low": 0.298,
+    "high": 0.355
+   },
+   "hit_rate": {
+    "low": 0.954,
+    "high": 0.972
+   }
+  },
+  "terrain_fill": {
+   "csi": 0.589,
+   "interval": {
+    "low": 0.55,
+    "high": 0.626
+   }
+  },
+  "paired_csi_difference": {
+   "value": 0.068,
+   "interval": {
+    "low": 0.046,
+    "high": 0.093
+   }
+  },
+  "image": {
+   "file": "satellite_outcomes_2216.png",
+   "source": "docs/flood/figures/m3/m3_outcomes_2216.png",
+   "coordinates": [
+    [
+     32.846251358,
+     -24.363766667
+    ],
+    [
+     33.500418026,
+     -24.363766667
+    ],
+    [
+     33.500418026,
+     -24.8946
+    ],
+    [
+     32.846251358,
+     -24.8946
+    ]
+   ],
+   "legend": [
+    {
+     "index": 1,
+     "id": "hit",
+     "label": "Flooded on the map and seen flooded by the satellite",
+     "token": "--c3"
+    },
+    {
+     "index": 2,
+     "id": "miss",
+     "label": "Seen flooded by the satellite, dry on the map",
+     "token": "--report"
+    },
+    {
+     "index": 3,
+     "id": "false_alarm",
+     "label": "Flooded on the map, seen dry by the satellite",
+     "token": "--c1"
+    }
+   ]
+  }
+ },
  "parameters": {
   "cell_pixels": 11,
   "chokwe_box": [
@@ -347,7 +444,8 @@
   "country_water.png": 8760,
   "layers.json": 13074,
   "provinces.geojson": 163572,
+  "satellite_outcomes_2216.png": 20393,
   "story_hero_country_rp100.png": 62489
  },
- "seconds": 23.6
+ "seconds": 21.0
 }

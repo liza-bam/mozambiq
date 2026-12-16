@@ -105,7 +105,13 @@
   };
   function place() {
     const ev = Array.isArray(M.chokwe_events) && M.chokwe_events.length ? `, which flooded in ${list(M.chokwe_events)}` : "";
-    $("place").textContent = `${chokweTitle}, on the Limpopo${ev}. Later stages of this study model them in detail.`;
+    const S = M.satellite;
+    const sat = S
+      ? ` Against the satellite outline of ${esc(day(S.acquired))}, the flood that comes once in ${S.period} years matches best: it covers `
+        + `${Math.round(100 * S.scores.hit_rate)}% of what the satellite saw flooded, and ${Math.round(100 * S.scores.false_alarm_ratio)}% of its own flood there was seen dry. `
+        + `<a href="story/">See it in the story</a>.`
+      : "";
+    $("place").innerHTML = `${esc(chokweTitle)}, on the Limpopo${esc(ev)}.${sat} Later stages of this study model the floods here in detail.`;
     $("to-chokwe").textContent = state.view === "chokwe" ? "Back to the whole country" : `Zoom to ${chokweTitle} (90 m detail)`;
   }
   $("to-chokwe").onclick = () => go(state.view === "chokwe" ? "country" : "chokwe");

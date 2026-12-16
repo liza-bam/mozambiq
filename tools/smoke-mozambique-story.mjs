@@ -53,27 +53,33 @@ check("the disclaimer is printed", (await ev("document.getElementById('disclaime
 if (META.story_hero) check("the title card shows the dark-palette hero image", (await ev("document.getElementById('hero-img').getAttribute('src')")).endsWith(META.story_hero) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0);
 await shot("story-hero-1440");
 // 3. chapters
-check("eight scroll steps in seven chapters", (await ev("document.querySelectorAll('.scrolly-step').length")) === 8);
+const STEPS = META.satellite ? 9 : 8;
+check(`${STEPS} scroll steps in seven chapters`, (await ev("document.querySelectorAll('.scrolly-step').length")) === STEPS);
 check("seven return-period bars", (await ev("document.querySelectorAll('#bars button').length")) === RPS.length && RPS.length === 7);
 // 4, 5. steps in order, state follows each step, map layers
 const mapOk = await ev("!!window.__mozambiqueStory.map() && !!window.__mozambiqueStory.map().getLayer('depth-country')");
 check("the map drew the depth layers", mapOk);
 const order = [];
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < STEPS; i++) {
   await toStep(i);
   order.push(await ev("document.body.dataset.step"));
   const want = await ev(`(() => { const el = document.querySelectorAll('.scrolly-step')[${i}]; return JSON.stringify([el.dataset.rp, el.dataset.view]); })()`);
   const [rpKey, view] = JSON.parse(want);
-  const rp = { min: RPS[0], default: DEF, max: MAX }[rpKey] ?? Number(rpKey);
+  const rp = { min: RPS[0], default: DEF, max: MAX, sat: META.satellite ? META.satellite.period : DEF }[rpKey] ?? Number(rpKey);
   const got = JSON.parse(await ev("JSON.stringify([window.__mozambiqueStory.state.rp, window.__mozambiqueStory.state.view])"));
   check(`step ${i}: the story state is ${rp} years, ${view}`, got[0] === rp && got[1] === view, got);
   if (mapOk && i === 2) check("at chapter 2's last step the depth image is the 500-year file", (await ev("window.__mozambiqueStory.map().getSource('depth-country').url")).endsWith(LAYERS.layers.find((l) => l.id === "depth-country").files[String(MAX)]));
   if (mapOk && i === 4) check("at chapter 4 the 90 m Chókwè depth shows and the country one is hidden", (await ev("['depth-chokwe','depth-country'].map((l) => window.__mozambiqueStory.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,none");
+  if (mapOk && META.satellite && i === 5) {
+    check("chapter 4's satellite step shows the outcome map instead of the depth", (await ev("['satellite','depth-chokwe','depth-frame'].map((l) => window.__mozambiqueStory.map().getLayoutProperty(l, 'visibility')).join()")) === "visible,none,none");
+    check("it states the M3 scores from meta.json", (await ev("document.getElementById('sat-tiles').textContent")).includes(META.satellite.scores.csi.toFixed(2)) && (await ev("document.getElementById('sat-text').textContent")).includes(META.satellite.observed_km2.toLocaleString("en-GB")));
+    await shot("story-chapter4-satellite-1440");
+  }
   if (i === 3) await shot("story-chapter3-1440");
-  if (i === 6) { await ev("document.getElementById('crc-code').open = true"); await sleep(300); await shot("story-chapter6-1440"); }
-  if (i === 7) await shot("story-chapter7-1440");
+  if (i === STEPS - 2) { await ev("document.getElementById('crc-code').open = true"); await sleep(300); await shot("story-chapter6-1440"); }
+  if (i === STEPS - 1) await shot("story-chapter7-1440");
 }
-check("the active step follows 0..7 in order", order.join() === "0,1,2,3,4,5,6,7", order);
+check(`the active step follows 0..${STEPS - 1} in order`, order.join() === [...Array(STEPS).keys()].join(), order);
 // 6. limits and sources
 check("every limitation is printed", (await ev("document.querySelectorAll('#limits li').length")) === META.limitations.length);
 const distinct = new Set(LAYERS.layers.map((l) => l.source_id)).size;

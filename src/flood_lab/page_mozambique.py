@@ -63,6 +63,11 @@ Transformation statement:
 12. The crc-sdk call: the statements of ``read_piece`` in ``flood_lab.sources.jrc_mozambique``
    from the ``select`` to the ``read``, as written there (dedented); ``matched_pixels`` is the
    M1 record's crc-sdk row count on check 0's box, which equals the reader's.
+13. Satellite comparison: the M3 record's scores of the JRC map at its best-matching return period
+   against EMSR857 delineation ``SATELLITE_PRODUCT`` (variant ``EXPOSURE_VARIANT``), rounded to
+   three decimals; the outcome map is M3's figure (same 3 arc-second grid, rows checked), its
+   hits, misses and false alarms kept and the rest made transparent, re-spaced to Mercator rows
+   as in step 5.
 """
 
 from __future__ import annotations
@@ -95,6 +100,19 @@ OUT = paths.ROOT / "site" / "mozambique" / "data"
 TOKENS = paths.ROOT / "site" / "shared" / "tokens.css"
 RECORD = paths.RECORDS / "m1.json"
 M2_RECORD = paths.RECORDS / "m2.json"
+M3_RECORD = paths.RECORDS / "m3.json"
+#: stage M3's map of hits, misses and false alarms on the JRC grid (indices 1 to 5: outcome_map)
+M3_OUTCOMES = paths.DOCS / "figures" / "m3" / "m3_outcomes_2216.png"
+#: the FR-7 truth: EMSR857 delineation 2216 (18 Jan 2026)
+SATELLITE_PRODUCT = "2216"
+SATELLITE_IMAGE = "satellite_outcomes_2216.png"
+#: M3's outcome indices shown on the page, with M3's colour tokens; 4 (permanent water) and 5 (dry,
+#: both agree) stay transparent, as the page draws permanent water itself
+OUTCOMES = (
+    (1, "hit", "Flooded on the map and seen flooded by the satellite", "--c3"),
+    (2, "miss", "Seen flooded by the satellite, dry on the map", "--report"),
+    (3, "false_alarm", "Flooded on the map, seen dry by the satellite", "--c1"),
+)
 #: the M2 figures shown: the record's main table (MZ2, "National, by return period (all depths)");
 #: the spurious-depth mask is not applied
 EXPOSURE_VARIANT = "all_depths"
@@ -620,6 +638,45 @@ def _at(document: Any, path: str) -> Any:
     return document
 
 
+def satellite(m3: dict[str, Any]) -> dict[str, Any]:
+    """The page's block on the M3 score against the satellite delineation (from the M3 record)."""
+    s = m3["tables"]["scores"][SATELLITE_PRODUCT]
+    best = s["best"][EXPOSURE_VARIANT]
+    row = s["rows"][f"{EXPOSURE_VARIANT}/{best['period']}"]
+    numbers = m3["numbers"]
+    product = next(p for p in numbers["products"] if str(p["id"]) == SATELLITE_PRODUCT)
+    fill = s["terrain_fill"]
+
+    def r3(x: float) -> float:
+        return round(float(x), 3)
+
+    def span(v: dict[str, Any]) -> dict[str, float]:
+        return {"low": r3(v["low"]), "high": r3(v["high"])}
+
+    return {
+        "record": {"id": m3["id"], "file": "site/flood/tests/records/m3.json"},
+        "report": f"{GITHUB}/docs/flood/reports/MZ3-chokwe-score.md",
+        "product": int(SATELLITE_PRODUCT),
+        "service": "Copernicus Emergency Management Service, activation EMSR857",
+        "product_url": product["url"],
+        "acquired": s["acquired"],
+        "sensors": list(s["sensors"]),
+        "observed_km2": round(numbers["masks"][SATELLITE_PRODUCT]["observed_flooded_km2"]),
+        "share_of_box": r3(numbers["aoi_against_box"][str(product["aoi"])]["share_of_box"]),
+        "period": int(best["period"]),
+        "scores": {k: r3(v) for k, v in row["scores"].items()},
+        "intervals": {k: span(v) for k, v in row["intervals"].items()},
+        "terrain_fill": {
+            "csi": r3(fill["scores"]["csi"]),
+            "interval": span(fill["intervals"]["csi"]),
+        },
+        "paired_csi_difference": {
+            "value": r3(best["paired_against_terrain_fill"]["csi_difference"]),
+            "interval": span(best["paired_against_terrain_fill"]["interval"]),
+        },
+    }
+
+
 def frame_mask(
     bounds: Sequence[float], shape: tuple[int, int], inner: Sequence[float]
 ) -> np.ndarray:
@@ -647,6 +704,8 @@ def build(
     record_path: Path = RECORD,
     out: Path = OUT,
     m2_path: Path = M2_RECORD,
+    m3_path: Path = M3_RECORD,
+    outcomes_path: Path = M3_OUTCOMES,
     tokens_path: Path = TOKENS,
     root: Path = paths.ROOT,
 ) -> dict[str, Any]:
@@ -658,8 +717,10 @@ def build(
         raise ValueError(f"M1 names tiles {numbers['tiles_meeting_adm0']}, this page {TILES}")
     found = moz_boundary.load(live=False)
     m2 = json.loads(m2_path.read_text(encoding="utf-8"))
+    m3 = json.loads(m3_path.read_text(encoding="utf-8"))
     colours = token_colours(
-        tokens_path.read_text(encoding="utf-8"), [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS]
+        tokens_path.read_text(encoding="utf-8"),
+        [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS, *(t for *_, t in OUTCOMES)],
     )
     depth_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS]
     water_palette = [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)]
@@ -886,6 +947,28 @@ def build(
         "compared_with": "the lab's independent reader of the publisher's files",
         "checked_on": record["created_at"][:10],
     }
+    # the M3 outcome map, re-spaced to Mercator rows like the other images (statement step 13)
+    sat = satellite(m3)
+    crop = m3["numbers"]["figure_crop"]
+    sw, ss, se, sn = (float(v) for v in crop["bounds"])
+    outcome = png_read(outcomes_path.read_bytes())
+    rows_deg = (sn - ss) / outcome.shape[0]
+    if not math.isclose(rows_deg, chokwe["row_deg"], rel_tol=1e-6):
+        raise ValueError(
+            f"M3 outcome rows are {rows_deg} degrees, the JRC grid {chokwe['row_deg']}"
+        )
+    shown = np.zeros_like(outcome)
+    for index, *_ in OUTCOMES:
+        shown[outcome == index] = index
+    outcome_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for *_, t in OUTCOMES]
+    put(SATELLITE_IMAGE, _image(shown, row_repeats(sn, rows_deg, shown.shape[0]), outcome_palette))
+    sat["image"] = {
+        "file": SATELLITE_IMAGE,
+        "source": _shown(outcomes_path),
+        "coordinates": _corners((sw, ss, se, sn)),
+        "legend": [{"index": i, "id": k, "label": lab, "token": t} for i, k, lab, t in OUTCOMES],
+    }
+
     meta = {
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "record": {"id": record["id"], "file": "site/flood/tests/records/m1.json"},
@@ -922,6 +1005,7 @@ def build(
         "exposure": exposure(m2),
         "chokwe_events": list(CHOKWE_EVENT_YEARS),
         "story_hero": STORY_HERO,
+        "satellite": sat,
         "parameters": {
             "cell_pixels": CELL,
             "chokwe_box": list(CHOKWE),
@@ -998,6 +1082,11 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
     hero = meta.get("story_hero")
     if hero:
         named.add(hero)
+    image = (meta.get("satellite") or {}).get("image")
+    if image:
+        named.add(image["file"])
+        if not (data / image["file"]).is_file():
+            found.append(f"missing: {where}/{image['file']}")
         country = next(lay for lay in manifest["layers"] if lay["id"] == "depth-country")
         path, twin = data / hero, data / country["files"][str(DEFAULT_PERIOD)]
         if not path.is_file():
