@@ -167,7 +167,8 @@ radar-r-north:
 radar-r-lightning-north:
     CRC_RADAR_AREA=north uv run python -m crc_lab.radar.lightning --workers 8
 
-# Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar)
+# Phase 5: hail loss per solar plant from the v0 impact curves (after assets, reporting-bias and radar);
+# risk_layer also reads the statewide v1 loss and composite (after statewide, components texas)
 impacts:
     uv run python -m crc_lab.impacts.build
     uv run python -m crc_lab.risk_layer
@@ -209,13 +210,26 @@ hail-v1:
     CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r
     uv run python -m crc_lab.impacts.report10
 
-# Stage CA: plants as components, loss by component and hazard, lost revenue, report 11 (after hail-v1, tornado --extent texas --centred, wind-indicative; seconds)
-components:
-    uv run python -m crc_lab.impacts.composite
+# Stage CA: plants as components, loss by component and hazard, lost revenue, report 11 (after hail-v1, tornado --extent texas --centred, wind-indicative; seconds).
+# area=texas: the statewide run (after radar-r-texas), into data/assets/composite_texas/ for report 13
+components area="north":
+    uv run python -m crc_lab.impacts.composite --area {{area}}
 
-# Stage M: resilience measures against the CA composite, avoided loss and break-even cost, report 12 (after radar-r-north with the measure cases, and components; about a minute)
-measures:
-    uv run python -m crc_lab.impacts.measures
+# Stage M: resilience measures against the CA composite, avoided loss and break-even cost, report 12 (after radar-r-north with the measure cases, and components; about a minute).
+# area=texas: the statewide run (after components texas), into data/assets/measures_texas/ for report 13
+measures area="north":
+    uv run python -m crc_lab.impacts.measures --area {{area}}
+
+# Stage S: Stage R for the whole state with the north's calibration and bands, v0 and every v1 case per band, no
+# sensitivities (after radar-r-north, whose files are the reproduction check's reference, and joint)
+radar-r-texas:
+    CRC_RADAR_AREA=texas uv run python -m crc_lab.radar.stage_r --quick
+
+# Stage S: statewide hail v1, composite and measures, report 13 (radar-r-texas, components texas, measures texas)
+statewide: radar-r-texas
+    uv run python -m crc_lab.impacts.composite --area texas
+    uv run python -m crc_lab.impacts.measures --area texas
+    uv run python -m crc_lab.impacts.report13
 
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
@@ -358,7 +372,7 @@ mozambique-checks url="http://127.0.0.1:8000/" out="/tmp/mozambique-checks":
     root="{{url}}"; root="${root%/}/"
     fail=0
     node .claude/skills/scrolly-data-story/scripts/check-copy.mjs site/mozambique/story/index.html site/mozambique/story/story.js site/mozambique/index.html site/mozambique/mozambique.js || fail=1
-    node tools/qa-scrolly-mozambique.mjs "{{out}}/qa-scrolly" "${root}mozambique/story/" --figures "#bars" || fail=1
+    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-scrolly" "${root}mozambique/story/" --figures "#bars" || fail=1
     node tools/smoke-mozambique.mjs "{{out}}/smoke-map" "${root}mozambique/" || fail=1
     node tools/smoke-mozambique-story.mjs "{{out}}/smoke-story" "${root}mozambique/story/" || fail=1
     if [ "$fail" -ne 0 ]; then echo "mozambique-checks: a check failed (see above)"; exit 1; fi

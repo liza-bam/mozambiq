@@ -4,7 +4,8 @@
 A swath is an 8-connected area of daily maximum MESH >= 19 mm (the cut of every archive) with at
 least ``MIN_PIXELS`` pixels [P], found on one convective day (12 UTC to 12 UTC, labelled with its end
 date) in the extraction window. MESH above 127 mm is removed first [S] (Wendt & Jirak 2021 §3a).
-Swaths whose centroid lies in the largest test domain (``DOMAINS["D2"]``) are kept.
+Swaths whose centroid lies in ``KEEP_BOX`` (the largest test domain D2, or for the statewide run the
+loss area + 2 degrees) are kept.
 
 Eras (R6): ``myrorss`` 1998-2011 (single polarisation, RUC environments), ``mrms_isu`` 2019-09-28 to
 2020-10-13 and ``mrms_aws`` 2020-10-14 on (MRMS, Witt MESH). Frequency is taken from the MRMS eras
@@ -38,8 +39,11 @@ DOMAINS = {
     "D1": area.grown(FOCUS, 1.0),
     "D2": area.grown(FOCUS, 2.0),
 }
-#: extraction window: D2 plus 1 degree, so swaths centred in D2 are rarely cut by the window edge
-WINDOW = area.grown(FOCUS, 3.0)
+#: extraction window: the loss area plus 3 degrees, and the box swath centroids must lie in (loss area
+#: plus 2 degrees), so swaths centred there are rarely cut by the window edge. For the pilot box and the
+#: study area the loss area is the calibration area (FOCUS), so these are D2 + 1 degree and D2.
+WINDOW = area.grown(area.CORE, 3.0)
+KEEP_BOX = area.grown(area.CORE, 2.0)
 ERAS = {
     "myrorss": "data/cache/myrorss",
     "mrms_isu": "data/cache/mrms-isu",
@@ -169,7 +173,7 @@ def build(root: Path, sites: pd.DataFrame) -> Catalogue:
                 ar, ac = int(round(gr.mean())), int(round(gc.mean()))
                 lat = grid["lat0"] + grid["dlat"] * ar
                 lon = grid["lon0"] + grid["dlon"] * ac
-                d2 = DOMAINS["D2"]
+                d2 = KEEP_BOX
                 if not (d2[0] <= lon <= d2[2] and d2[1] <= lat <= d2[3]):
                     continue
                 # shape: principal axes in km

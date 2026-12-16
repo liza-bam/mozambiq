@@ -44,6 +44,8 @@ from crc_lab.impacts import pv_hail_v1
 from crc_lab.impacts import wind_curves as wc
 from lab_common.io import write_json_atomic, write_text_atomic
 
+#: the north's paths (the default); ``use_area("texas")`` switches them to the statewide run (Stage S)
+AREA = "north"
 RADAR = Path("data/assets/radar_r_north")
 YEAR_LOSS = RADAR / "plant_year_loss.parquet"
 V1_LOSS = RADAR / "v1_loss.json"
@@ -55,7 +57,25 @@ TORNADO = Path("data/tornado/plant_crossing.parquet")
 TORNADO_SUMMARY = Path("data/tornado/summary.json")
 OUT = Path("data/assets/composite")
 CARD = Path("docs/data-cards/composite/plant-composite.md")
-DATA = Path("docs/reports/11-components.data.json")
+DATA: Path | None = Path("docs/reports/11-components.data.json")
+#: per area: Stage R folder, output folder, data card, committed data file (None: report 13 reads the
+#: summary from the output folder, ``crc_lab.impacts.report13``)
+AREAS: dict[str, dict[str, Path | None]] = {
+    "north": {"radar": RADAR, "out": OUT, "card": CARD, "data": DATA},
+    "texas": {
+        "radar": Path("data/assets/radar_r_texas"),
+        "out": Path("data/assets/composite_texas"),
+        "card": Path("docs/data-cards/composite/plant-composite-texas.md"),
+        "data": None,
+    },
+}
+#: the study area's bands (Stage R): their plants keep the seeds they have in the study area's composite
+NORTH_BANDS = ("B1", "B2", "B3")
+#: S-c (2026-12-16): said with every statewide table
+WIND_SCOPE = (
+    "thunderstorm (convective) wind only: tropical cyclones are not in the gust fits (Lombardo "
+    "separation, Stage W), so coastal plants' wind loss leaves out hurricane winds"
+)
 SEED = 20261216  # [P] any fixed number (the build date)
 MAIN_CASE = "v1"
 WIND_FAMILY = "gev"  # main; "gumbel" as the sensitivity
@@ -284,6 +304,34 @@ def plant_seeds(plants: int) -> list[np.random.SeedSequence]:
     return np.random.SeedSequence(SEED).spawn(plants)
 
 
+def plant_seeds_for(plants: pd.DataFrame) -> list[np.random.SeedSequence]:
+    """One seed per row of ``plants`` (columns asset_id, band). The study area's plants (bands B1-B3)
+    take the children of ``SEED`` in the order of their asset_id, as in the study area's own composite;
+    the other plants (Stage S) take the children after them, in the order of their asset_id. A child
+    depends only on its index, so the study area's plants draw the same wind and tornado years in the
+    statewide composite; for the study area alone this is ``plant_seeds`` in asset_id order."""
+    north = plants["band"].isin(NORTH_BANDS).to_numpy()
+    ids = plants["asset_id"].astype(str)
+    order = sorted(ids[north]) + sorted(ids[~north])
+    kids = plant_seeds(len(order))
+    pos = {a: i for i, a in enumerate(order)}
+    return [kids[pos[a]] for a in ids]
+
+
+def use_area(name: str) -> None:
+    """Point the module's paths at an area's Stage R run and outputs (``AREAS``)."""
+    global AREA, RADAR, YEAR_LOSS, V1_LOSS, PLANTS_V1, OUT, CARD, DATA
+    p = AREAS[name]
+    AREA = name
+    RADAR = p["radar"]
+    YEAR_LOSS, V1_LOSS, PLANTS_V1 = (
+        RADAR / "plant_year_loss.parquet",
+        RADAR / "v1_loss.json",
+        RADAR / "plant_loss_v1.parquet",
+    )
+    OUT, CARD, DATA = p["out"], p["card"], p["data"]
+
+
 def plant_draws(
     seed: np.random.SeedSequence,
     asset_id: str,
@@ -377,7 +425,7 @@ def build(root: Path) -> dict[str, Any]:
         else {}
     )
 
-    seeds = plant_seeds(len(plants))
+    seeds = plant_seeds_for(plants)
     sens_tables = {
         f"{x.name} {s:g}": comp.with_share(table, x.name, s)
         for x in table
@@ -607,6 +655,19 @@ def summarise(b: dict[str, Any], root: Path) -> dict[str, Any]:
         "component_eal_usd": {c.name: float(pp[f"eal_{c.name}_usd"].sum()) for c in table},
         "by_band": {str(k): block(g) for k, g in pp.groupby("band")},
         "by_mounting": {("tracker" if k else "fixed"): block(g) for k, g in pp.groupby("tracker")},
+        **(
+            {
+                "area_name": AREA,
+                "wind_scope": WIND_SCOPE,
+                "by_region": {
+                    k: block(g)
+                    for k, g in pp.groupby(np.where(pp["band"].isin(NORTH_BANDS), "north", "rest"))
+                },
+                "by_glass": {str(k): block(g) for k, g in pp.groupby("glass_class")},
+            }
+            if AREA != "north"
+            else {}
+        ),
         "hail_only": {
             "stage_r_cap_v1_eal_usd": b["checks"]["hail_only_stage_r_cap_v1"],
             "stage_r_cap_v0_eal_usd": b["checks"]["hail_only_stage_r_cap_v0"],
@@ -700,7 +761,7 @@ def card(s: dict[str, Any]) -> str:
         "| Field | Value |",
         "| --- | --- |",
         "| What | Expected annual loss per plant by component (CA.1) and hazard (hail, thunderstorm wind, tornado), 1-in-100-year plant loss, downtime and lost revenue (CA.3, a separate line) |",
-        f"| Files | `{OUT}/plant_composite.parquet` (one row per plant), `{OUT}/plant_year.parquet` (plant x simulated year), `{OUT}/summary.json`; `{DATA}` |",
+        f"| Files | `{OUT}/plant_composite.parquet` (one row per plant), `{OUT}/plant_year.parquet` (plant x simulated year), `{OUT}/summary.json`; `{DATA or 'docs/reports/13-statewide.data.json'}` |",
         f"| Built | {s['built']} by `python -m crc_lab.impacts.composite`; crc-sdk {s['versions']['crc-sdk']}, crc-framework {s['versions']['crc-framework']}; seed {s['seed']} |",
         f"| Inputs | hail: `{i['hail_year_losses']}` (Stage R band event sets, case {i['hail_case']}, built {i['v1_loss_built']}); wind: `{i['wind']}` (built {i['wind_built']}); tornado: `{i['tornado']}` (built {i['tornado_built']}, extent {i['tornado_extent']}, centred boxes {i['tornado_centred']}); AC capacity: `{i['assets']}`; shares: `{i['components']}` |",
         f"| Coverage | {s['portfolio']['plants']} plants of the {i['area']}, ${s['portfolio']['value_usd'] / 1e6:,.1f} M; {s['synthetic_years']:,} simulated years |",
@@ -715,6 +776,7 @@ def card(s: dict[str, Any]) -> str:
         "- The component cap (1 of a component's value a year) removes the hail loss above the modules' value in years with several hail events; Stage R caps at the plant's value (report 11 §5).",
         "- Downtime tiers, output lost at the start and linear recovery are [P], anchored on claims data (run 4 §4b); lost revenue at $23/MWh and a 25% capacity factor [S].",
         "- Shares are replacement-cost shares from one cost study (Sargent & Lundy Case 16) [I]; their ranges are the sensitivity.",
+        *([f"- Wind: {WIND_SCOPE} (decision S-c). Hail south of the study area uses the north's MESH-to-size conversion (S-a)."] if AREA != "north" else []),
         "",
     ])  # fmt: skip
 
@@ -729,18 +791,26 @@ def write_parquet_atomic(df: pd.DataFrame, path: Path) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path("."))
+    ap.add_argument(
+        "--area",
+        choices=sorted(AREAS),
+        default="north",
+        help="north: the study area (report 11); texas: the statewide run (Stage S, report 13)",
+    )
     a = ap.parse_args(argv)
     root = a.root
+    use_area(a.area)
     b = build(root)
     s = summarise(b, root)
     write_parquet_atomic(b["per_plant"], root / OUT / "plant_composite.parquet")
     write_parquet_atomic(b["years"], root / OUT / "plant_year.parquet")
     write_json_atomic(root / OUT / "summary.json", s, indent=1, default=str)
     write_text_atomic(root / CARD, card(s))
-    write_json_atomic(root / DATA, s, indent=1, default=str)
-    from crc_lab.impacts import report11
+    if DATA is not None:
+        write_json_atomic(root / DATA, s, indent=1, default=str)
+        from crc_lab.impacts import report11
 
-    report11.main(["--data", str(root / DATA), "--report", str(root / report11.REPORT)])
+        report11.main(["--data", str(root / DATA), "--report", str(root / report11.REPORT)])
     print(
         json.dumps(
             {

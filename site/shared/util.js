@@ -7,7 +7,7 @@ export const rgb = (hex, alpha = 255) => { const n = parseInt(hex.replace("#", "
 export const CLASS_VARS = ["--c0", "--c1", "--c2", "--c3", "--c4"];
 
 // Decimals shown per measure, in its display unit.
-const DECIMALS = { loss_ratio: 3, loss_usd: 2, p2in: 2, radar_days: 2 };
+const DECIMALS = { v1_usd: 2, v1_ratio: 2, loss_ratio: 3, loss_usd: 2, p2in: 2, radar_days: 2 };
 export function fmtMeasure(measure, raw) {
   if (raw === null || raw === undefined) return "–";
   return (raw * measure.scale).toFixed(DECIMALS[measure.id] ?? 2);

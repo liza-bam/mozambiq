@@ -1,4 +1,5 @@
-"""The radar core box: the pilot box by default, the study area with CRC_RADAR_AREA=north."""
+"""The radar core box: the pilot box by default, the study area with CRC_RADAR_AREA=north, the whole
+state calibrated as the study area with CRC_RADAR_AREA=texas (Stage S)."""
 
 import json
 import os
@@ -9,7 +10,8 @@ PROBE = (
     "import json; from crc_lab.radar import area, swaths, lightning, stage_r; "
     "print(json.dumps({'core': area.CORE, 'domains': swaths.DOMAINS, 'window': swaths.WINDOW, "
     "'cache': lightning.CACHE, 'out': str(stage_r.OUT), 'summary': str(stage_r.SUMMARY), "
-    "'bands': stage_r.bands()}))"
+    "'bands': stage_r.bands(), 'cal_core': area.CAL_CORE, 'keep': swaths.KEEP_BOX, "
+    "'focus': swaths.FOCUS}))"
 )
 
 
@@ -45,6 +47,28 @@ def test_study_area_domains_are_clipped_to_the_radar_caches():
     assert d["summary"] == "docs/reports/8-radar-hail-north.data.json"
     edges = [b[0] for b in d["bands"].values()] + [d["bands"]["B3"][2]]
     assert edges == [-103.1, -99.0, -96.0, -93.5]
+
+
+def test_study_area_calibrates_itself():
+    d = _probe("north")
+    assert d["cal_core"] == d["core"] == d["focus"]
+    assert d["keep"] == d["domains"]["D2"]
+
+
+def test_statewide_run_keeps_the_north_calibration_and_bands():
+    north, d = _probe("north"), _probe("texas")
+    assert d["core"] == [-106.65, 25.8, -93.5, 36.5]
+    # calibration: the north's box, domains and lightning cache (S-a, S-d)
+    assert d["cal_core"] == d["focus"] == north["core"]
+    assert d["domains"] == north["domains"]
+    assert d["cache"] == "data/cache/nldn-north"
+    # the swath catalogue covers the state; outputs are the statewide run's own
+    assert d["window"] == d["keep"] == [-107.0, 25.5, -93.0, 37.0]
+    assert d["out"] == "data/assets/radar_r_texas"
+    assert d["summary"] == "docs/reports/8-radar-hail-texas.data.json"
+    # the north's three bands unchanged, the southern bands added (S-b)
+    assert {k: d["bands"][k] for k in ("B1", "B2", "B3")} == north["bands"]
+    assert set(d["bands"]) == {"B1", "B2", "B3", "W", "S1", "S2", "S3"}
 
 
 def test_unknown_area_is_refused():

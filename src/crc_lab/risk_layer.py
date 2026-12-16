@@ -1,12 +1,19 @@
 """``python -m crc_lab.risk_layer``: files behind the explorer's Risk tab.
 
-Reads the Phase 4 plant table, the Phase 5 loss table and the radar plant table, and writes two
-committed files under ``site/data/assets/``:
+Reads the Phase 4 plant table, the Phase 5 loss table (v0 from storm reports), the radar plant
+table, the statewide Stage R loss per plant (``radar_r_texas/plant_loss_v1.parquet``: v1 main case
+and v0 on the same radar events, report 13) and the statewide composite
+(``composite_texas/plant_composite.parquet``: hail v1, thunderstorm wind [P], tornado [P]), and
+writes committed files under ``site/data/assets/``:
 
 - ``plants.json``: one compact numeric record per plant, the map measures with their class breaks
-  (so the legend, the map and the reports use the same ranges), totals and data periods;
+  (so the legend, the map and the reports use the same ranges), totals and data periods; v1 (radar,
+  regional screening) is the main measure since S-e, the report-based v0 measures stay as the
+  comparison;
 - ``plants_detail.json``: per plant, the report circle, the reports inside it, the array outline
-  and the plant's damage curve as values (curves are never computed in the browser).
+  and the plant's damage curves as values, v1 main case and v0 (curves are never computed in the
+  browser);
+- ``curves.json``: the v0 curves for the Methods tab.
 """
 
 from __future__ import annotations
@@ -25,6 +32,8 @@ import pyarrow.parquet as pq
 from crc_lab.assets import exposure, solar
 from crc_lab.curves import annual_maxima as am_mod
 from crc_lab.impacts import hail_curves as hc
+from crc_lab.impacts import pv_hail_v1 as v1
+from crc_lab.impacts import pv_hail_v1_loss as v1_loss
 from crc_lab.impacts.build import curve_arguments, plant_parameters
 from lab_common.texas import write_json_atomic
 
@@ -44,22 +53,49 @@ MORE = (
     "loss_damage_ratio_exceeded_1_in_100", "loss_damage_ratio_exceeded_1_in_100_bias_corrected",
 )  # fmt: skip
 
+# Statewide Stage R and composite outputs under --assets (report 13), and the commands building them
+V1_TABLE = Path("radar_r_texas") / "plant_loss_v1.parquet"
+V1_SUMMARY = Path("radar_r_texas") / "v1_loss.json"
+V1_BUILD = "just statewide (or CRC_RADAR_AREA=texas uv run python -m crc_lab.radar.stage_r --quick)"
+COMPOSITE_TABLE = Path("composite_texas") / "plant_composite.parquet"
+COMPOSITE_SUMMARY = Path("composite_texas") / "summary.json"
+COMPOSITE_BUILD = "just components texas"
+
 # id, label, unit, multiplier to the display unit, fields per basis
-# (reports as they are, bias-corrected per cell, bias-corrected per region)
+# (reports as they are, bias-corrected per cell, bias-corrected per region); one field three times:
+# no basis. "source" says which record the measure comes from (radar event set or storm reports).
 MEASURES: list[dict[str, Any]] = [
     {
+        "id": "v1_usd",
+        "label": "Expected hail loss (v1, radar)",
+        "unit": "$ million per year",
+        "scale": 1e-6,
+        "fields": ["v1_usd", "v1_usd", "v1_usd"],
+        "source": "radar_events",
+    },
+    {
+        "id": "v1_ratio",
+        "label": "Expected hail loss (v1, radar), share of plant value",
+        "unit": "% per year",
+        "scale": 100.0,
+        "fields": ["v1_ratio", "v1_ratio", "v1_ratio"],
+        "source": "radar_events",
+    },
+    {
         "id": "loss_ratio",
-        "label": "Expected hail loss, share of plant value",
+        "label": "Expected hail loss (v0, storm reports), share of plant value",
         "unit": "% per year",
         "scale": 100.0,
         "fields": ["loss_ratio", "loss_ratio_c", "loss_ratio_r"],
+        "source": "reports",
     },
     {
         "id": "loss_usd",
-        "label": "Expected hail loss",
+        "label": "Expected hail loss (v0, storm reports)",
         "unit": "$ million per year",
         "scale": 1e-6,
         "fields": ["loss_usd", "loss_usd_c", "loss_usd_r"],
+        "source": "reports",
     },
     {
         "id": "p2in",
@@ -67,6 +103,7 @@ MEASURES: list[dict[str, Any]] = [
         "unit": "% per year",
         "scale": 100.0,
         "fields": ["p2in", "p2in_c", "p2in_r"],
+        "source": "reports",
     },
     {
         "id": "radar_days",
@@ -74,8 +111,57 @@ MEASURES: list[dict[str, Any]] = [
         "unit": "days per year",
         "scale": 1.0,
         "fields": ["radar_days", "radar_days", "radar_days"],
+        "source": "radar",
     },
 ]
+
+
+def require(path: Path, command: str) -> Path:
+    """The path, or a clear stop naming the command that builds it."""
+    if not path.exists():
+        raise SystemExit(f"risk_layer: {path} is missing; build it with: {command}")
+    return path
+
+
+def v1_meta(v1_summary: dict[str, Any], composite: dict[str, Any]) -> dict[str, Any]:
+    """What the page says about v1: the main case's inputs, from the parameter file and the run's
+    summary (placeholders as tagged there; the gust given hail as the run recorded it), and the
+    composite's label. No number is typed here."""
+    doc = v1.load()
+    gusts = v1_summary["inputs"]["gust_given_hail_mrms"]
+    stow = v1_summary["inputs"]["p_stow_main"]
+    trigger = doc["p_stow"]["main_trigger"]
+    return {
+        "label": "regional screening",
+        "curve_id": doc["curve_id"],
+        "case": v1_loss.MAIN,
+        "built": v1_summary["built"],
+        "area": v1_summary["area"],
+        "synthetic_years": v1_summary["event_set"]["synthetic_years"],
+        "mrms_years": v1_summary["event_set"]["mrms_years"],
+        "stow_tilt_deg": doc["stow"]["stow_tilt_deg"],
+        "module_cost_share": doc["module_cost_share"],
+        "stone_drift_factor": doc["impact_physics"]["stone_drift_factor"],
+        "direction": doc["stow"]["direction"],
+        "rule": doc["rules"]["main"],
+        "trigger": trigger,
+        "time_needed_min": doc["p_stow"]["time_needed_min"],
+        "actuation": doc["p_stow"]["actuation"],
+        "inelastic_at_75_deg": doc["inelastic"]["at_75_deg"],
+        "inelastic_shape": doc["inelastic"]["shape"],
+        "p_stow": stow,
+        "gust_given_hail": {
+            "events": gusts["events"],
+            "share_below_floor": gusts["share_below_floor"],
+            "peak_quantiles_ms": gusts["peak_quantiles_ms"],
+            "floor_ms": gusts["floor_ms"],
+        },
+        "composite": {
+            "built": composite["built"],
+            "label": composite["label"],
+            "synthetic_years": composite["synthetic_years"],
+        },
+    }
 
 
 def rnd(value: float | None, digits: int) -> float | None:
@@ -124,7 +210,29 @@ def outline(wkbs: list[bytes]) -> list[list[list[float]]]:
 def build(
     cache: Path, events: Path, assets: Path, site: Path
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    radar_v1 = {
+        r["asset_id"]: r for r in pq.read_table(require(assets / V1_TABLE, V1_BUILD)).to_pylist()
+    }
+    v1_summary = json.loads(require(assets / V1_SUMMARY, V1_BUILD).read_text())
+    composite = {
+        r["asset_id"]: r
+        for r in pq.read_table(require(assets / COMPOSITE_TABLE, COMPOSITE_BUILD)).to_pylist()
+    }
+    composite_summary = json.loads(require(assets / COMPOSITE_SUMMARY, COMPOSITE_BUILD).read_text())
+    meta = v1_meta(v1_summary, composite_summary)
+    g = meta["gust_given_hail"]
+    gusts = v1.Gusts.from_table(g["share_below_floor"], g["peak_quantiles_ms"], g["floor_ms"])
     rows = pq.read_table(assets / "solar_tx.parquet").to_pylist()
+    ids = {r["asset_id"] for r in rows}
+    for name, table, command in (
+        (V1_TABLE, radar_v1, V1_BUILD),
+        (COMPOSITE_TABLE, composite, COMPOSITE_BUILD),
+    ):
+        if set(table) != ids:
+            raise SystemExit(
+                f"risk_layer: {assets / name} does not hold the plants of solar_tx.parquet "
+                f"({len(set(table) ^ ids)} differ); rebuild it with: {command}"
+            )
     loss = {
         r["asset_id"]: r for r in pq.read_table(assets / "solar_tx_hail_loss.parquet").to_pylist()
     }
@@ -178,6 +286,7 @@ def build(
     detail: dict[str, Any] = {}
     for r in rows:
         o, rad = loss[r["asset_id"]], radar.get(r["asset_id"], {})
+        rv, cp = radar_v1[r["asset_id"]], composite[r["asset_id"]]
         params = plant_parameters(r)
         ratio_c = o["expected_annual_damage_ratio_corrected"]
         factor = (
@@ -221,6 +330,19 @@ def build(
                 "radius_km": r["hail_radius_km"],
                 "reports": o["reports_in_circle"],
                 "polygon": bool(r["has_polygon"]),
+                # statewide Stage R (report 13): v1 main case, v0 on the same radar events
+                "band": rv["band"],
+                "v1_usd": round(rv["v1_eal_usd"]),
+                "v1_ratio": round(rv["v1_eal_usd"] / rv["value_usd"], 6),
+                "v1_100_usd": round(rv["v1_loss_1_in_100_usd"]),
+                "v0r_usd": round(rv["v0_eal_usd"]),
+                "v0r_ratio": round(rv["v0_eal_usd"] / rv["value_usd"], 6),
+                "v0r_100_usd": round(rv["v0_loss_1_in_100_usd"]),
+                # composite (report 13 §4): hail v1, thunderstorm wind [P], tornado [P]
+                "comp_usd": round(cp["eal_usd"]),
+                "comp_hail_usd": round(cp["eal_hail_usd"]),
+                "comp_wind_usd": round(cp["eal_wind_usd"]),
+                "comp_tornado_usd": round(cp["eal_tornado_usd"]),
             }
         )
         sizes, radius, _, fraction = exposure.local_reports(
@@ -243,9 +365,17 @@ def build(
             "outline": outline([polygons[i.strip()] for i in ids if i.strip() in polygons]),
             "curve": {
                 "d_mm": CURVE_GRID_MM,
+                # v0 as in the report-based loss
                 "damage_ratio": [
                     round(float(v), 5)
                     for v in hc.pv_plant_hail(CURVE_GRID_MM, **curve_arguments(params))
+                ],
+                # v1 main case with the plant's own glass, mounting and tilt, as Stage R builds it
+                "v1_damage_ratio": [
+                    round(float(v), 5)
+                    for v in v1.damage_ratio(
+                        np.asarray(CURVE_GRID_MM), v1_loss.base_case(_Row(rv)), gusts
+                    )
                 ],
             },
             "hail_days": hail_days(r["latitude"], r["longitude"]),
@@ -278,10 +408,19 @@ def build(
         "curve_defaults": hc.load()["curves"]["pv_plant_hail_v0"]["defaults"],
         "factor_warning_above": FACTOR_WARNING,
         "measures": measures,
+        "v1": meta,
         "totals": {
             "plants": len(plants),
             "mw": round(sum(p["mw"] for p in plants)),
             "value": sum(p["value"] for p in plants),
+            "v1_usd": sum(p["v1_usd"] for p in plants),
+            "v1_100_usd": sum(p["v1_100_usd"] for p in plants),
+            "v0r_usd": sum(p["v0r_usd"] for p in plants),
+            "v0r_100_usd": sum(p["v0r_100_usd"] for p in plants),
+            "comp_usd": sum(p["comp_usd"] for p in plants),
+            "comp_hail_usd": sum(p["comp_hail_usd"] for p in plants),
+            "comp_wind_usd": sum(p["comp_wind_usd"] for p in plants),
+            "comp_tornado_usd": sum(p["comp_tornado_usd"] for p in plants),
             "loss_usd": sum(p["loss_usd"] for p in plants),
             "loss_usd_c": sum(p["loss_usd_c"] or 0 for p in plants),
             "loss_usd_r": sum(p["loss_usd_r"] or 0 for p in plants),
@@ -289,6 +428,15 @@ def build(
         "plants": plants,
     }
     return payload, detail
+
+
+class _Row:
+    """A Stage R plant row (glass_class, tracker, stow_tilt_deg) as attributes, for base_case."""
+
+    def __init__(self, row: dict[str, Any]) -> None:
+        self.glass_class = row["glass_class"]
+        self.tracker = bool(row["tracker"])
+        self.stow_tilt_deg = row["stow_tilt_deg"]
 
 
 STOW_TILTS_DEG = (45, 50, 52, 55, 60, 65, 70, 75)
@@ -365,6 +513,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{m['id']}: breaks {m['breaks']} {m['unit']}")
     sizes = [(args.site / n).stat().st_size // 1024 for n in ("plants.json", "plants_detail.json")]
     print(f"{len(payload['plants'])} plants; plants.json {sizes[0]} KB, detail {sizes[1]} KB")
+    t = payload["totals"]
+    print(
+        f"expected annual loss: v1 (radar) ${t['v1_usd'] / 1e6:,.1f} M, v0 on the same radar "
+        f"events ${t['v0r_usd'] / 1e6:,.1f} M, composite ${t['comp_usd'] / 1e6:,.1f} M; "
+        f"v0 from reports ${t['loss_usd'] / 1e6:,.1f} M as reported"
+    )
     return 0
 
 

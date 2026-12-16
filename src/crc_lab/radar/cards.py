@@ -89,7 +89,7 @@ def _glm(root: Path) -> str | None:
             ("Citation", glm.SOURCE["citation"]),
             (
                 "Coverage",
-                f"only the hours in which a pixel of a masked pairing unit of the {area.LABEL} has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; flashes with quality flag 0 inside {_crop()}, on the 0.01 degree grid of the NLDN cache; only flashed cells kept",
+                f"only the hours in which a pixel of a masked pairing unit of the {area.CAL_LABEL} has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; flashes with quality flag 0 inside {_crop()}, on the 0.01 degree grid of the NLDN cache; only flashed cells kept",
             ),
             (
                 "Use",
@@ -268,7 +268,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
                 ),
                 (
                     "Coverage",
-                    f"product from 2020-10-14 21:14 UTC; fetched only for the hours (12 files each, :05 to :00) in which a pixel of the {area.LABEL} has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; cut to {_crop()} (that box + 0.6 degree); only flashed cells kept",
+                    f"product from 2020-10-14 21:14 UTC; fetched only for the hours (12 files each, :05 to :00) in which a pixel of the {area.CAL_LABEL} has its daytime MESH maximum >= 19 mm, 2020-10-15 to 2025-12-31; cut to {_crop()} (that box + 0.6 degree); only flashed cells kept",
                 ),
                 (
                     "Use",
@@ -305,7 +305,7 @@ def write_all(root: Path, results: dict[str, Any]) -> list[Path]:
             [
                 (
                     "Built",
-                    f"{built} by `python -m crc_lab.radar.stage_r` into `data/assets/radar_r/` (git-ignored)",
+                    f"{built} by `python -m crc_lab.radar.stage_r` into `data/assets/radar_r{area.SUFFIX}/` (git-ignored)",
                 ),
                 (
                     "Inputs",

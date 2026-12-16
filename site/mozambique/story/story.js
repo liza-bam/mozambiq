@@ -3,10 +3,8 @@
 // It computes only date text and bar heights. Steps carry data-rp ("min" | "default" | "max") and data-view
 // ("country" | "chokwe"); scrolly.js says which step is active and this file sets the map to match.
 // Fields from the 15 Dec 2026 redesign (land_km2, reference_area, crc, exposure, chokwe_land_km2, chokwe_events,
-// story_hero) are read when the generator has written them and replaced by stand-ins or [P] otherwise.
+// story_hero) are read when the generator has written them and replaced by [P] otherwise.
 "use strict";
-// [Context, sourced later: ...] stand-ins (class "standin") show only with ?draft=1; story.css hides them otherwise
-if (new URLSearchParams(location.search).get("draft") === "1") document.documentElement.classList.add("draft");
 (async () => {
   const LIB = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.mjs";
   const LIB_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css";
@@ -111,8 +109,7 @@ if (new URLSearchParams(location.search).get("draft") === "1") document.document
     const ev = Array.isArray(M.chokwe_events) && M.chokwe_events.length ? `The river flooded here in ${list(M.chokwe_events)}. ` : "";
     const c = per(RP.default).chokwe_land_km2;
     $("chokwe-text").innerHTML = `${esc(ev)}Here the map shows every 90 m pixel of the published map, not 1 km squares.`
-      + (c != null ? ` Once in ${RP.default} years, <b>${int(c)} km²</b> of land in this box is under water.` : "")
-      + ` <span class="standin">[Context, sourced later: who lives and farms here.]</span>`;
+      + (c != null ? ` Once in ${RP.default} years, <b>${int(c)} km²</b> of land in this box is under water.` : "");
   }
   // chapter 4, second step: the published map against the satellite outline (stage M3)
   {

@@ -41,7 +41,7 @@ from crc_lab.radar import analysis, area, daytime, lightning, pairs, popmask
 
 BUCKETS = ("noaa-goes16", "noaa-goes19")
 PRODUCT = "GLM-L2-LCFA"
-CACHE = f"data/cache/glm{area.SUFFIX.replace('_', '-')}"
+CACHE = f"data/cache/glm{area.CAL_SUFFIX.replace('_', '-')}"
 SOURCE = {
     "buckets": list(BUCKETS),
     "product": PRODUCT,
@@ -53,11 +53,11 @@ SOURCE = {
 
 def pair_hours(daytime_cache: Path, cache: Path = Path("data/cache")) -> dict[dt.date, list[int]]:
     """Per day, the hour indices in which a pixel of a masked pairing unit has its daytime max >= 19 mm."""
-    doc = popmask.build(cache, area.CORE, popmask.MIN_AREA_KM2)
+    doc = popmask.build(cache, area.CAL_CORE, popmask.MIN_AREA_KM2)
     units = {int(u) for u in doc["units_r6"]}
     files = analysis.day_files(daytime_cache)
     grid = analysis.grid_of(files[0])
-    rows, cols, cells = pairs.pixel_units(grid, area.CORE, popmask.RES_UNIT)
+    rows, cols, cells = pairs.pixel_units(grid, area.CAL_CORE, popmask.RES_UNIT)
     masked = np.zeros(grid["shape"], bool)
     masked[rows, cols] = [int(c) in units for c in cells]
     out: dict[dt.date, list[int]] = {}

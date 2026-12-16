@@ -158,7 +158,8 @@ none of them).
   downtime tiers), `src/crc_lab/impacts/composite.py` (`just components`: loss by component and hazard per simulated
   year, lost revenue; report 11 via `report11.py`); Stage M: `measures.py` + `measures.json` (`just measures`: avoided loss and
   break-even cost of resilience measures against the composite; `benefit_cost.py` copied from the flood lab, CA-f; report 12 via
-  `report12.py`)
+  `report12.py`); Stage S: `CRC_RADAR_AREA=texas` (whole state, north's calibration and bands plus `SOUTH_BANDS`), `--area texas` for
+  composite and measures, report 13 via `report13.py` (`just statewide`)
 - `docs/algorithms.md` (every calculation: formula, averaging, parameters, weakness; update it when an algorithm
   changes), `docs/plan-radar-loss-and-buildings.md` (draft plan for Phases 7 and 8);
   `src/crc_lab/assets/regional.py` (bias correction per region, the third basis)
@@ -178,8 +179,9 @@ none of them).
   smoke test `tools/smoke-citywide.mjs`. The my-building page stays at `site/flood/mine/` and belongs to this project
 - `site/flood/analyse/` — the flood project's Analyse page (pick an asset, enter a value, read loss and break-even);
   data from `python -m flood_lab.page_analyse` (`just flood-analyse`), smoke test `tools/smoke-analyse.mjs`
-- `src/crc_lab/risk_layer.py` — the Risk tab's data files (plants with measures and class breaks, report
-  circles and outlines, damage curves as values); run by `just impacts`
+- `src/crc_lab/risk_layer.py` — the Risk tab's data files (plants with measures and class breaks: v1 radar loss first
+  since S-e, v0 from reports and v0 on the radar events as the comparison, the composite; report circles and
+  outlines, damage curves v1 and v0 as values); run by `just impacts`, needs `just statewide` and `just components texas`
 - `tools/smoke.mjs` (`node tools/smoke.mjs <out dir> [url] [width] [height] [--no-demo]`; `url` is the site root; it
   covers the hail page, the explorer page, the landing page and old addresses), `tools/record-demo.mjs` —
   headless Chrome smoke test and tour recorder; `site/data/` is generated and git-ignored except `sources/`,

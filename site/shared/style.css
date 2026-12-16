@@ -121,6 +121,7 @@ details.grp { border-top: 1px solid var(--rule); }
 details.grp summary { cursor: pointer; padding: 8px var(--s4); font-size: var(--f-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; list-style-position: inside; }
 details.grp summary:hover { background: var(--hover); }
 details.grp ul { margin: 0 0 var(--s2); padding: 0 var(--s4) 0 calc(var(--s4) + 16px); font-size: var(--f-s); color: var(--ink-2); }
+details.grp p.grp-sub { margin: var(--s2) var(--s4); font-size: var(--f-s); color: var(--ink); font-weight: 600; }
 .kv.small { font-size: var(--f-s); margin-bottom: var(--s2); } .kv.small td { white-space: normal; max-width: 170px; } .kv.small tr:last-child { border-bottom: 0; }
 
 /* document panes: Methods and About */

@@ -49,9 +49,19 @@ from lab_common.io import write_json_atomic, write_text_atomic
 PARAMETERS = Path(__file__).with_name("measures.json")
 OUT = Path("data/assets/measures")
 CARD = Path("docs/data-cards/measures/plant-measures.md")
-DATA = Path("docs/reports/12-measures.data.json")
+DATA: Path | None = Path("docs/reports/12-measures.data.json")
 COMPOSITE_PLANTS = composite.OUT / "plant_composite.parquet"
 COMPOSITE_SUMMARY = composite.OUT / "summary.json"
+#: per area: output folder, data card, committed data file (None for the statewide run: report 13 reads
+#: the summary from the output folder); the composite's paths follow ``composite.use_area``
+AREAS: dict[str, dict[str, Path | None]] = {
+    "north": {"out": OUT, "card": CARD, "data": DATA},
+    "texas": {
+        "out": Path("data/assets/measures_texas"),
+        "card": Path("docs/data-cards/measures/plant-measures-texas.md"),
+        "data": None,
+    },
+}
 #: report 8 §8: the radar-to-size conversion at the median and at u = 0.9 (the range "about x0.3 to x3.9")
 REPORT8 = Path("docs/reports/8-radar-hail-north.data.json")
 SIZE_CASES = ("Conversion at the median (u = 0.5)", "Conversion at u = 0.9")
@@ -79,6 +89,16 @@ def load(path: Path = PARAMETERS) -> dict[str, Any]:
             "the first measure must have the base case v1 (the base figures are read from it)"
         )
     return doc
+
+
+def use_area(name: str) -> None:
+    """Point this module's and the composite's paths at an area (``AREAS``, ``composite.AREAS``)."""
+    global OUT, CARD, DATA, COMPOSITE_PLANTS, COMPOSITE_SUMMARY
+    composite.use_area(name)
+    p = AREAS[name]
+    OUT, CARD, DATA = p["out"], p["card"], p["data"]
+    COMPOSITE_PLANTS = composite.OUT / "plant_composite.parquet"
+    COMPOSITE_SUMMARY = composite.OUT / "summary.json"
 
 
 def rate_key(rate: float) -> str:
@@ -183,7 +203,7 @@ def build(root: Path, params: Mapping[str, Any] | None = None) -> dict[str, Any]
     n_years = len(next(iter(years[BASE_CASE].values())))
     wind = json.loads((root / composite.WIND).read_text())
     tornado = pd.read_parquet(root / composite.TORNADO).set_index("asset_id")
-    seeds = composite.plant_seeds(len(plants))
+    seeds = composite.plant_seeds_for(plants)
     study_years = {m["id"]: np.zeros(n_years) for m in measures}
     base_hazard = np.zeros(len(comp.HAZARDS))
     base_eal: dict[str, float] = {}
@@ -347,6 +367,7 @@ def summarise(b: dict[str, Any], root: Path) -> dict[str, Any]:
             "fm4_ratio": bc.ratio_distribution(pv, bc.break_even(g["avoided_eal_usd"], fm4["rate"], fm4["life_years"])),
             "costs": costs,
             "by_band": {str(k): group(x, rates, lives) for k, x in d.groupby("band")},
+            **({"by_region": {k: group(x, rates, lives) for k, x in d.groupby(np.where(d["band"].isin(composite.NORTH_BANDS), "north", "rest"))}} if composite.AREA != "north" else {}),
             "by_mounting": {("tracker" if k else "fixed"): group(x, rates, lives) for k, x in d.groupby("tracker")},
             "by_glass": {str(k): group(x, rates, lives) for k, x in d.groupby("glass_class")},
         })  # fmt: skip
@@ -360,6 +381,11 @@ def summarise(b: dict[str, Any], root: Path) -> dict[str, Any]:
     return {
         "built": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "label": "regional screening; draft for review",
+        **(
+            {"area_name": composite.AREA, "wind_scope": composite.WIND_SCOPE}
+            if composite.AREA != "north"
+            else {}
+        ),
         "versions": {"crc-sdk": version("crc-sdk"), "crc-framework": version("crc-framework")},
         "seed": composite.SEED,
         "synthetic_years": b["n_years"],
@@ -440,7 +466,7 @@ def card(s: dict[str, Any]) -> str:
         "| Field | Value |",
         "| --- | --- |",
         "| What | Per plant and measure: composite expected annual loss (hail, thunderstorm wind, tornado; Stage CA) with and without the measure, avoided expected annual loss, avoided 1-in-100-year loss, avoided lost revenue (a separate line), break-even cost at 7% (3.1% as a sensitivity, not a FEMA rate) over 15, 20 and 30 years in $ and c/W AC |",
-        f"| Files | `{OUT}/plant_measures.parquet` (one row per plant and measure), `{OUT}/summary.json`; `{DATA}` |",
+        f"| Files | `{OUT}/plant_measures.parquet` (one row per plant and measure), `{OUT}/summary.json`; `{DATA or 'docs/reports/13-statewide.data.json'}` |",
         f"| Built | {s['built']} by `python -m crc_lab.impacts.measures`; crc-sdk {s['versions']['crc-sdk']}, crc-framework {s['versions']['crc-framework']}; seed {s['seed']} (the composite's), FM4 seed {s['parameters']['fm4']['seed']} |",
         f"| Inputs | hail: `{i['hail_year_losses']}` (Stage R band event sets, each measure a case; built {i['v1_loss_built']}); wind `{i['wind']}` and tornado `{i['tornado']}` (draws as Stage CA); AC capacity `{i['assets']}`; parameters `{i['parameters']}`; size conversion range `{i['report8']}` |",
         f"| Coverage | {s['base']['plants']} plants of the {i['area']}, ${s['base']['value_usd'] / 1e6:,.1f} M, {s['base']['capacity_ac_mw']:,.0f} MW AC; {s['synthetic_years']:,} simulated years |",
@@ -455,6 +481,7 @@ def card(s: dict[str, Any]) -> str:
         "- M4 is valued as if the plant had the glass now; its benefit starts at repowering and its cost is incremental then.",
         "- Avoided loss can be negative (decision M-c) and is never clipped.",
         "- Project lives [P]; the 1-in-100-year loss is the 99% quantile of each plant's simulated years, the avoided one a difference of quantiles.",
+        *([f"- Wind: {composite.WIND_SCOPE} (decision S-c). Hail south of the study area uses the north's MESH-to-size conversion (S-a); the size-conversion range is the north's (report 8 §8)."] if composite.AREA != "north" else []),
         "",
     ])  # fmt: skip
 
@@ -462,17 +489,25 @@ def card(s: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=Path("."))
+    ap.add_argument(
+        "--area",
+        choices=sorted(AREAS),
+        default="north",
+        help="north: the study area (report 12); texas: the statewide run (Stage S, report 13)",
+    )
     a = ap.parse_args(argv)
     root = a.root
+    use_area(a.area)
     b = build(root)
     s = summarise(b, root)
     composite.write_parquet_atomic(b["per_plant"], root / OUT / "plant_measures.parquet")
     write_json_atomic(root / OUT / "summary.json", s, indent=1, default=str)
     write_text_atomic(root / CARD, card(s))
-    write_json_atomic(root / DATA, s, indent=1, default=str)
-    from crc_lab.impacts import report12
+    if DATA is not None:
+        write_json_atomic(root / DATA, s, indent=1, default=str)
+        from crc_lab.impacts import report12
 
-    report12.main(["--data", str(root / DATA), "--report", str(root / report12.REPORT)])
+        report12.main(["--data", str(root / DATA), "--report", str(root / report12.REPORT)])
     print(
         json.dumps({m["id"]: round(m["avoided_eal_usd"] / 1e6, 2) for m in s["measures"]}, indent=1)
     )

@@ -1308,6 +1308,60 @@ loss, and with it every avoided loss, far more than any measure does.
 ``flood_lab/risk/benefit_cost.py``, CA-f), ``report12.py``; the cases are computed by Stage R
 (``stage_r.run_bands``, ``write_year_losses``); report 12.
 
+## 53. Statewide hail v1, composite and measures (Stage S)
+
+**For:** the Stage R loss (v0 and every v1 case), the Stage CA composite and the Stage M measures for all 250
+plants of Texas, with the study area's results left as they are; report 13.
+
+**Rule.** `CRC_RADAR_AREA=texas` separates two boxes (`radar/area.py`): the loss area `CORE` (Texas,
+25.8-36.5 N, 93.5-106.65 W) holds the plants and sets the swath catalogue (window = CORE + 3°, centroids kept in
+CORE + 2°, clipped to the caches); the calibration area `CAL_CORE` is the north's, so the pairs, the conversion
+(§43), the lightning cache (§48), the environmental filter (§45, fitted on swaths centred in the north's D2) and the
+domains D0-D2 (era map, weight reference) are the north's [D] S-a, S-d. Bands (§46, report 8 §5):
+
+    plant inside the study area      -> B1, B2, B3 by longitude (edges 103.1, 99, 96, 93.5 W), as before
+    plant outside it                 -> the one band of SOUTH_BANDS whose core holds it (W edge and S edge in,
+                                        E edge out):  W 106.65-104 W x 29-32 N, S1 104-99 W x 25.8-32 N,
+                                        S2 99-97 W x 25.8-31 N, S3 97-93.5 W x 25.8-31 N        edges [P] S-b
+    band library                     = swaths centred in core + 1° (clipped); placement over core + 1°
+
+with the edges read from the MRMS profile of pixels >= 29 mm per km² per year by 1° of longitude (`hail_profile`).
+Every plant must fall in exactly one band (the build stops otherwise). The composite and the measures run with
+`--area texas`; each plant's wind and tornado generator is child k of `SeedSequence(20261216)`, k its position among
+the study area's plants sorted by asset_id, then the other plants after them, so the study area's plants draw the
+same years as in report 11.
+
+Checks: the calibration equals the north's files (conversion, filter coefficients); the 146 northern plants'
+per-plant v0 and v1 EAL and every case total against the study area's own run (`north_reproduction`, to 1e-9);
+the composite's and the measures' northern parts against reports 11 and 12. S-a check (not a refit): southern pairs
+(masked units outside the study area, no lightning rule) set against the northern conversion's quantile lines.
+
+**Weakness.** One conversion for the state (fitted in the north with lightning); band edges [P] from box means
+that include pixels outside Texas, and low rates west of 104 W may be radar coverage; gust given hail (v1) from the
+north's Stage J; thunderstorm wind only, no tropical cyclones (S-c); the one-domain statewide run is a comparison
+only; no sensitivities statewide (`--quick`).
+
+**Code:** `src/crc_lab/radar/area.py`, `stage_r.py` (`SOUTH_BANDS`, `assign_bands`, `step_south_check`,
+`north_reproduction`; `just radar-r-texas`), `impacts/composite.py` and `measures.py` (`use_area`,
+`plant_seeds_for`), `impacts/report13.py` (`just statewide`); report 13.
+
+**Risk tab (S.5, decision S-e).** After report 13's review the hail page's Risk tab shows v1 with v0 as the
+comparison. `risk_layer.py` reads the statewide `radar_r_texas/plant_loss_v1.parquet` and `v1_loss.json` and
+`composite_texas/plant_composite.parquet` and `summary.json` (it stops, naming `just statewide` or
+`just components texas`, when one is missing or holds other plants) and writes per plant:
+
+    v1_usd, v1_100_usd   v1 main case on the plant's band event set: EAL and 1-in-100 year loss (as Stage R)
+    v1_ratio             v1_usd / plant value
+    v0r_usd, v0r_100_usd v0 on the same radar events (the like-for-like comparison)
+    comp_usd (+ hail, wind, tornado)   composite EAL of §51 statewide; wind and tornado [P], wind convective only
+    v1 curve             pv_hail_v1.damage_ratio(D, base_case(plant), gusts) on the 2.5 mm grid of the v0 curve,
+                         gusts = the gust-given-hail table recorded in v1_loss.json (as Stage R tabulates it)
+
+The map measures "Expected hail loss (v1, radar)" ($ million a year, the default) and its share of plant value
+come first and have no bias-correction basis; the report-based measures stay, labelled v0 (storm reports), with
+their three bases. Every v1 figure is labelled regional screening. Totals equal report 13's to per-plant rounding
+(test). The Methods tab's `curves.json` stays v0.
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |

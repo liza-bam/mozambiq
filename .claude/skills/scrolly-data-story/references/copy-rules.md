@@ -30,8 +30,7 @@ drama, personality or suspense.
 ## Placeholders
 
 - `[P]` for a figure the pipeline has not written yet.
-- `[Context, sourced later: …]` for a fact that needs research. Before release, either source it or hide
-  stand-ins behind a draft flag, as the user decides.
+- No placeholder for outside context: a fact the project has not produced is left out, not stood in for.
 
 ## Final pass
 
