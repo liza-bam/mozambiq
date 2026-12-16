@@ -160,6 +160,9 @@ From the live screenshots at 1440 and 390 px. Not fixed; the owner continues the
 2. Chókwè and Guijá at 90 m (map page and story chapter 6): the depth image ends in a hard straight edge at the
    box's east side (33.5° E) while the flood plainly continues, which reads as a data edge. Options: draw the box
    outline at that zoom, keep the 1 km country layer visible outside the box, or soften the edge.
+   **Done 16 Dec 2026 (owner chose the second option):** the generator writes `country_frame_*` images (the country
+   images with the box's cells cleared); both pages show them beneath the 90 m images, the dashed box stays, and the
+   legend and chip say "90 m inside, about 1 km outside".
 3. Map page at 390 px: the headline figure is below the fold; the first screen shows only the map, the disclaimer
    (three lines) and the "Overview" pill (three lines over the map). Consider a sheet peek that shows the
    headline, and a shorter pill on phones.
