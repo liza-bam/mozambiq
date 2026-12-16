@@ -2,9 +2,8 @@
 
 Date: 2026-12-15
 Branch: `design/mozambique-map` (worktree `wt-mozmap`)
-Status (16 Dec 2026): the owner asked to release the redesign to production (merge to `main`, which publishes
-`site/` to GitHub Pages). The page side is DONE and uncommitted in this worktree; the generator side (G1-G8, D1)
-is NOT started. **Start at "Release to production" at the end of this file**; G1-G8 below are its step R2.
+Status: Released 16 Dec 2026, PR #6 (merge `b4807c2`). Live smoke tests pass: map page 22 of 22, story 28 of 28.
+UI follow-ups found at the release review are listed at the end of this file.
 
 ## Decisions taken (owner, 15 Dec 2026)
 
@@ -151,3 +150,25 @@ Look at the screenshots, not only the exit codes. Known and expected until G1-G8
 - The story's satellite comparison (chapter 4) waits for stage M3; exposure tiles wait for M2.
 - Split `site/shared/scrolly/` into its own repo once the story has shipped.
 - The map setup code is duplicated in `mozambique.js` and `story/story.js`; factor it into one shared file when next touched.
+
+## Found at the release review (16 Dec 2026), for the next design pass
+
+From the live screenshots at 1440 and 390 px. Not fixed; the owner continues the UI work.
+
+1. Story, scrolled views: an empty band about 44 px high at the top of the screen. The stage is offset by the
+   header height, but the header scrolls away (seen at 1440 and 390 px).
+2. Chókwè and Guijá at 90 m (map page and story chapter 6): the depth image ends in a hard straight edge at the
+   box's east side (33.5° E) while the flood plainly continues, which reads as a data edge. Options: draw the box
+   outline at that zoom, keep the 1 km country layer visible outside the box, or soften the edge.
+3. Map page at 390 px: the headline figure is below the fold; the first screen shows only the map, the disclaimer
+   (three lines) and the "Overview" pill (three lines over the map). Consider a sheet peek that shows the
+   headline, and a shorter pill on phones.
+4. Bracketed stand-ins (hero, chapters 1 and 4: "[Context, sourced later: ...]") are visible on the public story.
+   Either source them or hide stand-ins outside a draft flag.
+5. Exposure note: about 90 words in one paragraph under the tiles (map page and story chapter 7). Split into a
+   one-line caption plus a "Limits of these counts" disclosure, or move the caveats beside each tile.
+6. "Look closer" (map page) still says later stages model Chókwè; stage M3 has now scored the JRC maps against
+   the 18 Jan 2026 satellite outline (MZ3). Data for a satellite comparison (story chapter 4) exists: score table
+   `site/flood/data/mozambique/chokwe_scores.json` and the hits, misses and false alarms map
+   `docs/flood/figures/m3/m3_outcomes_2216.png`; the generator would need to carry them into `meta.json`.
+
