@@ -3,7 +3,11 @@
 
 The core box is the pilot box by default and the northern-Texas study area with
 ``CRC_RADAR_AREA=north`` (``area.py``); the study area writes to ``data/assets/radar_r_north/``,
-``docs/reports/8-radar-hail-north.data.json`` and ``docs/data-cards/radar-north/``.
+``docs/reports/8-radar-hail-north.data.json`` and ``docs/data-cards/radar-north/``. With
+``CRC_RADAR_AREA=texas`` (Stage S) the plants are the whole state's, calibrated as the north
+(``area.CAL_CORE``); the north's three bands keep their plants and the others get the southern bands
+(``SOUTH_BANDS``); outputs go to ``data/assets/radar_r_texas/``,
+``docs/reports/8-radar-hail-texas.data.json`` and ``docs/data-cards/radar-texas/``.
 
 Reads the caches pulled by ``myrorss``, ``mrms`` / ``mrms_isu``, ``daytime`` and ``envfilter``,
 the population tiles, the Storm Events table and the plant table; writes
@@ -396,7 +400,9 @@ def step_env(
     in_mask = np.zeros(len(sw), bool)
     confirmed = np.zeros(len(sw), bool)
     mrms = sw["era"].isin(swaths.MRMS_ERAS).to_numpy()
-    for i in np.flatnonzero(mrms):
+    # only swaths centred in the calibration area's D2 (every swath of the catalogue for the pilot box and
+    # the study area; for the statewide run the fit stays on the north's swaths, S-a)
+    for i in np.flatnonzero(mrms & sw["in_D2"].to_numpy()):
         a, b = cat.start[i], cat.start[i + 1]
         r = sw.at[i, "anchor_row"] + cat.drow[a:b]
         c = sw.at[i, "anchor_col"] + cat.dcol[a:b]
@@ -455,10 +461,11 @@ def plant_table(root: Path) -> tuple[pd.DataFrame, dict]:
     from crc_lab.impacts.build import curve_arguments, plant_parameters
 
     rows = pq.read_table(root / "data/assets/solar_tx.parquet").to_pylist()
+    core = area.CORE  # the loss area (the calibration box FOCUS except for the statewide run)
     rows = [
         r
         for r in rows
-        if FOCUS[1] <= r["latitude"] <= FOCUS[3] and FOCUS[0] <= r["longitude"] <= FOCUS[2]
+        if core[1] <= r["latitude"] <= core[3] and core[0] <= r["longitude"] <= core[2]
     ]
     out = []
     impacts = {}
@@ -624,17 +631,71 @@ def run_sim(
 #: about 0.22-0.28 west of 99 W, 0.19-0.24 from 99 to 96 W, about 0.10 east of 96 W
 BAND_EDGES = (-103.1, -99.0, -96.0, -93.5)
 BAND_BUFFER_DEG = 1.0  # as D1 around the core box (R9)
+NORTH_BANDS = ("B1", "B2", "B3")
+#: [P] Stage S (2026-12-16, decision S-b): core boxes (lon_min, lat_min, lon_max, lat_max) of the bands for
+#: the plants outside the study area, from the MRMS profile of pixels >= 29 mm per km² per year by 1 degree
+#: of longitude (``hail_profile``, box means): south of 31 N about 0.01 west of 104 W, 0.07-0.25 from 104
+#: to 99 W, 0.10-0.12 from 99 to 97 W and about 0.05 east of 97 W; at 31-32.5 N about 0.01-0.08 west of
+#: 104 W. W takes the far west (El Paso to Reeves County, 29-32 N, Texas's border with New Mexico at 32 N);
+#: S1 reaches 32 N so that it holds the two plants west of the study area at 103.1-104 W, north of 31 N.
+SOUTH_BANDS: dict[str, tuple[float, float, float, float]] = {
+    "W": (-106.65, 29.0, -104.0, 32.0),
+    "S1": (-104.0, 25.8, -99.0, 32.0),
+    "S2": (-99.0, 25.8, -97.0, 31.0),
+    "S3": (-97.0, 25.8, -93.5, 31.0),
+}
 
 
 def bands() -> dict[str, tuple[float, float, float, float]]:
-    """Core box of each band (only for the study area; the pilot box is one domain)."""
+    """Core box of each band (the study area's three; with the statewide run also ``SOUTH_BANDS``; the
+    pilot box is one domain). The north's bands span the study area's latitudes in every run."""
     if area.NAME == "focus":
         return {}
-    lat0, lat1 = area.CORE[1], area.CORE[3]
-    return {
+    north = area.AREAS["north"]
+    lat0, lat1 = north[1], north[3]
+    out = {
         f"B{i + 1}": (BAND_EDGES[i], lat0, BAND_EDGES[i + 1], lat1)
         for i in range(len(BAND_EDGES) - 1)
     }
+    if area.NAME == "texas":
+        out |= SOUTH_BANDS
+    return out
+
+
+def assign_bands(
+    plants: pd.DataFrame, cores: dict[str, tuple[float, float, float, float]] | None = None
+) -> pd.Series:
+    """Band of each plant (index of ``plants``). A plant inside the study area takes its north band by
+    longitude, as before Stage S (west edge included, east edge excluded except the last); any other plant
+    the band whose core holds it (west and south edges included, east edge excluded, north edge included).
+    Raises if a plant has no band or, outside the study area, more than one."""
+    cores = bands() if cores is None else cores
+    north = area.AREAS["north"]
+    lat, lon = plants["latitude"].to_numpy(float), plants["longitude"].to_numpy(float)
+    inside = (lat >= north[1]) & (lat <= north[3]) & (lon >= north[0]) & (lon <= north[2])
+    out = pd.Series(np.full(len(plants), None, dtype=object), index=plants.index)
+    for name in NORTH_BANDS:
+        if name not in cores:
+            continue
+        c = cores[name]
+        last = c[2] == BAND_EDGES[-1]
+        sel = inside & (lon >= c[0]) & ((lon <= c[2]) if last else (lon < c[2]))
+        out[sel] = name
+    others = {k: v for k, v in cores.items() if k not in NORTH_BANDS}
+    hits = np.zeros(len(plants), int)
+    for name, c in others.items():
+        sel = ~inside & (lon >= c[0]) & (lon < c[2]) & (lat >= c[1]) & (lat <= c[3])
+        hits += sel
+        out[sel] = name
+    bad = out.isna().to_numpy() | (hits > 1)
+    if bad.any():
+        ids = (
+            plants.loc[bad, "asset_id"].tolist()
+            if "asset_id" in plants
+            else list(np.flatnonzero(bad))
+        )
+        raise ValueError(f"{int(bad.sum())} plants without exactly one band: {ids[:5]}")
+    return out
 
 
 def hail_profile(root: Path) -> dict[str, Any]:
@@ -683,12 +744,36 @@ def hail_profile(root: Path) -> dict[str, Any]:
                 "rate": round(float(rate[np.ix_(rows, in_lon)].mean()), 4),
             }
         )
-    return {
+    out = {
         "measure": "MRMS pixels with daily MESH >= 29 mm (<= 127 mm) per km² per year, MRMS eras",
         "years": round(years, 3),
         "by_longitude": by_lon,
         "by_latitude": by_lat,
     }
+    if area.NAME == "texas":
+
+        def box_rate(box: tuple[float, float, float, float]) -> float:
+            rr = (lat >= box[1]) & (lat <= box[3])
+            cc = (lon >= box[0]) & (lon <= box[2])
+            return round(float(rate[np.ix_(rr, cc)].mean()), 4)
+
+        def by_degree(lat0: float, lat1: float, w0: float, w1: float) -> list[dict[str, float]]:
+            return [
+                {"lon_from": float(w), "lon_to": float(w + 1), "rate": box_rate((w, lat0, min(w + 1, w1), lat1))}
+                for w in np.arange(w0, w1, 1.0)
+            ]  # fmt: skip
+
+        # Stage S: the profiles the southern band edges were read from, and each band's mean rate
+        out["by_longitude_south"] = {
+            "lat": [b[1], 31.0],
+            "rows": by_degree(b[1], 31.0, -107.0, -93.0),
+        }
+        out["by_longitude_far_west"] = {
+            "lat": [31.0, 32.0],
+            "rows": by_degree(31.0, 32.0, -107.0, -102.0),
+        }
+        out["by_band"] = {name: box_rate(core) for name, core in bands().items()}
+    return out
 
 
 def run_bands(
@@ -721,16 +806,13 @@ def run_bands(
     year_losses: dict[str, dict[str, np.ndarray]] = {"v0": {}} | {
         k: {} for k in (alternatives or {})
     }
+    band_of = assign_bands(plants)
     for name, core in bands().items():
         dom = area.grown(core, BAND_BUFFER_DEG)
         swaths.DOMAINS[f"{name}_D0"] = core
         swaths.DOMAINS[f"{name}_D1"] = dom
         sw[f"in_{name}_D1"] = sw["lon"].between(dom[0], dom[2]) & sw["lat"].between(dom[1], dom[3])
-        last = core[2] == BAND_EDGES[-1]
-        sub = plants[
-            (plants["longitude"] >= core[0])
-            & ((plants["longitude"] <= core[2]) if last else (plants["longitude"] < core[2]))
-        ]
+        sub = plants[(band_of == name).to_numpy()]
         row: dict[str, Any] = {
             "band": name,
             "core": list(core),
@@ -799,6 +881,189 @@ def run_bands(
     return out
 
 
+# --- Stage S (statewide run, CRC_RADAR_AREA=texas) -------------------------------------------
+
+
+def calibration_check(root: Path, results: dict[str, Any]) -> dict[str, Any]:
+    """S-a, S-d: the calibration of the statewide run is the north's. The pairs, conversion and filter are
+    computed again from the north's caches (``area.CAL_CORE``, the north's lightning) and must equal the
+    north's files, written by ``CRC_RADAR_AREA=north``; any difference is recorded and printed."""
+    cal = area.CALIBRATION
+    conv_path = root / f"data/assets/radar_r_{cal}/conversion.json"
+    data_path = root / f"docs/reports/8-radar-hail-{cal}.data.json"
+    out: dict[str, Any] = {
+        "area": cal,
+        "label": area.LABELS[cal],
+        "conversion_file": str(conv_path),
+        "data_file": str(data_path),
+    }
+    if conv_path.exists():
+        theirs = json.loads(conv_path.read_text())
+        mine = results["conversion"]
+        out["conversion_equal"] = all(mine[k] == theirs[k] for k in ("levels", "a", "b", "pairs"))
+    if data_path.exists():
+        theirs = json.loads(data_path.read_text())
+        out["env_filter_equal"] = (
+            results["env_filter"]["coefficients"] == theirs["env_filter"]["coefficients"]
+        )
+        out["lightning_main"] = theirs.get("lightning_main")
+    for k in ("conversion_equal", "env_filter_equal"):
+        if out.get(k) is False:
+            print(f"WARNING: the statewide calibration differs from the {cal}'s ({k})")
+    return out
+
+
+def pair_stats(p: pd.DataFrame, conv: convert.Conversion) -> dict[str, Any]:
+    """Counts and quantiles of a pair table, and how its hits (MESH >= 19 mm with a report) fall against
+    ``conv``'s quantile lines: the share of reports at or below each fitted quantile at their MESH (equal
+    to the level if the conversion describes these pairs)."""
+    hits = p[(p["mesh_mm"] >= 19) & (p["report_mm"] > 0)]
+    qs = (0.1, 0.25, 0.5, 0.75, 0.9)
+    m, r = hits["mesh_mm"].to_numpy(float), hits["report_mm"].to_numpy(float)
+    below = conv.quantiles(m) if len(m) else np.zeros((0, len(convert.LEVELS)))
+    return {
+        "pairs": int(len(p)),
+        "hits": int(len(hits)),
+        "mesh_without_report": int(((p["mesh_mm"] >= 19) & (p["report_mm"] <= 0)).sum()),
+        "report_without_mesh": int(((p["mesh_mm"] < 19) & (p["report_mm"] > 0)).sum()),
+        "counts_by_class": pairs.counts_by_class(p),
+        "report_mm_quantiles": {f"{q:g}": round(float(np.quantile(r, q)), 1) for q in qs} if len(r) else {},
+        "mesh_mm_quantiles": {f"{q:g}": round(float(np.quantile(m, q)), 1) for q in qs} if len(m) else {},
+        "median_ratio_report_to_mesh": round(float(np.median(r / m)), 3) if len(m) else None,
+        "share_at_or_below_conversion": {
+            f"{lv:g}": round(float((r <= below[:, j]).mean()), 3) if len(r) else None
+            for j, lv in enumerate(convert.LEVELS)
+        },
+        "own_fit_for_comparison": conversion_summary(p) if len(hits) >= NIGHT_MIN_PAIRS else None,
+    }  # fmt: skip
+
+
+def step_south_check(root: Path, conv: convert.Conversion) -> dict[str, Any]:
+    """S-a check (not a refit): Storm Events hail-report pairs in the masked units of the rest of Texas
+    (outside the study area), built as the north's but without the lightning rule (no lightning is pulled
+    there, S-d), set against the north's conversion beside the north's pairs with and without lightning."""
+    cache = root / "data/cache"
+    doc = popmask.build(cache, area.CORE, popmask.MIN_AREA_KM2)
+    north = area.AREAS["north"]
+    units = np.array(doc["units_r6"], dtype=np.uint64)
+    lat, lon = popmask.cell_centres(units)
+    rest = ~((lat >= north[1]) & (lat <= north[3]) & (lon >= north[0]) & (lon <= north[2]))
+    units = units[rest]
+    p, info = pairs.build(
+        root / "data/cache/mrms-daytime",
+        root / "data/storm-events/events.parquet",
+        units,
+        area.CORE,
+        popmask.RES_UNIT,
+    )
+    p.to_parquet(root / OUT / "pairs_south_no_lightning.parquet", index=False)
+    out: dict[str, Any] = {
+        "what": "masked pairing units (H3 r6) of Texas whose centre lies outside the study area; daytime MRMS and Storm Events hail reports, 2020-10-15 to 2025-12-31; no lightning rule",
+        "units": int(len(units)),
+        "units_area_km2": round(len(units) * __import__("h3").average_hexagon_area(popmask.RES_UNIT, "km^2"), 1),
+        "info": info,
+        "conversion_used": "the north's (lightning-confirmed pairs), S-a; nothing refitted",
+        "south_no_lightning": pair_stats(p, conv),
+    }  # fmt: skip
+    north_none = COMPARE_PAIRS.get("none")
+    if north_none is not None:
+        out["north_no_lightning"] = pair_stats(north_none, conv)
+    main_pairs = root / OUT / "pairs.parquet"
+    if main_pairs.exists():
+        out["north_main"] = pair_stats(pd.read_parquet(main_pairs), conv)
+    return out
+
+
+def band_table(root: Path, results: dict[str, Any]) -> list[dict[str, Any]]:
+    """One row per band: edges, buffer domain, MRMS rate, plants, value, v0 and v1 EAL."""
+    rates = results.get("hail_profile", {}).get("by_band", {})
+    v1_by = {}
+    v1_path = root / OUT / "v1_loss.json"
+    if v1_path.exists():
+        v1_by = (
+            json.loads(v1_path.read_text())["cases"]
+            .get(pv_hail_v1_loss.MAIN, {})
+            .get("by_band", {})
+        )
+    rows = []
+    for b in results["bands"]["bands"]:
+        name = b["band"]
+        rows.append({
+            "band": name,
+            "region": "north study area" if name in NORTH_BANDS else "rest of Texas",
+            "core": b["core"],
+            "domain": b["domain"],
+            "edges_tag": "[P] report 8 §5" if name in NORTH_BANDS else "[P] Stage S, hail_profile",
+            "rate_ge29_per_km2_year": rates.get(name),
+            "plants": b["plants"],
+            "value_usd": b.get("value_usd", 0.0),
+            "library_swaths": b.get("library_swaths"),
+            "v0_eal_usd": b.get("radar_eal_usd", 0.0),
+            "v1_eal_usd": v1_by.get(name),
+        })  # fmt: skip
+    return rows
+
+
+def print_band_table(rows: list[dict[str, Any]]) -> None:
+    print(
+        "band  region            core (W, S, E, N)                 rate   plants  value $B  v0 $M    v1 $M"
+    )
+    for r in rows:
+        c = ", ".join(f"{x:g}" for x in r["core"])
+        v1 = f"{r['v1_eal_usd'] / 1e6:8.1f}" if r["v1_eal_usd"] is not None else "       -"
+        print(
+            f"{r['band']:<5} {r['region']:<17} {c:<33} {r['rate_ge29_per_km2_year'] or 0:6.3f} {r['plants']:6d} "
+            f"{r['value_usd'] / 1e9:9.2f} {r['v0_eal_usd'] / 1e6:7.1f} {v1}"
+        )
+    print(f"total plants {sum(r['plants'] for r in rows)}")
+
+
+def north_reproduction(root: Path, results: dict[str, Any], alt_rows: dict) -> dict[str, Any]:
+    """The study area's plants in the statewide run against the study area's own run (written by
+    ``CRC_RADAR_AREA=north``): per-plant EAL of v0 (band event sets) and of every v1 case."""
+    north_dir = root / "data/assets/radar_r_north"
+    out: dict[str, Any] = {"reference": str(north_dir)}
+    bands_path = north_dir / "plant_loss_bands.parquet"
+    v1_path = north_dir / "v1_loss.json"
+    if not bands_path.exists():
+        out["skipped"] = "no plant_loss_bands.parquet of the study area"
+        return out
+    ref = pd.read_parquet(bands_path).set_index("asset_id")
+    mine = pd.DataFrame(results["bands"]["per_plant"]).set_index("asset_id")
+    mine = mine[mine["band"].isin(NORTH_BANDS)]
+
+    def rel(a: pd.Series, b: pd.Series) -> float:
+        a, b = a.align(b, join="outer")
+        if a.isna().any() or b.isna().any():
+            return math.inf
+        return float(((a - b).abs() / b.abs().clip(lower=1.0)).max())
+
+    out["plants"] = int(len(mine))
+    out["plants_reference"] = int(len(ref))
+    out["same_bands"] = bool(mine["band"].sort_index().equals(ref["band"].sort_index()))
+    out["v0_max_relative_difference"] = rel(mine["radar_eal_usd"], ref["radar_eal_usd"])
+    if v1_path.exists() and alt_rows:
+        ref_cases = json.loads(v1_path.read_text())["cases"]
+        diffs = {}
+        for name, rows_ in alt_rows.items():
+            col = "v1" if name == pv_hail_v1_loss.MAIN else name
+            df = pd.DataFrame(rows_)
+            got = float(df.loc[df["band"].isin(NORTH_BANDS), "eal_usd"].sum())
+            want = ref_cases.get(col, {}).get("eal_usd")
+            diffs[col] = abs(got / want - 1) if want else None
+        out["cases_max_relative_difference"] = max(v for v in diffs.values() if v is not None)
+        out["cases_compared"] = len(diffs)
+        ref_v1 = pd.read_parquet(north_dir / "plant_loss_v1.parquet").set_index("asset_id")
+        main_rows = pd.DataFrame(alt_rows[pv_hail_v1_loss.MAIN]).set_index("asset_id")
+        main_rows = main_rows[main_rows["band"].isin(NORTH_BANDS)]
+        out["v1_plant_max_relative_difference"] = rel(main_rows["eal_usd"], ref_v1["v1_eal_usd"])
+    out["within_1e-9"] = all(
+        out.get(k, 0.0) <= 1e-9
+        for k in ("v0_max_relative_difference", "cases_max_relative_difference", "v1_plant_max_relative_difference")
+    )  # fmt: skip
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
@@ -835,6 +1100,23 @@ def main(argv: list[str] | None = None) -> int:
     t = time.time()
     weights = step_env(root, cat, units, results)
     timings["environment"] = time.time() - t
+    main_domain, main_core = "D1", "D0"
+    if area.NAME != area.CALIBRATION:
+        # Stage S: the one-domain comparison run covers the loss area (the state), while D0-D2 stay the
+        # calibration area's (era map, weight reference); the plants' main loss is their band's
+        main_domain, main_core = "L_D1", "L_D0"
+        for key, box in ((main_core, area.CORE), (main_domain, area.grown(area.CORE, 1.0))):
+            swaths.DOMAINS[key] = box
+            cat.swaths[f"in_{key}"] = cat.swaths["lon"].between(box[0], box[2]) & cat.swaths[
+                "lat"
+            ].between(box[1], box[3])
+        results["loss_domain_boxes"] = {
+            k: list(swaths.DOMAINS[k]) for k in (main_core, main_domain)
+        }
+        results["calibration"] = calibration_check(root, results)
+        t = time.time()
+        results["s_a_check"] = step_south_check(root, conv)
+        timings["s_a_check"] = time.time() - t
     swaths.write(cat, root / OUT)
 
     grid = analysis.grid_of(analysis.day_files(root / "data/cache/mrms")[0])
@@ -848,11 +1130,12 @@ def main(argv: list[str] | None = None) -> int:
         "bridged through GridRad-Severe (decision of 2026-12-13)" if bridged else "climatological"
     )
     lib, sim, sim_s = run_sim(
-        cat, era_main, weights, targets, grid, conv, mrms_years, years=a.years
-    )
+        cat, era_main, weights, targets, grid, conv, mrms_years, years=a.years,
+        domain=main_domain, core=main_core,
+    )  # fmt: skip
     timings["simulation"] = sim_s
     results["event_set"] = {
-        "domain": "D1",
+        "domain": main_domain,
         "synthetic_years": a.years,
         "library_swaths": int(len(lib.anchor)),
         "library_by_era": lib.anchor["era"].value_counts().to_dict(),
@@ -865,7 +1148,7 @@ def main(argv: list[str] | None = None) -> int:
         "plant_pixels": int(sum(1 for k in targets.target if targets.kinds[k] == "plant")),
     }
     t = time.time()
-    description = f"Transposed radar hail swaths, {area.LABEL}, domain D1, {a.years} synthetic years (Stage R)"
+    description = f"Transposed radar hail swaths, {area.LABEL}, domain {main_domain}, {a.years} synthetic years (Stage R)"
     ev, elt, annual, per_plant = events.loss(
         sim,
         targets,
@@ -875,7 +1158,7 @@ def main(argv: list[str] | None = None) -> int:
         description=description,
         provenance={
             "generator": "crc_lab.radar.events",
-            "domain": "D1",
+            "domain": main_domain,
             "years": str(a.years),
             "seed": str(SEED),
             "impact": "pv_plant_hail_v0",
@@ -1003,6 +1286,11 @@ def main(argv: list[str] | None = None) -> int:
         write_year_losses(root, results["bands"].pop("year_losses"), a.years)
         if alt_rows:
             write_v1(root, results, plants, alt_rows)
+        if area.NAME == "texas":
+            results["band_table"] = band_table(root, results)
+            print_band_table(results["band_table"])
+            results["north_reproduction"] = north_reproduction(root, results, alt_rows)
+            print(json.dumps(results["north_reproduction"], indent=1, default=_plain))
         pd.DataFrame(results["bands"]["per_plant"]).to_parquet(
             root / OUT / "plant_loss_bands.parquet", index=False
         )
@@ -1049,9 +1337,12 @@ def main(argv: list[str] | None = None) -> int:
                     {"era_tab": results["era_map"]},
                 )
             )
+        if main_domain != "D1":
+            # statewide run: the domain cases (D0, D2) are the calibration area's, not the plants'
+            cases = [(n, k) for n, k in cases if "domain" not in k]
         for name, kw in cases:
             t = time.time()
-            kw = dict(kw)
+            kw = {"domain": main_domain, "core": main_core} | dict(kw)
             lib2, sim2, _ = run_sim(
                 cat,
                 kw.pop("era_tab", era_main),

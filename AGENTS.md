@@ -158,7 +158,8 @@ none of them).
   downtime tiers), `src/crc_lab/impacts/composite.py` (`just components`: loss by component and hazard per simulated
   year, lost revenue; report 11 via `report11.py`); Stage M: `measures.py` + `measures.json` (`just measures`: avoided loss and
   break-even cost of resilience measures against the composite; `benefit_cost.py` copied from the flood lab, CA-f; report 12 via
-  `report12.py`)
+  `report12.py`); Stage S: `CRC_RADAR_AREA=texas` (whole state, north's calibration and bands plus `SOUTH_BANDS`), `--area texas` for
+  composite and measures, report 13 via `report13.py` (`just statewide`)
 - `docs/algorithms.md` (every calculation: formula, averaging, parameters, weakness; update it when an algorithm
   changes), `docs/plan-radar-loss-and-buildings.md` (draft plan for Phases 7 and 8);
   `src/crc_lab/assets/regional.py` (bias correction per region, the third basis)

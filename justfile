@@ -209,13 +209,26 @@ hail-v1:
     CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r
     uv run python -m crc_lab.impacts.report10
 
-# Stage CA: plants as components, loss by component and hazard, lost revenue, report 11 (after hail-v1, tornado --extent texas --centred, wind-indicative; seconds)
-components:
-    uv run python -m crc_lab.impacts.composite
+# Stage CA: plants as components, loss by component and hazard, lost revenue, report 11 (after hail-v1, tornado --extent texas --centred, wind-indicative; seconds).
+# area=texas: the statewide run (after radar-r-texas), into data/assets/composite_texas/ for report 13
+components area="north":
+    uv run python -m crc_lab.impacts.composite --area {{area}}
 
-# Stage M: resilience measures against the CA composite, avoided loss and break-even cost, report 12 (after radar-r-north with the measure cases, and components; about a minute)
-measures:
-    uv run python -m crc_lab.impacts.measures
+# Stage M: resilience measures against the CA composite, avoided loss and break-even cost, report 12 (after radar-r-north with the measure cases, and components; about a minute).
+# area=texas: the statewide run (after components texas), into data/assets/measures_texas/ for report 13
+measures area="north":
+    uv run python -m crc_lab.impacts.measures --area {{area}}
+
+# Stage S: Stage R for the whole state with the north's calibration and bands, v0 and every v1 case per band, no
+# sensitivities (after radar-r-north, whose files are the reproduction check's reference, and joint)
+radar-r-texas:
+    CRC_RADAR_AREA=texas uv run python -m crc_lab.radar.stage_r --quick
+
+# Stage S: statewide hail v1, composite and measures, report 13 (radar-r-texas, components texas, measures texas)
+statewide: radar-r-texas
+    uv run python -m crc_lab.impacts.composite --area texas
+    uv run python -m crc_lab.impacts.measures --area texas
+    uv run python -m crc_lab.impacts.report13
 
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
