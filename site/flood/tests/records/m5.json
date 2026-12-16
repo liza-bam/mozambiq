@@ -1,0 +1,1050 @@
+{
+ "checks": [
+  {
+   "figures": [],
+   "name": "synthetic_tests",
+   "note": "25 passed in 0.28s",
+   "passed": true,
+   "proposed": false,
+   "rule": "the M5 synthetic tests pass (tests/flood/test_m5_domain.py: domain cut, terrain correction bounds, 2-year flow, normal and gradually varied flow depth, burning and continuity, Overpass parsing, ridge detector, reconciliation, crest profiles, decisions); counted: tests failed, with pytest's exit code 0",
+   "threshold": 0,
+   "unit": "tests failed",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "domain_recorded",
+   "note": "6140 km\u00b2, bounds [32.1413, -24.9196, 33.5121, -23.4904]",
+   "passed": true,
+   "proposed": false,
+   "rule": "the domain polygon holds Ch\u00f3kw\u00e8, Guij\u00e1 and the Macarretane barrage, both upstream ends (Combomune and the Massingir tailwater, as snapped to the centreline) and the downstream end, and not Xai-Xai (count of places missed, Xai-Xai counted as missed when inside)",
+   "threshold": 0,
+   "unit": "places",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "terrain_corrected",
+   "note": "mean change over the domain -0.23 m",
+   "passed": true,
+   "proposed": false,
+   "rule": "the vegetation and building correction lowers some domain pixels and raises none (pixels lowered; 0 would mean no correction)",
+   "threshold": "> 0, and no pixel raised",
+   "unit": "pixels",
+   "value": 1031235
+  },
+  {
+   "figures": [],
+   "name": "channel_continuous",
+   "note": "centreline 323.6 km, 55,281 pixels burned",
+   "passed": true,
+   "proposed": false,
+   "rule": "the burned channel joins Combomune, the Massingir tailwater and the downstream end in one 8-connected part (1 = joined)",
+   "threshold": 1,
+   "unit": "",
+   "value": 1
+  },
+  {
+   "figures": [],
+   "name": "channel_depth_solved",
+   "note": "3 of 329 nodes flagged",
+   "passed": true,
+   "proposed": true,
+   "rule": "share of solved nodes (about 1 km apart) where the gradually varied flow depth is subcritical and below the cap (flagged: Froude 1 or more, or capped)",
+   "threshold": 0.1,
+   "unit": "share of nodes",
+   "value": 0.009
+  },
+  {
+   "figures": [],
+   "name": "structures_have_source_and_decision",
+   "note": "606 rows",
+   "passed": true,
+   "proposed": false,
+   "rule": "every structure in the table has a source and a decision (FR-10; rows missing either)",
+   "threshold": 0,
+   "unit": "rows",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "weirs_above_floodplain",
+   "note": "22 carried as weirs",
+   "passed": true,
+   "proposed": false,
+   "rule": "every structure carried as a line weir stands above the floodplain on both sides in the DEM profiles (median crest minus the higher side; rows at or below 0 m)",
+   "threshold": 0,
+   "unit": "rows",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "dikes_above_floodplain",
+   "note": "plan fallback taken: two variants, without dikes and with a uniform 2 m dike along lines to be set in M8; DEM-only ridges are listed for review",
+   "passed": null,
+   "proposed": false,
+   "rule": "traced dikes stand above the floodplain in the profiles",
+   "threshold": "not judged: no dike is traced in OpenStreetMap inside the domain",
+   "unit": "",
+   "value": null
+  },
+  {
+   "figures": [],
+   "name": "benchmark_not_shipped",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "no FABDEM file, figure or table is written under docs/ or site/ (files leaked)",
+   "threshold": 0,
+   "unit": "files",
+   "value": 0
+  }
+ ],
+ "created_at": "2026-12-16T17:39:11Z",
+ "figures": [
+  "docs/flood/figures/m5/m5_domain.png",
+  "docs/flood/figures/m5/m5_terrain_difference.png",
+  "docs/flood/figures/m5/m5_channel_profile.png",
+  "docs/flood/figures/m5/m5_cross_profiles.png",
+  "docs/flood/figures/m5/m5_structures.png",
+  "docs/flood/figures/m5/m5_structure_table.png",
+  "docs/flood/figures/m5/m5_q2.png"
+ ],
+ "id": "m5",
+ "inputs": [
+  {
+   "bytes": 1008298,
+   "path": "$FLOOD_CACHE/mozambique/m5/geoglows/daily_120711461.csv",
+   "sha256": "aab9e2ca303339537fc62f307b64407e498da968b34598e3c0d857bbd9a9454f",
+   "url": "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120711461?format=csv"
+  },
+  {
+   "bytes": 1013985,
+   "path": "$FLOOD_CACHE/mozambique/m5/geoglows/daily_120623292.csv",
+   "sha256": "6d95fc0600323705136955b4f10bbf89aff1b28ef26d3bc1c3965687967493d5",
+   "url": "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120623292?format=csv"
+  },
+  {
+   "bytes": 1022520,
+   "path": "$FLOOD_CACHE/mozambique/m5/geoglows/daily_120691550.csv",
+   "sha256": "8289cb923867f01893c0bc37e8c395a49e1db5cec174ae9f8d5c17aa690d0ad0",
+   "url": "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120691550?format=csv"
+  },
+  {
+   "bytes": 40697577,
+   "path": "$FLOOD_CACHE/mozambique/glo30/Copernicus_DSM_COG_10_S26_00_E032_00_DEM.tif",
+   "sha256": "058d9dc602483cac665cf8a09dbbcbe86ebc8688fc615a243ef37e5c6b79a030",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S26_00_E032_00_DEM/Copernicus_DSM_COG_10_S26_00_E032_00_DEM.tif"
+  },
+  {
+   "bytes": 11361258,
+   "path": "$FLOOD_CACHE/mozambique/glo30/Copernicus_DSM_COG_10_S26_00_E033_00_DEM.tif",
+   "sha256": "cdb332c430df8545b20c3d97f3081d4d698e11c30af38194ed56ba41e884cea6",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S26_00_E033_00_DEM/Copernicus_DSM_COG_10_S26_00_E033_00_DEM.tif"
+  },
+  {
+   "bytes": 44693889,
+   "path": "$FLOOD_CACHE/mozambique/glo30/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif",
+   "sha256": "d97a5a006c8c400f7b8910082f4af2c5a1210472a53b9fb4161688edc5060957",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E032_00_DEM/Copernicus_DSM_COG_10_S25_00_E032_00_DEM.tif"
+  },
+  {
+   "bytes": 48066752,
+   "path": "$FLOOD_CACHE/mozambique/glo30/Copernicus_DSM_COG_10_S25_00_E033_00_DEM.tif",
+   "sha256": "b618b095b8428462813916abade9488be1c63fac182039fefec97d886a14bae4",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S25_00_E033_00_DEM/Copernicus_DSM_COG_10_S25_00_E033_00_DEM.tif"
+  },
+  {
+   "bytes": 43552653,
+   "path": "$FLOOD_CACHE/mozambique/glo30/Copernicus_DSM_COG_10_S24_00_E032_00_DEM.tif",
+   "sha256": "40ed223af7872a691f135e0d0642dbbf50763de48328cd46a741936fbb2829c3",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S24_00_E032_00_DEM/Copernicus_DSM_COG_10_S24_00_E032_00_DEM.tif"
+  },
+  {
+   "bytes": 46774231,
+   "path": "$FLOOD_CACHE/mozambique/glo30/Copernicus_DSM_COG_10_S24_00_E033_00_DEM.tif",
+   "sha256": "189e6e3909e3d3a7c82fbf4fd6aa1c7364bdeb5a3cf8a36ad1271dd64f38b855",
+   "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S24_00_E033_00_DEM/Copernicus_DSM_COG_10_S24_00_E033_00_DEM.tif"
+  },
+  {
+   "bytes": 130565928,
+   "path": "$FLOOD_CACHE/mozambique/m5/worldcover/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif",
+   "sha256": "746352176fe22e4ebb0dc573808af47186d25843bc3b36c0056bfa4d06865cf9",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif"
+  },
+  {
+   "bytes": 38549691,
+   "path": "$FLOOD_CACHE/mozambique/m5/worldcover/ESA_WorldCover_10m_2021_v200_S27E033_Map.tif",
+   "sha256": "a7af3c058e8ee610a99bf21004e1eb4b9f93f5b96f51adaa3ffa45639b527dbf",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E033_Map.tif"
+  },
+  {
+   "bytes": 129443590,
+   "path": "$FLOOD_CACHE/mozambique/m5/worldcover/ESA_WorldCover_10m_2021_v200_S24E030_Map.tif",
+   "sha256": "626416ba75a573f9299cedec6afd8501ae3ffe11807960be3a7168bd049548e8",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24E030_Map.tif"
+  },
+  {
+   "bytes": 104178366,
+   "path": "$FLOOD_CACHE/mozambique/m5/worldcover/ESA_WorldCover_10m_2021_v200_S24E033_Map.tif",
+   "sha256": "8c9f0e038c931c0c96a478c9d7685350b625c748d6ecfd2559a78d71f0347a6e",
+   "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24E033_Map.tif"
+  },
+  {
+   "bytes": 122208574,
+   "path": "$FLOOD_CACHE/mozambique/m5/glad/2020_20S_030E.tif",
+   "sha256": "e73ef00e426a55b036ba2ac8c60f0f45611adbab943f63fb49cfa4845959592b",
+   "url": "https://gladxfer.umd.edu/users/Potapov/GLCLUC2020/Forest_height_2020/2020_20S_030E.tif"
+  },
+  {
+   "bytes": 1857683785,
+   "path": "$FLOOD_CACHE/mozambique/m5/sword/SWORD_v16_gpkg.zip",
+   "sha256": "127117884f5dd825f93ce6fba994c68da3b0fb7df0bb7bb5f7ec4aa20c1af1d6",
+   "url": "https://zenodo.org/api/records/10013982/files/SWORD_v16_gpkg.zip/content"
+  },
+  {
+   "bytes": 1510120,
+   "path": "$FLOOD_CACHE/mozambique/m5/osm/structures.json",
+   "sha256": "440a33cfa3f136858442ca5d40c9d6153bc860521ab56ea1ad9ee38d3705d3a0",
+   "url": "https://overpass-api.de/api/interpreter"
+  },
+  {
+   "bytes": 8990373,
+   "path": "$FLOOD_CACHE/mozambique/jrc/RP500/ID153_S20_E30_RP500_depth.tif",
+   "sha256": "eb52b7de4c713700f64001d5b0078c76d81b5878dd2d4c8cf673588da5aa75df",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP500/ID153_S20_E30_RP500_depth.tif"
+  },
+  {
+   "bytes": 8405661,
+   "path": "$FLOOD_CACHE/mozambique/jrc/RP100/ID153_S20_E30_RP100_depth.tif",
+   "sha256": "c336ff749e77be445fad2a9d74f49cf08e28973297b6c9bf97d78a500b7887d7",
+   "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/RP100/ID153_S20_E30_RP100_depth.tif"
+  }
+ ],
+ "notes": [
+  "Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.",
+  "Crest levels are read from GLO-30 after the correction (30 m pixels): every crest level is a placeholder, not a survey; narrow crests are averaged down.",
+  "Widths are SWORD max_width (bars and islands included) smoothed over about 5 km; on much of the Limpopo they are close to the wetted width at mean flow, and many nodes carry exactly 42 m (numbers.channel.*.nodes_width_42), which the SWORD product description does not explain. With the GEOGLOWS 2-year flow in channels this narrow the gradually varied flow depths are large (numbers.channel); they are an upper estimate tied to the width and the placeholder roughness. M8 tunes channel depth within a logged range.",
+  "GEOGLOWS v2 routes runoff without reservoirs: the Elefantes flow below Massingir is unregulated in the simulation.",
+  "The structure table and the domain polygon derive from OpenStreetMap (ODbL) and the JRC maps (ODbL per the publisher README; CC BY 4.0 on the JRC catalogue): they are shared under ODbL with attribution.",
+  "FABDEM (CC BY-NC-SA 4.0) is benchmark-only (requirements section 6): its comparison numbers are in this record, its figure stays in the cache. The M5 brief allowed FABDEM as the correction; requirements section 6 lists it as non-commercial and benchmark-only, so the requirements were followed and the correction is built from WorldCover and GLAD. Share-alike: any terrain or map adapted from FABDEM would have to be released under CC BY-NC-SA 4.0 (non-commercial, same licence), which is why no FABDEM-derived raster or figure is committed.",
+  "Neal et al. 2021 was read at abstract level; the full text refused automated access (HTTP 403 on Wiley and the University of Bristol portal)."
+ ],
+ "numbers": {
+  "benchmark_fabdem": {
+   "archive_sha256": "402e9de30c849a7e8aab8e8d12ca8cc6a19d04d774da46f3561b00daf93fe283",
+   "corrected_minus_fabdem": {
+    "area_km2": 6153.4,
+    "changed_area_km2": 6054.3,
+    "changed_pixels": 6965489,
+    "changed_share": 0.9839,
+    "max_m": 14.09,
+    "mean_m": 0.021,
+    "mean_where_changed_m": 0.022,
+    "min_m": -20.64,
+    "percentiles_m": {
+     "1": -2.772,
+     "25": -0.241,
+     "5": -0.939,
+     "50": 0.007,
+     "75": 0.324,
+     "95": 1.099,
+     "99": 1.865
+    },
+    "pixels": 7079580,
+    "rmse_m": 0.736,
+    "std_m": 0.736
+   },
+   "corrected_minus_fabdem_rp100": {
+    "area_km2": 3032.6,
+    "changed_area_km2": 2933.7,
+    "changed_pixels": 3378049,
+    "changed_share": 0.9674,
+    "max_m": 14.09,
+    "mean_m": -0.028,
+    "mean_where_changed_m": -0.029,
+    "min_m": -20.64,
+    "percentiles_m": {
+     "1": -2.282,
+     "25": -0.237,
+     "5": -0.765,
+     "50": -0.017,
+     "75": 0.191,
+     "95": 0.831,
+     "99": 1.61
+    },
+    "pixels": 3491946,
+    "rmse_m": 0.635,
+    "std_m": 0.634
+   },
+   "figure_in_cache": "$FLOOD_CACHE/mozambique/m5/benchmark/m5_fabdem_difference.png",
+   "glo30_minus_fabdem": {
+    "area_km2": 6153.4,
+    "changed_area_km2": 6054.3,
+    "changed_pixels": 6965490,
+    "changed_share": 0.9839,
+    "max_m": 14.09,
+    "mean_m": 0.252,
+    "mean_where_changed_m": 0.256,
+    "min_m": -17.9,
+    "percentiles_m": {
+     "1": -0.969,
+     "25": -0.153,
+     "5": -0.559,
+     "50": 0.093,
+     "75": 0.518,
+     "95": 1.552,
+     "99": 2.549
+    },
+    "pixels": 7079580,
+    "rmse_m": 0.75,
+    "std_m": 0.707
+   },
+   "glo30_minus_fabdem_rp100": {
+    "area_km2": 3032.6,
+    "changed_area_km2": 2933.7,
+    "changed_pixels": 3378048,
+    "changed_share": 0.9674,
+    "max_m": 14.09,
+    "mean_m": 0.089,
+    "mean_where_changed_m": 0.092,
+    "min_m": -17.9,
+    "percentiles_m": {
+     "1": -1.108,
+     "25": -0.203,
+     "5": -0.612,
+     "50": 0.0,
+     "75": 0.246,
+     "95": 1.122,
+     "99": 2.405
+    },
+    "pixels": 3491946,
+    "rmse_m": 0.654,
+    "std_m": 0.648
+   },
+   "members": [
+    "S26E032_FABDEM_V1-2.tif",
+    "S26E033_FABDEM_V1-2.tif",
+    "S25E032_FABDEM_V1-2.tif",
+    "S25E033_FABDEM_V1-2.tif",
+    "S24E032_FABDEM_V1-2.tif",
+    "S24E033_FABDEM_V1-2.tif"
+   ],
+   "shipped": false
+  },
+  "channel": {
+   "burned_pixels": 55281,
+   "centreline_km": 323.6,
+   "elefantes": {
+    "bank_filled_nodes": 0,
+    "capped_nodes": 0,
+    "critical_nodes": 0,
+    "depth_m": {
+     "max": 13.79,
+     "median": 5.82,
+     "min": 4.58
+    },
+    "flows_m3s": [
+     1033.7
+    ],
+    "gvf_converged": true,
+    "gvf_iterations": 38,
+    "length_km": 86.3,
+    "node_spacing_m": 196.9,
+    "nodes": 440,
+    "nodes_max_width_42": 6,
+    "nodes_width_42": 6,
+    "solved_nodes": 89,
+    "surface_drop_m": 39.57,
+    "wetted_width_median_m": 94.0,
+    "width_filled_nodes": 0,
+    "width_m": {
+     "max": 150.0,
+     "median": 94.0,
+     "min": 42.0
+    }
+   },
+   "limpopo": {
+    "bank_filled_nodes": 0,
+    "capped_nodes": 3,
+    "critical_nodes": 0,
+    "depth_m": {
+     "max": 30.0,
+     "median": 12.81,
+     "min": 2.11
+    },
+    "flows_m3s": [
+     1813.8,
+     2443.3
+    ],
+    "gvf_converged": true,
+    "gvf_iterations": 38,
+    "length_km": 237.3,
+    "node_spacing_m": 197.8,
+    "nodes": 1194,
+    "nodes_max_width_42": 99,
+    "nodes_width_42": 99,
+    "solved_nodes": 240,
+    "surface_drop_m": 68.74,
+    "wetted_width_median_m": 105.0,
+    "width_filled_nodes": 0,
+    "width_m": {
+     "max": 1337.0,
+     "median": 94.0,
+     "min": 42.0
+    }
+   }
+  },
+  "cut": [
+   {
+    "step": 7,
+    "what": "old channels after Spaliviero et al. 2014",
+    "why": "cut line taken first: the paper is not in the project's literature list (docs/research/mozambique-flood-literature.md) and was not obtained; mapping its channels needs the paper's figures"
+   }
+  ],
+  "domain": {
+   "area_km2": 6139.9,
+   "bounds": [
+    32.1413,
+    -24.9196,
+    33.5121,
+    -23.4904
+   ],
+   "contains": {
+    "Ch\u00f3kw\u00e8": true,
+    "Guij\u00e1": true,
+    "Macarretane barrage": true,
+    "downstream": true,
+    "upstream_elefantes": true,
+    "upstream_limpopo": true
+   },
+   "contains_xai_xai": false,
+   "decision": "default domain of requirements section 7 kept; Xai-Xai not included (owner, 16 Dec 2026); Q6 stays open, deferred to M8",
+   "ends": {
+    "downstream": {
+     "lat": -24.75813912915993,
+     "lon": 33.49932159616168,
+     "node_id": 12430000090505,
+     "place": "last main-stem node west of 33.5 E"
+    },
+    "upstream_elefantes": {
+     "lat": -23.881279837188032,
+     "lon": 32.150189055766354,
+     "node_id": 12440300010791,
+     "place": "Massingir tailwater (first node below the SWORD dam reach)"
+    },
+    "upstream_limpopo": {
+     "lat": -23.50321933228514,
+     "lon": 32.46102168251379,
+     "node_id": 12450100080331,
+     "place": "Combomune"
+    }
+   },
+   "jrc_grid": {
+    "north": -23.299599999987905,
+    "pixels": [
+     2401,
+     1921
+    ],
+    "west": 31.999584688856416
+   },
+   "points": [
+    {
+     "lat": -23.49833333,
+     "lon": 32.46972222,
+     "name": "Combomune",
+     "role": "upstream end, Limpopo",
+     "source": "Wikidata Q5150937, coordinate of the settlement (the gauge site itself was not found in OSM or Wikidata)",
+     "tag": "S"
+    },
+    {
+     "lat": -23.9065,
+     "lon": 32.1615,
+     "name": "Massingir Dam",
+     "role": "upstream end, Elefantes (tailwater)",
+     "source": "centre of EMSR857 AOI 12 'Massingir Dam' (32.138 to 32.185 E, 23.949 to 23.864 S), Copernicus EMS activation record",
+     "tag": "S"
+    },
+    {
+     "lat": -24.3965,
+     "lon": 32.885,
+     "name": "Macarretane barrage",
+     "role": "structure on the main stem",
+     "source": "centre of EMSR857 AOI 11 'Barragem de Macarretane' (32.859 to 32.911 E, 24.420 to 24.373 S)",
+     "tag": "S"
+    },
+    {
+     "lat": -24.524926,
+     "lon": 33.003681,
+     "name": "Ch\u00f3kw\u00e8",
+     "role": "town, right bank",
+     "source": "OpenStreetMap node 2130849762 (place=town)",
+     "tag": "S"
+    },
+    {
+     "lat": -24.5015,
+     "lon": 33.0262,
+     "name": "Guij\u00e1",
+     "role": "village, left bank",
+     "source": "OpenStreetMap node 561058033 (place=village, name 'Guija')",
+     "tag": "S"
+    }
+   ],
+   "sword_reaches": {
+    "confluence": 12430000195,
+    "elefantes": [
+     12440300043,
+     12440300033,
+     12440300024,
+     12440300011,
+     12440100021,
+     12440100011,
+     12440100235,
+     12440100225,
+     12440100215,
+     12440100205
+    ],
+    "limpopo": [
+     12450100111,
+     12450100101,
+     12450100091,
+     12450100081,
+     12450100071,
+     12450100061,
+     12450100051,
+     12450100041,
+     12450100031,
+     12450100021,
+     12450100011,
+     12450100266,
+     12430000195,
+     12430000185,
+     12430000175,
+     12430000165,
+     12430000154,
+     12430000145,
+     12430000135,
+     12430000125,
+     12430000115,
+     12430000105,
+     12430000095,
+     12410000085,
+     12410000075
+    ]
+   }
+  },
+  "flows": {
+   "elefantes_tailwater": {
+    "candidates_mean_m3s": {
+     "120411965": 0.01,
+     "120623292": 91.48,
+     "120631608": 6.03,
+     "120664893": 91.45
+    },
+    "first_day": "1940-01-01",
+    "first_year": 1940,
+    "last_day": "2026-12-01",
+    "last_year": 2025,
+    "mean_flow_m3s": 91.5,
+    "path": "$FLOOD_CACHE/mozambique/m5/geoglows/daily_120623292.csv",
+    "q2_gumbel_m3s": 1186.6,
+    "q2_median_m3s": 1033.7,
+    "retrieved_at": "2026-12-16T17:13:21Z",
+    "river_id": 120623292,
+    "url": "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120623292?format=csv",
+    "years": 86
+   },
+   "limpopo_below_confluence": {
+    "candidates_mean_m3s": {
+     "120305504": 0.01,
+     "120367069": 0.02,
+     "120373726": 0.01,
+     "120551775": 0.32,
+     "120600030": 0.32,
+     "120691550": 233.74
+    },
+    "first_day": "1940-01-01",
+    "first_year": 1940,
+    "last_day": "2026-12-01",
+    "last_year": 2025,
+    "mean_flow_m3s": 233.7,
+    "path": "$FLOOD_CACHE/mozambique/m5/geoglows/daily_120691550.csv",
+    "q2_gumbel_m3s": 2899.8,
+    "q2_median_m3s": 2443.3,
+    "retrieved_at": "2026-12-16T17:22:17Z",
+    "river_id": 120691550,
+    "url": "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120691550?format=csv",
+    "years": 86
+   },
+   "limpopo_combomune": {
+    "candidates_mean_m3s": {
+     "120347048": 0.02,
+     "120375334": 0.03,
+     "120378658": 0.02,
+     "120398625": 0.02,
+     "120423586": 0.02,
+     "120438563": 0.03,
+     "120440227": 0.04,
+     "120445217": 0.03,
+     "120496805": 0.06,
+     "120711461": 132.99
+    },
+    "first_day": "1940-01-01",
+    "first_year": 1940,
+    "last_day": "2026-12-01",
+    "last_year": 2025,
+    "mean_flow_m3s": 133.0,
+    "path": "$FLOOD_CACHE/mozambique/m5/geoglows/daily_120711461.csv",
+    "q2_gumbel_m3s": 2116.4,
+    "q2_median_m3s": 1813.8,
+    "retrieved_at": "2026-12-16T17:19:01Z",
+    "river_id": 120711461,
+    "url": "https://geoglows.ecmwf.int/api/v2/retrospectivedaily/120711461?format=csv",
+    "years": 86
+   }
+  },
+  "flows_source": "GEOGLOWS ECMWF Streamflow Service, v2 retrospective simulation (REST API v2, service version 2.3.0), CC BY 4.0; not GloFAS, so Q13 is not touched",
+  "imagery": "no imagery was traced: OSM holds the Macarretane barrage, the canals and the roads; no dike is mapped in OSM inside the domain, so the plan's fallback is taken and DEM-only ridges are listed for a review against imagery",
+  "not_obtained": [],
+  "osm": {
+   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+   "osm_base": "2026-12-16T17:02:06Z",
+   "retrieved_at": "2026-12-16T17:03:50Z"
+  },
+  "peak_rss_mb": 2755.4,
+  "seconds": 64.1,
+  "structures": {
+   "barrage": {
+    "crest_m": 33.54,
+    "decision": "line weir at the DEM crest (placeholder); gates not modelled",
+    "height_m": 0.4,
+    "id": "osm-way-44166539",
+    "source": "OpenStreetMap"
+   },
+   "by_found_and_decision": {
+    "DEM only": {
+     "listed for review against imagery; not in the model": 295
+    },
+    "both": {
+     "excluded: canal banks not raised in the DEM; conveyance not modelled": 3,
+     "excluded: no profile on the terrain": 2,
+     "excluded: not raised enough in the DEM to act as an embankment": 12,
+     "line weir at the DEM crest (placeholder)": 8,
+     "line weir at the DEM crest (placeholder); gates not modelled": 2,
+     "line weir at the DEM crest of the canal bank (placeholder)": 7
+    },
+    "traced only": {
+     "excluded: canal banks not raised in the DEM; conveyance not modelled": 132,
+     "excluded: no crest above the ground on both sides in the DEM": 3,
+     "excluded: no profile on the terrain": 31,
+     "excluded: not raised enough in the DEM to act as an embankment": 106,
+     "line weir at the DEM crest (placeholder); gates not modelled": 5
+    }
+   },
+   "by_kind": {
+    "canal": 151,
+    "dam_or_weir": 10,
+    "dem_ridge": 295,
+    "railway": 35,
+    "road": 115
+   },
+   "carried_as_weirs": 22,
+   "dem_candidates": 306,
+   "fallback_variants": true,
+   "osm_elements": 521,
+   "osm_rivers_dropped": 41,
+   "rows": 606,
+   "traced_dikes": 0
+  },
+  "synthetic_tests": {
+   "failed": 0,
+   "passed": 25,
+   "returncode": 0,
+   "summary": "25 passed in 0.28s"
+  },
+  "terrain": {
+   "canopy_mean_m_where_tree": 0.89,
+   "corrected_minus_glo30": {
+    "domain": {
+     "area_km2": 6153.4,
+     "changed_area_km2": 896.8,
+     "changed_pixels": 1031235,
+     "changed_share": 0.1457,
+     "max_m": 0.0,
+     "mean_m": -0.23,
+     "mean_where_changed_m": -1.581,
+     "min_m": -11.42,
+     "percentiles_m": {
+      "1": -4.195,
+      "25": 0.0,
+      "5": -1.715,
+      "50": 0.0,
+      "75": 0.0,
+      "95": 0.0,
+      "99": 0.0
+     },
+     "pixels": 7079580,
+     "rmse_m": 0.822,
+     "std_m": 0.789
+    },
+    "domain_built": {
+     "area_km2": 134.7,
+     "changed_area_km2": 101.8,
+     "changed_pixels": 117273,
+     "changed_share": 0.7558,
+     "max_m": 0.0,
+     "mean_m": -0.997,
+     "mean_where_changed_m": -1.319,
+     "min_m": -10.0,
+     "percentiles_m": {
+      "1": -5.479,
+      "25": -1.478,
+      "5": -3.44,
+      "50": -0.585,
+      "75": -0.012,
+      "95": 0.0,
+      "99": 0.0
+     },
+     "pixels": 155165,
+     "rmse_m": 1.587,
+     "std_m": 1.235
+    },
+    "domain_tree": {
+     "area_km2": 3298.9,
+     "changed_area_km2": 818.9,
+     "changed_pixels": 941461,
+     "changed_share": 0.2482,
+     "max_m": 0.0,
+     "mean_m": -0.402,
+     "mean_where_changed_m": -1.618,
+     "min_m": -11.42,
+     "percentiles_m": {
+      "1": -5.0,
+      "25": 0.0,
+      "5": -2.631,
+      "50": 0.0,
+      "75": 0.0,
+      "95": 0.0,
+      "99": 0.0
+     },
+     "pixels": 3793115,
+     "rmse_m": 1.093,
+     "std_m": 1.017
+    },
+    "jrc_rp100_extent": {
+     "area_km2": 3032.6,
+     "changed_area_km2": 202.5,
+     "changed_pixels": 232885,
+     "changed_share": 0.0667,
+     "max_m": 0.0,
+     "mean_m": -0.118,
+     "mean_where_changed_m": -1.764,
+     "min_m": -11.42,
+     "percentiles_m": {
+      "1": -3.6,
+      "25": 0.0,
+      "5": -0.465,
+      "50": 0.0,
+      "75": 0.0,
+      "95": 0.0,
+      "99": 0.0
+     },
+     "pixels": 3491946,
+     "rmse_m": 0.651,
+     "std_m": 0.64
+    }
+   },
+   "glo30_missing_in_domain": 0,
+   "grid": {
+    "d_deg": 0.0002777777777777778,
+    "north": -23.480416666666667,
+    "pixel_m_ns_ew": [
+     30.89,
+     28.17
+    ],
+    "pixels": [
+     5218,
+     5008
+    ],
+    "west": 32.13125
+   },
+   "kept_traced_share_of_domain": 0.0156,
+   "lowered_share_of_domain": 0.1457,
+   "masked_share_of_domain": {
+    "built": 0.0219,
+    "target": 0.5529,
+    "tree": 0.5358,
+    "unreached": 0.0
+   }
+  },
+  "timing_s": {
+   "benchmark": 3.2,
+   "channel": 1.0,
+   "domain": 3.3,
+   "figures": 13.1,
+   "flows": 0.1,
+   "structures": 24.9,
+   "terrain_correct": 5.3,
+   "terrain_read": 11.3
+  }
+ },
+ "parameters": [
+  {
+   "name": "domain_period",
+   "source": "the largest JRC map, so the domain holds every mapped extent",
+   "tag": "I",
+   "value": 500
+  },
+  {
+   "name": "buffer_m",
+   "source": "margin around the centreline and the wet area; not tuned",
+   "tag": "P",
+   "value": 2000.0
+  },
+  {
+   "name": "wet_reach_m",
+   "source": "wet pixels kept up to this distance from the centreline",
+   "tag": "P",
+   "value": 25000.0
+  },
+  {
+   "name": "downstream_lon",
+   "source": "east edge of the M3 Ch\u00f3kw\u00e8 box (page_mozambique.CHOKWE), so the scored footprint lies inside the domain",
+   "tag": "I",
+   "value": 33.5
+  },
+  {
+   "name": "limpopo_start_reach",
+   "source": "SWORD v16 reach upstream of Combomune",
+   "tag": "S",
+   "value": 12450100111
+  },
+  {
+   "name": "olifants_start_reach",
+   "source": "SWORD v16 Massingir reservoir reach",
+   "tag": "S",
+   "value": 12440300043
+  },
+  {
+   "name": "worldcover_share_min",
+   "source": "share of 10 m pixels of a class for a 30 m pixel to be corrected",
+   "tag": "P",
+   "value": 0.5
+  },
+  {
+   "name": "grow_px",
+   "source": "pixels added around corrected areas for their edges",
+   "tag": "P",
+   "value": 1
+  },
+  {
+   "name": "fill_search_px",
+   "source": "largest inverse-distance search, about 3 km",
+   "tag": "P",
+   "value": 100
+  },
+  {
+   "name": "built_max_m",
+   "source": "largest lowering of a built-up pixel",
+   "tag": "P",
+   "value": 10.0
+  },
+  {
+   "name": "keep_traced",
+   "source": "WorldCover counts roads as built-up; correcting them removes embankments",
+   "tag": "I",
+   "value": "OSM roads, railways, canals, dams and weirs, grown by 1 pixel"
+  },
+  {
+   "name": "glad_codes_above",
+   "source": "GLAD forest height: values 0 to 60 m, 101 to 103 water, snow, no data (glad.umd.edu/dataset/gedi)",
+   "tag": "S",
+   "value": 60.0
+  },
+  {
+   "name": "manning_channel",
+   "source": "channel roughness; no source read; M8 tunes channel depth within a logged range",
+   "tag": "P",
+   "value": 0.035
+  },
+  {
+   "name": "max_depth_m",
+   "source": "cap on the solved depth",
+   "tag": "P",
+   "value": 30.0
+  },
+  {
+   "name": "bank_band_m",
+   "source": "band beyond the half width read as bank",
+   "tag": "P",
+   "value": [
+    30.0,
+    120.0
+   ]
+  },
+  {
+   "name": "bank_window_nodes",
+   "source": "running median over SWORD nodes (about 200 m apart)",
+   "tag": "P",
+   "value": 11
+  },
+  {
+   "name": "bank_mean_nodes",
+   "source": "running mean after the non-increasing fit, about 20 km: shorter windows leave flat steps where the uniform-flow depth runs to the cap",
+   "tag": "P",
+   "value": 101
+  },
+  {
+   "name": "width_source",
+   "source": "bank-to-bank width including bars and islands, nearer the bankfull channel of a sand-bed river than the wetted width at mean flow (SWORD width, also reported)",
+   "tag": "I",
+   "value": "SWORD max_width"
+  },
+  {
+   "name": "width_window_nodes",
+   "source": "running median of the width, about 5 km",
+   "tag": "P",
+   "value": 25
+  },
+  {
+   "name": "solve_every_nodes",
+   "source": "energy equation solved about every 1 km",
+   "tag": "P",
+   "value": 5
+  },
+  {
+   "name": "min_slope",
+   "source": "smallest bankfull surface slope kept",
+   "tag": "P",
+   "value": 2e-05
+  },
+  {
+   "name": "q2_rule",
+   "source": "the 2-year flow is exceeded in half the years; wet season Nov to Mar",
+   "tag": "I",
+   "value": "median of annual maxima of daily flow, hydrological year from 1 October"
+  },
+  {
+   "name": "detector_window_px",
+   "source": "white top-hat window, about 600 m",
+   "tag": "P",
+   "value": 21
+  },
+  {
+   "name": "detector_rel_min_m",
+   "source": "smallest relative elevation of a ridge pixel",
+   "tag": "P",
+   "value": 1.0
+  },
+  {
+   "name": "detector_min_length_m",
+   "source": "shortest candidate",
+   "tag": "P",
+   "value": 1000.0
+  },
+  {
+   "name": "detector_min_elongation",
+   "source": "least ratio of spreads along and across",
+   "tag": "P",
+   "value": 4.0
+  },
+  {
+   "name": "reconcile_tol_px",
+   "source": "about 60 m",
+   "tag": "P",
+   "value": 2.0
+  },
+  {
+   "name": "reconcile_match_share",
+   "source": "share of a line near a candidate to count as found by both",
+   "tag": "P",
+   "value": 0.5
+  },
+  {
+   "name": "profile_step_m",
+   "source": "",
+   "tag": "P",
+   "value": 250.0
+  },
+  {
+   "name": "crest_half_m",
+   "source": "crest searched within this of the line",
+   "tag": "P",
+   "value": 45.0
+  },
+  {
+   "name": "plain_band_m",
+   "source": "floodplain level band each side",
+   "tag": "P",
+   "value": [
+    150.0,
+    400.0
+   ]
+  },
+  {
+   "name": "dike_min_m",
+   "source": "least height for a dike or canal bank to be carried",
+   "tag": "P",
+   "value": 0.5
+  },
+  {
+   "name": "road_min_m",
+   "source": "least height for a road or railway to be carried",
+   "tag": "P",
+   "value": 1.0
+  },
+  {
+   "name": "fallback_dike_m",
+   "source": "plan M5 fallback: a uniform 2 m dike",
+   "tag": "S",
+   "value": 2.0
+  }
+ ],
+ "passed": null,
+ "schema": "flood_lab/0.1",
+ "software": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
+  "python": "3.12.11"
+ },
+ "stage": "M5",
+ "tables": {
+  "channel_nodes": {
+   "path": "site/flood/data/mozambique/m5_channel_nodes.csv",
+   "rows": 1634,
+   "sha256": "a1196fdab17e844cdf17af37d195f638fad1bce2946278935e93676469be648c"
+  },
+  "domain_geojson": {
+   "path": "site/flood/data/mozambique/m5_domain.geojson",
+   "sha256": "d2ab71a9ab18d80fb6bf64c4298a9adce1aedcb411e8f948f737f750027d898d"
+  },
+  "rasters_in_cache": {
+   "burned": {
+    "path": "$FLOOD_CACHE/mozambique/m5/out/m5_terrain_burned.tif",
+    "sha256": "8f614acbd2ced224becb689bbd8b3a8152d77e61998db10f7b3a2ce6268692e3"
+   },
+   "corrected": {
+    "path": "$FLOOD_CACHE/mozambique/m5/out/m5_terrain_corrected.tif",
+    "sha256": "b2ac4414297b59e675b0544c9d4afe9f01ed7f62d7fe42c65e2d804c646ab7e3"
+   },
+   "domain_mask": {
+    "path": "$FLOOD_CACHE/mozambique/m5/out/m5_domain_mask.tif",
+    "sha256": "c518111e5d96703211b368afc8bdda00c5554da00000a3a7d4a3051495ddc108"
+   },
+   "glo30": {
+    "path": "$FLOOD_CACHE/mozambique/m5/out/m5_terrain_glo30.tif",
+    "sha256": "14b0bb4245a7c7a2637b7550e1cd7d1753829de103319cebae53b249183489c7"
+   }
+  },
+  "structure_lines_in_cache": {
+   "note": "OSM geometry (ODbL), kept in the cache for M8",
+   "path": "$FLOOD_CACHE/mozambique/m5/out/m5_structures.geojson"
+  },
+  "structures": {
+   "path": "site/flood/data/mozambique/m5_structures.csv",
+   "rows": 606,
+   "sha256": "02737a80114839f117285c2ad95f294bb604b2e232c68cbcd8b14fb69072730c"
+  }
+ },
+ "title": "Mozambique: Ch\u00f3kw\u00e8 domain, corrected terrain, channel and structures"
+}

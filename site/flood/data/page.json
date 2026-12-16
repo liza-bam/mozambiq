@@ -1903,6 +1903,13 @@
     "verdict": "pass"
    },
    {
+    "checks": 9,
+    "id": "m5",
+    "stage": "M5",
+    "title": "Mozambique: Chókwè domain, corrected terrain, channel and structures",
+    "verdict": "not judged"
+   },
+   {
     "checks": 22,
     "id": "v-plausibility",
     "stage": "B2a",
@@ -1982,7 +1989,7 @@
     "level": "facts checked",
     "second_reader": null,
     "stage": "M3",
-    "title": "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)"
+    "title": "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033; M5 adds S24 E032 and S24 E033)"
    },
    {
     "facts": {
@@ -2012,7 +2019,7 @@
    },
    {
     "facts": {
-     "confirmed": 7,
+     "confirmed": 8,
      "differs": 0,
      "not applicable": 0,
      "not checked": 1
@@ -2022,6 +2029,19 @@
     "second_reader": null,
     "stage": "M2",
     "title": "ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)"
+   },
+   {
+    "facts": {
+     "confirmed": 6,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 2
+    },
+    "id": "fabdem-v1-2",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M5",
+    "title": "FABDEM v1-2 (benchmark-only): tile archive S30E030-S20E040"
    },
    {
     "facts": {
@@ -2083,6 +2103,19 @@
    },
    {
     "facts": {
+     "confirmed": 6,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 2
+    },
+    "id": "geoglows-v2-retrospective",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M5",
+    "title": "GEOGLOWS ECMWF Streamflow Service v2, retrospective daily flow (Limpopo and Elefantes reaches)"
+   },
+   {
+    "facts": {
      "confirmed": 8,
      "differs": 0,
      "not applicable": 1,
@@ -2106,6 +2139,19 @@
     "second_reader": null,
     "stage": "M2",
     "title": "GHSL GHS-POP R2023A, epoch 2025, 3 arc-seconds, WGS84 (Mozambique tiles)"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "glad-forest-height-2020",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M5",
+    "title": "GLAD Global Land Cover and Land Use Change 2000-2020: forest height 2020 (tile 20S_030E)"
    },
    {
     "facts": {
@@ -2412,6 +2458,19 @@
    },
    {
     "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 1,
+     "not checked": 0
+    },
+    "id": "osm-overpass-chokwe",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M5",
+    "title": "OpenStreetMap ways in the Chókwè domain box (dikes, dams and weirs, canals and drains, roads, railways, rivers) via Overpass"
+   },
+   {
+    "facts": {
      "confirmed": 12,
      "differs": 1,
      "not applicable": 1,
@@ -2539,6 +2598,19 @@
     "second_reader": null,
     "stage": "F0",
     "title": "Williams et al. 2025; Bor et al. 2026; Karagiannakis et al. 2025"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
+    },
+    "id": "sword-v16",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M5",
+    "title": "SWOT River Database (SWORD) v16, Africa reaches and nodes (Limpopo and Elefantes)"
    },
    {
     "facts": {

@@ -2,12 +2,12 @@
 
 # Data card: ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)
 
-Level of check (FS7): **facts checked: 1 confirmed, 6 read with no claim, 1 not checked**. Facts read from the primary source on 2026-12-15 in stage M2: 7 confirmed, 0 differs, 1 not checked, 0 not applicable. Of the confirmed, 6 had no claim in the requirements to confirm: they were read from the source and are shown as "read, no claim".
+Level of check (FS7): **facts checked: 2 confirmed, 6 read with no claim, 1 not checked**. Facts read from the primary source on 2026-12-15 in stage M2: 8 confirmed, 0 differs, 1 not checked, 0 not applicable. Of the confirmed, 6 had no claim in the requirements to confirm: they were read from the source and are shown as "read, no claim".
 
 | | |
 | --- | --- |
 | Publisher | European Space Agency (ESA WorldCover consortium) |
-| Used for | FR-5 |
+| Used for | FR-5, FR-9 |
 | Licence | Not read again in M2. (not checked) |
 | Coverage in space | Global land; the tiles over Mozambique are listed with their checksums in the M2 record (numbers.source\_worldcover.ledger). (read, no claim) |
 | Coverage in time | Imagery of 2021 (the product year). (read, no claim) |
@@ -35,6 +35,7 @@ Claimed is what docs/flood/requirements.md says; observed is what the primary so
 | Coverage in time | – | Imagery of 2021 (the product year). | read, no claim | <https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif> | – |
 | Release | – | Version v200 (the 2021 map). | read, no claim | <https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif> | – |
 | Checksum | – | SHA-256 and size of each tile as downloaded are in the M2 record (numbers.source\_worldcover.ledger); tiles were deleted after aggregation. | read, no claim | <https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E030_Map.tif> | – |
+| m5 use | a vegetation and building correction of GLO-30 (plan M5 step 2) | M5 reads classes 10 (tree cover) and 50 (built-up) from tiles S27E030, S27E033, S24E030 and S24E033 (held under mozambique/m5/worldcover/, SHA-256 in the M5 record) as shares of each 1 arc-second pixel; a pixel with half or more of either is corrected. | confirmed | <https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24E033_Map.tif> | Tree cover in WorldCover is not canopy height: GLAD forest height bounds how far a tree pixel is lowered. |
 
 ### Passages
 
@@ -77,5 +78,11 @@ Claimed is what docs/flood/requirements.md says; observed is what the primary so
 <details><summary>Passage: Checksum</summary>
 
 <pre>see the M2 record</pre>
+
+</details>
+
+<details><summary>Passage: m5 use</summary>
+
+<pre>HTTP 200, 104178366 bytes, Last-Modified: Wed, 26 Oct 2022 12:39:48 GMT (download of 16 Dec 2026)</pre>
 
 </details>

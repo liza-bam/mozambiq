@@ -1,0 +1,96 @@
+id = "sword-v16"
+title = "SWOT River Database (SWORD) v16, Africa reaches and nodes (Limpopo and Elefantes)"
+publisher = "Altenau, Pavelsky, Durand et al. (University of North Carolina), on Zenodo"
+checked_on = "2026-12-16"
+stage = "M5"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-9"]
+known_biases = "Widths are wetted widths at mean flow taken from GRWL (Landsat), not bankfull widths; on the sand-bed Limpopo they are much narrower than the banks. Node water-surface elevations come from MERIT Hydro and are not used. Reaches below the Elefantes confluence carry type 5 (unreliable topology); Massingir and Macarretane are type 4 (dam). The Changane is not in the database inside the box."
+
+[[fact]]
+name = "identifier"
+claimed = "satellite river-width data for the channel width (requirements section 7)"
+observed = "SWORD v16, Zenodo record 10013982 (DOI 10.5281/zenodo.10013982), published 2023-08-01; file SWORD_v16_gpkg.zip, layers af_sword_reaches_v16 and af_sword_nodes_v16."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "title 'SWOT River Database (SWORD)', version 'v16', publication_date '2023-08-01', doi '10.5281/zenodo.10013982' (Zenodo API, 16 Dec 2026)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://zenodo.org/api/records/10013982/files/SWORD_v16_gpkg.zip/content; the Africa layers read inside the archive through GDAL /vsizip/."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "files: SWORD_v16_gpkg.zip 1857683785 bytes md5:0a3a43cc22429f25f05e7199eca9060b"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = ""
+observed = "CC BY 4.0 (Zenodo record licence field)."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "'license': {'id': 'cc-by-4.0'}"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Reaches: reach_id, width, max_width, wse, slope (m/km), facc, dist_out, rch_id_up, rch_id_dn, type, river_name and others; nodes: node_id, reach_id, x, y, width, max_width, wse, dist_out and others."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "pyogrio.read_info: nodes fields ['x' 'y' 'node_id' 'node_len' 'reach_id' 'wse' 'wse_var' 'width' 'width_var' 'facc' ... 'max_width' ...]; reaches ['x' 'y' 'reach_id' 'reach_len' 'n_nodes' 'wse' ... 'slope' 'dist_out' ... 'rch_id_up' 'rch_id_dn' ... 'type' 'river_name' ...]"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global rivers about 30 m wide and wider; in the M5 box the Limpopo main stem and the Olifants (Elefantes) from the Massingir reservoir, reaches about 10 km and nodes about 200 m apart."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "41 reaches meet the box 32.0 to 33.5 E, 25.0 to 23.4 S (read 16 Dec 2026)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Static centrelines; widths from GRWL (Landsat at mean flow)."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "The product description PDF in the archive was not read for dates."
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "v16 (2023-08-01). A later version was not looked for."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "'version': 'v16'"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "MD5 from Zenodo matches the download; SHA-256 below."
+outcome = "confirmed"
+source_url = "https://zenodo.org/api/records/10013982"
+passage = "md5 SWORD_v16_gpkg.zip = 0a3a43cc22429f25f05e7199eca9060b (local)"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m5/sword/SWORD_v16_gpkg.zip"
+url = "https://zenodo.org/api/records/10013982/files/SWORD_v16_gpkg.zip/content"
+bytes = 1857683785
+sha256 = "127117884f5dd825f93ce6fba994c68da3b0fb7df0bb7bb5f7ec4aa20c1af1d6"
+fetched_at = "2026-12-16T16:59:20Z"
