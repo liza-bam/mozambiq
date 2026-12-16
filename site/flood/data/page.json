@@ -1896,6 +1896,13 @@
     "verdict": "not judged"
    },
    {
+    "checks": 9,
+    "id": "m3",
+    "stage": "M3",
+    "title": "Mozambique: JRC flood maps scored against EMSR857 at Chókwè",
+    "verdict": "pass"
+   },
+   {
     "checks": 22,
     "id": "v-plausibility",
     "stage": "B2a",
@@ -1953,15 +1960,28 @@
    },
    {
     "facts": {
-     "confirmed": 0,
+     "confirmed": 5,
      "differs": 0,
      "not applicable": 0,
-     "not checked": 8
+     "not checked": 3
+    },
+    "id": "copernicus-dem-glo30",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M3",
+    "title": "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
     },
     "id": "copernicus-ems-emsr857",
     "level": "facts checked",
     "second_reader": null,
-    "stage": "M1",
+    "stage": "M3",
     "title": "Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)"
    },
    {
