@@ -71,7 +71,7 @@
     </div>
 
     <!-- 3. How often, how much -->
-    <div class="scrolly-step" data-rp="default" data-view="country" data-chart="1">
+    <div class="scrolly-step" id="chapter-3" data-rp="default" data-view="country" data-chart="1">
       <div class="scrolly-card">
         <p class="kicker">Chapter 3 · How often, how much</p>
         <h2>A rarer flood reaches more land, but less than you might expect</h2>
@@ -83,53 +83,67 @@
     </div>
 
     <!-- 4. Chókwè and Guijá -->
-    <div class="scrolly-step" data-rp="default" data-view="chokwe">
+    <div class="scrolly-step" id="chapter-4" data-rp="default" data-view="chokwe">
       <div class="scrolly-card">
         <p class="kicker">Chapter 4 · A closer look</p>
         <h2 id="chokwe-title"></h2>
         <p id="chokwe-text"></p>
       </div>
     </div>
-    <div class="scrolly-step" data-rp="sat" data-view="chokwe" data-layer="satellite">
+    <div class="scrolly-step" id="chapter-4-satellite" data-rp="sat" data-view="chokwe" data-layer="satellite">
       <div class="scrolly-card">
         <p class="kicker">Chapter 4 · Against the satellite</p>
         <h2>How the map compares with the 2026 flood</h2>
         <p id="sat-text"></p>
-        <ul class="tiles" id="sat-tiles"></ul>
         <ul class="sat-legend" id="sat-legend"></ul>
+      </div>
+    </div>
+    <div class="scrolly-step" data-rp="sat" data-view="chokwe" data-layer="satellite">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 4 · Against the satellite</p>
+        <p id="sat-match"></p>
+        <ul class="tiles" id="sat-tiles"></ul>
         <p class="fine" id="sat-links"></p>
       </div>
     </div>
 
     <!-- 5. What this map leaves out -->
-    <div class="scrolly-step" data-rp="default" data-view="country">
+    <div class="scrolly-step" id="chapter-5" data-rp="default" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 5 · What this map leaves out</p>
         <h2>Read it as a screen, not a forecast</h2>
         <ul class="limits" id="limits"></ul>
       </div>
     </div>
+    <div class="scrolly-step" data-rp="default" data-view="country">
+      <div class="scrolly-card">
+        <p class="kicker">Chapter 5 · What this map leaves out</p>
+        <ul class="limits" id="limits-more"></ul>
+      </div>
+    </div>
 
     <!-- 6. How it was made -->
-    <div class="scrolly-step" data-rp="default" data-view="chokwe">
+    <div class="scrolly-step" id="chapter-6" data-rp="default" data-view="chokwe">
       <div class="scrolly-card wide">
         <p class="kicker">Chapter 6 · How it was made</p>
         <h2>One call to Climate Risk Commons. Checked pixel by pixel.</h2>
         <p id="crc-text"></p>
+        <p class="wide-only" id="crc-more"></p>
         <ul class="tiles" id="crc-tiles"></ul>
-        <details class="code" id="crc-code"><summary>Show the code</summary><div id="crc-code-body"></div></details>
-        <p class="fine" id="crc-links"></p>
+        <details class="code" id="crc-code"><summary>Show the code</summary><div id="crc-code-body"></div><div class="narrow-only" id="crc-more-narrow"></div></details>
+        <p class="fine wide-only" id="crc-links"></p>
       </div>
     </div>
 
     <!-- 7. What comes next -->
-    <div class="scrolly-step" data-rp="default" data-view="country">
+    <div class="scrolly-step" id="chapter-7" data-rp="default" data-view="country">
       <div class="scrolly-card">
         <p class="kicker">Chapter 7 · What comes next</p>
         <h2>From where the water goes to who is in its way</h2>
         <p>People, buildings and cropland inside these floods, counted for the whole country. Later stages model the Limpopo around Chókwè in detail.</p>
         <ul class="tiles" id="exposure"></ul>
         <p class="fine" id="exposure-note"></p>
+        <details class="limits-of" id="exposure-limits" hidden><summary>Limits of these counts</summary><ul id="exposure-caveats"></ul></details>
         <a class="btn" href="../">Explore the flood map yourself</a>
       </div>
     </div>

@@ -70,8 +70,8 @@
     if (SAT) {
       const s = SAT.scores, iv = SAT.intervals;
       $("sat-text").innerHTML = `On ${esc(day(SAT.acquired))}, ${esc(SAT.sensors.join(", "))} radar imaged the flood for the ${esc(SAT.service)}. `
-        + `Along the stretch of the Limpopo it mapped (${pct(SAT.share_of_box)} of this box), the satellite saw <b>${int(SAT.observed_km2)} km²</b> under water. `
-        + `Of the seven published maps, the flood that comes once in <b>${SAT.period}</b> years matches it best: it covers <b>${pct(s.hit_rate)}</b> of what the satellite saw flooded, `
+        + `Along the stretch of the Limpopo it mapped (${pct(SAT.share_of_box)} of this box), the satellite saw <b>${int(SAT.observed_km2)} km²</b> under water.`;
+      $("sat-match").innerHTML = `Of the ${L.periods.length} published maps, the flood that comes once in <b>${SAT.period}</b> years matches it best: it covers <b>${pct(s.hit_rate)}</b> of what the satellite saw flooded, `
         + `but also floods land the satellite saw dry, <b>${pct(s.false_alarm_ratio)}</b> of the map's flood there.`;
       const tiles = [
         [s.csi.toFixed(2), `agreement (critical success index; 95% range ${iv.csi.low.toFixed(2)}–${iv.csi.high.toFixed(2)})`],
@@ -87,13 +87,22 @@
       $("sat-text").innerHTML = `<span class="placeholder">[P] The satellite comparison appears here once the page generator writes it.</span>`;
     }
   }
-  $("limits").innerHTML = M.limitations.map((l) => `<li>${esc(l)}</li>`).join("");
+  // chapter 5 spreads the limitations over two steps, so that each card fits a phone screen
+  {
+    const li = (l) => `<li>${esc(l)}</li>`, half = Math.ceil(M.limitations.length / 2);
+    $("limits").innerHTML = M.limitations.slice(0, half).map(li).join("");
+    $("limits-more").innerHTML = M.limitations.slice(half).map(li).join("");
+  }
 
   {
     const sdk = M.versions["crc-sdk (M1)"];
     $("crc-text").textContent = `Every flood depth in this story comes from the ${jrc.short} (${jrc.provider}). Climate Risk Commons reads them with the single call below, `
-      + `and a second, independent reader of the published files returned the same depths. Reading the whole country through Climate Risk Commons is slow, so the maps and figures here are drawn from those same published files `
+      + `and a second, independent reader of the published files returned the same depths.`;
+    // on phones this paragraph and the links move into "Show the code", so that the card fits the screen
+    const more = `Reading the whole country through Climate Risk Commons is slow, so the maps and figures here are drawn from those same published files `
       + `by that independent reader, and generated from them and the stage records: none is typed by hand.`;
+    $("crc-more").textContent = more;
+    $("crc-more-narrow").innerHTML = `<p>${esc(more)}</p>`;
     const tiles = [["1", "call to crc-sdk"], [sdk, "crc-sdk version"]];
     if (M.crc) tiles.push([int(M.crc.matched_pixels), "pixels matched"], [day(M.crc.checked_on), "checked on"]);
     else tiles.push(["[P]", "pixels matched (from the check record)"], [day(M.built_at), "page data built"]);
@@ -101,8 +110,10 @@
     $("crc-code-body").innerHTML = M.crc
       ? `<pre><code>${esc(M.crc.call)}</code></pre><p class="fine">The call as it ran, written by the page generator.</p>`
       : `<p class="placeholder">[P] The exact call appears here once the page generator writes it from the code that ran.</p>`;
-    $("crc-links").innerHTML = `Built with Climate Risk Commons · <a href="${esc(M.how_computed)}" target="_blank" rel="noopener">How computed ↗</a> · `
+    const links = `Built with Climate Risk Commons · <a href="${esc(M.how_computed)}" target="_blank" rel="noopener">How computed ↗</a> · `
       + `<a href="${esc(M.generator)}" target="_blank" rel="noopener">The generator ↗</a> · <a href="../../flood/tests/">Test gallery</a>`;
+    $("crc-links").innerHTML = links;
+    $("crc-more-narrow").innerHTML += `<p class="fine">${links}</p>`;
   }
   {
     const E = M.exposure || { status: "placeholder", stage: "M2", items: [
@@ -113,10 +124,13 @@
       if (v == null && it.note) return `<li title="${esc(it.note)}"><span class="n">–</span><span class="k">${esc(it.label)}: not computed</span></li>`;
       return `<li><span class="n${v == null ? " p" : ""}">${v == null ? "[P]" : int(v)}</span><span class="k">${esc(it.label)}</span></li>`;
     }).join("");
+    // a one-line caption; the caveats and the notes of items not computed go into "Limits of these counts"
+    const limits = [...(E.caveats || []), ...E.items.filter((it) => it.note).map((it) => it.note)];
     $("exposure-note").textContent = E.status === "placeholder"
       ? `Placeholders: these counts come with stage ${E.stage} of the study.`
-      : [`In water once in ${RP.default} years (stage ${E.stage}).`, ...(E.caveats || []),
-        ...E.items.filter((it) => it.note).map((it) => it.note)].join(" ");
+      : `In water once in ${RP.default} years, from stage ${E.stage} of the study.`;
+    $("exposure-caveats").innerHTML = limits.map((l) => `<li>${esc(l)}</li>`).join("");
+    $("exposure-limits").hidden = E.status === "placeholder" || !limits.length;
   }
   $("sources").innerHTML = [...new Set(L.layers.map((l) => l.source_id))].map((id) => {
     const s = sources.get(id);
