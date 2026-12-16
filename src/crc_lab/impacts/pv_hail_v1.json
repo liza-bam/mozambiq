@@ -1,0 +1,225 @@
+{
+  "schema": "pv-hail-curve/v1",
+  "as_of": "2026-12-15",
+  "curve_id": "pv_plant_hail_v1",
+  "hazard_input": {
+    "name": "hail_diameter_obs_mm",
+    "unit": "mm",
+    "note": "observed hail size (converted from MESH in Stage R), as v0"
+  },
+  "tags": {
+    "[S]": "read at the source (research checks named in 'source')",
+    "[L]": "literature review, not opened",
+    "[I]": "inferred or arithmetic",
+    "[P]": "placeholder or proposal: no source"
+  },
+  "impact_physics": {
+    "ke_diameter_exponent": {
+      "value": 3.5,
+      "tag": "[S]",
+      "source": "v0 spec (docs/requirements-hail-impact-v0.md), as v0"
+    },
+    "mass_diameter_exponent": {
+      "value": 3,
+      "tag": "[I]",
+      "source": "a sphere of constant density"
+    },
+    "reference_ball": {
+      "diameter_mm": 25,
+      "speed_ms": 23,
+      "energy_j": 2,
+      "tag": "[S]",
+      "source": "IEC 61215-2 MQT 17: 25 mm ice ball at 23.0 m/s, about 2.0 J (run 5 #48)"
+    },
+    "terminal_speed_rule": {
+      "value": "v_t(D) = 23.0 * (D/25)^0.25 m/s",
+      "tag": "[I]",
+      "source": "the reference ball and the energy and mass exponents (KE = m v^2/2, so v ~ D^((3.5-3)/2))"
+    },
+    "stone_drift_factor": {
+      "value": 1,
+      "range": [
+        0.5,
+        1
+      ],
+      "tag": "[P]",
+      "source": "a stone's horizontal speed as a share of the station gust (3-s, 10 m); no source"
+    },
+    "unstowed_tilt_deg": {
+      "value": 0,
+      "tag": "[P]",
+      "source": "as v0: an unstowed tracker taken as flat (night stow and most daytime hail)"
+    },
+    "wind_stow_tilt_deg": {
+      "value": 0,
+      "tag": "[P]",
+      "source": "wind stow taken as flat; makers' wind-stow angles differ"
+    }
+  },
+  "inelastic": {
+    "at_75_deg": {
+      "value": 0.69,
+      "tag": "[S]",
+      "source": "kWh/GroundWork SRA 2025: the elastic cos^2 model 'underestimates the energy delivered to a sensor ... under angled impacts by up to 69% at 75°' (run 2 #43, run 5 #74); a lab sensor, not a module"
+    },
+    "reading": {
+      "value": "delivered = elastic x (1 + 0.69 s(psi))",
+      "tag": "[P]",
+      "source": "'underestimates by 69%' read as 1.69 times the elastic value at 75°; the other reading (elastic = 31% of delivered, x3.2) is a sensitivity"
+    },
+    "shape": {
+      "value": "s(psi) = min(1, (sin psi / sin 75°)^2), psi the angle of incidence from the module normal",
+      "tag": "[P]",
+      "source": "no source for the angle dependence below 75°"
+    },
+    "alternative_factor_at_75_deg": {
+      "value": 2.226,
+      "tag": "[I]",
+      "source": "1/(1-0.69) - 1: the other reading"
+    },
+    "check": {
+      "value": "2.0 mm glass, 75 mm hail, 40 mph, 75° into the wind: 36% elastic against 84% inelastic (RETC probabilities)",
+      "tag": "[S]",
+      "source": "run 5 #73: a cross-check, not fitted; RETC and Kiwa breakage tables differ"
+    }
+  },
+  "glass_classes": {
+    "glass_glass_2_0": {
+      "base": "glass_glass_2.0",
+      "energy_factor": 1,
+      "tag": "[S]",
+      "source": "Kiwa PVEL 2023-2026 Hail Stress Sequence, the v0 table"
+    },
+    "glass_backsheet_3_2": {
+      "base": "glass_backsheet_3.2",
+      "energy_factor": 1,
+      "tag": "[S]",
+      "source": "Kiwa PVEL, the v0 table"
+    },
+    "glass_glass_3_2_2_0": {
+      "base": "glass_backsheet_3.2",
+      "energy_factor": 1.7,
+      "tag": "[S] preliminary",
+      "source": "kWh SRA p. 11: 3.2/2.0 glass-glass 'withstanding around 1.7x more impact energy than a 3.2mm glass/polymer backsheet module' (run 2 #73; preliminary, GroundWork)"
+    },
+    "glass_glass_4_0": {
+      "base": "glass_backsheet_3.2",
+      "energy_factor": 3,
+      "range": [
+        2,
+        5
+      ],
+      "tag": "[P]",
+      "source": "no energy ratio published; Erthos (vendor, 30 modules) at 112 J: 3.2/backsheet 57%, 4.0/2.0 about 10% (run 2 #72) shows the order only"
+    }
+  },
+  "vintage_rule": {
+    "value": "2.0/2.0 glass-glass for plants first online in 2021 or later, 3.2 mm glass-backsheet before (as v0)",
+    "tag": "[I]"
+  },
+  "p_stow": {
+    "structure": {
+      "value": "P(alert issued) x P(lead time >= time needed) x P(actuation succeeds)",
+      "tag": "[L]",
+      "source": "review §A5 (requirement V4)"
+    },
+    "triggers": {
+      "nws_warning": {
+        "pod": 0.931,
+        "lead_ge_min": {
+          "15": 0.766,
+          "30": 0.471,
+          "45": 0.166
+        },
+        "tag": "[S] vendor",
+        "source": "Xweather validation 9 Nov 2026, NWS warnings column, 3,659 SPC severe-hail reports Jan-Jun 2026, 30-mile buffer (run 3 #92)"
+      },
+      "mrms_mesh_1in": {
+        "pod": 0.833,
+        "lead_ge_min": {
+          "15": 0.722,
+          "30": 0.595,
+          "45": 0.452
+        },
+        "tag": "[S] vendor",
+        "source": "same table, MRMS MESH 1 in+ column (run 3 #92)"
+      },
+      "vendor_alert": {
+        "pod": 0.992,
+        "lead_ge_min": {
+          "15": 0.959,
+          "30": 0.905,
+          "45": 0.829
+        },
+        "tag": "[S] vendor",
+        "source": "same table, Xweather column (run 3 #92); vendor's own validation"
+      }
+    },
+    "main_trigger": {
+      "value": "nws_warning",
+      "tag": "[P]",
+      "source": "VDE tier 1 is NWS watches and warnings (run 3 #91); every plant can have it"
+    },
+    "lead_share_reading": {
+      "value": "the 'at least N min' shares are read as shares of detected reports",
+      "tag": "[I]",
+      "source": "the page gives them beside POD; if they are shares of all reports, p_stow is lower"
+    },
+    "time_needed_min": {
+      "value": 10,
+      "range": [
+        5,
+        18
+      ],
+      "tag": "[P]",
+      "source": "rotation 2 to 15+ min (VDE, Nextracker ≤2 min) plus about 3 min polling and signalling (one site, Johnson County) [S] run 3 #88, #98, #100; the value inside the range is [P]"
+    },
+    "actuation": {
+      "value": 0.98,
+      "range": [
+        0.9,
+        0.999
+      ],
+      "tag": "[P]",
+      "source": "share of modules that reach stow once commanded; evidence: Johnson County 6 of 6 by controller status, Fort Bend 3 plants with one motor fault leaving about 40 modules unstowed [S] run 3 #100-#103; no rate published"
+    }
+  },
+  "stow": {
+    "stow_tilt_deg": {
+      "value": 60,
+      "tag": "[P]",
+      "source": "as v0; 52° at Fort Bend [S], 50-75° maximum tilt (VDE) [S] run 2 #46"
+    },
+    "direction": {
+      "value": "uniform",
+      "tag": "[P]",
+      "source": "the face's direction relative to the wind is unknown (Fort Bend stow direction unknown, run 2); VDE asks for 'away from the wind' where possible"
+    }
+  },
+  "rules": {
+    "hail_first": {
+      "tag": "[S]",
+      "source": "VDE: hail stow over wind stow where the maker allows (run 2 #46); one Arkansas operator (run 3 #105)"
+    },
+    "wind_first": {
+      "trigger_ms": 16.7,
+      "tag": "[S]",
+      "source": "Sandia's modelled sensor strategies, peak 30 to 37.3 mph; 37.3 mph = 16.7 m/s (run 2 #16)"
+    },
+    "main": {
+      "value": "hail_first",
+      "tag": "[P]",
+      "source": "decision J-c: two cases, not a probability; hail first is VDE's recommendation"
+    }
+  },
+  "module_cost_share": {
+    "value": 0.4,
+    "tag": "[P]",
+    "source": "as v0"
+  },
+  "gust_given_hail": {
+    "value": "MRMS-era table of report 9 (gust given MESH, all classes pooled): share below the 25-kt floor, quantiles of the peaks",
+    "tag": "[D] J-b",
+    "source": "decision J-b, 2026-12-15; below the floor taken as uniform from 0 to 13.2 m/s [P]"
+  }
+}

@@ -204,6 +204,11 @@ joint-site:
 stamp-updated *flags:
     uv run python tools/stamp_updated.py {{flags}}
 
+# Stage V: hail damage v1 beside v0 on the study-area event set, report 10 (after joint; runs Stage R north, ~15 min)
+hail-v1:
+    CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r
+    uv run python -m crc_lab.impacts.report10
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area
@@ -373,6 +378,18 @@ flood-c0:
 # local copy). Pass e.g. `--area gaza` or `--pieces 5`.
 flood-m1 *args:
     uv run --extra flood python -m flood_lab.checks.m1_jrc_hazard {{args}}
+    uv run python -m flood_lab.gallery
+
+# Mozambique M2: exposure by province (GHSL people, Open Buildings, WorldCover cropland) on the JRC
+# maps. Fetch first with `just flood-m2 --fetch ghsl,buildings,worldcover` (chunks, raw files deleted)
+flood-m2 *args:
+    uv run --extra flood python -m flood_lab.checks.m2_exposure {{args}}
+    uv run python -m flood_lab.gallery
+
+# Mozambique M3: the JRC maps scored against the EMSR857 extents at Chókwè (CSI, hit rate, false
+# alarm ratio, bias, FSS; block bootstrap), with a GLO-30 terrain-fill baseline. `--fetch` first
+flood-m3 *args:
+    uv run --extra flood python -m flood_lab.checks.m3_chokwe_score {{args}}
     uv run python -m flood_lab.gallery
 
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)

@@ -1,5 +1,5 @@
 {
- "built_at":"2026-12-15T12:29:44+00:00",
+ "built_at":"2026-12-15T22:48:31+00:00",
  "versions":{
   "crc-sdk":"1.2.0",
   "crc-framework":"1.2.0"
@@ -968,6 +968,34 @@
    }
   }
  ],
+ "gust_given_hail_mrms":{
+  "events":3801,
+  "share_below_floor":0.3478,
+  "peak_quantiles_ms":{
+   "q10":14.4,
+   "q25":15.95,
+   "q50":18.55,
+   "q75":22.64,
+   "q90":26.38,
+   "q95":28.81,
+   "q99":33.86
+  },
+  "floor_ms":13.2
+ },
+ "gust_given_hail_all_eras":{
+  "events":9352,
+  "share_below_floor":0.3887,
+  "peak_quantiles_ms":{
+   "q10":14.4,
+   "q25":15.9,
+   "q50":18.41,
+   "q75":21.72,
+   "q90":25.72,
+   "q95":28.29,
+   "q99":33.74
+  },
+  "floor_ms":13.2
+ },
  "timing_lag_min":{
   "n":1352,
   "q10":-85.0,

@@ -1,0 +1,96 @@
+id = "google-open-buildings-v3"
+title = "Google Open Buildings v3, building centroids per S2 level-4 cell (Mozambique cells)"
+publisher = "Google Research (Open Buildings)"
+checked_on = "2026-12-15"
+stage = "M2"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-5"]
+known_biases = "Machine-detected from satellite imagery of varying dates; small, thatched or tree-covered buildings are missed and some non-buildings detected. Coverage is uneven: in the M2 run the cells over Cabo Delgado held almost no points (M2 record, coverage check), so counts there are not exposure. M2 counts every point in the files, whatever its confidence; the minimum confidence seen per cell is in the record."
+
+[[fact]]
+name = "identifier"
+claimed = "Google Open Buildings v3 (M0 inventory section 4)"
+observed = "Public bucket open-buildings-data, prefix v3/points_s2_level_4_gzip/: one <S2 token>_buildings.csv.gz per S2 level-4 cell; ten cells meet COD-AB ADM0 (189, 18b, 18d, 18f, 191, 193, 1ed, 1ef, 1f1, 1f3)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/storage/v1/b/open-buildings-data/o?prefix=v3/points_s2_level_4_gzip/"
+passage = "v3/points_s2_level_4_gzip/18d_buildings.csv.gz size 245959765 md5Hash lJBoCaNb1TEk+pwV+Yt4LA== updated 2023-06-23T09:39:18.974Z"
+note = "Cells chosen with the tile index tiles.geojson (below): its polygons meeting ADM0 cover all of it."
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "Files at https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/<token>_buildings.csv.gz; tile index at the Open Buildings site's tiles.geojson (it names the polygon files; the points files share the tokens)."
+outcome = "confirmed"
+source_url = "https://openbuildings-public-dot-gweb-research.uw.r.appspot.com/public/tiles.geojson"
+passage = "properties: tile_id '009', tile_url 'https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/009_buildings.csv.gz', size_mb 777.1"
+note = "Streamed, not stored: each file was hashed while read and its size and MD5 compared with the bucket listing."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "CC BY 4.0 or ODbL v1.0, user's choice; CC BY 4.0 taken (M0 inventory section 4 [S])"
+observed = "Not read again in M2."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = "The M0 reading stands; attribution required."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "CSV header latitude, longitude, area_in_meters, confidence, full_plus_code; M2 reads latitude, longitude and confidence."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/1f1_buildings.csv.gz"
+passage = "latitude,longitude,area_in_meters,confidence,full_plus_code / -24.22591218,35.03259511,42.1093,0.8071,5G7QQ2FM+J2QC"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "S2 level-4 cells over Africa, South and Southeast Asia, Latin America; the ten meeting Mozambique also hold neighbouring countries' buildings, dropped by the M2 grid and boundary. Almost no points over Cabo Delgado (14 points of cell 18f inside the province, against 503,739 in Niassa from the same cell, counted on 15 Dec 2026)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/open-buildings-data/v3/points_s2_level_4_gzip/18f_buildings.csv.gz"
+passage = "points of 18f_buildings.csv.gz inside COD-AB ADM1: Cabo Delgado 14, Niassa 503739, Nampula 0"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Imagery of varying dates up to the v3 release; the files carry no image date."
+outcome = "not checked"
+source_url = ""
+passage = ""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "v3; the points files were last updated in the bucket on 23 Jun 2023."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/storage/v1/b/open-buildings-data/o?prefix=v3/points_s2_level_4_gzip/"
+passage = "updated 2023-06-23T09:39:18.974Z (18d_buildings.csv.gz)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "The bucket lists an MD5 per file; every streamed file matched its listed size and MD5, and its SHA-256 is in the M2 record (numbers.source_buildings.ledger)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/storage/v1/b/open-buildings-data/o?prefix=v3/points_s2_level_4_gzip/"
+passage = "1f1_buildings.csv.gz size 6081471 md5Hash xZmtS6CR6SIs7an3CcjjFA=="
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m2/open-buildings/tiles.geojson"
+url = "https://openbuildings-public-dot-gweb-research.uw.r.appspot.com/public/tiles.geojson"
+bytes = 250366
+sha256 = "f63227f3da41a40381d16b5bf6a9a1101a3a462650a69ff3049c6d775e6f1e77"
+fetched_at = "2026-12-15T23:06:04Z"

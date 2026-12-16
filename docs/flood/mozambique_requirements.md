@@ -295,7 +295,7 @@ Rules:
 | Q1 | Are the section 8 thresholds acceptable? | Decided 14 Dec 2026: relative verdict against the baseline, no fixed CSI threshold |
 | Q2 | Which truth source is primary for the 2026 verdict? | Decided 14 Dec 2026: chosen by written criteria after the parameter freeze (section 8); all sources explored |
 | Q3 | Building source: Google Open Buildings alone, or merged with OSM? | Google Open Buildings; OSM for infrastructure only |
-| Q4 | Population grid: WorldPop or GHSL? | WorldPop, with GHSL as a cross-check |
+| Q4 | Population grid: WorldPop or GHSL? | Decided 15 Dec 2026: GHSL GHS-POP 2025 (R2023A) for M2, because WorldPop's file server refused every connection on 15 Dec from two networks; WorldPop to be retried later as a cross-check. GHSL's licence wording differs between sources and must be settled before anything ships |
 | Q5 | Where the code and page live | A `flood_lab/mozambique/` subpackage and a new page; M0 confirms |
 | Q6 | Should the domain reach Xai-Xai? | No, unless timing allows |
 | Q7 | Will the owner request data from DNGRH, ARA-Sul or the irrigation scheme operator? Most useful: ARA-Sul's Massingir operating log for 10 to 31 Jan 2026 with the spillway and Fusegate rating curves; DNGRH's national hydrological bulletins for the same days (Combomune, Chókwè, Macarretane, Sicacate, Xai-Xai). | Build proceeds without it |

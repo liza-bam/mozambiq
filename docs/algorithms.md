@@ -1187,6 +1187,32 @@ timed sample is conditional on a peak; thresholds and gusts are taken as the sam
 
 **Code:** `src/crc_lab/joint/match.py`, `stow.py`, `build.py` (`just joint`); report 9.
 
+## 50. Hail damage v1 for solar plants (Stage V, `pv_plant_hail_v1`)
+
+**For:** damage ratio of plant value from observed hail size, with wind, glass class, stow chance and stow rule.
+
+**Rule.**
+
+    v_t(D)       = 23.0 (D/25)^0.25 m/s                       IEC reference ball [S], exponents [I]
+    v_n          = v_t cos θ + u sin θ cos φ                   u = drift x gust [P], φ face to wind origin
+    E/E_lab      = (v_n/v_t)^2 x (1 + 0.69 s(ψ))               s = min(1, (sin ψ / sin 75°)^2) [S at 75°, P shape]
+    D_eff        = D (E/E_lab)^(1/3.5)   (momentum: D (v_n/v_t)^(1/3.25))
+    P_break      = Kiwa table of the base class at D_eff / f^(1/3.5)   f = 1, 1.7 [S prelim], 3 [P]
+    p_stow       = POD x P(lead >= 10 min) x 0.98                vendor table [S], [P]
+    hail first   : p_stow P(θ_stow) + (1 - p_stow) P(flat)
+    wind first   : gust >= 16.7 m/s -> P(flat), else as hail first
+    ratio(D)     = 0.4 x E_gust,φ [ ... ]                       gust from report 9, φ uniform [P]
+
+The expectation over gust, direction and stow outcome makes v1 a function of D, tabulated every millimetre
+for crc-framework as v0; with the inelastic correction off, calm wind and p_stow 0.8 it equals v0 (V7, tests).
+
+**Weakness.** Lab tables, not field; the inelastic shape below 75° and the drift factor are [P]; the direction
+is unknown (Fort Bend is matched only facing away from the wind, report 10 §6); the expectation hides the spread
+of gust and direction between events.
+
+**Code:** `src/crc_lab/impacts/pv_hail_v1.py`, `pv_hail_v1.json`, `pv_hail_v1_loss.py` (cases on the Stage R
+event set), `report10.py`; report 10.
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |

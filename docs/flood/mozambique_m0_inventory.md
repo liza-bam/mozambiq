@@ -78,7 +78,7 @@ Read by a Sonnet agent on 15 Dec 2026; quotes and URLs in the session notes. [S]
 | Nirandjan 2024 curves; CISI and GERD exposure | CC BY 4.0 (Zenodo) | [S] | Yes |
 | OSM / HOT | ODbL v1.0 | [S] | Not tried |
 
-**EMSR857 at Chókwè.** AOI 01 "Chibabel" covers the whole study box and Guijá: first estimate 2212 (image
+**EMSR857 at Chókwè.** AOI 01 "Chibabel" covers the Limpopo corridor through the study box and Guijá (corrected in M3, 16 Dec 2026: 10.5% of the box, the corridor from Macarretane downstream; the whole box was stated here before): first estimate 2212 (image
 16 Jan), delineation 2216 (SAR, 18 Jan 14:55 UTC), monitoring 2243, 2270, 2278, 2285 (20 to 25 Jan). AOI 11
 "Barragem de Macarretane" has grading products 2244 and 2290. AOI 06 "Palmeira" touches the box. The
 delineation of 18 Jan is two to three days after the peak (15 to 16 Jan); M6 ranks it with the other
@@ -95,8 +95,10 @@ there is no EWDS account on this machine.
 
 1. **EWDS account** for GloFAS downloads (M0 step 5, M7). Needed by M7, not by Scope A.
 2. **Population source unreachable.** Neither WorldPop nor GHSL could be reached from this network
-   (stop-and-ask item 1). Decided 15 Dec 2026: retry later, at the latest before M2 starts; Q4's default
-   (WorldPop) stands.
+   (stop-and-ask item 1). Decided 15 Dec 2026: retry later, at the latest before M2 starts. Retried the same
+   day from two networks: GHSL reached (GHS_POP_E2025_GLOBE_R2023A, 3 arc-second tiles); WorldPop's data host
+   (data.worldpop.org) still closes every connection without a response. Decided then: M2 uses GHSL 2025
+   (Q4), WorldPop to be retried later as a cross-check.
 3. **Report prefix:** `MZ<n>` for Mozambique reports, since M1 and M2 are taken. Decided 15 Dec 2026.
 4. **Requests to send:** drafts in Appendix A (ARA-Sul, DNGRH, Mathe and Persson; Fathom only if Q8 is decided
    for it).

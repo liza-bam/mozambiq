@@ -1889,6 +1889,20 @@
     "verdict": "pass"
    },
    {
+    "checks": 9,
+    "id": "m2",
+    "stage": "M2",
+    "title": "Mozambique: flood exposure by province, return period and depth band",
+    "verdict": "not judged"
+   },
+   {
+    "checks": 9,
+    "id": "m3",
+    "stage": "M3",
+    "title": "Mozambique: JRC flood maps scored against EMSR857 at Chókwè",
+    "verdict": "pass"
+   },
+   {
     "checks": 22,
     "id": "v-plausibility",
     "stage": "B2a",
@@ -1946,15 +1960,28 @@
    },
    {
     "facts": {
-     "confirmed": 0,
+     "confirmed": 5,
      "differs": 0,
      "not applicable": 0,
-     "not checked": 8
+     "not checked": 3
+    },
+    "id": "copernicus-dem-glo30",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M3",
+    "title": "Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033)"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
     },
     "id": "copernicus-ems-emsr857",
     "level": "facts checked",
     "second_reader": null,
-    "stage": "M1",
+    "stage": "M3",
     "title": "Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)"
    },
    {
@@ -1969,6 +1996,19 @@
     "second_reader": null,
     "stage": "F0",
     "title": "DELUGE: Towards Continental-Scale Daily Pluvial Flood Damage Prediction via Interpretable Conditioning on Foundation Model Embeddings (arXiv 2607.16050), section 3.1.1"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
+    },
+    "id": "esa-worldcover-2021",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)"
    },
    {
     "facts": {
@@ -2043,6 +2083,32 @@
    },
    {
     "facts": {
+     "confirmed": 7,
+     "differs": 1,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "ghsl-pop-2025",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "GHSL GHS-POP R2023A, epoch 2025, 3 arc-seconds, WGS84 (Mozambique tiles)"
+   },
+   {
+    "facts": {
+     "confirmed": 6,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 2
+    },
+    "id": "google-open-buildings-v3",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "Google Open Buildings v3, building centroids per S2 level-4 cell (Mozambique cells)"
+   },
+   {
+    "facts": {
      "confirmed": 19,
      "differs": 0,
      "not applicable": 9,
@@ -2089,6 +2155,19 @@
     "second_reader": null,
     "stage": "F0",
     "title": "Interruption Cost Estimate (ICE) Calculator 2.x"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 1
+    },
+    "id": "ine-mozambique-projections",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "M2",
+    "title": "INE Mozambique, Projecções da População 2017-2050 (IV RGPH 2017), national file"
    },
    {
     "facts": {

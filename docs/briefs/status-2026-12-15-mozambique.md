@@ -37,5 +37,5 @@ root the JRC servers use); the flood gallery sorts stages F, C, M by number.
 1. Retry the population sources (WorldPop, GHSL), which were unreachable on 15 Dec (decided: retry before M2).
 2. M2: exposure by province (population, Google Open Buildings, WorldCover). Large downloads: not on a phone
    hotspot.
-3. Then M3 (Chókwè score against EMSR857; AOI 01 covers the box) and M4 (gallery, page, note), then the
+3. Then M3 (Chókwè score against EMSR857; AOI 01 covers the Limpopo corridor, 10.5% of the box) and M4 (gallery, page, note), then the
    owner review that ends Scope A.
