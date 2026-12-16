@@ -2,9 +2,9 @@
 
 Date: 2026-12-15
 Branch: `design/mozambique-map` (worktree `wt-mozmap`)
-Status: Released 16 Dec 2026, PR #6 (merge `b4807c2`). Live smoke tests pass: map page 22 of 22, story 28 of 28.
-UI follow-ups found at the release review are listed at the end of this file.
-**Next pass (owner, 16 Dec 2026): start at "Next pass: design follow-ups" at the end of this file.**
+Status: Released 16 Dec 2026, PR #6 (merge `b4807c2`); design follow-ups released the same day, PR #7 (merge
+`09db209`). Live checks pass (`just mozambique-checks https://shlyakh.github.io/crc-lab/`): 75 of 75.
+**Next pass (owner, 16 Dec 2026): start at "Next pass: a story told with maps" at the end of this file.**
 
 ## Decisions taken (owner, 15 Dec 2026)
 
@@ -258,3 +258,111 @@ step says so.
    read the screenshots; PR to `main`; merge only when the owner approves; then run the checks against the live
    URLs and update the status line at the top of this file.
 
+
+**Done 16 Dec 2026**, PR #7 (merge `09db209`). Steps 0 to 8 as written, with three deviations:
+- The social images carry no text, because no font library is installed.
+- The scroll QA (`tools/qa-scrolly-mozambique.mjs`) drives Chrome over CDP instead of Playwright.
+- The skill is tracked through a `.gitignore` exception.
+
+Left over:
+- At 320 px:
+  - Chapter 7's card covers 74% of the screen and the second satellite step 73%, against a 75% limit.
+  - The stage pill reaches the + button.
+  - Chapter 7's button sits below the fold.
+- The dark hero and social images colour lakes (Lake Malawi, Cahora Bassa) in depth colours.
+- "Look closer" still says "Later stages… model the floods here in detail".
+
+## Next pass: a story told with maps (owner, 16 Dec 2026)
+
+### Why
+
+The owner's reading of the live story: "it zooms in and out, map does not change that much." Eleven of the
+thirteen steps show the same blue depth layer, at one of two zooms, the country or Chókwè. The other two show the
+satellite comparison. The story says what is exposed (chapter 7), but
+only in numbers. The maps never show where people and crops are, and that is the point of the whole study.
+
+This pass is for **Claude Design first**: shape the chapters, the look of the new layers and the transitions. Then
+**Claude Code** builds the generator layers and the checks. The data below already exists; it needs no new source.
+
+### The arc (a proposal to shape, not a spec)
+
+Each step should change what the map shows, not only where it looks.
+
+| # | Beat | Map shows | View | New layer? |
+|---|---|---|---|---|
+| 1 | **It happened.** January 2026 at Chókwè | Satellite flood outline of 18 Jan 2026 (EMS 2216) over the town and fields | Chókwè | the outline exists (M3) |
+| 2 | **Where people live** | Population density, the whole country | Country | yes: population |
+| 3 | **Where the rivers flood** | JRC depth, one return period (today's chapter 2, brief) | Country | no |
+| 4 | **Where the two meet** | Only flooded land, coloured by people living in it; the rest of the country fades out | Country | yes: people in flooded land |
+| 4b | The province tally | Province outlines shaded by people in flooded land, with bars | Country | yes: province shading |
+| 5 | **Three places, three reasons** | Zoom to each hot spot with people and depth together | Hot spot | yes: per-place views |
+| 6 | **The fields** | Cropland, then cropland inside the flood zone; at Chókwè the irrigation scheme with the 2026 outline on top | Country, then Chókwè | yes: cropland |
+| 7 | **How good is the map?** | Satellite comparison (hits, misses, false alarms) | Chókwè | no (exists) |
+| 8 | Limits, method, the crc-sdk call | as today, compressed | | no |
+
+The return-period story (today's chapter 3: a rarer flood reaches more land) can live inside beat 4, as people in
+flooded land per return period. That makes the bars more telling than area alone.
+
+**Hot spots (beat 5) are picked by the generator from the data, never typed.** For example, take the three largest
+clusters of people in flooded land at the 100-year period, at most one per river basin, and record the rule in
+`meta.json`. The M2 province table points to Sofala, Zambézia, Tete and Gaza as the top four (people in flooded land
+at 100 years: 525,018; 351,354; 212,419; 192,017; Mozambique 1,529,361). Which places inside them come out
+is unknown until the layer is built; do not write captions for Beira, the Zambezi delta or anywhere else before
+then. Chókwè stays in as the place with the satellite check, whatever the ranking says.
+
+### Data that exists (M2, stage `m2`, record `site/flood/tests/records/m2.json`)
+
+The data sits on the JRC 3 arc-second grid (about 90 m) for the whole country. It is cached in the main checkout,
+`/Users/yuri/work/crc/crc-lab/data/cache/flood/mozambique/m2/`. From another worktree, set
+`FLOOD_CACHE=/Users/yuri/work/crc/crc-lab/data/cache/flood`.
+
+| File | What | Notes for the reader |
+|---|---|---|
+| `ghsl.npz` | GHSL 2025 population per pixel | Modelled, not counted: a census spread over built-up land |
+| `buildings.npz` | Open Buildings v3 count per pixel | No footprints north of the Cabo Delgado border cell (a source gap, MZ2) |
+| `worldcover.npz` | WorldCover 2021 cropland hectares per pixel | Cropland class only; does not separate rice or irrigated fields |
+| `exposure_1km.tif` | The three, summed to about 1 km | A good base for country-view images |
+| `people_in_water_rp100.pmtiles` | People in flooded land, 100 years, in classes | Built in M2 for this purpose and never shown |
+| `site/flood/data/mozambique/province_exposure.{csv,json}` | People, buildings and cropland by province, return period and depth band | Committed; the source for beat 4b |
+
+`site/mozambique/data/provinces.geojson` already has the outlines.
+
+### Generator work (Claude Code, after the design is settled)
+
+- G9. Population image for the country view (dark and light palette as needed), with class edges in `layers.json`.
+- G10. People in flooded land, one image per return period (or the default period only, if the design does not
+  animate it), plus totals per period in `meta.json` from the M2 record.
+- G11. Province shading from `province_exposure.json`, for the default period, with values in `meta.json`.
+- G12. Hot spots: the selection rule, each place's bounds, people and cropland in flooded land, and a 90 m image of
+  people and depth for each, in `meta.json` and `layers.json`.
+- G13. Cropland image (country), and cropland inside the flood zone; at Chókwè, at 90 m.
+- G14. Tests: each image's totals equal the M2 record's, within rounding; the hot-spot rule is reproducible; no
+  number on the page that is not in `meta.json`.
+- The existing rules hold:
+  - Every figure comes from `meta.json`, and the page computes nothing.
+  - Cell-level results say "screening".
+  - New outputs get data cards only if a new source comes in; none is planned.
+
+### Questions for Claude Design
+
+1. Colour: people and depth on one map. Bivariate, or people only inside the flood outline? It must read in light
+   and dark and for colour-blind readers.
+2. How the country fades in beat 4: dim outside flooded land, or draw only flooded pixels?
+3. Opening on the real 2026 flood (beat 1) instead of the title card: keep the animated title card before it, or
+   replace it?
+4. Hot-spot transitions: fly between them, or cut?
+5. Phone layout for beats with two layers.
+
+### Owner decisions still open
+
+- Should the map page get the same layers (population, people in flooded land, cropland) as switches, or should
+  they stay in the story only? Asked 16 Dec 2026; not answered yet.
+- A rice or irrigated-field map would sharpen beat 6. The owner offered to find one (MZ2 lists the requirements);
+  without it, beat 6 says "cropland" and nothing narrower.
+
+### Release
+
+As in step 9 of the previous pass:
+- PR to `main`, merged only when the owner approves.
+- `just mozambique-checks` against the local site and then the live one.
+- New smoke checks: each beat shows its own layer, and the hot-spot numbers match `meta.json`.
