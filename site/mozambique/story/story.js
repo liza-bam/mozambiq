@@ -3,8 +3,9 @@
 // The words come from story-text.html, filled by story-text.js (shared with the illustrated article, illustrated/);
 // this file inserts them, then runs the title card, the map and the interactive charts. The page computes only date
 // text, bar lengths and mark sizes (circle radius and square side from the factors in meta.json).
-// URL flags: ?cards=overlay floats the cards over a full-width map (an experiment); ?still=1 hides the cards and centres
-// the map, for the stills of the illustrated article (capture-stills.mjs).
+// URL flags: ?cards=glass makes the cards see-through (same left column; ?cards=glass&glass=light is lighter still);
+// ?still=1 hides the cards, the chip and the controls and centres the map, for the stills of the illustrated article
+// (capture-stills.mjs, which sets each still with window.__mozambiqueStory.still().
 // Steps carry data-place (country | chokwe | hotspot-<n>), data-layer (what the map shows) and data-rp
 // ("min" | "default" | "max" | "sat"). The camera moves only when the place changes; within a place, layers crossfade
 // over 400 ms (instant under reduced motion).
@@ -26,8 +27,9 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const FLAGS = new URLSearchParams(location.search);
-  const OVERLAY = FLAGS.get("cards") === "overlay", STILL = FLAGS.has("still");
-  document.body.classList.toggle("cards-overlay", OVERLAY);
+  const GLASS = FLAGS.get("cards") === "glass", STILL = FLAGS.has("still");
+  document.body.classList.toggle("cards-glass", GLASS);
+  document.body.classList.toggle("glass-light", GLASS && FLAGS.get("glass") === "light");
   document.body.classList.toggle("still", STILL);
   let L, M, T;
   try {
@@ -38,14 +40,12 @@
     $("hero-text").insertAdjacentHTML("afterbegin", `<p class="hero-note">The story's data did not load (${esc(e.message)}). Run python -m flood_lab.page_mozambique.</p>`);
     return;
   }
-  // the words: title card, steps, chapter 8 and the sources, all from story-text.html
+  // the words: title card, steps, chapter 8, and the credits and CRC link at the end, all from story-text.html
   $("hero-text").prepend(...T.part("hero").childNodes);
   document.querySelector(".scrolly-steps").append(...T.steps());
   $("beat-8").append(...T.part("after").childNodes);
-  $("end").prepend(...T.part("end").childNodes);
+  $("end").append(...T.part("end").childNodes);
   T.fill(document);
-  // the overlay variant takes the side of each card from its step (story-text.html, data-overlay)
-  if (OVERLAY) for (const st of document.querySelectorAll(".scrolly-step")) st.classList.add(`card-${st.dataset.overlay || "left"}`);
   const S = M.story;
   const per = (rp) => M.computed.periods[String(rp)];
   const SAT = M.satellite;
@@ -140,23 +140,15 @@
   }
 
   // captions are open on wide screens and folded on phones, where a card must stay under 75% of the screen
-  // (the overlay variant keeps figure captions folded everywhere, so its floating cards cover less of the map)
-  if (!narrow()) for (const d of document.querySelectorAll(`.scrolly-card details.context${OVERLAY ? "" : ", .scrolly-card details.caption"}`)) d.open = true;
+  if (!narrow()) for (const d of document.querySelectorAll(".scrolly-card details.context, .scrolly-card details.caption")) d.open = true;
 
   // ---------- map ----------
   let map = null, stage = null, scrolly = null, fitZoom = 6;
+  let stillPad = { top: 32, bottom: 32, left: 32, right: 32 }, stillOnly = null; // set by still(), below
   const pad = () => {
-    if (STILL) return { top: 48, bottom: 32, left: 48, right: 48 };
+    if (STILL) return stillPad;
     if (narrow()) return { top: 56, left: 16, right: 16, bottom: Math.round(innerHeight * 0.5) };
     const card = Math.min(440, innerWidth * 0.4);
-    if (OVERLAY) {
-      // the card floats on one side; the map keeps the subject clear of it, with less room given away than the column
-      const side = (document.querySelector(".scrolly-step.is-active") || {}).dataset?.overlay || "left";
-      const w = Math.min(400, innerWidth * 0.34), g = Math.round(innerWidth * 0.04);
-      if (side === "right") return { top: 56, bottom: 32, left: 64, right: g + w + 24 };
-      if (side === "bottom-right") return { top: 56, bottom: 32, left: 64, right: 64 };
-      return { top: 56, bottom: 32, right: 64, left: g + w + 24 };
-    }
     return { top: 56, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + card + 32) };
   };
   const box = (b) => [[b[0], b[1]], [b[2], b[3]]];
@@ -184,7 +176,7 @@
     map = new maplibregl.Map({ container: "map", style: STYLE, bounds: PLACES.country, fitBoundsOptions: { padding: pad() },
       scrollZoom: false, dragRotate: false, cooperativeGestures: true,
       attributionControl: { compact: true, customAttribution: `Flood depth: JRC / Copernicus EMS global river flood maps ${M.versions.jrc_maps} · Population: GHSL · Cropland: ESA WorldCover · Boundaries: OCHA COD-AB · Satellite outline: Copernicus EMS (© European Union)` } });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    if (!STILL) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const ok = await new Promise((res) => { map.on("load", () => res(true)); map.on("error", () => {}); setTimeout(() => res(map.loaded()), 15000); });
     if (!ok) return false;
     document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
@@ -295,6 +287,7 @@
     const kind = state.layer || "depth";
     $("stage-chip").innerHTML = (CHIP[kind] || CHIP.depth)();
     state.visible = (SHOW[kind] || SHOW.depth)();
+    if (stillOnly) state.visible = state.visible.filter((id) => stillOnly.includes(id));
     if (!map || !map.getSource("depth-country")) return;
     if (shownRp !== state.rp) {
       for (const view of ["country", "chokwe"]) map.getSource(`depth-${view}`).updateImage({ url: imageUrl(view, "depth") });
@@ -348,7 +341,40 @@
   scrolly = Scrolly.create({ root: document.querySelector(".scrolly"), onStep });
   paint();
   addEventListener("resize", () => { const cam = map && PLACES[state.place] && map.cameraForBounds(PLACES[state.place], { padding: pad() }); if (cam) map.jumpTo(cam); });
-  window.__mozambiqueStory = { state, showHero, heroStop: () => heroStop(),
+  // ---------- ?still=1: one calm still per chapter for the illustrated article ----------
+  // still({ only, labels, bounds, pad }) sets the map of the current step for a still: only = the step's layers to keep
+  // (the rest are hidden); labels = a pattern of the basemap label layers to keep (for example "city|town"; "" keeps
+  // none), and roads, railways and buildings are hidden; bounds = [w, s, e, n] or a place key; fit = a GeoJSON layer
+  // of layers.json to frame instead; pad = padding in px.
+  // Called by capture-stills.mjs with the options of each still (tools/mozambique-illustrated-capture.json).
+  const ROADS = /road|highway|street|path|rail|tunnel|bridge|aeroway|transit|ferry|building/i;
+  // the bounds of a GeoJSON source of the story (fit: "coverage-2026" frames a still on what the satellite imaged)
+  async function geoBounds(id) {
+    const data = await fetch(DATA + layer(id).file).then((r) => r.json());
+    const b = [180, 90, -180, -90];
+    const walk = (c) => { if (typeof c[0] === "number") { b[0] = Math.min(b[0], c[0]); b[1] = Math.min(b[1], c[1]); b[2] = Math.max(b[2], c[0]); b[3] = Math.max(b[3], c[1]); } else c.forEach(walk); };
+    for (const f of data.features || [data]) walk(f.geometry.coordinates);
+    return box(b);
+  }
+  async function still(o = {}) {
+    if (!STILL || !map) return false;
+    stillOnly = o.only || null;
+    if (o.pad != null) stillPad = typeof o.pad === "number" ? { top: o.pad, bottom: o.pad, left: o.pad, right: o.pad } : o.pad;
+    const keep = o.labels == null ? null : new RegExp(o.labels || "^$", "i");
+    for (const l of map.getStyle().layers) {
+      if (OPACITY[l.id] || ["provinces", "province-pick"].includes(l.id) || l.type === "background") continue;
+      const hide = ROADS.test(l.id) || (keep && l.type === "symbol" && !keep.test(l.id));
+      map.setLayoutProperty(l.id, "visibility", hide ? "none" : "visible");
+    }
+    paint();
+    const target = o.fit ? await geoBounds(o.fit) : o.bounds ? (typeof o.bounds === "string" ? PLACES[o.bounds] : box(o.bounds)) : PLACES[state.place];
+    const cam = target && map.cameraForBounds(target, { padding: stillPad });
+    if (cam) map.jumpTo(cam);
+    return true;
+  }
+  if (STILL) $("stage-msg").insertAdjacentHTML("afterend", `<p class="still-credit">© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap</p>`);
+
+  window.__mozambiqueStory = { still, state, showHero, heroStop: () => heroStop(),
     setRp: (rp) => { state.rp = rp; bars(); paint(); }, goPlace: (place) => { state.place = place; moveTo(place, { reduced: false }); },
     meta: M, layers: L, map: () => map, scrolly, hero: heroState, heroFrameMs: FRAME_MS, fadeMs: FADE_MS, flyMs: FLY_MS, places: PLACES, managed: () => Object.keys(OPACITY) };
   document.body.dataset.ready = "1";

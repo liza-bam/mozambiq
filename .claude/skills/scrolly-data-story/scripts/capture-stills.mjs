@@ -13,6 +13,12 @@
 //     "wait": 600,                                      // ms after settle, before the still
 //     "alt": "document.querySelector('.chip').textContent",   // optional; the still's alt text, read on the page
 //     "format": "webp", "quality": 80,                  // stills: webp, jpeg or png
+//     "apply": "window.story.still(${opts})",           // optional; run before each still listed in "stills", with its
+//                                                       // "opts" as JSON (the page decides what the options mean:
+//                                                       // layers to hide, framing, labels)
+//     "stills": [ { "step": 0, "name": "observed", "opts": { ... }, "viewport": [1000, 1000], "alt": "..." } ],
+//                                                       // optional; only these steps, each with its own options and
+//                                                       // size; without it, one still per step at the config's size
 //     "crf": 30, "ffmpeg": "/opt/homebrew/bin/ffmpeg",
 //     "clips": [ { "name": "periods", "step": 3, "clip": ".scrolly-stage", "alt": "...",
 //                  "frames": [ { "eval": "js", "hold": 1200 },                     // one frame, held 1.2 s
@@ -21,7 +27,8 @@
 // A clip scrolls to its step (if given), then runs each frame's eval and screenshots. Clips are H.264 MP4 with no
 // audio (yuv420p, faststart), each with a poster in the stills' format: the last frame, or the first with
 // "poster": "first" (use it when the clip starts on the step's own state).
-// Writes media.json: { url, viewport, steps: [{ index, id, still, alt }], clips: [{ name, step, file, poster, alt, seconds }] }.
+// Writes media.json: { url, viewport, steps: [{ index, id, still, alt, viewport }], clips: [{ name, step, file, poster, alt, seconds }] }.
+// Keep the stills few and calm: one per chapter, the one layer the text talks about, no chips or controls.
 // CHROME (browser binary) and CDP_PORT (default 9351) may be set. Look at every still afterwards.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -75,17 +82,23 @@ const toStep = async (i) => {
 const manifest = { url: URL_, viewport: [W, H], made: new Date().toISOString().slice(0, 10), steps: [], clips: [] };
 const prev = (() => { try { return JSON.parse(readFileSync(path.join(OUT, "media.json"), "utf8")); } catch { return null; } })();
 
+const size = async ([w, h]) => { await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(400); };
 if (ONLY !== "clips") {
   const n = await ev(`document.querySelectorAll(${JSON.stringify(stepSel)}).length`);
-  for (let i = 0; i < n; i++) {
+  const list = C.stills || [...Array(n).keys()].map((i) => ({ step: i }));
+  for (const st of list) {
+    const i = st.step, vp = st.viewport || [W, H];
+    await size(vp);
     await toStep(i);
-    const file = `step-${String(i).padStart(2, "0")}.${EXT}`;
+    if (C.apply) { await ev(C.apply.replaceAll("${opts}", JSON.stringify(st.opts || {}))); await sleep(300); await until(C.settle, 20000); await sleep(C.wait ?? 600); await until(C.settle, 10000); }
+    const file = `${st.name || `step-${String(i).padStart(2, "0")}`}.${EXT}`;
     await shot(path.join(OUT, file), C.clip || ".scrolly-stage");
-    const alt = C.alt ? String(await ev(C.alt) || "").trim() : "";
+    const alt = st.alt || (C.alt ? String(await ev(C.alt) || "").trim() : "");
     const sid = await ev(`document.querySelectorAll(${JSON.stringify(stepSel)})[${i}].id || null`);
-    manifest.steps.push({ index: i, id: sid, still: file, alt });
+    manifest.steps.push({ index: i, id: sid, still: file, alt, ...(st.viewport ? { viewport: vp } : {}) });
     console.log(`still ${file} (${Math.round(statSync(path.join(OUT, file)).size / 1024)} kB) ${alt}`);
   }
+  await size([W, H]);
 } else if (prev) manifest.steps = prev.steps;
 
 if (ONLY !== "still") {

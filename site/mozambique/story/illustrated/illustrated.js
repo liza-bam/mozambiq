@@ -1,7 +1,9 @@
 // Mozambique river flood story, illustrated: renders the shared words (../story-text.html, via ../story-text.js) as a
-// plain article, with the stills and clips listed in media/media.json (capture-stills.mjs). No scroll engine, no map
-// library: everything works with the images alone. Interactive-only parts of the cards ("Try this", place buttons,
-// clickable bars) are left out; their values are in the tables.
+// plain article, with the stills listed in media/media.json (capture-stills.mjs): one calm map per chapter, on the
+// chapter's first step; the other steps are text only. No scroll engine, no map library. Interactive-only parts of the
+// cards ("Try this", place buttons, clickable bars) are left out, their values are in the tables; a step without a
+// picture also drops its map key and its "About this figure" note. A clip is played muted, looped and inline, paused
+// under reduced motion, if media.json lists one.
 "use strict";
 (async () => {
   const $ = (id) => document.getElementById(id);
@@ -20,17 +22,18 @@
   const video = (c) => `<div class="clip"><video muted loop playsinline preload="metadata" ${reduced ? "" : "autoplay"} poster="media/${esc(c.poster)}" aria-label="${esc(c.alt)}">`
     + `<source src="media/${esc(c.file)}" type="video/mp4"></video>`
     + `<button type="button" class="clip-toggle" aria-pressed="${reduced}">${reduced ? "Play" : "Pause"}</button></div>`;
+  const stillOf = (i) => media.steps.find((x) => x.index === i);
   const figure = (i) => {
-    const s = media.steps.find((x) => x.index === i), c = clipFor(i);
+    const s = stillOf(i), c = clipFor(i);
     if (!s && !c) return "";
-    const inner = c ? video(c) : `<img src="media/${esc(s.still)}" alt="Map: ${esc(s.alt)}" width="${media.viewport[0]}" height="${media.viewport[1]}" loading="lazy">`;
+    const [w, h] = (s && s.viewport) || media.viewport;
+    const inner = c ? video(c) : `<img src="media/${esc(s.still)}" alt="Map: ${esc(s.alt)}" width="${w}" height="${h}" loading="lazy">`;
     return `<figure class="still">${inner}${c ? `<figcaption class="fine">Map, ${esc(c.seconds)} s loop: ${esc(c.alt)}.</figcaption>` : ""}</figure>`;
   };
 
   // title card
   $("hero-text").prepend(...T.part("hero").childNodes);
-  const heroClip = media.clips.find((c) => c.name === "hero-periods");
-  $("hero-map").innerHTML = heroClip ? video(heroClip) : `<img src="${esc(T.data)}${esc(T.M.story_hero_files[String(T.L.default_period)])}" alt="Mozambique with the once-in-${T.L.default_period}-years river flood drawn in light blue">`;
+  $("hero-map").innerHTML = `<img src="${esc(T.data)}${esc(T.M.story_hero_files[String(T.L.default_period)])}" alt="Mozambique with the once-in-${T.L.default_period}-years river flood drawn in light blue">`;
 
   // the steps, in order, each with its picture
   const article = $("article");
@@ -42,6 +45,7 @@
     sec.dataset.step = String(i);
     sec.append(...step.querySelector(".scrolly-card").childNodes);
     for (const el of sec.querySelectorAll(".try, .places, #bars, #province-bars")) el.remove();
+    if (!stillOf(i) && !clipFor(i)) for (const el of sec.querySelectorAll("ul.key, .minikey, .chips, details.caption")) el.remove();
     const k = sec.querySelector(".kicker");
     if (k) { if (k.textContent === kicker) k.remove(); else kicker = k.textContent; }
     const before = sec.querySelector("ul.key, .chips, ul.tiles, details.caption, details.values, details.context");
@@ -51,7 +55,7 @@
   });
   $("beat-8").append(...T.part("after").childNodes);
   for (const el of $("beat-8").querySelectorAll(".try")) el.remove();
-  $("end").prepend(...T.part("end").childNodes);
+  $("end").append(...T.part("end").childNodes);
   T.fill(document);
   for (const d of document.querySelectorAll("details.caption, details.context, details.values")) d.open = true;
   for (const b of document.querySelectorAll(".clip-toggle")) {

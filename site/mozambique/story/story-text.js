@@ -4,7 +4,7 @@
 // sources.json, entries checked "S" (docs/research/mozambique-story-context-checked.md).
 //
 //   const T = await MozStoryText.load("./");      // base: the story folder, relative to the page
-//   T.part("hero"), T.part("after"), T.part("end") // <section data-part> elements, cloned
+//   T.part("hero"), T.part("after"), T.part("end") // <section data-part> elements, cloned (end: credits and the CRC link)
 //   T.steps()                                      // the .scrolly-step elements, cloned
 //   T.fill(root)                                   // fill everything under root (after inserting the parts)
 "use strict";
@@ -14,7 +14,6 @@
   const pct = (x) => `${Math.round(100 * x)}%`;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const day = (iso) => { const d = new Date(`${String(iso).slice(0, 10)}T00:00:00Z`); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-  const when = (s) => { const p = String(s).split("-"); return p.length === 3 ? day(s) : p.length === 2 ? `${MONTHS[Number(p[1]) - 1]} ${p[0]}` : p[0]; };
   const list = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
   const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const sw = (token, cls = "") => `<span class="sw ${cls}" style="--sw:var(${esc(token)})"></span>`;
@@ -39,7 +38,7 @@
       events: { count_words: S.events_summary.count_words, first_year: String(S.events_summary.first_year), later: list(later) },
       e26: E26 ? { day: day(E26.date), km2: int(E26.observed_km2), sensors: E26.sensors.join(", "), share: pct(E26.share_of_box), source: E26.source, product_url: E26.product_url } : null,
       depth: { classes: String(L.layers.find((l) => l.group === "depth" && (l.view == null || l.view === "country")).legend.classes.length) },
-      jrc: { short: jrc.short, provider: jrc.provider, caveat0: jrc.caveats[0], caveat1: jrc.caveats[1] },
+      jrc: { version: M.versions.jrc_maps, short: jrc.short, provider: jrc.provider, caveat0: jrc.caveats[0], caveat1: jrc.caveats[1] },
       src: { jrc: src("jrc-flood-maps"), ghsl: src("ghsl-pop"), cod: src("cod-ab-moz") },
       links: { how: M.how_computed, counts: M.exposure.report, generator: M.generator },
       people: { min: int(S.people.min_people), dropped: int(d.dropped), dropped_cells: int(d.dropped_cells) },
@@ -75,17 +74,16 @@
       L, M, V, ledger, data: data.href, util,
       part: (name) => document.importNode(doc.querySelector(`[data-part="${name}"]`), true),
       steps: () => [...doc.querySelectorAll(".scrolly-step")].map((s) => document.importNode(s, true)),
-      fill: (root) => fill(root, { L, M, V, ledger, story }),
+      fill: (root) => fill(root, { L, M, V, ledger }),
     };
   }
 
-  function fill(root, { L, M, V, ledger, story }) {
+  function fill(root, { L, M, V, ledger }) {
     const S = M.story, $ = (id) => root.querySelector(`#${id}`);
     const per = (rp) => M.computed.periods[String(rp)];
     const RP = { min: L.periods[0], default: L.default_period, max: L.periods[L.periods.length - 1], sat: M.satellite.period };
     const rpOf = (which) => RP[which] ?? Number(which);
     const peopleAt = (rp) => S.people.by_period[String(rp)];
-    const sources = new Map(L.sources.map((s) => [s.id, s]));
     const layer = (id) => L.layers.find((l) => l.id === id);
     const layerOf = (group, view) => L.layers.find((l) => l.group === group && (l.view == null || l.view === view));
     const CROP = S.cropland, PV = S.provinces, SAT = M.satellite;
@@ -150,29 +148,15 @@
     if ($("limits")) $("limits").innerHTML = M.limitations.map((l) => `<li>${esc(l)}</li>`).join("");
     if ($("exposure-caveats")) $("exposure-caveats").insertAdjacentHTML("afterbegin", (M.exposure.caveats || []).map((l) => `<li>${esc(l)}</li>`).join(""));
     if ($("crc-tiles")) $("crc-tiles").innerHTML = tiles([["1", "call to crc-sdk"], [M.versions["crc-sdk (M1)"], "crc-sdk version"], [int(M.crc.matched_pixels), "pixels matched"], [day(M.crc.checked_on), "checked on"]]);
-    if ($("sources")) $("sources").innerHTML = [...new Set(L.layers.map((l) => l.source_id))].map((id) => {
-      const s = sources.get(id);
-      return `<li>${esc(s.title)}, ${esc(s.provider)}. <span class="meta">Data added ${day(s.added)}. Licence: ${esc(s.licence)}.</span> `
-        + `<span class="status">${esc(s.status === "draft" ? "Draft" : s.status)}</span></li>`;
-    }).join("");
-    if ($("foot")) $("foot").innerHTML = `Built ${esc(M.built_at.slice(0, 10))} from the stage records of this study. `
-      + `<a href="${esc(new URL("../", story).href)}">Flood map</a> · <a href="${esc(M.how_computed)}" target="_blank" rel="noopener">How computed ↗</a>`;
-
-    // outside context: each sentence names its ledger entries; the list at the end has one line per document
+    // outside context: each sentence names its ledger entries in data-src (kept in the markup, not shown); a sentence
+    // whose entry is missing or not checked "S" is marked, and the smoke test fails on it
     const byId = new Map(ledger.map((e) => [e.id, e]));
     const used = [];
     for (const el of root.querySelectorAll("[data-src]")) {
-      const ids = el.dataset.src.split(/\s+/).filter(Boolean), es = ids.map((i) => byId.get(i));
+      const ids = el.dataset.src.split(/\s+/).filter(Boolean);
       for (const i of ids) if (!used.includes(i)) used.push(i);
-      if (es.some((e) => !e || e.checked !== "S")) { el.classList.add("src-unchecked"); continue; }
-      el.classList.add("ctx-src");
-      el.title = "Source: " + [...new Set(es.map((e) => `${e.publisher}, ${when(e.published)}`))].join("; ") + ` (${ids.join(", ")})`;
+      el.classList.add(ids.every((i) => byId.get(i)?.checked === "S") ? "ctx-src" : "src-unchecked");
     }
-    const docs = new Map();
-    for (const i of used) { const e = byId.get(i); if (!e || e.checked !== "S") continue; if (!docs.has(e.url)) docs.set(e.url, { e, ids: [] }); docs.get(e.url).ids.push(i); }
-    if ($("context-sources")) $("context-sources").innerHTML = [...docs.values()].map(({ e, ids }) =>
-      `<li data-ids="${esc(ids.join(" "))}"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)} ↗</a>, ${esc(e.publisher)}, ${esc(when(e.published))}. `
-      + `<span class="meta">Entries ${esc(ids.join(", "))}; read ${esc(day(e.read_on))}.</span></li>`).join("");
     return { used };
   }
 

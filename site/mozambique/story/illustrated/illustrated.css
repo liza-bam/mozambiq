@@ -1,5 +1,5 @@
 /* Mozambique river flood story, illustrated. Loads after ../story.css, which styles the card parts (keys, chips, tiles,
-   captions); this file lays them out as one column of text with full-width pictures. */
+   captions); this file lays them out as one column of text with one picture per chapter. */
 .hero { min-height: auto; padding-top: 40px; padding-bottom: 40px; }
 .hero-map { height: auto; }
 .hero-map .clip, .hero-map img { max-width: 100%; max-height: 70svh; }
@@ -12,6 +12,8 @@
 .beat .btn { margin-top: 4px; }
 figure.still { margin: 4px 0; display: flex; flex-direction: column; gap: 6px; }
 figure.still img, figure.still video { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); background: var(--hover); }
+/* the country maps are portrait: no taller than the screen, centred */
+figure.still img { width: auto; max-width: 100%; max-height: 82svh; align-self: center; }
 .clip { position: relative; }
 .clip video { display: block; width: 100%; height: auto; }
 .clip-toggle { position: absolute; left: 10px; bottom: 10px; background: rgb(11 11 11 / .72); color: #fff; border: 0; border-radius: 999px;

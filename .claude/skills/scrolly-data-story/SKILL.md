@@ -119,11 +119,14 @@ A plain article with the same words, for readers who do not scroll a map (email,
 1. Keep the words in one file the page renders at load (for example `story-text.html`: one `.scrolly-step` per step,
    numbers as `data-n` or named values, context sentences in `data-src` spans) and fill it with one shared script.
    Both versions render it, so they cannot drift apart.
-2. Give the story a mode that hides the cards and centres the stage (for example `?still=1`).
-3. Capture with `node scripts/capture-stills.mjs <config.json>`: a still per step and a clip where a step animates
-   (a parameter sweep, a flight between places). Clips are H.264 MP4, no audio, with a poster; the article plays them
-   muted, looped and inline, paused under reduced motion, with a Pause button. Keep the media small (a few MB) and
-   commit it. Look at every still.
+2. Give the story a mode that hides the cards, the chip and the controls (for example `?still=1`).
+3. Capture with `node scripts/capture-stills.mjs <config.json>`. Keep the pictures few and calm: at most one per
+   chapter, the one that carries the chapter's point; other steps are text only. Each still shows only the layer its
+   sentence talks about, framed close, with no chip, buttons or zoom controls and a reduced basemap; the config's
+   `stills` list gives each one its options, which a page hook applies (`apply`). A first version with a still per
+   step and three clips read as too many busy maps. A clip (H.264 MP4, no audio, with a poster; played muted, looped
+   and inline, paused under reduced motion, with a Pause button) only where it reads better than a still. Keep the
+   media small (well under 1 MB) and commit it. Look at every still.
 4. Link the two versions to each other.
 
 ## Phase 7 · Ship
