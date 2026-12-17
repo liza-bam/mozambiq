@@ -1,6 +1,6 @@
 # MZ5. Chókwè domain, corrected terrain, channel and structures (stage M5)
 
-Generated from `site/flood/tests/records/m5.json` (2026-12-16T17:39:11Z); do not edit.
+Generated from `site/flood/tests/records/m5.json` (2026-12-17T00:02:23Z); do not edit.
 
 > Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.
 
@@ -18,7 +18,7 @@ Generated from `site/flood/tests/records/m5.json` (2026-12-16T17:39:11Z); do not
 | structures_have_source_and_decision | pass | 0 rows | 0 |
 | weirs_above_floodplain | pass | 0 rows | 0 |
 | dikes_above_floodplain | not judged | –  | not judged: no dike is traced in OpenStreetMap inside the domain |
-| benchmark_not_shipped | pass | 0 files | 0 |
+| benchmark_not_shipped | pass | 0 places | 0 |
 
 ## 1. Domain
 
@@ -41,7 +41,9 @@ Generated from `site/flood/tests/records/m5.json` (2026-12-16T17:39:11Z); do not
 
 ## 2. Terrain
 
-GLO-30 corrected for trees and buildings with ESA WorldCover 2021 and the GLAD 2020 forest height (statement in `src/flood_lab/mozambique/terrain.py`). FABDEM is benchmark-only here (requirements section 6) and is not the terrain.
+GLO-30 corrected for trees and buildings with ESA WorldCover 2021 and the GLAD 2020 forest height (statement in `src/flood_lab/mozambique/terrain.py`).
+
+FABDEM (CC BY-NC-SA 4.0) is not used in this model because of its licence (owner's decision of 16 Dec 2026); a reference comparison on a small area is kept locally, outside the repository, and is not published.
 
 Corrected minus uncorrected (m):
 
@@ -55,17 +57,6 @@ Corrected minus uncorrected (m):
 Shares of the domain: {'built': 0.0219, 'target': 0.5529, 'tree': 0.5358, 'unreached': 0.0}; lowered 0.1457. Mean GLAD canopy height on tree pixels: 0.89 m.
 
 ![terrain](../figures/m5/m5_terrain_difference.png)
-
-### Step 9: FABDEM benchmark (not shipped)
-
-| Comparison | Mean | RMSE | p5 | p95 |
-| --- | ---: | ---: | ---: | ---: |
-| glo30_minus_fabdem | 0.252 | 0.75 | -0.559 | 1.552 |
-| corrected_minus_fabdem | 0.021 | 0.736 | -0.939 | 1.099 |
-| glo30_minus_fabdem_rp100 | 0.089 | 0.654 | -0.612 | 1.122 |
-| corrected_minus_fabdem_rp100 | -0.028 | 0.635 | -0.765 | 0.831 |
-
-Figure kept in the cache only: `$FLOOD_CACHE/mozambique/m5/benchmark/m5_fabdem_difference.png`.
 
 ## 3. Channel
 
@@ -148,8 +139,8 @@ Found at the owner's review (16 Dec 2026). M5 is merged with these carried into 
   where the profile shows ground at 28–31 m. M8 should give each vertex its own crest level, read along the line.
 - **An exclusion to check.** `osm-way-196934756` (R452, height 3.05 m) is excluded as "not raised enough". Check
   the rule against its profile.
-- **Dikes and FABDEM** go to Claude Research as R1 and R3. Channel geometry is R2
-  (`docs/research/mozambique-m5-research-prompts.md`).
+- **Dikes** go to Claude Research as R1 and the terrain licence question as R3; channel geometry is R2
+  (`docs/research/mozambique-m5-research-prompts.md`). The terrain section states the decision on R3.
 
 ## Parameters
 
@@ -196,7 +187,6 @@ Found at the owner's review (16 Dec 2026). M5 is merged with these carried into 
 - Widths are SWORD max_width (bars and islands included) smoothed over about 5 km; on much of the Limpopo they are close to the wetted width at mean flow, and many nodes carry exactly 42 m (numbers.channel.*.nodes_width_42), which the SWORD product description does not explain. With the GEOGLOWS 2-year flow in channels this narrow the gradually varied flow depths are large (numbers.channel); they are an upper estimate tied to the width and the placeholder roughness. M8 tunes channel depth within a logged range.
 - GEOGLOWS v2 routes runoff without reservoirs: the Elefantes flow below Massingir is unregulated in the simulation.
 - The structure table and the domain polygon derive from OpenStreetMap (ODbL) and the JRC maps (ODbL per the publisher README; CC BY 4.0 on the JRC catalogue): they are shared under ODbL with attribution.
-- FABDEM (CC BY-NC-SA 4.0) is benchmark-only (requirements section 6): its comparison numbers are in this record, its figure stays in the cache. The M5 brief allowed FABDEM as the correction; requirements section 6 lists it as non-commercial and benchmark-only, so the requirements were followed and the correction is built from WorldCover and GLAD. Share-alike: any terrain or map adapted from FABDEM would have to be released under CC BY-NC-SA 4.0 (non-commercial, same licence), which is why no FABDEM-derived raster or figure is committed.
 - Neal et al. 2021 was read at abstract level; the full text refused automated access (HTTP 403 on Wiley and the University of Bristol portal).
 
-Run time 64.1 s, peak memory 2755.4 MB; steps {'benchmark': 3.2, 'channel': 1.0, 'domain': 3.3, 'figures': 13.1, 'flows': 0.1, 'structures': 24.9, 'terrain_correct': 5.3, 'terrain_read': 11.3}.
+Run time 89.6 s, peak memory 2149.9 MB; steps {'channel': 1.4, 'domain': 4.2, 'figures': 19.8, 'flows': 1.4, 'structures': 36.5, 'terrain_correct': 7.4, 'terrain_read': 15.3}.

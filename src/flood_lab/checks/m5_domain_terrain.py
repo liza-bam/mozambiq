@@ -18,8 +18,10 @@ Mozambique stage M5 (docs/flood/mozambique_implementation_plan.md; requirements 
    each (FR-10).
 5. Step 7 of the plan (old channels after Spaliviero et al. 2014) is cut: the paper is not in
    the project's literature list and was not obtained.
-6. Step 9: FABDEM, benchmark-only, is compared with the corrected terrain; its numbers are in
-   the record and its figure stays in the cache, never in ``docs/`` or ``site/``.
+6. Step 9 (FABDEM benchmark) left M5 by the owner's decision of 16 Dec 2026: FABDEM is not used
+   because of its licence and nothing derived from it is published. A small-area reference
+   comparison runs locally (``mozambique.fabdem_local``); the check ``benchmark_not_shipped``
+   fails if the record or the report holds a FABDEM-derived number.
 
 Writes ``site/flood/tests/records/m5.json``, tables under ``site/flood/data/mozambique/``
 (``m5_*``), figures under ``docs/flood/figures/m5/`` and the report
@@ -39,6 +41,7 @@ import resource
 import subprocess
 import sys
 import time
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +52,7 @@ from flood_lab import cache, net, paths
 from flood_lab.mozambique import channel as ch
 from flood_lab.mozambique import domain as dm
 from flood_lab.mozambique import exposure as ex
+from flood_lab.mozambique import fabdem_local as fl
 from flood_lab.mozambique import jrc_files
 from flood_lab.mozambique import m5_fetch as mf
 from flood_lab.mozambique import structures as st
@@ -170,10 +174,6 @@ def osm_path() -> Path:
     return mf.folder() / "osm" / "structures.json"
 
 
-def fabdem_zip() -> Path:
-    return mf.benchmark_folder() / "fabdem" / "S30E030-S20E040_FABDEM_V1-2.zip"
-
-
 # ---------------------------------------------------------------------------- fetch
 def fetch(live: bool) -> None:
     for p in glo30_paths():
@@ -184,7 +184,6 @@ def fetch(live: bool) -> None:
         net.fetch(tr.GLAD_HEIGHT_URL.format(tile=t), p, live=live, timeout=600)
     net.fetch(mf.SWORD_URL, sword_zip(), live=live, timeout=3600)
     mf.overpass(st.query(BOX), osm_path(), live=live, url=st.OVERPASS_URL)
-    net.fetch(mf.FABDEM_URL, fabdem_zip(), live=live, timeout=3600)
 
 
 # ---------------------------------------------------------------------------- network
@@ -322,19 +321,6 @@ def mask_on(mask: np.ndarray, src: ex.Grid, dst: ex.Grid) -> np.ndarray:
         resampling=Resampling.nearest,
     )
     return out.astype(bool)
-
-
-def fabdem_on(grid: ex.Grid) -> tuple[np.ndarray, list[str]]:
-    """FABDEM on the grid (benchmark-only), read from inside the archive."""
-    members = []
-    for n in tf.tiles_for(BOX):
-        m = re.search(r"_(S|N)(\d\d)_00_(E|W)(\d\d\d)_00_", n)
-        if m is None:
-            raise ValueError(f"unexpected GLO-30 tile name {n}")
-        members.append(f"{m.group(1)}{m.group(2)}{m.group(3)}{m.group(4)}_FABDEM_V1-2.tif")
-    # GDAL paths as text: a Path would fold the double slash of /vsizip//Users/...
-    vsi = [f"/vsizip/{fabdem_zip()}/{m}" for m in members]
-    return tf.on_grid(vsi, grid), members
 
 
 def write_tif(path: Path, data: np.ndarray, grid: ex.Grid) -> None:
@@ -982,43 +968,6 @@ def figures(ctx: dict[str, Any]) -> list[str]:
     return out
 
 
-def benchmark_figure(ctx: dict[str, Any]) -> str:
-    """Corrected terrain minus FABDEM: written to the cache only (benchmark-only data)."""
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    grid, dom = ctx["tgrid"], ctx["tmask"]
-    ext = [
-        grid.west,
-        grid.west + grid.width * grid.dx,
-        grid.north - grid.height * grid.dy,
-        grid.north,
-    ]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 6))
-    for ax, (title, a) in zip(
-        axes,
-        (("GLO-30 minus FABDEM", ctx["dsm"]), ("corrected minus FABDEM", ctx["corrected"])),
-        strict=True,
-    ):
-        im = ax.imshow(
-            np.where(dom, a - ctx["fabdem"], np.nan),
-            extent=ext,
-            cmap="RdBu_r",
-            vmin=-10,
-            vmax=10,
-            interpolation="nearest",
-        )
-        ax.set_title(title + " (benchmark-only, not shipped)", fontsize=9)
-        fig.colorbar(im, ax=ax, shrink=0.6)
-    path = mf.benchmark_folder() / "m5_fabdem_difference.png"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=100, bbox_inches="tight")
-    plt.close(fig)
-    return _relative(path)
-
-
 def cross_profiles(ctx: dict[str, Any]) -> list[dict[str, Any]]:
     """Profiles across the channel at the stations and across each structure carried as a weir
     (or carried in the fallback), at the profile nearest its middle."""
@@ -1474,26 +1423,6 @@ def build(args: argparse.Namespace) -> Record:
         )
     )
 
-    # benchmark (step 9) ---------------------------------------------------------------------
-    if fabdem_zip().exists():
-        fab, members = fabdem_on(grid)
-        numbers["benchmark_fabdem"] = {
-            "members": members,
-            "archive_sha256": (net.held(fabdem_zip()) or {}).get("sha256"),
-            "glo30_minus_fabdem": tr.difference_stats(dsm, fab, tmask, pix_km2),
-            "corrected_minus_fabdem": tr.difference_stats(corrected, fab, tmask, pix_km2),
-            "corrected_minus_fabdem_rp100": tr.difference_stats(
-                corrected, fab, tmask & wet100, pix_km2
-            ),
-            "glo30_minus_fabdem_rp100": tr.difference_stats(dsm, fab, tmask & wet100, pix_km2),
-            "figure_in_cache": None,
-            "shipped": False,
-        }
-    else:
-        fab = None
-        not_obtained.append({"what": "FABDEM (step 9 benchmark)", "why": "archive not held"})
-    t0 = lap("benchmark", t0)
-
     # flows ----------------------------------------------------------------------------------
     mac = dm.point("Macarretane barrage")
     i_mac = dm.snap(mac.lon, mac.lat, lim.lon, lim.lat)
@@ -1718,24 +1647,10 @@ def build(args: argparse.Namespace) -> Record:
         "channel": chan,
         "structures": sres,
         "flows": flows,
-        "fabdem": fab,
     }
     ctx["cross_profiles"] = cross_profiles(ctx)
     figs = figures(ctx)
-    if fab is not None:
-        numbers["benchmark_fabdem"]["figure_in_cache"] = benchmark_figure(ctx)
     t0 = lap("figures", t0)
-    leaked = [f for f in figs if "fabdem" in f.lower()]
-    checks.append(
-        Check(
-            "benchmark_not_shipped",
-            "no FABDEM file, figure or table is written under docs/ or site/ (files leaked)",
-            not leaked,
-            value=len(leaked),
-            threshold=0,
-            unit="files",
-        )
-    )
 
     # inputs -----------------------------------------------------------------------------------
     for pth in glo30_paths():
@@ -1793,17 +1708,11 @@ def build(args: argparse.Namespace) -> Record:
         "The structure table and the domain polygon derive from OpenStreetMap (ODbL) and the JRC "
         "maps (ODbL per the publisher README; CC BY 4.0 on the JRC catalogue): they are shared "
         "under ODbL with attribution.",
-        "FABDEM (CC BY-NC-SA 4.0) is benchmark-only (requirements section 6): its comparison "
-        "numbers are in this record, its figure stays in the cache. The M5 brief allowed FABDEM "
-        "as the correction; requirements section 6 lists it as non-commercial and benchmark-only, "
-        "so the requirements were followed and the correction is built from WorldCover and GLAD. "
-        "Share-alike: any terrain or map adapted from FABDEM would have to be released under CC "
-        "BY-NC-SA 4.0 (non-commercial, same licence), which is why no FABDEM-derived raster or "
-        "figure is committed.",
+        fl.NOT_USED_LINE,
         "Neal et al. 2021 was read at abstract level; the full text refused automated access "
         "(HTTP 403 on Wiley and the University of Bristol portal).",
     ]
-    return Record(
+    record = Record(
         id=RECORD_ID,
         stage="M5",
         title="Mozambique: Chókwè domain, corrected terrain, channel and structures",
@@ -1815,9 +1724,61 @@ def build(args: argparse.Namespace) -> Record:
         figures=figs,
         notes=notes,
     )
+    record.checks.append(not_shipped_check(record))
+    return record
+
+
+def not_shipped_check(record: Record) -> Check:
+    """Fails when the record or its report holds a FABDEM-derived number (owner's decision of
+    16 Dec 2026: FABDEM is a local reference only and is never published)."""
+    probe = Check("benchmark_not_shipped", RULE_NOT_SHIPPED, True, value=0, threshold=0)
+    doc = {**record.document(), "checks": [*map(asdict, record.checks), asdict(probe)]}
+    found = fl.leaks(doc, report(doc))
+    return Check(
+        "benchmark_not_shipped",
+        RULE_NOT_SHIPPED,
+        not found,
+        value=len(found),
+        threshold=0,
+        unit="places",
+        note="; ".join(found[:8]),
+    )
+
+
+RULE_NOT_SHIPPED = (
+    "no key or text in the record or the report holds a FABDEM-derived number, and no FABDEM "
+    "file or figure is written under docs/ or site/ (places found)"
+)
 
 
 # ---------------------------------------------------------------------------- report
+#: the owner's review of 16 Dec 2026, carried into M8 (kept in the generator so a re-run keeps it)
+REVIEW_FINDINGS = (
+    "Found at the owner's review (16 Dec 2026). M5 is merged with these carried into M8:",
+    "",
+    "- **Channel depth looks too deep.** The Limpopo median is 12.8 m at the 2-year flow, with a "
+    "maximum of 30 m, and the\n"
+    "  bed falls below sea level (−8 to −20 m) more than 100 km from the coast. Likely causes: "
+    "SWORD widths that are too\n"
+    "  narrow (99 nodes at exactly 42 m), and GEOGLOWS having no reservoirs. Research question R2 "
+    "asks for measured\n"
+    "  geometry. M8 sets the depth from it, or tunes it within a logged range.",
+    "- **One crest level per structure.** A line weir carries one level along its whole length, "
+    "so on a sloping\n"
+    "  floodplain the level can sit below the ground. For example, on R452 (`osm-way-194293178`) "
+    "the crest is 23.94 m\n"
+    "  where the profile shows ground at 28–31 m. M8 should give each vertex its own crest level, "
+    "read along the line.",
+    '- **An exclusion to check.** `osm-way-196934756` (R452, height 3.05 m) is excluded as "not '
+    'raised enough". Check\n'
+    "  the rule against its profile.",
+    "- **Dikes** go to Claude Research as R1 and the terrain licence question as R3; channel "
+    "geometry is R2\n"
+    "  (`docs/research/mozambique-m5-research-prompts.md`). The terrain section states the "
+    "decision on R3.",
+)
+
+
 def _fmt(v: Any) -> str:
     if v is None:
         return "–"
@@ -1882,8 +1843,9 @@ def report(doc: dict[str, Any]) -> str:
         "## 2. Terrain",
         "",
         "GLO-30 corrected for trees and buildings with ESA WorldCover 2021 and the GLAD 2020 "
-        "forest height (statement in `src/flood_lab/mozambique/terrain.py`). FABDEM is "
-        "benchmark-only here (requirements section 6) and is not the terrain.",
+        "forest height (statement in `src/flood_lab/mozambique/terrain.py`).",
+        "",
+        fl.NOT_USED_LINE,
         "",
         "Corrected minus uncorrected (m):",
         "",
@@ -1910,26 +1872,6 @@ def report(doc: dict[str, Any]) -> str:
         "![terrain](../figures/m5/m5_terrain_difference.png)",
         "",
     ]
-    if "benchmark_fabdem" in n:
-        b = n["benchmark_fabdem"]
-        L += [
-            "### Step 9: FABDEM benchmark (not shipped)",
-            "",
-            "| Comparison | Mean | RMSE | p5 | p95 |",
-            "| --- | ---: | ---: | ---: | ---: |",
-        ]
-        for k in (
-            "glo30_minus_fabdem",
-            "corrected_minus_fabdem",
-            "glo30_minus_fabdem_rp100",
-            "corrected_minus_fabdem_rp100",
-        ):
-            s = b[k]
-            L.append(
-                f"| {k} | {s['mean_m']} | {s['rmse_m']} | {s['percentiles_m']['5']} | "
-                f"{s['percentiles_m']['95']} |"
-            )
-        L += ["", f"Figure kept in the cache only: `{b['figure_in_cache']}`.", ""]
     L += [
         "## 3. Channel",
         "",
@@ -2017,6 +1959,8 @@ def report(doc: dict[str, Any]) -> str:
         "- Dike lines: none in OSM; a source for the Chókwè dike alignment (imagery tracing, "
         "ARA-Sul or the irrigation scheme) is needed before M8 replaces the fallback.",
         "",
+        *REVIEW_FINDINGS,
+        "",
         "## Parameters",
         "",
         "| Name | Value | Tag | Source |",
@@ -2027,7 +1971,7 @@ def report(doc: dict[str, Any]) -> str:
         "",
         "## Notes",
         "",
-        *[f"- {x}" for x in doc["notes"][1:]],
+        *[f"- {x}" for x in doc["notes"][1:] if x != fl.NOT_USED_LINE],
         "",
         f"Run time {n['seconds']} s, peak memory {n['peak_rss_mb']} MB; steps {n['timing_s']}.",
         "",
@@ -2044,10 +1988,16 @@ def main(argv: list[str] | None = None) -> int:
         fetch(live=True)
     record = build(args)
     path = record.write(args.records)
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    text = report(doc)
     if args.records == paths.RECORDS:
         from lab_common.io import write_text_atomic
 
-        write_text_atomic(REPORT, report(json.loads(path.read_text(encoding="utf-8"))))
+        write_text_atomic(REPORT, text)
+    found = fl.leaks(doc, text)
+    if found:
+        print(f"FABDEM-derived numbers found in the written record or report: {found}")
+        return 1
     print(
         json.dumps(
             {
