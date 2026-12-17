@@ -36,7 +36,7 @@ outcome = "not checked"
 source_url = "https://global-flood.emergency.copernicus.eu/terms-of-service/"
 passage = "GFM data are subject to Copernicus Emergency Management Service terms of service… In particular, data are mentioned to be freely and fully open access, therefore GFM data can be used for commercial purposes as long as the source of the data (CEMS) is acknowledged. (EODC wiki, https://extwiki.eodc.eu/GFM/Terms_and_conditions)"
 note = "The primary terms page is a JavaScript application and could not be read by script; the passage is from EODC's wiki and the CEMS on-demand mapping terms (which name GFM). To be read by the owner in a browser before anything ships."
-verdict_note = ""
+verdict_note = "Owner's decision, 17 Dec 2026: GFM may be used and its outlines published, with attribution to the Copernicus Emergency Management Service (CEMS) as the source. The primary terms page itself has still not been read by script."
 
 [[fact]]
 name = "fields"
