@@ -467,7 +467,7 @@ def inventory(domain: Any, layers: list[Layer]) -> list[dict[str, Any]]:
                     {
                         **a.row(),
                         "usability": u,
-                        "note": "8-day composite; time is the composite start",
+                        "note": f"8-day {a.note}; time is the composite start",
                     }
                 )
         for name, short, _v, events in CMR_SEARCHES:

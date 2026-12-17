@@ -181,17 +181,24 @@ def stac_rows(
             continue
         props = f.get("properties", {})
         cloud = props.get("eo:cloud_cover")
+        when = props.get("datetime")
+        note = ""
+        if when is None:
+            # A composite: STAC gives a period, not an instant; the row is dated at its start
+            when = props["start_datetime"]
+            note = f"composite of {props['start_datetime'][:10]} to {props['end_datetime'][:10]}"
         out.append(
             Acquisition(
                 event=event,
                 source=source,
                 sensor=sensor,
                 product=str(f["id"]),
-                time=parse_time(props["datetime"]),
+                time=parse_time(when),
                 domain_share=share,
                 cloud=None if cloud is None else float(cloud),
                 access=access,
                 geometry=g,
+                note=note,
             )
         )
     return sorted(out, key=lambda r: (r.time, r.product))

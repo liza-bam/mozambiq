@@ -62,6 +62,20 @@ def test_stac_rows_and_domain_share() -> None:
     assert rows[0].cloud == 14.0
 
 
+def test_stac_rows_date_a_composite_at_its_start() -> None:
+    import shapely
+
+    domain = shapely.box(0.0, 0.0, 1.0, 1.0)
+    feat = _feature("m", "2013-01-17T00:00:00Z", (0.0, 0.0, 1.0, 1.0), None)
+    feat["properties"]["datetime"] = None
+    feat["properties"]["start_datetime"] = "2013-01-17T00:00:00Z"
+    feat["properties"]["end_datetime"] = "2013-01-24T23:59:59Z"
+    rows = sat.stac_rows([feat], event="2013", source="M", sensor="MODIS", access="open",
+                         domain=domain)  # fmt: skip
+    assert rows[0].time.day == 17
+    assert rows[0].note == "composite of 2013-01-17 to 2013-01-24"
+
+
 def test_passes_group_scenes_within_minutes() -> None:
     import shapely
 
