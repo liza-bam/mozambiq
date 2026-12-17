@@ -2041,7 +2041,7 @@
     "level": "facts checked",
     "second_reader": null,
     "stage": "M5",
-    "title": "FABDEM v1-2 (benchmark-only): tile archive S30E030-S20E040"
+    "title": "FABDEM v1-2 (local reference only, not used, not published): tile archive S30E030-S20E040"
    },
    {
     "facts": {
