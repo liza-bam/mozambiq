@@ -10,24 +10,29 @@ One card per source whose facts were read from the primary source (FS6). Require
 | [Census block groups, 2010 and 2020 vintages (TIGERweb map services), Kings County](census-block-groups.md) | facts checked: 6 read with no claim, 1 not checked | 6 | 0 | 1 | 1 | F8 |
 | [COD-AB Mozambique administrative boundaries (HDX cod-ab-moz)](cod-ab-mozambique.md) | facts confirmed (7 read with no claim) | 8 | 0 | 0 | 0 | M1 |
 | [Copernicus DEM GLO-30 (Chókwè tiles S25 E032 and S25 E033; M5 adds S24 E032 and S24 E033)](copernicus-dem-glo30.md) | facts checked: 1 confirmed, 4 read with no claim, 3 not checked | 5 | 0 | 3 | 0 | M3 |
-| [Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)](copernicus-ems-emsr857.md) | facts checked: 1 confirmed, 7 read with no claim, 1 not checked | 8 | 0 | 1 | 0 | M3 |
+| [Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)](copernicus-ems-emsr857.md) | facts confirmed (7 read with no claim) | 9 | 0 | 0 | 0 | M3 |
+| [Copernicus EMS Global Flood Monitoring (GFM), ensemble flood extent and exclusion mask, Sentinel-1 passes of 14, 16 and 17 January 2026](copernicus-ems-gfm.md) | facts checked: 1 confirmed, 6 read with no claim, 1 not checked | 7 | 0 | 1 | 0 | M6 |
 | [DELUGE: Towards Continental-Scale Daily Pluvial Flood Damage Prediction via Interpretable Conditioning on Foundation Model Embeddings (arXiv 2607.16050), section 3.1.1](deluge-claim-date-rule.md) | facts confirmed (4 read with no claim) | 10 | 0 | 0 | 3 | F0 |
 | [ESA WorldCover 10 m 2021 v200, cropland (class 40) (Mozambique tiles)](esa-worldcover-2021.md) | facts checked: 2 confirmed, 6 read with no claim, 1 not checked | 8 | 0 | 1 | 0 | M2 |
 | [FABDEM v1-2 (benchmark-only): tile archive S30E030-S20E040](fabdem-v1-2.md) | facts checked: 2 confirmed, 4 read with no claim, 2 not checked | 6 | 0 | 2 | 0 | M5 |
 | [FEMA benefit-cost analysis: discount rate, BCA Toolkit, project useful life](fema-bca.md) | facts checked: 2 confirmed, 3 read with no claim, 3 not checked | 5 | 0 | 3 | 4 | F0 |
+| [FLEXTH, flood extent enhancement and water depth estimation tool (JRC), commit a409e3b](flexth-code.md) | facts confirmed (5 read with no claim) | 7 | 0 | 0 | 1 | M6 |
 | [FloodNet: Street Flooding Events Measured by FloodNet Sensors](floodnet-flood-events.md) | facts confirmed (8 read with no claim); values recomputed by a second reader in F2 (passed) | 12 | 0 | 0 | 1 | F0 |
 | [FloodNet: Sensor Deployment Metadata](floodnet-sensors.md) | facts confirmed (6 read with no claim); values recomputed by a second reader in F2 (passed) | 9 | 0 | 0 | 1 | F0 |
 | [GEOGLOWS ECMWF Streamflow Service v2, retrospective daily flow (Limpopo and Elefantes reaches)](geoglows-v2-retrospective.md) | facts checked: 2 confirmed, 4 read with no claim, 2 not checked | 6 | 0 | 2 | 0 | M5 |
 | [Global Historical Climatology Network - Daily (GHCN-Daily), daily precipitation at three New York City stations](ghcn-daily.md) | facts confirmed (8 read with no claim) | 8 | 0 | 0 | 1 | F5 |
 | [GHSL GHS-POP R2023A, epoch 2025, 3 arc-seconds, WGS84 (Mozambique tiles)](ghsl-pop-2025.md) | facts checked: 2 confirmed, 5 read with no claim, 1 differ | 7 | 1 | 0 | 0 | M2 |
 | [GLAD Global Land Cover and Land Use Change 2000-2020: forest height 2020 (tile 20S\_030E)](glad-forest-height-2020.md) | facts confirmed (8 read with no claim) | 8 | 0 | 0 | 0 | M5 |
+| [Global Flood Database v1 (benchmark-only): event DFO 4023, Mozambique, 17 Jan to 4 Mar 2013](global-flood-database-v1.md) | facts confirmed (6 read with no claim) | 8 | 0 | 0 | 0 | M6 |
 | [Google Open Buildings v3, building centroids per S2 level-4 cell (Mozambique cells)](google-open-buildings-v3.md) | facts checked: 1 confirmed, 5 read with no claim, 2 not checked | 6 | 0 | 2 | 0 | M2 |
 | [Groundsource: A Dataset of Flood Events from News](groundsource.md) | facts confirmed (3 read with no claim); values recomputed by a second reader in F2 (passed) | 19 | 0 | 0 | 9 | F0 |
 | [FEMA Hazus 7 Flood and Inventory Technical Manuals; Hazus-MH 2.1 Flood Technical Manual (substation table); Hazus 4.0 depth-damage tables in FEMA&\#x27;s FAST tool](hazus-flood-functions.md) | facts checked: 2 confirmed, 11 read with no claim, 3 differ, 2 not checked | 13 | 3 | 2 | 2 | F6 |
 | [Interruption Cost Estimate (ICE) Calculator 2.x](ice-calculator.md) | facts checked: 3 confirmed, 4 read with no claim, 2 differ | 7 | 2 | 0 | 2 | F0 |
 | [INE Mozambique, Projecções da População 2017-2050 (IV RGPH 2017), national file](ine-mozambique-projections.md) | facts checked: 1 confirmed, 6 read with no claim, 1 not checked | 7 | 0 | 1 | 0 | M2 |
 | [Post-tropical cyclone Ida (2021) flood map for New York City’s Jamaica Bay watershed](jamaica-bay-ida-depth-map.md) | facts confirmed (9 read with no claim) | 15 | 0 | 0 | 0 | F0 |
+| [JRC Global Surface Water 1984-2021 (v1.4), transitions layer, tile 30E\_20S](jrc-global-surface-water.md) | facts confirmed (6 read with no claim) | 8 | 0 | 0 | 0 | M6 |
 | [JRC / CEMS-GloFAS global river flood hazard maps 2.1.2 (Mozambique tiles)](jrc-glofas-flood-maps.md) | facts checked: 4 confirmed, 4 read with no claim, 1 differ | 8 | 1 | 0 | 1 | M1 |
+| [USGS Landsat Collection 2 Level-2 surface reflectance (Landsat 7 ETM+ scenes of 1 Mar 2000 and 23 Jan 2013), via Microsoft Planetary Computer](landsat-c2-l2.md) | facts confirmed (6 read with no claim) | 8 | 0 | 0 | 0 | M6 |
 | [Lidar terrain for New York City: USGS 3DEP 1 m DEM and NYC 2017 topobathymetric lidar DEM](lidar-terrain.md) | facts checked: 4 confirmed, 6 read with no claim, 2 differ, 3 not checked | 10 | 2 | 3 | 1 | F0 |
 | [OpenFEMA NFIP Redacted Claims (v3, entity NfipClaims)](nfip-redacted-claims.md) | facts checked: 5 confirmed, 4 read with no claim, 1 not checked | 9 | 0 | 1 | 8 | F0 |
 | [NOAA Atlas 14 Volume 10 Version 3, point precipitation frequency, Jamaica Bay point (40.65, -73.85)](noaa-atlas-14.md) | facts checked: 3 confirmed, 7 read with no claim, 1 not checked | 10 | 0 | 1 | 2 | F0 |
@@ -53,6 +58,8 @@ One card per source whose facts were read from the primary source (FS6). Require
 | [Nirandjan et al. 2024 physical vulnerability database, Table D2 version 1.1.0](substation-curves-nirandjan.md) | facts checked: 6 confirmed, 2 read with no claim, 1 not checked | 8 | 0 | 1 | 2 | F0 |
 | [Williams et al. 2025; Bor et al. 2026; Karagiannakis et al. 2025](substation-curves-other.md) | facts confirmed (10 read with no claim) | 19 | 0 | 0 | 4 | F0 |
 | [SWOT River Database (SWORD) v16, Africa reaches and nodes (Limpopo and Elefantes)](sword-v16.md) | facts checked: 1 confirmed, 6 read with no claim, 1 not checked | 7 | 0 | 1 | 0 | M5 |
+| [UNITAR/UNOSAT FL20130121MOZ, flood water over Chókwè, Guijá, Bilene and Xai-Xai (January 2013), shapefiles](unosat-fl20130121moz.md) | facts confirmed (6 read with no claim) | 8 | 0 | 0 | 0 | M6 |
+| [UNITAR/UNOSAT FL20251229MOZ, satellite-detected water extents of 23 and 24 January 2026 (Gaza, Maputo), shapefiles](unosat-fl20251229moz.md) | facts confirmed (6 read with no claim) | 8 | 0 | 0 | 0 | M6 |
 | [USACE Civil Works Construction Cost Index System (CWCCIS), EM 1110-2-1304: cost indices by feature code, tables revised 31 March 2026](usace-cwccis.md) | facts confirmed (7 read with no claim) | 15 | 0 | 0 | 0 | F6 |
 | [National Structure Inventory (NSI) 2026 Base](usace-national-structure-inventory.md) | facts checked: 4 confirmed, 7 read with no claim, 1 not checked | 11 | 0 | 1 | 1 | F0 |
 | [USGS 3DEP 1 m DEM tiles over the F1 study box (north Brooklyn, 500 m margin)](usgs-3dep-1m.md) | facts confirmed (3 read with no claim) | 13 | 0 | 0 | 2 | F1 |
