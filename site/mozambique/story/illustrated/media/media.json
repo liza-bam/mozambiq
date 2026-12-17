@@ -1,0 +1,134 @@
+{
+ "url": "http://127.0.0.1:8765/mozambique/story/?still=1",
+ "viewport": [
+  1200,
+  760
+ ],
+ "made": "2026-12-17",
+ "steps": [
+  {
+   "index": 0,
+   "id": "beat-1",
+   "still": "step-00.webp",
+   "alt": "Observed water · 18 Jan 2026 · Chókwè and Guijá"
+  },
+  {
+   "index": 1,
+   "id": "beat-2",
+   "still": "step-01.webp",
+   "alt": "People per km² · whole country · about 1 km"
+  },
+  {
+   "index": 2,
+   "id": "beat-3",
+   "still": "step-02.webp",
+   "alt": "Flood depth · 1 in 100 years · whole country"
+  },
+  {
+   "index": 3,
+   "id": "beat-4",
+   "still": "step-03.webp",
+   "alt": "People on flooded land · 1 in 100 years · whole country"
+  },
+  {
+   "index": 4,
+   "still": "step-04.webp",
+   "alt": "People on flooded land · 1 in 10 years · whole country"
+  },
+  {
+   "index": 5,
+   "id": "beat-4-bars",
+   "still": "step-05.webp",
+   "alt": "People on flooded land · 1 in 500 years · whole country"
+  },
+  {
+   "index": 6,
+   "id": "beat-4b",
+   "still": "step-06.webp",
+   "alt": "People on flooded land by province · 1 in 100 years"
+  },
+  {
+   "index": 7,
+   "id": "beat-5",
+   "still": "step-07.webp",
+   "alt": "Quelimane, Zambézia · people and depth · 90 m inside, about 1 km outside"
+  },
+  {
+   "index": 8,
+   "still": "step-08.webp",
+   "alt": "Marromeu, Sofala · people and depth · 90 m inside, about 1 km outside"
+  },
+  {
+   "index": 9,
+   "still": "step-09.webp",
+   "alt": "Mutarara, Tete · people and depth · 90 m inside, about 1 km outside"
+  },
+  {
+   "index": 10,
+   "id": "beat-5-chokwe",
+   "still": "step-10.webp",
+   "alt": "Chókwè and Guijá · people and depth · 90 m inside, about 1 km outside"
+  },
+  {
+   "index": 11,
+   "id": "beat-6",
+   "still": "step-11.webp",
+   "alt": "Cropland on flooded land · 1 in 100 years · whole country"
+  },
+  {
+   "index": 12,
+   "id": "beat-6-screen",
+   "still": "step-12.webp",
+   "alt": "Rice screen · 1 in 100 years · whole country"
+  },
+  {
+   "index": 13,
+   "id": "beat-6-chokwe",
+   "still": "step-13.webp",
+   "alt": "Rice screen · Chókwè and Guijá · 90 m"
+  },
+  {
+   "index": 14,
+   "still": "step-14.webp",
+   "alt": "Rice screen and observed water · Chókwè and Guijá"
+  },
+  {
+   "index": 15,
+   "id": "beat-7",
+   "still": "step-15.webp",
+   "alt": "Model 1 in 10 years vs 18 Jan 2026 · Chókwè and Guijá"
+  },
+  {
+   "index": 16,
+   "id": "beat-7-scores",
+   "still": "step-16.webp",
+   "alt": "Model 1 in 10 years vs 18 Jan 2026 · Chókwè and Guijá"
+  }
+ ],
+ "clips": [
+  {
+   "name": "hero-periods",
+   "step": null,
+   "file": "hero-periods.mp4",
+   "poster": "hero-periods-poster.webp",
+   "alt": "Mozambique with the modelled river flood drawn in light blue, once in 10 years to once in 500 years, in turn",
+   "seconds": 8.5
+  },
+  {
+   "name": "people-periods",
+   "step": 5,
+   "file": "people-periods.mp4",
+   "poster": "people-periods-poster.webp",
+   "alt": "Circles of people on flooded land across Mozambique, for floods that come once in 10 years to once in 500 years, in turn",
+   "seconds": 9.1
+  },
+  {
+   "name": "places-flight",
+   "step": 7,
+   "file": "places-flight.mp4",
+   "poster": "places-flight-poster.webp",
+   "alt": "The map flies from each of the three places the rule picked to the next, then to Chókwè and Guijá",
+   "seconds": 8.2
+  }
+ ]
+}
