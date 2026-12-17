@@ -1,0 +1,2321 @@
+{
+ "checks": [
+  {
+   "figures": [],
+   "name": "synthetic_tests",
+   "note": "25 passed, 1 skipped in 5.73s",
+   "passed": true,
+   "proposed": false,
+   "rule": "the M6 synthetic tests and the FR-16 hold-out test pass (tests/flood/test_m6_truth.py, tests/flood/test_m6_holdout.py); counted: tests failed, with pytest's exit code 0",
+   "threshold": 0,
+   "unit": "tests failed",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "extent_in_domain_2000",
+   "note": "92 acquisition rows; judged (cover 20% of the domain or more): landsat7_20000301 32%; not judged: none",
+   "passed": true,
+   "proposed": false,
+   "rule": "2000: an acquisition table exists and at least one extent lies in the domain (count of layers with flood in the domain; benchmark-only layers counted)",
+   "threshold": ">= 1",
+   "unit": "layers",
+   "value": 1
+  },
+  {
+   "figures": [],
+   "name": "extent_in_domain_2013",
+   "note": "180 acquisition rows; judged (cover 20% of the domain or more): landsat7_20130123 26%, unosat_sp_20130124 48%, unosat_tx_20130124 76%, gfd_dfo4023 100%; not judged: none",
+   "passed": true,
+   "proposed": false,
+   "rule": "2013: an acquisition table exists and at least one extent lies in the domain (count of layers with flood in the domain; benchmark-only layers counted)",
+   "threshold": ">= 1",
+   "unit": "layers",
+   "value": 4
+  },
+  {
+   "figures": [],
+   "name": "extent_in_domain_2026",
+   "note": "152 acquisition rows; judged (cover 20% of the domain or more): ems_2275 21%, gfm_20260116t1622 59%, gfm_20260117t0318 44%, unosat_s1_20260123 78%, unosat_s1_20260124 100%; not judged: ems_2212 13%, ems_2216 18%, ems_2243 18%, ems_2270 18%, ems_2278 18%, ems_2285 18%, ems_2213 10%, ems_2221 10%, ems_2223 10%",
+   "passed": true,
+   "proposed": false,
+   "rule": "2026: an acquisition table exists and at least one extent lies in the domain (count of layers with flood in the domain; benchmark-only layers counted)",
+   "threshold": ">= 1",
+   "unit": "layers",
+   "value": 14
+  },
+  {
+   "figures": [],
+   "name": "depth_raster_per_extent",
+   "note": "DEM: $FLOOD_CACHE/mozambique/m5/out/m5_terrain_corrected.tif",
+   "passed": true,
+   "proposed": false,
+   "rule": "every extent with flood in the domain has a FLEXTH depth raster over the recorded DEM (count of extents without one)",
+   "threshold": 0,
+   "unit": "extents",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "permanent_water_published",
+   "note": "site/flood/data/mozambique/m6/m6_permanent_water.geojson, 67.07 km\u00b2, 1.1% of the domain",
+   "passed": true,
+   "proposed": false,
+   "rule": "the permanent-water mask is written as an outline under site/ (bytes)",
+   "threshold": "> 0",
+   "unit": "bytes",
+   "value": 11034
+  },
+  {
+   "figures": [],
+   "name": "holdout_2026_layout",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "every M6 file about 2026 under site/ lies in a holdout_2026 folder (FR-16; files outside)",
+   "threshold": 0,
+   "unit": "files",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "benchmark_not_shipped",
+   "note": "",
+   "passed": true,
+   "proposed": false,
+   "rule": "no benchmark-only layer (Global Flood Database, CC BY-NC 4.0) is written under site/ or docs/ (files leaked)",
+   "threshold": 0,
+   "unit": "files",
+   "value": 0
+  },
+  {
+   "figures": [],
+   "name": "outlines_small",
+   "note": "",
+   "passed": true,
+   "proposed": true,
+   "rule": "the largest committed outline is small enough to commit (bytes)",
+   "threshold": 1500000,
+   "unit": "bytes",
+   "value": 416628
+  }
+ ],
+ "created_at": "2026-12-17T00:47:57Z",
+ "figures": [
+  "docs/flood/figures/m6/m6_acquisitions_2000.png",
+  "docs/flood/figures/m6/m6_acquisitions_2013.png",
+  "docs/flood/figures/m6/holdout_2026/m6_acquisitions_2026.png",
+  "docs/flood/figures/m6/m6_extents_2000.png",
+  "docs/flood/figures/m6/m6_depth_2000.png",
+  "docs/flood/figures/m6/m6_extents_2013.png",
+  "docs/flood/figures/m6/m6_depth_2013.png",
+  "docs/flood/figures/m6/holdout_2026/m6_extents_2026.png",
+  "docs/flood/figures/m6/holdout_2026/m6_depth_2026.png",
+  "docs/flood/figures/m6/m6_permanent_water.png"
+ ],
+ "id": "m6",
+ "inputs": [
+  {
+   "bytes": 15495684,
+   "path": "$FLOOD_CACHE/mozambique/m6/gsw/transitions_30E_20Sv1_4_2021.tif",
+   "sha256": "edfd02ad00a426e1ca6a6901b66b3e8d7db281826ef4237697f7cb65dd102f8a",
+   "url": "https://storage.googleapis.com/global-surface-water/downloads2021/transitions/transitions_30E_20Sv1_4_2021.tif"
+  },
+  {
+   "bytes": 48387241,
+   "path": "$FLOOD_CACHE/mozambique/m6/unosat/UNOSAT_FL20130121MOZ_shp.zip",
+   "sha256": "d63c4a543015055fe9af76f5e7a4c7c166e1667cf50b2f7d64f507a76aeda7d0",
+   "url": "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/UNOSAT_FL20130121MOZ_shp.zip"
+  },
+  {
+   "bytes": 47066427,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/unosat/4231_FL20251231MOZ_SHP.zip",
+   "sha256": "54bc83cc2292ee4a6cabc8fc2f813766716b1458c3feb4f0617afedcfdd2df89",
+   "url": "https://unosat.org/static/unosat_filesystem/4231/FL20251231MOZ_SHP.zip"
+  },
+  {
+   "bytes": 15397453,
+   "path": "$FLOOD_CACHE/mozambique/m6/benchmark/gfd/DFO_4023_From_20130117_to_20130304.zip",
+   "sha256": "68183fbca3123f6f48fc8080f806c37863612c954e5dea0a59720c0a0e27ab64",
+   "url": "https://storage.googleapis.com/gfd_v1_4/DFO_4023_From_20130117_to_20130304.zip"
+  },
+  {
+   "bytes": 23423642,
+   "path": "$FLOOD_CACHE/mozambique/m5/out/m5_terrain_corrected.tif",
+   "sha256": "b2ac4414297b59e675b0544c9d4afe9f01ed7f62d7fe42c65e2d804c646ab7e3",
+   "url": ""
+  },
+  {
+   "bytes": 70180694,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_167076_20000301_02_T1/LE07_L2SP_167076_20000301_02_T1_green.tif",
+   "sha256": "3a5d267c76ee03862833fac2957b968c59a375bfd4409df52518171ef36648dc",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/076/LE07_L2SP_167076_20000301_20200918_02_T1/LE07_L2SP_167076_20000301_20200918_02_T1_SR_B2.TIF"
+  },
+  {
+   "bytes": 80853807,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_167076_20000301_02_T1/LE07_L2SP_167076_20000301_02_T1_swir16.tif",
+   "sha256": "14bc4077f1ba4085c8565d6329ec90828b3e97eb590ad2186cb8e4328ad210ac",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/076/LE07_L2SP_167076_20000301_20200918_02_T1/LE07_L2SP_167076_20000301_20200918_02_T1_SR_B5.TIF"
+  },
+  {
+   "bytes": 5426816,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_167076_20000301_02_T1/LE07_L2SP_167076_20000301_02_T1_qa.tif",
+   "sha256": "eecba23da8ecf790e1b13c78bc4b16f76d8998b3c042556bc6e7e1f135757e2c",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/076/LE07_L2SP_167076_20000301_20200918_02_T1/LE07_L2SP_167076_20000301_20200918_02_T1_QA_PIXEL.TIF"
+  },
+  {
+   "bytes": 65170976,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_167077_20000301_02_T1/LE07_L2SP_167077_20000301_02_T1_green.tif",
+   "sha256": "843c3726c54d3e3a4a8c988068440545a6fc9094f184123b35773ad784bf4fe5",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/077/LE07_L2SP_167077_20000301_20200918_02_T1/LE07_L2SP_167077_20000301_20200918_02_T1_SR_B2.TIF"
+  },
+  {
+   "bytes": 79395488,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_167077_20000301_02_T1/LE07_L2SP_167077_20000301_02_T1_swir16.tif",
+   "sha256": "934be701c2c7813f1785d3fd422c054b4896d24a6f868851cbfcc9da5db71bf5",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/077/LE07_L2SP_167077_20000301_20200918_02_T1/LE07_L2SP_167077_20000301_20200918_02_T1_SR_B5.TIF"
+  },
+  {
+   "bytes": 4729034,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_167077_20000301_02_T1/LE07_L2SP_167077_20000301_02_T1_qa.tif",
+   "sha256": "3a5c891f6e886cd1c86dbca36331cb8655dbe4e8cf1d7b28121863658db9589e",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/077/LE07_L2SP_167077_20000301_20200918_02_T1/LE07_L2SP_167077_20000301_20200918_02_T1_QA_PIXEL.TIF"
+  },
+  {
+   "bytes": 56963702,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_168076_20130123_02_T1/LE07_L2SP_168076_20130123_02_T1_green.tif",
+   "sha256": "e0047fb755e2d8479f9ca68a4dcdc6f761f4eb5fd05d3fa9506a1ba89a893b0d",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/076/LE07_L2SP_168076_20130123_20200908_02_T1/LE07_L2SP_168076_20130123_20200908_02_T1_SR_B2.TIF"
+  },
+  {
+   "bytes": 68396981,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_168076_20130123_02_T1/LE07_L2SP_168076_20130123_02_T1_swir16.tif",
+   "sha256": "46ae840f494ed51d0c578395564a723b34e8365095859d9e2ff94110f997ecb3",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/076/LE07_L2SP_168076_20130123_20200908_02_T1/LE07_L2SP_168076_20130123_20200908_02_T1_SR_B5.TIF"
+  },
+  {
+   "bytes": 5477090,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_168076_20130123_02_T1/LE07_L2SP_168076_20130123_02_T1_qa.tif",
+   "sha256": "987573ae3f69a1f1b0c2a35d2ffacc1cb4a67cf4c31024a810de8f2f20634548",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/076/LE07_L2SP_168076_20130123_20200908_02_T1/LE07_L2SP_168076_20130123_20200908_02_T1_QA_PIXEL.TIF"
+  },
+  {
+   "bytes": 57492978,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_168077_20130123_02_T1/LE07_L2SP_168077_20130123_02_T1_green.tif",
+   "sha256": "d392c5a2e353c73336734bd5eb8859b2f380118fbc66afc34a5a70639b97b1ad",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/077/LE07_L2SP_168077_20130123_20200908_02_T1/LE07_L2SP_168077_20130123_20200908_02_T1_SR_B2.TIF"
+  },
+  {
+   "bytes": 64955957,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_168077_20130123_02_T1/LE07_L2SP_168077_20130123_02_T1_swir16.tif",
+   "sha256": "9b1380e631e6a8a669dab177cea58a52d38b037162d1d37c591da3fb276d7780",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/077/LE07_L2SP_168077_20130123_20200908_02_T1/LE07_L2SP_168077_20130123_20200908_02_T1_SR_B5.TIF"
+  },
+  {
+   "bytes": 4207538,
+   "path": "$FLOOD_CACHE/mozambique/m6/landsat/LE07_L2SP_168077_20130123_02_T1/LE07_L2SP_168077_20130123_02_T1_qa.tif",
+   "sha256": "5260d26d442ef7e5ee0cb199e2cf8445b9731226ff37840a796276d883b1d134",
+   "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/077/LE07_L2SP_168077_20130123_20200908_02_T1/LE07_L2SP_168077_20130123_20200908_02_T1_QA_PIXEL.TIF"
+  },
+  {
+   "bytes": 129011,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260114T163826_VV_AF020M_E066N021T3.tif",
+   "sha256": "c0934ae6637d80c772ce82faf7d0ce05acb91a8b1e9f6324cf76ef6cb9359d77",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/14/ENSEMBLE_FLOOD_20260114T163826_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 182541,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260114T163826_VV_AF020M_E066N021T3.tif",
+   "sha256": "788dc6bff98c90b71560dc4f8d002061a5434a464098e47ec608ffbb2f96675f",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/14/ENSEMBLE_EXCLAYER_20260114T163826_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 138863,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260114T163851_VV_AF020M_E066N021T3.tif",
+   "sha256": "94cf27b65a5bd47d4396f26fc81c372404adb1c6286d65de112d3bfcb43b6ee0",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/14/ENSEMBLE_FLOOD_20260114T163851_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 267191,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260114T163851_VV_AF020M_E066N021T3.tif",
+   "sha256": "1d4f38f4a68fba6887b237447ce24c553a04f20f1912c580501e70231f20a9be",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/14/ENSEMBLE_EXCLAYER_20260114T163851_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 584320,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E066N021T3.tif",
+   "sha256": "788658e1655371e216f8e71f14ad8208007da0cbc376b1da8e02d7450564577e",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 605186,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162212_VV_AF020M_E066N021T3.tif",
+   "sha256": "c7af20e543c31e42f7089a5ea8d6bc44d1c8661d89aca5842d15b1c7d7cd66d3",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162212_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 148267,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E069N021T3.tif",
+   "sha256": "30e7d9daf2e402c0a0724efcb82e32626a3a101f73d7fe6b0fb1578a923c499e",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E069N021T3.tif"
+  },
+  {
+   "bytes": 156008,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162212_VV_AF020M_E069N021T3.tif",
+   "sha256": "cb3aaf81515d4b5bf7c70cc69d1cf4ca842a9b4738f3328fd0d551966c3804df",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162212_VV_AF020M_E069N021T3.tif"
+  },
+  {
+   "bytes": 2176999,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E066N021T3.tif",
+   "sha256": "df97bab85cb663f0c8418f1461d292babb1c1a1876c54c7eef9fb545b30fd2f4",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 4355832,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162237_VV_AF020M_E066N021T3.tif",
+   "sha256": "48bda313711bc2d03ba9d22de6332f64913493e6c8edd0e2477656f148c9d451",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162237_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 2612348,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E069N021T3.tif",
+   "sha256": "7caadbd910f30f64c0ee9f93a40ae201883958997d38248f09099d9c7909a60e",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E069N021T3.tif"
+  },
+  {
+   "bytes": 2478790,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162237_VV_AF020M_E069N021T3.tif",
+   "sha256": "50032e88d68160b2ff4632b6a070e8e0e548c19fc36900b78faf5e4acf4486ed",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162237_VV_AF020M_E069N021T3.tif"
+  },
+  {
+   "bytes": 408203,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E066N021T3.tif",
+   "sha256": "5d4f7f5fd497b6e520458cf9ceb2433113245100e16010366e2e4d1f868a7009",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 2891055,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E066N021T3.tif",
+   "sha256": "05603f4297d6cb3a2a49d41ffb9ba3be267fd06f738faebc738b9573b08f41d8",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 251092,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E066N024T3.tif",
+   "sha256": "78d73193506d8157f95b753bb1926babd9f5aebc222a7238f1fef5f7b2b22c76",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E066N024T3.tif"
+  },
+  {
+   "bytes": 3940700,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E066N024T3.tif",
+   "sha256": "9f2e92cba57093ba83fd338f9ba16ad54af37419e1c5623308d3dd1e0a537875",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E066N024T3.tif"
+  },
+  {
+   "bytes": 146717,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E069N021T3.tif",
+   "sha256": "7b4858f58bf77518eeefad86283611378e6e0817c8c2212d4cc794580b88e737",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E069N021T3.tif"
+  },
+  {
+   "bytes": 1032600,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E069N021T3.tif",
+   "sha256": "a7dffd180a2323f8c636bd58a9094f894c407eef60171409c47310cce24d0a01",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E069N021T3.tif"
+  },
+  {
+   "bytes": 180121,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E069N024T3.tif",
+   "sha256": "ae873df87ef111baada0d472dceeb6601a6fc074bcb9f96be4c378809ed62de0",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E069N024T3.tif"
+  },
+  {
+   "bytes": 2640008,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E069N024T3.tif",
+   "sha256": "17aa2e6abd573f4a2374eb384f954971e09379c9c6f1a30d7b40718c905f5ca2",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162302_VV_AF020M_E069N024T3.tif"
+  },
+  {
+   "bytes": 2552848,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E066N024T3.tif",
+   "sha256": "0a3b4e88b972192b11e9c0f394339d2ce2920294bdb21c90fa8275bb7ebe5056",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E066N024T3.tif"
+  },
+  {
+   "bytes": 7608462,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162327_VV_AF020M_E066N024T3.tif",
+   "sha256": "1eee5d925e439fd6440f8cf6d1343e14aa0a776d82439e4675a023ebafbc81d0",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162327_VV_AF020M_E066N024T3.tif"
+  },
+  {
+   "bytes": 360687,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E069N024T3.tif",
+   "sha256": "f58ce523530f770a58342260396a8e80fd0cd84b267a5ad2df64a13a93a57c6e",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E069N024T3.tif"
+  },
+  {
+   "bytes": 1996409,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260116T162327_VV_AF020M_E069N024T3.tif",
+   "sha256": "5673a4075967ef8403c890ea083a81ebd86883f677aabecf34b2af203a317d34",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/16/ENSEMBLE_EXCLAYER_20260116T162327_VV_AF020M_E069N024T3.tif"
+  },
+  {
+   "bytes": 442397,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E066N021T3.tif",
+   "sha256": "40b7380d752806e05cdcb00a43803815ca06e829600c5004583fb6030ee10504",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/17/ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 2553584,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260117T031822_VV_AF020M_E066N021T3.tif",
+   "sha256": "992fbecf0eee47b6aac46ba3358f8a6b97fc8bdfdc6d419758c1932a32ff336b",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/17/ENSEMBLE_EXCLAYER_20260117T031822_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 3158023,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E066N024T3.tif",
+   "sha256": "97ea23da88d8005fc9b0126a2004be5a50d1154f6bc6e7fad82fbd488caaebf2",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/17/ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E066N024T3.tif"
+  },
+  {
+   "bytes": 6320275,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260117T031822_VV_AF020M_E066N024T3.tif",
+   "sha256": "3e48c2ec34b269011dd0f655c8e472d27555b4d52aebcd1eaff71e564623cdce",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/17/ENSEMBLE_EXCLAYER_20260117T031822_VV_AF020M_E066N024T3.tif"
+  },
+  {
+   "bytes": 296966,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E069N024T3.tif",
+   "sha256": "f083e8819a7aa62dde0e0de0b47509db729b17e8ea89fea78230d822c5ff8e88",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/17/ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E069N024T3.tif"
+  },
+  {
+   "bytes": 409356,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260117T031822_VV_AF020M_E069N024T3.tif",
+   "sha256": "87b230dfbb94da787e9a3e9c4b2ea8bcb0eaafe73d6f80192d55a3143486b573",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/17/ENSEMBLE_EXCLAYER_20260117T031822_VV_AF020M_E069N024T3.tif"
+  },
+  {
+   "bytes": 590970,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260117T031847_VV_AF020M_E066N021T3.tif",
+   "sha256": "3c0ca037a5077dc2fc10da9c84898d45c622c30dcc784084d7292e9f683f97d9",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/17/ENSEMBLE_FLOOD_20260117T031847_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 7474444,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260117T031847_VV_AF020M_E066N021T3.tif",
+   "sha256": "6876e22a6f6f960ef6edf7bb3f47646afd0d9576834b1d75c54ab35f45b24f39",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/17/ENSEMBLE_EXCLAYER_20260117T031847_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 233956,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260117T031912_VV_AF020M_E066N021T3.tif",
+   "sha256": "a2d211754f2a16068d8494d3427733a16e5472c78dd58a366fa6264d83d99b3b",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/17/ENSEMBLE_FLOOD_20260117T031912_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 2390071,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/gfm/ENSEMBLE_EXCLAYER_20260117T031912_VV_AF020M_E066N021T3.tif",
+   "sha256": "899c73a4405369c28529f99344e9d4d0710ccc384410b47dc0481a1a2aa0b86a",
+   "url": "https://data.eodc.eu/collections/GFM_LAYERS/exlusion_mask/AF020M/2026/01/17/ENSEMBLE_EXCLAYER_20260117T031912_VV_AF020M_E066N021T3.tif"
+  },
+  {
+   "bytes": 170343,
+   "path": "$FLOOD_CACHE/mozambique/ems/activation_EMSR857.json",
+   "sha256": "2b5094c56c208c05c70391f7d54f03bf180a909952c1ca551722873ce20f7231",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR857"
+  },
+  {
+   "bytes": 9138141,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI01/FEP_PRODUCT/EMSR857_AOI01_FEP_PRODUCT_v1.zip",
+   "sha256": "1572115bb9742896b770b93c7fb92d1c63887547de10e4701882856b4ec0a09f",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/FEP_PRODUCT/EMSR857_AOI01_FEP_PRODUCT_v1.zip"
+  },
+  {
+   "bytes": 26555992,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip",
+   "sha256": "9385902a1193a7c869d0571a376421839772781c128a287bdece3a87447aedec",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PRODUCT/EMSR857_AOI01_DEL_PRODUCT_v1.zip"
+  },
+  {
+   "bytes": 32810462,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI01/DEL_MONIT01/EMSR857_AOI01_DEL_MONIT01_v1.zip",
+   "sha256": "9921deb4dd85e4ee60041a474ed6539d238e53a150f6fee11322703a12948213",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT01/EMSR857_AOI01_DEL_MONIT01_v1.zip"
+  },
+  {
+   "bytes": 18555565,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI01/DEL_MONIT02/EMSR857_AOI01_DEL_MONIT02_v2.zip",
+   "sha256": "5f36aa38e4986c779e26891c73541da5e31ba30374d926e17366ae1fbcfa3e04",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT02/EMSR857_AOI01_DEL_MONIT02_v2.zip"
+  },
+  {
+   "bytes": 27854059,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI01/DEL_MONIT03/EMSR857_AOI01_DEL_MONIT03_v1.zip",
+   "sha256": "e04b59cbeedf643e958f74d4e28d1382d0803877163cc182e83af174291643e8",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT03/EMSR857_AOI01_DEL_MONIT03_v1.zip"
+  },
+  {
+   "bytes": 30626899,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI01/DEL_MONIT04/EMSR857_AOI01_DEL_MONIT04_v1.zip",
+   "sha256": "1b94e8fcd9814d56d735cbc450b7ec0d2ffc7c99cdd84c9fbd63827991045df5",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT04/EMSR857_AOI01_DEL_MONIT04_v1.zip"
+  },
+  {
+   "bytes": 3646865,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI05/FEP_PRODUCT/EMSR857_AOI05_FEP_PRODUCT_v2.zip",
+   "sha256": "810bcfaca64c8e9831e67636fecfef3816e5751b5e0f3a67f068e8c2c2b2258e",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI05/FEP_PRODUCT/EMSR857_AOI05_FEP_PRODUCT_v2.zip"
+  },
+  {
+   "bytes": 8286502,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI05/DEL_PRODUCT/EMSR857_AOI05_DEL_PRODUCT_v1.zip",
+   "sha256": "08672911daaca1ad34eadae1675c86082f3ff9185ffd94aea559373e8749ee17",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI05/DEL_PRODUCT/EMSR857_AOI05_DEL_PRODUCT_v1.zip"
+  },
+  {
+   "bytes": 9189973,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI05/DEL_MONIT01/EMSR857_AOI05_DEL_MONIT01_v1.zip",
+   "sha256": "d51f787552f166bb2c8c379c2940b8ce486533d3394b4bbcdb6e392ddda507e1",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI05/DEL_MONIT01/EMSR857_AOI05_DEL_MONIT01_v1.zip"
+  },
+  {
+   "bytes": 4542708,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI06/FEP_PRODUCT/EMSR857_AOI06_FEP_PRODUCT_v1.zip",
+   "sha256": "7c901f40aedb9f5f8c4203aa4aeca3695a05766aa1590fe7234a5633d4ce8b02",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/FEP_PRODUCT/EMSR857_AOI06_FEP_PRODUCT_v1.zip"
+  },
+  {
+   "bytes": 10377880,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI06/DEL_PRODUCT/EMSR857_AOI06_DEL_PRODUCT_v1.zip",
+   "sha256": "d7cd2b62f078acdeed446f8fb6b32804c0b51923070556ec3b193edce40a3da2",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_PRODUCT/EMSR857_AOI06_DEL_PRODUCT_v1.zip"
+  },
+  {
+   "bytes": 10251608,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI06/DEL_MONIT01/EMSR857_AOI06_DEL_MONIT01_v1.zip",
+   "sha256": "4832b9abac87f75f8e78b4661859dc042696fad5bd952f558dac2ec1b424ff81",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_MONIT01/EMSR857_AOI06_DEL_MONIT01_v1.zip"
+  },
+  {
+   "bytes": 22683608,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI06/DEL_MONIT03/EMSR857_AOI06_DEL_MONIT03_v2.zip",
+   "sha256": "893079e4682172284f4c04416e0228e0e10db6874126368a4a9f6abac763d34c",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_MONIT03/EMSR857_AOI06_DEL_MONIT03_v2.zip"
+  },
+  {
+   "bytes": 26920939,
+   "path": "$FLOOD_CACHE/mozambique/ems/products/EMSR857/AOI06/DEL_MONIT04/EMSR857_AOI06_DEL_MONIT04_v1.zip",
+   "sha256": "b2ac2f8773a5d550737d02045f81a2e829665db1997a502ae76e64040a7d8eab",
+   "url": "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_MONIT04/EMSR857_AOI06_DEL_MONIT04_v1.zip"
+  },
+  {
+   "bytes": 313,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/cmr_aster_l1t_2000.json",
+   "sha256": "34ec8e61d80f7568bba5db1e35ff743062cd6e0306eaac0b85076bc2f96602c1",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=AST_L1T&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2000-02-01T00%3A00%3A00Z%2C2000-03-31T23%3A59%3A59Z&version=004&page_size=2000"
+  },
+  {
+   "bytes": 23723,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/cmr_aster_l1t_2013.json",
+   "sha256": "0900a60f969be7626d2332ac11c94eeaebe5021f411a2bd23b58d4232ec65663",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=AST_L1T&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2013-01-10T00%3A00%3A00Z%2C2013-02-15T23%3A59%3A59Z&version=004&page_size=2000"
+  },
+  {
+   "bytes": 364845,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/cmr_mod09gq_2000.json",
+   "sha256": "97e96433daa706eecd448c429214b647af959413ff4d92c382728716de515a18",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=MOD09GQ&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2000-02-01T00%3A00%3A00Z%2C2000-03-31T23%3A59%3A59Z&version=061&page_size=2000"
+  },
+  {
+   "bytes": 377271,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/cmr_mod09gq_2013.json",
+   "sha256": "080bad4d3a1fdc1f0b1598ffb5b439f8800a26118f079e3671540100a88fa534",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=MOD09GQ&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2013-01-10T00%3A00%3A00Z%2C2013-02-15T23%3A59%3A59Z&version=061&page_size=2000"
+  },
+  {
+   "bytes": 365590,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/cmr_myd09gq_2013.json",
+   "sha256": "26558194ca3692c33c561d17eec94a179acd5f09ab77a2a2f8d43b0de9a01475",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=MYD09GQ&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2013-01-10T00%3A00%3A00Z%2C2013-02-15T23%3A59%3A59Z&version=061&page_size=2000"
+  },
+  {
+   "bytes": 252287,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/landsat_c2_l2_2000.json",
+   "sha256": "e47265a43d66d05645f61e2cb7d6808014da5dad9492ec480dd8efb5f6f323d9",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+  },
+  {
+   "bytes": 184504,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/landsat_c2_l2_2013.json",
+   "sha256": "db3527bb0587d8ae0e0b43a1474476105be857bc04acfe24f3df865ddb33e359",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+  },
+  {
+   "bytes": 58093,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/modis_09q1_2000.json",
+   "sha256": "70c6db2b853603adfc672dcf188a5a86e3046ee5bce5867093dcb7edf3dc68e4",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+  },
+  {
+   "bytes": 116953,
+   "path": "$FLOOD_CACHE/mozambique/m6/catalogue/modis_09q1_2013.json",
+   "sha256": "a10990a3b31963fc7c0a39a8ffa03143cab3335379a2b67bdbb1b53b60b28e5f",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+  },
+  {
+   "bytes": 313,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/cmr_aster_l1t_2026.json",
+   "sha256": "d6298cf94a9e8eb53faf34e2baa5680d7c5e17d5d88bd30208e14724952ef9dc",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=AST_L1T&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2026-01-08T00%3A00%3A00Z%2C2026-01-25T23%3A59%3A59Z&version=004&page_size=2000"
+  },
+  {
+   "bytes": 177776,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/cmr_mod09gq_2026.json",
+   "sha256": "68f782d45035b47196be2699aa18ceace42edeffefd66f445a988d6b5e404e22",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=MOD09GQ&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2026-01-08T00%3A00%3A00Z%2C2026-01-25T23%3A59%3A59Z&version=061&page_size=2000"
+  },
+  {
+   "bytes": 168408,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/cmr_myd09gq_2026.json",
+   "sha256": "b2bed5e8ae80b5af5d4821fa00364b6c020893a02e580047c92519c5a2589b1d",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=MYD09GQ&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2026-01-08T00%3A00%3A00Z%2C2026-01-25T23%3A59%3A59Z&version=061&page_size=2000"
+  },
+  {
+   "bytes": 59536,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/cmr_nisar_gcov_2026.json",
+   "sha256": "d8cd2cb178a9b04f5c2a44b5e0375cfd5e81871c3927d145501ab73c0a3cba99",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=NISAR_L2_GCOV_BETA_V1&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2026-01-08T00%3A00%3A00Z%2C2026-01-25T23%3A59%3A59Z&page_size=2000"
+  },
+  {
+   "bytes": 303793,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/cmr_swot_riversp_2026.json",
+   "sha256": "2af30679df06b61d27a047caf9ec2158f91ec3265b3a86684fa8165691cabccf",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=SWOT_L2_HR_RiverSP_D&bounding_box=32.1413%2C-24.9196%2C33.5121%2C-23.4904&temporal=2026-01-08T00%3A00%3A00Z%2C2026-01-25T23%3A59%3A59Z&page_size=2000"
+  },
+  {
+   "bytes": 1057331,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/gfm_2026.json",
+   "sha256": "0fed241c15385514bfbbd8932453b6e811558964fc27c7b84b2aa12696d2a012",
+   "url": "https://stac.eodc.eu/api/v1/search"
+  },
+  {
+   "bytes": 192049,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/landsat_c2_l2_2026.json",
+   "sha256": "df20b7d33023bba52fe4eee79ffd4031cd9228b566a11f5b0959dbb45e1d0e50",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+  },
+  {
+   "bytes": 255419,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/sentinel1_grd_2026.json",
+   "sha256": "9b0c6cd257ee2b0914790bb2530955554f360bed6b8ff1166f4b6051dc5cec4a",
+   "url": "https://stac.dataspace.copernicus.eu/v1/search"
+  },
+  {
+   "bytes": 3299722,
+   "path": "$FLOOD_CACHE/mozambique/m6/holdout_2026/catalogue/sentinel2_l2a_2026.json",
+   "sha256": "eaf3bf608bbd6118f5a4d0707c6f87bcac3ce0a2023444dcc4348e99aefa3a69",
+   "url": "https://stac.dataspace.copernicus.eu/v1/search"
+  },
+  {
+   "bytes": 44422,
+   "path": "$FLOOD_CACHE/mozambique/m6/flexth/FLEXTH.py",
+   "sha256": "ec9801087e297d5ca37d317e0a865fef77346ebc1f0956d56e2e12dff1ad7b35",
+   "url": "https://code.europa.eu/floods/floods-river/flexth.git"
+  }
+ ],
+ "notes": [
+  "Independent screening study using public data. Not an official flood hazard map and not endorsed by any Mozambican authority.",
+  "UNOSAT 2013 UNOSAT_RS2_20130202_Crisis: 991 features, attributes {'Water_Stat': {'Water Levels Decreased / No Water': 991}, 'Water_Clas': {'Flood-Affected Land / Possible Flood Water': 991}, 'Sensor_ID': {'Radarsat-2': 991}, 'Sensor_Dat': {'2013-02-02': 991}, 'Confidence': {'Medium': 991}, 'Field_Vali': {'Not yet field Validated': 991}}",
+  "UNOSAT 2013 UNOSAT_SP_20130124_Crisis: 4203 features, attributes {'Water_Stat': {'New Water / Water Increase': 4203}, 'Water_Clas': {'Flood-Affected Land / Possible Flood Water': 4203}, 'Sensor_ID': {'SPOT-5': 4203}, 'Sensor_Dat': {'2013-01-24': 4203}, 'Confidence': {'Medium': 4203}, 'Field_Vali': {'Not yet field Validated': 4203}}",
+  "UNOSAT 2013 UNOSAT_SP_20130129_Crisis: 1 features, attributes {'Water_Stat': {'New Water / Water Increase': 1}, 'Water_Clas': {'Flood-Affected Land / Possible Flood Water': 1}, 'Sensor_ID': {'SPOT-5': 1}, 'Sensor_Dat': {'2013-01-29': 1}, 'Confidence': {'Medium': 1}, 'Field_Vali': {'Not yet field Validated': 1}}",
+  "UNOSAT 2013 UNOSAT_TX_20130124_Crisis: 22511 features, attributes {'Water_Stat': {'New Water / Water Increase': 22511}, 'Water_Clas': {'Flood-Affected Land / Possible Flood Water': 22511}, 'Sensor_ID': {'TerraSAR-X': 22511}, 'Sensor_Dat': {'2013-01-24': 22511}, 'Confidence': {'Medium': 22511}, 'Field_Vali': {'Not yet field Validated': 22511}}",
+  "UNOSAT 2013 UNOSAT_RS2_20130202_Crisis: every polygon is 'Water Levels Decreased / No Water', a recession layer; not used as a flood extent",
+  "ems_2215 (Copernicus EMS rapid mapping EMSR857, product 2215 AOI 06 first estimate): its coverage does not meet the domain; not a layer",
+  "ems_2219 (Copernicus EMS rapid mapping EMSR857, product 2219 AOI 06 delineation): its coverage does not meet the domain; not a layer",
+  "ems_2224 (Copernicus EMS rapid mapping EMSR857, product 2224 AOI 06 delineation monitoring 1): its coverage does not meet the domain; not a layer",
+  "ems_2277 (Copernicus EMS rapid mapping EMSR857, product 2277 AOI 06 delineation monitoring 4): its coverage does not meet the domain; not a layer",
+  "gfm_20260114t1638 (Copernicus EMS Global Flood Monitoring (GFM), ensemble flood extent): its coverage does not meet the domain; not a layer",
+  "UNOSAT 2026 S1_20251231_WaterExtent_Sofala: outside the domain, not used",
+  "UNOSAT 2026 S1_20260105_WaterExtent_Sofala: outside the domain, not used",
+  "UNOSAT 2026 S1_20260123_WaterExtent_Maputo: 1 features, attributes {'Water_Stat': {'1': 1}, 'Water_Clas': {'2': 1}, 'Sensor_ID': {'42': 1}, 'Sensor_Dat': {'2026-01-23': 1}, 'Confidence': {'4': 1}, 'Field_Vali': {'0': 1}, 'StaffID': {'213': 1}, 'EventCode': {'FL20251229MOZ': 1}}",
+  "UNOSAT 2026 S1_20260124_WaterExtent_Maputo_Gaza: 1 features, attributes {'Water_Stat': {'1': 1}, 'Water_Clas': {'2': 1}, 'Sensor_ID': {'42': 1}, 'Sensor_Dat': {'2026-01-24': 1}, 'Confidence': {'4': 1}, 'Field_Vali': {'0': 1}, 'StaffID': {'213': 1}, 'EventCode': {'FL20251229MOZ': 1}}",
+  "Sources are kept apart: one layer per source and acquisition, each with its own data card; nothing is merged (requirements section 8, rule 3).",
+  "Permanent water (JRC Global Surface Water, classes 1, 2, 7) is removed from every extent before the areas, outlines and FLEXTH; FLEXTH also receives it as permanent_water.tif.",
+  "Domain share is the share of the M5 domain's pixels where the source looked (its footprint minus areas it could not analyse, cloud or radar exclusion); below 20% an extent is 'not judged' (requirements section 8).",
+  "FLEXTH is run over each layer's coverage in the domain plus 5 km; outside the domain and outside the coverage is no-data (exclusion.tif), and the DEM is not defined outside the domain, so FLEXTH never propagates beyond the domain.",
+  "2026 layers, outlines, tables and depth rasters lie under holdout_2026 (cache and site); tuning code may not read them (FR-16; tests/flood/test_m6_holdout.py). The scorer and the page may.",
+  "Peak dates are inferred from press and situation reports (parameters peak_window_*); none is a gauge record. Days from the peak carry about half a day plus the sources' disagreement (one day for 2000).",
+  "Model and agents: the inventory sources were found and their licence pages read by Sonnet subagents on 16 Dec 2026; every claim used here was checked against the files read."
+ ],
+ "numbers": {
+  "acquisitions": {
+   "2000": {
+    "needs_account": [
+     "needs an account: NASA Earthdata Login"
+    ],
+    "rows": 92,
+    "sources": [
+     "Dartmouth Flood Observatory archive 2000-3",
+     "Global Flood Database v1",
+     "International Charter",
+     "MODIS MOD09Q1/MYD09Q1 8-day 250 m (Planetary Computer)",
+     "MODIS Terra daily surface reflectance MOD09GQ (LP DAAC)",
+     "Spaliviero et al. 2014, figure 3 (source: INGC et al. 2003)",
+     "Spaliviero, De Dapper and Mal\u00f3 2014 (NHESS 14, 2027-2039), figure 2",
+     "USGS Landsat C2 L2 (Planetary Computer)",
+     "WFP, Limpopo basin area of flood inundation (1 Mar 2000)"
+    ],
+    "used": 1
+   },
+   "2013": {
+    "needs_account": [
+     "needs an account: NASA Earthdata Login"
+    ],
+    "rows": 180,
+    "sources": [
+     "ASTER L1T (LP DAAC)",
+     "Global Flood Database v1 (Tellman et al. 2021), event DFO 4023",
+     "International Charter activation 'Floods in Mozambique' (21 Jan 2013)",
+     "MODIS Aqua daily surface reflectance MYD09GQ (LP DAAC)",
+     "MODIS MOD09Q1/MYD09Q1 8-day 250 m (Planetary Computer)",
+     "MODIS Terra daily surface reflectance MOD09GQ (LP DAAC)",
+     "NASA Earth Observatory, 'Close-up of flooding in Mozambique'",
+     "UNITAR/UNOSAT FL20130121MOZ, layer UNOSAT_SP_20130124_Crisis",
+     "UNITAR/UNOSAT FL20130121MOZ, layer UNOSAT_SP_20130129_Crisis",
+     "UNITAR/UNOSAT FL20130121MOZ, layer UNOSAT_TX_20130124_Crisis",
+     "USGS Landsat C2 L2 (Planetary Computer)"
+    ],
+    "used": 5
+   },
+   "2026": {
+    "needs_account": [
+     "needs an account: NASA Earthdata Login",
+     "search open; download needs an account: Copernicus Data Space Ecosystem",
+     "search open; download needs an account: Copernicus Data Space Ecosystem (also open on Planetary Computer)"
+    ],
+    "rows": 152,
+    "sources": [
+     "ALOS-2 and other L-band archives",
+     "Copernicus EMS Global Flood Monitoring (EODC)",
+     "Copernicus EMS rapid mapping EMSR857 (no login)",
+     "International Charter activation 1015 (25 Jan 2026)",
+     "MODIS Aqua daily surface reflectance MYD09GQ (LP DAAC)",
+     "MODIS Terra daily surface reflectance MOD09GQ (LP DAAC)",
+     "NASA LANCE MODIS and VIIRS near-real-time flood products (MCDWD, VCDWD)",
+     "NISAR L2 GCOV beta (ASF DAAC)",
+     "NOAA VIIRS flood maps (noaa-nesdis-n20-pds, VIIRS_VFM_MWS_MOSAIC)",
+     "SWOT L2 HR RiverSP (PO.DAAC)",
+     "Sentinel-1 GRD (Copernicus Data Space)",
+     "Sentinel-2 L2A (Copernicus Data Space)",
+     "UNITAR/UNOSAT FL20251229MOZ, layer S1_20260123_WaterExtent_Maputo",
+     "UNITAR/UNOSAT FL20251229MOZ, layer S1_20260124_WaterExtent_Maputo_Gaza",
+     "USGS Landsat C2 L2 (Planetary Computer)",
+     "WFP ADAM flood event FL-20260120-MOZ-00 (HDX)"
+    ],
+    "used": 18
+   }
+  },
+  "cut": [
+   {
+    "what": "own NISAR water maps",
+    "why": "the plan's first cut; NISAR GCOV needs an account (NASA Earthdata Login)"
+   },
+   {
+    "what": "own Sentinel-2 water maps",
+    "why": "the plan's first cut; scenes of 9 to 24 Jan 2026 are mostly cloudy (catalogue)"
+   },
+   {
+    "what": "MODIS for 2013 (own maps)",
+    "why": "the plan's second cut; the Global Flood Database's MODIS extent (DFO 4023) is kept, benchmark-only"
+   },
+   {
+    "what": "MODIS for 2000 (own maps)",
+    "why": "daily MOD09GQ needs an account; the open 8-day composite mixes dates across the peak"
+   }
+  ],
+  "dem_for_flexth": {
+   "path": "$FLOOD_CACHE/mozambique/m5/out/m5_terrain_corrected.tif",
+   "sha256": "b2ac4414297b59e675b0544c9d4afe9f01ed7f62d7fe42c65e2d804c646ab7e3",
+   "what": "M5 GLO-30 corrected for trees and buildings, channel not burned"
+  },
+  "failed": [],
+  "flexth": {
+   "called": "from the cache, not vendored",
+   "commit": "a409e3ba14ba6833539f1a6f6076bdb865cd5207",
+   "licence": "EUPL-1.2 (Licence.txt and Notice.txt in the repository)",
+   "parameters": {
+    "param_WD_star": 10,
+    "param_WL_estimation_method": "method_A",
+    "param_border_quantile": 0.5,
+    "param_border_subsampling": 0,
+    "param_distance_range": 10,
+    "param_inner_quantile": 0.98,
+    "param_inverse_dist_exp": 1,
+    "param_max_number_neighbors": 200,
+    "param_max_propagation_distance": 10,
+    "param_merge_tiles": true,
+    "param_min_flood_border_size": 10,
+    "param_output_map": "WL_WD",
+    "param_size_gaps_close": 0.1,
+    "param_spread_outside_exclusion_mask": false,
+    "param_threshold_slope": 0.1,
+    "param_tile_inputs": true,
+    "param_tile_size": 10000,
+    "param_tiling": false
+   },
+   "url": "https://code.europa.eu/floods/floods-river/flexth.git"
+  },
+  "grid": {
+   "crs": "EPSG:32736",
+   "domain_pixels": 6798970,
+   "height": 5281,
+   "north": 7402110.0,
+   "res_m": 30.0,
+   "west": 412290.0,
+   "width": 4667
+  },
+  "layers": [
+   {
+    "acquired_utc": "2000-03-01T07:35:37Z",
+    "data_card": "docs/flood/data-cards/landsat-c2-l2.md",
+    "days_from_peak": 3.32,
+    "depth_raster": true,
+    "domain_share": 0.3194,
+    "event": "2000",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/layers/landsat7_20000301/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 16.55,
+      "mean_m": 2.033,
+      "median_m": 1.64,
+      "p5_m": 0.1,
+      "p95_m": 5.56,
+      "pixels": 2016080
+     },
+     "enhanced_km2_in_domain": 1814.47,
+     "observed_depth": {
+      "max_m": 11.84,
+      "mean_m": 2.13,
+      "median_m": 1.7,
+      "p5_m": 0.1,
+      "p95_m": 6.05,
+      "pixels": 1519287
+     },
+     "returncode": 0,
+     "seconds": 54.3,
+     "share_at_wd_star": 0.0666,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      3354,
+      3335
+     ]
+    },
+    "flood_km2_in_domain": 1369.17,
+    "flood_km2_with_permanent": 1416.31,
+    "flood_share_of_seen": 0.7005,
+    "id": "landsat7_20000301",
+    "judged": true,
+    "kind": "lab-made",
+    "licence": "Landsat: public domain (USGS EROS); this lab's water map is released with the repository",
+    "note": "scene cloud cover [57.0, 51.0] %; QA_PIXEL fill, dilated cloud, cloud and cloud shadow masked; open water only, flooded vegetation missed.",
+    "outline": {
+     "bytes": 140606,
+     "path": "site/flood/data/mozambique/m6/2000/m6_2000_landsat7_20000301.geojson",
+     "sha256": "76265414f32f2f7252f80bb67160b54e20d8640a7fb7b69f8d732e6a88233313"
+    },
+    "outline_km2": 1382.61,
+    "product": "LE07_L2SP_167076_20000301_02_T1 + LE07_L2SP_167077_20000301_02_T1",
+    "redistribute": true,
+    "reported_peak": [
+     "2000-02-26",
+     "2000-02-27"
+    ],
+    "sensor": "Landsat 7 ETM+",
+    "source": "Lab water map from USGS Landsat Collection 2 Level-2 (MNDWI above 0.0), via Microsoft Planetary Computer",
+    "span": null,
+    "time_note": "scene centre time of the first scene (STAC datetime)"
+   },
+   {
+    "acquired_utc": "2013-01-23T07:45:21Z",
+    "data_card": "docs/flood/data-cards/landsat-c2-l2.md",
+    "days_from_peak": -0.18,
+    "depth_raster": true,
+    "domain_share": 0.265,
+    "event": "2013",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/layers/landsat7_20130123/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 17.31,
+      "mean_m": 3.363,
+      "median_m": 2.97,
+      "p5_m": 0.23,
+      "p95_m": 7.98,
+      "pixels": 721335
+     },
+     "enhanced_km2_in_domain": 649.2,
+     "observed_depth": {
+      "max_m": 14.89,
+      "mean_m": 3.473,
+      "median_m": 3.13,
+      "p5_m": 0.1,
+      "p95_m": 8.33,
+      "pixels": 398431
+     },
+     "returncode": 0,
+     "seconds": 27.4,
+     "share_at_wd_star": 0.0533,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      4673,
+      3109
+     ]
+    },
+    "flood_km2_in_domain": 359.03,
+    "flood_km2_with_permanent": 361.9,
+    "flood_share_of_seen": 0.2214,
+    "id": "landsat7_20130123",
+    "judged": true,
+    "kind": "lab-made",
+    "licence": "Landsat: public domain (USGS EROS); this lab's water map is released with the repository",
+    "note": "scene cloud cover [46.0, 14.0] %; QA_PIXEL fill, dilated cloud, cloud and cloud shadow masked; open water only, flooded vegetation missed. SLC-off: the scan-line gaps are not valid.",
+    "outline": {
+     "bytes": 162747,
+     "path": "site/flood/data/mozambique/m6/2013/m6_2013_landsat7_20130123.geojson",
+     "sha256": "161427ced59a50d7524d9d49ddceec7196685134c6712e9437a7dfa1adcf9a79"
+    },
+    "outline_km2": 355.43,
+    "product": "LE07_L2SP_168076_20130123_02_T1 + LE07_L2SP_168077_20130123_02_T1",
+    "redistribute": true,
+    "reported_peak": [
+     "2013-01-23",
+     "2013-01-23"
+    ],
+    "sensor": "Landsat 7 ETM+",
+    "source": "Lab water map from USGS Landsat Collection 2 Level-2 (MNDWI above 0.0), via Microsoft Planetary Computer",
+    "span": null,
+    "time_note": "scene centre time of the first scene (STAC datetime)"
+   },
+   {
+    "acquired_utc": "2013-01-24T12:00:00Z",
+    "data_card": "docs/flood/data-cards/unosat-fl20130121moz.md",
+    "days_from_peak": 1.0,
+    "depth_raster": true,
+    "domain_share": 0.4787,
+    "event": "2013",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/layers/unosat_sp_20130124/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 12.11,
+      "mean_m": 1.909,
+      "median_m": 1.41,
+      "p5_m": 0.1,
+      "p95_m": 5.24,
+      "pixels": 1122156
+     },
+     "enhanced_km2_in_domain": 1009.94,
+     "observed_depth": {
+      "max_m": 12.11,
+      "mean_m": 2.024,
+      "median_m": 1.5,
+      "p5_m": 0.1,
+      "p95_m": 5.45,
+      "pixels": 909009
+     },
+     "returncode": 0,
+     "seconds": 24.0,
+     "share_at_wd_star": 0.0868,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2696,
+      2672
+     ]
+    },
+    "flood_km2_in_domain": 819.01,
+    "flood_km2_with_permanent": 850.04,
+    "flood_share_of_seen": 0.2796,
+    "id": "unosat_sp_20130124",
+    "judged": true,
+    "kind": "published",
+    "licence": "CC BY-SA 3.0 (UNOSAT map footer of FL20130121MOZ); source imagery copyright as stated on the maps (TerraSAR-X: DLR)",
+    "note": "coverage from UNOSAT_SP_20130124_Extent.shp; 4203 polygons; 'preliminary, not yet field validated'",
+    "outline": {
+     "bytes": 92561,
+     "path": "site/flood/data/mozambique/m6/2013/m6_2013_unosat_sp_20130124.geojson",
+     "sha256": "4f269c9b1d5c29b4cd227ed41423c248b21373327b3cc421562325ddcab236af"
+    },
+    "outline_km2": 819.08,
+    "product": "UNOSAT_FL20130121MOZ_shp.zip: FL20130121MOZ_shp/UNOSAT_SP_20130124_Crisis.shp",
+    "redistribute": true,
+    "reported_peak": [
+     "2013-01-23",
+     "2013-01-23"
+    ],
+    "sensor": "SPOT-5",
+    "source": "UNITAR/UNOSAT FL20130121MOZ, layer UNOSAT_SP_20130124_Crisis",
+    "span": null,
+    "time_note": "date only (attribute Sensor_Dat); time of day not in the data, noon UTC assumed (half a day either way)"
+   },
+   {
+    "acquired_utc": "2013-01-29T12:00:00Z",
+    "data_card": "docs/flood/data-cards/unosat-fl20130121moz.md",
+    "days_from_peak": 6.0,
+    "depth_raster": false,
+    "domain_share": 0.0,
+    "event": "2013",
+    "flexth": {
+     "error": "no flood pixel in the domain"
+    },
+    "flood_km2_in_domain": 0.0,
+    "flood_km2_with_permanent": 0.0,
+    "flood_share_of_seen": 0.0,
+    "id": "unosat_sp_20130129",
+    "judged": false,
+    "kind": "published",
+    "licence": "CC BY-SA 3.0 (UNOSAT map footer of FL20130121MOZ); source imagery copyright as stated on the maps (TerraSAR-X: DLR)",
+    "note": "coverage from UNOSAT_SP_20130129_Extent.shp; 1 polygons; 'preliminary, not yet field validated'",
+    "outline": {
+     "path": null,
+     "why": "nothing to draw: no flood and no coverage patch of display size in the domain"
+    },
+    "outline_km2": 0.0,
+    "product": "UNOSAT_FL20130121MOZ_shp.zip: FL20130121MOZ_shp/UNOSAT_SP_20130129_Crisis.shp",
+    "redistribute": true,
+    "reported_peak": [
+     "2013-01-23",
+     "2013-01-23"
+    ],
+    "sensor": "SPOT-5",
+    "source": "UNITAR/UNOSAT FL20130121MOZ, layer UNOSAT_SP_20130129_Crisis",
+    "span": null,
+    "time_note": "date only (attribute Sensor_Dat); time of day not in the data, noon UTC assumed (half a day either way)"
+   },
+   {
+    "acquired_utc": "2013-01-24T12:00:00Z",
+    "data_card": "docs/flood/data-cards/unosat-fl20130121moz.md",
+    "days_from_peak": 1.0,
+    "depth_raster": true,
+    "domain_share": 0.7626,
+    "event": "2013",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/layers/unosat_tx_20130124/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 10.43,
+      "mean_m": 1.508,
+      "median_m": 1.11,
+      "p5_m": 0.1,
+      "p95_m": 4.29,
+      "pixels": 1289743
+     },
+     "enhanced_km2_in_domain": 1160.77,
+     "observed_depth": {
+      "max_m": 10.43,
+      "mean_m": 1.68,
+      "median_m": 1.3,
+      "p5_m": 0.1,
+      "p95_m": 4.54,
+      "pixels": 1078294
+     },
+     "returncode": 0,
+     "seconds": 22.1,
+     "share_at_wd_star": 0.0586,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      3968,
+      3587
+     ]
+    },
+    "flood_km2_in_domain": 973.31,
+    "flood_km2_with_permanent": 1038.28,
+    "flood_share_of_seen": 0.2086,
+    "id": "unosat_tx_20130124",
+    "judged": true,
+    "kind": "published",
+    "licence": "CC BY-SA 3.0 (UNOSAT map footer of FL20130121MOZ); source imagery copyright as stated on the maps (TerraSAR-X: DLR)",
+    "note": "coverage from UNOSAT_TX_20130124_Extent.shp; 22511 polygons; 'preliminary, not yet field validated'",
+    "outline": {
+     "bytes": 206400,
+     "path": "site/flood/data/mozambique/m6/2013/m6_2013_unosat_tx_20130124.geojson",
+     "sha256": "a2d39ab4e8ff89301652c4e293ff16acb127a35ffbce30c065083c9cbb5a9d6c"
+    },
+    "outline_km2": 980.35,
+    "product": "UNOSAT_FL20130121MOZ_shp.zip: FL20130121MOZ_shp/UNOSAT_TX_20130124_Crisis.shp",
+    "redistribute": true,
+    "reported_peak": [
+     "2013-01-23",
+     "2013-01-23"
+    ],
+    "sensor": "TerraSAR-X",
+    "source": "UNITAR/UNOSAT FL20130121MOZ, layer UNOSAT_TX_20130124_Crisis",
+    "span": null,
+    "time_note": "date only (attribute Sensor_Dat); time of day not in the data, noon UTC assumed (half a day either way)"
+   },
+   {
+    "acquired_utc": null,
+    "data_card": "docs/flood/data-cards/global-flood-database-v1.md",
+    "days_from_peak": null,
+    "depth_raster": true,
+    "domain_share": 0.9988,
+    "event": "2013",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/benchmark/layers/gfd_dfo4023/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 22.94,
+      "mean_m": 1.166,
+      "median_m": 0.57,
+      "p5_m": 0.1,
+      "p95_m": 4.75,
+      "pixels": 645195
+     },
+     "enhanced_km2_in_domain": 580.68,
+     "observed_depth": {
+      "max_m": 22.94,
+      "mean_m": 1.176,
+      "median_m": 0.57,
+      "p5_m": 0.1,
+      "p95_m": 4.77,
+      "pixels": 636389
+     },
+     "returncode": 0,
+     "seconds": 13.4,
+     "share_at_wd_star": 0.2369,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      5281,
+      4667
+     ]
+    },
+    "flood_km2_in_domain": 576.43,
+    "flood_km2_with_permanent": 634.29,
+    "flood_share_of_seen": 0.0943,
+    "id": "gfd_dfo4023",
+    "judged": true,
+    "kind": "benchmark",
+    "licence": "CC BY-NC 4.0 (LICENSE.txt in the archive): benchmark-only here",
+    "note": "bands ['flooded', 'duration', 'clear_views', 'clear_perc', 'jrc_perm_water']; valid where clear_views > 0",
+    "outline": {
+     "path": null,
+     "why": "licence does not allow redistribution (benchmark-only): not written under site/"
+    },
+    "outline_km2": 571.2,
+    "product": "DFO_4023_From_20130117_to_20130304.zip: DFO_4023_From_20130117_to_20130304.tif",
+    "redistribute": false,
+    "reported_peak": [
+     "2013-01-23",
+     "2013-01-23"
+    ],
+    "sensor": "MODIS Terra and Aqua, 3-day composites, 250 m",
+    "source": "Global Flood Database v1 (Tellman et al. 2021), event DFO 4023",
+    "span": [
+     "2013-01-17",
+     "2013-03-04"
+    ],
+    "time_note": "maximum over the event window 17 Jan to 4 Mar 2013, not a snapshot"
+   },
+   {
+    "acquired_utc": "2026-01-16T16:22:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 0.68,
+    "depth_raster": true,
+    "domain_share": 0.1252,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2212/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 7.92,
+      "mean_m": 1.03,
+      "median_m": 0.67,
+      "p5_m": 0.1,
+      "p95_m": 3.22,
+      "pixels": 268838
+     },
+     "enhanced_km2_in_domain": 241.95,
+     "observed_depth": {
+      "max_m": 7.92,
+      "mean_m": 1.031,
+      "median_m": 0.67,
+      "p5_m": 0.1,
+      "p95_m": 3.29,
+      "pixels": 189959
+     },
+     "returncode": 0,
+     "seconds": 7.2,
+     "share_at_wd_star": 0.2956,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2042,
+      2401
+     ]
+    },
+    "flood_km2_in_domain": 171.16,
+    "flood_km2_with_permanent": 174.06,
+    "flood_share_of_seen": 0.2235,
+    "id": "ems_2212",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 4260 polygons",
+    "outline": {
+     "bytes": 51621,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2212.geojson",
+     "sha256": "bc424f269c4c294fcab9412c8f9c0881b7b70a234dccbaa8419c65385ddd2e2a"
+    },
+    "outline_km2": 162.9,
+    "product": "2212 (FEP, AOI 01 Chibabel, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2212 AOI 01 first estimate",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-18T14:55:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 2.62,
+    "depth_raster": true,
+    "domain_share": 0.1841,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2216/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 10.03,
+      "mean_m": 1.087,
+      "median_m": 0.82,
+      "p5_m": 0.1,
+      "p95_m": 2.99,
+      "pixels": 921697
+     },
+     "enhanced_km2_in_domain": 829.53,
+     "observed_depth": {
+      "max_m": 9.89,
+      "mean_m": 1.091,
+      "median_m": 0.8,
+      "p5_m": 0.1,
+      "p95_m": 3.07,
+      "pixels": 673246
+     },
+     "returncode": 0,
+     "seconds": 19.3,
+     "share_at_wd_star": 0.2177,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2194,
+      2401
+     ]
+    },
+    "flood_km2_in_domain": 606.57,
+    "flood_km2_with_permanent": 606.66,
+    "flood_share_of_seen": 0.5384,
+    "id": "ems_2216",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 1676 polygons",
+    "outline": {
+     "bytes": 123516,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2216.geojson",
+     "sha256": "c376fc75c92b6cb0e6ef0a24585afc07955708d2d28925fa8e9db53e1667534c"
+    },
+    "outline_km2": 617.26,
+    "product": "2216 (DEL, AOI 01 Chibabel, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "COSMO-SkyMed Second Generation",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2216 AOI 01 delineation",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-20T03:56:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 4.16,
+    "depth_raster": true,
+    "domain_share": 0.1841,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2243/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 10.66,
+      "mean_m": 1.23,
+      "median_m": 0.82,
+      "p5_m": 0.1,
+      "p95_m": 3.96,
+      "pixels": 1020480
+     },
+     "enhanced_km2_in_domain": 918.43,
+     "observed_depth": {
+      "max_m": 10.48,
+      "mean_m": 1.241,
+      "median_m": 0.74,
+      "p5_m": 0.1,
+      "p95_m": 4.16,
+      "pixels": 727990
+     },
+     "returncode": 0,
+     "seconds": 23.1,
+     "share_at_wd_star": 0.2893,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2194,
+      2401
+     ]
+    },
+    "flood_km2_in_domain": 655.9,
+    "flood_km2_with_permanent": 656.0,
+    "flood_share_of_seen": 0.5821,
+    "id": "ems_2243",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 2167 polygons",
+    "outline": {
+     "bytes": 88826,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2243.geojson",
+     "sha256": "e49b156bb282fd4d41a5991642c9b90c6eac5a846b1652cdcfc002f742f0fd83"
+    },
+    "outline_km2": 685.49,
+    "product": "2243 (DEL, AOI 01 Chibabel, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "COSMO-SkyMed Second Generation",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2243 AOI 01 delineation monitoring 1",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-23T14:49:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 7.62,
+    "depth_raster": true,
+    "domain_share": 0.1756,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2270/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 9.88,
+      "mean_m": 1.036,
+      "median_m": 0.77,
+      "p5_m": 0.1,
+      "p95_m": 2.91,
+      "pixels": 522982
+     },
+     "enhanced_km2_in_domain": 470.68,
+     "observed_depth": {
+      "max_m": 9.15,
+      "mean_m": 0.957,
+      "median_m": 0.66,
+      "p5_m": 0.1,
+      "p95_m": 2.88,
+      "pixels": 384522
+     },
+     "returncode": 0,
+     "seconds": 12.2,
+     "share_at_wd_star": 0.2013,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2029,
+      2230
+     ]
+    },
+    "flood_km2_in_domain": 347.0,
+    "flood_km2_with_permanent": 347.09,
+    "flood_share_of_seen": 0.3229,
+    "id": "ems_2270",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 530 polygons",
+    "outline": {
+     "bytes": 99792,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2270.geojson",
+     "sha256": "002c2e27d0757fc35aeb4a34aff933c209aabbd69502993f4a4cc8376360a6bd"
+    },
+    "outline_km2": 345.93,
+    "product": "2270 (DEL, AOI 01 Chibabel, version 2)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "COSMO-SkyMed Second Generation",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2270 AOI 01 delineation monitoring 2",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-24T03:10:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 8.13,
+    "depth_raster": true,
+    "domain_share": 0.1841,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2278/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 8.63,
+      "mean_m": 0.875,
+      "median_m": 0.57,
+      "p5_m": 0.1,
+      "p95_m": 2.74,
+      "pixels": 401339
+     },
+     "enhanced_km2_in_domain": 361.21,
+     "observed_depth": {
+      "max_m": 8.47,
+      "mean_m": 0.894,
+      "median_m": 0.62,
+      "p5_m": 0.1,
+      "p95_m": 2.71,
+      "pixels": 304158
+     },
+     "returncode": 0,
+     "seconds": 8.1,
+     "share_at_wd_star": 0.201,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2194,
+      2401
+     ]
+    },
+    "flood_km2_in_domain": 274.7,
+    "flood_km2_with_permanent": 274.77,
+    "flood_share_of_seen": 0.2438,
+    "id": "ems_2278",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 3024 polygons",
+    "outline": {
+     "bytes": 100265,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2278.geojson",
+     "sha256": "df0b42caec62406d32dc1aff85ec995849e5f336b36bb38c51ca7906beb8ab75"
+    },
+    "outline_km2": 256.59,
+    "product": "2278 (DEL, AOI 01 Chibabel, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2278 AOI 01 delineation monitoring 3",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-25T10:49:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 9.45,
+    "depth_raster": true,
+    "domain_share": 0.1817,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2285/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 7.87,
+      "mean_m": 0.65,
+      "median_m": 0.35,
+      "p5_m": 0.1,
+      "p95_m": 2.16,
+      "pixels": 228670
+     },
+     "enhanced_km2_in_domain": 205.8,
+     "observed_depth": {
+      "max_m": 7.73,
+      "mean_m": 0.665,
+      "median_m": 0.38,
+      "p5_m": 0.1,
+      "p95_m": 2.15,
+      "pixels": 181016
+     },
+     "returncode": 0,
+     "seconds": 5.2,
+     "share_at_wd_star": 0.2768,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2194,
+      2354
+     ]
+    },
+    "flood_km2_in_domain": 163.7,
+    "flood_km2_with_permanent": 163.75,
+    "flood_share_of_seen": 0.1472,
+    "id": "ems_2285",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 1195 polygons",
+    "outline": {
+     "bytes": 77351,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2285.geojson",
+     "sha256": "b25064fbed79d5970ae5c59408b3171181b12a57415fb798de0601ad4afcb234"
+    },
+    "outline_km2": 144.81,
+    "product": "2285 (DEL, AOI 01 Chibabel, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "ICEYE",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2285 AOI 01 delineation monitoring 4",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-16T16:23:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 0.68,
+    "depth_raster": true,
+    "domain_share": 0.0956,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2213/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 41.2,
+      "mean_m": 1.745,
+      "median_m": 1.21,
+      "p5_m": 0.1,
+      "p95_m": 5.71,
+      "pixels": 171528
+     },
+     "enhanced_km2_in_domain": 154.38,
+     "observed_depth": {
+      "max_m": 41.2,
+      "mean_m": 1.62,
+      "median_m": 1.1,
+      "p5_m": 0.1,
+      "p95_m": 5.11,
+      "pixels": 128300
+     },
+     "returncode": 0,
+     "seconds": 4.5,
+     "share_at_wd_star": 0.2896,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      1779,
+      1837
+     ]
+    },
+    "flood_km2_in_domain": 115.47,
+    "flood_km2_with_permanent": 115.61,
+    "flood_share_of_seen": 0.1974,
+    "id": "ems_2213",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 609 polygons",
+    "outline": {
+     "bytes": 37525,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2213.geojson",
+     "sha256": "1da4024f66b86beab4dd67c8d36e230d81b2030872e6cee7adc12bff9cedc38c"
+    },
+    "outline_km2": 110.83,
+    "product": "2213 (FEP, AOI 05 Chinhangane, version 2)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2213 AOI 05 first estimate",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-17T03:18:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 1.14,
+    "depth_raster": true,
+    "domain_share": 0.0956,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2221/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 21.43,
+      "mean_m": 1.688,
+      "median_m": 1.26,
+      "p5_m": 0.1,
+      "p95_m": 5.09,
+      "pixels": 168388
+     },
+     "enhanced_km2_in_domain": 151.55,
+     "observed_depth": {
+      "max_m": 21.43,
+      "mean_m": 1.536,
+      "median_m": 1.09,
+      "p5_m": 0.1,
+      "p95_m": 4.56,
+      "pixels": 106758
+     },
+     "returncode": 0,
+     "seconds": 4.8,
+     "share_at_wd_star": 0.2684,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      1779,
+      1837
+     ]
+    },
+    "flood_km2_in_domain": 96.09,
+    "flood_km2_with_permanent": 96.17,
+    "flood_share_of_seen": 0.1643,
+    "id": "ems_2221",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 763 polygons",
+    "outline": {
+     "bytes": 39928,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2221.geojson",
+     "sha256": "752877680c04efcf379be0278851d8ff5f7fdb72ac30b184303fa9d2c0a985e3"
+    },
+    "outline_km2": 96.26,
+    "product": "2221 (DEL, AOI 05 Chinhangane, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2221 AOI 05 delineation",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-19T15:13:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 3.63,
+    "depth_raster": true,
+    "domain_share": 0.0956,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2223/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 15.56,
+      "mean_m": 1.147,
+      "median_m": 0.67,
+      "p5_m": 0.1,
+      "p95_m": 3.78,
+      "pixels": 110566
+     },
+     "enhanced_km2_in_domain": 99.51,
+     "observed_depth": {
+      "max_m": 15.56,
+      "mean_m": 1.128,
+      "median_m": 0.72,
+      "p5_m": 0.1,
+      "p95_m": 3.53,
+      "pixels": 80769
+     },
+     "returncode": 0,
+     "seconds": 2.8,
+     "share_at_wd_star": 0.3215,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      1779,
+      1837
+     ]
+    },
+    "flood_km2_in_domain": 72.71,
+    "flood_km2_with_permanent": 72.78,
+    "flood_share_of_seen": 0.1243,
+    "id": "ems_2223",
+    "judged": false,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 858 polygons",
+    "outline": {
+     "bytes": 40060,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2223.geojson",
+     "sha256": "1ad3953ad037310e14f4ba07cae61207d79f2a29f8abc297d39e82ad8a1f567c"
+    },
+    "outline_km2": 65.69,
+    "product": "2223 (DEL, AOI 05 Chinhangane, version 1)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "COSMO-SkyMed Second Generation",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2223 AOI 05 delineation monitoring 1",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-23T03:17:00Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-emsr857.md",
+    "days_from_peak": 7.14,
+    "depth_raster": true,
+    "domain_share": 0.2058,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/ems_2275/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 8.07,
+      "mean_m": 0.558,
+      "median_m": 0.38,
+      "p5_m": 0.1,
+      "p95_m": 1.7,
+      "pixels": 326732
+     },
+     "enhanced_km2_in_domain": 294.06,
+     "observed_depth": {
+      "max_m": 6.54,
+      "mean_m": 0.491,
+      "median_m": 0.36,
+      "p5_m": 0.1,
+      "p95_m": 1.39,
+      "pixels": 289195
+     },
+     "returncode": 0,
+     "seconds": 6.1,
+     "share_at_wd_star": 0.1931,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      2852,
+      1789
+     ]
+    },
+    "flood_km2_in_domain": 260.35,
+    "flood_km2_with_permanent": 260.47,
+    "flood_share_of_seen": 0.2067,
+    "id": "ems_2275",
+    "judged": true,
+    "kind": "published",
+    "licence": "CEMS On-Demand Mapping terms: free reproduction, distribution and adaptation with a source notice ('Copernicus Emergency Management Service (\u00a9 European Union)')",
+    "note": "observedEventA only (modelled flood not used); 428 polygons",
+    "outline": {
+     "bytes": 64004,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_ems_2275.geojson",
+     "sha256": "03bc1ec72e1e23297038132c505f321f74e72fa316447abc58a1236f8f173cab"
+    },
+    "outline_km2": 260.95,
+    "product": "2275 (DEL, AOI 06 Palmeira, version 2)",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1",
+    "source": "Copernicus EMS rapid mapping EMSR857, product 2275 AOI 06 delineation monitoring 3",
+    "span": null,
+    "time_note": "first post-event image of the product (activation record)"
+   },
+   {
+    "acquired_utc": "2026-01-16T16:22:12Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-gfm.md",
+    "days_from_peak": 0.68,
+    "depth_raster": true,
+    "domain_share": 0.592,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/gfm_20260116t1622/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 18.01,
+      "mean_m": 1.683,
+      "median_m": 1.15,
+      "p5_m": 0.1,
+      "p95_m": 5.17,
+      "pixels": 957109
+     },
+     "enhanced_km2_in_domain": 861.4,
+     "observed_depth": {
+      "max_m": 13.38,
+      "mean_m": 1.456,
+      "median_m": 0.95,
+      "p5_m": 0.1,
+      "p95_m": 4.3,
+      "pixels": 618033
+     },
+     "returncode": 0,
+     "seconds": 28.2,
+     "share_at_wd_star": 0.1603,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      5281,
+      4667
+     ]
+    },
+    "flood_km2_in_domain": 556.83,
+    "flood_km2_with_permanent": 562.28,
+    "flood_share_of_seen": 0.1537,
+    "id": "gfm_20260116t1622",
+    "judged": true,
+    "kind": "published",
+    "licence": "Copernicus EMS terms (free, full and open; source to be acknowledged); the GFM terms page itself could not be read (JavaScript)",
+    "note": "ensemble_flood_extent 1 = flood; exclusion_mask 1 and value 255 not valid; reference water not removed by this lab (GFM's flood excludes its own reference water)",
+    "outline": {
+     "bytes": 416628,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_gfm_20260116t1622.geojson",
+     "sha256": "c3b1e092db85fe43941b3a4bfc3a4d148c9b30649f01cc54a0af968f701f7f98"
+    },
+    "outline_km2": 528.68,
+    "product": "10 items: ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E066N021T3, ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E069N021T3, ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E066N021T3, ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E069N021T3, ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E066N021T3, ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E066N024T3, ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E069N021T3, ENSEMBLE_FLOOD_20260116T162302_VV_AF020M_E069N024T3, ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E066N024T3, ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E069N024T3",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1 IW, VV (GFM vv4.1.0)",
+    "source": "Copernicus EMS Global Flood Monitoring (GFM), ensemble flood extent",
+    "span": null,
+    "time_note": "first sub-scene of the pass; last 2026-01-16T16:23:27Z"
+   },
+   {
+    "acquired_utc": "2026-01-17T03:18:22Z",
+    "data_card": "docs/flood/data-cards/copernicus-ems-gfm.md",
+    "days_from_peak": 1.14,
+    "depth_raster": true,
+    "domain_share": 0.4438,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/gfm_20260117t0318/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 18.1,
+      "mean_m": 1.361,
+      "median_m": 0.86,
+      "p5_m": 0.1,
+      "p95_m": 4.39,
+      "pixels": 745430
+     },
+     "enhanced_km2_in_domain": 670.89,
+     "observed_depth": {
+      "max_m": 12.07,
+      "mean_m": 1.092,
+      "median_m": 0.65,
+      "p5_m": 0.1,
+      "p95_m": 3.4,
+      "pixels": 438086
+     },
+     "returncode": 0,
+     "seconds": 23.0,
+     "share_at_wd_star": 0.2177,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      5217,
+      3884
+     ]
+    },
+    "flood_km2_in_domain": 394.46,
+    "flood_km2_with_permanent": 395.48,
+    "flood_share_of_seen": 0.1453,
+    "id": "gfm_20260117t0318",
+    "judged": true,
+    "kind": "published",
+    "licence": "Copernicus EMS terms (free, full and open; source to be acknowledged); the GFM terms page itself could not be read (JavaScript)",
+    "note": "ensemble_flood_extent 1 = flood; exclusion_mask 1 and value 255 not valid; reference water not removed by this lab (GFM's flood excludes its own reference water)",
+    "outline": {
+     "bytes": 352693,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_gfm_20260117t0318.geojson",
+     "sha256": "6786df50944d77539511e3e57fda185ea11c6fbaf934721e9879c01bbaeb14e7"
+    },
+    "outline_km2": 360.42,
+    "product": "5 items: ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E066N021T3, ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E066N024T3, ENSEMBLE_FLOOD_20260117T031822_VV_AF020M_E069N024T3, ENSEMBLE_FLOOD_20260117T031847_VV_AF020M_E066N021T3, ENSEMBLE_FLOOD_20260117T031912_VV_AF020M_E066N021T3",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1 IW, VV (GFM vv4.1.0)",
+    "source": "Copernicus EMS Global Flood Monitoring (GFM), ensemble flood extent",
+    "span": null,
+    "time_note": "first sub-scene of the pass; last 2026-01-17T03:19:12Z"
+   },
+   {
+    "acquired_utc": "2026-01-23T03:17:26Z",
+    "data_card": "docs/flood/data-cards/unosat-fl20251229moz.md",
+    "days_from_peak": 7.14,
+    "depth_raster": true,
+    "domain_share": 0.7779,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/unosat_s1_20260123/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 44.41,
+      "mean_m": 1.531,
+      "median_m": 0.85,
+      "p5_m": 0.1,
+      "p95_m": 5.48,
+      "pixels": 1509329
+     },
+     "enhanced_km2_in_domain": 1358.4,
+     "observed_depth": {
+      "max_m": 44.41,
+      "mean_m": 1.512,
+      "median_m": 0.87,
+      "p5_m": 0.1,
+      "p95_m": 5.11,
+      "pixels": 1116269
+     },
+     "returncode": 0,
+     "seconds": 41.9,
+     "share_at_wd_star": 0.1304,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      5217,
+      3888
+     ]
+    },
+    "flood_km2_in_domain": 1007.37,
+    "flood_km2_with_permanent": 1016.13,
+    "flood_share_of_seen": 0.2116,
+    "id": "unosat_s1_20260123",
+    "judged": true,
+    "kind": "published",
+    "licence": "CC BY-SA (HDX dataset licence, UNOSAT); 'preliminary, not yet validated in the field'",
+    "note": "coverage from S1_20260123_AnalysisExtent_Maputo.shp; 1 polygons; 'preliminary, not yet field validated'",
+    "outline": {
+     "bytes": 243611,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_unosat_s1_20260123.geojson",
+     "sha256": "52523678c6f9f2f9be35cddcf7be0875b6bebe29fd5a359de79d2a2ef6753b16"
+    },
+    "outline_km2": 983.91,
+    "product": "4231_FL20251231MOZ_SHP.zip: FL20251231MOZ_SHP/S1_20260123_WaterExtent_Maputo.shp",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1 (SensorID code 42 in the layer)",
+    "source": "UNITAR/UNOSAT FL20251229MOZ, layer S1_20260123_WaterExtent_Maputo",
+    "span": null,
+    "time_note": "date from the layer name and Sensor_Dat; time of day inferred as the only Sentinel-1 pass over the domain that day in the Copernicus Data Space catalogue"
+   },
+   {
+    "acquired_utc": "2026-01-24T03:10:31Z",
+    "data_card": "docs/flood/data-cards/unosat-fl20251229moz.md",
+    "days_from_peak": 8.13,
+    "depth_raster": true,
+    "domain_share": 1.0,
+    "event": "2026",
+    "flexth": {
+     "depth_tif": "$FLOOD_CACHE/mozambique/m6/holdout_2026/layers/unosat_s1_20260124/depth_m.tif",
+     "enhanced_depth": {
+      "max_m": 44.41,
+      "mean_m": 1.428,
+      "median_m": 0.79,
+      "p5_m": 0.1,
+      "p95_m": 5.08,
+      "pixels": 1774572
+     },
+     "enhanced_km2_in_domain": 1597.11,
+     "observed_depth": {
+      "max_m": 44.41,
+      "mean_m": 1.549,
+      "median_m": 0.89,
+      "p5_m": 0.1,
+      "p95_m": 5.35,
+      "pixels": 1542787
+     },
+     "returncode": 0,
+     "seconds": 42.0,
+     "share_at_wd_star": 0.1285,
+     "stderr_tail": "",
+     "wd_file": "WD_flood_method_A_Smax_0.1_Nmax_200_a_1_Sbs_0_Dmax_10_A12_10_gaps_0.1_unrestricted_False.tif",
+     "window_pixels": [
+      5281,
+      4667
+     ]
+    },
+    "flood_km2_in_domain": 1393.63,
+    "flood_km2_with_permanent": 1460.44,
+    "flood_share_of_seen": 0.2278,
+    "id": "unosat_s1_20260124",
+    "judged": true,
+    "kind": "published",
+    "licence": "CC BY-SA (HDX dataset licence, UNOSAT); 'preliminary, not yet validated in the field'",
+    "note": "coverage from S1_20260124_AnalysisExtent_Maputo_Gaza.shp; 1 polygons; 'preliminary, not yet field validated'",
+    "outline": {
+     "bytes": 335340,
+     "path": "site/flood/data/mozambique/m6/holdout_2026/m6_2026_unosat_s1_20260124.geojson",
+     "sha256": "7554003f03f62eb5ca8dc4bc6f70183fd2a07c6f0a960939868e3233f18903a1"
+    },
+    "outline_km2": 1359.52,
+    "product": "4231_FL20251231MOZ_SHP.zip: FL20251231MOZ_SHP/S1_20260124_WaterExtent_Maputo_Gaza.shp",
+    "redistribute": true,
+    "reported_peak": [
+     "2026-01-15",
+     "2026-01-16"
+    ],
+    "sensor": "Sentinel-1 (SensorID code 42 in the layer)",
+    "source": "UNITAR/UNOSAT FL20251229MOZ, layer S1_20260124_WaterExtent_Maputo_Gaza",
+    "span": null,
+    "time_note": "date from the layer name and Sensor_Dat; time of day inferred as the only Sentinel-1 pass over the domain that day in the Copernicus Data Space catalogue"
+   }
+  ],
+  "outside_domain": [
+   "ems_2215",
+   "ems_2219",
+   "ems_2224",
+   "ems_2277",
+   "gfm_20260114t1638"
+  ],
+  "peak_rss_mb": 1888.5,
+  "peaks": {
+   "2000": {
+    "first": "2000-02-26",
+    "last": "2000-02-27",
+    "reference_utc": "2000-02-27T00:00:00Z",
+    "source": "OCHA, Mozambique floods situation report (ReliefWeb, March 2000): the Limpopo 'peaked on February 26'; USAID Southern Africa floods fact sheet (FY 2000): water levels 'peaked in most areas late on Sunday, February 27', Ch\u00f3kw\u00e8 flooded on 27 Feb. Both read second-hand through search summaries (ReliefWeb refused automated reads).",
+    "tag": "I"
+   },
+   "2013": {
+    "first": "2013-01-23",
+    "last": "2013-01-23",
+    "reference_utc": "2013-01-23T12:00:00Z",
+    "source": "Lusa via RTP, 24 Jan 2013: the Limpopo at Ch\u00f3kw\u00e8 reached 9.8 m 'on Wednesday' (23 Jan; the 2000 record is given as 10 m); AIM, 24 Jan 2013: 'the main flood wave hit Chokwe at about 11.00 on Wednesday morning'. Neither names the peak.",
+    "tag": "I"
+   },
+   "2026": {
+    "first": "2026-01-15",
+    "last": "2026-01-16",
+    "reference_utc": "2026-01-16T00:00:00Z",
+    "source": "Requirements section 14: Ch\u00f3kw\u00e8 and Guij\u00e1 submerged on 15 to 16 January 2026; AIM, 21 Jan 2026: peak of 'quase 10 metros' at Ch\u00f3kw\u00e8, date not given.",
+    "tag": "I"
+   }
+  },
+  "permanent_water": {
+   "area_km2": 67.07,
+   "bytes": 11034,
+   "path": "site/flood/data/mozambique/m6/m6_permanent_water.geojson",
+   "sha256": "85d4d551fa1bc2e53d731a9b69ca4ad2b4aebfac6ebca1cba088b7f4cf69d11a",
+   "share_of_domain": 0.011,
+   "source": "JRC Global Surface Water v1.4 transitions, classes 1, 2, 7"
+  },
+  "seconds": 743.5,
+  "synthetic_tests": {
+   "failed": 0,
+   "passed": 25,
+   "returncode": 0,
+   "skipped": 1,
+   "summary": "25 passed, 1 skipped in 5.73s"
+  },
+  "timing_s": {
+   "figures": 2.9,
+   "inventory": 0.4,
+   "layers_ems": 173.3,
+   "layers_gfd": 18.1,
+   "layers_gfm": 71.1,
+   "layers_landsat": 90.4,
+   "layers_unosat_2013": 73.1,
+   "layers_unosat_2026": 305.7,
+   "setup": 1.6
+  }
+ },
+ "parameters": [
+  {
+   "name": "grid",
+   "source": "metric grid for FLEXTH (projected CRS required); 30 m as GLO-30",
+   "tag": "I",
+   "value": "UTM 36S (EPSG:32736), 30 m"
+  },
+  {
+   "name": "dem_for_flexth",
+   "source": "the brief: corrected GLO-30; the burned channel bed is not a floodplain level",
+   "tag": "I",
+   "value": "M5 GLO-30 corrected for trees and buildings (m5_terrain_corrected.tif, channel not burned), bilinear to the M6 grid"
+  },
+  {
+   "name": "peak_window_2000",
+   "source": "OCHA, Mozambique floods situation report (ReliefWeb, March 2000): the Limpopo 'peaked on February 26'; USAID Southern Africa floods fact sheet (FY 2000): water levels 'peaked in most areas late on Sunday, February 27', Ch\u00f3kw\u00e8 flooded on 27 Feb. Both read second-hand through search summaries (ReliefWeb refused automated reads).",
+   "tag": "I",
+   "value": "2000-02-26 to 2000-02-27"
+  },
+  {
+   "name": "peak_window_2013",
+   "source": "Lusa via RTP, 24 Jan 2013: the Limpopo at Ch\u00f3kw\u00e8 reached 9.8 m 'on Wednesday' (23 Jan; the 2000 record is given as 10 m); AIM, 24 Jan 2013: 'the main flood wave hit Chokwe at about 11.00 on Wednesday morning'. Neither names the peak.",
+   "tag": "I",
+   "value": "2013-01-23"
+  },
+  {
+   "name": "peak_window_2026",
+   "source": "Requirements section 14: Ch\u00f3kw\u00e8 and Guij\u00e1 submerged on 15 to 16 January 2026; AIM, 21 Jan 2026: peak of 'quase 10 metros' at Ch\u00f3kw\u00e8, date not given.",
+   "tag": "I",
+   "value": "2026-01-15 to 2026-01-16"
+  },
+  {
+   "name": "days_from_peak_reference",
+   "source": "one reference per event; the window's half-width is the uncertainty",
+   "tag": "I",
+   "value": "middle of the peak window"
+  },
+  {
+   "name": "inventory_windows",
+   "source": "wide enough to hold the rise and the recession; not tuned",
+   "tag": "P",
+   "value": {
+    "2000": [
+     "2000-02-01",
+     "2000-03-31"
+    ],
+    "2013": [
+     "2013-01-10",
+     "2013-02-15"
+    ],
+    "2026": [
+     "2026-01-08",
+     "2026-01-25"
+    ]
+   }
+  },
+  {
+   "name": "mndwi_threshold",
+   "source": "Xu 2006 (MNDWI): water above 0; not tuned to these scenes",
+   "tag": "I",
+   "value": 0.0
+  },
+  {
+   "name": "landsat_invalid_qa_bits",
+   "source": "USGS Landsat C2 L2 Science Product Guide, QA_PIXEL bit table",
+   "tag": "S",
+   "value": "0 fill, 1 dilated cloud, 3 cloud, 4 cloud shadow (2 cirrus for Landsat 8 and 9)"
+  },
+  {
+   "name": "gfm_passes",
+   "source": "the GFM passes nearest the peak: before (14 Jan), at (16 Jan evening) and after (17 Jan morning)",
+   "tag": "I",
+   "value": [
+    "2026-01-14T16:38",
+    "2026-01-16T16:22",
+    "2026-01-17T03:18"
+   ]
+  },
+  {
+   "name": "ems_aois",
+   "source": "EMSR857 areas of interest whose extents meet the domain with flood delineations (AOIs 11 and 12 are gradings)",
+   "tag": "I",
+   "value": [
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "permanent_water_classes",
+   "source": "GSW transitions classes permanent in the last year of the record (Data Users Guide v2021)",
+   "tag": "I",
+   "value": [
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "name": "coverage_judged_share",
+   "source": "requirements section 8: not judged when covering less than 20% of the domain",
+   "tag": "S",
+   "value": 0.2
+  },
+  {
+   "name": "pass_minutes",
+   "source": "scenes of one overpass are seconds apart",
+   "tag": "I",
+   "value": 5.0
+  },
+  {
+   "name": "outline_tolerance_m",
+   "source": "simplification of committed outlines (one 90 m cell); not used in any score",
+   "tag": "P",
+   "value": 90.0
+  },
+  {
+   "name": "outline_min_area_m2",
+   "source": "patches and holes under 5 ha dropped from outlines only; the outline's area is recorded beside the mask's",
+   "tag": "P",
+   "value": 50000.0
+  },
+  {
+   "name": "outline_block",
+   "source": "outlines traced on 90 m majority cells, for display; areas and FLEXTH use the 30 m masks",
+   "tag": "P",
+   "value": 3
+  },
+  {
+   "name": "outline_max_bytes",
+   "source": "an outline small enough to commit",
+   "tag": "P",
+   "value": 1500000
+  },
+  {
+   "name": "flexth_margin_m",
+   "source": "window around the coverage for each FLEXTH run",
+   "tag": "P",
+   "value": 5000.0
+  },
+  {
+   "name": "flexth_commit",
+   "source": "https://code.europa.eu/floods/floods-river/flexth",
+   "tag": "S",
+   "value": "a409e3ba14ba6833539f1a6f6076bdb865cd5207"
+  },
+  {
+   "name": "flexth.param_tiling",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": false
+  },
+  {
+   "name": "flexth.param_tile_inputs",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": true
+  },
+  {
+   "name": "flexth.param_tile_size",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 10000
+  },
+  {
+   "name": "flexth.param_merge_tiles",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": true
+  },
+  {
+   "name": "flexth.param_output_map",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": "WL_WD"
+  },
+  {
+   "name": "flexth.param_WL_estimation_method",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": "method_A"
+  },
+  {
+   "name": "flexth.param_threshold_slope",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 0.1
+  },
+  {
+   "name": "flexth.param_size_gaps_close",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 0.1
+  },
+  {
+   "name": "flexth.param_max_number_neighbors",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 200
+  },
+  {
+   "name": "flexth.param_inverse_dist_exp",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 1
+  },
+  {
+   "name": "flexth.param_border_subsampling",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 0
+  },
+  {
+   "name": "flexth.param_min_flood_border_size",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 10
+  },
+  {
+   "name": "flexth.param_border_quantile",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 0.5
+  },
+  {
+   "name": "flexth.param_inner_quantile",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 0.98
+  },
+  {
+   "name": "flexth.param_spread_outside_exclusion_mask",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": false
+  },
+  {
+   "name": "flexth.param_max_propagation_distance",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 10
+  },
+  {
+   "name": "flexth.param_distance_range",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 10
+  },
+  {
+   "name": "flexth.param_WD_star",
+   "source": "FLEXTH.py default, kept unchanged (Betterle and Salamon 2024)",
+   "tag": "S",
+   "value": 10
+  }
+ ],
+ "passed": true,
+ "schema": "flood_lab/0.1",
+ "software": {
+  "crc-framework": "1.2.0",
+  "crc-sdk": "1.2.0",
+  "python": "3.12.11"
+ },
+ "stage": "M6",
+ "tables": {
+  "acquisitions_2000": {
+   "path": "site/flood/data/mozambique/m6/2000/m6_acquisitions_2000.csv",
+   "rows": 92,
+   "sha256": "4401bc350aaa9f7ae7aa63459518cab48e2205da6b0f4728804a7f110b6ac229"
+  },
+  "acquisitions_2013": {
+   "path": "site/flood/data/mozambique/m6/2013/m6_acquisitions_2013.csv",
+   "rows": 180,
+   "sha256": "3e7a16ca5dced6d7024bcd5ce947ac0d6fe5c6cbca50ee3454c781b8d962996c"
+  },
+  "acquisitions_2026": {
+   "path": "site/flood/data/mozambique/m6/holdout_2026/m6_acquisitions_2026.csv",
+   "rows": 152,
+   "sha256": "319169903301b6409da73275e0a2500142e23b4710d50be42ae0d069a60d2e4e"
+  },
+  "permanent_water": {
+   "path": "site/flood/data/mozambique/m6/m6_permanent_water.geojson",
+   "sha256": "85d4d551fa1bc2e53d731a9b69ca4ad2b4aebfac6ebca1cba088b7f4cf69d11a"
+  }
+ },
+ "title": "Mozambique: satellite inventory, truth set and depth from extents (2000, 2013, 2026)"
+}
