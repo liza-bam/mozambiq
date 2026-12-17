@@ -1,0 +1,117 @@
+id = "copernicus-ems-gfm"
+title = "Copernicus EMS Global Flood Monitoring (GFM), ensemble flood extent and exclusion mask, Sentinel-1 passes of 14, 16 and 17 January 2026"
+publisher = "European Commission, Copernicus Emergency Management Service; produced by the GFM consortium (DLR, TU Wien, LIST), served by EODC"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-11 (2026 extents, held out)"]
+known_biases = "Fully automatic: the ensemble of three Sentinel-1 VV change-detection algorithms, 20 m. Radar misses water under vegetation and in built-up areas; the exclusion mask marks where the method cannot see flooding (radar shadow, layover, permanently low backscatter) and is not valid here. GFM's flood excludes its own Sentinel-1 reference water, which differs from JRC Global Surface Water. Items are Equi7 tiles cut by sub-scene, so footprints in the catalogue are tiles, not swaths."
+
+[[fact]]
+name = "identifier"
+claimed = "Copernicus Sentinel-1 flood monitoring (requirements section 6)"
+observed = "STAC collection GFM, processing version v4.1.0, L3; assets ensemble_flood_extent and exclusion_mask of the items of the passes 2026-01-14 16:38, 2026-01-16 16:22 and 2026-01-17 03:18 UTC on Equi7 tiles AF020M E066N021T3 and E066N024T3."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/collections/GFM"
+passage = "processing:version 'v4.1.0', processing:level 'L3', Equi7Tile 'AF020M_E066N021T3'"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/<yyyy>/<mm>/<dd>/ENSEMBLE_FLOOD_<time>_VV_AF020M_<tile>.tif and .../exlusion_mask/... (sic), no login."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/search"
+passage = "HEAD 200 on ENSEMBLE_FLOOD_20260124T031031_VV_AF020M_E069N021T3.tif"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Expected open; confirm (requirements section 6)"
+observed = "Copernicus EMS terms: free, full and open, commercial use allowed, CEMS acknowledged as the source."
+outcome = "not checked"
+source_url = "https://global-flood.emergency.copernicus.eu/terms-of-service/"
+passage = "GFM data are subject to Copernicus Emergency Management Service terms of service… In particular, data are mentioned to be freely and fully open access, therefore GFM data can be used for commercial purposes as long as the source of the data (CEMS) is acknowledged. (EODC wiki, https://extwiki.eodc.eu/GFM/Terms_and_conditions)"
+note = "The primary terms page is a JavaScript application and could not be read by script; the passage is from EODC's wiki and the CEMS on-demand mapping terms (which name GFM). To be read by the owner in a browser before anything ships."
+verdict_note = "Owner's decision, 17 Dec 2026: GFM may be used and its outlines published, with attribution to the Copernicus Emergency Management Service (CEMS) as the source. The primary terms page itself has still not been read by script."
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "ensemble_flood_extent uint8: 1 flood, 0 no flood, 255 no data; exclusion_mask uint8: 1 excluded; also likelihood, advisory flags, reference water and the three members' layers (not used)."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/collections/GFM"
+passage = "asset list of item ENSEMBLE_FLOOD_20260116T162327_VV_AF020M_E069N024T3"
+note = "Value meanings checked on the files read (M6 record)."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Global, Equi7 Africa 20 m tiles of 300 x 300 km; two tiles cover the domain."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/search"
+passage = "proj:bbox [6900000, 2400000, 7200000, 2700000] (E069N024T3)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Every Sentinel-1 pass; over the domain 9 to 24 Jan 2026 with gaps on 13, 15, 18 to 20 Jan."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/search"
+passage = "87 items for the box, 8 to 25 Jan 2026"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "v4.1.0 (NRT), files created a few hours after each pass."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/search"
+passage = "'created': '2026-01-16T19:54:11.317530Z'"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of each file read is in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://stac.eodc.eu/api/v1/search"
+passage = "local sha256"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E066N021T3.tif"
+url = "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E066N021T3.tif"
+bytes = 584320
+sha256 = "788658e1655371e216f8e71f14ad8208007da0cbc376b1da8e02d7450564577e"
+fetched_at = "2026-12-16T23:11:30Z"
+
+[[file]]
+path = "mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E069N021T3.tif"
+url = "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162212_VV_AF020M_E069N021T3.tif"
+bytes = 148267
+sha256 = "30e7d9daf2e402c0a0724efcb82e32626a3a101f73d7fe6b0fb1578a923c499e"
+fetched_at = "2026-12-16T23:11:32Z"
+
+[[file]]
+path = "mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E066N021T3.tif"
+url = "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E066N021T3.tif"
+bytes = 2176999
+sha256 = "df97bab85cb663f0c8418f1461d292babb1c1a1876c54c7eef9fb545b30fd2f4"
+fetched_at = "2026-12-16T23:11:33Z"
+
+[[file]]
+path = "mozambique/m6/holdout_2026/gfm/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E069N021T3.tif"
+url = "https://data.eodc.eu/collections/GFM_LAYERS/flood_extent/AF020M/2026/01/16/ENSEMBLE_FLOOD_20260116T162237_VV_AF020M_E069N021T3.tif"
+bytes = 2612348
+sha256 = "7caadbd910f30f64c0ee9f93a40ae201883958997d38248f09099d9c7909a60e"
+fetched_at = "2026-12-16T23:11:36Z"

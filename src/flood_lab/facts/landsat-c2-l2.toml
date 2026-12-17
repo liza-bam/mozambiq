@@ -1,0 +1,173 @@
+id = "landsat-c2-l2"
+title = "USGS Landsat Collection 2 Level-2 surface reflectance (Landsat 7 ETM+ scenes of 1 Mar 2000 and 23 Jan 2013), via Microsoft Planetary Computer"
+publisher = "U.S. Geological Survey (EROS); served by the Microsoft Planetary Computer"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-11 (lab water maps for 2000 and 2013)"]
+known_biases = "The lab's water map (MNDWI above 0 on green and SWIR1 surface reflectance) sees open water only: flooded vegetation and water under cloud are missed. Landsat 7 has had the scan-line corrector off since May 2003, so the 2013 scenes have wedge-shaped gaps of no data (about a fifth of each scene). Cloud and shadow are masked with QA_PIXEL (CFMask), which misses thin cloud and confuses some cloud shadow with water. One overpass per event; not an analyst-checked product."
+
+[[fact]]
+name = "identifier"
+claimed = "Landsat for 2013 (plan M6 step 4; requirements section 6: optical, cloud permitting)"
+observed = "Collection 2 Level-2 items LE07_L2SP_167076_20000301_02_T1, LE07_L2SP_167077_20000301_02_T1, LE07_L2SP_168076_20130123_02_T1, LE07_L2SP_168077_20130123_02_T1 (STAC collection landsat-c2-l2)."
+outcome = "confirmed"
+source_url = "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2"
+passage = "STAC search answers held in the cache (catalogue/landsat_c2_l2_<event>.json)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "Assets green (SR_B2), swir16 (SR_B5) and qa_pixel of each item, signed with the Planetary Computer's anonymous token (https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2); no account."
+outcome = "confirmed"
+source_url = "https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2"
+passage = "HTTP 200 (token), blob downloads HTTP 200"
+note = "The token is not stored; sidecars keep the unsigned address."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Open (requirements section 6, satellite table)"
+observed = "Public domain: USGS EROS data 'may be used, transferred, or reproduced without copyright restriction'; credit requested as 'Landsat-7 image courtesy of the U.S. Geological Survey'. The Planetary Computer STAC record states 'proprietary' with no terms of its own."
+outcome = "confirmed"
+source_url = "https://www.usgs.gov/centers/eros/data-citation"
+passage = "reside in the public domain and may be used, transferred, or reproduced without copyright restriction"
+note = "Read by a subagent (Sonnet) on 16 Dec 2026."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "SR bands uint16, scale 0.0000275 and offset -0.2, fill 0; QA_PIXEL bits 0 fill, 1 dilated cloud, 2 cirrus, 3 cloud, 4 cloud shadow, 5 snow, 6 clear, 7 water."
+outcome = "confirmed"
+source_url = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/LSDS-1619_Landsat8-9-Collection2-Level2-Science-Product-Guide-v6.pdf"
+passage = "Multiplicative Scale Factor 0.0000275, Additive Offset -0.2; QA_PIXEL bit table"
+note = "The Landsat 8-9 guide was read; the Landsat 4-7 guide uses the same scale and the same QA_PIXEL bits 0 to 7 except cirrus, which the lab does not use for Landsat 7."
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "WRS-2 path 167 rows 76 and 77 (1 Mar 2000) and path 168 rows 76 and 77 (23 Jan 2013) meet the domain; shares in the M6 record."
+outcome = "confirmed"
+source_url = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+passage = "item geometries in the STAC answers"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "Scene times 2000-03-01 07:35 to 07:36 UTC and 2013-01-23 07:45 UTC (STAC datetime)."
+outcome = "confirmed"
+source_url = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+passage = "\"datetime\": \"2000-03-01T07:36:01.511508Z\" (LE07_L2SP_167077_20000301_02_T1)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Collection 2, processed 2020-09-18 (2000 scenes) and 2020-09-08 (2013 scenes), tier T1."
+outcome = "confirmed"
+source_url = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+passage = "LE07_L2SP_167076_20000301_20200918_02_T1 (asset file name)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of each band file below and in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
+passage = "local sha256"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_167076_20000301_02_T1/LE07_L2SP_167076_20000301_02_T1_green.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/076/LE07_L2SP_167076_20000301_20200918_02_T1/LE07_L2SP_167076_20000301_20200918_02_T1_SR_B2.TIF"
+bytes = 70180694
+sha256 = "3a5d267c76ee03862833fac2957b968c59a375bfd4409df52518171ef36648dc"
+fetched_at = "2026-12-16T23:10:22Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_167076_20000301_02_T1/LE07_L2SP_167076_20000301_02_T1_qa.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/076/LE07_L2SP_167076_20000301_20200918_02_T1/LE07_L2SP_167076_20000301_20200918_02_T1_QA_PIXEL.TIF"
+bytes = 5426816
+sha256 = "eecba23da8ecf790e1b13c78bc4b16f76d8998b3c042556bc6e7e1f135757e2c"
+fetched_at = "2026-12-16T23:10:33Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_167076_20000301_02_T1/LE07_L2SP_167076_20000301_02_T1_swir16.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/076/LE07_L2SP_167076_20000301_20200918_02_T1/LE07_L2SP_167076_20000301_20200918_02_T1_SR_B5.TIF"
+bytes = 80853807
+sha256 = "14bc4077f1ba4085c8565d6329ec90828b3e97eb590ad2186cb8e4328ad210ac"
+fetched_at = "2026-12-16T23:10:31Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_167077_20000301_02_T1/LE07_L2SP_167077_20000301_02_T1_green.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/077/LE07_L2SP_167077_20000301_20200918_02_T1/LE07_L2SP_167077_20000301_20200918_02_T1_SR_B2.TIF"
+bytes = 65170976
+sha256 = "843c3726c54d3e3a4a8c988068440545a6fc9094f184123b35773ad784bf4fe5"
+fetched_at = "2026-12-16T23:10:40Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_167077_20000301_02_T1/LE07_L2SP_167077_20000301_02_T1_qa.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/077/LE07_L2SP_167077_20000301_20200918_02_T1/LE07_L2SP_167077_20000301_20200918_02_T1_QA_PIXEL.TIF"
+bytes = 4729034
+sha256 = "3a5c891f6e886cd1c86dbca36331cb8655dbe4e8cf1d7b28121863658db9589e"
+fetched_at = "2026-12-16T23:10:51Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_167077_20000301_02_T1/LE07_L2SP_167077_20000301_02_T1_swir16.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2000/167/077/LE07_L2SP_167077_20000301_20200918_02_T1/LE07_L2SP_167077_20000301_20200918_02_T1_SR_B5.TIF"
+bytes = 79395488
+sha256 = "934be701c2c7813f1785d3fd422c054b4896d24a6f868851cbfcc9da5db71bf5"
+fetched_at = "2026-12-16T23:10:49Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_168076_20130123_02_T1/LE07_L2SP_168076_20130123_02_T1_green.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/076/LE07_L2SP_168076_20130123_20200908_02_T1/LE07_L2SP_168076_20130123_20200908_02_T1_SR_B2.TIF"
+bytes = 56963702
+sha256 = "e0047fb755e2d8479f9ca68a4dcdc6f761f4eb5fd05d3fa9506a1ba89a893b0d"
+fetched_at = "2026-12-16T23:10:58Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_168076_20130123_02_T1/LE07_L2SP_168076_20130123_02_T1_qa.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/076/LE07_L2SP_168076_20130123_20200908_02_T1/LE07_L2SP_168076_20130123_20200908_02_T1_QA_PIXEL.TIF"
+bytes = 5477090
+sha256 = "987573ae3f69a1f1b0c2a35d2ffacc1cb4a67cf4c31024a810de8f2f20634548"
+fetched_at = "2026-12-16T23:11:08Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_168076_20130123_02_T1/LE07_L2SP_168076_20130123_02_T1_swir16.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/076/LE07_L2SP_168076_20130123_20200908_02_T1/LE07_L2SP_168076_20130123_20200908_02_T1_SR_B5.TIF"
+bytes = 68396981
+sha256 = "46ae840f494ed51d0c578395564a723b34e8365095859d9e2ff94110f997ecb3"
+fetched_at = "2026-12-16T23:11:06Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_168077_20130123_02_T1/LE07_L2SP_168077_20130123_02_T1_green.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/077/LE07_L2SP_168077_20130123_20200908_02_T1/LE07_L2SP_168077_20130123_20200908_02_T1_SR_B2.TIF"
+bytes = 57492978
+sha256 = "d392c5a2e353c73336734bd5eb8859b2f380118fbc66afc34a5a70639b97b1ad"
+fetched_at = "2026-12-16T23:11:16Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_168077_20130123_02_T1/LE07_L2SP_168077_20130123_02_T1_qa.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/077/LE07_L2SP_168077_20130123_20200908_02_T1/LE07_L2SP_168077_20130123_20200908_02_T1_QA_PIXEL.TIF"
+bytes = 4207538
+sha256 = "5260d26d442ef7e5ee0cb199e2cf8445b9731226ff37840a796276d883b1d134"
+fetched_at = "2026-12-16T23:11:26Z"
+
+[[file]]
+path = "mozambique/m6/landsat/LE07_L2SP_168077_20130123_02_T1/LE07_L2SP_168077_20130123_02_T1_swir16.tif"
+url = "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/etm/2013/168/077/LE07_L2SP_168077_20130123_20200908_02_T1/LE07_L2SP_168077_20130123_20200908_02_T1_SR_B5.TIF"
+bytes = 64955957
+sha256 = "9b1380e631e6a8a669dab177cea58a52d38b037162d1d37c591da3fb276d7780"
+fetched_at = "2026-12-16T23:11:24Z"

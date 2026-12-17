@@ -1910,6 +1910,13 @@
     "verdict": "not judged"
    },
    {
+    "checks": 9,
+    "id": "m6",
+    "stage": "M6",
+    "title": "Mozambique: satellite inventory, truth set and depth from extents (2000, 2013, 2026)",
+    "verdict": "pass"
+   },
+   {
     "checks": 22,
     "id": "v-plausibility",
     "stage": "B2a",
@@ -1993,16 +2000,29 @@
    },
    {
     "facts": {
-     "confirmed": 8,
+     "confirmed": 9,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "copernicus-ems-emsr857",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M3",
+    "title": "Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
      "differs": 0,
      "not applicable": 0,
      "not checked": 1
     },
-    "id": "copernicus-ems-emsr857",
+    "id": "copernicus-ems-gfm",
     "level": "facts checked",
     "second_reader": null,
-    "stage": "M3",
-    "title": "Copernicus EMS rapid mapping EMSR857 (Mozambique floods, January 2026)"
+    "stage": "M6",
+    "title": "Copernicus EMS Global Flood Monitoring (GFM), ensemble flood extent and exclusion mask, Sentinel-1 passes of 14, 16 and 17 January 2026"
    },
    {
     "facts": {
@@ -2068,6 +2088,19 @@
     "second_reader": null,
     "stage": "F0",
     "title": "FEMA benefit-cost analysis: discount rate, BCA Toolkit, project useful life"
+   },
+   {
+    "facts": {
+     "confirmed": 7,
+     "differs": 0,
+     "not applicable": 1,
+     "not checked": 0
+    },
+    "id": "flexth-code",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M6",
+    "title": "FLEXTH, flood extent enhancement and water depth estimation tool (JRC), commit a409e3b"
    },
    {
     "facts": {
@@ -2168,6 +2201,19 @@
    },
    {
     "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "global-flood-database-v1",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M6",
+    "title": "Global Flood Database v1 (benchmark-only): event DFO 4023, Mozambique, 17 Jan to 4 Mar 2013"
+   },
+   {
+    "facts": {
      "confirmed": 6,
      "differs": 0,
      "not applicable": 0,
@@ -2257,6 +2303,19 @@
    {
     "facts": {
      "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "jrc-global-surface-water",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M6",
+    "title": "JRC Global Surface Water 1984-2021 (v1.4), transitions layer, tile 30E_20S"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
      "differs": 1,
      "not applicable": 1,
      "not checked": 0
@@ -2266,6 +2325,19 @@
     "second_reader": null,
     "stage": "M1",
     "title": "JRC / CEMS-GloFAS global river flood hazard maps 2.1.2 (Mozambique tiles)"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "landsat-c2-l2",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M6",
+    "title": "USGS Landsat Collection 2 Level-2 surface reflectance (Landsat 7 ETM+ scenes of 1 Mar 2000 and 23 Jan 2013), via Microsoft Planetary Computer"
    },
    {
     "facts": {
@@ -2624,6 +2696,32 @@
     "second_reader": null,
     "stage": "M5",
     "title": "SWOT River Database (SWORD) v16, Africa reaches and nodes (Limpopo and Elefantes)"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "unosat-fl20130121moz",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M6",
+    "title": "UNITAR/UNOSAT FL20130121MOZ, flood water over Chókwè, Guijá, Bilene and Xai-Xai (January 2013), shapefiles"
+   },
+   {
+    "facts": {
+     "confirmed": 8,
+     "differs": 0,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "unosat-fl20251229moz",
+    "level": "facts confirmed",
+    "second_reader": null,
+    "stage": "M6",
+    "title": "UNITAR/UNOSAT FL20251229MOZ, satellite-detected water extents of 23 and 24 January 2026 (Gaza, Maputo), shapefiles"
    },
    {
     "facts": {

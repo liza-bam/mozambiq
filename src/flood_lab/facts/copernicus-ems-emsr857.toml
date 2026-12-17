@@ -5,7 +5,7 @@ checked_on = "2026-12-16"
 stage = "M3"
 level = "facts"
 second_reader_stage = ""
-used_for = ["FR-4", "FR-7", "FR-11"]
+used_for = ["FR-4", "FR-7", "FR-11 (M6: every delivered first estimate and delineation of AOIs 01, 05 and 06, held out)"]
 known_biases = "Satellite delineations at the image's time, not at the peak: the AOI 01 delineation (2216) is from COSMO-SkyMed Second Generation radar of 18 Jan 2026 14:55 UTC, two to three days after the peak of 15 to 16 Jan. Radar misses water under vegetation and in built-up areas. Only mapped areas of interest are covered, and AOI 01 is the Limpopo corridor, about a tenth of the Chókwè box. Each product also carries a flood 'modelled' by the service (det_method 'Modelling') around the observed one; the dashboard's 'Flooded area' figure is the union of the two, not the observed extent."
 
 [[fact]]
@@ -31,11 +31,11 @@ verdict_note = ""
 [[fact]]
 name = "licence"
 claimed = "Free with attribution; confirm (requirements section 6)"
-observed = "Not read at a primary page in M3. M0 found only secondary text: free, full and open under Regulation (EU) 2021/696, credit 'Copernicus EMS (© European Union)'."
-outcome = "not checked"
-source_url = "https://data.europa.eu/data/datasets/f3b5a55c-c935-5a99-a567-35cf076290bc?locale=en"
-passage = ""
-note = "Licence not read at a primary page (M0 inventory section 4, tag [L]); to be resolved before anything ships."
+observed = "CEMS On-Demand Mapping terms (last modified 07/06/2023): free reproduction, distribution, communication to the public, adaptation and combination with other data; recipients must be told the source; some data restricted under Article 53 of Regulation (EU) 2021/696 are for registered users only (the EMSR857 products were downloaded without registration). Read in M6."
+outcome = "confirmed"
+source_url = "https://mapping.emergency.copernicus.eu/terms-and-conditions/"
+passage = "users are granted free access to the data of CEMS On-Demand Mapping for the following purposes and within the limits allowed under applicable law: (a) reproduction; (b) distribution; (c) communication to the public; (d) adaptation, modification and combination with other data and information"
+note = "M3 recorded 'not checked'; the primary terms page was read on 16 Dec 2026 in stage M6 (by a Sonnet subagent). The citation-guidelines page it links returned HTTP 404, so the exact credit line is not confirmed; the lab uses 'Copernicus Emergency Management Service (© European Union)'."
 verdict_note = ""
 
 [[fact]]
@@ -111,3 +111,94 @@ url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_PR
 bytes = 26555992
 sha256 = "9385902a1193a7c869d0571a376421839772781c128a287bdece3a87447aedec"
 fetched_at = "2026-12-16T04:47:09Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI01/DEL_MONIT01/EMSR857_AOI01_DEL_MONIT01_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT01/EMSR857_AOI01_DEL_MONIT01_v1.zip"
+bytes = 32810462
+sha256 = "9921deb4dd85e4ee60041a474ed6539d238e53a150f6fee11322703a12948213"
+fetched_at = "2026-12-16T04:47:14Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI01/DEL_MONIT02/EMSR857_AOI01_DEL_MONIT02_v2.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT02/EMSR857_AOI01_DEL_MONIT02_v2.zip"
+bytes = 18555565
+sha256 = "5f36aa38e4986c779e26891c73541da5e31ba30374d926e17366ae1fbcfa3e04"
+fetched_at = "2026-12-16T04:47:21Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI01/DEL_MONIT03/EMSR857_AOI01_DEL_MONIT03_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT03/EMSR857_AOI01_DEL_MONIT03_v1.zip"
+bytes = 27854059
+sha256 = "e04b59cbeedf643e958f74d4e28d1382d0803877163cc182e83af174291643e8"
+fetched_at = "2026-12-16T04:47:24Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI01/DEL_MONIT04/EMSR857_AOI01_DEL_MONIT04_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/DEL_MONIT04/EMSR857_AOI01_DEL_MONIT04_v1.zip"
+bytes = 30626899
+sha256 = "1b94e8fcd9814d56d735cbc450b7ec0d2ffc7c99cdd84c9fbd63827991045df5"
+fetched_at = "2026-12-16T04:47:17Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI01/FEP_PRODUCT/EMSR857_AOI01_FEP_PRODUCT_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI01/FEP_PRODUCT/EMSR857_AOI01_FEP_PRODUCT_v1.zip"
+bytes = 9138141
+sha256 = "1572115bb9742896b770b93c7fb92d1c63887547de10e4701882856b4ec0a09f"
+fetched_at = "2026-12-16T04:47:11Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI05/DEL_MONIT01/EMSR857_AOI05_DEL_MONIT01_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI05/DEL_MONIT01/EMSR857_AOI05_DEL_MONIT01_v1.zip"
+bytes = 9189973
+sha256 = "d51f787552f166bb2c8c379c2940b8ce486533d3394b4bbcdb6e392ddda507e1"
+fetched_at = "2026-12-16T23:12:05Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI05/DEL_PRODUCT/EMSR857_AOI05_DEL_PRODUCT_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI05/DEL_PRODUCT/EMSR857_AOI05_DEL_PRODUCT_v1.zip"
+bytes = 8286502
+sha256 = "08672911daaca1ad34eadae1675c86082f3ff9185ffd94aea559373e8749ee17"
+fetched_at = "2026-12-16T23:12:04Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI05/FEP_PRODUCT/EMSR857_AOI05_FEP_PRODUCT_v2.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI05/FEP_PRODUCT/EMSR857_AOI05_FEP_PRODUCT_v2.zip"
+bytes = 3646865
+sha256 = "810bcfaca64c8e9831e67636fecfef3816e5751b5e0f3a67f068e8c2c2b2258e"
+fetched_at = "2026-12-16T23:12:01Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI06/DEL_MONIT01/EMSR857_AOI06_DEL_MONIT01_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_MONIT01/EMSR857_AOI06_DEL_MONIT01_v1.zip"
+bytes = 10251608
+sha256 = "4832b9abac87f75f8e78b4661859dc042696fad5bd952f558dac2ec1b424ff81"
+fetched_at = "2026-12-16T04:47:33Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI06/DEL_MONIT03/EMSR857_AOI06_DEL_MONIT03_v2.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_MONIT03/EMSR857_AOI06_DEL_MONIT03_v2.zip"
+bytes = 22683608
+sha256 = "893079e4682172284f4c04416e0228e0e10db6874126368a4a9f6abac763d34c"
+fetched_at = "2026-12-16T04:57:29Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI06/DEL_MONIT04/EMSR857_AOI06_DEL_MONIT04_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_MONIT04/EMSR857_AOI06_DEL_MONIT04_v1.zip"
+bytes = 26920939
+sha256 = "b2ac2f8773a5d550737d02045f81a2e829665db1997a502ae76e64040a7d8eab"
+fetched_at = "2026-12-16T04:47:36Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI06/DEL_PRODUCT/EMSR857_AOI06_DEL_PRODUCT_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/DEL_PRODUCT/EMSR857_AOI06_DEL_PRODUCT_v1.zip"
+bytes = 10377880
+sha256 = "d7cd2b62f078acdeed446f8fb6b32804c0b51923070556ec3b193edce40a3da2"
+fetched_at = "2026-12-16T04:47:31Z"
+
+[[file]]
+path = "mozambique/ems/products/EMSR857/AOI06/FEP_PRODUCT/EMSR857_AOI06_FEP_PRODUCT_v1.zip"
+url = "https://rapidmapping.emergency.copernicus.eu/backend/EMSR857/AOI06/FEP_PRODUCT/EMSR857_AOI06_FEP_PRODUCT_v1.zip"
+bytes = 4542708
+sha256 = "7c901f40aedb9f5f8c4203aa4aeca3695a05766aa1590fe7234a5633d4ce8b02"
+fetched_at = "2026-12-16T04:47:29Z"

@@ -1,0 +1,96 @@
+id = "unosat-fl20130121moz"
+title = "UNITAR/UNOSAT FL20130121MOZ, flood water over Chókwè, Guijá, Bilene and Xai-Xai (January 2013), shapefiles"
+publisher = "UNITAR Operational Satellite Applications Programme (UNOSAT), for the International Charter activation of 21 Jan 2013"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-11 (2013 extents)"]
+known_biases = "Analyst-made from TerraSAR-X radar and SPOT-5 optical images of 24 Jan 2013, one day after the reported peak; 'not yet field validated', confidence 'Medium'. The map text says flood water is 'likely systematically underestimated in highly vegetated areas ... and within built-up urban areas'. Only the date is in the attributes; the time of day is assumed. The 2 Feb 2013 Radarsat-2 layer marks every polygon 'Water Levels Decreased / No Water' and is not used as a flood extent; the 29 Jan SPOT-5 layer covers Xai-Xai, outside the domain."
+
+[[fact]]
+name = "identifier"
+claimed = "Analyst-made extents for 2013 (plan M6 step 4; requirements section 6: UNOSAT products, confirm each)"
+observed = "UNOSAT product FL20130121MOZ; layers UNOSAT_TX_20130124_Crisis (TerraSAR-X), UNOSAT_SP_20130124_Crisis (SPOT-5), UNOSAT_SP_20130129_Crisis, UNOSAT_RS2_20130202_Crisis, each with an _Extent footprint."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "UNOSAT_FL20130121MOZ_shp.zip (open directory listing)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/UNOSAT_FL20130121MOZ_shp.zip, no login."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "HTTP 200, 48,387,241 bytes, Last-Modified Tue, 05 Feb 2013 08:53:19 GMT"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Free with attribution; confirm each (requirements section 6)"
+observed = "CC BY-SA 3.0 Unported, as printed on the product maps; source imagery copyright on the maps (TerraSAR-X: DLR)."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/UNOSAT_A3_TX_FL20130121MOZ_ChokweFlood_24Jan.pdf"
+passage = "This work by UNITAR/UNOSAT is licensed under a Creative Commons Attribution-ShareAlike 3.0 Unported License. ... Data (1): TerraSAR-X, Copyright: DLR, Source: DLR"
+note = "No licence file in the archive; UNOSAT's own terms page could not be read. Share-alike: the committed outlines carry CC BY-SA."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Water_Clas, Sensor_ID, Sensor_Dat (date), Confidence, Field_Vali, Water_Stat ('New Water / Water Increase' or 'Water Levels Decreased / No Water'), Notes, Area_m2, Area_ha; EPSG:4326 polygons."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "pyogrio column list of each layer (M6 record notes)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "TerraSAR-X footprint 32.48 to 33.85 E, 23.71 to 25.30 S; SPOT-5 24 Jan footprint 32.63 to 33.38 E, 24.17 to 24.83 S; shares of the domain in the M6 record."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "_Extent layers' bounds"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "24 Jan 2013 (TerraSAR-X, SPOT-5), 29 Jan 2013 (SPOT-5), 2 Feb 2013 (Radarsat-2)."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "Sensor_Dat values"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Archive dated 5 Feb 2013; product ID FL20130121MOZ, server folder FL2013000018MOZ."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "Last-Modified Tue, 05 Feb 2013"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 below and in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/"
+passage = "local sha256"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m6/unosat/UNOSAT_FL20130121MOZ_shp.zip"
+url = "https://unosat.docs.cern.ch/unosat-maps/MZ/FL2013000018MOZ/UNOSAT_FL20130121MOZ_shp.zip"
+bytes = 48387241
+sha256 = "d63c4a543015055fe9af76f5e7a4c7c166e1667cf50b2f7d64f507a76aeda7d0"
+fetched_at = "2026-12-16T23:08:49Z"

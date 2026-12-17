@@ -1,0 +1,96 @@
+id = "global-flood-database-v1"
+title = "Global Flood Database v1 (benchmark-only): event DFO 4023, Mozambique, 17 Jan to 4 Mar 2013"
+publisher = "Cloud to Street and the Dartmouth Flood Observatory (Tellman et al. 2021, Nature 596, 80-86)"
+checked_on = "2026-12-16"
+stage = "M6"
+level = "facts"
+second_reader_stage = ""
+used_for = ["FR-11 (2013 MODIS extent, benchmark only)"]
+known_biases = "Benchmark-only (requirements section 2: non-commercial data stay apart): CC BY-NC 4.0. MODIS 250 m, 3-day composites; the flooded band is the maximum over the whole event window (17 Jan to 4 Mar 2013), not a snapshot at the peak. Coarse pixels miss narrow water; cloud reduces clear views. No outline or figure of it is written to site/ or docs/."
+
+[[fact]]
+name = "identifier"
+claimed = "Global Flood Database for the 2000 and 2013 extents (requirements section 6)"
+observed = "Event DFO 4023 (Mozambique and Zimbabwe, 17 Jan to 4 Mar 2013); no file exists for the 2000 Mozambique flood (DFO 1583)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/"
+passage = "DFO_4023_From_20130117_to_20130304.zip in the bucket listing (913 keys, no DFO_1583)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "https://storage.googleapis.com/gfd_v1_4/DFO_4023_From_20130117_to_20130304.zip, no login."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/"
+passage = "HTTP 200, 15,397,453 bytes"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = "Check (requirements section 6)"
+observed = "CC BY-NC 4.0 (non-commercial): benchmark-only in this project."
+outcome = "confirmed"
+source_url = "https://developers.google.com/earth-engine/datasets/catalog/GLOBAL_FLOOD_DB_MODIS_EVENTS_V1"
+passage = "This work is licensed under the Creative Commons Attribution Non Commercial 4.0 International license."
+note = "Each zip also carries LICENSE.txt with the CC BY-NC 4.0 legal code."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "GeoTIFF, EPSG:4326, 0.0022458 degree pixels; bands flooded (0/1), duration (days), clear_views, clear_perc, jrc_perm_water."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/DFO_4023_From_20130117_to_20130304.zip"
+passage = "band descriptions read with rasterio (M6 record)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "23.79 to 34.43 E, 19.77 to 34.05 S: the whole domain."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/DFO_4023_From_20130117_to_20130304.zip"
+passage = "raster bounds"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "17 Jan to 4 Mar 2013 (composite_type 3Day)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/DFO_4023_From_20130117_to_20130304.zip"
+passage = "file name and properties JSON"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Global Flood Database v1 (bucket gfd_v1_4), file dated 30 Jun 2023."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/"
+passage = "Last-Modified Fri, 30 Jun 2023 21:04:55 GMT"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 below and in the M6 record inputs."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/gfd_v1_4/"
+passage = "local sha256"
+note = ""
+verdict_note = ""
+
+[[file]]
+path = "mozambique/m6/benchmark/gfd/DFO_4023_From_20130117_to_20130304.zip"
+url = "https://storage.googleapis.com/gfd_v1_4/DFO_4023_From_20130117_to_20130304.zip"
+bytes = 15397453
+sha256 = "68183fbca3123f6f48fc8080f806c37863612c954e5dea0a59720c0a0e27ab64"
+fetched_at = "2026-12-16T23:09:35Z"
