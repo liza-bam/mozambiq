@@ -112,6 +112,20 @@ mount effect.
 4. If the project has its own smoke tests, add the story's checks there too: every `data-n` filled, steps
    activate in order, the stage matches each step.
 
+## Phase 6b · Illustrated version (optional)
+
+A plain article with the same words, for readers who do not scroll a map (email, print, slow phones, screen readers):
+
+1. Keep the words in one file the page renders at load (for example `story-text.html`: one `.scrolly-step` per step,
+   numbers as `data-n` or named values, context sentences in `data-src` spans) and fill it with one shared script.
+   Both versions render it, so they cannot drift apart.
+2. Give the story a mode that hides the cards and centres the stage (for example `?still=1`).
+3. Capture with `node scripts/capture-stills.mjs <config.json>`: a still per step and a clip where a step animates
+   (a parameter sweep, a flight between places). Clips are H.264 MP4, no audio, with a poster; the article plays them
+   muted, looped and inline, paused under reduced motion, with a Pause button. Keep the media small (a few MB) and
+   commit it. Look at every still.
+4. Link the two versions to each other.
+
 ## Phase 7 · Ship
 
 Work on a branch. Merge the main branch in, run all checks again, push the branch, open a PR, and **merge only
@@ -137,3 +151,4 @@ could not be (a blocked CDN, a map that did not load in a sandbox), and what is 
 | `references/copy-rules.md` | Voice, banned words and frames, chapter text structure |
 | `scripts/check-copy.mjs` | Copy linter (from interactivedatastory, plus project word lists) |
 | `scripts/qa-scrolly.mjs` | Scroll QA at three widths over Chrome's DevTools protocol, with the card-fit check |
+| `scripts/capture-stills.mjs` | Stills (one per step) and short MP4 clips of the stage, for an illustrated version; CDP and ffmpeg, config in JSON |

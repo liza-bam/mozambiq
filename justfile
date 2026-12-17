@@ -379,12 +379,33 @@ mozambique-checks url="http://127.0.0.1:8000/" out="/tmp/mozambique-checks":
     set -u
     root="{{url}}"; root="${root%/}/"
     fail=0
-    node .claude/skills/scrolly-data-story/scripts/check-copy.mjs site/mozambique/story/index.html site/mozambique/story/story.js site/mozambique/index.html site/mozambique/mozambique.js || fail=1
+    node .claude/skills/scrolly-data-story/scripts/check-copy.mjs site/mozambique/story/index.html site/mozambique/story/story.js site/mozambique/story/story-text.html site/mozambique/story/story-text.js site/mozambique/story/illustrated/index.html site/mozambique/story/illustrated/illustrated.js site/mozambique/index.html site/mozambique/mozambique.js || fail=1
     QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-scrolly" "${root}mozambique/story/" --figures "#bars" || fail=1
+    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-scrolly-overlay" "${root}mozambique/story/?cards=overlay" || fail=1
+    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-illustrated" "${root}mozambique/story/illustrated/" --stages "#article" --steps "figure.still" --cards "img, .clip" --card-max 0.95 || fail=1
     node tools/smoke-mozambique.mjs "{{out}}/smoke-map" "${root}mozambique/" || fail=1
     node tools/smoke-mozambique-story.mjs "{{out}}/smoke-story" "${root}mozambique/story/" || fail=1
     if [ "$fail" -ne 0 ]; then echo "mozambique-checks: a check failed (see above)"; exit 1; fi
     echo "mozambique-checks: all passed; read the screenshots in {{out}}"
+
+# Mozambique river flood: stills and clips of the story for its illustrated article (site/mozambique/story/illustrated/media/),
+# captured from the served story (`just serve` in another shell) with capture-stills.mjs; commit the media it writes
+mozambique-illustrated url="http://127.0.0.1:8000/":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    root="{{url}}"; root="${root%/}/"
+    node .claude/skills/scrolly-data-story/scripts/capture-stills.mjs tools/mozambique-illustrated-capture.json --url "${root}mozambique/story/?still=1"
+    du -ch site/mozambique/story/illustrated/media/* | tail -1
+
+# Mozambique river flood: side-by-side screenshots of the story's cards, default column against ?cards=overlay, at 1440 and
+# 390 px, every step; a decision aid written to `out` (not published)
+mozambique-compare-cards url="http://127.0.0.1:8000/" out="/tmp/mozambique-compare-cards":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    root="{{url}}"; root="${root%/}/"
+    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/default" "${root}mozambique/story/" --sizes 1440x1000,390x844 || true
+    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/overlay" "${root}mozambique/story/?cards=overlay" --sizes 1440x1000,390x844 || true
+    node tools/compare-cards-page.mjs "{{out}}" "{{out}}/default" "Default: cards in a column" "{{out}}/overlay" "Overlay: floating translucent cards" 1440,390
 
 # Flood citywide W5: open the workshop notebook locally with the engine (Jupyter Lab, repo environment)
 flood-nyc-notebook:

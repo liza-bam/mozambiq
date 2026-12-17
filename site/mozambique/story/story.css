@@ -160,6 +160,38 @@ details.values th:first-child { text-align: left; }
 .sources .status { font-size: var(--t-xs); font-weight: 600; color: var(--warn-ink); background: var(--warn-soft); border-radius: var(--radius); padding: 0 5px; }
 .end .fine { margin: 4px 0 0; }
 
+/* ---------- outside context (story-text.html, data-src): sentences from the checked ledger, sources.json ---------- */
+.hero-context { margin: 0; font-size: var(--t-s); line-height: 1.55; color: var(--hero-ink-2); max-width: 560px; }
+.alt-link { color: var(--hero-ink-2); font-size: var(--t-s); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; min-height: 32px; display: inline-flex; align-items: center; }
+.alt-link:hover { color: var(--hero-accent); }
+.hero-text .scroll-cue { margin-top: 4px; }
+details.context { font-size: var(--t-s); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 6px; }
+details.context summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+.ctx { display: flex; flex-direction: column; gap: 6px; }
+.ctx p { font-size: var(--t-s); line-height: 1.5; }
+.src-unchecked { outline: 2px solid var(--warn); }
+.end h3 { margin: var(--s3) 0 var(--s1); font-size: var(--t-m); }
+
+/* ---------- ?still=1: the map alone, for the illustrated article's stills (capture-stills.mjs) ---------- */
+body.still .scrolly-steps, body.still .progress { opacity: 0; }
+body.still .maplibregl-ctrl-top-right { visibility: hidden; }
+
+/* ---------- ?cards=overlay: an experiment. The map runs full width and each card floats over it on a translucent,
+   blurred panel, on the side named by its step (data-overlay: left, right, bottom-right), where it hides least of the
+   beat's subject. Text stays at the default colours on a panel at least 86% opaque, so contrast stays above WCAG AA
+   over any map colour. ---------- */
+body.cards-overlay { --scrolly-card-w: 400px; }
+.cards-overlay .scrolly-card { background: rgb(252 252 251 / .86); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / .7); box-shadow: 0 8px 28px rgb(0 0 0 / .14); padding: 22px 26px; }
+.cards-overlay .scrolly-step { padding: 0 4vw; }
+.cards-overlay .scrolly-step.card-right { justify-content: flex-end; }
+.cards-overlay .scrolly-step.card-bottom-right { justify-content: flex-end; align-items: flex-end; padding-bottom: 8svh; }
+.cards-overlay .scrolly-step:not(.is-active) .scrolly-card { opacity: .35; }
+/* the lighter greys (--mute) would fall under 4.5:1 on the panel over the darkest map colours; --ink-2 stays above 5.5:1 */
+.cards-overlay .scrolly-card .kicker, .cards-overlay .scrolly-card .fine, .cards-overlay .minikey, .cards-overlay .tiles .k { color: var(--ink-2) !important; }
+.cards-overlay .tiles li { background: rgb(249 249 247 / .7); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cards-overlay .scrolly-card { background: rgb(252 252 251 / .94); } }
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding: 24px 20px 32px; gap: 8px; }
   .hero-map { order: -1; height: 42svh; gap: 4px; }
@@ -179,4 +211,11 @@ details.values th:first-child { text-align: left; }
   .scrolly-card h2 { font-size: var(--t-m); }
   .chips { gap: 4px; }
   .chip { padding: 3px 8px; font-size: 11px; }
+}
+@media (max-width: 760px) {
+  /* overlay on phones: the cards keep the phone layout (they rise over the lower half, the subject stays in the top
+     half), on the translucent panel, a little tighter */
+  .cards-overlay .scrolly-step, .cards-overlay .scrolly-step.card-right, .cards-overlay .scrolly-step.card-bottom-right { justify-content: stretch; align-items: flex-end; padding: 0 10px 12px; }
+  .cards-overlay .scrolly-card { padding: 16px 18px; background: rgb(252 252 251 / .9); }
+  .cards-overlay .scrolly-step:not(.is-active) .scrolly-card { opacity: 1; }
 }

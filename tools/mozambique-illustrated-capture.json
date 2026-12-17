@@ -1,0 +1,48 @@
+{
+ "about": "Stills and clips of the Mozambique story for its illustrated article (site/mozambique/story/illustrated/). Run with `just mozambique-illustrated` against a served site; the script is .claude/skills/scrolly-data-story/scripts/capture-stills.mjs.",
+ "url": "http://127.0.0.1:8000/mozambique/story/?still=1",
+ "out": "site/mozambique/story/illustrated/media",
+ "viewport": [1200, 760],
+ "steps": ".scrolly-step",
+ "clip": ".scrolly-stage",
+ "ready": "document.body.dataset.ready",
+ "stepReady": "document.body.dataset.step === '${i}'",
+ "settle": "(() => { const m = window.__mozambiqueStory.map(); return !m || (m.loaded() && !m.isMoving()); })()",
+ "wait": 700,
+ "alt": "document.getElementById('stage-chip').textContent",
+ "format": "webp",
+ "quality": 72,
+ "crf": 30,
+ "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+ "clips": [
+  {
+   "name": "hero-periods",
+   "poster": "first",
+   "clip": ".hero-map",
+   "alt": "Mozambique with the modelled river flood drawn in light blue, once in 10 years to once in 500 years, in turn",
+   "frames": [
+    { "eval": "scrollTo(0, 0); window.__mozambiqueStory.heroStop(); true", "hold": 100 },
+    { "each": "window.__mozambiqueStory.layers.periods", "eval": "window.__mozambiqueStory.showHero(${v}); true", "until": "document.getElementById('hero-img').complete", "hold": 1200 }
+   ]
+  },
+  {
+   "name": "people-periods",
+   "step": 5,
+   "alt": "Circles of people on flooded land across Mozambique, for floods that come once in 10 years to once in 500 years, in turn",
+   "frames": [
+    { "each": "window.__mozambiqueStory.layers.periods", "eval": "window.__mozambiqueStory.setRp(${v}); true", "hold": 1300 }
+   ]
+  },
+  {
+   "name": "places-flight",
+   "poster": "first",
+   "step": 7,
+   "alt": "The map flies from each of the three places the rule picked to the next, then to Chókwè and Guijá",
+   "frames": [
+    { "hold": 1500 },
+    { "each": "[8, 9, 10]", "eval": "(() => { const el = document.querySelectorAll('.scrolly-step')[${v}]; const r = el.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight / 2); return true; })()", "record": 1700, "every": 70 },
+    { "hold": 1500 }
+   ]
+  }
+ ]
+}

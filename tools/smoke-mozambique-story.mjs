@@ -32,6 +32,8 @@ const failures = []; const check = (name, ok, got) => { console.log(`${ok ? "ok 
 const META = JSON.parse(readFileSync(new globalThis.URL("../site/mozambique/data/meta.json", import.meta.url)));
 const LAYERS = JSON.parse(readFileSync(new globalThis.URL("../site/mozambique/data/layers.json", import.meta.url)));
 const per = (rp) => META.computed.periods[String(rp)];
+const LEDGER = new Map(JSON.parse(readFileSync(new globalThis.URL("../site/mozambique/story/sources.json", import.meta.url))).map((e) => [e.id, e]));
+const TEXT = readFileSync(new globalThis.URL("../site/mozambique/story/story-text.html", import.meta.url), "utf8");
 const landOf = (rp) => per(rp).land_km2 ?? per(rp).area_km2;
 const RPS = LAYERS.periods, DEF = LAYERS.default_period, MAX = RPS[RPS.length - 1];
 
@@ -60,6 +62,14 @@ for (const rp of RPS) {
   check(`${pl.length} hot spots, each equal to its circle in the ${ST.hotspots.parameters.period}-year file`,
     pl.length === ST.hotspots.parameters.count && pl.every((p) => byId.get(`r${p.cell.row}c${p.cell.col}`) === p.people), pl.map((p) => [p.name, p.people, byId.get(`r${p.cell.row}c${p.cell.col}`)]));
   check("the first hot spot is the largest circle", fc.features[0].properties.people === pl[0].people); }
+// the words (story-text.html): every data-src id is an entry checked "S"; no entry used is a lead or contradicted
+{
+  const used = [...new Set([...TEXT.matchAll(/data-src="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)))];
+  const bad = used.filter((i) => LEDGER.get(i)?.checked !== "S");
+  check(`story-text.html: all ${used.length} data-src ids are sources.json entries checked "S"`, used.length > 0 && bad.length === 0, bad.map((i) => [i, LEDGER.get(i)?.checked ?? "missing"]));
+  const e26 = META.story.events.find((e) => e.id === "2026");
+  check("the 2026 image date is the one the context sentences of beat 1 assume (18 Jan 2026, C3 and C4)", e26 && e26.date === "2026-01-18" && /18 Jan 2026 14:55 UTC/.test(LEDGER.get("C4").notes), e26 && e26.date);
+}
 check(`the province table adds up to the national figure (${ST.provinces.variant})`, Math.abs(ST.provinces.ranked.reduce((a, r) => a + r.people, 0) - ST.provinces.province_sum) <= 1);
 check("the story is the spurious_masked variant, clipped to the country", ST.variant === "spurious_masked" && META.exposure.variant === "spurious_masked" && !!ST.clipped_to);
 
@@ -136,8 +146,15 @@ const distinct = new Set(LAYERS.layers.map((l) => l.source_id)).size;
 check("one line per distinct source", (await ev("document.querySelectorAll('#sources li').length")) === distinct, distinct);
 if (META.crc) check("beat 8 shows the crc-sdk call from meta.json", (await ev("document.querySelector('#crc-code-body code').textContent")) === META.crc.call);
 await ev("document.getElementById('beat-8').scrollIntoView()"); await sleep(600); await shot("story-beat8-1440");
-// 6. only what the lab built
-check("no stand-in for outside context: the story tells only what the lab built", !(await ev("document.body.innerText.includes('[Context')")) && (await ev("document.querySelectorAll('.standin').length")) === 0 && !(await ev("/cassava|staple|IRRI|INE\\b/.test(document.body.innerText)")));
+// 6. outside context: only inside <span data-src>, each id a sources.json entry checked "S", each listed at the end
+{
+  const outside = await ev(`(() => { const c = document.body.cloneNode(true); for (const e of c.querySelectorAll('[data-src], #context-sources, script')) e.remove(); return c.textContent; })()`);
+  check("no stand-in, and outside-context words only inside data-src spans", !outside.includes("[Context") && (await ev("document.querySelectorAll('.standin').length")) === 0 && !/cassava|staple|IRRI|INE\b|UNICEF|Massingir|Macia/.test(outside), (outside.match(/.{30}(?:cassava|staple|IRRI|INE\b|UNICEF|Massingir|Macia).{30}/) || [])[0]);
+  const ids = JSON.parse(await ev("JSON.stringify([...new Set([...document.querySelectorAll('[data-src]')].flatMap((e) => e.dataset.src.split(/\\s+/)))])"));
+  check(`every data-src id on the page (${ids.length}) is checked "S" in sources.json`, ids.length > 0 && ids.every((i) => LEDGER.get(i)?.checked === "S") && (await ev("document.querySelectorAll('.src-unchecked').length")) === 0, ids.map((i) => [i, LEDGER.get(i)?.checked]));
+  const listed = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#context-sources li')].flatMap((l) => l.dataset.ids.split(' ')))"));
+  check("the context sources list names every id used, with a link", JSON.stringify([...listed].sort()) === JSON.stringify([...ids].sort()) && (await ev("[...document.querySelectorAll('#context-sources li')].every((l) => l.querySelector('a[href^=\"http\"]'))")), [listed, ids]);
+}
 check("no lab person named", !(await ev("/Yuri|Shlyakht/.test(document.body.innerText)")));
 // 7. phones: no sideways scroll, the active card below half the screen and no taller than 75%
 for (const [w, h] of [[390, 844], [320, 780]]) {
@@ -160,6 +177,31 @@ if (mapOk) {
   check("under reduced motion the layers switch without a fade", (await ev("window.__mozambiqueStory.map().getPaintProperty('population', 'raster-opacity-transition').duration")) === 0);
 }
 await send("Emulation.setEmulatedMedia", { features: [] });
+// 9. the illustrated article: the same words, a still or a clip per step, links both ways
+{
+  const ILL = new globalThis.URL("illustrated/", URL).href;
+  const MEDIA = JSON.parse(readFileSync(new globalThis.URL("../site/mozambique/story/illustrated/media/media.json", import.meta.url)));
+  await size(1440, 900); await open(ILL);
+  check("illustrated: loaded", (await ev("document.body.dataset.ready")) === "1", await ev("document.body.dataset.error"));
+  const n = await ev("document.querySelectorAll('section.beat').length");
+  check(`illustrated: one section per story step (${STEPS}), each with a still or a clip`, n === STEPS && (await ev("[...document.querySelectorAll('section.beat')].every((s) => s.querySelector('figure.still img, figure.still video'))")), n);
+  check(`illustrated: media.json has a still for every step and ${MEDIA.clips.length} clips`, MEDIA.steps.length === STEPS && MEDIA.clips.length >= 2 && MEDIA.clips.every((c) => c.file.endsWith(".mp4") && c.poster));
+  await ev("Promise.all([...document.querySelectorAll('figure.still img')].map((i) => { i.loading = 'eager'; return i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }); }))");
+  check("illustrated: every still loaded", (await ev("[...document.querySelectorAll('figure.still img')].every((i) => i.naturalWidth > 0)")));
+  check("illustrated: clips are muted, looping, inline, with a poster and a pause button", await ev("[...document.querySelectorAll('video')].every((v) => v.muted && v.loop && v.playsInline && v.poster && v.parentElement.querySelector('.clip-toggle'))"));
+  check("illustrated: every [data-n] and data-v figure is filled", (await ev("[...document.querySelectorAll('[data-n], [data-v]')].filter((e) => !e.textContent.trim()).length")) === 0);
+  const words = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('section.beat h2')].map((h) => h.textContent))"));
+  await open();
+  const storyWords = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.scrolly-card h2')].map((h) => h.textContent))"));
+  check("illustrated: the same headings as the interactive story", JSON.stringify(words) === JSON.stringify(storyWords), [words.length, storyWords.length]);
+  await open(ILL);
+  const ids = JSON.parse(await ev("JSON.stringify([...new Set([...document.querySelectorAll('[data-src]')].flatMap((e) => e.dataset.src.split(/\\s+/)))])"));
+  check(`illustrated: every data-src id (${ids.length}) is checked "S", and listed`, ids.length > 0 && ids.every((i) => LEDGER.get(i)?.checked === "S") && (await ev("document.querySelectorAll('#context-sources li').length")) > 0);
+  check("the two versions link to each other", (await ev("!!document.querySelector('a.alt-link[href=\"../\"]')")) && (await (async () => { await open(); return ev("!!document.querySelector('a.alt-link[href=\"illustrated/\"]')"); })()));
+  await size(390, 844); await open(ILL);
+  check("illustrated: no sideways scroll at 390 px", (await ev("document.documentElement.scrollWidth - document.documentElement.clientWidth")) <= 0);
+  await shot("illustrated-390");
+}
 check("no console messages or script errors", messages.length === 0, messages);
 ws.close(); chrome.kill();
 if (failures.length) { console.error(`${failures.length} check(s) failed`); process.exit(1); }
