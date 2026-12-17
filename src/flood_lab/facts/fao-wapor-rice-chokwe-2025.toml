@@ -1,0 +1,89 @@
+id = "fao-wapor-rice-chokwe-2025"
+title = "FAO WaPOR, Rice crop mask (Baixo Limpopo, Mozambique - Spring 2025 - 10 m), map RICE-MBL-MOZ, with its land-cover map of the Chókwè Irrigation Scheme"
+publisher = "Food and Agriculture Organization of the United Nations (FAO), WaPOR project, with Mozambique's National Irrigation Authority (INIR)"
+checked_on = "2026-12-16"
+stage = "story v2"
+level = "facts"
+second_reader_stage = ""
+used_for = ["story v2: the rice-screen check (design mozambique-story-maps-design.md §8)"]
+known_biases = "One season (first season 2025, field data of 12 to 20 April 2025) from Sentinel-2, field campaigns and machine learning; the publisher says the first classification gave about 18,000 ha of rice and that comparison with official statistics and local experts revised the rice extent to about 10,700 ha. Covers the Chókwè Irrigation Scheme only. Its year (2025) differs from WorldCover's (2021) and from the floods the JRC maps model."
+
+[[fact]]
+name = "identifier"
+claimed = "an ESA-supported rice map of the Chókwè scheme, about 18,000 ha classified (design §8)"
+observed = "FAO WaPOR map RICE-MBL-MOZ, 'Rice crop mask (Baixo Limpopo, Mozambique - Spring 2025 - 10 m)', listed in the FAO Data Catalog (dataset 31968045-bada-4375-a475-a8eae9e0ba1a). It is FAO's work; the 18,000 ha is its first classification, revised to about 10,700 ha."
+outcome = "differs"
+source_url = "https://data.apps.fao.org/catalog/api/3/action/package_show?id=31968045-bada-4375-a475-a8eae9e0ba1a"
+passage = "The initial satellite-based classification estimated approximately 18,000 ha of rice; however, comparison with official statistics and consultation with local experts resulted in a revised estimate of approximately 10,700 ha"
+note = "The design session's 'ESA-supported' comes from a poster at ESA's State of the Observatory 2026 (abstract ID 116), by FAO authors."
+verdict_note = ""
+
+[[fact]]
+name = "address"
+claimed = ""
+observed = "Rice mask: https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAP/WAPOR-3.RICE-MBL-MOZ.tif (the catalog's own link, ...MOZ-CIS-RICE.tif, answers NoSuchKey; the bucket listing names RICE-MBL-MOZ). Land cover: the catalog resource chokwe_baixo_limpopo_land_cover_map_2025.tif."
+outcome = "confirmed"
+source_url = "https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/maps/RICE-MBL-MOZ"
+passage = "\"downloadUrl\" : \"https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAP/WAPOR-3.RICE-MBL-MOZ.tif\""
+note = "Held under $FLOOD_CACHE/mozambique/story_v2/rice_fao/ with the catalog's answers (package.json, map.json, WAPOR-3.RICE-MBL-MOZ.json)."
+verdict_note = ""
+
+[[fact]]
+name = "licence"
+claimed = ""
+observed = "The catalog entry gives Creative Commons Attribution 4.0 International (license_title, and 'Resource constraints'); its own citation line says 'License: CC BY-NC-SA 4.0'. The two differ; both ask for credit."
+outcome = "differs"
+source_url = "https://data.apps.fao.org/catalog/api/3/action/package_show?id=31968045-bada-4375-a475-a8eae9e0ba1a"
+passage = "license_title: Creative Commons Attribution 4.0 International ... FAO WaPOR database, License: CC BY-NC-SA 4.0"
+note = "Used here only for a check whose result is stated in the story; the map itself is not shown."
+verdict_note = ""
+
+[[fact]]
+name = "fields"
+claimed = ""
+observed = "Rice mask: one band, float32, class 1 = rice, nodata -99999, 8171 x 5728 pixels of 8.98e-5 degrees (about 10 m). Land cover: one band, int32, classes 1 cropland, 2 forest, 3 grassland, 4 built-up, 5 wetland, 6 bare land, nodata -99999, 6256 x 4006 pixels."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAP/WAPOR-3.RICE-MBL-MOZ.tif"
+passage = "rasterio: EPSG:4326, res 8.983150006119228e-05, shape (5728, 8171), nodata -99999.0, float32; values {-99999.0: 45469312, 1.0: 1334176}"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_space"
+claimed = ""
+observed = "Rice mask 32.70694 to 33.44095 E, 24.82099 to 24.30644 S; land cover 32.80800 to 33.36999 E, 24.75092 to 24.39106 S (the Chókwè Irrigation Scheme, the study area)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAP/WAPOR-3.RICE-MBL-MOZ.tif"
+passage = "BoundingBox(left=32.706940875, bottom=-24.820990267, right=33.440954062, top=-24.306435435)"
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "coverage_time"
+claimed = ""
+observed = "First cropping season 2025; field data 12 to 20 April 2025; data creation 2025-04-16."
+outcome = "confirmed"
+source_url = "https://data.apps.fao.org/catalog/api/3/action/package_show?id=31968045-bada-4375-a475-a8eae9e0ba1a"
+passage = "Field data were collected between 12 and 20 April 2025, corresponding to the first cropping season."
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "release"
+claimed = ""
+observed = "Map created and last updated 2026-07-23T13:01:48Z (gismgr catalog)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAP/WAPOR-3.RICE-MBL-MOZ.json"
+passage = "\"created\" : \"2026-07-23T13:01:48Z\", \"updated\" : \"2026-07-23T13:01:48Z\""
+note = ""
+verdict_note = ""
+
+[[fact]]
+name = "checksum"
+claimed = ""
+observed = "SHA-256 of the files as downloaded on 16 Dec 2026: WAPOR-3.RICE-MBL-MOZ.tif afb02b314c76f42af2ab8172cb01242176bf8a42ce951e838185be10017f0b30 (1,575,646 bytes); chokwe_baixo_limpopo_land_cover_map_2025.tif 14b2977d2c537f427d1387eb8cb73093df60d51b7e30c28aff06bdad80bfdce5 (1,335,269 bytes)."
+outcome = "confirmed"
+source_url = "https://storage.googleapis.com/fao-gismgr-wapor-3-data/DATA/WAPOR-3/MAP/WAPOR-3.RICE-MBL-MOZ.tif"
+passage = "shasum -a 256"
+note = ""
+verdict_note = ""

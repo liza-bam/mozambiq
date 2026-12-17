@@ -10,6 +10,17 @@ How to use:
 3. Check the statements that set a parameter at their source, in a `-checked.md` note, as was done for
    `mozambique-massingir-releases-checked.md`.
 
+Received on 16 Dec 2026, none of them checked yet:
+- R1 as `deep-research/mozambique-dikes-2026-12-16.md`;
+- R2 as `deep-research/mozambique-channel-geometry-2026-12-16.md`;
+- R3 as `deep-research/mozambique-fabdem-licence-2026-12-16.md`.
+
+**Owner decision on R3 (16 Dec 2026):** FABDEM is not used in the model, because of its licence (CC BY-NC-SA 4.0;
+its publishers read share-alike as passing to derived outputs). The terrain stays the lab's own corrected GLO-30.
+A comparison with FABDEM is wanted for reference, but only on a small area and never published: no number,
+figure or table from it goes into a commit, a record, the gallery or the site. The report names an open
+alternative to look at in M8: GEDTM30 (OpenGeoHub, CC BY 4.0).
+
 Until a statement is checked, it stays a lead. M8 (the SFINCS build) is the first stage that needs the answers.
 
 ---
