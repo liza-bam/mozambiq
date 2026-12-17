@@ -255,6 +255,27 @@ Work in this order; the cut line removes from the end.
 **Pass:** site check passes; review notes filed.\
 **Cut:** the animation.
 
+## M14 (later, not started): Climate storylines for Chókwè (15:00 to 25:00)
+
+Added 17 Dec 2026 at the owner's request; not to be worked on until the owner starts it. It runs after M10. It reuses the frozen M8 model and the M10 chain, and changes only the inflows.
+
+**Steps**
+
+1. Research first, through Claude Research under the research rule. Questions:
+   - Which open sources give projected Limpopo and Elefantes flows or change factors for annual maxima: Mathe and Persson 2026 (HYPE driven by regional climate models, RCP 4.5 and 8.5, 2065 to 2099), ISIMIP global hydrology runs, or GloFAS or other climate-driven runs?
+   - Which emissions scenarios, periods and models does each cover, and under which licence?
+   Check the report at its sources before any value sets an input.
+2. Choose two or three storylines, for example a mid-century and a late-century period under a middle and a high scenario. Spell out the disagreement between models rather than averaging it away (Mathe and Persson report 100-year flows from 5,178 to 128,630 m³/s across models).
+3. Change factors: apply each storyline's change in annual-maximum flow to the M7 return-period flows on both branches. Keep the present-day Massingir operating rule, and label it as an assumption.
+4. Rerun the M10 return-period runs per storyline with the frozen M8 parameters. Load the results into CRC as depth-frequency curves next to the present-day ones; every cell must be non-decreasing.
+5. Rerun damage and people affected per storyline. Report each against present day, as a range across models, never as one number.
+6. Page: a short "what changes later this century" chapter, with the disagreement shown and the method stated.
+
+**Test:** the present-day storyline (change factor 1) reproduces the M10 curves exactly; curves are non-decreasing; no change factor comes from an unchecked source.\
+**Pass:** curves and damage for each storyline, with the range across models.\
+**Fallback:** if no open source gives flow changes for the Limpopo, stop and ask; do not derive them from rainfall alone without the owner's decision.\
+**Cut:** the page chapter; then the second scenario.
+
 ---
 
 ## Definition of done

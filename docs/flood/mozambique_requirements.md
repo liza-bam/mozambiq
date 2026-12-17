@@ -322,7 +322,7 @@ Rules:
 | Scan-statistics test for a flood-rich period at Chókwè | M10 | 3 | Could |
 | ML transfer: pretrained satellite segmentation on 2026 scenes; thresholding inundation baseline; emulator trained on M8 runs, graph-network first | M12 | 50 to 55 | Later |
 | Multi-site event set by conditional exceedance on reanalysis flow; pooled reforecasts for the tail; AEP and OEP curves; optional Oasis-format export | M13 | 60 to 70 | Later |
-| Climate storylines with stated disagreement between projections | M14 | 15 to 25 | Later |
+| Climate storylines with stated disagreement between projections | M14 | 15 to 25 | Later; steps in the plan, not started |
 | Probabilistic dike breach with fragility functions | after M9 | not sized | Later; needs geotechnical data |
 
 ## 14. Evidence used to set these requirements
