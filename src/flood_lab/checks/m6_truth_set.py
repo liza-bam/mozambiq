@@ -1223,7 +1223,12 @@ def process(layer: Layer, ctx: Context, dtm: np.ndarray, script: str, *, run: bo
         block=OUTLINE_BLOCK,
     )
     layer.numbers["outline_km2"] = round(flood_poly.area / 1e6, 2)
-    if layer.redistribute and not layer.benchmark:
+    if flood_poly.is_empty and cover_poly.is_empty:
+        layer.numbers["outline"] = {
+            "path": None,
+            "why": "nothing to draw: no flood and no coverage patch of display size in the domain",
+        }
+    elif layer.redistribute and not layer.benchmark:
         layer.numbers["outline"] = write_outline(layer, flood_poly, cover_poly)
     else:
         layer.numbers["outline"] = {
@@ -1576,7 +1581,7 @@ def figures(ctx: Context, layers: list[Layer], rows: list[dict[str, Any]]) -> li
         )
         fig.text(
             0.0,
-            -0.02,
+            -0.10,
             f"Source: M6 acquisition table ({acquisitions_path(ev).name}). Peak window "
             f"inferred from press and situation reports. {DISCLAIMER}",
             fontsize=6.5,
@@ -1591,13 +1596,18 @@ def figures(ctx: Context, layers: list[Layer], rows: list[dict[str, Any]]) -> li
         lays = [
             lay
             for lay in layers
-            if lay.event == ev and not lay.benchmark and "preview_flood" in lay.numbers
+            if lay.event == ev
+            and not lay.benchmark
+            and "preview_flood" in lay.numbers
+            and lay.numbers["domain_share"] > 0  # a sliver rounded to 0 % shows nothing
         ]
         if not lays:
             continue
         ncol = min(4, len(lays))
         nrow = math.ceil(len(lays) / ncol)
-        fig, axes = plt.subplots(nrow, ncol, figsize=(3.2 * ncol, 3.5 * nrow), squeeze=False)
+        fig, axes = plt.subplots(
+            nrow, ncol, figsize=(max(7.0, 3.2 * ncol), 3.2 * nrow + 0.6), squeeze=False
+        )
         cmap = ListedColormap(["#ffffff00", t["--rule"], t["--c1"]])
         for ax, lay in zip(axes.flat, lays, strict=False):
             img = np.where(
@@ -1617,15 +1627,16 @@ def figures(ctx: Context, layers: list[Layer], rows: list[dict[str, Any]]) -> li
         for ax in list(axes.flat)[len(lays) :]:
             ax.axis("off")
         fig.suptitle(
-            f"{ev} flood extents in the Chókwè domain, one panel per source and "
-            "acquisition (blue flood, grey seen, permanent water removed)",
+            f"{ev} flood extents in the Chókwè domain, one panel per source and acquisition\n"
+            "(blue flood, grey seen, permanent water removed)",
             fontsize=10,
             x=0.0,
+            y=1.0 + 0.14 / nrow,
             ha="left",
         )
         fig.text(
             0.0,
-            0.0,
+            -0.02,
             "Sources: see each layer's data card. " + DISCLAIMER,
             fontsize=6.5,
             color=t["--mute"],
@@ -1638,7 +1649,9 @@ def figures(ctx: Context, layers: list[Layer], rows: list[dict[str, Any]]) -> li
             continue
         ncol = min(4, len(dl))
         nrow = math.ceil(len(dl) / ncol)
-        fig, axes = plt.subplots(nrow, ncol, figsize=(3.2 * ncol, 3.5 * nrow), squeeze=False)
+        fig, axes = plt.subplots(
+            nrow, ncol, figsize=(max(7.0, 3.2 * ncol), 3.2 * nrow + 0.6), squeeze=False
+        )
         im = None
         for ax, lay in zip(axes.flat, dl, strict=False):
             im = ax.imshow(
@@ -1661,18 +1674,17 @@ def figures(ctx: Context, layers: list[Layer], rows: list[dict[str, Any]]) -> li
         for ax in list(axes.flat)[len(dl) :]:
             ax.axis("off")
         if im is not None:
-            fig.colorbar(
-                im, ax=axes, shrink=0.6, label="FLEXTH depth (m), 5 m and over in the darkest blue"
-            )
+            fig.colorbar(im, ax=axes, shrink=0.6, label="depth (m); 5 m and over darkest")
         fig.suptitle(
             f"{ev}: FLEXTH depth from each extent over the M5 corrected GLO-30",
             fontsize=10,
             x=0.0,
+            y=1.02,
             ha="left",
         )
         fig.text(
             0.0,
-            0.0,
+            -0.02,
             "FLEXTH (JRC, EUPL-1.2) at its default parameters. " + DISCLAIMER,
             fontsize=6.5,
             color=t["--mute"],
@@ -1872,9 +1884,17 @@ def build(args: argparse.Namespace, domain_ll: Any) -> Record:
                 value=len(extents),
                 threshold=">= 1",
                 unit="layers",
-                note=f"{n_rows} acquisition rows; {len(judged)} layers cover 20% of the domain "
-                f"or more: "
-                + ", ".join(f"{lay.id} {lay.numbers['domain_share']:.0%}" for lay in extents),
+                note=f"{n_rows} acquisition rows; judged (cover 20% of the domain or more): "
+                + (", ".join(f"{x.id} {x.numbers['domain_share']:.0%}" for x in judged) or "none")
+                + "; not judged: "
+                + (
+                    ", ".join(
+                        f"{x.id} {x.numbers['domain_share']:.0%}"
+                        for x in extents
+                        if x not in judged
+                    )
+                    or "none"
+                ),
             )
         )
     missing = [
@@ -2105,11 +2125,12 @@ def report(doc: dict[str, Any]) -> str:
     for ev, a in n["acquisitions"].items():
         tab = doc["tables"][f"acquisitions_{ev}"]
         L.append(
-            f"- **{ev}**: {a['rows']} rows, {a['used']} used as extents; table "
+            f"- **{ev}**: {a['rows']} rows, {a['used']} of them (scenes or products) used in an "
+            f"extent; table "
             f"`{tab['path']}`. Sources: {', '.join(a['sources'])}."
         )
         if a["needs_account"]:
-            L.append(f"  - Access needing an account: {'; '.join(a['needs_account'])}.")
+            L.append(f"  - Not open without an account: {'; '.join(a['needs_account'])}.")
     L += [""]
     for f in doc["figures"]:
         if "acquisitions" in f:
