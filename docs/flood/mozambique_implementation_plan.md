@@ -172,11 +172,11 @@ Proposed, not scheduled: M1b, a GloFAS v5.0 check of the JRC maps (3:00, plus 4:
 7. Define the return-period inflow pairs for FR-21: 10, 20, 50 and 100 years from the GloFAS return levels, same return period on both branches, and one independent-peaks case at 100 years. Label the 100-year flow as extrapolated. Before M10, review with the owner whether to also run the GRRR and GEOGLOWS return levels (up to eight more runs).
 8. If the gauge series requested in M0 has arrived, compare it with all three sources.
 9. Reported flows and levels to add to the step 6 table, as leads from the context report (`docs/research/deep-research/mozambique-story-context-2026-12-17.md`). Use each only once `docs/research/mozambique-story-context-checked.md` marks it read at its source:
-   - 2000 peak flow on the Limpopo of 9,214 m³/s (Dgedge 2022), against the GloFAS 2000 peak;
-   - a 5-year flood at gauge E-35 (Chókwè) of 3,639 m³/s (DNA 1996), against the lab's fitted 5-year level;
-   - 2013 level at Chókwè of 9.8 m on 23 January, with its peak date;
+   - 2000 peak flow at Chókwè: the sources disagree. Dgedge (2022) gives 9,214 m³/s for Chókwè in one place and for Xai-Xai in another, so it is not used as the Chókwè peak (checked: contradicted). Other values are an estimate of 19,967 m³/s at Chókwè and 12,973 m³/s in the Sinate thesis abstract. Tabulate all three beside the GloFAS 2000 peak as a range, not a target;
+   - a 5-year flood at gauge E-35 (Chókwè) of 3,639 m³/s (a UEM/WaterNet working paper), against the lab's fitted 5-year level;
+   - 2013 level at Chókwè of 9.8 m on 23 January (not stated to be the peak);
    - 2026 crest at Chókwè reported without a date: record it as undated and do not use it to time the hydrograph;
-   - the Chókwè gauge reads to 10 m (a ceiling), while one thesis gives 13 m in 2000: treat 2000 levels above 10 m as not measured at the gauge.
+   - a staff gauge that reads only to 10 m is at the Macarretane weir, not at E-35. A thesis gives 13 m in Chókwè district in 2000 (cited to WMO 2012).
 
 **Test:** hydrographs are continuous and non-negative; peak dates fall inside the reported flood windows.\
 **Pass:** test passes; envelope table produced.\
@@ -194,7 +194,7 @@ Proposed, not scheduled: M1b, a GloFAS v5.0 check of the JRC maps (3:00, plus 4:
 5. Tune channel depth, floodplain roughness and dike crest offset within logged ranges, at most 12 runs.
 6. If manual tuning does not converge, consider Bayesian calibration on binary flood extents (Balbi and Lallemant 2023) within the same run cap.
 7. Run 2000 once with the tuned set; report level and extent as a check. Compare levels at Chókwè with the reported values in M7 step 9 (the 10 m gauge ceiling, 9.8 m on 23 January 2013).
-   Dikes, from the context report (leads until checked): no breach of the Chókwè dike was reported in 2026, while the Xai-Xai dike ruptured. In the default domain, no breach is opened for 2026; Xai-Xai is revisited with Q6.
+   Dikes, from the checked note: the Xai-Xai dike ruptured in 2026. In the Chókwè irrigation scheme breaches were reported (district administrator, INIR, O País), but none is placed in the river dike that protects the town. The breach replay (M9 step 7) uses these reports as leads to locate breaches in the scheme; Xai-Xai is revisited with Q6.
 8. Freeze the parameter set; commit it with its hash.
 
 **Test:** mass balance closes within 1%; no 2026 file is opened; frozen parameters lie inside their ranges.\
@@ -232,10 +232,10 @@ Work in this order; the cut line removes from the end.
 5. People affected by depth band and district for each event. Also tabulate hectares per land-cover class in the Mathe and Persson depth classes (§7), for the comparison in M11.
 6. Crops: rice by depth, duration and growth stage; maize with a duration sensitivity; calendar and prices tagged as placeholder.
 7. Infrastructure: curves from the Nirandjan database; assets with no fitting curve stay as counts.
-8. Impact check: one row per quantity and per source, with definition, ratio and verdict; district figures for Chókwè and Guijá looked up here. Leads for Chókwè district from the context report, to be read at source first:
-   - flooded share of the district 88% (2,258 km²), against the modelled 2000 extent clipped to the district;
+8. Impact check: one row per quantity and per source, with definition, ratio and verdict; district figures for Chókwè and Guijá looked up here. Values for Chókwè district, read at source (`docs/research/mozambique-story-context-checked.md`):
+   - flooded share of the district 88% and 2,258 km² (the administrator). These two disagree: 2,258 km² is 91.6% of INE's 2,466 km². Compare against the modelled 2026 extent clipped to the district;
    - people affected 170,000 (district administrator) against 39,500 (UNICEF): keep both rows with their definitions; they differ by a factor of 4;
-   - population denominator: INE projection 240,560 for 2024, cross-checked with the GHSL population inside the district.
+   - population denominator: INE projection 240,560 for 2024 (243,544 for 2025), cross-checked with the GHSL population inside the district.
 9. Event-loss table for the three events in the `crc_event_loss` format; loss distribution through `Distribution.empirical` where an annual view is shown.
 
 **Pass:** tests pass; ratio table complete; event-loss totals equal the damage sums.\
