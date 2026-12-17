@@ -7,8 +7,9 @@
   busy.
 - GEOGLOWS v2 retrospective daily flow per river id (REST API ``retrospectivedaily``), and the
   river id nearest a point (``getriverid``) with its mean flow (``annualaverages``).
-- FABDEM v1-2 (benchmark-only): the 10 x 10 degree archive, under ``benchmark/``, never read by
-  anything that writes to ``site/`` or ``docs/``.
+- FABDEM v1-2: only the address. It is not used (licence CC BY-NC-SA 4.0; owner's decision of
+  16 Dec 2026); ``mozambique.fabdem_local`` fetches the archive under ``benchmark/`` for a local
+  reference comparison that writes nothing to ``site/`` or ``docs/``.
 """
 
 from __future__ import annotations
