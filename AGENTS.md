@@ -125,7 +125,10 @@ none of them).
   3. The statements that set a parameter are checked at their sources in a `docs/research/<topic>-checked.md` note
      before use. Until then each one is a lead.
   Do not replace this with a long web search of your own. Skills that write interactive stories or blogs
-  (`.claude/skills/scrolly-data-story/`) do no research at all: a story tells only what the project built.
+  (`.claude/skills/scrolly-data-story/`) do no research themselves. A story's own figures come from the project's
+  data files. Its outside context (history, places, background) comes only from a Claude Research report, checked
+  at the source, with one fact per entry in the story's ledger (`sources.json`). A sentence with no checked ledger
+  entry is not published.
 - Pin `crc-sdk` and `crc-framework`; record versions in every output. Log upstream changes in `CHANGELOG-upstream.md`.
   Released versions only, one release at a time: `just upstream-check` lists what is newer than the pins,
   `just upstream-bump <package> <version>` moves one (`tools/upstream.py`), `just release-check` gives the first
