@@ -3,7 +3,7 @@
   {
    "figures": [],
    "name": "synthetic_tests",
-   "note": "25 passed in 0.28s",
+   "note": "25 passed in 0.78s",
    "passed": true,
    "proposed": false,
    "rule": "the M5 synthetic tests pass (tests/flood/test_m5_domain.py: domain cut, terrain correction bounds, 2-year flow, normal and gradually varied flow depth, burning and continuity, Overpass parsing, ridge detector, reconciliation, crest profiles, decisions); counted: tests failed, with pytest's exit code 0",
@@ -94,13 +94,13 @@
    "note": "",
    "passed": true,
    "proposed": false,
-   "rule": "no FABDEM file, figure or table is written under docs/ or site/ (files leaked)",
+   "rule": "no key or text in the record or the report holds a FABDEM-derived number, and no FABDEM file or figure is written under docs/ or site/ (places found)",
    "threshold": 0,
-   "unit": "files",
+   "unit": "places",
    "value": 0
   }
  ],
- "created_at": "2026-12-16T17:39:11Z",
+ "created_at": "2026-12-17T00:02:23Z",
  "figures": [
   "docs/flood/figures/m5/m5_domain.png",
   "docs/flood/figures/m5/m5_terrain_difference.png",
@@ -227,111 +227,10 @@
   "Widths are SWORD max_width (bars and islands included) smoothed over about 5 km; on much of the Limpopo they are close to the wetted width at mean flow, and many nodes carry exactly 42 m (numbers.channel.*.nodes_width_42), which the SWORD product description does not explain. With the GEOGLOWS 2-year flow in channels this narrow the gradually varied flow depths are large (numbers.channel); they are an upper estimate tied to the width and the placeholder roughness. M8 tunes channel depth within a logged range.",
   "GEOGLOWS v2 routes runoff without reservoirs: the Elefantes flow below Massingir is unregulated in the simulation.",
   "The structure table and the domain polygon derive from OpenStreetMap (ODbL) and the JRC maps (ODbL per the publisher README; CC BY 4.0 on the JRC catalogue): they are shared under ODbL with attribution.",
-  "FABDEM (CC BY-NC-SA 4.0) is benchmark-only (requirements section 6): its comparison numbers are in this record, its figure stays in the cache. The M5 brief allowed FABDEM as the correction; requirements section 6 lists it as non-commercial and benchmark-only, so the requirements were followed and the correction is built from WorldCover and GLAD. Share-alike: any terrain or map adapted from FABDEM would have to be released under CC BY-NC-SA 4.0 (non-commercial, same licence), which is why no FABDEM-derived raster or figure is committed.",
+  "FABDEM (CC BY-NC-SA 4.0) is not used in this model because of its licence (owner's decision of 16 Dec 2026); a reference comparison on a small area is kept locally, outside the repository, and is not published.",
   "Neal et al. 2021 was read at abstract level; the full text refused automated access (HTTP 403 on Wiley and the University of Bristol portal)."
  ],
  "numbers": {
-  "benchmark_fabdem": {
-   "archive_sha256": "402e9de30c849a7e8aab8e8d12ca8cc6a19d04d774da46f3561b00daf93fe283",
-   "corrected_minus_fabdem": {
-    "area_km2": 6153.4,
-    "changed_area_km2": 6054.3,
-    "changed_pixels": 6965489,
-    "changed_share": 0.9839,
-    "max_m": 14.09,
-    "mean_m": 0.021,
-    "mean_where_changed_m": 0.022,
-    "min_m": -20.64,
-    "percentiles_m": {
-     "1": -2.772,
-     "25": -0.241,
-     "5": -0.939,
-     "50": 0.007,
-     "75": 0.324,
-     "95": 1.099,
-     "99": 1.865
-    },
-    "pixels": 7079580,
-    "rmse_m": 0.736,
-    "std_m": 0.736
-   },
-   "corrected_minus_fabdem_rp100": {
-    "area_km2": 3032.6,
-    "changed_area_km2": 2933.7,
-    "changed_pixels": 3378049,
-    "changed_share": 0.9674,
-    "max_m": 14.09,
-    "mean_m": -0.028,
-    "mean_where_changed_m": -0.029,
-    "min_m": -20.64,
-    "percentiles_m": {
-     "1": -2.282,
-     "25": -0.237,
-     "5": -0.765,
-     "50": -0.017,
-     "75": 0.191,
-     "95": 0.831,
-     "99": 1.61
-    },
-    "pixels": 3491946,
-    "rmse_m": 0.635,
-    "std_m": 0.634
-   },
-   "figure_in_cache": "$FLOOD_CACHE/mozambique/m5/benchmark/m5_fabdem_difference.png",
-   "glo30_minus_fabdem": {
-    "area_km2": 6153.4,
-    "changed_area_km2": 6054.3,
-    "changed_pixels": 6965490,
-    "changed_share": 0.9839,
-    "max_m": 14.09,
-    "mean_m": 0.252,
-    "mean_where_changed_m": 0.256,
-    "min_m": -17.9,
-    "percentiles_m": {
-     "1": -0.969,
-     "25": -0.153,
-     "5": -0.559,
-     "50": 0.093,
-     "75": 0.518,
-     "95": 1.552,
-     "99": 2.549
-    },
-    "pixels": 7079580,
-    "rmse_m": 0.75,
-    "std_m": 0.707
-   },
-   "glo30_minus_fabdem_rp100": {
-    "area_km2": 3032.6,
-    "changed_area_km2": 2933.7,
-    "changed_pixels": 3378048,
-    "changed_share": 0.9674,
-    "max_m": 14.09,
-    "mean_m": 0.089,
-    "mean_where_changed_m": 0.092,
-    "min_m": -17.9,
-    "percentiles_m": {
-     "1": -1.108,
-     "25": -0.203,
-     "5": -0.612,
-     "50": 0.0,
-     "75": 0.246,
-     "95": 1.122,
-     "99": 2.405
-    },
-    "pixels": 3491946,
-    "rmse_m": 0.654,
-    "std_m": 0.648
-   },
-   "members": [
-    "S26E032_FABDEM_V1-2.tif",
-    "S26E033_FABDEM_V1-2.tif",
-    "S25E032_FABDEM_V1-2.tif",
-    "S25E033_FABDEM_V1-2.tif",
-    "S24E032_FABDEM_V1-2.tif",
-    "S24E033_FABDEM_V1-2.tif"
-   ],
-   "shipped": false
-  },
   "channel": {
    "burned_pixels": 55281,
    "centreline_km": 323.6,
@@ -611,8 +510,8 @@
    "osm_base": "2026-12-16T17:02:06Z",
    "retrieved_at": "2026-12-16T17:03:50Z"
   },
-  "peak_rss_mb": 2755.4,
-  "seconds": 64.1,
+  "peak_rss_mb": 2149.9,
+  "seconds": 89.6,
   "structures": {
    "barrage": {
     "crest_m": 33.54,
@@ -660,7 +559,7 @@
    "failed": 0,
    "passed": 25,
    "returncode": 0,
-   "summary": "25 passed in 0.28s"
+   "summary": "25 passed in 0.78s"
   },
   "terrain": {
    "canopy_mean_m_where_tree": 0.89,
@@ -778,14 +677,13 @@
    }
   },
   "timing_s": {
-   "benchmark": 3.2,
-   "channel": 1.0,
-   "domain": 3.3,
-   "figures": 13.1,
-   "flows": 0.1,
-   "structures": 24.9,
-   "terrain_correct": 5.3,
-   "terrain_read": 11.3
+   "channel": 1.4,
+   "domain": 4.2,
+   "figures": 19.8,
+   "flows": 1.4,
+   "structures": 36.5,
+   "terrain_correct": 7.4,
+   "terrain_read": 15.3
   }
  },
  "parameters": [

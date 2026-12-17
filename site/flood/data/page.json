@@ -2061,7 +2061,20 @@
     "level": "facts checked",
     "second_reader": null,
     "stage": "M5",
-    "title": "FABDEM v1-2 (benchmark-only): tile archive S30E030-S20E040"
+    "title": "FABDEM v1-2 (local reference only, not used, not published): tile archive S30E030-S20E040"
+   },
+   {
+    "facts": {
+     "confirmed": 6,
+     "differs": 2,
+     "not applicable": 0,
+     "not checked": 0
+    },
+    "id": "fao-wapor-rice-chokwe-2025",
+    "level": "facts checked",
+    "second_reader": null,
+    "stage": "story v2",
+    "title": "FAO WaPOR, Rice crop mask (Baixo Limpopo, Mozambique - Spring 2025 - 10 m), map RICE-MBL-MOZ, with its land-cover map of the Chókwè Irrigation Scheme"
    },
    {
     "facts": {

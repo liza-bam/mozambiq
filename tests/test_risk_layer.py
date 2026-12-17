@@ -145,10 +145,18 @@ def same(a: object, b: object) -> None:
         assert a == b
 
 
+REPORT13 = SITE.parents[2] / "docs" / "reports" / "13-statewide.data.json"
+
+
+def built_curves() -> dict:
+    v1_meta = json.loads((SITE / "plants.json").read_text())["v1"]
+    return risk_layer.curves_payload(v1_meta, REPORT13)
+
+
 def test_curves_file_matches_the_curve_module() -> None:
     from crc_lab.impacts import hail_curves as hc
 
-    built = risk_layer.curves_payload()
+    built = built_curves()
     # the committed file was built on another machine: floats may differ in the last digit
     same(json.loads((SITE / "curves.json").read_text()), json.loads(json.dumps(built)))
     i = built["d_mm"].index(50.0)
@@ -165,6 +173,59 @@ def test_curves_file_matches_the_curve_module() -> None:
         "p_stow",
         "module_cost_share",
     ]
+
+
+def test_curves_file_v1_block_matches_pv_hail_v1() -> None:
+    """The Methods tab's v1 curves are pv_hail_v1.damage_ratio on the gust given hail of
+    plants.json; the main case equals the Risk tab's plant curve (Case with the file's stow
+    chance)."""
+    import numpy as np
+
+    from crc_lab.impacts import pv_hail_v1 as v1
+
+    shipped = json.loads((SITE / "curves.json").read_text())
+    c = shipped["v1"]
+    meta = json.loads((SITE / "plants.json").read_text())["v1"]
+    g = meta["gust_given_hail"]
+    gusts = v1.Gusts.from_table(g["share_below_floor"], g["peak_quantiles_ms"], g["floor_ms"])
+    d = np.asarray(shipped["d_mm"])
+    assert c["curve_id"] == "pv_plant_hail_v1" and c["main"]["p_stow"] == meta["p_stow"]["p_stow"]
+    assert {0.0, 1.0, c["main"]["p_stow"]} <= set(c["stow_chances"])
+    assert c["directions"] == ["uniform", "sheltered_side", "away"]
+    assert set(c["plant"]) == set(v1.load()["glass_classes"]) == set(c["glass"])
+    for glass, by_dir in c["plant"].items():
+        assert list(by_dir) == c["directions"]
+        for direction, curves in by_dir.items():
+            assert len(curves) == len(c["stow_chances"])
+            for p, ys in zip(c["stow_chances"], curves, strict=True):
+                assert len(ys) == len(d)
+                if p in (0.0, 1.0) or glass == c["main"]["glass_class"]:
+                    case = v1.Case(glass_class=glass, p_stow=p, direction=direction)
+                    expected = v1.damage_ratio(d, case, gusts)
+                    assert ys == pytest.approx(list(expected), rel=1e-5, abs=1e-9)
+    main = c["plant"][c["main"]["glass_class"]][c["main"]["direction"]]
+    main = main[c["stow_chances"].index(c["main"]["p_stow"])]
+    risk_tab = v1.damage_ratio(d, v1.Case(glass_class=c["main"]["glass_class"]), gusts)
+    assert main == pytest.approx(list(risk_tab), rel=1e-5, abs=1e-9)
+    # v0 comparison: the two classes v0 has map to its curves in the same file
+    for info in c["glass"].values():
+        assert info["v0"] is None or info["v0"] in shipped["solar"]["plant"]
+
+
+def test_curves_file_statewide_facts_are_report_13s() -> None:
+    shipped = json.loads((SITE / "curves.json").read_text())["statewide"]
+    report = json.loads(REPORT13.read_text())
+    check = report["s_a_check"]
+    assert shipped["synthetic_years"] == report["event_set"]["synthetic_years"]
+    assert [b["band"] for b in shipped["bands"]] == [b["band"] for b in report["bands"]]
+    assert (
+        shipped["s_a_check"]["south_share_at_or_below_median"]
+        == (check["south_no_lightning"]["share_at_or_below_conversion"]["0.5"])
+    )
+    assert (
+        shipped["s_a_check"]["north_share_at_or_below_median"]
+        == (check["north_main"]["share_at_or_below_conversion"]["0.5"])
+    )
 
 
 def test_regional_rate_is_reports_over_reporting_weighted_area() -> None:

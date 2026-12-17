@@ -17,8 +17,16 @@ and ADM1 (``flood_lab.mozambique.boundary``, cached copy) and the stage M1 recor
 - ``provinces.geojson``: the 11 provinces' outlines, simplified for display, and a label point each;
 - ``layers.json``: the page's manifest of sources and layers (not ``site/layers.json``);
 - ``story_hero_country_rp<T>.png``: the country images again, one per return period, in the
-  dark-background classes ``--c1-dark`` to ``--c4-dark`` (the story's title card only, which
-  cycles through them; ``story_hero`` names the default period's);
+  dark-background classes ``--c1-dark`` to ``--c4-dark``, with permanent water drawn over them in
+  ``--water-dark`` (work item F6) (the story's title card only, which cycles through them;
+  ``story_hero`` names the default period's);
+- the story's layers (design ``docs/flood/work-items/mozambique-story-maps-design.md`` §3, from
+  the stage M2 cache; statement in ``flood_lab.mozambique.story_layers``):
+  ``population_country.png``, ``extent_country_rp<T>.png``,
+  ``people_in_flood_cells_rp<T>.geojson``, ``crop_in_flood_cells_rp100.geojson``,
+  ``rice_screen_country_rp100.png``, ``rice_screen_chokwe_rp100.png``, ``hotspot_<n>.png`` and
+  ``hotspot_<n>_frame.png``, ``observed_2026.png``, ``coverage_2026.geojson``, with their figures
+  in ``meta.json`` under ``story``;
 - ``social_map.png``, ``social_story.png``: the 1200 x 630 social images of the map page and the
   story (``og:image``), drawn from the images above (step 14);
 - ``meta.json``: every number the page states, the disclaimer, the limitations and a reference
@@ -118,16 +126,17 @@ M3_OUTCOMES = paths.DOCS / "figures" / "m3" / "m3_outcomes_2216.png"
 #: the FR-7 truth: EMSR857 delineation 2216 (18 Jan 2026)
 SATELLITE_PRODUCT = "2216"
 SATELLITE_IMAGE = "satellite_outcomes_2216.png"
-#: M3's outcome indices shown on the page, with M3's colour tokens; 4 (permanent water) and 5 (dry,
-#: both agree) stay transparent, as the page draws permanent water itself
+#: M3's outcome indices shown on the page, in the story's colours (design §2: blue is the model,
+#: ink is what the satellite saw); 4 (permanent water) and 5 (dry, both agree) stay transparent,
+#: as the page draws permanent water itself
 OUTCOMES = (
     (1, "hit", "Flooded on the map and seen flooded by the satellite", "--c3"),
-    (2, "miss", "Seen flooded by the satellite, dry on the map", "--report"),
-    (3, "false_alarm", "Flooded on the map, seen dry by the satellite", "--c1"),
+    (2, "miss", "Seen flooded by the satellite, dry on the map", "--obs"),
+    (3, "false_alarm", "Flooded on the map, seen dry by the satellite", "--c0"),
 )
-#: the M2 figures shown: the record's main table (MZ2, "National, by return period (all depths)");
-#: the spurious-depth mask is not applied
-EXPOSURE_VARIANT = "all_depths"
+#: the M2 figures shown: the record's rows with the publisher's spurious-depth mask applied
+#: (variant ``spurious_masked``, design §1.4), the variant every story layer uses
+EXPOSURE_VARIANT = "spurious_masked"
 #: the familiar area beside the headline (work item G2)
 REFERENCE_FACTS = paths.FACTS / "cbs-netherlands-area.toml"
 REFERENCE_NAME = "the Netherlands' dry land"
@@ -147,6 +156,8 @@ CLASS_TOKENS = ("--c1", "--c2", "--c3", "--c4")
 WATER_TOKEN = "--mute"
 #: the same classes for a dark background: the story's title card image only
 DARK_TOKENS = ("--c1-dark", "--c2-dark", "--c3-dark", "--c4-dark")
+#: permanent water on the dark images, in its own colour (work item F6): palette index 5
+WATER_DARK_TOKEN = "--water-dark"
 STORY_HERO_NAME = "story_hero_country_rp{period}.png"
 STORY_HERO = STORY_HERO_NAME.format(period=100)  # the default period's, read by older pages
 #: share of a country cell's pixels in the permanent-water mask for the cell to show as water
@@ -642,7 +653,9 @@ def exposure(m2: dict[str, Any]) -> dict[str, Any]:
         "report": f"{GITHUB}/docs/flood/reports/MZ2-exposure.md",
         "created_at": m2["created_at"],
         "variant": EXPOSURE_VARIANT,
-        "spurious_depth_mask": "not applied (the M2 record gives counts with and without it)",
+        "spurious_depth_mask": "applied: pixels in the publisher's spurious-depth mask are "
+        "left out "
+        "(the M2 record gives counts with and without it)",
         "permanent_water": "excluded",
         "buildings_incomplete_in": list(flagged),
         "caveats": caveats,
@@ -750,7 +763,7 @@ def social_palettes(colours: dict[str, str]) -> dict[str, list[tuple[int, int, i
         "map": [(*rgb(colours[SOCIAL_BACKGROUND["map"]]), 255)]
         + [(*rgb(colours[t]), 255) for t in (*CLASS_TOKENS, WATER_TOKEN)],
         "story": [(*rgb(colours[SOCIAL_BACKGROUND["story"]]), 255)]
-        + [(*rgb(colours[t]), 255) for t in DARK_TOKENS],
+        + [(*rgb(colours[t]), 255) for t in (*DARK_TOKENS, WATER_DARK_TOKEN)],
     }
 
 
@@ -771,6 +784,17 @@ def social_panels(data: Path) -> dict[str, list[np.ndarray]]:
         ],
         "story": [png_read((data / name).read_bytes()) for name in story],
     }
+
+
+def dark_palette_of(colours: dict[str, str]) -> list[tuple[int, int, int, int]]:
+    """The title card's palette: transparent, the dark depth classes, permanent water."""
+    return [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in (*DARK_TOKENS, WATER_DARK_TOKEN)]
+
+
+def dark_index(classes: np.ndarray, water: np.ndarray) -> np.ndarray:
+    """The title card's indices: the depth classes, and permanent water (index 5) over them, as
+    the light map draws ``country_water.png`` over the depth (work item F6)."""
+    return np.where(water, 1 + len(DARK_TOKENS), classes).astype(np.uint8)
 
 
 def _corners(bounds: Sequence[float]) -> list[list[float]]:
@@ -803,13 +827,15 @@ def build(
             *CLASS_TOKENS,
             WATER_TOKEN,
             *DARK_TOKENS,
+            WATER_DARK_TOKEN,
             *(t for *_, t in OUTCOMES),
             *SOCIAL_BACKGROUND.values(),
+            *STORY_TOKENS,
         ],
     )
     depth_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS]
     water_palette = [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)]
-    dark_palette = [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in DARK_TOKENS]
+    dark_palette = dark_palette_of(colours)
 
     mosaic = Mosaic(jrc_root)
     try:
@@ -854,7 +880,7 @@ def build(
             for k, p in enumerate(PERIODS):
                 put(
                     STORY_HERO_NAME.format(period=p),
-                    _image(grid["classes"][k], repeats, dark_palette),
+                    _image(dark_index(grid["classes"][k], grid["water"]), repeats, dark_palette),
                 )
             cut = frame_mask(grid["bounds"], grid["water"].shape, chokwe["bounds"])
             frame = {"frame_files": {}, "frame_water": f"{view}_frame_water.png"}
@@ -882,6 +908,11 @@ def build(
 
     geo, vertices = provinces(found.adm1)
     put("provinces.geojson", json.dumps(geo, separators=(",", ":"), ensure_ascii=False) + "\n")
+
+    # the story's layers (design mozambique-story-maps-design.md §3), from the M2 cache
+    story, story_layers, story_sources = build_story(
+        found, m2, m3, colours, put, country, chokwe, satellite(m3)
+    )
 
     today = time.strftime("%Y-%m-%d", time.gmtime())
     jrc_files_written = [
@@ -967,6 +998,14 @@ def build(
                 "legend": legend_water,
             }
         )
+    for src in story_sources:
+        files = sorted(
+            out / name
+            for lay in story_layers
+            if lay["source_id"] == src["id"]
+            for name in [*lay.get("files", {}).values(), *([lay["file"]] if "file" in lay else [])]
+        )
+        sources.append({**src, **git_dates(root, files, today)})
     layers.append(
         {
             "id": "provinces",
@@ -980,6 +1019,7 @@ def build(
             "legend": None,
         }
     )
+    layers += story_layers
     manifest = {
         "page": "mozambique",
         "periods": list(PERIODS),
@@ -1105,6 +1145,7 @@ def build(
         "story_hero": STORY_HERO_NAME.format(period=DEFAULT_PERIOD),
         "story_hero_files": {str(p): STORY_HERO_NAME.format(period=p) for p in PERIODS},
         "satellite": sat,
+        "story": story,
         "social": social,
         "parameters": {
             "cell_pixels": CELL,
@@ -1133,8 +1174,568 @@ def build(
     return meta
 
 
+# ---------------------------------------------------------------------------- the story, v2
+#: the tokens of the story's images (design §2)
+STORY_TOKENS = (
+    "--c0", "--obs", "--people-0", "--people-1", "--people-2", "--people-3", "--people-4",
+    "--crop-0", "--crop-1", "--crop-2", "--crop-3",
+)  # fmt: skip
+#: the design of the story's layers and beats
+STORY_DESIGN = "docs/flood/work-items/mozambique-story-maps-design.md"
+#: FAO's rice map of the Chókwè scheme (design §8), held in the cache, and its facts file
+RICE_FOLDER = Path("mozambique") / "story_v2" / "rice_fao"
+RICE_MASK = "WAPOR-3.RICE-MBL-MOZ.tif"
+RICE_LANDCOVER = "chokwe_baixo_limpopo_land_cover_map_2025.tif"
+RICE_FACTS = paths.FACTS / "fao-wapor-rice-chokwe-2025.toml"
+RICE_PAGE = "https://data.apps.fao.org/catalog/dataset/31968045-bada-4375-a475-a8eae9e0ba1a"
+#: province classes of people in flooded land (design §3), on --people-0 to --people-4
+PROVINCE_EDGES = (0, 25_000, 100_000, 250_000, 500_000)
+PROVINCE_TOP = 4
+#: circle radius and square side in px at the country fit: factor x sqrt(value) (design §3)
+CIRCLE_FACTOR = 0.11
+SQUARE_FACTOR = 0.36
+MIN_RADIUS_PX = 3
+OBS_ALPHA = 69  # about 27% of 255 (design §2)
+NUMBER_WORDS = ("no", "one", "two", "three", "four", "five")
+
+
+def share_words(share: float, of: int = 5) -> str:
+    """A share in words, rounded down to a whole ``k`` in ``of``: 0.837 -> "more than four in
+    five"; an exact ``k`` in ``of`` reads "k in five"."""
+    k = math.floor(share * of + 1e-12)
+    if not 1 <= k <= of:
+        raise ValueError(f"share {share} is under one in {of}, or over one")
+    exact = math.isclose(share * of, k, abs_tol=1e-9)
+    return f"{'' if exact else 'more than '}{NUMBER_WORDS[k]} in {NUMBER_WORDS[of]}"
+
+
+def _palette(colours: dict[str, str], entries: Sequence[tuple[str | None, int]]) -> list:
+    return [(0, 0, 0, 0) if t is None else (*rgb(colours[t]), a) for t, a in entries]
+
+
+def _geojson(data: dict[str, Any]) -> str:
+    return json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n"
+
+
+def province_block(m2: dict[str, Any], national: float, names: Sequence[str]) -> dict[str, Any]:
+    """People in flooded land by province at 100 years (M2's table, ``EXPOSURE_VARIANT``), their
+    classes and the share the largest ``PROVINCE_TOP`` hold of the national figure."""
+    from flood_lab.mozambique.story_layers import classify_edges
+
+    table = m2["tables"]["province_rp100"]
+    values = {n: round(float(table[n][EXPOSURE_VARIANT]["total"]["people"])) for n in names}
+    ranked = sorted(values, key=lambda n: (-values[n], n))
+    classes = classify_edges(np.array([values[n] for n in ranked], float), PROVINCE_EDGES[1:])
+    top = ranked[:PROVINCE_TOP]
+    top_people = sum(values[n] for n in top)
+    share = top_people / round(national)
+    return {
+        "period": 100,
+        "variant": EXPOSURE_VARIANT,
+        "path": f"tables.province_rp100.<province>.{EXPOSURE_VARIANT}.total.people",
+        "ranked": [
+            {"name": n, "people": values[n], "class": int(c)}
+            for n, c in zip(ranked, classes, strict=True)
+        ],
+        "national": round(national),
+        "national_path": f"tables.national_by_period.100.{EXPOSURE_VARIANT}.people",
+        "edges": list(PROVINCE_EDGES),
+        "tokens": list(PEOPLE_TOKENS_ALL),
+        "labels": [
+            "under 25,000",
+            "25,000 to 100,000",
+            "100,000 to 250,000",
+            "250,000 to 500,000",
+            "500,000 and over",
+        ],  # fmt: skip
+        "province_sum": sum(values.values()),
+        "top": {
+            "count": PROVINCE_TOP,
+            "count_words": NUMBER_WORDS[PROVINCE_TOP],
+            "names": top,
+            "people": top_people,
+            "share": round(share, 3),
+            "words": share_words(share),
+        },  # fmt: skip
+        "note": "Provinces add pixels by their own outlines, the national figure by the "
+        "country's, so the provinces' sum differs a little from it (M2's check).",
+    }
+
+
+PEOPLE_TOKENS_ALL = ("--people-0", "--people-1", "--people-2", "--people-3", "--people-4")
+
+
+def build_story(found: Any, m2: dict[str, Any], m3: dict[str, Any], colours: dict[str, str],
+                put: Any, country: dict[str, Any], chokwe: dict[str, Any],
+                sat: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]],
+                                              list[dict[str, Any]]]:  # fmt: skip
+    """The story's layers (design §3) and their block in ``meta.json`` (``story``)."""
+    import shapely
+
+    from flood_lab import cache
+    from flood_lab.facts import load as load_facts
+    from flood_lab.mozambique import CHOKWE_EVENTS, ems
+    from flood_lab.mozambique import story_layers as sl
+
+    adm2 = sl.load_adm2()
+    run = sl.country_pass(found, adm2, m2)
+    try:
+        checks = sl.check_totals(run, m2)
+        grid, periods = run["grid"], run["periods"]
+        k100 = periods.index(sl.HOTSPOT_PERIOD)
+        layers: list[dict[str, Any]] = []
+        country_bounds = [round(v, 9) for v in country["bounds"]]
+        m2_box = (grid.west, grid.north - grid.height * grid.dy, grid.west + grid.width * grid.dx,
+                  grid.north)  # fmt: skip
+        if [round(v, 9) for v in m2_box] != country_bounds:
+            raise ValueError("the M2 grid and the country images have different bounds")
+        repeats = row_repeats(country["bounds"][3], country["row_deg"], country["classes"].shape[1])
+        view_grid = {
+            "rows": int(country["classes"].shape[1]),
+            "cols": int(country["classes"].shape[2]),
+            "row_deg": country["row_deg"],
+            "pixels_per_cell": CELL,
+            "row_repeats": "".join(str(r) for r in repeats),
+        }
+
+        def image_layer(lid: str, files: dict[str, str] | str, entries: list, title: str,
+                        bounds: Sequence[float], grid_info: dict[str, Any],
+                        **extra: Any) -> dict[str, Any]:  # fmt: skip
+            return {
+                "id": lid, "source_id": extra.pop("source_id", "crc-lab-story"),
+                "title": title, "group": "story", "view": extra.pop("view", "country"),
+                "kind": "image",
+                **({"files": files} if isinstance(files, dict) else {"file": files}),
+                "bounds": [round(v, 9) for v in bounds], "coordinates": _corners(bounds),
+                "grid": grid_info,
+                "palette": [[t, a] for t, a in entries], "legend": extra.pop("legend", None),
+                **extra,
+            }  # fmt: skip
+
+        # population (design §3 `population`): people per km² per 1 km cell inside ADM0
+        density = np.where(run["area_1km"] > 0, run["people_1km"] / np.maximum(run["area_1km"],
+                           1e-12), np.nan)  # fmt: skip
+        pop_idx = sl.classify_edges(np.where(run["people_1km"] > 0, density, np.nan), sl.POP_EDGES)
+        pop_entries = [(None, 0)] + [(t, 255) for t in sl.PEOPLE_TOKENS]
+        put("population_country.png", _image(pop_idx, repeats, _palette(colours, pop_entries)))
+        pop_legend = {
+            "title": "People per km²",
+            "classes": _legend(sl.POP_LABELS, sl.PEOPLE_TOKENS),
+        }
+        layers.append(image_layer("population", "population_country.png", pop_entries,
+                                  "People per km² (GHSL 2025, about 1 km)", country["bounds"],
+                                  view_grid, source_id="ghsl-pop", legend=pop_legend))  # fmt: skip
+
+        # faint model extent under people and cropland (design §2): --c0, drawn at 35% by the page
+        ext_entries = [(None, 0), ("--c0", 255)]
+        ext_files = {}
+        for k, p in enumerate(PERIODS):
+            name = f"extent_country_rp{p}.png"
+            put(name, _image((country["classes"][k] > 0).astype(np.uint8), repeats,
+                             _palette(colours, ext_entries)))  # fmt: skip
+            ext_files[str(p)] = name
+        layers.append(image_layer("extent", ext_files, ext_entries,
+                                  "Model flood extent (JRC, about 1 km)", country["bounds"],
+                                  view_grid, source_id="jrc-flood-maps", opacity=0.35))  # fmt: skip
+
+        # people in flooded land, 20 km cells (design §3 `people_in_flood_cells_rp*`)
+        people_by: dict[str, Any] = {}
+        cell_files = {}
+        for k, p in enumerate(periods):
+            cells = sl.cell_points(sl.big_cells(run["water_1km"][k]), grid, sl.PEOPLE_MIN, "people")
+            name = f"people_in_flood_cells_rp{p}.geojson"
+            put(name, _geojson(cells["geojson"]))
+            cell_files[str(p)] = name
+            rec = float(m2["tables"]["national_by_period"][str(p)][EXPOSURE_VARIANT]["people"])
+            people_by[str(p)] = {
+                "total": round(cells["total"]),
+                "record": round(rec),
+                "shown": cells["shown"],
+                "cells": cells["cells"],
+                "dropped": round(cells["dropped"]),
+                "dropped_cells": cells["dropped_cells"],
+                "file": name,
+            }
+        layers.append({
+            "id": "people-cells", "source_id": "crc-lab-story", "group": "story",
+            "title": "People in flooded land, summed over squares about 20 km across",
+            "view": "country", "kind": "geojson", "files": cell_files,
+            "bounds": country_bounds, "legend": None, "mark": "circle",
+            "colour": "--people-mark", "opacity": 0.72,
+        })  # fmt: skip
+
+        # provinces (design §3 `province_people_rp100`)
+        provinces_block = province_block(
+            m2,
+            float(m2["tables"]["national_by_period"]["100"][EXPOSURE_VARIANT]["people"]),
+            run["provinces"],
+        )
+
+        # cropland and the rice screen (design §3 `crop_in_flood_cells_rp100`, `rice_screen_...`)
+        crop = sl.cell_points(sl.big_cells(run["crop_1km"]), grid, sl.CROP_MIN_HA, "ha")
+        put("crop_in_flood_cells_rp100.geojson", _geojson(crop["geojson"]))
+        layers.append({
+            "id": "crop-cells", "source_id": "crc-lab-story", "group": "story",
+            "title": "Cropland in flooded land, 1 in 100 years, summed over squares about 20 km "
+            "across", "view": "country", "kind": "geojson",
+            "file": "crop_in_flood_cells_rp100.geojson", "bounds": country_bounds,
+            "legend": None, "mark": "square", "colour": "--crop-mark", "opacity": 0.78,
+        })  # fmt: skip
+        crop_entries = [(None, 0)] + [(t, 255) for t in sl.CROP_TOKENS]
+        rice_idx = sl.classify_edges(np.where(run["rice_1km"] > 0, run["rice_1km"], np.nan),
+                                     sl.CROP_EDGES)  # fmt: skip
+        put("rice_screen_country_rp100.png", _image(rice_idx, repeats,
+                                                    _palette(colours, crop_entries)))  # fmt: skip
+        rice_legend = {
+            "title": "Cropland under deep water, ha per 1 km square",
+            "classes": _legend(sl.CROP_LABELS, sl.CROP_TOKENS),
+        }
+        layers.append(image_layer("rice-screen-country", "rice_screen_country_rp100.png",
+                                  crop_entries, "Rice screen: cropland under 1 m or more of "
+                                  "water, 1 in 100 years (about 1 km)", country["bounds"],
+                                  view_grid, legend=rice_legend))  # fmt: skip
+        w = sl.window_flooded(run, found, CHOKWE)
+        chk_idx = sl.chokwe_screen(w)
+        if chk_idx.shape != chokwe["classes"].shape[1:]:
+            raise ValueError("the Chókwè rice-screen window differs from the Chókwè images")
+        ch_repeats = row_repeats(chokwe["bounds"][3], chokwe["row_deg"], chk_idx.shape[0])
+        put("rice_screen_chokwe_rp100.png", _image(chk_idx, ch_repeats,
+                                                   _palette(colours, crop_entries)))  # fmt: skip
+        layers.append(image_layer(
+            "rice-screen-chokwe", "rice_screen_chokwe_rp100.png", crop_entries,
+            "Rice screen at Chókwè, 90 m, 1 in 100 years", chokwe["bounds"],
+            {"rows": int(chk_idx.shape[0]), "cols": int(chk_idx.shape[1]),
+             "row_deg": chokwe["row_deg"], "pixels_per_cell": 1,
+             "row_repeats": "".join(str(r) for r in ch_repeats)},
+            view="chokwe",
+            legend={"title": "Share of the 90 m pixel that is cropland",
+                    "classes": _legend(sl.SHARE_LABELS, sl.CROP_TOKENS)},
+        ))  # fmt: skip
+        rice_root = cache.root() / RICE_FOLDER
+        rice_check = None
+        if (rice_root / RICE_MASK).is_file() and (rice_root / RICE_LANDCOVER).is_file():
+            r = sl.rice_check(rice_root / RICE_MASK, rice_root / RICE_LANDCOVER, run, found.adm0)
+            facts_src = load_facts(RICE_FACTS)
+            rice_check = {
+                "against": "FAO WaPOR rice crop mask, Chókwè Irrigation Scheme, first season "
+                "2025 (10 m)",
+                "source_url": RICE_PAGE,
+                "facts": _shown(RICE_FACTS),
+                "read_on": facts_src.checked_on,
+                "scheme": "the study area of FAO's 2025 land-cover map of the scheme",
+                "scheme_km2": round(r["scheme_km2"]),
+                "fao_rice_ha": round(r["fao_rice_ha"]),
+                "screen_ha": round(r["m2_screen_ha"]),
+                "cropland_ha": round(r["m2_cropland_ha"]),
+                "share_of_fao_rice_flagged": round(r["share_of_fao_rice_flagged"], 3),
+                "share_of_screen_on_fao_rice": round(r["share_of_screen_on_fao_rice"], 3),
+                "share_of_fao_rice_on_cropland": round(r["share_of_fao_rice_on_cropland"], 3),
+                "how": "FAO's 10 m rice pixels and the screen's hectares on the same 90 m pixels "
+                "inside the scheme; a pixel is screened when it is flooded at 100 years with "
+                f"{run['rice_depth_m']} m or more of water and holds cropland",
+            }
+        rice = {
+            "total_ha": round(float(run["rice_1km"].sum())),
+            "depth_m": run["rice_depth_m"],
+            "depth_status": "placeholder in M2: no sourced full-submergence depth",
+            "label": "cropland under 1 m or more of water",
+            "what": "M2's rice screen: WorldCover cropland in flooded land at least "
+            f"{run['rice_depth_m']} m deep. WorldCover does not separate rice, so the screen "
+            "flags cropland under deep water, not rice fields.",
+            "share_of_cropland_in_water": round(
+                float(run["rice_1km"].sum()) / float(run["crop_1km"].sum()), 3
+            ),  # fmt: skip
+            "check": rice_check,
+            "files": {
+                "country": "rice_screen_country_rp100.png",
+                "chokwe": "rice_screen_chokwe_rp100.png",
+            },  # fmt: skip
+        }
+
+        # hot spots (design §3, statement step 5 of flood_lab.mozambique.story_layers)
+        big100 = sl.big_cells(run["water_1km"][k100])
+        crop_big = sl.big_cells(run["crop_1km"])
+        picked = sl.pick_hotspots(big100, run["by_province"], run["provinces"])
+        hot_entries = ([(None, 0)] + [(t, 255) for t in CLASS_TOKENS]
+                       + [(t, 255) for t in sl.PEOPLE_TOKENS] + [(WATER_TOKEN, 255)])  # fmt: skip
+        frame_entries = [(None, 0)] + [(t, 255) for t in CLASS_TOKENS]
+        places = []
+        for n, h in enumerate(picked, start=1):
+            d = run["by_district"][h["row"], h["col"]]
+            district_key = run["districts"][int(np.argmax(d[1:]))]
+            district, province = district_key.split(" | ", 1)
+            img = sl.hotspot_image(run, found, h["row"], h["col"])
+            if abs(img["people_in_cell"] - h["people"]) > 1e-6 * max(h["people"], 1.0):
+                raise ValueError(f"hot spot {n}: the 90 m image and the 20 km cell differ")
+            hrep = row_repeats(img["bounds"][3], img["row_deg"], img["index"].shape[0])
+            name = f"hotspot_{n}.png"
+            put(name, _image(img["index"], hrep, _palette(colours, hot_entries)))
+            cut = frame_mask(country["bounds"], country["water"].shape, img["bounds"])
+            frame = f"hotspot_{n}_frame.png"
+            put(frame, _image(np.where(cut, 0, country["classes"][k100]), repeats,
+                              _palette(colours, frame_entries)))  # fmt: skip
+            cell = sl.big_bounds(grid, h["row"], h["col"])
+            places.append({
+                "rank": n,
+                "name": f"{district}, {province}",
+                "district": district,
+                "province": province,
+                "people": round(h["people"]),
+                "cropland_ha": round(float(crop_big[h["row"], h["col"]])),
+                "cell": {"row": h["row"], "col": h["col"],
+                         "bounds": [round(v, 6) for v in cell]},
+                "window": [round(v, 6) for v in img["bounds"]],
+                "centre": [round((cell[0] + cell[2]) / 2, 4), round((cell[1] + cell[3]) / 2, 4)],
+                "image": name,
+                "frame": frame,
+            })  # fmt: skip
+            layers.append(image_layer(
+                f"hotspot-{n}", name, hot_entries, f"Hot spot {n}: people in flooded land over "
+                "depth, 90 m, 1 in 100 years", img["bounds"],
+                {"rows": int(img["index"].shape[0]), "cols": int(img["index"].shape[1]),
+                 "row_deg": img["row_deg"], "pixels_per_cell": 1,
+                 "row_repeats": "".join(str(r) for r in hrep)},
+                view=f"hotspot-{n}", frame_file=frame,
+                frame_palette=[[t, a] for t, a in frame_entries],
+            ))  # fmt: skip
+        hotspots = {
+            "rule": "The 20 km squares ranked by people in flooded land once in 100 years, "
+            "largest first; a square is taken when no square already taken lies in the same "
+            "province (the province holding most of its people in flooded land), until "
+            f"{sl.HOTSPOTS} are taken. The lab has no river-basin layer, so the province stands "
+            "in for the design's one per river basin. Each place is named by the district and "
+            "province (COD-AB) that hold most of its people in flooded land.",
+            "parameters": {
+                "period": sl.HOTSPOT_PERIOD,
+                "count": sl.HOTSPOTS,
+                "cell_km": sl.BIG,
+                "one_per": "province",
+                "window_margin_cells": sl.MARGIN,
+            },  # fmt: skip
+            "places": places,
+            "legend": {
+                "depth": legend_depth_classes(),
+                "people": _legend(sl.POP_LABELS, sl.PEOPLE_TOKENS, first=5),
+                "water": {"index": 10, "token": WATER_TOKEN},
+            },  # fmt: skip
+            "chokwe": {
+                "name": "Chókwè and Guijá",
+                "why": "the place with the satellite check",
+                "bounds": list(CHOKWE),
+                "people": round(float(np.where(w["flooded"], w["people"], 0.0).sum())),
+                "cropland_ha": round(float(np.where(w["flooded"], w["crop_ha"], 0.0).sum())),
+                "image": "hotspot_chokwe.png",
+            },  # fmt: skip
+        }
+        put("hotspot_chokwe.png", _image(sl.place_index(w), ch_repeats,
+                                         _palette(colours, hot_entries)))  # fmt: skip
+        layers.append(image_layer(
+            "hotspot-chokwe", "hotspot_chokwe.png", hot_entries, "Chókwè and Guijá: people in "
+            "flooded land over depth, 90 m, 1 in 100 years", chokwe["bounds"],
+            {"rows": int(chk_idx.shape[0]), "cols": int(chk_idx.shape[1]),
+             "row_deg": chokwe["row_deg"], "pixels_per_cell": 1,
+             "row_repeats": "".join(str(r) for r in ch_repeats)}, view="chokwe"))  # fmt: skip
+
+        # observed floods (design §3 `observed_<event>`, `coverage_<event>`; §6)
+        zip_path = sl.ems_2216()
+        layers_2216 = ems.read(zip_path)
+        obs = sl.observed_raster(layers_2216.observed, layers_2216.observed.bounds)
+        orep = row_repeats(obs["bounds"][3], obs["row_deg"], obs["index"].shape[0])
+        obs_entries = [(None, 0), ("--obs", OBS_ALPHA), ("--obs", 255)]
+        put("observed_2026.png", _image(obs["index"], orep, _palette(colours, obs_entries)))
+        cov = sl.coverage_line(layers_2216.aoi, layers_2216.post_footprint)
+        put("coverage_2026.geojson", _geojson({"type": "FeatureCollection", "features": [cov]}))
+        layers.append(image_layer(
+            "observed-2026", "observed_2026.png", obs_entries,
+            "Water observed by satellite, 18 Jan 2026 (Copernicus EMS, product 2216)",
+            obs["bounds"], {"rows": int(obs["index"].shape[0]), "cols": int(obs["index"].shape[1]),
+                            "row_deg": obs["row_deg"], "pixels_per_cell": None,
+                            "row_repeats": "".join(str(r) for r in orep)},
+            source_id="copernicus-ems", view="chokwe"))  # fmt: skip
+        layers.append({"id": "coverage-2026", "source_id": "copernicus-ems", "group": "story",
+                       "title": "Edge of the satellite image, 18 Jan 2026", "view": "chokwe",
+                       "kind": "geojson", "file": "coverage_2026.geojson",
+                       "bounds": [round(v, 6) for v in shapely.bounds(
+                           layers_2216.aoi.intersection(layers_2216.post_footprint)).tolist()],
+                       "legend": None, "colour": "--coverage-edge"})  # fmt: skip
+        events = []
+        for month, year in CHOKWE_EVENTS:
+            if year == 2026:
+                events.append({
+                    "id": "2026", "year": year, "month": month, "state": "shown",
+                    "date": sat["acquired"][:10], "sensors": sat["sensors"],
+                    "source": f"{sat['service']}, product {sat['product']}",
+                    "product_url": sat["product_url"],
+                    "observed_km2": sat["observed_km2"],
+                    "share_of_box": sat["share_of_box"],
+                    "days_from_peak": None,
+                    "image": "observed_2026.png", "coverage": "coverage_2026.geojson",
+                    "scored": True,
+                })  # fmt: skip
+            else:
+                events.append({"id": str(year), "year": year, "month": month,
+                               "state": "in_preparation",
+                               "note": "outline in preparation (stage M6)"})  # fmt: skip
+
+        story = {
+            "design": STORY_DESIGN,
+            "events_summary": {
+                "count": len(events),
+                "count_words": NUMBER_WORDS[len(events)],
+                "first_year": min(e["year"] for e in events),
+                "shown": sum(e["state"] == "shown" for e in events),
+            },
+            "variant": EXPOSURE_VARIANT,
+            "clipped_to": "Mozambique (COD-AB ADM0): a pixel counts when its centre is inside, "
+            "M2's rule",
+            "checks": _round_checks(checks),
+            "population": {
+                "file": "population_country.png",
+                "total": round(float(run["people_1km"].sum())),
+                "record": round(float(m2["numbers"]["totals_national_adm0"]["people"])),
+                "edges": list(sl.POP_EDGES),
+                "legend": pop_legend,
+            },
+            "extent": {"files": ext_files, "token": "--c0", "opacity": 0.35},
+            "people": {
+                "by_period": people_by,
+                "min_people": sl.PEOPLE_MIN,
+                "cell_km": sl.BIG,
+                "circle_factor": CIRCLE_FACTOR,
+                "min_radius_px": MIN_RADIUS_PX,
+                "colour": "--people-mark",
+            },
+            "provinces": provinces_block,
+            "cropland": {
+                "period": sl.HOTSPOT_PERIOD,
+                "file": "crop_in_flood_cells_rp100.geojson",
+                "total_ha": round(crop["total"]),
+                "record_ha": round(
+                    float(
+                        m2["tables"]["national_by_period"]["100"][EXPOSURE_VARIANT]["cropland_ha"]
+                    )
+                ),  # fmt: skip
+                "shown_ha": crop["shown"],
+                "cells": crop["cells"],
+                "dropped_ha": round(crop["dropped"]),
+                "dropped_cells": crop["dropped_cells"],
+                "min_ha": sl.CROP_MIN_HA,
+                "square_factor": SQUARE_FACTOR,
+                "colour": "--crop-mark",
+            },
+            "rice_screen": rice,
+            "hotspots": hotspots,
+            "events": events,
+        }
+        sources = [
+            {
+                "id": "crc-lab-story", "title": "People and cropland in flooded land (this "
+                "study, stage M2, summed for the story)", "provider": "crc-lab",
+                "short": "This study, M2", "licence": "derived from the sources below",
+                "status": "draft", "caveats": [
+                    "Screening only: a person on flooded land is not a person harmed.",
+                    "Population is modelled (GHSL), not counted."], "origin": "crc-lab",
+            },
+            {
+                "id": "ghsl-pop", "title": "GHSL GHS-POP R2023A, epoch 2025, 3 arc-seconds",
+                "provider": "European Commission Joint Research Centre",
+                "short": "GHSL 2025",
+                "licence": "CC BY 4.0 (copyright.txt); the GHSL page asks for "
+                "acknowledgment; the two wordings differ", "status": "draft",
+                "caveats": ["Modelled: a census total spread over built-up land."],
+                "origin": "crc-lab",
+            },
+            {
+                "id": "copernicus-ems", "title": "Copernicus EMS rapid mapping EMSR857, "
+                "product 2216", "provider": "Copernicus Emergency Management Service "
+                "(© European Union)", "short": "Copernicus EMS",
+                "licence": "Free, full and open (Regulation (EU) 2021/696), credit Copernicus EMS "
+                "(© European Union); read at secondary text only (M0)",
+                "status": "draft", "caveats": ["Taken after the river's peak: it shows less "
+                "water than the peak did."], "origin": "crc-lab",
+            },
+        ]  # fmt: skip
+        return story, layers, sources
+    finally:
+        run["ctx"]["mosaic"].close()
+
+
+def _legend(labels: Sequence[str], tokens: Sequence[str], first: int = 1) -> list[dict[str, Any]]:
+    return [
+        {"index": first + k, "label": lab, "token": t}
+        for k, (lab, t) in enumerate(zip(labels, tokens, strict=True))
+    ]
+
+
+def legend_depth_classes() -> list[dict[str, Any]]:
+    return [
+        {"index": k + 1, "label": label, "token": token}
+        for k, (label, token) in enumerate(zip(CLASS_LABELS, CLASS_TOKENS, strict=True))
+    ]
+
+
+def _round_checks(checks: dict[str, Any]) -> dict[str, Any]:
+    def r(v: Any, key: str = "") -> Any:
+        if isinstance(v, dict):
+            return {k: r(x, k) for k, x in v.items()}
+        return round(v, 3) if isinstance(v, float) and key != "tolerance" else v
+
+    return r(checks)
+
+
 # ---------------------------------------------------------------------------- the site check
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def story_faults(meta: dict[str, Any], data: Path, root: Path, where: Any) -> list[str]:
+    """The story's sums against its GeoJSON files and the M2 record (design §7)."""
+    story = meta.get("story")
+    if not story:
+        return []
+    found: list[str] = []
+    m2 = json.loads((root / "site" / "flood" / "tests" / "records" / "m2.json").read_text("utf-8"))
+    nat = m2["tables"]["national_by_period"]
+
+    def features(name: str) -> list[dict[str, Any]]:
+        path = data / name
+        if not path.is_file():
+            found.append(f"missing: {where}/{name}")
+            return []
+        return json.loads(path.read_text(encoding="utf-8"))["features"]
+
+    circles: dict[str, int] = {}
+    for period, block in story["people"]["by_period"].items():
+        feats = features(block["file"])
+        shown = sum(f["properties"]["people"] for f in feats)
+        record = round(float(nat[period][story["variant"]]["people"]))
+        if shown != block["shown"]:
+            found.append(
+                f"{where}/{block['file']}: circles add up to {shown}, meta.json {block['shown']}"
+            )
+        if (
+            block["total"] != record
+            or abs(shown + block["dropped"] - record) > 0.5 * len(feats) + 1
+        ):
+            found.append(
+                f"{where}/meta.json: people in flooded land at {period} years differ from m2.json"
+            )
+        if period == "100":
+            circles = {f["properties"]["id"]: f["properties"]["people"] for f in feats}
+    crop = story["cropland"]
+    shown = sum(f["properties"]["ha"] for f in features(crop["file"]))
+    if shown != crop["shown_ha"] or crop["total_ha"] != round(
+        float(nat["100"][story["variant"]]["cropland_ha"])
+    ):
+        found.append(f"{where}/meta.json: cropland squares differ from their file or m2.json")
+    for place in story["hotspots"]["places"]:
+        key = f"r{place['cell']['row']}c{place['cell']['col']}"
+        if circles.get(key) != place["people"]:
+            found.append(f"{where}/meta.json: hot spot {place['rank']} differs from its circle")
+    return found
+
+
+def _story_palette(colours: dict[str, str], entries: Sequence[Sequence[Any]]) -> list:
+    return [(0, 0, 0, 0) if t is None else (*rgb(colours[t]), int(a)) for t, a in entries]
 
 
 def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None = None) -> list[str]:
@@ -1145,12 +1746,14 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
     record = json.loads((root / meta["record"]["file"]).read_text(encoding="utf-8"))
     tokens = (tokens_path or root / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
     colours = token_colours(
-        tokens, [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS, *SOCIAL_BACKGROUND.values()]
-    )
+        tokens,
+        [*CLASS_TOKENS, WATER_TOKEN, *DARK_TOKENS, WATER_DARK_TOKEN, *SOCIAL_BACKGROUND.values(),
+         *STORY_TOKENS],
+    )  # fmt: skip
     palettes = {
         "depth": [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in CLASS_TOKENS],
         "water": [(0, 0, 0, 0), (*rgb(colours[WATER_TOKEN]), 255)],
-        "dark": [(0, 0, 0, 0)] + [(*rgb(colours[t]), 255) for t in DARK_TOKENS],
+        "dark": dark_palette_of(colours),
     }
     found: list[str] = []
     named = {"layers.json", "meta.json"}
@@ -1165,7 +1768,24 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
             found.append(f"{where}/layers.json: layer {layer['id']} names no source")
         files = list(layer.get("files", {}).values()) or [layer["file"]]
         files += list(layer.get("frame_files", {}).values())
-        files += [layer["frame_file"]] if "frame_file" in layer else []
+        if "frame_file" in layer and "frame_palette" in layer:
+            # a story hot spot's frame: the country image (depth-country's size) less its window
+            named.add(layer["frame_file"])
+            path = data / layer["frame_file"]
+            twin = (
+                data
+                / next(x for x in manifest["layers"] if x["id"] == "depth-country")["files"][
+                    str(DEFAULT_PERIOD)
+                ]
+            )
+            if not path.is_file():
+                found.append(f"missing: {where}/{layer['frame_file']}")
+            elif png_size(path.read_bytes()) != png_size(twin.read_bytes()):
+                found.append(f"{where}/{layer['frame_file']}: size differs from {twin.name}")
+            elif png_palette(path.read_bytes()) != _story_palette(colours, layer["frame_palette"]):
+                found.append(f"{where}/{layer['frame_file']}: palette differs from tokens.css")
+        elif "frame_file" in layer:
+            files.append(layer["frame_file"])
         for name in files:
             named.add(name)
             path = data / name
@@ -1179,7 +1799,12 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
             size = (grid["cols"], sum(int(r) for r in grid["row_repeats"]))
             if png_size(png) != size or len(grid["row_repeats"]) != grid["rows"]:
                 found.append(f"{where}/{name}: size {png_size(png)}, the manifest says {size}")
-            if png_palette(png) != palettes[layer["group"]]:
+            want = (
+                _story_palette(colours, layer["palette"])
+                if "palette" in layer
+                else palettes[layer["group"]]
+            )
+            if png_palette(png) != want:
                 found.append(f"{where}/{name}: palette differs from site/shared/tokens.css")
     image = (meta.get("satellite") or {}).get("image")
     if image:
@@ -1219,6 +1844,7 @@ def faults(data: Path = OUT, root: Path = paths.ROOT, tokens_path: Path | None =
             found.append(f"{where}/{item['file']}: size {png_size(png)}, not {SOCIAL_SIZE}")
         if page in social_pal and png_palette(png) != social_pal[page]:
             found.append(f"{where}/{item['file']}: palette differs from site/shared/tokens.css")
+    found += story_faults(meta, data, root, where)
     present = {p.name for p in data.iterdir() if p.is_file()}
     found += [f"not in layers.json: {where}/{n}" for n in sorted(present - named)]
     for item in meta["from_record"]:

@@ -1360,7 +1360,15 @@ comparison. `risk_layer.py` reads the statewide `radar_r_texas/plant_loss_v1.par
 The map measures "Expected hail loss (v1, radar)" ($ million a year, the default) and its share of plant value
 come first and have no bias-correction basis; the report-based measures stay, labelled v0 (storm reports), with
 their three bases. Every v1 figure is labelled regional screening. Totals equal report 13's to per-plant rounding
-(test). The Methods tab's `curves.json` stays v0.
+(test).
+
+The Methods tab follows (`curves_payload(v1_meta)`): `curves.json` gains a `v1` block, `pv_hail_v1.damage_ratio` for a
+tracker at the main stow angle on the same 2.5 mm grid, per glass class (all four), stow chance (0, 0.5, the main
+case's product of factors, 0.95, 1) and stow direction (uniform, sheltered_side, away), with the gust given hail
+recorded in plants.json; the page draws the selected v1 curve with v0 (same glass, its defaults) dashed and never /
+always stowed v1 as references; the v0 grid stays below it. A `statewide` block copies from report 13's data file
+what the tab states (bands and their regions, synthetic years, the S-a check's shares at the median). Tests check
+the v1 block against `pv_hail_v1` and the main case against the Risk tab's plant curve.
 
 ## What is averaged over what: a summary
 

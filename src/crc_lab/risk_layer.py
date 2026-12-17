@@ -13,7 +13,10 @@ writes committed files under ``site/data/assets/``:
 - ``plants_detail.json``: per plant, the report circle, the reports inside it, the array outline
   and the plant's damage curves as values, v1 main case and v0 (curves are never computed in the
   browser);
-- ``curves.json``: the v0 curves for the Methods tab.
+- ``curves.json``: the curves for the Methods tab as values: the v1 solar curve on a small grid
+  of glass class, stow chance and stow direction (pv_hail_v1, the gust given hail of the run), the
+  four v0 curves as before, and the statewide facts the tab states (bands, the S-a check) from
+  report 13's data.
 """
 
 from __future__ import annotations
@@ -441,12 +444,87 @@ class _Row:
 
 STOW_TILTS_DEG = (45, 50, 52, 55, 60, 65, 70, 75)
 STOW_CHANCES = (0.0, 0.25, 0.5, 0.8, 0.95, 1.0)
+# v1 grid for the Methods tab: the main case's stow chance is added to these (never stowed and
+# always stowed are the chart's references); the directions are pv_hail_v1.Case.direction's cases
+V1_STOW_CHANCES = (0.0, 0.5, 0.95, 1.0)
+V1_DIRECTIONS = ("uniform", "sheltered_side", "away")
+REPORT13 = Path("docs/reports/13-statewide.data.json")
 
 
-def curves_payload() -> dict[str, Any]:
-    """The four v0 curves as values for the Methods tab; the solar curve on a grid of stow settings.
+def v1_curves(v1_meta: dict[str, Any]) -> dict[str, Any]:
+    """The v1 solar curve for a tracker at the main case's stow angle, per glass class, stow chance
+    and direction, with the gust given hail recorded for the run (as the Risk tab's plant
+    curves)."""
+    doc = v1.load()
+    g = v1_meta["gust_given_hail"]
+    gusts = v1.Gusts.from_table(g["share_below_floor"], g["peak_quantiles_ms"], g["floor_ms"])
+    main = v1_meta["p_stow"]["p_stow"]
+    chances = sorted({*V1_STOW_CHANCES, main})
+    d = np.asarray(CURVE_GRID_MM)
 
-    The page picks among these with its sliders; it never computes a curve.
+    def values(glass: str, p: float, direction: str) -> list[float]:
+        case = v1.Case(glass_class=glass, p_stow=p, direction=direction)
+        return [float(f"{v:.6g}") for v in v1.damage_ratio(d, case, gusts)]
+
+    classes = doc["glass_classes"]
+    return {
+        "schema": doc["schema"],
+        "as_of": doc["as_of"],
+        "curve_id": doc["curve_id"],
+        "main": {"glass_class": "glass_glass_2_0", "p_stow": main, "direction": v1.Case.direction},
+        "stow_tilt_deg": doc["stow"]["stow_tilt_deg"],
+        "module_cost_share": doc["module_cost_share"],
+        "stow_chances": chances,
+        "directions": list(V1_DIRECTIONS),
+        "glass": {
+            name: {
+                "tag": c["tag"],
+                "energy_factor": c["energy_factor"],
+                "v0": next((k for k, v in v1.GLASS_V0.items() if v == name), None),
+            }
+            for name, c in classes.items()
+        },
+        "gust_given_hail_events": g["events"],
+        # plant[glass][direction][i]: the curve at stow_chances[i]
+        "plant": {
+            glass: {
+                direction: [values(glass, p, direction) for p in chances]
+                for direction in V1_DIRECTIONS
+            }
+            for glass in classes
+        },
+    }
+
+
+def statewide_facts(path: Path = REPORT13) -> dict[str, Any]:
+    """What the Methods tab states about the statewide run, read from report 13's data file."""
+    doc = json.loads(path.read_text())
+    check = doc["s_a_check"]
+    south, north = check["south_no_lightning"], check["north_main"]
+    return {
+        "source": str(REPORT13),
+        "built": doc["built"],
+        "synthetic_years": doc["event_set"]["synthetic_years"],
+        "bands": [
+            {k: b[k] for k in ("band", "region", "plants", "edges_tag")} for b in doc["bands"]
+        ],
+        "s_a_check": {
+            "conversion_used": check["conversion_used"],
+            "south_pairs_with_report": south["hits"],
+            "south_share_at_or_below_median": south["share_at_or_below_conversion"]["0.5"],
+            "north_share_at_or_below_median": north["share_at_or_below_conversion"]["0.5"],
+            "south_median_report_to_mesh": south["median_ratio_report_to_mesh"],
+            "north_median_report_to_mesh": north["median_ratio_report_to_mesh"],
+        },
+    }
+
+
+def curves_payload(v1_meta: dict[str, Any], report13: Path = REPORT13) -> dict[str, Any]:
+    """The curves as values for the Methods tab: v1 (main chart) and the four v0 curves, the v0
+    solar curve on a grid of stow settings; plus the statewide facts of report 13.
+
+    ``v1_meta`` is plants.json's ``v1`` block (its gust given hail and stow chance). The page picks
+    among these with its controls; it never computes a curve.
     """
     doc = hc.load()
     pv = doc["curves"]["pv_plant_hail_v0"]
@@ -469,6 +547,8 @@ def curves_payload() -> dict[str, Any]:
         "schema": doc["schema"],
         "as_of": doc["as_of"],
         "d_mm": grid,
+        "v1": v1_curves(v1_meta),
+        "statewide": statewide_facts(report13),
         "solar": {
             "meta": hc.metadata("pv_plant_hail_v0"),
             "defaults": pv["defaults"],
@@ -508,11 +588,17 @@ def main(argv: list[str] | None = None) -> int:
     payload, detail = build(args.cache, args.events, args.assets, args.site)
     write_json_atomic(args.site / "plants.json", payload)
     write_json_atomic(args.site / "plants_detail.json", detail)
-    write_json_atomic(args.site / "curves.json", curves_payload())
+    write_json_atomic(args.site / "curves.json", curves_payload(payload["v1"]))
     for m in payload["measures"]:
         print(f"{m['id']}: breaks {m['breaks']} {m['unit']}")
-    sizes = [(args.site / n).stat().st_size // 1024 for n in ("plants.json", "plants_detail.json")]
-    print(f"{len(payload['plants'])} plants; plants.json {sizes[0]} KB, detail {sizes[1]} KB")
+    sizes = [
+        (args.site / n).stat().st_size // 1024
+        for n in ("plants.json", "plants_detail.json", "curves.json")
+    ]
+    print(
+        f"{len(payload['plants'])} plants; plants.json {sizes[0]} KB, detail {sizes[1]} KB, "
+        f"curves {sizes[2]} KB"
+    )
     t = payload["totals"]
     print(
         f"expected annual loss: v1 (radar) ${t['v1_usd'] / 1e6:,.1f} M, v0 on the same radar "

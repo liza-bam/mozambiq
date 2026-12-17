@@ -441,6 +441,12 @@ flood-m6 *args:
     uv run --extra flood --with matplotlib --with opencv-python-headless==5.1.0.95 --with astropy==8.0.3 python -m flood_lab.checks.m6_truth_set {{args}}
     uv run python -m flood_lab.gallery
 
+# FABDEM as a local reference only (licence CC BY-NC-SA 4.0; never published): GLO-30, corrected terrain
+# and FABDEM in 0.25 x 0.25 degrees around Chókwè. Needs `just flood-m5` first and the archive in the
+# cache (`--fetch`, 841 MB); writes only to local/mozambique/fabdem/ of the main checkout
+flood-m5-fabdem-local *args:
+    uv run --extra flood --with matplotlib python -m flood_lab.mozambique.fabdem_local {{args}}
+
 # Flood lab C1: coastal datum harness and hazard band (offline; reads src/flood_lab/coastal/data/)
 flood-c1:
     uv run --extra flood --with matplotlib python -m flood_lab.checks.c1_hazard

@@ -1,12 +1,12 @@
 id = "fabdem-v1-2"
-title = "FABDEM v1-2 (benchmark-only): tile archive S30E030-S20E040"
+title = "FABDEM v1-2 (local reference only, not used, not published): tile archive S30E030-S20E040"
 publisher = "University of Bristol / Fathom (Hawker et al. 2022), data.bris research data repository"
 checked_on = "2026-12-16"
 stage = "M5"
 level = "facts"
 second_reader_stage = ""
-used_for = ["FR-9 (benchmark only, plan M5 step 9)"]
-known_biases = "Benchmark-only in this project (requirements section 6): GLO-30 with forests and buildings removed by a machine-learning correction trained on lidar elsewhere; its errors in African savanna are not known here. Never used as model terrain, never written to docs/ or site/; only summary statistics of the comparison are in the M5 record. Licence CC BY-NC-SA 4.0: non-commercial, and anything derived from it must carry the same licence, which is why no FABDEM-derived figure or raster is committed."
+used_for = ["local reference only, not used, not published (owner's decision of 16 Dec 2026; plan M5 step 9 moved to the local command flood_lab.mozambique.fabdem_local)"]
+known_biases = "Local reference only, not used, not published: by the owner's decision of 16 Dec 2026 FABDEM is not used in the model because of its licence, CC BY-NC-SA 4.0 (non-commercial, and anything adapted from it must carry the same licence). A comparison with GLO-30 and the corrected terrain on a small area around Chókwè is run locally and its results stay outside the repository; no FABDEM-derived number, figure or raster is in a record, docs/ or site/. As a source: GLO-30 with forests and buildings removed by a machine-learning correction trained on lidar elsewhere; its errors in African savanna are not known here."
 
 [[fact]]
 name = "identifier"

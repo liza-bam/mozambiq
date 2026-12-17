@@ -20,9 +20,9 @@ ground. The correction (``correct_surface``) works on the GLO-30 grid of 1 arc-s
 
 The X-band radar behind GLO-30 enters the canopy part of the way, so the surface sits below the
 tree tops; the canopy bound therefore limits an over-correction rather than setting the size of
-the correction. FABDEM (Hawker et al. 2022), the published bare-earth version of GLO-30, is
-benchmark-only in this project (requirements section 6, CC BY-NC-SA 4.0) and is compared, never
-used (``difference_stats``).
+the correction. FABDEM (Hawker et al. 2022), the published bare-earth version of GLO-30, is not
+used in this project because of its licence (CC BY-NC-SA 4.0); a small-area comparison with it is
+a local reference only (``mozambique.fabdem_local``) and is never published.
 """
 
 from __future__ import annotations

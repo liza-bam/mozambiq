@@ -500,14 +500,20 @@ await open(HAIL); await sleep(500);
 check("the hail page opens on Risk", (await data()).project === "hail" && (await data()).tab === "risk", await data());
 await ev("document.querySelector('.tab[data-tab=\"methods\"]').click()"); await sleep(2000);
 const mText = await ev("document.getElementById('tab-methods').innerText");
-check("Methods has the steps, the placeholders and the limits", (await data()).methods === "1" && /Report circle/.test(mText) && /PLACEHOLDER/i.test(mText) && /Known limits/i.test(mText) && (await ev("document.querySelectorAll('#tab-methods .flow .box').length")) === 5, mText.slice(0, 200));
-check("four curve charts drawn", (await ev("document.querySelectorAll('#tab-methods svg path[stroke]').length")) >= 6);
+// v1 since S-e: the radar flow first, the storm-report flow (v0) kept as the comparison
+check("Methods has the v1 and v0 steps, the placeholders and the limits", (await data()).methods === "1" && /Event sets by band/.test(mText) && /Report circle/.test(mText) && /PLACEHOLDER/i.test(mText) && /Known limits/i.test(mText) && !/No loss is computed from radar/i.test(mText) && (await ev("document.querySelectorAll('#tab-methods #m-flow-v1 .box').length")) === 5 && (await ev("document.querySelectorAll('#tab-methods #m-flow-v0 .box').length")) === 5, mText.slice(0, 200));
+check("five curve charts drawn (v1, v0, buildings, cars)", (await ev("document.querySelectorAll('#tab-methods svg path[stroke]').length")) >= 10);
 // the stow sliders pick among curves shipped as values: at the defaults the curve gives the spec's 0.1248 at 2 inches
 const curves = JSON.parse(await ev(`fetch('${URL}data/assets/curves.json').then((r) => r.text())`));
 const at2 = (glass, tilt, p) => curves.solar.plant[glass][`${tilt}|${p}`][curves.d_mm.indexOf(50)];
 check("solar curve at the defaults matches the shipped values", Math.abs(Number(await ev("document.getElementById('tab-methods').dataset.solarAt2in")) - at2("glass_glass_2.0", 60, 0.8)) < 1e-9 && Math.abs(at2("glass_glass_2.0", 60, 0.8) - 0.1161) < 0.02);
 await ev("(() => { const s = document.querySelector('#m-p'); s.value = '0'; s.dispatchEvent(new Event('input')); const t = document.querySelector('#m-tilt'); t.value = String(t.max); t.dispatchEvent(new Event('input')); })()"); await sleep(300);
 check("sliders move the curve to the never-stowed values", (await ev("document.getElementById('tab-methods').dataset.solarKey")) === "glass_glass_2.0|75|0" && Math.abs(Number(await ev("document.getElementById('tab-methods').dataset.solarAt2in")) - at2("glass_glass_2.0", 75, 0)) < 1e-9 && at2("glass_glass_2.0", 75, 0) > at2("glass_glass_2.0", 60, 0.8));
+// v1: the main case is the Risk tab's plant curve; the controls pick among shipped values
+const v1at2 = (glass, dir, i) => curves.v1.plant[glass][dir][i][curves.d_mm.indexOf(50)], iMain = curves.v1.stow_chances.indexOf(curves.v1.main.p_stow);
+check("v1 curve opens on the main case with its shipped value", (await ev("document.getElementById('tab-methods').dataset.v1Key")) === `glass_glass_2_0|uniform|${iMain}` && Math.abs(Number(await ev("document.getElementById('tab-methods').dataset.v1At2in")) - v1at2("glass_glass_2_0", "uniform", iMain)) < 1e-12);
+await ev("(() => { const s = document.querySelector('#m1-dir'); s.value = 'away'; s.dispatchEvent(new Event('input')); })()"); await sleep(300);
+check("v1 face selector moves the curve (away from the wind is lower)", (await ev("document.getElementById('tab-methods').dataset.v1Key")) === `glass_glass_2_0|away|${iMain}` && Number(await ev("document.getElementById('tab-methods').dataset.v1At2in")) < v1at2("glass_glass_2_0", "uniform", iMain));
 check("Methods fits the window width", (await ev("document.documentElement.scrollWidth <= innerWidth")) === true);
 await shot("p-methods");
 if (!process.argv.includes("--no-demo")) {
