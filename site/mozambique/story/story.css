@@ -178,16 +178,16 @@ body.still .still-credit { display: block; position: absolute; right: 6px; botto
   background: rgb(255 255 255 / .75); padding: 1px 6px; border-radius: 3px; }
 
 /* ---------- ?cards=glass: the cards stay in the left column, at the same size, on a see-through panel so the map shows
-   through. Two levels: about 55% panel with a 14 px blur (default), and ?glass=light, about 30% with a 24 px blur.
-   The backdrop is blurred and lifted (brightness, lower contrast) so the darkest map colours behind a card become a
-   light, even wash; the measured contrast of the text over it is in the PR report (worst line of every step). ---------- */
-body.cards-glass { --glass-a: .55; --glass-blur: 14px; --glass-lift: 1.25; }
-body.cards-glass.glass-light { --glass-a: .30; --glass-blur: 24px; --glass-lift: 1.45; }
+   through; on wide screens the map runs under the left part of the card (story.js, pad). Two levels: a 55% panel
+   with a light 4 px blur (default), and ?glass=light, a 35% panel with a 2 px blur, so the map stays recognisable.
+   The backdrop is lifted a little (brightness, lower contrast) to keep the text readable over dark flood colours. ---------- */
+body.cards-glass { --glass-a: .55; --glass-blur: 4px; --glass-lift: 1.1; }
+body.cards-glass.glass-light { --glass-a: .35; --glass-blur: 2px; --glass-lift: 1.15; }
 /* the greys of the text (--ink-2, --mute) are darkened inside a see-through card: measured over the darkest map behind
    the phone sheet, they fell to about 3:1 (glass) and 2.3:1 (light); one darker grey keeps every line above 4.5:1 */
 .cards-glass .scrolly-card { --ink-2: #3b3a37; --mute: #3b3a37; text-shadow: 0 0 6px rgb(255 255 255 / .5); background: rgb(252 252 251 / var(--glass-a));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) brightness(var(--glass-lift)) contrast(.7) saturate(.9);
-  backdrop-filter: blur(var(--glass-blur)) brightness(var(--glass-lift)) contrast(.7) saturate(.9);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) brightness(var(--glass-lift)) contrast(.85);
+  backdrop-filter: blur(var(--glass-blur)) brightness(var(--glass-lift)) contrast(.85);
   border: 1px solid rgb(255 255 255 / .55); }
 .cards-glass .tiles li { background: rgb(255 255 255 / .35); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .cards-glass .scrolly-card { background: rgb(252 252 251 / .92); } }

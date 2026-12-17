@@ -149,6 +149,8 @@
     if (STILL) return stillPad;
     if (narrow()) return { top: 56, left: 16, right: 16, bottom: Math.round(innerHeight * 0.5) };
     const card = Math.min(440, innerWidth * 0.4);
+    // glass cards: the map runs under the left half of the card, so something shows through it
+    if (GLASS) return { top: 56, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + card * 0.4) };
     return { top: 56, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + card + 32) };
   };
   const box = (b) => [[b[0], b[1]], [b[2], b[3]]];
