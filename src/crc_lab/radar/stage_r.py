@@ -788,11 +788,13 @@ def run_bands(
     years,
     base: pd.DataFrame,
     alternatives: dict[str, tuple[pd.DataFrame, dict]] | None = None,
+    only: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """Each plant's swaths transposed within its own band (band + ``BAND_BUFFER_DEG``).
 
     ``alternatives``: other impact sets (name -> plants with their impact names, impacts), computed on the
-    same band event sets (V.2: ``pv_plant_hail_v1`` cases beside v0)."""  # fmt: skip
+    same band event sets (V.2: ``pv_plant_hail_v1`` cases beside v0). ``only``: run these bands alone
+    (R13's reproduction check; None, the default, runs every band)."""  # fmt: skip
     sw = cat.swaths
     out: dict[str, Any] = {
         "edges_lon": list(BAND_EDGES),
@@ -808,6 +810,8 @@ def run_bands(
     }
     band_of = assign_bands(plants)
     for name, core in bands().items():
+        if only is not None and name not in only:
+            continue
         dom = area.grown(core, BAND_BUFFER_DEG)
         swaths.DOMAINS[f"{name}_D0"] = core
         swaths.DOMAINS[f"{name}_D1"] = dom
@@ -1380,7 +1384,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def write_year_losses(
-    root: Path, year_losses: dict[str, dict[str, np.ndarray]], years: int
+    root: Path, year_losses: dict[str, dict[str, np.ndarray]], years: int, out: Path | None = None
 ) -> None:
     """Stage CA input: each plant's loss per simulated year, capped at its value, for v0 and every v1
     case on the band event sets (``plant_year_loss.parquet``: asset_id, case, year, loss_usd; the
@@ -1398,14 +1402,18 @@ def write_year_losses(
         return
     df = pd.concat(frames, ignore_index=True)
     df["case"] = df["case"].astype("category")
-    path = root / OUT / "plant_year_loss.parquet"
+    path = (root / OUT if out is None else out) / "plant_year_loss.parquet"
     tmp = path.with_suffix(".parquet.part")
     df.to_parquet(tmp, index=False)
     os.replace(tmp, path)
 
 
-def write_v1(root: Path, results: dict, plants: pd.DataFrame, alt_rows: dict) -> None:
-    """V.2: v0 and the v1 cases per plant on the band event sets (``v1_loss.json``, ``plant_loss_v1.parquet``)."""
+def write_v1(
+    root: Path, results: dict, plants: pd.DataFrame, alt_rows: dict, out: Path | None = None
+) -> None:
+    """V.2: v0 and the v1 cases per plant on the band event sets (``v1_loss.json``, ``plant_loss_v1.parquet``),
+    in ``root / OUT`` or ``out`` (R13's night run)."""
+    folder = root / OUT if out is None else out
     v0 = pd.DataFrame(results["bands"]["per_plant"]).set_index("asset_id")
     meta = plants.set_index("asset_id")[
         ["name", "value_usd", "glass_class", "tracker", "stow_tilt_deg"]
@@ -1427,7 +1435,7 @@ def write_v1(root: Path, results: dict, plants: pd.DataFrame, alt_rows: dict) ->
             "by_glass": {k: float(df.loc[g.index, "eal_usd"].sum()) for k, g in meta.groupby("glass_class")},
             "by_mounting": {("tracker" if k else "fixed"): float(df.loc[g.index, "eal_usd"].sum()) for k, g in meta.groupby("tracker")},
         }  # fmt: skip
-    table.reset_index().to_parquet(root / OUT / "plant_loss_v1.parquet", index=False)
+    table.reset_index().to_parquet(folder / "plant_loss_v1.parquet", index=False)
     v0_by = {
         "eal_usd": float(v0["radar_eal_usd"].sum()),
         "loss_1_in_100_usd_sum": float(v0["radar_loss_1_in_100_usd"].sum()),
@@ -1436,7 +1444,7 @@ def write_v1(root: Path, results: dict, plants: pd.DataFrame, alt_rows: dict) ->
         "by_mounting": {("tracker" if k else "fixed"): float(v0.loc[g.index, "radar_eal_usd"].sum()) for k, g in meta.groupby("tracker")},
     }  # fmt: skip
     write_json_atomic(
-        root / OUT / "v1_loss.json",
+        folder / "v1_loss.json",
         {
             "built": results["built"],
             "area": results["area_label"],

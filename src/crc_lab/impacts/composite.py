@@ -71,6 +71,8 @@ AREAS: dict[str, dict[str, Path | None]] = {
 }
 #: the study area's bands (Stage R): their plants keep the seeds they have in the study area's composite
 NORTH_BANDS = ("B1", "B2", "B3")
+#: R13: subfolder of a Stage R folder holding the night-conversion run (``crc_lab.radar.night``)
+NIGHT_DIR = "night"
 #: S-c (2026-12-16): said with every statewide table
 WIND_SCOPE = (
     "thunderstorm (convective) wind only: tropical cyclones are not in the gust fits (Lombardo "
@@ -318,18 +320,23 @@ def plant_seeds_for(plants: pd.DataFrame) -> list[np.random.SeedSequence]:
     return [kids[pos[a]] for a in ids]
 
 
-def use_area(name: str) -> None:
-    """Point the module's paths at an area's Stage R run and outputs (``AREAS``)."""
+def use_area(name: str, night: bool = False) -> None:
+    """Point the module's paths at an area's Stage R run and outputs (``AREAS``). ``night`` (R13): the
+    night-conversion run of Stage R (``<radar>/night/``, ``crc_lab.radar.night``) into ``<out>_night/``,
+    with the data card in that folder and no committed data file, so the main outputs stay untouched."""
     global AREA, RADAR, YEAR_LOSS, V1_LOSS, PLANTS_V1, OUT, CARD, DATA
     p = AREAS[name]
     AREA = name
-    RADAR = p["radar"]
+    RADAR = p["radar"] / NIGHT_DIR if night else p["radar"]
     YEAR_LOSS, V1_LOSS, PLANTS_V1 = (
         RADAR / "plant_year_loss.parquet",
         RADAR / "v1_loss.json",
         RADAR / "plant_loss_v1.parquet",
     )
     OUT, CARD, DATA = p["out"], p["card"], p["data"]
+    if night:
+        OUT = OUT.with_name(OUT.name + "_night")
+        CARD, DATA = OUT / "card.md", None
 
 
 def plant_draws(
@@ -797,9 +804,14 @@ def main(argv: list[str] | None = None) -> int:
         default="north",
         help="north: the study area (report 11); texas: the statewide run (Stage S, report 13)",
     )
+    ap.add_argument(
+        "--night",
+        action="store_true",
+        help="R13: the hail of the night-conversion run (<radar>/night/) into <out>_night/; no committed file",
+    )
     a = ap.parse_args(argv)
     root = a.root
-    use_area(a.area)
+    use_area(a.area, night=a.night)
     b = build(root)
     s = summarise(b, root)
     write_parquet_atomic(b["per_plant"], root / OUT / "plant_composite.parquet")

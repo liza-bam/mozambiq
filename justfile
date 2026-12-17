@@ -231,6 +231,14 @@ statewide: radar-r-texas
     uv run python -m crc_lab.impacts.measures --area texas
     uv run python -m crc_lab.impacts.report13
 
+# R13: night-conversion sensitivity (after statewide; ~10 min). Night share f, then the band event sets again with the
+# night fit on every event into data/assets/radar_r_texas/night/, composite and measures into *_texas_night/, report 13 §8
+r13-night:
+    CRC_RADAR_AREA=texas uv run python -m crc_lab.radar.night
+    uv run python -m crc_lab.impacts.composite --area texas --night
+    uv run python -m crc_lab.impacts.measures --area texas --night
+    uv run python -m crc_lab.impacts.report13
+
 # Study-area outlines on the hail page (focus box and D1; site/data/assets/study_area.geojson)
 study-area:
     uv run python -m crc_lab.study_area

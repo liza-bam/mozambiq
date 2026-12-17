@@ -1,6 +1,6 @@
 # Report 13: statewide hail v1, composite and measures (Stage S)
 
-Branch `hail/next` · **reviewed and accepted by Yuri on 2026-12-16**, built 2026-12-16 · **regional screening**. Every number is read from `docs/reports/13-statewide.data.json`, written by `python -m crc_lab.impacts.report13` from the statewide run's outputs (`CRC_RADAR_AREA=texas`; `docs/reports/8-radar-hail-texas.data.json`, `data/assets/radar_r_texas/v1_loss.json`, `data/assets/composite_texas/summary.json`, `data/assets/measures_texas/summary.json`) and the published data files of reports 10, 11 and 12. Plan: `docs/plan-statewide.md` (decisions S-a to S-e agreed by Yuri on 2026-12-16). Tags: [S] sourced, [L] literature lead, [I] inferred, [P] placeholder or proposal, [D] Yuri's decision. Wind and tornado curves are placeholders [P]. Thunderstorm wind is convective only: tropical cyclones are not in the gust fits (S-c), so coastal plants' wind loss leaves out hurricane winds.
+Branch `hail/next` · **reviewed and accepted by Yuri on 2026-12-16**, built 2026-12-17 · **regional screening**. Every number is read from `docs/reports/13-statewide.data.json`, written by `python -m crc_lab.impacts.report13` from the statewide run's outputs (`CRC_RADAR_AREA=texas`; `docs/reports/8-radar-hail-texas.data.json`, `data/assets/radar_r_texas/v1_loss.json`, `data/assets/composite_texas/summary.json`, `data/assets/measures_texas/summary.json`) and the published data files of reports 10, 11 and 12. Plan: `docs/plan-statewide.md` (decisions S-a to S-e agreed by Yuri on 2026-12-16). Tags: [S] sourced, [L] literature lead, [I] inferred, [P] placeholder or proposal, [D] Yuri's decision. Wind and tornado curves are placeholders [P]. Thunderstorm wind is convective only: tropical cyclones are not in the gust fits (S-c), so coastal plants' wind loss leaves out hurricane winds.
 
 ## In short
 
@@ -10,6 +10,7 @@ Branch `hail/next` · **reviewed and accepted by Yuri on 2026-12-16**, built 202
 - **Measures**: the largest single one, M4 (thicker glass at repowering: 3.2/2.0 glass-glass), avoids $1,261.7 M a year statewide (north $968.3 M, rest $293.4 M); all in §5.
 - **The north is unchanged**: its 146 plants keep their bands and event sets; largest relative difference from the study area's own run: per-plant v0 0, per-plant v1 0, a case's total 0; against the published reports: cases 2.2e-16, composite 0, measures 0 (§7).
 - **S-a check** (not a refit): 306 southern pairs with MESH >= 19 mm and a report, no lightning rule; 59.2% of their reports lie at or below the northern conversion's median (northern pairs without lightning 50.1%, with lightning 50.1%) (§6).
+- **Night conversion** (R13, §8, a sensitivity; the main case stays daytime, R-e): v1 statewide $1,511.8 M by day, $1,049.2 M with the night fit on every event (lower bound), $1,385.2 M at the measured night share f = 0.274; composite $1,652.6 M, $1,199.7 M, $1,528.6 M.
 
 ## 1. Bands (S-b)
 
@@ -156,7 +157,61 @@ The statewide run takes its calibration in the northern Texas study area 31-36.5
 
 North reproduction against `data/assets/radar_r_north` (the study area's own run): 146 plants (reference 146), same bands: True; largest relative difference per plant v0 0, v1 0; 22 cases, largest relative difference of a case total 0; within 1e-9: True. The band event sets depend only on the band's library (swaths centred in the band's domain), the calibration, the band's plants and the seed; the statewide catalogue window holds the same swaths in those domains.
 
-## 8. Limits
+## 8. Sensitivity: the night conversion (R13; added after the review of 2026-12-16, not yet reviewed)
+
+The main case keeps the daytime conversion for every hour (decision R-e), so reports 10-12 and the Risk and Methods tabs do not change. Here the statewide band event sets are run once more with the conversion fitted on the night pairs (report 7 §13.3) applied to every event: the same catalogue, libraries, seed, placements, MESH perturbations and probability levels u, only the conversion swapped (`crc_lab.radar.night`, built 2026-12-17). That is the lower bound "all hail at night" [I]. The realistic case is the mix (1 − f) × day + f × night, exact in expectation since each event would take one conversion or the other; f is the night share of significant swaths [I].
+
+**f**: in the MRMS years with daytime files (2020-10-15 to 2025-12-31), a pixel-day with MESH >= 19 mm is a night pixel when its 24-hour MESH (12-12 UTC) exceeds its daytime MESH (12:00-03:00 UTC), as the night pairs define it; a swath (8-connected, >= 4 pixels, cut to the box) is a night swath when its largest pixel is. Both are lower bounds on night hail (a pixel whose night peak stayed below its day peak counts as day).
+
+| Box | Days | Night swaths | Night pixel-days >= 19 mm | Night share >= 29 mm | Night share >= 51 mm | Days left out: missing hours / no daytime file |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| North (study area, 31-36.5 N, 93.5-103.1 W) | 1,010 | 7,610 of 25,380 (30.0%) | 538,896 of 1,881,944 (28.6%) | 25.1% | 22.7% | 4 / 0 |
+| Texas (25.8-36.5 N, 93.5-106.65 W) | 1,364 | 13,074 of 47,765 (27.4%) | 901,304 of 3,338,753 (27.0%) | 24.4% | 23.5% | 8 / 0 |
+
+Used: **f = 0.274**, the statewide share of swaths (13,074 of 47,765) [I]: an event of the event set is one swath, and the plants are statewide; the north (the calibration area) gives 30.0% of swaths, and the pixel-day shares are 27.0% statewide and 28.6% in the north. Wendt & Jirak find about 40% of significant MESH at night [S] (report 7 §13.3); their window and definition differ from ours, which is a lower bound.
+
+**Night fit beside the day fit** (size at MESH, mm, quantiles 0.1 / 0.25 / 0.5 / 0.75 / 0.9; day 627 pairs, night 110 pairs, from 1195 unit-days with night MESH >= 19 mm and 180 with a night report):
+
+| MESH, mm | Day (main, R-e) | Night (R13) |
+| ---: | --- | --- |
+| 25 | 21.9 / 25.4 / 28.3 / 37.7 / 48.9 | 20.5 / 25.4 / 26.1 / 31 / 45.4 |
+| 38 | 23.6 / 25.4 / 35.1 / 47.3 / 59.1 | 23.7 / 25.4 / 30.9 / 40.5 / 52.2 |
+| 51 | 24.8 / 25.4 / 40.9 / 55.5 / 67.5 | 25.4 / 26.1 / 34.8 / 48.9 / 57.5 |
+| 64 | 25.4 / 25.8 / 45.9 / 62.7 / 74.9 | 25.4 / 28.2 / 38.1 / 56.6 / 62 |
+| 76 | 25.4 / 26.6 / 50.1 / 68.9 / 81 | 25.4 / 29.9 / 40.8 / 63.2 / 65.7 |
+| 102 | 25.4 / 28 / 58.3 / 80.8 / 92.5 | 25.4 / 33 / 46 / 72.5 / 76.4 |
+| 127 | 25.4 / 29.1 / 65.2 / 91 / 102.2 | 25.4 / 35.6 / 50.2 / 77.9 / 87.9 |
+
+With 110 night pairs the night fit is a check, not a replacement: it bounds the effect, it does not take the daytime conversion's place.
+
+**Hail, composite and measures** (expected annual loss; mix at f = 0.274). v1 statewide: $1,511.8 M by day, $1,049.2 M at night (-30.6%), $1,385.2 M mixed.
+
+| Quantity | Texas, day | Texas, night | Texas, mix | North, day | North, night | North, mix | Rest, day | Rest, night | Rest, mix |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hail v1 | $1,511.8 M | $1,049.2 M | $1,385.2 M | $1,165.2 M | $806.4 M | $1,067.0 M | $346.6 M | $242.8 M | $318.2 M |
+| Hail v0 (comparison) | $812.5 M | $489.6 M | $724.1 M | $621.9 M | $374.1 M | $554.1 M | $190.6 M | $115.5 M | $170.1 M |
+| Composite (hail v1, wind [P], tornado [P]) | $1,652.6 M | $1,199.7 M | $1,528.6 M | $1,279.5 M | $929.0 M | $1,183.6 M | $373.1 M | $270.7 M | $345.1 M |
+
+Avoided loss of the measures (each on the same events, inside the composite):
+
+| Measure | Texas, day | Texas, night | Texas, mix | North, day | North, night | North, mix | Rest, day | Rest, night | Rest, mix |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 (single) | $696.8 M | $510.7 M | $645.8 M | $534.8 M | $390.9 M | $495.4 M | $161.9 M | $119.7 M | $150.4 M |
+| M1 bound (bound) | $815.0 M | $573.3 M | $748.9 M | $627.1 M | $440.1 M | $575.9 M | $187.9 M | $133.1 M | $172.9 M |
+| M2 (single) | $348.8 M | $244.8 M | $320.3 M | $266.8 M | $187.0 M | $244.9 M | $82.0 M | $57.8 M | $75.4 M |
+| M3 (single) | $249.8 M | $189.7 M | $233.3 M | $192.0 M | $145.5 M | $179.3 M | $57.7 M | $44.2 M | $54.0 M |
+| M3 p0.95 (variant) | $256.1 M | $194.5 M | $239.2 M | $196.9 M | $149.2 M | $183.8 M | $59.2 M | $45.3 M | $55.4 M |
+| M4 (single) | $1,261.7 M | $948.9 M | $1,176.1 M | $968.3 M | $727.3 M | $902.3 M | $293.4 M | $221.7 M | $273.8 M |
+| M4 4.0 (sensitivity) | $1,377.1 M | $996.3 M | $1,272.8 M | $1,055.5 M | $762.6 M | $975.3 M | $321.6 M | $233.7 M | $297.5 M |
+| M5 (single) | $459.8 M | $350.7 M | $430.0 M | $351.8 M | $268.2 M | $328.9 M | $108.1 M | $82.5 M | $101.1 M |
+| M1+M2 (combination) | $860.8 M | $593.6 M | $787.7 M | $658.7 M | $453.3 M | $602.5 M | $202.1 M | $140.3 M | $185.2 M |
+| M1+M3 (combination) | $1,115.2 M | $819.1 M | $1,034.1 M | $857.1 M | $627.5 M | $794.3 M | $258.0 M | $191.6 M | $239.9 M |
+| M2+M4 (combination) | $1,320.9 M | $974.0 M | $1,226.0 M | $1,014.7 M | $747.0 M | $941.4 M | $306.2 M | $227.0 M | $284.6 M |
+| M1+M2+M3+M4 (combination) | $1,466.7 M | $1,032.8 M | $1,347.9 M | $1,129.1 M | $793.4 M | $1,037.2 M | $337.6 M | $239.4 M | $310.7 M |
+
+Check: the daytime conversion run again on bands B3, W, S3 (59 plants, 826 plant-cases) gives the main run's year losses exactly: True (largest relative EAL difference 0); the night run's band libraries equal the main run's. Cases run at night: 14 (v0, v1 and the measures' cases). Run time 12 min (night_share 4 s, night_fit 4 s, catalogue 146 s, environment 5 s, day_check 108 s, night_bands 481 s). Thunderstorm wind is convective only: tropical cyclones are not in the gust fits (S-c), so coastal plants' wind loss leaves out hurricane winds.
+
+## 9. Limits
 
 - **One conversion statewide** [D] S-a: the MESH-to-size conversion fitted on northern, lightning-confirmed pairs is applied to the south (§6 is a check, not a correction).
 - **Tropical cyclones out** [D] S-c: thunderstorm wind is convective only: tropical cyclones are not in the gust fits (S-c), so coastal plants' wind loss leaves out hurricane winds. Most exposed: band S3 (the coast, Houston) and the Lower Valley.
@@ -167,7 +222,7 @@ North reproduction against `data/assets/radar_r_north` (the study area's own run
 - Report 8's sensitivities were not run statewide (`--quick`); the size-conversion range of report 12 is the north's.
 - Regional screening: a cell is about 253 km²; plant losses are screening values, not a site assessment. After this review the Risk tab shows v1, with v0 as the comparison (S-e).
 
-## 9. Rebuild
+## 10. Rebuild
 
 ```sh
 CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r   # the study area first (its files are the reproduction check's reference)
@@ -176,5 +231,7 @@ uv run python -m crc_lab.impacts.composite --area texas   # data/assets/composit
 uv run python -m crc_lab.impacts.measures --area texas    # data/assets/measures_texas/
 uv run python -m crc_lab.impacts.report13                 # this report and its data file
 ```
+
+§8 (R13) needs, before `report13`, `just r13-night`: `CRC_RADAR_AREA=texas uv run python -m crc_lab.radar.night` (data/assets/radar_r_texas/night/), `composite --area texas --night` and `measures --area texas --night` (data/assets/composite_texas_night/, measures_texas_night/); without them §8 says it was not run.
 
 `just statewide` runs the last four. Timings of the statewide Stage R run (s): pairs 120, conversion_and_skill 2, night_check 4, catalogue 100, environment 4, s_a_check 6, simulation 201, loss 8, bands 478.

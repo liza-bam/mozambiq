@@ -91,12 +91,16 @@ def load(path: Path = PARAMETERS) -> dict[str, Any]:
     return doc
 
 
-def use_area(name: str) -> None:
-    """Point this module's and the composite's paths at an area (``AREAS``, ``composite.AREAS``)."""
+def use_area(name: str, night: bool = False) -> None:
+    """Point this module's and the composite's paths at an area (``AREAS``, ``composite.AREAS``); ``night``
+    (R13) as in ``composite.use_area``: the night-conversion run, outputs in ``<out>_night/``."""
     global OUT, CARD, DATA, COMPOSITE_PLANTS, COMPOSITE_SUMMARY
-    composite.use_area(name)
+    composite.use_area(name, night=night)
     p = AREAS[name]
     OUT, CARD, DATA = p["out"], p["card"], p["data"]
+    if night:
+        OUT = OUT.with_name(OUT.name + "_night")
+        CARD, DATA = OUT / "card.md", None
     COMPOSITE_PLANTS = composite.OUT / "plant_composite.parquet"
     COMPOSITE_SUMMARY = composite.OUT / "summary.json"
 
@@ -495,9 +499,14 @@ def main(argv: list[str] | None = None) -> int:
         default="north",
         help="north: the study area (report 12); texas: the statewide run (Stage S, report 13)",
     )
+    ap.add_argument(
+        "--night",
+        action="store_true",
+        help="R13: against the night-conversion composite (components --night) into <out>_night/",
+    )
     a = ap.parse_args(argv)
     root = a.root
-    use_area(a.area)
+    use_area(a.area, night=a.night)
     b = build(root)
     s = summarise(b, root)
     composite.write_parquet_atomic(b["per_plant"], root / OUT / "plant_measures.parquet")

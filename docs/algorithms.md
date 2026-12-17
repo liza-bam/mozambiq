@@ -1370,6 +1370,29 @@ always stowed v1 as references; the v0 grid stays below it. A `statewide` block 
 what the tab states (bands and their regions, synthetic years, the S-a check's shares at the median). Tests check
 the v1 block against `pv_hail_v1` and the main case against the Risk tab's plant curve.
 
+**Night conversion sensitivity (R13, 2026-12-16).** The main case keeps the daytime conversion for every hour
+(R-e). `crc_lab.radar.night` (`just r13-night`, `CRC_RADAR_AREA=texas`) runs the band event sets again with the
+conversion fitted on the night pairs (`pairs.night_pairs`, report 7 §13.3; the calibration area's units, about 110
+pairs) applied to every event; the catalogue, era map, weights, libraries, seed, placements, MESH perturbations and
+probability levels u are the main run's (`events.simulate` draws them before `conv.size`), so only the size
+changes. Only v0, v1 and the cases `measures.json` reads are computed; outputs go to `radar_r_texas/night/`, and
+`composite --night` and `measures --night` read them into `composite_texas_night/` and `measures_texas_night/`
+(main outputs untouched). Before the night run the daytime conversion is run again on bands B3, W and S3 and must
+give the main run's year losses exactly. Night share and mix:
+
+    night pixel-day  = MESH_24h >= 19 mm (<= 127) and MESH_24h > MESH_day(12:00-03:00 UTC) + 0.05 mm
+    night swath      = 8-connected MESH_24h >= 19 mm, >= 4 pixels, cut to the box, whose largest pixel is night
+    f                = night swaths / swaths, Texas box, 2020-10-15 to 2025 (days whose daytime file misses
+                       hours left out)                                                  [I]; north reported beside
+    realistic case   = (1 - f) x day + f x night        (EAL, composite, avoided loss; exact in expectation,
+                                                          since each event takes one conversion or the other)
+
+**Weakness.** Night = "24-hour maximum above the daytime maximum" is a lower bound on night hail, so f is low
+against Wendt & Jirak's about 40% [S]; the night fit rests on about 110 pairs without a lightning rule and is a
+check, not a replacement; all-night is a bound, not a scenario. Code: `radar/night.py` (`night_share`, `mix`),
+`stage_r.run_bands(only=)`, `write_year_losses(out=)`, `write_v1(out=)`, `composite.use_area(night=)`,
+`measures.use_area(night=)`, `report13.night_block` (report 13 §8).
+
 ## What is averaged over what: a summary
 
 | Quantity | Space | Time |

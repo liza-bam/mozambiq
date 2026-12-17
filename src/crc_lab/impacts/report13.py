@@ -27,6 +27,10 @@ RADAR_DATA = Path("docs/reports/8-radar-hail-texas.data.json")
 RADAR = Path("data/assets/radar_r_texas")
 COMPOSITE = Path("data/assets/composite_texas/summary.json")
 MEASURES = Path("data/assets/measures_texas/summary.json")
+#: R13 (night-conversion sensitivity): ``crc_lab.radar.night``, ``composite --night``, ``measures --night``
+NIGHT_RADAR = RADAR / "night"
+COMPOSITE_NIGHT = Path("data/assets/composite_texas_night/summary.json")
+MEASURES_NIGHT = Path("data/assets/measures_texas_night/summary.json")
 ASSETS = Path("data/assets/solar_tx.parquet")
 PUBLISHED = {
     "report10": Path("docs/reports/10-hail-damage-v1.data.json"),
@@ -54,6 +58,80 @@ def rel(a: float | None, b: float | None) -> float | None:
 
 
 # --- collect ---------------------------------------------------------------------------------
+
+
+def mix(day: float, night: float, f: float) -> float:
+    """R13: the realistic case, a share f of events with the night conversion: (1 - f) day + f night
+    (exact in expectation; ``crc_lab.radar.night.mix``)."""
+    from crc_lab.radar.night import mix as _mix
+
+    return _mix(day, night, f)
+
+
+def night_block(
+    r13: dict[str, Any],
+    v1_day: dict[str, Any],
+    v1_night: dict[str, Any],
+    cs_day: dict[str, Any],
+    cs_night: dict[str, Any],
+    ms_day: dict[str, Any],
+    ms_night: dict[str, Any],
+) -> dict[str, Any]:
+    """R13-c: v1 hail, composite and the measures' avoided loss by region under the daytime conversion (main),
+    the night conversion for every event (lower bound) and the mix at f."""
+    f = float(r13["f"]["value"])
+
+    def trio(day: float, night: float) -> dict[str, float]:
+        return {"day": day, "night": night, "mix": mix(day, night, f)}
+
+    def regions(day: dict[str, float], night: dict[str, float]) -> dict[str, dict[str, float]]:
+        return {k: trio(float(day[k]), float(night[k])) for k in ("state", "north", "rest")}
+
+    def comp(s: dict[str, Any]) -> dict[str, float]:
+        return {"state": s["portfolio"]["eal_usd"]} | {
+            k: s["by_region"][k]["eal_usd"] for k in REGIONS
+        }
+
+    def avoided(m: dict[str, Any]) -> dict[str, float]:
+        return {"state": m["avoided_eal_usd"]} | {
+            k: m["by_region"][k]["avoided_eal_usd"] for k in REGIONS
+        }
+
+    night_m = {m["id"]: m for m in ms_night["measures"]}
+    return {
+        "f": r13["f"],
+        "night_share": r13["night_share"],
+        "comparison_wendt_jirak": r13.get("comparison_wendt_jirak"),
+        "conversion_day": r13["conversion_day"],
+        "conversion_night": r13["conversion_night"],
+        "day_check": r13["day_check"],
+        "cases": r13["cases"],
+        "timings_s": r13["timings_s"],
+        "built": r13["built"],
+        "hail_v1": regions(_by_region(v1_day["cases"]["v1"]["by_band"]), _by_region(v1_night["cases"]["v1"]["by_band"])),
+        "hail_v0": regions(_by_region(v1_day["v0"]["by_band"]), _by_region(v1_night["v0"]["by_band"])),
+        "composite": regions(comp(cs_day), comp(cs_night)),
+        "measures": [
+            {"id": m["id"], "label": m["label"], "kind": m["kind"], "avoided_eal_usd": regions(avoided(m), avoided(night_m[m["id"]]))}
+            for m in ms_day["measures"]
+        ],
+    }  # fmt: skip
+
+
+def collect_night(
+    root: Path, v1: dict[str, Any], cs: dict[str, Any], ms: dict[str, Any]
+) -> dict[str, Any] | None:
+    """R13 block from the night run's outputs, or None when they are not built."""
+    paths = (
+        NIGHT_RADAR / "r13.json",
+        NIGHT_RADAR / "v1_loss.json",
+        COMPOSITE_NIGHT,
+        MEASURES_NIGHT,
+    )
+    if not all((root / p).exists() for p in paths):
+        return None
+    r13, v1n, csn, msn = (json.loads((root / p).read_text()) for p in paths)
+    return night_block(r13, v1, v1n, cs, csn, ms, msn) | {"inputs": [str(p) for p in paths]}
 
 
 def _by_region(by_band: dict[str, float]) -> dict[str, float]:
@@ -208,10 +286,121 @@ def collect(root: Path) -> dict[str, Any]:
         "north_reproduction": r["north_reproduction"],
         "s_a_check": r["s_a_check"],
         "timings_s": r["timings_s"],
+        "night": collect_night(root, v1, cs, ms),
     }
 
 
 # --- render ----------------------------------------------------------------------------------
+
+
+def night_short(n: dict[str, Any] | None) -> list[str]:
+    """The R13 line of "In short" (none when the night run is not built)."""
+    if not n:
+        return []
+    v, c = n["hail_v1"]["state"], n["composite"]["state"]
+    return [
+        f"- **Night conversion** (R13, §8, a sensitivity; the main case stays daytime, R-e): v1 statewide {money(v['day'])} by day, "
+        f"{money(v['night'])} with the night fit on every event (lower bound), {money(v['mix'])} at the measured night share f = {n['f']['value']:.3f}; "
+        f"composite {money(c['day'])}, {money(c['night'])}, {money(c['mix'])}."
+    ]
+
+
+def night_section(n: dict[str, Any] | None) -> list[str]:
+    """§8, R13: the night-conversion sensitivity (lower bound and the mix at f)."""
+    head = [
+        "## 8. Sensitivity: the night conversion (R13; added after the review of 2026-12-16, not yet reviewed)",
+        "",
+    ]
+    if not n:
+        return head + [
+            "Not run: the night run's outputs (`just r13-night`) were not found when this report was built.",
+            "",
+        ]
+    f = n["f"]["value"]
+    sh = n["night_share"]["boxes"]
+    dc, nc = n["conversion_day"], n["conversion_night"]
+    np_info = nc.get("night_pairs", {})
+    chk = n["day_check"]
+
+    def share_row(k: str, label: str) -> str:
+        b = sh[k]
+        return (
+            f"| {label} | {b['days']:,} | {b['night_swaths']:,} of {b['swaths']:,} ({pct(b['share_swaths'])}) | "
+            f"{b['night_pixels']:,} of {b['pixels']:,} ({pct(b['share_pixels'])}) | {pct(b['share_pixels_ge29'])} | {pct(b['share_pixels_ge51'])} | "
+            f"{b['days_with_missing_hours']} / {b['days_without_daytime_file']} |"
+        )
+
+    def trio_row(label: str, t: dict[str, dict[str, float]]) -> str:
+        return (
+            f"| {label} | "
+            + " | ".join(
+                f"{money(t[k]['day'])} | {money(t[k]['night'])} | {money(t[k]['mix'])}"
+                for k in ("state", "north", "rest")
+            )
+            + " |"
+        )
+
+    cols = "| {} | Texas, day | Texas, night | Texas, mix | North, day | North, night | North, mix | Rest, day | Rest, night | Rest, mix |"
+    rule = "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+    basis = n["f"]["basis"]
+    used = sh[basis[0]]
+    v1 = n["hail_v1"]["state"]
+    return head + [
+        "The main case keeps the daytime conversion for every hour (decision R-e), so reports 10-12 and the Risk and Methods tabs do not change. "
+        "Here the statewide band event sets are run once more with the conversion fitted on the night pairs (report 7 §13.3) applied to every event: "
+        "the same catalogue, libraries, seed, placements, MESH perturbations and probability levels u, only the conversion swapped "
+        f"(`crc_lab.radar.night`, built {n['built'][:10]}). That is the lower bound \"all hail at night\" [I]. "
+        "The realistic case is the mix (1 − f) × day + f × night, exact in expectation since each event would take one conversion or the other; "
+        "f is the night share of significant swaths [I].",
+        "",
+        f"**f**: in the MRMS years with daytime files ({n['night_share']['period'][0]} to {n['night_share']['period'][1]}), a pixel-day with MESH >= 19 mm is a night pixel when its "
+        "24-hour MESH (12-12 UTC) exceeds its daytime MESH (12:00-03:00 UTC), as the night pairs define it; a swath (8-connected, >= 4 pixels, cut to the box) "
+        "is a night swath when its largest pixel is. Both are lower bounds on night hail (a pixel whose night peak stayed below its day peak counts as day).",
+        "",
+        "| Box | Days | Night swaths | Night pixel-days >= 19 mm | Night share >= 29 mm | Night share >= 51 mm | Days left out: missing hours / no daytime file |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        share_row("north", "North (study area, 31-36.5 N, 93.5-103.1 W)"),
+        share_row("texas", "Texas (25.8-36.5 N, 93.5-106.65 W)"),
+        "",
+        f"Used: **f = {f:.3f}**, the statewide share of swaths ({used['night_swaths']:,} of {used['swaths']:,}) [I]: an event of the event set is one swath, "
+        f"and the plants are statewide; the north (the calibration area) gives {pct(sh['north']['share_swaths'])} of swaths, and the pixel-day shares are "
+        f"{pct(sh['texas']['share_pixels'])} statewide and {pct(sh['north']['share_pixels'])} in the north. "
+        "Wendt & Jirak find about 40% of significant MESH at night [S] (report 7 §13.3); their window and definition differ from ours, which is a lower bound.",
+        "",
+        f"**Night fit beside the day fit** (size at MESH, mm, quantiles 0.1 / 0.25 / 0.5 / 0.75 / 0.9; day {dc['pairs']} pairs, night {nc['pairs']} pairs, "
+        f"from {np_info.get('unit_days_with_night_mesh', '-')} unit-days with night MESH >= 19 mm and {np_info.get('unit_days_with_night_report', '-')} with a night report):",
+        "",
+        "| MESH, mm | Day (main, R-e) | Night (R13) |",
+        "| ---: | --- | --- |",
+        *[
+            f"| {m} | {' / '.join(f'{x:g}' for x in dc['size_at_mesh'][m])} | {' / '.join(f'{x:g}' for x in nc['size_at_mesh'][m])} |"
+            for m in dc["size_at_mesh"]
+        ],
+        "",
+        f"With {nc['pairs']} night pairs the night fit is a check, not a replacement: it bounds the effect, it does not take the daytime conversion's place.",
+        "",
+        f"**Hail, composite and measures** (expected annual loss; mix at f = {f:.3f}). v1 statewide: {money(v1['day'])} by day, {money(v1['night'])} at night "
+        f"({pct(v1['night'] / v1['day'] - 1) if v1['day'] else '-'}), {money(v1['mix'])} mixed.",
+        "",
+        cols.format("Quantity"),
+        rule,
+        trio_row("Hail v1", n["hail_v1"]),
+        trio_row("Hail v0 (comparison)", n["hail_v0"]),
+        trio_row("Composite (hail v1, wind [P], tornado [P])", n["composite"]),
+        "",
+        "Avoided loss of the measures (each on the same events, inside the composite):",
+        "",
+        cols.format("Measure"),
+        rule,
+        *[trio_row(f"{m['id']} ({m['kind']})", m["avoided_eal_usd"]) for m in n["measures"]],
+        "",
+        f"Check: the daytime conversion run again on bands {', '.join(chk['bands'])} ({chk['plants']} plants, {chk['plant_cases_compared']} plant-cases) gives the main run's "
+        f"year losses exactly: {chk['year_losses_equal']} (largest relative EAL difference {sci(chk['max_relative_eal_difference'])}); the night run's band libraries equal the main run's. "
+        f"Cases run at night: {len(n['cases'])} (v0, v1 and the measures' cases). Run time {sum(n['timings_s'].values()) / 60:.0f} min ("
+        + ", ".join(f"{k} {v:,.0f} s" for k, v in n["timings_s"].items())
+        + "). " + WIND_NOTE,
+        "",
+    ]  # fmt: skip
 
 
 def money(x: float | None) -> str:
@@ -284,6 +473,7 @@ def render(d: dict[str, Any], data_path: Path) -> str:
             else ")"
         )
         + " (§6).",
+        *night_short(d.get("night")),
         "",
         "## 1. Bands (S-b)",
         "",
@@ -498,7 +688,8 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "The band event sets depend only on the band's library (swaths centred in the band's domain), the calibration, the band's plants and the seed; "
         "the statewide catalogue window holds the same swaths in those domains.",
         "",
-        "## 8. Limits",
+        *night_section(d.get("night")),
+        "## 9. Limits",
         "",
         "- **One conversion statewide** [D] S-a: the MESH-to-size conversion fitted on northern, lightning-confirmed pairs is applied to the south (§6 is a check, not a correction).",
         f"- **Tropical cyclones out** [D] S-c: {WIND_NOTE[0].lower() + WIND_NOTE[1:]} Most exposed: band S3 (the coast, Houston) and the Lower Valley.",
@@ -509,7 +700,7 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "- Report 8's sensitivities were not run statewide (`--quick`); the size-conversion range of report 12 is the north's.",
         "- Regional screening: a cell is about 253 km²; plant losses are screening values, not a site assessment. After this review the Risk tab shows v1, with v0 as the comparison (S-e).",
         "",
-        "## 9. Rebuild",
+        "## 10. Rebuild",
         "",
         "```sh",
         "CRC_RADAR_AREA=north uv run python -m crc_lab.radar.stage_r   # the study area first (its files are the reproduction check's reference)",
@@ -518,6 +709,9 @@ def render(d: dict[str, Any], data_path: Path) -> str:
         "uv run python -m crc_lab.impacts.measures --area texas    # data/assets/measures_texas/",
         "uv run python -m crc_lab.impacts.report13                 # this report and its data file",
         "```",
+        "",
+        "§8 (R13) needs, before `report13`, `just r13-night`: `CRC_RADAR_AREA=texas uv run python -m crc_lab.radar.night` (data/assets/radar_r_texas/night/), "
+        "`composite --area texas --night` and `measures --area texas --night` (data/assets/composite_texas_night/, measures_texas_night/); without them §8 says it was not run.",
         "",
         "`just statewide` runs the last four. Timings of the statewide Stage R run (s): "
         + ", ".join(f"{k} {v:,.0f}" for k, v in d["timings_s"].items())
