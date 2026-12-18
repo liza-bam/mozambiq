@@ -51,7 +51,7 @@ P1 built (commit on `solar/page`, not on main): page, generator `crc_lab.page_so
 
 | ID | Question | Proposed |
 | --- | --- | --- |
-| P-a | Name | "Texas solar storm risk" (short, says asset and hazards); alternatives "Hail and wind risk to Texas solar", "Texas solar: hail and wind" |
+| P-a (agreed 2026-12-18, Yuri) | Name | "Texas solar storm risk" (short, says asset and hazards); alternatives "Hail and wind risk to Texas solar", "Texas solar: hail and wind" |
 | P-b | Audience of P1 | someone outside the project who reads one page: a client, a colleague, the CRC team; technical terms explained once |
 | P-c | The old page | keep "Texas hail risk" as the map and evidence page, linked from P1; no content moved in P1 |
 | P-d | Figures in the lead | v1 statewide expected annual loss, the composite, and the avoided loss of all four measures together; the night-check mix and v0 shown as ranges under them |
