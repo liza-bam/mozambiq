@@ -1,0 +1,69 @@
+{
+ "url": "http://127.0.0.1:8792/mozambique/story/?still=1",
+ "viewport": [
+  1200,
+  760
+ ],
+ "made": "2026-12-17",
+ "steps": [
+  {
+   "index": 0,
+   "id": "beat-1",
+   "still": "ch1-observed.webp",
+   "alt": "Observed water · 18 Jan 2026 · Chókwè and Guijá"
+  },
+  {
+   "index": 1,
+   "id": "beat-2",
+   "still": "ch2-population.webp",
+   "alt": "People per km² · whole country · about 1 km",
+   "viewport": [
+    800,
+    1040
+   ]
+  },
+  {
+   "index": 2,
+   "id": "beat-3",
+   "still": "ch3-depth.webp",
+   "alt": "Flood depth · 1 in 100 years · whole country",
+   "viewport": [
+    800,
+    1040
+   ]
+  },
+  {
+   "index": 3,
+   "id": "beat-4",
+   "still": "ch4-people.webp",
+   "alt": "People on flooded land · 1 in 100 years · whole country",
+   "viewport": [
+    800,
+    1040
+   ]
+  },
+  {
+   "index": 10,
+   "id": "beat-5-chokwe",
+   "still": "ch5-chokwe.webp",
+   "alt": "Chókwè and Guijá · people and depth · 90 m inside, about 1 km outside"
+  },
+  {
+   "index": 11,
+   "id": "beat-6",
+   "still": "ch6-cropland.webp",
+   "alt": "Cropland on flooded land · 1 in 100 years · whole country",
+   "viewport": [
+    800,
+    1040
+   ]
+  },
+  {
+   "index": 15,
+   "id": "beat-7",
+   "still": "ch7-satellite.webp",
+   "alt": "Model 1 in 10 years vs 18 Jan 2026 · Chókwè and Guijá"
+  }
+ ],
+ "clips": []
+}
