@@ -93,6 +93,24 @@ agrícola de Chókwe, nos primórdios da década 50, pela mão do português Tri
 - Contradicted: 2 (A8b in full; C13 in part, its Xai-Xai half holds).
 - [I]: 1 (beat 1, "near its crest": not supported).
 
+## Rice and floods, quick lookup (18 Dec 2026)
+
+The owner asked for a simple search on which floods harm rice (18 Dec 2026). It was done in the session as a quick
+lookup under the research rule: two open-access papers read in full through NCBI E-utilities. No source for the
+normal depth of standing water in a paddy could be read (the IRRI page refused access); the story says "shallow
+standing water" with no number.
+
+| Id | Claim | Tag | Quote | Source |
+| --- | --- | --- | --- | --- |
+| <a id="F1"></a>F1 | Modern high-yielding rice dies within a week of complete submergence | [S] | "Most higher yielding modern rice varieties die within a week of complete submergence" (Introduction) | Singh, Mackill and Ismail 2014, AoB Plants, [10.1093/aobpla/plu060](https://doi.org/10.1093/aobpla/plu060) |
+| <a id="F2"></a>F2 | Flash floods cover the whole plant for days, up to 2 weeks | [S] | "Flash flooding can cause complete inundation of the entire plant for several days, often for up to 2 weeks" (Introduction) | same |
+| <a id="F3"></a>F3 | Stagnant floods of 25–50 cm lasting weeks can cut yields by up to 83% | [S] review; primary not opened | "water levels can rise between 25 and 50 cm, with some parts of the rice plants still visible above the water. Extended water accumulation can last from a few weeks to several months … causing yield losses of up to 83%, even when the plants are not completely covered by water" (section 2.3) | Oumarou Mahamane et al. 2026, Int. J. Genomics, [10.1155/ijog/7576298](https://doi.org/10.1155/ijog/7576298), citing Kato et al. 2014 |
+
+What it means for the story: a paddy holds shallow water on purpose; harm comes from water that covers the plant
+(dead within about a week for modern varieties) or from deeper water that stays for weeks. The published flood map
+gives depth but not duration; duration comes from the lab's own Chókwè model (M8 writes time above 0.1, 0.5 and
+1.0 m) and enters rice damage in M10.
+
 ## Not checked, not used
 
 R1, R2, R3, R4, R5, R6, R7, R8 (shared rivers), A3 (January 2000 crests), B3 (2013 red alert), B6 (2013

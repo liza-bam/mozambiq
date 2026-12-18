@@ -510,5 +510,53 @@
   "checked": "S",
   "checked_in": "docs/research/mozambique-story-context-checked.md#E4",
   "notes": "P. 8."
+ },
+ {
+  "id": "F1",
+  "claim": "Most higher-yielding modern rice varieties die within a week of complete submergence",
+  "value": "7",
+  "unit": "days (within a week)",
+  "denominator": "modern high-yielding varieties, complete submergence of the whole plant",
+  "title": "Physiological basis of tolerance to complete submergence in rice involves genetic factors in addition to the SUB1 gene",
+  "publisher": "AoB Plants (Singh, Mackill and Ismail), CC BY 4.0",
+  "url": "https://doi.org/10.1093/aobpla/plu060",
+  "published": "2014",
+  "checked_in": "docs/research/mozambique-story-context-checked.md#F1",
+  "notes": "Introduction. Read via NCBI E-utilities (PMC4243076); the PMC web page shows a captcha.",
+  "read_on": "2026-12-18",
+  "via": "fetch",
+  "checked": "S"
+ },
+ {
+  "id": "F2",
+  "claim": "Flash flooding can cover the entire rice plant for several days, often for up to 2 weeks",
+  "value": "2",
+  "unit": "weeks (up to)",
+  "denominator": "flash floods, complete inundation",
+  "title": "Physiological basis of tolerance to complete submergence in rice involves genetic factors in addition to the SUB1 gene",
+  "publisher": "AoB Plants (Singh, Mackill and Ismail), CC BY 4.0",
+  "url": "https://doi.org/10.1093/aobpla/plu060",
+  "published": "2014",
+  "checked_in": "docs/research/mozambique-story-context-checked.md#F2",
+  "notes": "Introduction.",
+  "read_on": "2026-12-18",
+  "via": "fetch",
+  "checked": "S"
+ },
+ {
+  "id": "F3",
+  "claim": "In stagnant flooding, water 25 to 50 cm deep that leaves part of the plant above water and lasts weeks to months can cut rice yields by up to 83%",
+  "value": "83",
+  "unit": "% yield loss (up to)",
+  "denominator": "stagnant flooding, partial submergence",
+  "title": "Exploring Flooding Challenges, Causes, and Mitigation Strategies in Rice",
+  "publisher": "International Journal of Genomics (Oumarou Mahamane et al.), CC BY 4.0",
+  "url": "https://doi.org/10.1155/ijog/7576298",
+  "published": "2026",
+  "checked_in": "docs/research/mozambique-story-context-checked.md#F3",
+  "notes": "Section 2.3, citing Kato et al. 2014 for the 83%. A review; the primary study was not opened. Read via NCBI E-utilities (PMC13051865).",
+  "read_on": "2026-12-18",
+  "via": "fetch",
+  "checked": "S"
  }
 ]

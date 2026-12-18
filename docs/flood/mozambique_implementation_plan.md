@@ -276,6 +276,15 @@ Added 17 Dec 2026 at the owner's request; not to be worked on until the owner st
 **Fallback:** if no open source gives flow changes for the Limpopo, stop and ask; do not derive them from rainfall alone without the owner's decision.\
 **Cut:** the page chapter; then the second scenario.
 
+
+## M15 (proposed, waits on research): Coastal and cyclone-surge flooding (not sized)
+
+Added 18 Dec 2026 at the owner's request. It is not in scope until the research says coastal flooding matters.
+Step 0 is the research brief `docs/research/mozambique-coastal-research-prompts.md`, for Claude Research, then a
+checked note. If the verdict is yes, this stage is written out (likely candidates: storm surge and extreme sea levels
+from open global datasets at the main coastal cities, combined river and surge flooding at the Limpopo mouth with Xai-Xai
+(Q6), and sea-level rise through CRC as in the Brooklyn coastal work) and sized with the owner. Until then the story
+names river floods as the hazard studied and coastal floods as a question being looked into.
 ---
 
 ## Definition of done
