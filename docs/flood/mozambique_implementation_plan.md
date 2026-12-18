@@ -276,6 +276,52 @@ Added 17 Dec 2026 at the owner's request; not to be worked on until the owner st
 **Fallback:** if no open source gives flow changes for the Limpopo, stop and ask; do not derive them from rainfall alone without the owner's decision.\
 **Cut:** the page chapter; then the second scenario.
 
+
+## M15 (later, not started): Coastal flooding and its damage, Beira first (not sized)
+
+Added 18 Dec 2026 at the owner's request ("lets first find out if it is an issue"), and written out the same day once
+the research came back: the owner asked to plan coastal damage work beside the river work. Evidence:
+`docs/research/mozambique-coastal-checked.md` (40 of 50 statements read at source).
+
+**Why.** Nationally coastal flooding is smaller than river flooding: the World Bank profile models about US$70 million
+a year of surge damage to buildings against about US$500 million for river floods (V1, V2; different hazard models,
+so an order of magnitude only). Locally it is not: around Beira and the Púnguè and Búzi estuary mouths the sea is the
+largest flood risk (V11, V12); the five worst of 11,845 synthetic cyclones in Benito et al. 2024 all land near Beira
+(V9); and for schools the sea is the larger driver nationally (43% against 37%, V14). Chókwè needs no coastal input
+(V18, inference); Xai-Xai is at most a boundary sensitivity (V23).
+
+**Scope.** A coastal module for Beira and the Púnguè and Búzi mouths: hazard and damage, with the tools of M7 to M10
+(SFINCS, CRC `Dataset.from_raster`, the same asset tables and damage functions). Quelimane second, without
+validation data. Not in scope: the whole coast, wave run-up, erosion.
+
+**Steps**
+
+1. Tests first: a still-water test where a fixed sea level floods exactly the cells below it; a storm tide series
+   whose peak equals the COAST-RP return level at its point; damage in a hand-computed building at a coastal depth.
+2. Data, each with a data card: COAST-RP v2 storm tide return levels (CC BY 4.0, D1); CoDEC or GTSM tide and
+   non-cyclone surge (CC BY 4.0, D3, D4); DeltaDTM v1.1 terrain below 10 m (CC BY 4.0, D6; not FABDEM); the Idai
+   high-water marks (Nederhoff 2024, E5) and a Sentinel-1 extent for validation. Tide-gauge records only if their
+   terms allow (D8).
+3. Model: a SFINCS domain around Beira, forced at sea by storm-tide hydrographs and upstream by GloFAS flows on the
+   Púnguè and Búzi (as in M7). Compound runs, sea alone and river alone, so the share of each driver is reported.
+4. Check against Idai 2019: the two high-water marks (2.9 m above mean sea level on the open coast, 3.6 m in the
+   estuary) and the satellite extent; Idai came at neap tide (E6), so also a spring-tide variant as a what-if.
+5. Return-period maps (storm tide plus river) loaded into CRC; a running maximum per cell, as in M10.
+6. Damage: buildings, people, cropland and roads with the M10 damage functions; expected annual damage and the Idai
+   event loss; the sea's share and the river's share side by side, and set against the World Bank national figures
+   (V1, V2) as a check of order, not a target.
+7. Sea-level rise as a what-if: the storm-tide maps raised by the CCKP projections (0.24 m by 2050 and 0.75 m by
+   2100 under SSP3-7.0, S2); the location of that projection is not known (S4), so it is labelled national.
+8. Story: a coastal chapter, Beira at Idai, built like the Chókwè chapters; every outside fact through the ledger.
+
+**Pass:** tests pass; Idai marks reproduced within the stated error of the terrain (DeltaDTM MAE 0.43 m) or the miss
+explained; damage table by driver complete.\
+**Fallback:** COAST-RP does not resolve the Pungwe mouth: use the nearest coastal point and say so.\
+**Cut:** Quelimane; then the sea-level what-if; then roads.\
+**Before it starts:** a research prompt for the open questions in the checked note (the Deltares 2017 coastal
+hazard data, the raw Idai marks, tide-gauge terms) and a sizing with the owner. It follows M10, so that the damage
+functions exist.
+
 ---
 
 ## Definition of done

@@ -1,6 +1,6 @@
 // Mozambique river flood story, illustrated: renders the shared words (../story-text.html, via ../story-text.js) as a
 // plain article, with the stills listed in media/media.json (capture-stills.mjs): one calm map per chapter, on the
-// chapter's first step; the other steps are text only. No scroll engine, no map library. Interactive-only parts of the
+// step that carries the chapter's point (matched by step id); the other steps are text only. No scroll engine, no map library. Interactive-only parts of the
 // cards ("Try this", place buttons, clickable bars) are left out, their values are in the tables; a step without a
 // picture also drops its map key and its "About this figure" note. A clip is played muted, looped and inline, paused
 // under reduced motion, if media.json lists one.
@@ -22,9 +22,11 @@
   const video = (c) => `<div class="clip"><video muted loop playsinline preload="metadata" ${reduced ? "" : "autoplay"} poster="media/${esc(c.poster)}" aria-label="${esc(c.alt)}">`
     + `<source src="media/${esc(c.file)}" type="video/mp4"></video>`
     + `<button type="button" class="clip-toggle" aria-pressed="${reduced}">${reduced ? "Play" : "Pause"}</button></div>`;
-  const stillOf = (i) => media.steps.find((x) => x.index === i);
-  const figure = (i) => {
-    const s = stillOf(i), c = clipFor(i);
+  // a still belongs to the step with its id (so a version with other steps, ?places=long, keeps the right pictures),
+  // or to its index when it has no id
+  const stillOf = (step, i) => media.steps.find((x) => (x.id ? x.id === step.id : x.index === i));
+  const figure = (step, i) => {
+    const s = stillOf(step, i), c = clipFor(i);
     if (!s && !c) return "";
     const [w, h] = (s && s.viewport) || media.viewport;
     const inner = c ? video(c) : `<img src="media/${esc(s.still)}" alt="Map: ${esc(s.alt)}" width="${w}" height="${h}" loading="lazy">`;
@@ -45,11 +47,11 @@
     sec.dataset.step = String(i);
     sec.append(...step.querySelector(".scrolly-card").childNodes);
     for (const el of sec.querySelectorAll(".try, .places, #bars, #province-bars")) el.remove();
-    if (!stillOf(i) && !clipFor(i)) for (const el of sec.querySelectorAll("ul.key, .minikey, .chips, details.caption")) el.remove();
+    if (!stillOf(step, i) && !clipFor(i)) for (const el of sec.querySelectorAll("ul.key, .minikey, .chips, details.caption")) el.remove();
     const k = sec.querySelector(".kicker");
     if (k) { if (k.textContent === kicker) k.remove(); else kicker = k.textContent; }
     const before = sec.querySelector("ul.key, .chips, ul.tiles, details.caption, details.values, details.context");
-    const fig = document.createRange().createContextualFragment(figure(i));
+    const fig = document.createRange().createContextualFragment(figure(step, i));
     if (before) before.before(fig); else sec.append(fig);
     article.append(sec);
   });

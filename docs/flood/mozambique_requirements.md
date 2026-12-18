@@ -323,6 +323,7 @@ Rules:
 | ML transfer: pretrained satellite segmentation on 2026 scenes; thresholding inundation baseline; emulator trained on M8 runs, graph-network first | M12 | 50 to 55 | Later |
 | Multi-site event set by conditional exceedance on reanalysis flow; pooled reforecasts for the tail; AEP and OEP curves; optional Oasis-format export | M13 | 60 to 70 | Later |
 | Climate storylines with stated disagreement between projections | M14 | 15 to 25 | Later; steps in the plan, not started |
+| Coastal flooding and its damage at Beira and the Púnguè and Búzi mouths, then Quelimane (research checked 18 Dec 2026: smaller than river floods nationally, the largest flood risk around Beira) | M15 | not sized | Later; steps in the plan, after M10 |
 | Probabilistic dike breach with fragility functions | after M9 | not sized | Later; needs geotechnical data |
 
 ## 14. Evidence used to set these requirements

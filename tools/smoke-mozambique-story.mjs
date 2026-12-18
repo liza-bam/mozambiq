@@ -99,14 +99,20 @@ await shot("story-hero-1440");
 }
 // 3. beats: each step's layers (state and map after the fade), its place, its period
 const STEPS = await ev("document.querySelectorAll('.scrolly-step').length");
-check("17 scroll steps in beats 1 to 7", STEPS === 17, STEPS);
+check("18 scroll steps in chapters 1 to 9 (three in The project, two in Places)", STEPS === 18, STEPS);
+// steps by id, so the checks below follow the order of story-text.html
+const IDS = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.scrolly-step')].map((s) => s.id))"));
+const AT = (id) => IDS.indexOf(id);
 check("seven return-period bars of people", (await ev("document.querySelectorAll('#bars button').length")) === RPS.length && RPS.length === 7);
-const WANT = { observed: ["observed-2026", "coverage-2026"], population: ["population"], depth: ["depth-country", "water-country"], people: ["extent", "people-cells"],
+const WANT = { project: ["ring-chokwe", "ring-chokwe-label"], "project-extent": ["extent", "ring-chokwe", "ring-chokwe-label"],
+  places: ["extent", "people-cells", "ring-place", "ring-place-label"], observed: ["observed-2026", "coverage-2026"], population: ["population"], depth: ["depth-country", "water-country"], people: ["extent", "people-cells"],
   provinces: ["provinces-fill"], crop: ["extent", "crop-cells"], screen: ["extent", "rice-screen-country"], "screen-chokwe": ["rice-screen-chokwe", "chokwe-box"],
   "screen-observed": ["rice-screen-chokwe", "observed-2026", "coverage-2026"], satellite: ["satellite", "water-chokwe", "chokwe-box"] };
 const mapOk = await ev("!!window.__mozambiqueStory.map() && !!window.__mozambiqueStory.map().getLayer('people-cells')");
 check("the map drew the story layers", mapOk);
-const order = []; const shots = { 0: "beat1", 1: "beat2", 2: "beat3", 3: "beat4", 5: "beat4-bars", 6: "beat4-provinces", 7: "beat5-place1", 10: "beat5-chokwe", 11: "beat6", 12: "beat6-screen", 14: "beat6-observed", 15: "beat7", 16: "beat7-scores" };
+const order = []; const shots = Object.fromEntries([["beat-0", "ch1-project"], ["beat-0b", "ch1-hazard"], ["beat-0c", "ch1-sea"], ["beat-1", "ch2"], ["beat-2", "ch3"], ["beat-3", "ch4"], ["beat-4", "ch5"],
+  ["beat-4-bars", "ch5-bars"], ["beat-4b", "ch5-provinces"], ["beat-5-short", "ch6-places"], ["beat-5-chokwe", "ch6-chokwe"], ["beat-6", "ch7"], ["beat-6-screen", "ch7-screen"],
+  ["beat-6-observed", "ch7-observed"], ["beat-7", "ch8"], ["beat-7-scores", "ch8-scores"]].map(([id, n]) => [AT(id), n]));
 for (let i = 0; i < STEPS; i++) {
   await toStep(i);
   order.push(await ev("document.body.dataset.step"));
@@ -121,15 +127,16 @@ for (let i = 0; i < STEPS; i++) {
     check(`step ${i}: after the fade the map shows exactly those layers`, extra.length === 0 && missing.length === 0, { extra, missing });
   }
   if (shots[i]) await shot(`story-${shots[i]}-1440`);
-  if (i === 6) {
+  if (i === AT("beat-4b")) {
     const names = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#province-bars button')].map((b) => b.dataset.name))"));
     check("one bar per province, largest first, as in meta.json", JSON.stringify(names) === JSON.stringify(ST.provinces.ranked.map((r) => r.name)), names);
   }
-  if (i >= 7 && i <= 9) {
-    const p = ST.hotspots.places[i - 7];
-    check(`place ${p.rank}: the heading names ${p.name} and its people from meta.json`, (await ev(`document.querySelectorAll('.scrolly-step')[${i}].querySelector('.hot-title').textContent`)).includes(p.district) && (await ev(`document.querySelectorAll('.scrolly-step')[${i}].textContent`)).includes(p.people.toLocaleString("en-GB")));
+  if (i === AT("beat-5-short")) {
+    check("places: the step comes right before Chókwè", IDS[i + 1] === "beat-5-chokwe", IDS[i + 1]);
+    const items = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#beat-5-short .place-list li')].map((li) => li.textContent))"));
+    check("places: the list names each place with its people from meta.json", items.length === ST.hotspots.places.length && ST.hotspots.places.every((p, k) => items[k].includes(p.name) && items[k].includes(p.people.toLocaleString("en-GB"))), items);
   }
-  if (i === 15 && META.satellite) check("beat 7 states the M3 score from meta.json", (await ev("document.getElementById('sat-text').textContent")).includes(META.satellite.scores.csi.toFixed(2)));
+  if (i === AT("beat-7") && META.satellite) check("beat 7 states the M3 score from meta.json", (await ev("document.getElementById('sat-text').textContent")).includes(META.satellite.scores.csi.toFixed(2)));
 }
 check(`the active step follows 0..${STEPS - 1} in order`, order.join() === [...Array(STEPS).keys()].join(), order);
 // 4. the people bars, captions, Try this
@@ -138,8 +145,8 @@ check("Read the chart values: people per return period from meta.json", JSON.str
 const caps = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('details.caption .cap')].map((c) => c.textContent))"));
 check("every figure has its About this figure note, with no reference list in it (no Source: line, no ↗ link)", caps.length >= 10 && caps.every((c) => !c.includes("Source:") && !c.includes("↗")), caps.filter((c) => c.includes("Source:") || c.includes("↗")).map((c) => c.slice(0, 60)));
 const kick = (sel) => `JSON.stringify([...new Set([...document.querySelectorAll('${sel}')].map((t) => (t.closest('.scrolly-card, section') .querySelector('.kicker') || {}).textContent?.split(' · ')[0]))])`;
-const tries = JSON.parse(await ev(kick(".try"))), chapters = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `Chapter ${n}`);
-check("every chapter 1 to 8 has a Try this line", chapters.every((c) => tries.includes(c)), tries);
+const tries = JSON.parse(await ev(kick(".try"))), chapters = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `Chapter ${n}`);
+check("every chapter 1 to 9 has a Try this line", chapters.every((c) => tries.includes(c)), tries);
 check("the shown event is one of three, the others named", (await ev("document.querySelectorAll('#event-chips .chip').length")) === ST.events_summary.count && (await ev("document.querySelectorAll('#event-tabs .chip').length")) === ST.events_summary.count);
 // 5. beat 8: limits; the end: no reference lists, one credits line, then the link to Climate Risk Commons last
 check("every limitation is printed", (await ev("document.querySelectorAll('#limits li').length")) === META.limitations.length);
@@ -164,7 +171,7 @@ for (const [w, h] of [[390, 844], [320, 780]]) {
   const overflow = await ev("document.documentElement.scrollWidth - document.documentElement.clientWidth");
   check(`no sideways scroll of the page at ${w} px`, overflow <= 0, overflow);
   const tall = [];
-  for (let i = 0; i < STEPS; i++) { await toStep(i); const r = JSON.parse(await ev("JSON.stringify((() => { const c = document.querySelector('.scrolly-step.is-active .scrolly-card'); return c ? c.getBoundingClientRect().height / innerHeight : null; })())")); if (r == null || r > 0.75) tall.push([i, r]); if (i === 15) await shot(`story-beat7-${w}`); if (i === 3) await shot(`story-beat4-${w}`); }
+  for (let i = 0; i < STEPS; i++) { await toStep(i); const r = JSON.parse(await ev("JSON.stringify((() => { const c = document.querySelector('.scrolly-step.is-active .scrolly-card'); return c ? c.getBoundingClientRect().height / innerHeight : null; })())")); if (r == null || r > 0.75) tall.push([i, r]); if (i === AT("beat-7")) await shot(`story-ch8-${w}`); if (i === AT("beat-3")) await shot(`story-ch4-${w}`); if (i === AT("beat-0")) await shot(`story-ch1-${w}`); }
   check(`at ${w} px no card is over 75% of the screen`, tall.length === 0, tall);
 }
 // 8. reduced motion: the camera jumps and layers switch without a fade
@@ -175,7 +182,7 @@ await ev("document.getElementById('hero-pause').click()"); await sleep(300);
 const held = await heroSrc(); await sleep((await ev("window.__mozambiqueStory.heroFrameMs")) * 1.5);
 check("Pause holds the image", !(await ev("window.__mozambiqueStory.hero.playing")) && (await heroSrc()) === held && (await ev("document.getElementById('hero-pause').textContent")) === "Play");
 if (mapOk) {
-  await toStep(1);
+  await toStep(AT("beat-2"));
   check("under reduced motion the layers switch without a fade", (await ev("window.__mozambiqueStory.map().getPaintProperty('population', 'raster-opacity-transition').duration")) === 0);
 }
 await send("Emulation.setEmulatedMedia", { features: [] });
@@ -210,6 +217,28 @@ await send("Emulation.setEmulatedMedia", { features: [] });
   await size(390, 844); await open(ILL);
   check("illustrated: no sideways scroll at 390 px", (await ev("document.documentElement.scrollWidth - document.documentElement.clientWidth")) <= 0);
   await shot("illustrated-390");
+}
+// 10. ?places=long (the first version): one step per place, then Chókwè
+{
+  const LONG = `${URL}${URL.includes("?") ? "&" : "?"}places=long`;
+  await size(1440, 900); await open(LONG);
+  const n = await ev("document.querySelectorAll('.scrolly-step').length");
+  check("?places=long: 20 scroll steps (four in Places)", n === 20, n);
+  const ids = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.scrolly-step')].map((s) => s.id))"));
+  const first = ids.indexOf("beat-5");
+  check("?places=long: three place steps, then Chókwè", first > 0 && ids[first + 3] === "beat-5-chokwe", ids);
+  for (let k = 0; k < 3; k++) {
+    const i = first + k, p = ST.hotspots.places[k];
+    await toStep(i);
+    const st = JSON.parse(await ev("JSON.stringify(window.__mozambiqueStory.state)"));
+    check(`?places=long: place ${p.rank} shows hotspot ${p.rank}`, st.place === `hotspot-${p.rank}` && JSON.stringify(st.visible) === JSON.stringify([`hotspot-${p.rank}-frame`, `hotspot-${p.rank}`]), st);
+    check(`?places=long: place ${p.rank}: the heading names ${p.name} and its people from meta.json`, (await ev(`document.querySelectorAll('.scrolly-step')[${i}].querySelector('.hot-title').textContent`)).includes(p.district) && (await ev(`document.querySelectorAll('.scrolly-step')[${i}].textContent`)).includes(p.people.toLocaleString("en-GB")));
+    if (k === 0) await shot("story-long-place1-1440");
+  }
+  check("?places=long: place buttons", (await ev("document.querySelectorAll('.places').length")) > 0);
+  await open(new globalThis.URL(`illustrated/?places=long`, URL).href);
+  check("?places=long: the illustrated article follows the flag (20 sections, no list of the places)", (await ev("document.querySelectorAll('section.beat').length")) === 20 && (await ev("document.querySelectorAll('.place-list li').length")) === 0);
+  check("illustrated: the shared header marks Illustrated", (await ev("document.querySelector('.pages a[aria-current]')?.textContent")) === "Illustrated");
 }
 check("no console messages or script errors", messages.length === 0, messages);
 ws.close(); chrome.kill();
