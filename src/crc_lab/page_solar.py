@@ -23,6 +23,10 @@ page: the statewide break-even over 15 and 30 years is the 20-year break-even of
 by the ratio of the 7% annuity factors of report 12 (break-even = avoided loss x annuity factor /
 capacity, linear in the factor), and "pays" means every sourced cost's upper end is below the
 15-year break-even. The page is a draft until it has been reviewed.
+
+The same run writes ``site/solar/data/story.json`` for the story at ``site/solar/story/`` (plan
+Stage T): every figure the story shows, from the same inputs plus ``site/data/assets/curves.json``
+(see ``story``). ``--check`` compares both files.
 """
 
 from __future__ import annotations
@@ -706,12 +710,247 @@ def build(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------------------------
+# The story (plan Stage T): site/solar/story/, a scrolling story that teaches a reader to use
+# Results, Map and evidence, and Methods. Its figures are all in story.json, read here from the
+# same committed inputs plus site/data/assets/curves.json; the page formats them and computes
+# nothing. Arithmetic done here, named in the story: the shares of the loss by region, the
+# ratio of radar to storm-report loss in the north, the class of each plant (plants.json's own
+# breaks), and which band and measure are largest.
+
+STORY_OUT = Path("site/solar/data/story.json")
+STORY_QUESTION = (
+    "What do hail and wind cost Texas solar plants, and how do you read the answer here?"
+)
+CURVES = Path("site/data/assets/curves.json")
+#: the glass classes of the v1 curves, as the Methods tab names them (site/hail/methods.js)
+GLASS_LABELS = {
+    "glass_glass_2_0": "2.0 mm glass-glass (plants from 2021)",
+    "glass_backsheet_3_2": "3.2 mm glass, backsheet (older plants)",
+    "glass_glass_3_2_2_0": "3.2/2.0 mm glass-glass (thicker glass, measure M4)",
+    "glass_glass_4_0": "4.0 mm glass (measure M4, sensitivity)",
+}
+#: v1 stow directions in plain words
+DIRECTIONS = {
+    "uniform": "any direction to the wind",
+    "sheltered_side": "sheltered side to the wind",
+    "away": "face turned away from the wind",
+}
+#: the plant fields the story's map reads, in the order of each row
+PLANT_FIELDS = ["id", "name", "lon", "lat", "value_usd", "v1_usd", "band"]
+NORTH_FIELDS = ["id", "reports_eal_usd", "reports_corrected_eal_usd", "radar_v0_eal_usd"]
+
+
+def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Every figure the story shows, each block with the file it comes from."""
+    d = load(root)
+    res = results if results is not None else build(root)
+    curves = json.loads((root / CURVES).read_text(encoding="utf-8"))
+    plants = d["plants"]
+    measure = next(m for m in plants["measures"] if m["id"] == "v1_usd")
+    rows = [
+        [p["id"], p["name"], p["lon"], p["lat"], p["value"], p["v1_usd"], p["band"]]
+        for p in plants["plants"]
+    ]
+    pick = max(plants["plants"], key=lambda p: p["v1_usd"])
+    src_plants = PLANTS.as_posix()
+    src13 = f"docs/reports/{FILES['r13']}"
+    src8 = f"docs/reports/{FILES['r8n']}"
+
+    # chapter 4: the northern study area, loss from storm reports against radar (curve v0)
+    r8n = d["r8n"]
+    reports = {p["asset_id"]: p for p in r8n["loss"]["per_plant"]}
+    radar = {p["asset_id"]: p for p in r8n["bands"]["per_plant"]}
+    north_rows = [
+        [
+            k,
+            reports[k]["reports_eal_usd"],
+            reports[k]["reports_corrected_eal_usd"],
+            radar[k]["radar_eal_usd"],
+        ]
+        for k in reports
+    ]
+    north_reports = r8n["loss"]["reports_eal_usd"]
+    north_corrected = r8n["loss"]["reports_corrected_eal_usd"]
+    north_radar = r8n["bands"]["radar_eal_usd"]
+
+    # chapter 5: damage curves v1
+    v1 = curves["v1"]
+    main = v1["main"]
+    stow = v1["stow_chances"]
+
+    # chapter 6: where the loss sits
+    regions_ = res["regions"]
+    state_eal = sum(r["eal_usd"] for r in regions_.values())
+    top_region = max(regions_, key=lambda k: regions_[k]["eal_usd"])
+    top_band = max(res["bands"], key=lambda b: b["eal_usd"])
+    hz = {h["id"]: h for h in res["hazards"]}
+    placeholder_share = sum(h["share"] for h in res["hazards"] if h["tag"] == "[P]")
+
+    # chapter 7: break-even of the main measures
+    ms = res["measures"]
+    main_rows = [m for m in ms["rows"] if m["main"]]
+    singles = [m for m in main_rows if m["kind"] == "single"]
+    top_single = max(singles, key=lambda m: m["break_even_c_per_w_ac"]["20"])
+    paying = [m["id"] for m in main_rows if m["pays"]]
+    costed = [m["id"] for m in main_rows if m["costs"]]
+
+    lead_by = {f["id"]: f for f in res["lead"]}
+    return {
+        "generated_by": "python -m crc_lab.page_solar",
+        "title": res["title"],
+        "question": STORY_QUESTION,
+        "draft": res["draft"],
+        "label": res["label"],
+        "data_as_of": res["data_as_of"],
+        "versions": res["versions"],
+        "inputs": res["inputs"] + [CURVES.as_posix()],
+        "answer": {"text": res["answer"], "source": "site/solar/data/results.json (answer)"},
+        "portfolio": {**res["portfolio"], "source": src_plants},
+        "lead": {"figures": res["lead"], "source": src13},
+        "headline": {
+            "what": lead_by["composite"]["label"],
+            "value": lead_by["composite"]["value"],
+            "tag": lead_by["composite"].get("tag"),
+            "source": src13,
+        },
+        "plants": {
+            "fields": PLANT_FIELDS,
+            "rows": rows,
+            "breaks_musd": measure["breaks"],
+            "measure": measure["label"],
+            "periods": plants["periods"],
+            "source": src_plants,
+        },
+        "pick": {
+            "id": pick["id"],
+            "name": pick["name"],
+            "county": pick["county"],
+            "lon": pick["lon"],
+            "lat": pick["lat"],
+            "mw": pick["mw"],
+            "year": pick["year"],
+            "mount": pick["mount"],
+            "glass": pick["glass"],
+            "band": pick["band"],
+            "value_usd": pick["value"],
+            "v1_usd": pick["v1_usd"],
+            "v1_ratio": pick["v1_ratio"],
+            "v1_100_usd": pick["v1_100_usd"],
+            "v0r_usd": pick["v0r_usd"],
+            "comp_usd": pick["comp_usd"],
+            "why": "the plant with the largest expected hail loss a year (v1)",
+            "source": src_plants,
+        },
+        "north": {
+            "label": r8n["area_label"],
+            "plants": len(north_rows),
+            "value_usd": r8n["loss"]["portfolio_value_usd"],
+            "fields": NORTH_FIELDS,
+            "rows": north_rows,
+            "reports_eal_usd": north_reports,
+            "reports_corrected_eal_usd": north_corrected,
+            "radar_v0_eal_usd": north_radar,
+            "ratio_radar_to_reports": north_radar / north_reports,
+            "ratio_radar_to_corrected": north_radar / north_corrected,
+            "synthetic_years": r8n["event_set"]["synthetic_years"],
+            "mrms_years": r8n["event_set"]["mrms_years"],
+            "report_years": plants["periods"]["reports"],
+            "source": src8,
+        },
+        "curves": {
+            "d_mm": curves["d_mm"],
+            "main": main,
+            "stow_chances": stow,
+            "main_stow_index": stow.index(main["p_stow"]),
+            "glass": [
+                {"id": k, "label": GLASS_LABELS.get(k, k), "tag": tag(g["tag"])}
+                for k, g in v1["glass"].items()
+            ],
+            "directions": [{"id": k, "label": DIRECTIONS.get(k, k)} for k in v1["directions"]],
+            "plant": v1["plant"],
+            "stow_tilt_deg": v1["stow_tilt_deg"],
+            "module_cost_share": v1["module_cost_share"],
+            "curve_id": v1["curve_id"],
+            "as_of": v1["as_of"],
+            "source": CURVES.as_posix(),
+        },
+        "where": {
+            "bands": res["bands"],
+            "regions": regions_,
+            "top_region": top_region,
+            "top_region_share": regions_[top_region]["eal_usd"] / state_eal,
+            "top_band": top_band["band"],
+            "hazards": res["hazards"],
+            "hail_share": hz["hail"]["share"],
+            "placeholder_share": placeholder_share,
+            "source": src13,
+        },
+        "measures": {
+            "rate": ms["rate"],
+            "rate_tag": ms["rate_tag"],
+            "lives": ms["lives"],
+            "lives_tag": ms["lives_tag"],
+            "unit": ms["unit"],
+            "rows": [
+                {
+                    k: m[k]
+                    for k in (
+                        "id",
+                        "label",
+                        "kind",
+                        "avoided_eal_usd",
+                        "break_even_c_per_w_ac",
+                        "costs",
+                        "pays",
+                    )
+                }
+                for m in main_rows
+            ],
+            "top_single": top_single["id"],
+            "paying": paying,
+            "costed": costed,
+            "source": f"{src13}, docs/reports/{FILES['r12']}",
+        },
+        "tags": {"meanings": res["tags"], "source": f"docs/reports/{FILES['r10']}"},
+        "standing": {**res["standing"], "source": "site/solar/data/results.json (standing)"},
+        "next": {"items": res["next"], "source": "site/solar/data/results.json (next)"},
+        "links": {
+            "results": "../",
+            "results_where": "../#where",
+            "results_measures": "../#measures",
+            "results_stand": "../#stand",
+            "results_next": "../#next",
+            "risk": "../../hail/#tab=risk",
+            "plant": f"../../hail/#tab=risk&plant={pick['id']}",
+            "evidence": "../../hail/#tab=evidence",
+            "methods": "../../hail/#tab=methods",
+            "status": res["links"]["status"],
+            "algorithms": res["links"]["algorithms"],
+        },
+    }
+
+
+def render_story(root: Path = ROOT, results: dict[str, Any] | None = None) -> str:
+    return json.dumps(story(root, results), indent=1, ensure_ascii=False) + "\n"
+
+
 def render(root: Path = ROOT) -> str:
     return json.dumps(build(root), indent=1, ensure_ascii=False) + "\n"
 
 
 #: the page's files; results.json is also compared with what `render` writes now
-PAGE_FILES = ("solar/index.html", "solar/solar.js", "solar/solar.css", "solar/data/results.json")
+PAGE_FILES = (
+    "solar/index.html",
+    "solar/solar.js",
+    "solar/solar.css",
+    "solar/data/results.json",
+    "solar/story/index.html",
+    "solar/story/story-text.html",
+    "solar/story/story.js",
+    "solar/story/story.css",
+    "solar/data/story.json",
+)
 #: what `render` raises on a missing or malformed input
 RENDER_ERRORS = (KeyError, ValueError, StopIteration, FileNotFoundError, TypeError, IndexError)
 
@@ -723,30 +962,38 @@ def faults(root: Path = ROOT) -> list[str]:
     if found:
         return found
     try:
-        text = render(root)
+        results = build(root)
+        texts = {
+            OUT: json.dumps(results, indent=1, ensure_ascii=False) + "\n",
+            STORY_OUT: render_story(root, results),
+        }
     except RENDER_ERRORS as error:
         return [
             f"solar: cannot be generated from committed files ({type(error).__name__}: {error})"
         ]
-    if (root / OUT).read_text(encoding="utf-8") != text:
-        found.append(
-            "stale: site/solar/data/results.json differs from what "
-            "`python -m crc_lab.page_solar` writes now"
-        )
+    for out, text in texts.items():
+        if (root / out).read_text(encoding="utf-8") != text:
+            found.append(
+                f"stale: {out.as_posix()} differs from what "
+                "`python -m crc_lab.page_solar` writes now"
+            )
     return found
 
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
-    """Write results.json, or with --check (CI, ``just site-hail``) only compare it."""
+    """Write results.json and story.json; with --check (CI, ``just site-hail``) only compare."""
     if "--check" in (sys.argv[1:] if argv is None else argv):
         found = faults(root)
         for fault in found:
             print(fault)
         if not found:
-            print(f"{TITLE}: results page complete and current")
+            print(f"{TITLE}: results page and story complete and current")
         return 1 if found else 0
-    write_text_atomic(root / OUT, render(root))
+    results = build(root)
+    write_text_atomic(root / OUT, json.dumps(results, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {OUT}")
+    write_text_atomic(root / STORY_OUT, render_story(root, results))
+    print(f"wrote {STORY_OUT}")
     return 0
 
 

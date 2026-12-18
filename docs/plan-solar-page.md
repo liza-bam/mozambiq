@@ -47,6 +47,12 @@ P1 built (commit on `solar/page`, not on main): page, generator `crc_lab.page_so
 `site-header.js` change, while the CDN dropped connections, so it was not settled whether the header's link fix
 (links keep their fragment) breaks a hail-page check. Then Yuri's review of P1 and of P-a..P-e.
 
+**Stage T built 2026-12-18, awaiting review** (branch `solar/story`, not pushed): `site/solar/story/` with nine chapters
+over 15 steps, figures from `site/solar/data/story.json` (`crc_lab.page_solar`, checked by `--check` and six new tests),
+"Story" in the header after Results, linked from Results and the landing card; chapter 8 is a placeholder [P]; no outside
+context and no `sources.json`. QA at 1440, 390 and 320 px passes; `tools/smoke-solar-story.mjs` passes. Report:
+`docs/reports/14-solar-story.md`. Open: T-e (illustrated version) and the research prompt for chapter 8.
+
 ## Beyond solar (added 2026-12-18 at Yuri's request; not started)
 
 The hazard side (radar hail event sets statewide, gust and tornado curves) does not depend on the asset. New asset
@@ -61,7 +67,7 @@ classes need their own asset table, value and damage curves. Candidates:
 Order to propose: buildings in one county first (data in hand), then a research run for communities and other plant
 types. Each would be its own stage with a plan and decisions; the results page would grow one section per class.
 
-## One project and a story (added 2026-12-18 at Yuri's request; plan, not built)
+## One project and a story (added 2026-12-18 at Yuri's request; J and T built, awaiting review)
 
 Yuri decided on 2026-12-18 to make the results page and the old "Texas hail risk" page one project, and to add a
 short story like the Mozambique one (`site/mozambique/story/`). He named the project "hail and wind risk" the same

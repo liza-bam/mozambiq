@@ -91,7 +91,85 @@ def test_committed_results_are_current() -> None:
 TYPED = re.compile(r"\$\s?\d|\d+\.\d+\s?%|\d[\d,.]*\s?(?:M|B)\b")
 
 
-@pytest.mark.parametrize("name", ["solar.js", "index.html"])
+@pytest.mark.parametrize(
+    "name",
+    ["solar.js", "index.html", "story/index.html", "story/story.js", "story/story-text.html"],
+)
 def test_page_types_no_figure(name: str) -> None:
     text = (ROOT / "site" / "solar" / name).read_text(encoding="utf-8")
     assert not TYPED.findall(text)
+
+
+# ---------- the story (plan Stage T): site/solar/data/story.json ----------
+
+
+@pytest.fixture(scope="module")
+def story(built: dict) -> dict:
+    return page_solar.story(ROOT, built)
+
+
+def test_story_figures_are_the_reports(story: dict) -> None:
+    r13, r8 = _report("13-statewide.data.json"), _report("8-radar-hail-north.data.json")
+    assert story["headline"]["value"] == r13["composite"]["state"]["eal_usd"]
+    north = story["north"]
+    assert north["reports_eal_usd"] == r8["loss"]["reports_eal_usd"]
+    assert north["reports_corrected_eal_usd"] == r8["loss"]["reports_corrected_eal_usd"]
+    assert north["radar_v0_eal_usd"] == r8["bands"]["radar_eal_usd"]
+    i = {f: k for k, f in enumerate(north["fields"])}
+    rows = north["rows"]
+    assert len(rows) == north["plants"]
+    assert sum(r[i["reports_eal_usd"]] for r in rows) == pytest.approx(
+        north["reports_eal_usd"], rel=1e-9
+    )
+    assert sum(r[i["radar_v0_eal_usd"]] for r in rows) == pytest.approx(
+        north["radar_v0_eal_usd"], rel=1e-9
+    )
+    assert north["ratio_radar_to_reports"] == pytest.approx(
+        north["radar_v0_eal_usd"] / north["reports_eal_usd"]
+    )
+
+
+def test_story_plants_and_pick_are_plants_json(story: dict) -> None:
+    plants = json.loads((ROOT / "site/data/assets/plants.json").read_text(encoding="utf-8"))
+    p = story["plants"]
+    i = {f: k for k, f in enumerate(p["fields"])}
+    assert len(p["rows"]) == len(plants["plants"]) == story["portfolio"]["plants"]
+    assert sum(r[i["v1_usd"]] for r in p["rows"]) == plants["totals"]["v1_usd"]
+    best = max(plants["plants"], key=lambda x: x["v1_usd"])
+    assert story["pick"]["id"] == best["id"] and story["pick"]["v1_usd"] == best["v1_usd"]
+    assert story["links"]["plant"].endswith(f"#tab=risk&plant={best['id']}")
+    north_ids = {r[0] for r in story["north"]["rows"]}
+    assert north_ids <= {r[i["id"]] for r in p["rows"]}
+
+
+def test_story_curves_are_curves_json(story: dict) -> None:
+    curves = json.loads((ROOT / "site/data/assets/curves.json").read_text(encoding="utf-8"))
+    c = story["curves"]
+    assert c["plant"] == curves["v1"]["plant"] and c["d_mm"] == curves["d_mm"]
+    assert c["stow_chances"][c["main_stow_index"]] == curves["v1"]["main"]["p_stow"]
+    for glass in c["plant"].values():
+        for by_stow in glass.values():
+            assert all(len(curve) == len(c["d_mm"]) for curve in by_stow)
+
+
+def test_story_headings_follow_the_figures(story: dict) -> None:
+    w = story["where"]
+    regions = w["regions"]
+    assert regions[w["top_region"]]["eal_usd"] == max(r["eal_usd"] for r in regions.values())
+    assert w["top_band"] == max(w["bands"], key=lambda b: b["eal_usd"])["band"]
+    m = story["measures"]
+    singles = [r for r in m["rows"] if r["kind"] == "single"]
+    top = max(singles, key=lambda r: r["break_even_c_per_w_ac"]["20"])
+    assert m["top_single"] == top["id"]
+    assert m["paying"] == [r["id"] for r in m["rows"] if r["pays"]]
+
+
+def test_every_story_block_names_its_source(story: dict) -> None:
+    for key, block in story.items():
+        if isinstance(block, dict) and key not in ("versions", "links"):
+            assert block.get("source"), key
+
+
+def test_story_is_in_the_header() -> None:
+    header = (ROOT / "site" / "shared" / "site-header.js").read_text(encoding="utf-8")
+    assert '{ name: "Story", href: "solar/story/" }' in header

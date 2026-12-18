@@ -390,6 +390,20 @@ mozambique-checks url="http://127.0.0.1:8000/" out="/tmp/mozambique-checks":
     if [ "$fail" -ne 0 ]; then echo "mozambique-checks: a check failed (see above)"; exit 1; fi
     echo "mozambique-checks: all passed; read the screenshots in {{out}}"
 
+# Copy linter, scroll QA at 1440, 390 and 320 px and both smoke tests; url is a served site root (`just serve`) or the live site.
+# Texas hail and wind risk: checks of the results page and the story; screenshots go to `out`
+solar-checks url="http://127.0.0.1:8000/" out="/tmp/solar-checks":
+    #!/usr/bin/env bash
+    set -u
+    root="{{url}}"; root="${root%/}/"
+    fail=0
+    node .claude/skills/scrolly-data-story/scripts/check-copy.mjs site/solar/story/index.html site/solar/story/story.js site/solar/story/story-text.html || fail=1
+    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-scrolly" "${root}solar/story/" --figures "#chart-box" || fail=1
+    node tools/smoke-solar.mjs "{{out}}/smoke-solar" "${root}solar/" || fail=1
+    node tools/smoke-solar-story.mjs "{{out}}/smoke-story" "${root}solar/story/" || fail=1
+    if [ "$fail" -ne 0 ]; then echo "solar-checks: a check failed (see above)"; exit 1; fi
+    echo "solar-checks: all passed; read the screenshots in {{out}}"
+
 # Mozambique river flood: stills of the story for its illustrated article, one calm map per chapter (site/mozambique/story/illustrated/media/),
 # captured from the served story (`just serve` in another shell) with capture-stills.mjs; commit the media it writes
 mozambique-illustrated url="http://127.0.0.1:8000/":

@@ -41,6 +41,8 @@ check("page loaded", (await ev("document.body.dataset.ready")) === "1", await ev
 check("the page says Draft", D.draft && (await ev("!document.getElementById('draft-badge').hidden && /Draft/.test(document.getElementById('draft-note').textContent)")));
 check("the shared header marks the project and Results", (await ev("document.querySelector('.proj[aria-current]').textContent")) === D.title && (await ev("document.querySelector('.pages a[aria-current]').textContent")) === "Results");
 check("the header's Methods link keeps its fragment", /hail\/#tab=methods$/.test(await ev("[...document.querySelectorAll('.pages a')].find((a) => a.textContent === 'Methods').getAttribute('href')")));
+check("the header lists Results, Story, Map and evidence, Methods", (await ev("[...document.querySelectorAll('.pages a')].map((a) => a.textContent).join()")) === "Results,Story,Map and evidence,Methods");
+check("a link to the story near the top", (await ev("document.getElementById('cta-story').getAttribute('href')")) === "story/");
 check("the question heads the page", (await ev("document.querySelector('h1').textContent")) === D.question);
 check("three lead figures", (await ev("document.querySelectorAll('#figs .fig-tile').length")) === 3);
 check(`the reference figure is shown: ${ref.what} ${refText}`, (await ev("window.__solar.shown()")) === refText && (await ev("window.__solar.reference.value")) === ref.value, await ev("window.__solar.shown()"));

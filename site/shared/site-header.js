@@ -10,6 +10,7 @@
       id: "solar", name: "Texas hail and wind risk", href: "solar/",
       pages: [
         { name: "Results", href: "solar/" },
+        { name: "Story", href: "solar/story/" },
         { name: "Map and evidence", href: "hail/" },
         { name: "Methods", href: "hail/#tab=methods" },
       ],

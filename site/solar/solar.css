@@ -34,6 +34,7 @@ h3 { font-size: var(--t-m); font-weight: 650; margin: 0 0 var(--s2); }
 .headline { font-size: var(--t-l); line-height: 1.45; margin: 0; max-width: 52ch; }
 .explain { color: var(--ink-2); font-size: var(--t-s); max-width: 70ch; margin: var(--s3) 0 0; }
 .cta { margin: var(--s4) 0 0; font-weight: 600; }
+.cta-story { margin: var(--s2) 0 0; font-size: var(--t-s); }
 .answer-figs { display: grid; gap: var(--s2); }
 .fig-tile { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-l); padding: var(--s3) var(--s4); }
 .fig-tile .k, .tile .k { font-size: var(--t-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
