@@ -3,7 +3,7 @@
 // The words come from story-text.html, filled by story-text.js (shared with the illustrated article, illustrated/);
 // this file inserts them, then runs the title card, the map and the interactive charts. The page computes only date
 // text, bar lengths and mark sizes (circle radius and square side from the factors in meta.json).
-// URL flags: ?cards=glass makes the cards see-through (same left column; ?cards=glass&glass=light is lighter still);
+// URL flags: the cards are see-through glass by default; ?cards=solid gives the earlier white cards;
 // ?still=1 hides the cards, the chip and the controls and centres the map, for the stills of the illustrated article
 // (capture-stills.mjs, which sets each still with window.__mozambiqueStory.still().
 // Steps carry data-place (country | chokwe | hotspot-<n>), data-layer (what the map shows) and data-rp
@@ -27,9 +27,8 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const FLAGS = new URLSearchParams(location.search);
-  const GLASS = FLAGS.get("cards") === "glass", STILL = FLAGS.has("still");
+  const GLASS = FLAGS.get("cards") !== "solid", STILL = FLAGS.has("still");
   document.body.classList.toggle("cards-glass", GLASS);
-  document.body.classList.toggle("glass-light", GLASS && FLAGS.get("glass") === "light");
   document.body.classList.toggle("still", STILL);
   let L, M, T;
   try {

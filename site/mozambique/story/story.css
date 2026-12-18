@@ -177,12 +177,13 @@ body.still .maplibregl-ctrl-top-right { visibility: hidden; }
 body.still .still-credit { display: block; position: absolute; right: 6px; bottom: 4px; margin: 0; z-index: 3; font-size: 11px; color: var(--ink-2);
   background: rgb(255 255 255 / .75); padding: 1px 6px; border-radius: 3px; }
 
-/* ---------- ?cards=glass: the cards stay in the left column, at the same size, on a see-through panel so the map shows
-   through; on wide screens the map runs under the left part of the card (story.js, pad). Two levels: a 55% panel
-   with a light 4 px blur (default), and ?glass=light, a 35% panel with a 2 px blur, so the map stays recognisable.
+/* ---------- Glass cards (the default; owner's choice, 17 Dec 2026): the cards stay in the left column, at the same
+   size, on a see-through panel so the map shows through; on wide screens the map runs under the left part of the card
+   (story.js, pad). A 35% panel with a 2 px blur, so the map stays recognisable; 45% on phones, where the sheet covers
+   more flood colour, to keep text contrast above 4.5:1. ?cards=solid gives the earlier white cards.
    The backdrop is lifted a little (brightness, lower contrast) to keep the text readable over dark flood colours. ---------- */
-body.cards-glass { --glass-a: .55; --glass-blur: 4px; --glass-lift: 1.1; }
-body.cards-glass.glass-light { --glass-a: .35; --glass-blur: 2px; --glass-lift: 1.15; }
+body.cards-glass { --glass-a: .35; --glass-blur: 2px; --glass-lift: 1.15; }
+@media (max-width: 760px) { body.cards-glass { --glass-a: .45; } }
 /* the greys of the text (--ink-2, --mute) are darkened inside a see-through card: measured over the darkest map behind
    the phone sheet, they fell to about 3:1 (glass) and 2.3:1 (light); one darker grey keeps every line above 4.5:1 */
 .cards-glass .scrolly-card { --ink-2: #3b3a37; --mute: #3b3a37; text-shadow: 0 0 6px rgb(255 255 255 / .5); background: rgb(252 252 251 / var(--glass-a));
