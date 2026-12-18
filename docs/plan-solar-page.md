@@ -122,7 +122,7 @@ chapter instead. Built with the skill `.claude/skills/scrolly-data-story/`: a pi
 | T-b (Yuri, 2026-12-18) | Outside context | none now; chapter 8 is a placeholder [P]; a research prompt later |
 | T-c | Story data | `story.json` from `page_solar.py`, checked by `--check` and tests like `results.json` |
 | T-d | Plant map data | the plants' positions and v1 loss from `site/data/assets/plants.json` (already committed) |
-| T-e | Illustrated version | after the scrolling story is reviewed, as in Mozambique |
+| T-e (Yuri, 2026-12-18) | Illustrated version | not built |
 | T-f | Disk | 3.3 GB free on 18 Dec; the story adds a few MB; stills for T-e under 1 MB |
 
 ## Decisions for Yuri
