@@ -745,13 +745,47 @@ PLANT_GLASS = {
     "glass_glass_2.0": "2.0 mm glass-glass",
     "glass_backsheet_3.2": "3.2 mm glass, backsheet",
 }
+#: the close-ups' imagery: USDA NAIP through USGS The National Map's exportImage; Year is the
+#: field the service's catalogue gives for the images at both chosen plants (query of 2026-12-18)
+NAIP = {
+    "tiles": (
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage"
+        "?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image"
+    ),
+    "attribution": "Imagery: USDA NAIP 2022 via USGS The National Map",
+    "year": 2022,
+    "maxzoom": 18,
+}
+#: a close-up plant came online by this year, so it was built before the imagery was taken
+CLOSEUP_ONLINE_BY = NAIP["year"] - 1
+#: the two close-up views of chapter 3 and the rule that picks each one
 #: the two close-up views of chapter 3 and the rule that picks each one
 CLOSEUP_RULES = {
-    "high": "the largest expected hail loss a year (v1) among plants with a USPVDB array outline",
+    "high": (
+        "the largest expected hail loss a year (v1) among plants with a USPVDB array outline"
+        f" and online by {CLOSEUP_ONLINE_BY}"
+    ),
     "south": (
         "the largest plant by capacity in a southern band (S1 to S3) with a USPVDB array outline"
+        f" and online by {CLOSEUP_ONLINE_BY}"
     ),
 }
+#: the Texas border the hail page draws (lab_common.texas.write_geojson), simplified again here
+TEXAS_GEOJSON = Path("site/data/texas.geojson")
+BORDER_TOLERANCE_DEG = 0.03
+
+
+def texas_border(path: Path) -> list[list[list[float]]]:
+    """The state's outer rings, simplified to about 3 km, islands under about 100 km² dropped."""
+    import shapely
+
+    geom = shapely.geometry.shape(json.loads(path.read_text())["features"][0]["geometry"])
+    parts = [g for g in getattr(geom, "geoms", [geom]) if g.area > 0.01]
+    rings = []
+    for g in parts:
+        s = g.simplify(BORDER_TOLERANCE_DEG, preserve_topology=True)
+        rings.append([[round(x, 3), round(y, 3)] for x, y in s.exterior.coords])
+    return rings
 
 
 def _ring_area(ring: list[list[float]]) -> float:
@@ -770,7 +804,11 @@ def _bounds(rings: list[list[list[float]]]) -> list[list[float]]:
 
 def closeups(plants: list[dict[str, Any]], detail: dict[str, Any]) -> list[dict[str, Any]]:
     """Two plants at plant scale with their array outlines (risk_layer.py, about 40 m)."""
-    outlined = [p for p in plants if detail.get(p["id"], {}).get("outline")]
+    outlined = [
+        p
+        for p in plants
+        if detail.get(p["id"], {}).get("outline") and p["year"] <= CLOSEUP_ONLINE_BY
+    ]
     high = max(outlined, key=lambda p: (p["v1_usd"], p["id"]))
     south = max(
         (p for p in outlined if p["band"].startswith("S")), key=lambda p: (p["mw"], p["id"])
@@ -872,7 +910,8 @@ def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str,
         "label": res["label"],
         "data_as_of": res["data_as_of"],
         "versions": res["versions"],
-        "inputs": res["inputs"] + [CURVES.as_posix(), PLANTS_DETAIL.as_posix()],
+        "inputs": res["inputs"]
+        + [CURVES.as_posix(), PLANTS_DETAIL.as_posix(), TEXAS_GEOJSON.as_posix()],
         "answer": {"text": res["answer"], "source": "site/solar/data/results.json (answer)"},
         "portfolio": {**res["portfolio"], "source": src_plants},
         "lead": {"figures": res["lead"], "source": src13},
@@ -917,11 +956,8 @@ def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str,
             # risk_layer.py simplifies the outlines by this many degrees; a degree of latitude is
             # about 111 km, so this is the tolerance in metres, rounded to 10 m
             "outline_tolerance_m": int(round(OUTLINE_TOLERANCE_DEG * 111_320, -1)),
-            "imagery": {
-                "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
-                "attribution": "Imagery: USGS The National Map",
-                "maxzoom": 16,
-            },
+            "online_by": CLOSEUP_ONLINE_BY,
+            "imagery": NAIP,
             "source": f"{src_plants}, {PLANTS_DETAIL.as_posix()}",
         },
         "north": {
@@ -956,6 +992,11 @@ def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str,
             "curve_id": v1["curve_id"],
             "as_of": v1["as_of"],
             "source": CURVES.as_posix(),
+        },
+        "border": {
+            "rings": texas_border(root / TEXAS_GEOJSON),
+            "tolerance_deg": BORDER_TOLERANCE_DEG,
+            "source": TEXAS_GEOJSON.as_posix(),
         },
         "where": {
             "bands": res["bands"],

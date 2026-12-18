@@ -178,7 +178,11 @@ def test_story_is_in_the_header() -> None:
 def test_story_closeups_follow_their_rules(story: dict) -> None:
     plants = json.loads((ROOT / "site/data/assets/plants.json").read_text(encoding="utf-8"))
     detail = json.loads((ROOT / "site/data/assets/plants_detail.json").read_text(encoding="utf-8"))
-    outlined = [p for p in plants["plants"] if detail.get(p["id"], {}).get("outline")]
+    by = story["closeups"]["online_by"]
+    assert by < story["closeups"]["imagery"]["year"]
+    outlined = [
+        p for p in plants["plants"] if detail.get(p["id"], {}).get("outline") and p["year"] <= by
+    ]
     high, south = story["closeups"]["high"], story["closeups"]["south"]
     assert high["v1_usd"] == max(p["v1_usd"] for p in outlined)
     southern = [p for p in outlined if p["band"].startswith("S")]
@@ -189,4 +193,29 @@ def test_story_closeups_follow_their_rules(story: dict) -> None:
         (fw, fs), (fe, fn) = c["focus"]
         assert w <= fw < fe <= e and s <= fs < fn <= n
         assert c["link"].endswith(f"#tab=risk&plant={c['id']}")
-    assert story["closeups"]["imagery"]["tiles"].startswith("https://basemap.nationalmap.gov/")
+        assert c["year"] <= by
+    im = story["closeups"]["imagery"]
+    assert im["tiles"].startswith(
+        "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?"
+    )
+    assert "{bbox-epsg-3857}" in im["tiles"] and str(im["year"]) in im["attribution"]
+
+
+def test_story_border_is_the_hail_pages_texas(story: dict) -> None:
+    geo = json.loads((ROOT / "site/data/texas.geojson").read_text(encoding="utf-8"))
+    coords = geo["features"][0]["geometry"]["coordinates"]
+    xs = [c[0] for poly in coords for c in poly[0]]
+    ys = [c[1] for poly in coords for c in poly[0]]
+    b = story["border"]
+    assert b["source"] == "site/data/texas.geojson"
+    pts = [c for r in b["rings"] for c in r]
+    assert all(r[0] == r[-1] and len(r) >= 4 for r in b["rings"])
+    # the simplified border stays within its tolerance of the hail page's extent
+    tol = b["tolerance_deg"] + 0.001
+    assert (
+        abs(min(p[0] for p in pts) - min(xs)) < tol and abs(max(p[0] for p in pts) - max(xs)) < tol
+    )
+    assert (
+        abs(min(p[1] for p in pts) - min(ys)) < tol and abs(max(p[1] for p in pts) - max(ys)) < tol
+    )
+    assert len(pts) < 600

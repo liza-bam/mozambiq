@@ -47,31 +47,45 @@ $68.8 M, corrected $271.6 M, radar (v0) $621.9 M; largest plant Hornet Solar (TX
 the north study area, band B1 the largest; hail 91%, wind and tornado 9.3% [P]; M2 and M4 cost less than their
 break-even over 15 years; M4 has the highest single-measure break-even.
 
-## Close-ups of two plants (added 2026-12-18)
+## Close-ups of two plants (added 2026-12-18, imagery changed the same day)
 
 Two map steps after chapter 3 at Yuri's request ("a couple of zoomed in views of solar plants with panel outlines").
 
-- **Which plants, by rule** (`CLOSEUP_RULES` in `page_solar.py`): (1) the largest expected hail loss a year (v1) among
-  plants with a USPVDB array outline: Hecate Energy Frye Solar LLC (Swisher County, band B1, 500 MW, online 2024,
-  $32.0 M a year, 4.9% of value); (2) the largest plant by capacity in a southern band (S1 to S3) with an outline: Aktina
-  Solar (Wharton County, band S3, 500 MW, online 2023, $11.2 M a year, 1.7% of value). Chapter 3's own plant, Hornet Solar
-  (TX), could not be used: its outline in `plants_detail.json` is empty (65 of the 250 plants have none).
+- **Imagery**: USDA NAIP through USGS The National Map, `USGSNAIPPlus` ImageServer, requested as a MapLibre raster
+  source on `exportImage` (bbox in EPSG:3857, 256 px tiles, JPEG), credited "Imagery: USDA NAIP 2022 via USGS The
+  National Map". The year comes from the service's catalogue: a query of its `Year` field at both chosen plants (and at
+  Aktina) on 2026-12-18 returned 2022 for the primary image tiles (`m_3210260_nw_13_060_20220926` at 2W Permian,
+  `m_3110355_se_13_060_20220518` at Taygete). The first version used `USGSImageryOnly`, which showed bare or graded
+  ground at both plants then chosen. `exportImage` renders each tile on request, so the close-ups take several seconds
+  to fill; a tile the service fails to render comes back without CORS headers (seen once in three smoke runs).
+- **Which plants, by rule** (`CLOSEUP_RULES` in `page_solar.py`; both rules now require the plant to be online by
+  2021, the year before the imagery, `CLOSEUP_ONLINE_BY`): (1) the largest expected hail loss a year (v1) among plants
+  with a USPVDB array outline: 2W Permian Solar Project Hybrid (Andrews County, band B1, 420 MW, online 2021, $28.1 M a
+  year, 5.1% of value); (2) the largest plant by capacity in a southern band (S1 to S3) with an outline: Taygete Energy
+  Project LLC (Pecos County, band S1, 255 MW, online 2021, $11.6 M a year, 3.5% of value, 57 outlined parts). Chapter 3's
+  own plant, Hornet Solar (TX), has no outline in `plants_detail.json` (65 of the 250 plants have none).
 - **Outlines** are copied from `site/data/assets/plants_detail.json` (USPVDB, simplified in `risk_layer.py` by
-  `OUTLINE_TOLERANCE_DEG`, shown as about 40 m, the degrees times 111,320 m rounded to 10 m). The view frames the
-  largest outlined part (largest ring by shoelace area in degrees, arithmetic in the generator).
-- **Imagery**: USGS The National Map, `USGSImageryOnly` tiles (public domain), credited "Imagery: USGS The National Map";
-  tiles load (HTTP 200 to zoom 16, 404 at 17, so the source's maxzoom is 16). The service's text says "Data refreshed
-  June, 2024"; it gives no acquisition date for these tiles, and the page states none. **What the imagery shows (read
-  from screenshots):** at both plants the ground inside the outline is bare or prepared land, with access tracks at
-  Aktina, and no panels are visible. The captions say so and say the picture probably shows the site before or while it
-  was built. Two older plants that the same rules would pick if limited to plants online by 2021 (2W Permian, Taygete)
-  were looked at as tiles and showed no clear panel rows either, so the rules were kept.
-- Checks: six new smoke checks (outline over imagery, plants hidden, tiles loaded, the plant's centre in the top half at
-  390 px, the links), one new test (`test_story_closeups_follow_their_rules`).
+  `OUTLINE_TOLERANCE_DEG`, shown as about 40 m). The view frames the largest outlined part.
+- **What the imagery shows (read from screenshots at 1440 and 390 px):** at 2W Permian, dark blocks of panel rows fill the
+  outlines, with access roads between them, at both widths. At Taygete, the rows show as fine light lines on pale
+  ground inside the outlines: clear at 1440 px, faint at 390 px and 320 px. The captions say what is seen and nothing more.
+- Checks: smoke checks for the outline over the imagery, plants hidden, tiles loaded (waiting up to 60 s), the plant's
+  centre in the top half at 390 px, the links, the NAIP source and its credit; the test
+  `test_story_closeups_follow_their_rules` applies both rules with the year limit.
+
+## Texas border and a second placeholder (added 2026-12-18)
+
+- Chapter 6's band map draws the state border: the hail page's `site/data/texas.geojson` (TIGER cartographic boundary),
+  simplified again in the generator (`texas_border`, 0.03 degrees, parts under 0.01 square degrees dropped) to two rings
+  and 263 points in `story.json` (`border`). Test `test_story_border_is_the_hail_pages_texas`.
+- Chapter 8 has a second card, "Other asset types" [P], after "Past storms": the study covers utility-scale solar plants
+  only, and other assets (industrial plants, car dealerships, real estate including large managed communities) are not
+  studied yet. No numbers and no outside facts.
 
 ## [P] still visible
 
-- Chapter 8 "Past storms": the whole chapter, until a research run gives checked context (decision T-b).
+- Chapter 8 "Past storms": the whole card, until a research run gives checked context (decision T-b); and "Other asset
+  types", until other assets are studied.
 - Tags carried over from the data: the composite headline [P] (wind and tornado curves), module cost share [P], stow
   tilt [P], band edges [P], wind and tornado [P] in chapter 6, the placeholder inputs listed in chapter 9.
 - No figure on the page shows [P] for a missing field (the smoke test checks all 39 `data-n` are filled).
@@ -79,10 +93,10 @@ Two map steps after chapter 3 at Yuri's request ("a couple of zoomed in views of
 ## QA
 
 - Copy linter (`check-copy.mjs`): clean on the three story files.
-- `qa-scrolly.mjs` (18 screenshots per width since the close-ups: 17 steps and the chart): 1440 x 1000, 390 x 844 and 320 x 780 each with
+- `qa-scrolly.mjs` (19 screenshots per width since the second chapter 8 card: 18 steps and the chart): 1440 x 1000, 390 x 844 and 320 x 780 each with
   no sideways scroll, no console errors, every card fits (the first run failed at 320 px on chapter 1's second card,
   605 px; shortened).
-- `tools/smoke-solar-story.mjs`: 47 checks passed (39 before the close-ups), map and imagery loaded. `tools/smoke-solar.mjs`: 19 checks passed.
+- `tools/smoke-solar-story.mjs`: 48 checks passed (47 before the NAIP change, 39 before the close-ups), map and imagery loaded, 0 imagery tile errors in the last run. `tools/smoke-solar.mjs`: 19 checks passed.
 - Checked only by reading screenshots: the map framing and colours of each map step, legibility of the band labels,
   the curve and bar charts at each width, the title card at 1440 and 390. Fixed from them: a class clash that
   stacked the measure labels, chart labels too small on phones (the curve is now drawn at the box's width), the

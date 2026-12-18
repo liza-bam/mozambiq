@@ -187,12 +187,13 @@
     ...D.measures.lives.map((y) => m.break_even_c_per_w_ac[String(y)].toFixed(1)), m.costs.length ? m.costs.map((c) => c.low.toFixed(1) + "–" + c.high.toFixed(1) + " " + tagEl(c.tag)).join("<br>") : "none"]));
 
   const pastPanel = () => '<div class="past"><span class="p big" title="Placeholder: this chapter is not written yet">[P]</span><h3>Past storms</h3><p>Context from a later research run, checked at the source, comes here.</p></div>';
+  const assetsPanel = () => '<div class="past"><span class="p big" title="Placeholder: this chapter is not written yet">[P]</span><h3>Other asset types</h3><p>Only utility-scale solar plants are studied so far. Other assets, such as industrial plants, car dealerships and real estate, come here once they are studied.</p></div>';
   const standing = () => {
     const li = (i) => "<li>" + esc(i.what) + " " + tagEl(i.tag) + "</li>";
     return '<div class="stand"><div><h3 class="ch-title">Built on sources or measured</h3><ul>' + D.standing.solid.map(li).join("") + '</ul></div><div><h3 class="ch-title">Placeholders still in</h3><ul>' + D.standing.placeholder.map(li).join("") + "</ul></div></div>";
   };
   const nextPanel = () => '<h3 class="ch-title">What could come next</h3><ol class="next">' + D.next.items.map((n) => "<li>" + esc(n.what) + "</li>").join("") + "</ol>";
-  const CHARTS = { lead: leadChart, curve: curveChart, hazards: hazardChart, measures: measureChart, past: pastPanel, standing, next: nextPanel };
+  const CHARTS = { lead: leadChart, curve: curveChart, hazards: hazardChart, measures: measureChart, past: pastPanel, assets: assetsPanel, standing, next: nextPanel };
   function draw() {
     const f = CHARTS[state.view];
     if (!f) return;
@@ -251,6 +252,7 @@
     const font = (map.getStyle().layers.find((l) => l.layout && l.layout["text-font"]) || { layout: { "text-font": ["Noto Sans Regular"] } }).layout["text-font"];
     map.addSource("bands", { type: "geojson", data: { type: "FeatureCollection", features: D.where.bands.map((b) => ({ type: "Feature", properties: { band: b.band },
       geometry: { type: "LineString", coordinates: [[b.lon[0], b.lat[0]], [b.lon[1], b.lat[0]], [b.lon[1], b.lat[1]], [b.lon[0], b.lat[1]], [b.lon[0], b.lat[0]]] } })) } });
+    map.addSource("border", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: D.border.rings } } });
     map.addSource("band-labels", { type: "geojson", data: { type: "FeatureCollection", features: D.where.bands.map((b) => ({ type: "Feature",
       properties: { label: b.band + "\n" + money(b.eal_usd) }, geometry: { type: "Point", coordinates: [(b.lon[0] + b.lon[1]) / 2, (b.lat[0] + b.lat[1]) / 2] } })) } });
     // the close-up views: aerial imagery (USGS The National Map, public domain) under the plants' array outlines
@@ -261,6 +263,7 @@
     map.addSource("outlines", { type: "geojson", data: { type: "FeatureCollection", features: D.closeups.plants.flatMap((p) => p.outline.map((ring) => ({
       type: "Feature", properties: { id: p.id }, geometry: { type: "Polygon", coordinates: [ring] } }))) } });
     map.addLayer({ id: "outline-line", type: "line", source: "outlines", layout: { visibility: "none" }, paint: { "line-color": "#ffe14d", "line-width": 2.5 } });
+    map.addLayer({ id: "border-line", type: "line", source: "border", layout: { visibility: "none" }, paint: { "line-color": css("--ink-2"), "line-width": 1.2 } });
     map.addLayer({ id: "band-lines", type: "line", source: "bands", layout: { visibility: "none" }, paint: { "line-color": css("--ink"), "line-width": 1.5, "line-dasharray": [3, 2] } });
     map.addLayer({ id: "plants", type: "circle", source: "plants", paint: {
       "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "value_usd"]], 0, 2.5, Math.sqrt(vmax), 16],
@@ -289,6 +292,7 @@
     hazards: () => "<b>Results</b> · loss by hazard",
     measures: () => "<b>Results</b> · break-even of the measures",
     past: () => "<b>Past storms</b> · placeholder",
+    assets: () => "<b>Other asset types</b> · placeholder",
     standing: () => "<b>Results</b> · where the study stands",
     next: () => "<b>Results</b> · what could come next",
   };
@@ -296,7 +300,7 @@
     if (!map || !map.getLayer("plants")) return;
     const v = state.view;
     const close = CLOSE[v];
-    const vis = { "pick-ring": v === "plant", "pick-label": v === "plant", "band-lines": v === "bands", "band-labels": v === "bands",
+    const vis = { "pick-ring": v === "plant", "pick-label": v === "plant", "band-lines": v === "bands", "border-line": v === "bands", "band-labels": v === "bands",
       imagery: !!close, "outline-line": !!close, plants: !close };
     if (close) map.setFilter("outline-line", ["==", ["get", "id"], close.id]);
     for (const [id, on] of Object.entries(vis)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
