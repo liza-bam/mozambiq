@@ -1,0 +1,50 @@
+# Plan: a results page for the Texas hail and wind study
+
+Date: 2026-12-18 · draft for Yuri · branch `solar/page` (worktree `wt-texas`)
+
+## Why
+
+The site's "Texas hail risk" page still reads like the first version (storm reports, v0, data sources). The work
+of plan v2 (radar hail, wind and tornado, hail curve v1, components, measures, statewide, the night check; reports
+7-13) shows only inside its Risk and Methods tabs. Results need to be shared soon. A new project page shows what the
+study found, how far it has come and what a next version (V2 of the page's own study: "what could be done next")
+would add.
+
+## Proposed shape
+
+A new project in the site header, `data-project="solar"`, at `site/solar/`. Working title
+**"Texas solar storm risk"** (decision P-a).
+
+| Page | Layer (design guide §1) | Holds |
+| --- | --- | --- |
+| P1 `site/solar/` "Results" | Analyse, lead with the answer | the question; the answer in one line; three figures (expected annual loss statewide, composite, avoided by the best measure); one chart (loss by region or band); the measures with break-even; ranges beside the figures (v0 comparison, night check R13); a "What was done" timeline, one row per stage with its one result and a link to its report; "Where we stand" (what is solid, what is placeholder); "What could come next" (V2 list) |
+| P2 `site/solar/plant/` "A plant" (later) | Analyse | pick a plant: loss by component and hazard, the measures' break-even for that plant, the plant's hail curve |
+| Method | – | no new page: links to the hail page's Methods tab, reports 7-13 and `docs/algorithms.md` |
+
+The existing "Texas hail risk" page stays as the map and evidence page (decision P-c).
+
+## Data
+
+A generator `crc_lab.page_solar` writes `site/solar/data/results.json` from the committed report data files
+(`docs/reports/10..13-*.data.json`, `9-joint-hail-wind.data.json`, `8-radar-hail-texas.data.json`) and
+`site/data/assets/plants.json`. It reads nothing under `data/`, so the page builds on any clone (another computer,
+CI). The page types no number. Registered in `check_site`, `just regen`, offline tests and a smoke test
+(design guide §4, §6).
+
+## Steps
+
+| Step | What | Done when |
+| --- | --- | --- |
+| P1 | Results page, generator, header entry, landing card | page at 1440 and 390, CI, smoke test |
+| P2 | Plant page | after Yuri's review of P1 |
+| P3 | Relabel the hail page's card and header text so the two projects read as one study: evidence and map vs results | after P1 |
+
+## Decisions for Yuri
+
+| ID | Question | Proposed |
+| --- | --- | --- |
+| P-a | Name | "Texas solar storm risk" (short, says asset and hazards); alternatives "Hail and wind risk to Texas solar", "Texas solar: hail and wind" |
+| P-b | Audience of P1 | someone outside the project who reads one page: a client, a colleague, the CRC team; technical terms explained once |
+| P-c | The old page | keep "Texas hail risk" as the map and evidence page, linked from P1; no content moved in P1 |
+| P-d | Figures in the lead | v1 statewide expected annual loss, the composite, and the avoided loss of all four measures together; the night-check mix and v0 shown as ranges under them |
+| P-e | "What could come next" | the weakest links of the pause note: wind and tornado damage curves (research first), hurricane wind for coastal plants, a southern size conversion, band edges and stow inputs [P], phone layout; plus the plant page (P2) |
