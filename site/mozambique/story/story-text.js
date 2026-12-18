@@ -5,7 +5,7 @@
 //
 //   const T = await MozStoryText.load("./");      // base: the story folder, relative to the page
 //   T.part("hero"), T.part("after"), T.part("end") // <section data-part> elements, cloned (end: credits and the CRC link)
-//   T.steps()                                      // the .scrolly-step elements of this version (?places=short), cloned
+//   T.steps()                                      // the .scrolly-step elements of this version (?places=long for the first one), cloned
 //   T.fill(root)                                   // fill everything under root (after inserting the parts)
 "use strict";
 (function (global) {
@@ -34,7 +34,7 @@
       key: `<span class="minikey">${S.hotspots.legend.people.map((c) => sw(c.token)).join("")} people per km² on flooded land · `
         + `${S.hotspots.legend.depth.map((c) => sw(c.token)).join("")} depth · ${sw(S.hotspots.legend.water.token)} permanent water</span>` };
     for (const p of S.hotspots.places) hot[p.rank] = { name: p.name, district: p.district, rank: String(p.rank), people: int(p.people), cropland: int(p.cropland_ha) };
-    // the places as one list (?places=short)
+    // the places as one list (the default places chapter)
     hot.list = S.hotspots.places.map((p) => `<li><b>${esc(p.name)}</b>: ${int(p.people)} people and ${int(p.cropland_ha)} ha of cropland</li>`).join("");
     return {
       events: { count_words: S.events_summary.count_words, first_year: String(S.events_summary.first_year), later: list(later), years: list(EV.map((e) => String(e.year))) },
@@ -62,7 +62,7 @@
   }
   const at = (V, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), V);
   const present = (v) => v != null && v !== "" && v !== false;
-  const PLACES_MODE = new URLSearchParams(location.search).get("places") === "short" ? "short" : "long";
+  const PLACES_MODE = new URLSearchParams(location.search).get("places") === "long" ? "long" : "short";
 
   async function load(base = "./") {
     const story = new URL(base, location.href), data = new URL("../data/", story);
@@ -76,8 +76,8 @@
     return {
       L, M, V, ledger, data: data.href, util,
       part: (name) => document.importNode(doc.querySelector(`[data-part="${name}"]`), true),
-      // ?places=short (an experiment, 18 Dec 2026): the places chapter as one map and a list, then Chókwè; steps with
-      // data-places="long" show by default, data-places="short" ones with the flag
+      // the places chapter as one map and a list, then Chókwè (the default since 18 Dec 2026, owner); ?places=long keeps
+      // the first version, one step per place: data-places="short" steps show by default, data-places="long" ones with the flag
       places: PLACES_MODE,
       steps: () => [...doc.querySelectorAll(".scrolly-step")].filter((s) => !s.dataset.places || s.dataset.places === PLACES_MODE).map((s) => document.importNode(s, true)),
       fill: (root) => fill(root, { L, M, V, ledger }),

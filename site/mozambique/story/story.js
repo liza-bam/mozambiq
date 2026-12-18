@@ -6,8 +6,9 @@
 // URL flags: the cards are see-through glass by default; ?cards=solid gives the earlier white cards;
 // ?still=1 hides the cards, the chip and the controls and centres the map, for the stills of the illustrated article
 // (capture-stills.mjs, which sets each still with window.__mozambiqueStory.still().
-// ?places=short: the places chapter as one map of the three places and a list, then Chókwè (an experiment; the steps
-// come from story-text.js, which reads the flag, so the illustrated article follows it too).
+// ?places=long: the first places chapter, one step per place, then Chókwè. By default (owner, 18 Dec 2026) it is one map
+// of the three places and a list. The steps come from story-text.js, which reads the flag, so the illustrated article
+// follows it too.
 // Steps carry data-place (country | chokwe | places | hotspot-<n>), data-layer (what the map shows) and data-rp
 // ("min" | "default" | "max" | "sat"). The camera moves only when the place changes; within a place, layers crossfade
 // over 400 ms (instant under reduced motion).
@@ -139,7 +140,7 @@
     }).join("");
     box.onclick = (e) => { const b = e.target.closest("button"); if (!b || !scrolly) return; const i = scrolly.steps.findIndex((st) => st.dataset.hot === b.dataset.hot); if (i >= 0) scrolly.goTo(i); };
   }
-  // with ?places=short only Chókwè is a place step, and one button would lead nowhere
+  // in the default places chapter only Chókwè is a place step, and one button would lead nowhere
   if (placeSteps().length < 2) for (const box of document.querySelectorAll(".places")) box.remove();
 
   // captions are open on wide screens and folded on phones, where a card must stay under 75% of the screen
@@ -159,13 +160,13 @@
   const box = (b) => [[b[0], b[1]], [b[2], b[3]]];
   const PLACES = { country: box(L.views.country.bounds), chokwe: box(L.views.chokwe.bounds) };
   for (const p of HOT) PLACES[`hotspot-${p.rank}`] = box(p.cell.bounds.map((v, i) => v + [-1, -1, 1, 1][i] * 0.6 * (p.cell.bounds[2] - p.cell.bounds[0])));
-  // the three places together (?places=short): their windows, with three more windows of margin, so the circles of
+  // the three places together (the default places chapter): their windows, with three more windows of margin, so the circles of
   // people stay about the size they have on the country map
   {
     const w = HOT.map((p) => p.window), m = 3 * (w[0][2] - w[0][0]);
     PLACES.places = box([Math.min(...w.map((x) => x[0])) - m, Math.min(...w.map((x) => x[1])) - m, Math.max(...w.map((x) => x[2])) + m, Math.max(...w.map((x) => x[3])) + m]);
   }
-  // rings: Chókwè (chapter 1, round the box of the detailed model) and the three places (?places=short, round each
+  // rings: Chókwè (chapter 1, round the box of the detailed model) and the three places (default places chapter, round each
   // place's window); a ring is drawn on the ground, its radius half the diagonal of the box or of the square
   const ring = (props, b) => {
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, k = Math.cos((cy * Math.PI) / 180);

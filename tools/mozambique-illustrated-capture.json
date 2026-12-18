@@ -15,13 +15,13 @@
  "quality": 70,
  "stills": [
   { "step": 1, "name": "ch1-project", "viewport": [800, 1040], "opts": { "only": ["extent", "ring-chokwe", "ring-chokwe-label"], "labels": "city", "pad": 20 } },
-  { "step": 2, "name": "ch2-observed", "opts": { "only": ["observed-2026", "coverage-2026"], "labels": "city|town", "fit": "coverage-2026", "pad": 40 } },
-  { "step": 3, "name": "ch3-population", "viewport": [800, 1040], "opts": { "only": ["population"], "labels": "city", "pad": 20 } },
-  { "step": 4, "name": "ch4-depth", "viewport": [800, 1040], "opts": { "only": ["depth-country", "water-country"], "labels": "city", "pad": 20 } },
-  { "step": 5, "name": "ch5-people", "viewport": [800, 1040], "opts": { "only": ["extent", "people-cells"], "labels": "city", "pad": 20 } },
-  { "step": 12, "name": "ch6-chokwe", "opts": { "only": ["hotspot-chokwe"], "labels": "city|town", "pad": 24 } },
-  { "step": 13, "name": "ch7-cropland", "viewport": [800, 1040], "opts": { "only": ["extent", "crop-cells"], "labels": "city", "pad": 20 } },
-  { "step": 17, "name": "ch8-satellite", "opts": { "only": ["satellite"], "labels": "city|town", "fit": "coverage-2026", "pad": 40 } }
+  { "step": 3, "name": "ch2-observed", "opts": { "only": ["observed-2026", "coverage-2026"], "labels": "city|town", "fit": "coverage-2026", "pad": 40 } },
+  { "step": 4, "name": "ch3-population", "viewport": [800, 1040], "opts": { "only": ["population"], "labels": "city", "pad": 20 } },
+  { "step": 5, "name": "ch4-depth", "viewport": [800, 1040], "opts": { "only": ["depth-country", "water-country"], "labels": "city", "pad": 20 } },
+  { "step": 6, "name": "ch5-people", "viewport": [800, 1040], "opts": { "only": ["extent", "people-cells"], "labels": "city", "pad": 20 } },
+  { "step": 11, "name": "ch6-chokwe", "opts": { "only": ["hotspot-chokwe"], "labels": "city|town", "pad": 24 } },
+  { "step": 12, "name": "ch7-cropland", "viewport": [800, 1040], "opts": { "only": ["extent", "crop-cells"], "labels": "city", "pad": 20 } },
+  { "step": 16, "name": "ch8-satellite", "opts": { "only": ["satellite"], "labels": "city|town", "fit": "coverage-2026", "pad": 40 } }
  ],
  "clips": []
 }

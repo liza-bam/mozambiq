@@ -116,6 +116,20 @@ What it means for the story: a flood early in the season can help; harm comes fr
 gives depth but not duration; duration comes from the lab's own Chókwè model (M8 writes time above 0.1, 0.5 and
 1.0 m) and enters rice damage in M10.
 
+## Coastal floods, from the coastal research note (18 Dec 2026)
+
+Taken from `mozambique-coastal-checked.md`, where they were read at the source (its rows V1, V2, V11). The owner
+asked the story to say that the study can do both river and coastal floods (18 Dec 2026).
+
+| Id | Claim | Tag | Quote | Source |
+| --- | --- | --- | --- | --- |
+| <a id="G1"></a>G1 | Storm surge: about US$70 million a year of damage to buildings, nationally (modelled) | [S] | "The annual expected damage to building stock is about $70 million each from wind and surge." (p. 9) | World Bank / GFDRR, Disaster Risk Profile: Mozambique, 2019 |
+| <a id="G2"></a>G2 | River floods: about US$500 million a year of damage to buildings, nationally (modelled) | [S] | flood table, "AAL … $500 million damage" (p. 10) | same |
+| <a id="G3"></a>G3 | Around Beira the sea is the largest flood risk, though rivers and rain flood a wider area | [S] | "coastal flooding causes the largest risk in the region despite a more widespread fluvial and pluvial flood hazard" (abstract) | Eilander et al. 2023, NHESS 23, 2251–2272, CC BY 4.0 |
+
+G1 and G2 come from different hazard models in one profile, so the story gives both as modelled and draws no exact
+ratio from them. "Region" in G3 is the pilot's model domain around Beira; the story says "around Beira".
+
 ## Not checked, not used
 
 R1, R2, R3, R4, R5, R6, R7, R8 (shared rivers), A3 (January 2000 crests), B3 (2013 red alert), B6 (2013

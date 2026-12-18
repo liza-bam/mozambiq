@@ -214,5 +214,5 @@ body.cards-glass { --glass-a: .35; --glass-blur: 2px; --glass-lift: 1.15; }
   .chips { gap: 4px; }
   .chip { padding: 3px 8px; font-size: 11px; }
 }
-/* chapter 1: the three stages; chapter 6 (?places=short): the three places */
+/* chapter 1: the three stages; chapter 6 (default): the three places */
 ol.stages, ol.place-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); }

@@ -22,7 +22,7 @@
   const video = (c) => `<div class="clip"><video muted loop playsinline preload="metadata" ${reduced ? "" : "autoplay"} poster="media/${esc(c.poster)}" aria-label="${esc(c.alt)}">`
     + `<source src="media/${esc(c.file)}" type="video/mp4"></video>`
     + `<button type="button" class="clip-toggle" aria-pressed="${reduced}">${reduced ? "Play" : "Pause"}</button></div>`;
-  // a still belongs to the step with its id (so a version with other steps, ?places=short, keeps the right pictures),
+  // a still belongs to the step with its id (so a version with other steps, ?places=long, keeps the right pictures),
   // or to its index when it has no id
   const stillOf = (step, i) => media.steps.find((x) => (x.id ? x.id === step.id : x.index === i));
   const figure = (step, i) => {
