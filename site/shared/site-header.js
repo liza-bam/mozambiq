@@ -6,6 +6,14 @@
 // Projects and their pages are listed once, here. Paths are from the site root; links are written relative to the page.
 (() => {
   const PROJECTS = [
+    {
+      id: "solar", name: "Texas solar storm risk", href: "solar/",
+      pages: [
+        { name: "Results", href: "solar/" },
+        { name: "Map and evidence", href: "hail/" },
+        { name: "Methods", href: "hail/#tab=methods" },
+      ],
+    },
     { id: "hail", name: "Texas hail risk", href: "hail/", pages: [] },
     {
       id: "validation", name: "Source validation", href: "validation/",
@@ -50,6 +58,8 @@
   const hereSegs = segs(here.slice(root.length));
   const rel = (target) => {
     if (/^https?:/.test(target)) return target;
+    const at = target.search(/[#?]/); // a fragment or query is kept as it is, after the path
+    if (at >= 0) return rel(target.slice(0, at)) + target.slice(at);
     const t = segs(target);
     let i = 0;
     while (i < t.length && i < hereSegs.length && t[i] === hereSegs[i]) i++;
