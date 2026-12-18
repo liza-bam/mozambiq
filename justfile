@@ -34,6 +34,7 @@ regen:
     uv run --extra flood python -m flood_lab.page_about
     uv run --extra flood python -m flood_lab.page_analyse
     uv run --extra flood python -m flood_lab.page_mozambique
+    uv run python -m crc_lab.page_solar
     uv run python -m data_source_check.build
     uv run python -m data_source_check.validation_tier --report-only
 
@@ -298,6 +299,7 @@ site: site-hail site-explorer site-validation site-flood
 # Texas hail risk: page files and the layers of origin crc-lab
 site-hail:
     uv run python -m crc_lab.check_site
+    uv run python -m crc_lab.page_solar --check
 
 # Texas CRC data explorer (under the validation project): page files and the layers of origin crc-sdk
 site-explorer:

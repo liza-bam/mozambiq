@@ -39,6 +39,14 @@ CI). The page types no number. Registered in `check_site`, `just regen`, offline
 | P2 | Plant page | after Yuri's review of P1 |
 | P3 | Relabel the hail page's card and header text so the two projects read as one study: evidence and map vs results | after P1 |
 
+## Status (2026-12-18)
+
+P1 built (commit on `solar/page`, not on main): page, generator `crc_lab.page_solar` (`--check` in `tools/ci.sh`),
+`tests/test_page_solar.py`, `tools/smoke-solar.mjs` (17/17). CI passes. **Before merging to main:** re-run
+`node tools/smoke.mjs` for the hail page on a stable network. On 18 Dec it failed both with and without this branch's
+`site-header.js` change, while the CDN dropped connections, so it was not settled whether the header's link fix
+(links keep their fragment) breaks a hail-page check. Then Yuri's review of P1 and of P-a..P-e.
+
 ## Decisions for Yuri
 
 | ID | Question | Proposed |
