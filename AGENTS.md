@@ -59,14 +59,15 @@ crc-lab holds separate projects. Each has its own package and page; `tests/test_
 packages apart (`crc_lab` may import `lab_common` and, since Stage R, `crc_event_loss`; `crc_data_explorer` may import `lab_common` only; `data_source_check` imports
 none of them).
 
-- **Texas solar storm risk** (working title, decision P-a of `docs/plan-solar-page.md`): the results page of the
-  Texas hail and wind study, `site/solar/` (`index.html`, `solar.js`, `solar.css`, `data/results.json`). Data from
+- **Texas hail and wind risk** (name since 2026-12-18, decision P-a2 of `docs/plan-solar-page.md`; earlier "Texas solar
+  storm risk"): one project since Stage J, with three parts: Results `site/solar/`, Map and evidence `site/hail/` (tabs Risk
+  and Hail evidence) and Methods (`site/hail/#tab=methods`). The results page: `site/solar/` (`index.html`, `solar.js`, `solar.css`, `data/results.json`). Data from
   `python -m crc_lab.page_solar` (in `just regen`), which reads only the committed `docs/reports/*.data.json` and
   `site/data/assets/plants.json`; checked by `python -m crc_lab.page_solar --check` (in `just site-hail` and
-  `tools/ci.sh`), `tests/test_page_solar.py` and `tools/smoke-solar.mjs`. Same package as Texas hail risk, which stays
-  the map and evidence page. Renaming it touches `TITLE` in the generator, its `PROJECTS` entry in
+  `tools/ci.sh`), `tests/test_page_solar.py` and `tools/smoke-solar.mjs`. Same package as the map and evidence page. Renaming it touches `TITLE` in the generator, its `PROJECTS` entry in
   `site/shared/site-header.js` and its card in `site/index.html`.
-- **Texas hail risk**: package `src/crc_lab/`, page `site/hail/`, check `just site-hail`.
+- **Map and evidence** of Texas hail and wind risk (until 2026-12-18 the project "Texas hail risk"): package
+  `src/crc_lab/`, page `site/hail/`, check `just site-hail`.
 - **Texas CRC data explorer**: the map side of the validation project. Package `src/crc_data_explorer/`,
   page `site/validation/explore/`, check `just site-explorer`.
 - **Shared**: `src/lab_common/` (version pins, Texas boundary and cells, atomic JSON writer, the
@@ -198,7 +199,7 @@ none of them).
 - `site/citywide/` — "NYC citywide flood": the city map (neighbourhood layers, buildings and flood maps at street
   zoom); data from `python -m flood_lab.page_citywide` (`just flood-citywide-page`, needs a built release),
   smoke test `tools/smoke-citywide.mjs`. The my-building page stays at `site/flood/mine/` and belongs to this project
-- `site/solar/` — "Texas solar storm risk", the results page of the Texas hail and wind study (lead figures, loss by
+- `site/solar/` — "Texas hail and wind risk", the results page of the Texas hail and wind study (lead figures, loss by
   band, measures with break-even, stages, inputs, next steps); data from `python -m crc_lab.page_solar`, smoke test
   `tools/smoke-solar.mjs`
 - `site/flood/analyse/` — the flood project's Analyse page (pick an asset, enter a value, read loss and break-even);

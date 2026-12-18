@@ -61,6 +61,62 @@ classes need their own asset table, value and damage curves. Candidates:
 Order to propose: buildings in one county first (data in hand), then a research run for communities and other plant
 types. Each would be its own stage with a plan and decisions; the results page would grow one section per class.
 
+## One project and a story (added 2026-12-18 at Yuri's request; plan, not built)
+
+Yuri decided on 2026-12-18 to make the results page and the old "Texas hail risk" page one project, and to add a
+short story like the Mozambique one (`site/mozambique/story/`). He named the project "hail and wind risk" the same
+day; this plan writes it "Texas hail and wind risk", in line with the other project names (P-a2).
+
+### Stage J: one project (small)
+
+| Part | Address | Was |
+|---|---|---|
+| Results (Analyse) | `site/solar/` (address kept) | "Texas solar storm risk" |
+| Story | `site/solar/story/` (new, Stage T) | – |
+| Map and evidence | `site/hail/` (address kept; tabs Risk and Hail evidence) | "Texas hail risk" |
+| Methods | `site/hail/#tab=methods` | Methods tab of "Texas hail risk" |
+
+Changes: one `PROJECTS` entry in `site/shared/site-header.js` (the `hail` entry goes; the hail page marks the
+project as current), one landing card in `site/index.html` instead of two, `TITLE` in `page_solar.py`, the hail
+page's title and intro say it is part of the project, the two smoke tests that list projects and cards, AGENTS.md
+and the design guide. No numbers and no content move. Old addresses keep working.
+
+### Stage T: the story
+
+Yuri, 2026-12-18: the story teaches a reader how to use the rest of the project; no historic storms yet, a placeholder
+chapter instead. Built with the skill `.claude/skills/scrolly-data-story/`: a pinned stage (map or chart) with step cards.
+
+- **Question (title card):** what do hail and wind cost Texas solar plants, and how do you read the answer here?
+- **Reader:** someone outside the project (P-b) who will go on to use Results, Map and evidence, and Methods.
+- **Numbers:** only from a new `site/solar/data/story.json` written by `page_solar.py` from the committed report
+  data, `plants.json` and `curves.json`. The page formats; it never computes.
+- **Chapters** (each teaches one part, changes what the stage shows, and ends with a link to that part):
+
+| # | Teaches | Stage | Data | Goes to |
+|---|---|---|---|---|
+| 1 | The question and the one-line answer | the 250 plants sized by value, then coloured by expected loss | plants.json, lead | – |
+| 2 | Reading the lead figures and their ranges (v0, the night check) | bar chart of the three lead figures with their ranges | lead | Results |
+| 3 | Finding a plant and reading its panel | the map, one plant picked and its loss shown | plants.json | Map and evidence, Risk tab |
+| 4 | Why radar and not storm reports | the northern study area: loss from reports, then from radar (curve v0) | report 7–10 data | Hail evidence tab |
+| 5 | How a storm becomes a loss | the v1 damage curves; scrub hail size, switch glass and stow | curves.json v1 | Methods tab |
+| 6 | Where the loss sits and which part is a placeholder | bands outlined with their loss; the share by hazard with [P] marked | bands, hazards | Results |
+| 7 | Reading a break-even cost | break-even of the measures over 15, 20 and 30 years at 7% | measures | Results, measures |
+| 8 | Past storms [P] | placeholder card: context from a later research run | – | – |
+| 9 | What the tags mean and what comes next | [S] [L] [I] [P] [D]; the next steps | tags, next | Results, status note |
+
+### Decisions for Yuri (J and T)
+
+| ID | Question | Proposal |
+|---|---|---|
+| P-a2 | Project name | "Texas hail and wind risk" (his words "hail and wind risk", with "Texas" like the other projects); the address `/solar/` stays |
+| J-a | Order | J first (one commit, small), then T; J built 2026-12-18 on branch `solar/story` |
+| T-a | Chapters | the nine above (agreed in direction by Yuri 2026-12-18: teach the project, placeholder for history) |
+| T-b (Yuri, 2026-12-18) | Outside context | none now; chapter 8 is a placeholder [P]; a research prompt later |
+| T-c | Story data | `story.json` from `page_solar.py`, checked by `--check` and tests like `results.json` |
+| T-d | Plant map data | the plants' positions and v1 loss from `site/data/assets/plants.json` (already committed) |
+| T-e | Illustrated version | after the scrolling story is reviewed, as in Mozambique |
+| T-f | Disk | 3.3 GB free on 18 Dec; the story adds a few MB; stills for T-e under 1 MB |
+
 ## Decisions for Yuri
 
 | ID | Question | Proposed |

@@ -42,7 +42,7 @@ PLANTS = Path("site/data/assets/plants.json")
 GITHUB = "https://github.com/shlyakh/crc-lab/blob/main/"
 
 #: the project's name (decision P-a): here and in the one PROJECTS entry of site-header.js
-TITLE = "Texas solar storm risk"
+TITLE = "Texas hail and wind risk"
 QUESTION = "What do hail and wind cost Texas solar plants, and what pays to reduce it?"
 
 #: the input files, by key

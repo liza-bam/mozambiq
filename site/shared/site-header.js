@@ -7,14 +7,13 @@
 (() => {
   const PROJECTS = [
     {
-      id: "solar", name: "Texas solar storm risk", href: "solar/",
+      id: "solar", name: "Texas hail and wind risk", href: "solar/",
       pages: [
         { name: "Results", href: "solar/" },
         { name: "Map and evidence", href: "hail/" },
         { name: "Methods", href: "hail/#tab=methods" },
       ],
     },
-    { id: "hail", name: "Texas hail risk", href: "hail/", pages: [] },
     {
       id: "validation", name: "Source validation", href: "validation/",
       pages: [

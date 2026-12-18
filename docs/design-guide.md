@@ -85,7 +85,7 @@ The pattern, first built for Brooklyn flood (`site/flood/analyse/`) and the one 
 ## 5. Writing on the page
 
 - Plain words a client knows; say what a control does ("Show buildings", not "Toggle layer").
-- One name per project: "Texas solar storm risk" (working title), "Texas hail risk", "Source validation", "Brooklyn flood",
+- One name per project: "Texas hail and wind risk" (results, map and evidence, methods), "Source validation", "Brooklyn flood",
   "NYC citywide flood", "Mozambique river flood".
 - Section headings are real headings, not small uppercase labels. Uppercase labels are for field and column labels.
 - Explain a tag where it appears (a `title` on [P], [I], [S]), not only in a key on another page.
