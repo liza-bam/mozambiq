@@ -173,3 +173,20 @@ def test_every_story_block_names_its_source(story: dict) -> None:
 def test_story_is_in_the_header() -> None:
     header = (ROOT / "site" / "shared" / "site-header.js").read_text(encoding="utf-8")
     assert '{ name: "Story", href: "solar/story/" }' in header
+
+
+def test_story_closeups_follow_their_rules(story: dict) -> None:
+    plants = json.loads((ROOT / "site/data/assets/plants.json").read_text(encoding="utf-8"))
+    detail = json.loads((ROOT / "site/data/assets/plants_detail.json").read_text(encoding="utf-8"))
+    outlined = [p for p in plants["plants"] if detail.get(p["id"], {}).get("outline")]
+    high, south = story["closeups"]["high"], story["closeups"]["south"]
+    assert high["v1_usd"] == max(p["v1_usd"] for p in outlined)
+    southern = [p for p in outlined if p["band"].startswith("S")]
+    assert south["band"].startswith("S") and south["mw"] == max(p["mw"] for p in southern)
+    for c in (high, south):
+        assert c["outline"] == detail[c["id"]]["outline"] and c["rings"] == len(c["outline"])
+        (w, s), (e, n) = c["bounds"]
+        (fw, fs), (fe, fn) = c["focus"]
+        assert w <= fw < fe <= e and s <= fs < fn <= n
+        assert c["link"].endswith(f"#tab=risk&plant={c['id']}")
+    assert story["closeups"]["imagery"]["tiles"].startswith("https://basemap.nationalmap.gov/")

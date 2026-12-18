@@ -55,6 +55,8 @@ check("the [P] markers in the prose are the placeholder chapter's and the tags'"
 check("chapter 8 is a visible placeholder", await ev("/\\[P\\]/.test(document.querySelector('#ch8 .kicker').textContent) && /placeholder/i.test(document.querySelector('#ch8').textContent)"));
 const links = await ev("Object.fromEntries([...document.querySelectorAll('.scrolly-step')].map((s) => [s.id, [...s.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))]))");
 check("chapter 3 opens the plant on the Risk tab", links.ch3.some((h) => h.endsWith("hail/#tab=risk&plant=" + D.pick.id)), links.ch3);
+check("the close-ups open their plants on the Risk tab", links.ch3b.some((h) => h.endsWith("#tab=risk&plant=" + D.closeups.high.id)) && links.ch3c.some((h) => h.endsWith("#tab=risk&plant=" + D.closeups.south.id)), [links.ch3b, links.ch3c]);
+check("the imagery source is USGS The National Map, credited", (await ev("(() => { const m = window.__solarStory.map(); const s = m && m.getStyle().sources.imagery; return s ? s.tiles[0] : 'no map'; })()")).startsWith("https://basemap.nationalmap.gov/") || !mapOk);
 check("chapter 4 goes to the Hail evidence tab", links.ch4b.some((h) => h.endsWith("hail/#tab=evidence")), links.ch4b);
 check("chapter 5 goes to the Methods tab", links.ch5c.some((h) => h.endsWith("hail/#tab=methods")), links.ch5c);
 check("chapters 2, 6, 7 and 9 go to Results", links.ch2.includes("../") && links.ch6.includes("../#where") && links.ch7.includes("../#measures") && links.ch9.includes("../#stand"), links);
@@ -73,10 +75,18 @@ for (let i = 0; i < steps.length; i++) {
   if (s.stage === "chart") ok = ok && got.box === s.view && (s.curve ? got.detail.startsWith(s.curve + ":") : true) && (s.life ? got.detail === s.life : true);
   else if (mapOk) {
     ok = ok && got.mapView === s.view;
-    const vis = await ev("(() => { const m = window.__solarStory.map(); const v = (id) => m.getLayoutProperty(id, 'visibility') === 'visible'; return { ring: v('pick-ring'), bands: v('band-lines'), filter: JSON.stringify(m.getFilter('plants') || null) }; })()");
-    if (s.view === "plant") ok = ok && vis.ring && !vis.bands;
+    const vis = await ev("(() => { const m = window.__solarStory.map(); const v = (id) => m.getLayoutProperty(id, 'visibility') !== 'none'; return { ring: v('pick-ring'), bands: v('band-lines'), imagery: v('imagery'), outline: v('outline-line'), plants: v('plants'), outlineFilter: JSON.stringify(m.getFilter('outline-line') || null), filter: JSON.stringify(m.getFilter('plants') || null) }; })()");
+    const close = { "close-high": D.closeups.high, "close-south": D.closeups.south }[s.view];
+    if (close) {
+      for (let k = 0; k < 40 && !(await ev("window.__solarStory.map().areTilesLoaded()")); k++) await sleep(250);
+      const tiles = await ev("window.__solarStory.map().areTilesLoaded()");
+      check("step " + i + " (" + s.id + ") shows " + close.name + "'s outline over the imagery, plants hidden, tiles loaded", vis.imagery && vis.outline && !vis.plants && vis.outlineFilter.includes(close.id) && tiles, { vis, tiles });
+      await shot("story-1440-" + s.id);
+    }
+    if (close) ok = ok && !vis.ring && !vis.bands;
+    else if (s.view === "plant") ok = ok && vis.ring && !vis.bands;
     else if (s.view === "bands") ok = ok && vis.bands && !vis.ring;
-    else ok = ok && !vis.ring && !vis.bands;
+    else ok = ok && !vis.ring && !vis.bands && !vis.imagery && !vis.outline && vis.plants;
     ok = ok && (s.view.startsWith("north") ? vis.filter.includes("radar") : vis.filter === "null");
   }
   check("step " + i + " (" + s.id + ") sets the stage: " + s.stage + " " + s.view + (s.curve ? " " + s.curve : ""), ok, got);
@@ -102,6 +112,15 @@ await ev("window.scrollTo(0, document.getElementById('ch6').offsetTop)"); await 
 const overflow = await ev("document.documentElement.scrollWidth - document.documentElement.clientWidth");
 check("no sideways scroll at 390 px", overflow <= 0, overflow);
 await shot("story-390-ch6");
+if (mapOk) for (const id of ["ch3b", "ch3c"]) {
+  await ev("(() => { const el = document.getElementById('" + id + "'); const r = el.getBoundingClientRect(); window.scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight / 2); })()");
+  for (let k = 0; k < 20 && (await ev("document.getElementById('stage').dataset.view")) !== (id === "ch3b" ? "close-high" : "close-south"); k++) await sleep(150);
+  await sleep(1800);
+  const f = (id === "ch3b" ? D.closeups.high : D.closeups.south).focus;
+  const y = await ev("window.__solarStory.map().project([" + (f[0][0] + f[1][0]) / 2 + ", " + (f[0][1] + f[1][1]) / 2 + "]).y");
+  check("at 390 px " + id + "'s plant sits in the top half (centre at " + Math.round(y) + " px)", y > 0 && y < 844 / 2, y);
+  await shot("story-390-" + id);
+}
 
 // the story is linked from Results and from the landing card
 const base = URL.replace(/solar\/story\/?$/, "");

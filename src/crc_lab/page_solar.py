@@ -739,6 +739,70 @@ DIRECTIONS = {
 #: the plant fields the story's map reads, in the order of each row
 PLANT_FIELDS = ["id", "name", "lon", "lat", "value_usd", "v1_usd", "band"]
 NORTH_FIELDS = ["id", "reports_eal_usd", "reports_corrected_eal_usd", "radar_v0_eal_usd"]
+PLANTS_DETAIL = Path("site/data/assets/plants_detail.json")
+#: plants.json's two glass classes, as the Risk tab names them (site/hail/risk.js)
+PLANT_GLASS = {
+    "glass_glass_2.0": "2.0 mm glass-glass",
+    "glass_backsheet_3.2": "3.2 mm glass, backsheet",
+}
+#: the two close-up views of chapter 3 and the rule that picks each one
+CLOSEUP_RULES = {
+    "high": "the largest expected hail loss a year (v1) among plants with a USPVDB array outline",
+    "south": (
+        "the largest plant by capacity in a southern band (S1 to S3) with a USPVDB array outline"
+    ),
+}
+
+
+def _ring_area(ring: list[list[float]]) -> float:
+    """Shoelace area in square degrees: only used to choose the largest ring to frame."""
+    return (
+        abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1], strict=True)))
+        / 2
+    )
+
+
+def _bounds(rings: list[list[list[float]]]) -> list[list[float]]:
+    xs = [c[0] for r in rings for c in r]
+    ys = [c[1] for r in rings for c in r]
+    return [[min(xs), min(ys)], [max(xs), max(ys)]]
+
+
+def closeups(plants: list[dict[str, Any]], detail: dict[str, Any]) -> list[dict[str, Any]]:
+    """Two plants at plant scale with their array outlines (risk_layer.py, about 40 m)."""
+    outlined = [p for p in plants if detail.get(p["id"], {}).get("outline")]
+    high = max(outlined, key=lambda p: (p["v1_usd"], p["id"]))
+    south = max(
+        (p for p in outlined if p["band"].startswith("S")), key=lambda p: (p["mw"], p["id"])
+    )
+    out = []
+    for key, p in (("high", high), ("south", south)):
+        rings = detail[p["id"]]["outline"]
+        largest = max(rings, key=_ring_area)
+        out.append(
+            {
+                "key": key,
+                "rule": CLOSEUP_RULES[key],
+                "id": p["id"],
+                "name": p["name"],
+                "county": p["county"],
+                "band": p["band"],
+                "mw": p["mw"],
+                "year": p["year"],
+                "mount": p["mount"],
+                "glass": PLANT_GLASS.get(p["glass"], p["glass"]),
+                "thin_film": p["thin_film"],
+                "value_usd": p["value"],
+                "v1_usd": p["v1_usd"],
+                "v1_ratio": p["v1_ratio"],
+                "outline": rings,
+                "rings": len(rings),
+                "bounds": _bounds(rings),
+                "focus": _bounds([largest]),
+                "link": f"../../hail/#tab=risk&plant={p['id']}",
+            }
+        )
+    return out
 
 
 def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -796,6 +860,10 @@ def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str,
     costed = [m["id"] for m in main_rows if m["costs"]]
 
     lead_by = {f["id"]: f for f in res["lead"]}
+    from crc_lab.risk_layer import OUTLINE_TOLERANCE_DEG  # heavy imports: only for the story
+
+    detail = json.loads((root / PLANTS_DETAIL).read_text(encoding="utf-8"))
+    close = closeups(plants["plants"], detail)
     return {
         "generated_by": "python -m crc_lab.page_solar",
         "title": res["title"],
@@ -804,7 +872,7 @@ def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str,
         "label": res["label"],
         "data_as_of": res["data_as_of"],
         "versions": res["versions"],
-        "inputs": res["inputs"] + [CURVES.as_posix()],
+        "inputs": res["inputs"] + [CURVES.as_posix(), PLANTS_DETAIL.as_posix()],
         "answer": {"text": res["answer"], "source": "site/solar/data/results.json (answer)"},
         "portfolio": {**res["portfolio"], "source": src_plants},
         "lead": {"figures": res["lead"], "source": src13},
@@ -841,6 +909,20 @@ def story(root: Path = ROOT, results: dict[str, Any] | None = None) -> dict[str,
             "comp_usd": pick["comp_usd"],
             "why": "the plant with the largest expected hail loss a year (v1)",
             "source": src_plants,
+        },
+        "closeups": {
+            "plants": close,
+            "high": close[0],
+            "south": close[1],
+            # risk_layer.py simplifies the outlines by this many degrees; a degree of latitude is
+            # about 111 km, so this is the tolerance in metres, rounded to 10 m
+            "outline_tolerance_m": int(round(OUTLINE_TOLERANCE_DEG * 111_320, -1)),
+            "imagery": {
+                "tiles": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}",
+                "attribution": "Imagery: USGS The National Map",
+                "maxzoom": 16,
+            },
+            "source": f"{src_plants}, {PLANTS_DETAIL.as_posix()}",
         },
         "north": {
             "label": r8n["area_label"],

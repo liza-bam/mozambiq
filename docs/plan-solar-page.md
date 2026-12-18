@@ -51,7 +51,9 @@ P1 built (commit on `solar/page`, not on main): page, generator `crc_lab.page_so
 over 15 steps, figures from `site/solar/data/story.json` (`crc_lab.page_solar`, checked by `--check` and six new tests),
 "Story" in the header after Results, linked from Results and the landing card; chapter 8 is a placeholder [P]; no outside
 context and no `sources.json`. QA at 1440, 390 and 320 px passes; `tools/smoke-solar-story.mjs` passes. Report:
-`docs/reports/14-solar-story.md`. Open: T-e (illustrated version) and the research prompt for chapter 8.
+`docs/reports/14-solar-story.md`. Open: T-e (illustrated version) and the research prompt for chapter 8. Added the same day at Yuri's request: two
+close-ups after chapter 3 (array outline over USGS aerial imagery; Hecate Energy Frye and Aktina, by rules in the
+generator; the imagery shows no panels yet at either), report 14 §"Close-ups".
 
 ## Beyond solar (added 2026-12-18 at Yuri's request; not started)
 

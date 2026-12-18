@@ -213,8 +213,11 @@
     bands: bboxOf(D.where.bands.flatMap((b) => [[b.lon[0], b.lat[0]], [b.lon[1], b.lat[1]]])),
     north: bboxOf(northBands.flatMap((b) => [[b.lon[0], b.lat[0]], [b.lon[1], b.lat[1]]])),
     pick: [[PICK.lon - 1.2, PICK.lat - 0.8], [PICK.lon + 1.2, PICK.lat + 0.8]],
+    "close-high": D.closeups.high.focus,
+    "close-south": D.closeups.south.focus,
   };
-  const VIEW_PLACE = { value: "texas", loss: "texas", plant: "pick", "north-reports": "north", "north-radar": "north", bands: "bands" };
+  const CLOSE = { "close-high": D.closeups.high, "close-south": D.closeups.south };
+  const VIEW_PLACE = { value: "texas", loss: "texas", plant: "pick", "close-high": "close-high", "close-south": "close-south", "north-reports": "north", "north-radar": "north", bands: "bands" };
   const pad = () => {
     if (narrow()) return { top: 56, left: 16, right: 16, bottom: Math.round(innerHeight * 0.5) };
     const card = Math.min(440, innerWidth * 0.4);
@@ -232,7 +235,7 @@
     const maplibregl = lib.default || lib;
     map = new maplibregl.Map({ container: "map", style: STYLE, bounds: PLACES.texas, fitBoundsOptions: { padding: pad() },
       scrollZoom: false, dragRotate: false, cooperativeGestures: true,
-      attributionControl: { compact: true, customAttribution: "Plants: USPVDB and EIA via crc-lab · Hail: NOAA storm reports and radar via crc-lab" } });
+      attributionControl: { compact: true, customAttribution: "Plants: USPVDB and EIA via crc-lab · Hail: NOAA storm reports and radar via crc-lab · " + D.closeups.imagery.attribution } });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     const ok = await new Promise((res) => { map.on("load", () => res(true)); map.on("error", () => {}); setTimeout(() => res(map.loaded()), 15000); });
     if (!ok) return false;
@@ -250,6 +253,14 @@
       geometry: { type: "LineString", coordinates: [[b.lon[0], b.lat[0]], [b.lon[1], b.lat[0]], [b.lon[1], b.lat[1]], [b.lon[0], b.lat[1]], [b.lon[0], b.lat[0]]] } })) } });
     map.addSource("band-labels", { type: "geojson", data: { type: "FeatureCollection", features: D.where.bands.map((b) => ({ type: "Feature",
       properties: { label: b.band + "\n" + money(b.eal_usd) }, geometry: { type: "Point", coordinates: [(b.lon[0] + b.lon[1]) / 2, (b.lat[0] + b.lat[1]) / 2] } })) } });
+    // the close-up views: aerial imagery (USGS The National Map, public domain) under the plants' array outlines
+    const IM = D.closeups.imagery;
+    const firstSymbol = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id;
+    map.addSource("imagery", { type: "raster", tiles: [IM.tiles], tileSize: 256, maxzoom: IM.maxzoom, attribution: IM.attribution });
+    map.addLayer({ id: "imagery", type: "raster", source: "imagery", layout: { visibility: "none" } }, firstSymbol);
+    map.addSource("outlines", { type: "geojson", data: { type: "FeatureCollection", features: D.closeups.plants.flatMap((p) => p.outline.map((ring) => ({
+      type: "Feature", properties: { id: p.id }, geometry: { type: "Polygon", coordinates: [ring] } }))) } });
+    map.addLayer({ id: "outline-line", type: "line", source: "outlines", layout: { visibility: "none" }, paint: { "line-color": "#ffe14d", "line-width": 2.5 } });
     map.addLayer({ id: "band-lines", type: "line", source: "bands", layout: { visibility: "none" }, paint: { "line-color": css("--ink"), "line-width": 1.5, "line-dasharray": [3, 2] } });
     map.addLayer({ id: "plants", type: "circle", source: "plants", paint: {
       "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "value_usd"]], 0, 2.5, Math.sqrt(vmax), 16],
@@ -268,6 +279,8 @@
     value: () => "<b>" + int(D.portfolio.plants) + " plants</b> · sized by replacement value",
     loss: () => "<b>Expected hail loss a year</b> · damage curve v1 · all plants",
     plant: () => "<b>" + esc(PICK.name) + "</b> · " + esc(PICK.county) + " County",
+    "close-high": () => "<b>" + esc(D.closeups.high.name) + "</b> · array outline over aerial imagery",
+    "close-south": () => "<b>" + esc(D.closeups.south.name) + "</b> · array outline over aerial imagery",
     "north-reports": () => "<b>From storm reports</b> · " + esc(D.north.report_years) + " · damage curve v0 · north",
     "north-radar": () => "<b>From radar hail</b> · damage curve v0 · north",
     bands: () => "<b>Hail, wind and tornado by band</b> · expected loss a year",
@@ -282,7 +295,10 @@
   function paintMap() {
     if (!map || !map.getLayer("plants")) return;
     const v = state.view;
-    const vis = { "pick-ring": v === "plant", "pick-label": v === "plant", "band-lines": v === "bands", "band-labels": v === "bands" };
+    const close = CLOSE[v];
+    const vis = { "pick-ring": v === "plant", "pick-label": v === "plant", "band-lines": v === "bands", "band-labels": v === "bands",
+      imagery: !!close, "outline-line": !!close, plants: !close };
+    if (close) map.setFilter("outline-line", ["==", ["get", "id"], close.id]);
     for (const [id, on] of Object.entries(vis)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     const colour = v === "loss" || v === "plant" ? classColour("v1_usd") : v === "north-reports" ? classColour("reports") : v === "north-radar" ? classColour("radar") : css("--mute");
     map.setPaintProperty("plants", "circle-color", colour);
