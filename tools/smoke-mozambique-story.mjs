@@ -77,7 +77,7 @@ check("the story is the spurious_masked variant, clipped to the country", ST.var
 await size(1440, 900); await open();
 // 1. loaded, header
 check("story loaded", (await ev("document.body.dataset.ready")) === "1", await ev("document.body.dataset.error"));
-check("the shared header marks Mozambique river flood and Story", (await ev("document.querySelector('.proj[aria-current]').textContent")) === "Mozambique river flood" && (await ev("document.querySelector('.pages a[aria-current]').textContent")) === "Story");
+check("the shared header marks Mozambique river flood and Interactive story", (await ev("document.querySelector('.proj[aria-current]').textContent")) === "Mozambique river flood" && (await ev("document.querySelector('.pages a[aria-current]').textContent")) === "Interactive story");
 // 2. figures
 const empty = await ev("[...document.querySelectorAll('[data-n]')].filter((e) => !e.textContent.trim()).length");
 check("every [data-n] figure is filled", empty === 0 && (await ev("document.querySelectorAll('[data-n]').length")) > 0, empty);
@@ -238,7 +238,7 @@ await send("Emulation.setEmulatedMedia", { features: [] });
   check("?places=long: place buttons", (await ev("document.querySelectorAll('.places').length")) > 0);
   await open(new globalThis.URL(`illustrated/?places=long`, URL).href);
   check("?places=long: the illustrated article follows the flag (20 sections, no list of the places)", (await ev("document.querySelectorAll('section.beat').length")) === 20 && (await ev("document.querySelectorAll('.place-list li').length")) === 0);
-  check("illustrated: the shared header marks Illustrated", (await ev("document.querySelector('.pages a[aria-current]')?.textContent")) === "Illustrated");
+  check("illustrated: the shared header marks Illustrated story", (await ev("document.querySelector('.pages a[aria-current]')?.textContent")) === "Illustrated story");
 }
 check("no console messages or script errors", messages.length === 0, messages);
 ws.close(); chrome.kill();
