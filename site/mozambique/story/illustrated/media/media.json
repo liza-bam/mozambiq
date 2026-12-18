@@ -1,22 +1,16 @@
 {
- "url": "http://127.0.0.1:8792/mozambique/story/?still=1",
+ "url": "http://127.0.0.1:8765/mozambique/story/?still=1",
  "viewport": [
   1200,
   760
  ],
- "made": "2026-12-17",
+ "made": "2026-12-18",
  "steps": [
   {
-   "index": 0,
-   "id": "beat-1",
-   "still": "ch1-observed.webp",
-   "alt": "Observed water · 18 Jan 2026 · Chókwè and Guijá"
-  },
-  {
    "index": 1,
-   "id": "beat-2",
-   "still": "ch2-population.webp",
-   "alt": "People per km² · whole country · about 1 km",
+   "id": "beat-0b",
+   "still": "ch1-project.webp",
+   "alt": "Model flood extent · 1 in 100 years · whole country",
    "viewport": [
     800,
     1040
@@ -24,8 +18,24 @@
   },
   {
    "index": 2,
+   "id": "beat-1",
+   "still": "ch2-observed.webp",
+   "alt": "Observed water · 18 Jan 2026 · Chókwè and Guijá"
+  },
+  {
+   "index": 3,
+   "id": "beat-2",
+   "still": "ch3-population.webp",
+   "alt": "People per km² · whole country · about 1 km",
+   "viewport": [
+    800,
+    1040
+   ]
+  },
+  {
+   "index": 4,
    "id": "beat-3",
-   "still": "ch3-depth.webp",
+   "still": "ch4-depth.webp",
    "alt": "Flood depth · 1 in 100 years · whole country",
    "viewport": [
     800,
@@ -33,9 +43,9 @@
    ]
   },
   {
-   "index": 3,
+   "index": 5,
    "id": "beat-4",
-   "still": "ch4-people.webp",
+   "still": "ch5-people.webp",
    "alt": "People on flooded land · 1 in 100 years · whole country",
    "viewport": [
     800,
@@ -43,15 +53,15 @@
    ]
   },
   {
-   "index": 10,
+   "index": 12,
    "id": "beat-5-chokwe",
-   "still": "ch5-chokwe.webp",
+   "still": "ch6-chokwe.webp",
    "alt": "Chókwè and Guijá · people and depth · 90 m inside, about 1 km outside"
   },
   {
-   "index": 11,
+   "index": 13,
    "id": "beat-6",
-   "still": "ch6-cropland.webp",
+   "still": "ch7-cropland.webp",
    "alt": "Cropland on flooded land · 1 in 100 years · whole country",
    "viewport": [
     800,
@@ -59,9 +69,9 @@
    ]
   },
   {
-   "index": 15,
+   "index": 17,
    "id": "beat-7",
-   "still": "ch7-satellite.webp",
+   "still": "ch8-satellite.webp",
    "alt": "Model 1 in 10 years vs 18 Jan 2026 · Chókwè and Guijá"
   }
  ],

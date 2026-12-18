@@ -6,7 +6,9 @@
 // URL flags: the cards are see-through glass by default; ?cards=solid gives the earlier white cards;
 // ?still=1 hides the cards, the chip and the controls and centres the map, for the stills of the illustrated article
 // (capture-stills.mjs, which sets each still with window.__mozambiqueStory.still().
-// Steps carry data-place (country | chokwe | hotspot-<n>), data-layer (what the map shows) and data-rp
+// ?places=short: the places chapter as one map of the three places and a list, then Chókwè (an experiment; the steps
+// come from story-text.js, which reads the flag, so the illustrated article follows it too).
+// Steps carry data-place (country | chokwe | places | hotspot-<n>), data-layer (what the map shows) and data-rp
 // ("min" | "default" | "max" | "sat"). The camera moves only when the place changes; within a place, layers crossfade
 // over 400 ms (instant under reduced motion).
 "use strict";
@@ -137,6 +139,8 @@
     }).join("");
     box.onclick = (e) => { const b = e.target.closest("button"); if (!b || !scrolly) return; const i = scrolly.steps.findIndex((st) => st.dataset.hot === b.dataset.hot); if (i >= 0) scrolly.goTo(i); };
   }
+  // with ?places=short only Chókwè is a place step, and one button would lead nowhere
+  if (placeSteps().length < 2) for (const box of document.querySelectorAll(".places")) box.remove();
 
   // captions are open on wide screens and folded on phones, where a card must stay under 75% of the screen
   if (!narrow()) for (const d of document.querySelectorAll(".scrolly-card details.context, .scrolly-card details.caption")) d.open = true;
@@ -155,6 +159,25 @@
   const box = (b) => [[b[0], b[1]], [b[2], b[3]]];
   const PLACES = { country: box(L.views.country.bounds), chokwe: box(L.views.chokwe.bounds) };
   for (const p of HOT) PLACES[`hotspot-${p.rank}`] = box(p.cell.bounds.map((v, i) => v + [-1, -1, 1, 1][i] * 0.6 * (p.cell.bounds[2] - p.cell.bounds[0])));
+  // the three places together (?places=short): their windows, with three more windows of margin, so the circles of
+  // people stay about the size they have on the country map
+  {
+    const w = HOT.map((p) => p.window), m = 3 * (w[0][2] - w[0][0]);
+    PLACES.places = box([Math.min(...w.map((x) => x[0])) - m, Math.min(...w.map((x) => x[1])) - m, Math.max(...w.map((x) => x[2])) + m, Math.max(...w.map((x) => x[3])) + m]);
+  }
+  // rings: Chókwè (chapter 1, round the box of the detailed model) and the three places (?places=short, round each
+  // place's window); a ring is drawn on the ground, its radius half the diagonal of the box or of the square
+  const ring = (props, b) => {
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, k = Math.cos((cy * Math.PI) / 180);
+    const r = Math.hypot((b[2] - b[0]) * k, b[3] - b[1]) / 2;
+    const line = [...Array(65).keys()].map((i) => { const a = (2 * Math.PI * i) / 64; return [cx + (r * Math.cos(a)) / k, cy + r * Math.sin(a)]; });
+    return [{ type: "Feature", properties: props, geometry: { type: "LineString", coordinates: line } },
+      { type: "Feature", properties: { ...props, label: true }, geometry: { type: "Point", coordinates: [cx, cy + r] } }];
+  };
+  const RINGS = { type: "FeatureCollection", features: [
+    ...ring({ kind: "chokwe", name: "Chókwè" }, L.views.chokwe.bounds),
+    ...HOT.flatMap((p) => ring({ kind: "place", name: `${p.rank} · ${p.district}` }, p.window)),
+  ] };
   const imageUrl = (view, group) => { const l = layerOf(group, view); return DATA + (l.files ? l.files[String(state.rp)] : l.file); };
   const frameUrl = (group) => { const l = layerOf(group, "country"); return DATA + (l.frame_files ? l.frame_files[String(state.rp)] : l.frame_file); };
   // target opacity of every map layer, and the paint property that carries it
@@ -244,19 +267,35 @@
       coordinates: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], [b[0], b[1]]] } } });
     map.addLayer({ id: "chokwe-box", type: "line", source: "chokwe-box", layout: { visibility: "none" }, paint: { "line-color": css("--ink"), "line-width": 1.5, "line-dasharray": [3, 2], "line-opacity": 0 } });
     OPACITY["chokwe-box"] = 1; KIND["chokwe-box"] = "line";
+    // rings and their names, on top of everything
+    const font = (map.getStyle().layers.find((l) => l.layout && l.layout["text-font"]) || { layout: { "text-font": ["Noto Sans Regular"] } }).layout["text-font"];
+    map.addSource("rings", { type: "geojson", data: RINGS });
+    for (const kind of ["chokwe", "place"]) {
+      map.addLayer({ id: `ring-${kind}`, type: "line", source: "rings", filter: ["all", ["==", ["get", "kind"], kind], ["!", ["has", "label"]]], layout: { visibility: "none" },
+        paint: { "line-color": css("--ink"), "line-width": 2, "line-opacity": 0 } });
+      map.addLayer({ id: `ring-${kind}-label`, type: "symbol", source: "rings", filter: ["all", ["==", ["get", "kind"], kind], ["has", "label"]],
+        layout: { visibility: "none", "text-field": ["get", "name"], "text-font": font, "text-size": 14, "text-anchor": "bottom", "text-offset": [0, -0.3],
+          "text-allow-overlap": true, "text-ignore-placement": true },
+        paint: { "text-color": css("--ink"), "text-halo-color": "#ffffff", "text-halo-width": 2, "text-opacity": 0 } });
+      OPACITY[`ring-${kind}`] = 1; KIND[`ring-${kind}`] = "line";
+      OPACITY[`ring-${kind}-label`] = 1; KIND[`ring-${kind}-label`] = "text";
+    }
     for (const id of Object.keys(OPACITY)) setTransition(id);
     stage = ScrollyMapLibre.create(map, { padding: pad, duration: FLY_MS });
     return true;
   }
-  const PROPS = { raster: ["raster-opacity"], fill: ["fill-opacity"], line: ["line-opacity"], circle: ["circle-opacity", "circle-stroke-opacity"], icon: ["icon-opacity"] };
+  const PROPS = { raster: ["raster-opacity"], fill: ["fill-opacity"], line: ["line-opacity"], circle: ["circle-opacity", "circle-stroke-opacity"], icon: ["icon-opacity"], text: ["text-opacity"] };
   function setTransition(id) {
     const duration = reducedMotion.matches ? 0 : FADE_MS;
     for (const p of PROPS[KIND[id]]) map.setPaintProperty(id, `${p}-transition`, { duration, delay: 0 });
   }
 
   // what each data-layer shows, and the chip that names it
-  const where = () => (state.place === "country" ? "whole country" : state.place === "chokwe" ? L.views.chokwe.title : (hotOf(state.place.split("-")[1]) || {}).name);
+  const where = () => (state.place === "country" ? "whole country" : state.place === "chokwe" ? L.views.chokwe.title : state.place === "places" ? "three places" : (hotOf(state.place.split("-")[1]) || {}).name);
   const SHOW = {
+    project: () => ["ring-chokwe", "ring-chokwe-label"],
+    "project-extent": () => ["extent", "ring-chokwe", "ring-chokwe-label"],
+    places: () => ["extent", "people-cells", "ring-place", "ring-place-label"],
     observed: () => ["observed-2026", "coverage-2026"],
     population: () => ["population"],
     depth: () => ["depth-country", "water-country"],
@@ -270,6 +309,9 @@
     satellite: () => ["satellite", "water-chokwe", "chokwe-box"],
   };
   const CHIP = {
+    project: () => `<b>Mozambique</b> · ${esc(L.views.chokwe.title)} circled`,
+    "project-extent": () => `<b>Model flood extent</b> · 1 in ${state.rp} years · ${esc(where())}`,
+    places: () => `<b>People on flooded land</b> · 1 in ${state.rp} years · ${esc(where())}`,
     observed: () => `<b>Observed water</b> · ${E26 ? esc(day(E26.date)) : "[P]"} · ${esc(where())}`,
     population: () => `<b>People per km²</b> · ${esc(where())} · about 1 km`,
     depth: () => `<b>Flood depth</b> · 1 in ${state.rp} years · ${esc(where())}`,
