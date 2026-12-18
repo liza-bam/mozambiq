@@ -106,7 +106,12 @@ standing water" with no number.
 | <a id="F2"></a>F2 | Flash floods cover the whole plant for days, up to 2 weeks | [S] | "Flash flooding can cause complete inundation of the entire plant for several days, often for up to 2 weeks" (Introduction) | same |
 | <a id="F3"></a>F3 | Stagnant floods of 25–50 cm lasting weeks can cut yields by up to 83% | [S] review; primary not opened | "water levels can rise between 25 and 50 cm, with some parts of the rice plants still visible above the water. Extended water accumulation can last from a few weeks to several months … causing yield losses of up to 83%, even when the plants are not completely covered by water" (section 2.3) | Oumarou Mahamane et al. 2026, Int. J. Genomics, [10.1155/ijog/7576298](https://doi.org/10.1155/ijog/7576298), citing Kato et al. 2014 |
 
-What it means for the story: a paddy holds shallow water on purpose; harm comes from water that covers the plant
+| <a id="F4"></a>F4 | Early-season floods help rice; mid-season floods during flowering cause severe losses (Mali) | [S] review; primary not opened | "early‐season flooding between June and August is largely agronomic and beneficial, facilitating land preparation and rice transplanting, whereas mid‐season flooding from September to November occurs during reproductive stages and causes severe yield losses in both rainfed and irrigated fields" (section on African flood regimes) | Oumarou Mahamane et al. 2026, citing Mathieu et al. 2023 (CGIAR AICCRA) |
+
+F4 was found on 18 Dec 2026 when the story's "shallow standing water" sentence turned out to have no checked
+source; that sentence was replaced by one built on F4.
+
+What it means for the story: a flood early in the season can help; harm comes from water that covers the plant
 (dead within about a week for modern varieties) or from deeper water that stays for weeks. The published flood map
 gives depth but not duration; duration comes from the lab's own Chókwè model (M8 writes time above 0.1, 0.5 and
 1.0 m) and enters rice damage in M10.

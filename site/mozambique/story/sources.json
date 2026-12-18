@@ -558,5 +558,21 @@
   "read_on": "2026-12-18",
   "via": "fetch",
   "checked": "S"
+ },
+ {
+  "id": "F4",
+  "claim": "In southern Mali, early-season flooding (June to August) is largely beneficial, helping land preparation and transplanting, while mid-season flooding (September to November), during the reproductive stages, causes severe yield losses",
+  "value": "",
+  "unit": "",
+  "denominator": "rice in southern Mali, rainfed lowland and irrigated",
+  "title": "Exploring Flooding Challenges, Causes, and Mitigation Strategies in Rice",
+  "publisher": "International Journal of Genomics (Oumarou Mahamane et al.), CC BY 4.0",
+  "url": "https://doi.org/10.1155/ijog/7576298",
+  "published": "2026",
+  "read_on": "2026-12-18",
+  "via": "fetch",
+  "checked": "S",
+  "checked_in": "docs/research/mozambique-story-context-checked.md#F4",
+  "notes": "Review, citing Mathieu et al. 2023 (CGIAR AICCRA); the primary was not opened. Mali, not Mozambique: the story says so."
  }
 ]
