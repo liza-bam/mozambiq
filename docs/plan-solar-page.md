@@ -57,7 +57,10 @@ phones), the Texas border on chapter 6's band map, and a second chapter 8 placeh
 §"Close-ups" and §"Texas border". 2026-12-19: "Other asset types" became two cards (ch8b, ch8c, still [P]: not modelled)
 with the first outside context, ten [S] facts from `docs/research/tx-reference-assets-checked.md` in the ledger
 `site/solar/story/sources.json` (dealerships, Wylie 2016, the Sanger roof as wind), ending on the order proposed in
-"Beyond solar"; report 14 §"Other asset types".
+"Beyond solar"; report 14 §"Other asset types". 2026-12-19: "Past storms" built from checked facts as two cards (ch8,
+ch8a): Midway 2019, Fighting Jays and its stowed neighbours 2024, Texas Solar Nova 2025, and kWh Analytics' 6% of
+incidents against 73% of losses, each a ledger entry from the [S] statements of
+`docs/research/solar-story-context-checked.md`; tagged "reported, not modelled" instead of [P]; report 14 §"Past storms".
 
 ## Beyond solar (added 2026-12-18 at Yuri's request; not started)
 
@@ -115,7 +118,7 @@ chapter instead. Built with the skill `.claude/skills/scrolly-data-story/`: a pi
 | 5 | How a storm becomes a loss | the v1 damage curves; scrub hail size, switch glass and stow | curves.json v1 | Methods tab |
 | 6 | Where the loss sits and which part is a placeholder | bands outlined with their loss; the share by hazard with [P] marked | bands, hazards | Results |
 | 7 | Reading a break-even cost | break-even of the measures over 15, 20 and 30 years at 7% | measures | Results, measures |
-| 8 | Past storms [P] | placeholder card: context from a later research run | – | – |
+| 8 | Past storms (reported, not modelled; built 2026-12-19) | two cards of checked facts about storms at plants in the study; a panel naming the plants | sources.json (M, F, O, N, K entries) | – |
 | 9 | What the tags mean and what comes next | [S] [L] [I] [P] [D]; the next steps | tags, next | Results, status note |
 
 ### Decisions for Yuri (J and T)
@@ -125,7 +128,7 @@ chapter instead. Built with the skill `.claude/skills/scrolly-data-story/`: a pi
 | P-a2 | Project name | "Texas hail and wind risk" (his words "hail and wind risk", with "Texas" like the other projects); the address `/solar/` stays |
 | J-a | Order | J first (one commit, small), then T; J built 2026-12-18 on branch `solar/story` |
 | T-a | Chapters | the nine above (agreed in direction by Yuri 2026-12-18: teach the project, placeholder for history) |
-| T-b (Yuri, 2026-12-18) | Outside context | none now; chapter 8 is a placeholder [P]; a research prompt later |
+| T-b (Yuri, 2026-12-18) | Outside context | none now; chapter 8 is a placeholder [P]; a research prompt later. 2026-12-19: built from checked facts: chapter 8 "Past storms" from the [S] statements of `docs/research/solar-story-context-checked.md` (ledger `site/solar/story/sources.json`), said on the page to be no part of the model results |
 | T-c | Story data | `story.json` from `page_solar.py`, checked by `--check` and tests like `results.json` |
 | T-d | Plant map data | the plants' positions and v1 loss from `site/data/assets/plants.json` (already committed) |
 | T-e (Yuri, 2026-12-18) | Illustrated version | not built |

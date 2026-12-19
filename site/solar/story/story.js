@@ -202,7 +202,7 @@
   $("table-measures").innerHTML = table(["Measure", ...D.measures.lives.map((y) => y + " years"), "Sourced cost"], D.measures.rows.map((m) => [esc(m.id),
     ...D.measures.lives.map((y) => m.break_even_c_per_w_ac[String(y)].toFixed(1)), m.costs.length ? m.costs.map((c) => c.low.toFixed(1) + "–" + c.high.toFixed(1) + " " + tagEl(c.tag)).join("<br>") : "none"]));
 
-  const pastPanel = () => '<div class="past"><span class="p big" title="Placeholder: this chapter is not written yet">[P]</span><h3>Past storms</h3><p>Context from a later research run, checked at the source, comes here.</p></div>';
+  const pastPanel = () => '<div class="past ctx"><h3>Past storms at plants in this study</h3><ul class="kinds"><li>Midway Solar</li><li>Fighting Jays Solar and three neighbours</li><li>Texas Solar Nova 1 and 2</li></ul><p>Reported by insurers, brokers, the press and tracker makers, each fact checked at its source. Not modelled here: none of these losses is a result of this study.</p></div>';
   const assetsPanel = () => '<div class="past"><span class="p big" title="Placeholder: these assets are not modelled yet">[P]</span><h3>Other asset types: not modelled yet</h3><ul class="kinds"><li>Car dealerships</li><li>Communities</li><li>Large plants and distribution centres</li></ul><p>The card gives the evidence from past storms in North Texas and its sources.</p></div>';
   const standing = () => {
     const li = (i) => "<li>" + esc(i.what) + " " + tagEl(i.tag) + "</li>";
@@ -307,7 +307,7 @@
     curve: () => "<b>Methods</b> · damage curve v1",
     hazards: () => "<b>Results</b> · loss by hazard",
     measures: () => "<b>Results</b> · break-even of the measures",
-    past: () => "<b>Past storms</b> · placeholder",
+    past: () => "<b>Past storms</b> · reported, not modelled",
     assets: () => "<b>Other asset types</b> · placeholder",
     standing: () => "<b>Results</b> · where the study stands",
     next: () => "<b>Results</b> · what could come next",

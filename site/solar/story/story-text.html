@@ -5,9 +5,10 @@
        <a data-href="path">          a link from story.json
      A figure whose block in story.json has no "source" field, or whose value is missing, shows [P].
      Steps: data-stage (map | chart) and data-view set the stage; chart steps may add data-curve or data-life.
-     Outside context: only in chapter 8's "Other asset types" card, each sentence in a span whose data-src lists ids of
-     sources.json entries checked "S" (docs/research/tx-reference-assets-checked.md). Every other sentence is about the
-     project's own data and pages, or explains how to read them. "Past storms" stays a placeholder. -->
+     Outside context: only in chapter 8 ("Past storms" and "Other asset types"), each sentence in a span whose data-src
+     lists ids of sources.json entries checked "S" (docs/research/solar-story-context-checked.md for past storms,
+     docs/research/tx-reference-assets-checked.md for other assets). Every other sentence is about the project's own
+     data and pages, or explains how to read them. -->
 
 <section data-part="hero">
   <p class="eyebrow">A data story · <span data-n="text:title"></span></p>
@@ -181,12 +182,31 @@
   </div>
 </div>
 
-<!-- 8. Past storms: a placeholder -->
+<!-- 8. Past storms: reported context from the ledger (docs/research/solar-story-context-checked.md), not modelled -->
 <div class="scrolly-step" id="ch8" data-stage="chart" data-view="past">
   <div class="scrolly-card">
-    <p class="kicker">Chapter 8 · Past storms <span class="p" title="Placeholder: this chapter is not written yet">[P]</span></p>
-    <h2>Past storms at Texas solar plants: to come</h2>
-    <p>This chapter is a placeholder. It will set the study's figures beside past storms, once a later research run has gathered that context and each fact has been checked at its source.</p>
+    <p class="kicker">Chapter 8 · Past storms <span class="tag ctx-tag" title="Reported context, each fact checked at its source; not modelled by this project">reported, not modelled</span></p>
+    <h2><span data-src="M2 F2">Hail has hit plants in this study</span></h2>
+    <p><span data-src="M1 M2">In May 2019 hail hit Midway Solar, a 182 MW plant near Fort Stockton.</span> <span data-src="M3">Insurance industry reports say more than 400,000 modules were damaged;</span> <span data-src="M4a M4b M4c">reported insured losses range from $70 million to $85 million.</span></p>
+    <p><span data-src="F1 F2">Hail hit Fighting Jays Solar, Fort Bend County, on 15 and 16 March 2024;</span> <span data-src="F4">the owner said it kept running at a reduced capacity.</span></p>
+    <p><span data-src="O1 O3">Three neighbours had their trackers in 52 degree hail stow; Cutlass I and II reported no damage.</span> <span data-src="O2">At Old 300 a tracker motor fault left about 40 modules unstowed, and the plant had minor damage.</span></p>
+    <details class="caption"><summary>Sources</summary><div class="cap">
+      <p>Each fact checked at its source (ledger: <a href="sources.json">sources.json</a>); figures as insurers, brokers, the press and tracker makers report them. None is a result of this study's model.</p>
+      <ul class="ledger-list"></ul>
+    </div></details>
+  </div>
+</div>
+<div class="scrolly-step" id="ch8a" data-stage="chart" data-view="past">
+  <div class="scrolly-card">
+    <p class="kicker">Chapter 8 · Past storms <span class="tag ctx-tag" title="Reported context, each fact checked at its source; not modelled by this project">reported, not modelled</span></p>
+    <h2><span data-src="O3 N4">Where trackers were stowed, reported damage was small</span></h2>
+    <p><span data-src="N1 N2 N3">On 5 June 2025 the trackers at Texas Solar Nova 1 and 2 (452 MW, Kent County) stowed to 60 degrees before the hail hit.</span> <span data-src="N4">The owner and the tracker maker report fewer than 200 modules damaged and no insurance claims.</span></p>
+    <p><span data-src="K1">In kWh Analytics' database of insured solar losses, hail was 6% of loss incidents but 73% of the money lost.</span></p>
+    <p>These losses are reported by others; they are not part of this study's model results.</p>
+    <details class="caption"><summary>Sources</summary><div class="cap">
+      <p>Each fact checked at its source (ledger: <a href="sources.json">sources.json</a>); figures as insurers, brokers, the press and tracker makers report them. None is a result of this study's model.</p>
+      <ul class="ledger-list"></ul>
+    </div></details>
   </div>
 </div>
 <div class="scrolly-step" id="ch8b" data-stage="chart" data-view="assets">

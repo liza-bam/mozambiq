@@ -18,7 +18,7 @@ Built 2026-12-18 on branch `solar/story` (close-ups of two plants added the same
 - **Checks**: `tools/smoke-solar-story.mjs`; `tools/smoke-solar.mjs` gained two checks (the header's four pages, the
   story link). `just solar-checks` runs the copy linter, the scroll QA and both smoke tests, like `mozambique-checks`.
   Neither smoke test is in `tools/ci.sh` (needs a browser and a server, as for `smoke-solar` before).
-- Not built: the illustrated version (T-e), `sources.json` (no outside context, so no ledger).
+- Not built: the illustrated version (T-e), `sources.json` (no outside context, so no ledger; added 2026-12-19, see below).
 
 ## Chapters, stage and the figures shown
 
@@ -39,7 +39,7 @@ axis ticks, the title card's projection) and the colour class of a plant against
 | 5 | curve main, stow, glass | chart: damage curve v1; hail-size slider; stow chances; glass classes | `curves.plant`, `.d_mm`, `.stow_chances`, `.module_cost_share`, `.stow_tilt_deg` | Methods tab |
 | 6 | bands, hazards | map: band boxes labelled with their loss; chart: loss by hazard and by region | `where.top_region_share`, `.top_band`, `.bands[*].eal_usd`, `.hazards[*]`, `.hail_share`, `.placeholder_share` | Results #where |
 | 7 | measures | chart: break-even of the main measures at 15, 20, 30 years with sourced costs | `measures.rows[*].break_even_c_per_w_ac`, `.costs`, `.paying`, `.top_single`, `.rate` | Results #measures |
-| 8 | past | placeholder panel [P] | none | – |
+| 8 | past (ch8, ch8a) | panel naming the plants of the past storms, "reported, not modelled" (placeholder [P] until 2026-12-19) | none (ledger entries only) | – |
 | 9 | standing, next | tags and their meanings; the inputs by tag; the next steps | `tags.meanings`, `standing`, `next.items` | Results #stand, #next, status note |
 
 Values as built (data of 2026-12-18): composite $1,652.6 M a year; v1 hail $1,511.8 M; north from storm reports
@@ -105,10 +105,31 @@ these assets are not modelled. "Past storms" (ch8) is unchanged.
   a context sentence is in its entries' claim or value); the typed-figure test skips context spans; three smoke checks
   (each `data-src` id resolves to an `S` entry, all sit in the two asset cards, the cards list the 10 sources).
 
+## Past storms: checked facts (added 2026-12-19)
+
+Chapter 8 "Past storms" is no longer a placeholder. It is built only from statements tagged [S] in
+`docs/research/solar-story-context-checked.md` (the Claude Research report of 18 December, checked at its sources).
+
+- **Ledger**: 17 new entries in `site/solar/story/sources.json`, ids as in the checked note: M1, M2, M3, M4a, M4b, M4c
+  (Midway, May 2019), F1, F2, F4 (Fighting Jays, 15-16 March 2024), O1, O2, O3 (Old 300, Cutlass I and II), N1, N2, N3, N4
+  (Texas Solar Nova, 5 June 2025), K1 (kWh Analytics, hail 6% of loss incidents, 73% of losses). Page titles read from
+  the pages on 2026-12-19; the three PDFs' titles are taken from the file or report name (said in their notes).
+- **Two cards** (ch8, ch8a), both on the stage view `past`, which now names the plants instead of showing [P]. The
+  kicker carries a tag "reported, not modelled" (title: not modelled by this project), and the second card says the
+  losses are not part of the study's model results; each card lists its sources.
+- Midway's loss is given as the range of the reported figures ($70 to $85 million), as the note asks; its capacity is
+  the EIA 182 MW. Nova's damage is "fewer than 200 modules", attributed to the owner and the tracker maker.
+- Left out: [L] and unconfirmed statements (685,000 modules, the $50M sub-limit, 1,097,778 modules, the 52% of the US,
+  EF-2, Pioneer Solar, 17 GW); GCube's $58.4 million average; the 5-inch hail near Lubbock (not at the plants). Also
+  left out for card height: F3 (local TV, "thousands of panels"), GCube's 54% and 1.4%, broker premiums, test
+  standards and the wind cases (Lake Placid, Old 300's gusts). A first version was 81% of the screen at 320 px.
+- Checks: the smoke test now expects ledger ids in the four chapter 8 cards, four source lists, and "Past storms"
+  without [P] but tagged not modelled; `test_story_context_comes_from_checked_ledger_entries` covers the new spans.
+
 ## [P] still visible
 
-- Chapter 8 "Past storms": the whole card, until a research run gives checked context (decision T-b); and "Other asset
-  types" (ch8b, ch8c), until other assets are modelled; their facts are sourced.
+- "Other asset types" (ch8b, ch8c), until other assets are modelled; their facts are sourced. "Past storms" (ch8,
+  ch8a) carries no [P] since 2026-12-19: its facts are sourced and it is tagged "reported, not modelled".
 - Tags carried over from the data: the composite headline [P] (wind and tornado curves), module cost share [P], stow
   tilt [P], band edges [P], wind and tornado [P] in chapter 6, the placeholder inputs listed in chapter 9.
 - No figure on the page shows [P] for a missing field (the smoke test checks all 39 `data-n` are filled).
@@ -130,6 +151,7 @@ these assets are not modelled. "Past storms" (ch8) is unchanged.
 ## Open questions for Yuri
 
 - T-e: an illustrated version, as for Mozambique, after this review.
-- Chapter 8: the research prompt for past storms (which storms, which plants, what counts as a checked fact).
+- Chapter 8: past storms built 2026-12-19 from the checked note; whether to add the wind cases or GCube's shares in a
+  third card.
 - Chapter 3 picks the plant with the largest v1 hail loss; another rule (largest value, a named plant) is a one-line
   change in the generator.

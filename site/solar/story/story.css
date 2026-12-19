@@ -138,6 +138,8 @@ ul.hz { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: 
 .past p { margin: 0; color: var(--ink-2); }
 .past .kinds { list-style: none; margin: 12px 0; padding: 0; font-size: var(--t-lg); font-weight: 600; }
 .past .kinds li { margin: 4px 0; }
+.past.ctx { border: 1px solid var(--rule-2); background: var(--surface); }
+.tag.ctx-tag { text-transform: none; letter-spacing: 0; }
 .scrolly-card .ctx-list { margin: 8px 0; padding-left: 18px; }
 .scrolly-card .ctx-list li { margin: 6px 0; }
 .scrolly-card .ledger-list { padding-left: 18px; }
