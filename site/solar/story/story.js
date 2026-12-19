@@ -24,10 +24,10 @@
   const P = '<span class="p" title="Placeholder: the generator has not written this figure yet">[P]</span>';
   const CLASS_VARS = ["--c0", "--c1", "--c2", "--c3", "--c4"];
 
-  let D, html;
+  let D, html, LEDGER;
   try {
     const get = (u, kind) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r[kind](); });
-    [D, html] = await Promise.all([get("../data/story.json", "json"), get("story-text.html", "text")]);
+    [D, html, LEDGER] = await Promise.all([get("../data/story.json", "json"), get("story-text.html", "text"), get("sources.json", "json")]);
   } catch (e) {
     document.body.dataset.error = "data";
     $("hero-text").insertAdjacentHTML("afterbegin", '<p class="hero-note">The story\'s data did not load (' + esc(e.message) + "). Run python -m crc_lab.page_solar.</p>");
@@ -63,6 +63,22 @@
     }
     for (const el of root.querySelectorAll("[data-tag]")) { const t = tagEl(at(el.dataset.tag)); if (t) el.outerHTML = t; else el.remove(); }
     for (const el of root.querySelectorAll("[data-href]")) { const v = at(el.dataset.href); if (v) el.setAttribute("href", v); }
+    // outside context (chapter 8): each sentence names its ledger entries in data-src; a sentence whose entry is
+    // missing or not checked "S" is marked, and the smoke test fails on it. The card lists the sources it used.
+    const byId = new Map(LEDGER.map((e) => [e.id, e]));
+    const used = [];
+    for (const el of root.querySelectorAll("[data-src]")) {
+      const ids = el.dataset.src.split(/\s+/).filter(Boolean);
+      for (const i of ids) if (!used.includes(i)) used.push(i);
+      el.classList.add(ids.every((i) => byId.get(i)?.checked === "S") ? "ctx-src" : "src-unchecked");
+    }
+    for (const list of root.querySelectorAll(".ledger-list")) {
+      const step = list.closest(".scrolly-step");
+      const mine = [...new Set([...step.querySelectorAll("[data-src]")].flatMap((el) => el.dataset.src.split(/\s+/).filter(Boolean)))];
+      const seen = new Map();
+      for (const i of mine) { const e = byId.get(i); if (!e) continue; if (!seen.has(e.url)) seen.set(e.url, { e, ids: [] }); seen.get(e.url).ids.push(i); }
+      list.innerHTML = [...seen.values()].map(({ e, ids }) => '<li data-ids="' + esc(ids.join(" ")) + '">' + esc(e.publisher) + ', <a href="' + esc(e.url) + '" rel="noopener">' + esc(e.title) + "</a>, " + esc(e.published) + "</li>").join("");
+    }
   }
   fill(document);
   document.title = "How to read " + D.title + ": a story (draft)";
@@ -187,7 +203,7 @@
     ...D.measures.lives.map((y) => m.break_even_c_per_w_ac[String(y)].toFixed(1)), m.costs.length ? m.costs.map((c) => c.low.toFixed(1) + "–" + c.high.toFixed(1) + " " + tagEl(c.tag)).join("<br>") : "none"]));
 
   const pastPanel = () => '<div class="past"><span class="p big" title="Placeholder: this chapter is not written yet">[P]</span><h3>Past storms</h3><p>Context from a later research run, checked at the source, comes here.</p></div>';
-  const assetsPanel = () => '<div class="past"><span class="p big" title="Placeholder: this chapter is not written yet">[P]</span><h3>Other asset types</h3><p>Only utility-scale solar plants are studied so far. Other assets, such as industrial plants, car dealerships and real estate, come here once they are studied.</p></div>';
+  const assetsPanel = () => '<div class="past"><span class="p big" title="Placeholder: these assets are not modelled yet">[P]</span><h3>Other asset types: not modelled yet</h3><ul class="kinds"><li>Car dealerships</li><li>Communities</li><li>Large plants and distribution centres</li></ul><p>The card gives the evidence from past storms in North Texas and its sources.</p></div>';
   const standing = () => {
     const li = (i) => "<li>" + esc(i.what) + " " + tagEl(i.tag) + "</li>";
     return '<div class="stand"><div><h3 class="ch-title">Built on sources or measured</h3><ul>' + D.standing.solid.map(li).join("") + '</ul></div><div><h3 class="ch-title">Placeholders still in</h3><ul>' + D.standing.placeholder.map(li).join("") + "</ul></div></div>";

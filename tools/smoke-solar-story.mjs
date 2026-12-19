@@ -35,6 +35,8 @@ const open = async (url = URL) => { await send("Page.navigate", { url }); for (l
 const failures = []; const check = (name, ok, got) => { console.log((ok ? "ok   " : "FAIL ") + name + (ok ? "" : " — got " + JSON.stringify(got))); if (!ok) failures.push(name); };
 
 const D = JSON.parse(readFileSync(new globalThis.URL("../site/solar/data/story.json", import.meta.url)));
+const LEDGER = new Map(JSON.parse(readFileSync(new globalThis.URL("../site/solar/story/sources.json", import.meta.url))).map((e) => [e.id, e]));
+const TEXT = readFileSync(new globalThis.URL("../site/solar/story/story-text.html", import.meta.url), "utf8");
 // the headline written the way the reports write it, independently of the page's own formatter
 const headline = "$" + (D.headline.value / 1e6).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " M";
 
@@ -52,7 +54,20 @@ const nAll = await ev("document.querySelectorAll('[data-n]').length");
 check("every data-n is filled from story.json (" + nFilled + " of " + nAll + ")", nAll > 30 && nFilled === nAll, { nFilled, nAll });
 check("no data-tag or data-href left unfilled", (await ev("document.querySelectorAll('[data-tag]').length")) === 0 && (await ev("[...document.querySelectorAll('a[data-href]')].every((a) => a.getAttribute('href'))")));
 check("the [P] markers in the prose are the placeholder chapter's and the tags'", await ev("[...document.querySelectorAll('.scrolly-card .p, .scrolly-card .tag.p')].every((e) => e.closest('#ch8, #ch8b') || /placeholder/i.test(e.title))"));
-check("chapter 8's two cards (past storms, other asset types) are visible placeholders", await ev("['#ch8', '#ch8b'].every((id) => /\\[P\\]/.test(document.querySelector(id + ' .kicker').textContent) && /placeholder/i.test(document.querySelector(id).textContent))") && (await ev("document.querySelector('#ch8 .kicker').textContent.includes('Past storms') && document.querySelector('#ch8b .kicker').textContent.includes('Other asset types')")));
+// outside context (chapter 8 only): every data-src id resolves to a sources.json entry checked "S"; no other card carries
+// outside context, and the card lists each source it used
+{
+  const used = [...new Set([...TEXT.matchAll(/data-src="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)))];
+  const bad = used.filter((i) => LEDGER.get(i)?.checked !== "S");
+  check(`story-text.html: all ${used.length} data-src ids resolve to sources.json entries checked "S"`, used.length > 0 && bad.length === 0, bad.map((i) => [i, LEDGER.get(i)?.checked ?? "missing"]));
+  const ids = JSON.parse(await ev("JSON.stringify([...new Set([...document.querySelectorAll('[data-src]')].flatMap((e) => e.dataset.src.split(/\\s+/)))])"));
+  check(`every data-src id on the page (${ids.length}) is checked "S" and marked so; all sit in chapter 8's asset cards`, ids.length === used.length && ids.every((i) => LEDGER.get(i)?.checked === "S") && (await ev("document.querySelectorAll('.src-unchecked').length")) === 0 && (await ev("[...document.querySelectorAll('[data-src]')].every((e) => e.closest('#ch8b, #ch8c'))")), ids);
+  const urls = [...new Set(used.map((i) => LEDGER.get(i)?.url))];
+  const listed = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.ledger-list')].map((l) => [...l.querySelectorAll('a')].map((a) => a.getAttribute('href'))))"));
+  const flat = [...new Set(listed.flat())];
+  check(`the cards list the ${urls.length} sources their facts use`, listed.length === 2 && listed.every((l) => l.length > 0) && flat.length === urls.length && urls.every((u) => flat.includes(u)), listed);
+}
+check("chapter 8's two cards are marked [P]: past storms a placeholder, other asset types not modelled yet", await ev("['#ch8', '#ch8b'].every((id) => /\\[P\\]/.test(document.querySelector(id + ' .kicker').textContent)) && /placeholder/i.test(document.querySelector('#ch8').textContent) && ['#ch8b', '#ch8c'].every((id) => /not modelled yet/.test(document.querySelector(id + ' .kicker span').title))") && (await ev("document.querySelector('#ch8 .kicker').textContent.includes('Past storms') && document.querySelector('#ch8b .kicker').textContent.includes('Other asset types')")));
 const links = await ev("Object.fromEntries([...document.querySelectorAll('.scrolly-step')].map((s) => [s.id, [...s.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))]))");
 check("chapter 3 opens the plant on the Risk tab", links.ch3.some((h) => h.endsWith("hail/#tab=risk&plant=" + D.pick.id)), links.ch3);
 check("the close-ups open their plants on the Risk tab", links.ch3b.some((h) => h.endsWith("#tab=risk&plant=" + D.closeups.high.id)) && links.ch3c.some((h) => h.endsWith("#tab=risk&plant=" + D.closeups.south.id)), [links.ch3b, links.ch3c]);

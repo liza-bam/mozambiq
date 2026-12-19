@@ -63,7 +63,8 @@ none of them).
   storm risk"): one project since Stage J, with three parts: Results `site/solar/`, Map and evidence `site/hail/` (tabs Risk
   and Hail evidence) and Methods (`site/hail/#tab=methods`), plus a Story (`site/solar/story/`, Stage T, 2026-12-18, draft):
   a scrolling story that teaches a reader to use the three parts; its figures are in `site/solar/data/story.json` (same
-  generator), chapter 8 "Past storms" is a placeholder [P] until a research run, and it has no outside context yet;
+  generator), chapter 8 "Past storms" is a placeholder [P] until a research run; its only outside context is chapter 8's "Other
+  asset types" cards, from the ledger `site/solar/story/sources.json` (entries checked [S]);
   checks `tools/smoke-solar-story.mjs` and `just solar-checks`; report `docs/reports/14-solar-story.md`. The results page: `site/solar/` (`index.html`, `solar.js`, `solar.css`, `data/results.json`). Data from
   `python -m crc_lab.page_solar` (in `just regen`), which reads only the committed `docs/reports/*.data.json` and
   `site/data/assets/plants.json`; checked by `python -m crc_lab.page_solar --check` (in `just site-hail` and

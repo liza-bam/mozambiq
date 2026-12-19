@@ -5,8 +5,9 @@
        <a data-href="path">          a link from story.json
      A figure whose block in story.json has no "source" field, or whose value is missing, shows [P].
      Steps: data-stage (map | chart) and data-view set the stage; chart steps may add data-curve or data-life.
-     No outside context (owner, 18 Dec 2026): every sentence is about the project's own data and pages, or explains how
-     to read them. Chapter 8 is a placeholder until a research run is checked. -->
+     Outside context: only in chapter 8's "Other asset types" card, each sentence in a span whose data-src lists ids of
+     sources.json entries checked "S" (docs/research/tx-reference-assets-checked.md). Every other sentence is about the
+     project's own data and pages, or explains how to read them. "Past storms" stays a placeholder. -->
 
 <section data-part="hero">
   <p class="eyebrow">A data story · <span data-n="text:title"></span></p>
@@ -190,9 +191,34 @@
 </div>
 <div class="scrolly-step" id="ch8b" data-stage="chart" data-view="assets">
   <div class="scrolly-card">
-    <p class="kicker">Chapter 8 · Other asset types <span class="p" title="Placeholder: this chapter is not written yet">[P]</span></p>
-    <h2>Other asset types: not studied yet</h2>
-    <p>This study covers utility-scale solar plants only. Other assets are not studied yet, such as industrial plants, car dealerships, and real estate, including large managed communities. This part is a placeholder until such a study is done.</p>
+    <p class="kicker">Chapter 8 · Other asset types <span class="p" title="Placeholder: these assets are not modelled yet">[P]</span></p>
+    <h2>Other assets: not modelled yet, but past storms make them candidates</h2>
+    <p>The study models solar plants only. <span data-src="D1 D2 D3 D4a D4b">Car dealerships have the clearest record in North Texas; one case splits cars from the building:</span></p>
+    <ul class="ctx-list">
+      <li><span data-src="D3">Toyota of Plano: 600 vehicles damaged, 23 March 2016.</span></li>
+      <li><span data-src="D2">A McKinney Toyota dealership: about 1,000 cars, spring 2017.</span></li>
+      <li><span data-src="D4a D4b">Asbury Automotive, two Plano stores: an estimate of $15 to 20 million, later $26 million.</span></li>
+      <li><span data-src="D1">Subaru of Plano, 2017: at least $4 million to 311 cars and $500,000 to the building, as Insurance Journal reported it.</span></li>
+    </ul>
+    <details class="caption"><summary>Sources</summary><div class="cap">
+      <p>Each fact checked at its source (ledger: <a href="sources.json">sources.json</a>); figures as the source gives them, not this study's.</p>
+      <ul class="ledger-list"></ul>
+    </div></details>
+  </div>
+</div>
+<div class="scrolly-step" id="ch8c" data-stage="chart" data-view="assets">
+  <div class="scrolly-card">
+    <p class="kicker">Chapter 8 · Other asset types <span class="p" title="Placeholder: these assets are not modelled yet">[P]</span></p>
+    <h2>Communities and large plants</h2>
+    <ul class="ctx-list">
+      <li><b>Communities.</b> <span data-src="C1">Wylie, 11 April 2016: hail up to 5.25 inches.</span> <span data-src="C2">About 80% of its homes were damaged;</span> <span data-src="C3">CoreLogic estimated the losses at $246.8 million.</span></li>
+      <li><b>Large plants and distribution centres.</b> <span data-src="P1 P1N">Wind, not hail: thunderstorm wind tore a 45- to 50-foot hole in the roof of a Walmart distribution centre at Sanger in September 2025.</span></li>
+    </ul>
+    <p>Next, as the plan proposes: buildings in one county, then car dealerships, the best-evidenced class, then communities and plants after the NOAA distance check.</p>
+    <details class="caption"><summary>Sources</summary><div class="cap">
+      <p>Each fact checked at its source (ledger: <a href="sources.json">sources.json</a>); figures as the source gives them, not this study's.</p>
+      <ul class="ledger-list"></ul>
+    </div></details>
   </div>
 </div>
 

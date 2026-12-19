@@ -1075,6 +1075,7 @@ PAGE_FILES = (
     "solar/story/story-text.html",
     "solar/story/story.js",
     "solar/story/story.css",
+    "solar/story/sources.json",
     "solar/data/story.json",
 )
 #: what `render` raises on a missing or malformed input

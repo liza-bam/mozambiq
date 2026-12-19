@@ -97,7 +97,30 @@ TYPED = re.compile(r"\$\s?\d|\d+\.\d+\s?%|\d[\d,.]*\s?(?:M|B)\b")
 )
 def test_page_types_no_figure(name: str) -> None:
     text = (ROOT / "site" / "solar" / name).read_text(encoding="utf-8")
+    # outside context sits in data-src spans; its figures come from the ledger (test below)
+    text = CONTEXT_SPAN.sub("", text)
     assert not TYPED.findall(text)
+
+
+#: a sentence of outside context: <span data-src="ids">text</span> (no nested spans)
+CONTEXT_SPAN = re.compile(r'<span data-src="([^"]+)">([^<]*)</span>')
+
+
+def test_story_context_comes_from_checked_ledger_entries() -> None:
+    ledger = json.loads((ROOT / "site/solar/story/sources.json").read_text(encoding="utf-8"))
+    by_id = {e["id"]: e for e in ledger}
+    assert len(by_id) == len(ledger)
+    assert all(e["checked"] == "S" and e["url"].startswith("https://") for e in ledger)
+    assert all((ROOT / e["checked_in"].split("#")[0]).is_file() for e in ledger)
+    text = (ROOT / "site/solar/story/story-text.html").read_text(encoding="utf-8")
+    spans = CONTEXT_SPAN.findall(text)
+    assert spans and text.count("data-src=") == len(spans)
+    for ids, words in spans:
+        entries = [by_id[i] for i in ids.split()]
+        known = " ".join(e["claim"] + " " + e["value"] for e in entries)
+        # every number in the sentence is in its entries' claim or value
+        for n in re.findall(r"\d[\d,.]*\d|\d", words):
+            assert n in known, (ids, n)
 
 
 # ---------- the story (plan Stage T): site/solar/data/story.json ----------

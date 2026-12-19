@@ -80,12 +80,35 @@ Two map steps after chapter 3 at Yuri's request ("a couple of zoomed in views of
   and 263 points in `story.json` (`border`). Test `test_story_border_is_the_hail_pages_texas`.
 - Chapter 8 has a second card, "Other asset types" [P], after "Past storms": the study covers utility-scale solar plants
   only, and other assets (industrial plants, car dealerships, real estate including large managed communities) are not
-  studied yet. No numbers and no outside facts.
+  studied yet. No numbers and no outside facts. Replaced the next day by the cards below.
+
+## Other asset types: the first outside context (added 2026-12-19)
+
+At Yuri's request, chapter 8's "Other asset types" gives the evidence that makes other assets candidates, from the
+research of 18 December (`docs/research/deep-research/tx-reference-assets-2026-12-18.md`), using only the statements
+tagged [S] in the "Usable in the story" list of `docs/research/tx-reference-assets-checked.md`. The cards keep [P]:
+these assets are not modelled. "Past storms" (ch8) is unchanged.
+
+- **Ledger** `site/solar/story/sources.json` (format of the skill's `references/context-ledger.md`): 10 entries, one
+  per fact, all checked `S`, each with the original URL and `checked_in` pointing to the checked note: D1, D2, D3,
+  D4a, D4b (dealerships), C1, C2, C3 (Wylie), P1, P1N (Sanger roof, and NOAA's wind cause). Page titles were read from
+  the pages on 2026-12-19; the CBS page's title did not load, so its title is taken from the address (said in its notes).
+- **Two cards** instead of one, because one card was 106% of the screen at 390 px and 142% at 320 px: ch8b
+  (dealerships) and ch8c (communities, large plants, what comes next, worded after the plan's "Beyond solar" order).
+  Each sentence of outside context is a `<span data-src>` with its ledger ids; each card lists its sources under
+  "Sources" (filled by `story.js` from the ledger). The stage shows a [P] panel naming the three asset kinds.
+- Left out, as the checked note says: Manheim's 17,000 cars (lead), the eight-to-one split of vehicles and building
+  (the project's own arithmetic), Woodbridge and Birmingham Farms as damaged (not confirmed), the NWS's $300M+ (lead),
+  event 511635 as the Denton 4.25 in hail (contradicted). The Subaru dollar figures carry no month (the note's date
+  conflict). No map: the cards show no places.
+- Checks: `test_story_context_comes_from_checked_ledger_entries` (every id resolves, every entry `S`, every number in
+  a context sentence is in its entries' claim or value); the typed-figure test skips context spans; three smoke checks
+  (each `data-src` id resolves to an `S` entry, all sit in the two asset cards, the cards list the 10 sources).
 
 ## [P] still visible
 
 - Chapter 8 "Past storms": the whole card, until a research run gives checked context (decision T-b); and "Other asset
-  types", until other assets are studied.
+  types" (ch8b, ch8c), until other assets are modelled; their facts are sourced.
 - Tags carried over from the data: the composite headline [P] (wind and tornado curves), module cost share [P], stow
   tilt [P], band edges [P], wind and tornado [P] in chapter 6, the placeholder inputs listed in chapter 9.
 - No figure on the page shows [P] for a missing field (the smoke test checks all 39 `data-n` are filled).
@@ -93,10 +116,10 @@ Two map steps after chapter 3 at Yuri's request ("a couple of zoomed in views of
 ## QA
 
 - Copy linter (`check-copy.mjs`): clean on the three story files.
-- `qa-scrolly.mjs` (19 screenshots per width since the second chapter 8 card: 18 steps and the chart): 1440 x 1000, 390 x 844 and 320 x 780 each with
+- `qa-scrolly.mjs` (20 screenshots per width since the two asset cards: 19 steps and the chart): 1440 x 1000, 390 x 844 and 320 x 780 each with
   no sideways scroll, no console errors, every card fits (the first run failed at 320 px on chapter 1's second card,
   605 px; shortened).
-- `tools/smoke-solar-story.mjs`: 48 checks passed (47 before the NAIP change, 39 before the close-ups), map and imagery loaded, 0 imagery tile errors in the last run. `tools/smoke-solar.mjs`: 19 checks passed.
+- `tools/smoke-solar-story.mjs`: 52 checks passed (48 before the asset cards, 47 before the NAIP change, 39 before the close-ups), map and imagery loaded, 0 imagery tile errors in the last run. `tools/smoke-solar.mjs`: 19 checks passed.
 - Checked only by reading screenshots: the map framing and colours of each map step, legibility of the band labels,
   the curve and bar charts at each width, the title card at 1440 and 390. Fixed from them: a class clash that
   stacked the measure labels, chart labels too small on phones (the curve is now drawn at the box's width), the

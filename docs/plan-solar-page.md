@@ -49,13 +49,15 @@ P1 built (commit on `solar/page`, not on main): page, generator `crc_lab.page_so
 
 **Stage T built 2026-12-18, awaiting review** (branch `solar/story`, not pushed): `site/solar/story/` with nine chapters
 over 15 steps, figures from `site/solar/data/story.json` (`crc_lab.page_solar`, checked by `--check` and six new tests),
-"Story" in the header after Results, linked from Results and the landing card; chapter 8 is a placeholder [P]; no outside
-context and no `sources.json`. QA at 1440, 390 and 320 px passes; `tools/smoke-solar-story.mjs` passes. Report:
+"Story" in the header after Results, linked from Results and the landing card; chapter 8 "Past storms" is a placeholder [P]. QA at 1440, 390 and 320 px passes; `tools/smoke-solar-story.mjs` passes. Report:
 `docs/reports/14-solar-story.md`. Open: T-e (illustrated version) and the research prompt for chapter 8. Added the same day at Yuri's request: two
 close-ups after chapter 3 (array outline over USDA NAIP 2022 imagery via USGS The National Map; 2W Permian and Taygete,
 by rules in the generator that require a plant online by 2021; panel rows are visible at both, faint at Taygete on
 phones), the Texas border on chapter 6's band map, and a second chapter 8 placeholder "Other asset types" [P], report 14
-§"Close-ups" and §"Texas border".
+§"Close-ups" and §"Texas border". 2026-12-19: "Other asset types" became two cards (ch8b, ch8c, still [P]: not modelled)
+with the first outside context, ten [S] facts from `docs/research/tx-reference-assets-checked.md` in the ledger
+`site/solar/story/sources.json` (dealerships, Wylie 2016, the Sanger roof as wind), ending on the order proposed in
+"Beyond solar"; report 14 §"Other asset types".
 
 ## Beyond solar (added 2026-12-18 at Yuri's request; not started)
 
