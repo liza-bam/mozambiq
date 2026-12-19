@@ -417,6 +417,11 @@ check("deep link opens the data explorer on the linked source", d.tab === "crc" 
 await open(`${HAIL}#tab=risk&plant=${other.id}&measure=p2in&basis=1`); await sleep(1500); d = await data();
 check("deep link restores plant, measure and basis", d.selected === other.id && d.measure === "p2in" && d.basis === "1", d);
 await shot("n4-deep-link");
+// OpenStreetMap outline (report 15, display only): Hornet Solar has no USPVDB polygon; its outline comes from OSM with the attribution
+await open(`${HAIL}#tab=risk&plant=eia-65463`); await sleep(2500);
+{ const o = JSON.parse(await ev("JSON.stringify((() => { const l = __risk.overlay._props.layers.find((x) => x.id === 'sel-outline'); return { sel: document.body.dataset.selected, rings: l ? l.props.data.length : 0, src: __risk.detail?.['eia-65463']?.outline_source, panel: document.getElementById('risk-detail').innerText, legend: document.getElementById('risk-legend').innerText }; })())"));
+  check("Hornet Solar draws its OpenStreetMap outline with the attribution", o.sel === "eia-65463" && o.rings > 0 && o.src === "OpenStreetMap" && /© OpenStreetMap contributors/.test(o.panel) && /area used for the loss is estimated from capacity/.test(o.panel) && /Array outline \(OpenStreetMap/.test(o.legend), { ...o, panel: o.panel.slice(0, 300) });
+  await shot("r-osm-outline"); }
 
 // ---------- third basis (bias-corrected per region), thin-film flag, EIA wording ----------
 await open(HAIL); await sleep(500);

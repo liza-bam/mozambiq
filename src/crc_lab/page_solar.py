@@ -804,10 +804,13 @@ def _bounds(rings: list[list[list[float]]]) -> list[list[float]]:
 
 def closeups(plants: list[dict[str, Any]], detail: dict[str, Any]) -> list[dict[str, Any]]:
     """Two plants at plant scale with their array outlines (risk_layer.py, about 40 m)."""
+    # the rule names USPVDB outlines: an OpenStreetMap outline (display only) never qualifies
     outlined = [
         p
         for p in plants
-        if detail.get(p["id"], {}).get("outline") and p["year"] <= CLOSEUP_ONLINE_BY
+        if detail.get(p["id"], {}).get("outline")
+        and detail[p["id"]].get("outline_source", "USPVDB") == "USPVDB"
+        and p["year"] <= CLOSEUP_ONLINE_BY
     ]
     high = max(outlined, key=lambda p: (p["v1_usd"], p["id"]))
     south = max(
