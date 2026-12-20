@@ -670,9 +670,9 @@ def test_rice_screen_is_named_for_what_it_is_and_checked_against_fao() -> None: 
 
 def test_story_images_use_the_story_tokens() -> None:  # design §2
     tokens = (paths.ROOT / "site" / "shared" / "tokens.css").read_text(encoding="utf-8")
-    want = {"--obs": "#0b0b0b", "--people-0": "#fbe3c0", "--people-4": "#6c2705",
-            "--people-mark": "#c95c1a", "--crop-0": "#e2ebc6", "--crop-3": "#4b6b21",
-            "--crop-mark": "#4a6b21", "--coverage-edge": "#9a988f"}  # fmt: skip
+    want = {"--obs": "#0b0b0b", "--people-0": "#fde2cb", "--people-4": "#6e1f06",
+            "--people-mark": "#e5531a", "--crop-0": "#e6ecc8", "--crop-3": "#40611a",
+            "--crop-mark": "#40611a", "--coverage-edge": "#9a988f"}  # fmt: skip
     assert pm.token_colours(tokens, want) == want
     for layer in MANIFEST["layers"]:
         if layer["group"] == "story" and layer["kind"] == "image":

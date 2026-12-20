@@ -190,6 +190,44 @@
       paint: { "raster-resampling": "nearest", "raster-fade-duration": 0, "raster-opacity": 0 } }, before);
     OPACITY[id] = opacity; KIND[id] = "raster";
   };
+  // the basemap as one paper surface with the cards (story.css --paper, --sea): neighbours dimmed under a mask with
+  // Mozambique cut out, roads and neighbours' regions hidden, rivers drawn stronger as the map zooms in; province
+  // names on the country view, town names only once the map is close (detail follows zoom)
+  function restyleBasemap(geo, before) {
+    const set = (id, p, v) => { if (map.getLayer(id)) map.setPaintProperty(id, p, v); };
+    const hide = (id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none"); };
+    const paper = css("--paper"), ink = css("--ink"), z = ["zoom"];
+    set("background", "background-color", paper);
+    set("water", "fill-color", css("--sea"));
+    for (const id of ["park", "landuse_residential", "landcover_wood"]) hide(id);
+    set("waterway", "line-color", "#9fb4c2");
+    set("waterway", "line-width", ["interpolate", ["linear"], z, 5, 0.4, 8, 1, 11, 2.2]);
+    for (const l of map.getStyle().layers) {
+      if (l["source-layer"] === "transportation" && l.type === "line") set(l.id, "line-opacity", ["interpolate", ["linear"], z, 8, 0, 10, 0.7]);
+      if (l.id.startsWith("label_") || l.id.startsWith("water_name")) { set(l.id, "text-halo-color", paper); set(l.id, "text-halo-width", 1.6); set(l.id, "text-halo-blur", 0); }
+    }
+    for (const id of ["label_city", "label_city_capital", "label_town", "label_village", "label_other"]) set(id, "text-color", "#3e3a33");
+    for (const id of ["label_country_1", "label_country_2", "label_country_3"]) {
+      set(id, "text-color", "#9a9385");
+      if (map.getLayer(id)) { map.setLayoutProperty(id, "text-transform", "uppercase"); map.setLayoutProperty(id, "text-letter-spacing", 0.18); }
+    }
+    for (const id of ["water_name_point_label", "water_name_line_label"]) set(id, "text-color", "#6f8796");
+    hide("label_state");
+    set("boundary_2", "line-color", "#a29b8c");
+    const outlines = geo.features.filter((f) => f.properties.kind === "outline");
+    const holes = outlines.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates[0]] : f.geometry.coordinates.map((p) => p[0])));
+    map.addSource("mask", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "Polygon",
+      coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]], ...holes] } } });
+    map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#dcd5c6", "fill-opacity": 0.78, "fill-antialias": false } }, before);
+    map.addSource("country-edge", { type: "geojson", data: { type: "FeatureCollection", features: outlines } });
+    map.addLayer({ id: "country-edge", type: "line", source: "country-edge", paint: { "line-color": ink, "line-opacity": 0.12, "line-width": 5, "line-blur": 3 } }, before);
+    const font = (map.getStyle().layers.find((l) => l.layout && l.layout["text-font"]) || { layout: { "text-font": ["Noto Sans Regular"] } }).layout["text-font"];
+    map.addSource("province-labels", { type: "geojson", data: { type: "FeatureCollection", features: geo.features.filter((f) => f.properties.kind === "label") } });
+    map.addLayer({ id: "province-names", type: "symbol", source: "province-labels", maxzoom: fitZoom + 2.2,
+      layout: { "text-field": ["get", "name"], "text-font": font, "text-size": 10.5, "text-transform": "uppercase", "text-letter-spacing": 0.16, "text-max-width": 6 },
+      paint: { "text-color": "#8a8273", "text-halo-color": paper, "text-halo-width": 1.4,
+        "text-opacity": ["interpolate", ["linear"], z, fitZoom + 1.2, 1, fitZoom + 2, 0] } });
+  }
   async function makeMap() {
     const link = document.createElement("link"); link.rel = "stylesheet"; link.href = LIB_CSS;
     const cssReady = new Promise((res) => { link.onload = res; link.onerror = res; setTimeout(res, 5000); });
@@ -207,10 +245,13 @@
     document.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact-show")?.classList.remove("maplibregl-compact-show");
     fitZoom = map.cameraForBounds(PLACES.country, { padding: pad() }).zoom;
     const before = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id;
+    const geo = await fetch(DATA + layerOf("provinces").file).then((r) => r.json());
+    restyleBasemap(geo, before);
     // model depth and permanent water: country, the country less the Chókwè box (frame), Chókwè at 90 m
     for (const view of ["country", "frame", "chokwe"]) for (const group of ["depth", "water"]) {
       const l = layerOf(group, view === "frame" ? "country" : view);
-      addImage(`${group}-${view}`, view === "frame" ? frameUrl(group) : imageUrl(view, group), l.coordinates, group === "depth" ? 0.9 : 0.85, before);
+      // the coarse 1 km cells round a detailed box recede, so the eye stays on the 90 m map inside it
+      addImage(`${group}-${view}`, view === "frame" ? frameUrl(group) : imageUrl(view, group), l.coordinates, view === "frame" ? 0.45 : group === "depth" ? 0.9 : 0.85, before);
     }
     const pop = layer("population");
     addImage("population", DATA + pop.file, pop.coordinates, 0.9, before);
@@ -221,12 +262,11 @@
     }
     for (const p of HOT) {
       const l = layer(`hotspot-${p.rank}`);
-      addImage(`hotspot-${p.rank}-frame`, DATA + l.frame_file, layerOf("depth", "country").coordinates, 0.9, before);
+      addImage(`hotspot-${p.rank}-frame`, DATA + l.frame_file, layerOf("depth", "country").coordinates, 0.45, before);
       addImage(`hotspot-${p.rank}`, DATA + l.file, l.coordinates, 0.95, before);
     }
     addImage("satellite", DATA + SAT.image.file, SAT.image.coordinates, 0.95, before);
     // provinces: shading (4b), outlines (always), the province picked
-    const geo = await fetch(DATA + layerOf("provinces").file).then((r) => r.json());
     map.addSource("provinces", { type: "geojson", data: geo });
     const fill = ["match", ["get", "name"]];
     for (const r of PV.ranked) fill.push(r.name, css(PV.tokens[r.class]));
@@ -240,13 +280,18 @@
       paint: { "line-color": css("--ink"), "line-width": 3, "line-opacity": 0 } });
     OPACITY["province-pick"] = 1; KIND["province-pick"] = "line";
     // marks of about 20 km squares: circle area and square area grow with the value (design §3), scaled with zoom
-    const scaled = (factor, prop, min) => ["interpolate", ["exponential", 2], ["zoom"],
-      fitZoom - 4, ["max", min, ["*", factor / 16, ["sqrt", ["get", prop]]]],
-      fitZoom + 8, ["max", min, ["*", factor * 256, ["sqrt", ["get", prop]]]]];
+    // k shrinks the marks where the country is drawn smaller than on a desktop screen (a phone's top half), so circles
+    // cover the same share of the land everywhere; past the country view they grow slower than the land, so a close
+    // view of a place still shows its circles apart instead of one blanket
+    const [cb0, cb1] = PLACES.country.map((c) => map.project(c));
+    const k = Math.min(1, Math.abs(cb0.y - cb1.y) / 780) ** 0.75;
+    const at = (f, prop, min) => ["max", min, ["*", f * k, ["sqrt", ["get", prop]]]];
+    const scaled = (factor, prop, min) => ["interpolate", ["linear"], ["zoom"],
+      fitZoom - 4, at(factor / 16, prop, min), fitZoom, at(factor, prop, min), fitZoom + 2, at(factor * 2.4, prop, min), fitZoom + 8, at(factor * 4, prop, min)];
     map.addSource("people-cells", { type: "geojson", data: DATA + peopleAt(state.rp).file });
-    map.addLayer({ id: "people-cells", type: "circle", source: "people-cells", layout: { visibility: "none" },
+    map.addLayer({ id: "people-cells", type: "circle", source: "people-cells", layout: { visibility: "none", "circle-sort-key": ["-", ["get", "people"]] },
       paint: { "circle-radius": scaled(S.people.circle_factor, "people", S.people.min_radius_px), "circle-color": css(S.people.colour), "circle-opacity": 0,
-        "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.2, "circle-stroke-opacity": 0 } });
+        "circle-stroke-color": css("--paper-card"), "circle-stroke-width": 1, "circle-stroke-opacity": 0 } });
     OPACITY["people-cells"] = layer("people-cells").opacity; KIND["people-cells"] = "circle";
     {
       const n = 64, c = document.createElement("canvas"); c.width = c.height = n;
