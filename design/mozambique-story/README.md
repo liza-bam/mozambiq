@@ -5,7 +5,10 @@ Everything about the design of the Mozambique river flood story is in this folde
 
 ## What is where
 
-- `design-system/`: the design system and brand book. Every design change is made here first, then in the page.
+- Two design systems, picked by the switch in the page's header ("Classic map", "Crazy map"; `?theme=classic` or `?theme=crazy`):
+  - `design-system-crazy/`: Crazy map, black with electric blue, loud data colours, larger type. Its `tokens.json` lists
+    only what differs from Classic map; everything else is Classic map's.
+- `design-system/`: Classic map, the design system and brand book. Every design change is made here first, then in the page.
   - `README.md`: the rules (colour, type, the cover, the map, the panel, moving through the story, the three screens,
     words, icons, the link preview).
   - `tokens.json`: every colour, size, gap, type style and time, with what each is for.

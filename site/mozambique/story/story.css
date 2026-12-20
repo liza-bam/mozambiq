@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Source+Sans+3:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Source+Sans+3:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
 /* Mozambique river flood, story. Header: ../../shared/site-header.css.
    Built from the story's design system; a change goes there first, then here. Every size, gap and colour below is a token:
    - type, spacing and radius from ../../shared/tokens.css: title --f-xxl 26, heading --f-xl 20, reading and controls
@@ -43,6 +43,38 @@ body:not(.still) {
 /* the shared header and the chapters lie on the deep sea: light words */
 body:not(.still) :is(.site-header, .chapters) { --ink: var(--on-deep); --ink-2: var(--on-deep-2); --mute: var(--on-deep-2); --accent: var(--on-deep); --line: var(--line-deep);
   --page: var(--deep); --rule: var(--line-deep); --rule-2: var(--line-deep); }
+/* Crazy map, the second design system (design/mozambique-story/design-system-crazy): the same page and the same rules,
+   other tokens. Black ground, the sea in deep electric blue, data in loud colours that glow on the dark, and larger type.
+   On dark ground more is brighter. */
+body.crazy:not(.still) {
+  --land: #0b0e14; --relief-0: #07090d; --relief-1: #0b0e14; --relief-2: #10141c; --relief-3: #161b26; --relief-light: #2c3a57; --relief-shade: #000000;
+  --neighbour: #030406; --sea: #001b4d; --deep: #000000; --panel: #05070c; --line: #1d2a44; --key: transparent; --shadow: 0 0 0 1px #1e3a8a, 0 10px 40px rgb(0 80 255 / .35);
+  --ink: #f2f6ff; --ink-2: #c3cfe8; --mute: #8fa0c4; --accent: #2f7bff; --on-accent: #ffffff; --warn-soft: #2a0a1c; --warn-ink: #ff6fae;
+  --name: #e6eeff; --halo: #000000; --name-sea: #7fb2ff; --halo-sea: #001b4d; --name-river: #34d8ff; --name-water: #7fb2ff;
+  --name-province: #9fb3dc; --name-country: #c9d8ff; --border: #2f7bff; --border-province: #1f3768; --river: #1f6fff; --cell-line: #0b0e14;
+  --hover: #0f1a33; --here: #00e5ff; --tip: #0a1226;
+  --c0: #00e5ff; --c1: #00a8ff; --c2: #2f6bff; --c3: #6a3dff; --c4: #c21bff;
+  --pale-0: #0a2a4a; --pale-1: #0c3157; --pale-2: #0e3864; --pale-3: #103f71; --pale-4: #12467e;
+  --people-0: #ff8a3d; --people-1: #ff4f6d; --people-2: #ff2fa8; --people-3: #ff1fe0; --people-4: #ffd1ff;
+  --crop-0: #2bff88; --crop-1: #9dff2b; --crop-2: #e9ff1f; --crop-3: #fff9b0;
+  --obs: #ff2fd0; --coverage-edge: #7fb2ff;
+  --on-deep: #ffffff; --on-deep-2: #8fb4ff; --line-deep: #1e3a8a; --hover-deep: #0a1a3d;
+  /* larger type throughout: reading 18, heading 30, notes 15, small print 14; the cover as large as the screen takes */
+  --f-s: 14px; --f-m: 15px; --f-l: 18px; --f-xl: 30px; --f-xxl: 36px;
+  --f-cover: clamp(64px, 7.2vw, 150px); --f-cover-figure: clamp(40px, 4vw, 72px); --f-cover-lede: clamp(19px, 1.6vw, 24px);
+  --lh-cover: 0.9; --cover-w: clamp(520px, 62vw, 1100px); --panel-w: 400px; --key-w: 260px;
+  --map-name: 14px; --map-place: 15px; --map-ocean: 17px; }
+body.crazy:not(.still) :is(.cover h1, .hero-figure .big, .scrolly-card h2, .scrolly-card h3) { font-weight: 800; font-stretch: 125%; letter-spacing: -0.02em; text-transform: none; }
+body.crazy:not(.still) .cover h1 { color: var(--ink); text-shadow: 0 0 40px rgb(47 123 255 / .55); }
+body.crazy:not(.still) .hero-figure .big { color: var(--here); }
+body.crazy:not(.still) .start { background: var(--accent); color: var(--on-accent); }
+body.crazy:not(.still) .cover-credit { left: auto; right: var(--s4); bottom: 72px; text-align: right; color: var(--mute); }
+/* the switch between the two design systems, in the header */
+.themes { display: flex; border: 1px solid var(--line-deep); border-radius: 999px; overflow: hidden; }
+.themes .theme { padding: 4px 12px; color: var(--on-deep-2); text-decoration: none; font-size: var(--f-s); white-space: nowrap; }
+.themes .theme[aria-current="true"] { background: var(--on-deep); color: var(--deep); }
+.themes .theme:focus-visible { outline: 2px solid var(--here); outline-offset: -2px; }
+@media (max-width: 760px) { .site-header .draft-badge, .themes .wide { display: none; } .themes .theme { padding: 4px 8px; } }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body { font: var(--f-l)/var(--lh-read) var(--font-ui); color: var(--ink); background: var(--sea); overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }

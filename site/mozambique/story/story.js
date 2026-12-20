@@ -30,6 +30,19 @@
 
   const STILL = new URLSearchParams(location.search).has("still");
   document.body.classList.toggle("still", STILL);
+  // two design systems on one page, Classic map and Crazy map: ?theme= picks one and the choice is remembered; the map
+  // reads its colours once, so a switch loads the page again (the links in the header)
+  const THEMES = ["classic", "crazy"];
+  const asked = new URLSearchParams(location.search).get("theme");
+  let THEME = THEMES.includes(asked) ? asked : null;
+  try { if (THEME) localStorage.setItem("moz-theme", THEME); else THEME = THEMES.includes(localStorage.getItem("moz-theme")) ? localStorage.getItem("moz-theme") : "classic"; } catch { THEME ||= "classic"; }
+  if (STILL) THEME = "classic";
+  document.body.classList.toggle("crazy", THEME === "crazy");
+  for (const a of document.querySelectorAll(".themes .theme")) {
+    a.setAttribute("aria-current", String(a.dataset.theme === THEME));
+    a.href = `?theme=${a.dataset.theme}${location.hash}`;
+    a.addEventListener("click", () => { a.href = `?theme=${a.dataset.theme}${location.hash}`; });
+  }
   // the stills belong to the illustrated article, so they follow its steps
   const VIEW = STILL ? "article" : "story";
   let L, M, T;

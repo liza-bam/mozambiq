@@ -1,0 +1,28 @@
+# Crazy map: the second design system
+
+The same story, the same page and the same rules as Classic map (`../design-system/`), with other tokens. A switch in the
+header picks one: "Classic map" and "Crazy map" (`?theme=classic`, `?theme=crazy`; the choice is remembered). The map
+reads its colours once, so a switch loads the page again. The stills of the illustrated article stay Classic.
+
+Everything below is a token in `tokens.json` and in `site/mozambique/story/story.css` under `body.crazy`. Nothing else
+differs: layout, motion, the order of a step, See more, the key as an overlay, the three screens.
+
+## Colour
+
+- Black ground. The country is near-black (`land` #0b0e14) in soft relief, other land is black (`neighbour`), the sea a
+  deep electric blue (`sea` #001b4d). The bars and the panel are black; the panel is lifted by a blue rim and a blue glow.
+- Data in loud colours that glow on the dark. On dark ground more is brighter.
+  - Water: cyan to violet (`c0` #00e5ff to `c4` #c21bff).
+  - People: orange to hot pink to pale pink (`people-0` #ff8a3d to `people-4` #ffd1ff).
+  - Fields: green to acid yellow (`crop-0` #2bff88 to `crop-3` #fff9b0).
+  - Water seen by the satellite: magenta (`obs` #ff2fd0).
+- Words are white and pale blue; links and buttons are electric blue (`accent` #2f7bff); the chapter the reader is on
+  and the cover's figure are cyan (`here` #00e5ff).
+
+## Type
+
+- Larger everywhere: reading 18 px, headings 30 px, notes 15 px, small print 14 px; names on the map 14 to 17 px.
+- Headings, the cover's title and its figure: Archivo at 800, at its widest (125 %). The words: Source Serif 4. Data:
+  Source Sans 3.
+- The cover's title: 64 to 150 px with the screen, line height 0.9, white with a blue glow; its words are as wide as
+  `cover-w` (520 to 1100 px). The panel is 400 px wide, the key 260 px.

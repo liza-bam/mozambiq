@@ -37,7 +37,13 @@
      Each step changes what the map shows, and the map flies to the step's place (data-place); the reader cannot move it.
      Nothing scrolls the page. -->
 <header class="top" data-project="mozambique">
-  <div class="top-right"><span class="draft-badge">Draft</span></div>
+  <div class="top-right">
+    <div class="themes" role="group" aria-label="Map style">
+      <a class="theme" data-theme="classic" href="?theme=classic">Classic<span class="wide"> map</span></a>
+      <a class="theme" data-theme="crazy" href="?theme=crazy">Crazy<span class="wide"> map</span></a>
+    </div>
+    <span class="draft-badge">Draft</span>
+  </div>
 </header>
 <script src="../../shared/site-header.js"></script>
 
