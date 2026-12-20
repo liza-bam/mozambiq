@@ -136,8 +136,8 @@ body.still #map { inset: 0; }
 .steps ul.key { display: none; }
 
 /* ---------- the panel ---------- */
-/* a sheet as tall as its words, at the top; Back and Next keep their place at the foot; between them the map shows */
-.panel { grid-area: 2 / 1; position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s3); min-height: 0; padding: var(--s4) 0 var(--s4) var(--s4); pointer-events: none; }
+/* one card as tall as its words, at the top; Back and Next close it, right under the words */
+.panel { grid-area: 2 / 1; position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; min-height: 0; padding: var(--s4) 0 var(--s4) var(--s4); pointer-events: none; }
 .panel > * { pointer-events: auto; background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); }
 .steps { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--s4) var(--s4) var(--s2); outline: 0; }
 .scrolly-card { display: flex; flex-direction: column; gap: var(--s2); padding-bottom: var(--s2); }
@@ -151,7 +151,10 @@ body.still #map { inset: 0; }
 .scrolly-card h3 { margin: var(--s1) 0 0; font: 600 var(--f-l)/var(--lh-head) var(--font-text); }
 .scrolly-card :is(.fine, .credits, .crc-close) { font-size: var(--f-m); line-height: var(--lh-note); }
 ol.stages, ol.place-list, ul.limits { margin: 0; padding-left: var(--s4); display: flex; flex-direction: column; gap: var(--s1); color: var(--ink-2); }
-.pager { flex: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2); }
+.pager { flex: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4) var(--s4); }
+/* the words and the pager are one card: square where they meet, one shadow round both */
+.panel > .steps { border-bottom-left-radius: 0; border-bottom-right-radius: 0; clip-path: inset(-24px -24px 0 -24px); }
+.panel > .pager { border-top-left-radius: 0; border-top-right-radius: 0; clip-path: inset(0 -24px -24px -24px); }
 .pager span { text-align: center; font-size: var(--f-m); color: var(--mute); white-space: nowrap; }
 
 /* See more: the one fold of a step, for everything secondary */
@@ -287,7 +290,7 @@ body.still .stage { grid-area: 1 / 1; }
   body.started .site-header { visibility: hidden; }
   body.started .viewer { inset: 0; }
   .cover-text { top: var(--s2); left: var(--s2); }
-  .panel { padding: var(--s2) 0 var(--s2) var(--s2); gap: var(--s2); }
+  .panel { padding: var(--s2) 0 var(--s2) var(--s2); }
   .pager { padding: var(--s1) var(--s2); }
   .legend { right: var(--s2); top: var(--s2); padding: var(--s2); font-size: var(--f-s); }
 }
