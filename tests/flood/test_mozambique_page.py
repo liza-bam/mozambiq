@@ -425,9 +425,10 @@ def test_pages_name_their_social_image(page: str, html: str) -> None:
     text = (paths.ROOT / "site" / "mozambique" / html).read_text(encoding="utf-8")
     tag = lambda attr, name: re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', text)  # noqa: E731
     image = tag("property", "og:image")
-    if page == "story":  # since 2026-12-20 the story's card is its cover as it opens (preview.png, 1200 x 630)
+    if page == "story":  # since 2026-12-20 the card is the cover as it opens (preview.png)
         assert image and image.group(1).endswith("/mozambique/story/preview.png")
-        assert pm.png_size((paths.ROOT / "site" / "mozambique" / "story" / "preview.png").read_bytes()) == (1200, 630)
+        preview = (paths.ROOT / "site" / "mozambique" / "story" / "preview.png").read_bytes()
+        assert pm.png_size(preview) == (1200, 630)
     else:
         assert image and image.group(1).endswith(f"/mozambique/data/{META['social'][page]['file']}")
     assert image.group(1).startswith("https://")
