@@ -140,7 +140,9 @@ body.still #map { inset: 0; }
 .slides { display: none; }
 
 /* the map's own title and key: a small box on the map, in light teal and not in the panel's colour, always at the upper right */
-.legend { position: absolute; right: var(--s4); top: var(--s4); z-index: 2; width: var(--key-w); background: var(--key); padding: var(--s3); font-size: var(--f-m); line-height: var(--lh-note); color: var(--ink-2); border-radius: var(--radius); }
+/* the key lies on the map itself, with no box: a halo of the land keeps its words clear of the map under them */
+.legend { position: absolute; right: var(--s4); top: var(--s4); z-index: 2; width: var(--key-w); background: none; padding: 0; font-size: var(--f-m); line-height: var(--lh-note); color: var(--ink-2);
+  text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 6px var(--land); }
 .legend .title { margin: 0; font-size: var(--f-l); color: var(--ink); line-height: var(--lh-head); }
 .legend .sub { margin: 3px 0 0; }
 .legend ul { list-style: none; margin: var(--s2) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
@@ -182,8 +184,13 @@ ol.stages, ol.place-list, ul.limits { margin: 0; padding-left: var(--s4); displa
 .steps details { font-size: var(--f-m); color: var(--ink-2); border-top: 1px solid var(--line); }
 .steps summary { cursor: pointer; color: var(--ink); min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; list-style: none; font-size: var(--f-l); }
 .steps summary::-webkit-details-marker { display: none; }
-.steps summary::after { content: "+"; font-size: var(--f-xl); }
-.steps details[open] summary::after { content: "−"; }
+/* a fold is named in words, no plus or minus: See more, See even more (inside it, on a phone), See less once open */
+/* the folds are opened by one button under the words (story.js), never by their own headers */
+.steps .read > summary, .steps .see-more > summary { display: none; }
+.steps .see-more { border-top: 0; }
+.steps .more { display: flex; align-items: center; align-self: flex-start; min-height: var(--tap); padding: 0; border: 0; background: none;
+  color: var(--accent); font: inherit; font-size: var(--f-l); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.steps .more[hidden] { display: none; }
 .see-more > div, .cap, .ctx, #crc-code-body { display: flex; flex-direction: column; gap: var(--s2); }
 .see-more > div { gap: var(--s3); padding-bottom: var(--s3); }
 details ul { margin: 0; padding-left: var(--s4); display: flex; flex-direction: column; gap: var(--s1); }
@@ -291,10 +298,9 @@ body.still .stage { grid-area: 1 / 1; }
   .panel > * { border-radius: 0; box-shadow: none; }
   .bars { --bars-h: 72px; }
   .pager { padding: var(--s1) var(--s4) max(var(--s2), env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-  .steps .read > summary { display: flex; border-top: 1px solid var(--line); }
   .scrolly-card:has(> .read:not([open])) > .try { display: none; }
   .read > div { padding-bottom: var(--s3); }
-  .legend { right: var(--s2); top: var(--s2); padding: var(--s2); font-size: var(--f-s); }
+  .legend { right: var(--s3); top: var(--s3); padding: 0; font-size: var(--f-s); }
   .legend .title { font-size: var(--f-m); }
   .maplibregl-ctrl-bottom-right { right: auto !important; left: 0; }
 
@@ -323,5 +329,5 @@ body.still .stage { grid-area: 1 / 1; }
   .hero-figure .big { font-size: 24px; }
   .panel { padding: var(--s2) 0 var(--s2) var(--s2); }
   .pager { padding: var(--s1) var(--s2); }
-  .legend { right: var(--s2); top: var(--s2); padding: var(--s2); font-size: var(--f-s); }
+  .legend { right: var(--s3); top: var(--s3); padding: 0; font-size: var(--f-s); }
 }

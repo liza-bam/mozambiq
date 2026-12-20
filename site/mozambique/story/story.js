@@ -75,7 +75,26 @@
     body.append(...[...card.children].filter((el) => el !== h && el !== tip && !el.matches(".kicker, .credits, .crc-close") && (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
     h.after(read); reads.push(read);
   }
-  const unfold = () => { for (const r of reads) r.open = !PHONE.matches; };
+  // one button under the words of a step opens it one level at a time: See more (the words, on a phone), See even more
+  // (what is secondary), and at the last level See less, which folds the step back. It is the only control; it says
+  // what it will do, and it is always at the end of what is open.
+  const levels = [];
+  for (const read of reads) {
+    const extra = read.querySelector(".see-more"), btn = document.createElement("button");
+    btn.type = "button"; btn.className = "more"; read.after(btn);
+    const lv = { read, extra, btn, at: 0 };
+    lv.min = () => (PHONE.matches ? 0 : 1);
+    lv.max = () => (extra ? 2 : 1);
+    lv.show = () => {
+      read.open = lv.at >= 1; if (extra) extra.open = lv.at >= 2;
+      btn.hidden = lv.max() === lv.min();
+      btn.textContent = lv.at >= lv.max() ? "See less" : lv.at === 0 ? "See more" : PHONE.matches ? "See even more" : "See more";
+      btn.setAttribute("aria-expanded", String(lv.at > lv.min()));
+    };
+    btn.addEventListener("click", () => { lv.at = lv.at >= lv.max() ? lv.min() : lv.at + 1; lv.show(); });
+    levels.push(lv);
+  }
+  const unfold = () => { for (const lv of levels) { lv.at = lv.min(); lv.show(); } };
   unfold(); PHONE.addEventListener("change", unfold);
   const S = M.story;
   const SAT = M.satellite;
