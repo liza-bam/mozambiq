@@ -17,10 +17,10 @@ People who work on climate risk and sustainability at the World Bank, the World 
 
 ## Type
 
-- Source Serif 4 tells the story: title, headings and paragraphs.
+- Headings and words are set in different faces, as typography asks. Archivo (600) sets the title, every heading and the cover's figure. Source Serif 4 tells the story: the paragraphs.
 - Source Sans 3 shows the data: tabs, buttons, keys, numbers and every name on the map.
 - Text is 15 px and headings are 20 px, on every screen. Notes and keys are 13 px, small print is 12 px.
-- The cover is the one place set large, so it reads as a cover and not as a chapter: its title `f-cover` (44 to 72 px with the screen, line height `lh-cover` 1.04), its figure `f-cover-figure` (30 to 44 px) and the line under the figure `f-cover-lede` (17 to 20 px). On a phone the title is 34 px and the figure 26 px.
+- The cover is the one place set large, so it reads as a cover and not as a chapter: its title `f-cover` (60 to 112 px with the screen, 60 to 96 px on an upright tablet, line height `lh-cover` 0.98), its figure `f-cover-figure` (34 to 52 px) and the line under the figure `f-cover-lede` (17 to 20 px). On a phone the title is 44 px and the figure 30 px.
 - Only headings are bold (600). Key figures stand out by `ink` against `ink-2`, never by weight.
 - River and ocean names are italic. Nothing is in capitals.
 

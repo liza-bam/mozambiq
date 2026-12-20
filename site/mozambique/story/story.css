@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Source+Sans+3:ital,wght@0,400;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
 /* Mozambique river flood, story. Header: ../../shared/site-header.css.
    Built from the story's design system; a change goes there first, then here. Every size, gap and colour below is a token:
    - type, spacing and radius from ../../shared/tokens.css: title --f-xxl 26, heading --f-xl 20, reading and controls
@@ -8,11 +8,11 @@
    round it the sea and other land, two tones of one clean blue. On the country water is blue, people are red, fields are
    green, and more is darker. The key is part of the map, in light teal; the words lie on the panel, lifted by a shadow.
    Three layouts: wide (tabs), up to 1000px (the chapters as a slideshow), up to 760px (the panel is a sheet under the map). */
-body { --font-ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; --font-text: "Source Serif 4", Georgia, serif; --warn-ink: #6b3a06;
+body { --font-ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; --font-text: "Source Serif 4", Georgia, serif; /* headings have their own face, apart from the words */ --font-head: "Archivo", "Helvetica Neue", Arial, sans-serif; --warn-ink: #6b3a06;
   /* sizes: the panel, the bar of chapters, the smallest thing to tap */
   /* the cover is the one place set large: its title, its figure, the line under the figure; the width of its words */
-  --f-cover: clamp(44px, 4.4vw, 72px); --f-cover-figure: clamp(30px, 2.8vw, 44px); --f-cover-lede: clamp(17px, 1.35vw, 20px);
-  --lh-cover: 1.04; --cover-w: clamp(380px, 34vw, 560px);
+  --f-cover: clamp(60px, 6.6vw, 112px); --f-cover-figure: clamp(34px, 3.2vw, 52px); --f-cover-lede: clamp(17px, 1.35vw, 20px);
+  --lh-cover: 0.98; --cover-w: clamp(460px, 44vw, 780px);
   --panel-w: 344px; --key-w: 220px; --bar: 60px; --tap: 44px; --lh-head: 1.2; --lh-read: 1.45; --lh-note: 1.35;
   /* names on the map: towns, rivers, neighbours and counts; a place the step is about; the ocean; the halo and the dot */
   --map-name: 12px; --map-place: 13px; --map-ocean: 14px; --map-halo: 1px; --map-halo-close: 1.5px; --map-dot: 2px;
@@ -94,14 +94,14 @@ body:not(.started, .still) .legend li .swatches .sw { height: var(--s2); }
 .hero-figure .what { display: block; max-width: 26em; text-wrap: balance; }
 body[data-map] .cover::before { opacity: 1; }
 .cover-text { position: absolute; left: clamp(var(--s5), 5vw, 88px); top: 0; bottom: 64px; width: var(--cover-w); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--s5); }
-.cover h1 { margin: 0; color: var(--deep); font: 600 var(--f-cover)/var(--lh-cover) var(--font-text); letter-spacing: -0.015em; text-wrap: balance; }
+.cover h1 { margin: 0; color: var(--deep); font: 600 var(--f-cover)/var(--lh-cover) var(--font-head); letter-spacing: -0.025em; text-wrap: balance; }
 .hero-figure { font: var(--f-cover-lede)/var(--lh-read) var(--font-text); text-wrap: pretty; color: var(--ink); }
-.hero-figure .big { display: block; margin-bottom: var(--s1); color: var(--deep); font: 600 var(--f-cover-figure)/1.1 var(--font-text); }
+.hero-figure .big { display: block; margin-bottom: var(--s1); color: var(--deep); font: 600 var(--f-cover-figure)/1.1 var(--font-head); letter-spacing: -0.01em; }
 .cover .start { min-height: 52px; padding: 0 var(--s5); font-size: var(--f-cover-lede); }
 /* an upright tablet: the country stands above, the words lie at the foot on a veil that rises from the bottom */
 @media (orientation: portrait) and (min-width: 761px) {
   .cover::before { inset: auto 0 0 0; width: auto; height: 46%; background: linear-gradient(to top, var(--neighbour) 70%, transparent); }
-  .cover-text { top: auto; bottom: 64px; justify-content: flex-end; gap: var(--s4); --cover-w: 560px; }
+  .cover-text { top: auto; bottom: 64px; justify-content: flex-end; gap: var(--s4); --cover-w: 680px; --f-cover: clamp(60px, 9vw, 96px); }
 }
 /* the disclaimer: a message, not an alert; small, white, on a thin bar of the header's blue at the foot of the screen */
 .hero-note, .cover-credit { margin: 0; font-size: var(--f-s); line-height: var(--lh-note); }
@@ -166,8 +166,8 @@ body.still #map { inset: 0; }
 .scrolly-card > .try { margin: calc(-1 * var(--s4)) calc(-1 * var(--s4)) var(--s1); padding: var(--s2) var(--s4); background: var(--tip); border-bottom: 1px solid var(--line); color: var(--ink); font-size: var(--f-m); line-height: var(--lh-note); }
 .scrolly-card > p:not(.fine, .try, .credits, .crc-close), .read > div > p:not(.fine, .credits, .crc-close), ol.stages, ol.place-list, ul.limits { font-family: var(--font-text); }
 .kicker { display: none; }
-.scrolly-card h2 { margin: 0; font: 600 var(--f-xl)/var(--lh-head) var(--font-text); text-wrap: balance; }
-.scrolly-card h3 { margin: var(--s1) 0 0; font: 600 var(--f-l)/var(--lh-head) var(--font-text); }
+.scrolly-card h2 { margin: 0; font: 600 var(--f-xl)/var(--lh-head) var(--font-head); letter-spacing: -0.01em; text-wrap: balance; }
+.scrolly-card h3 { margin: var(--s1) 0 0; font: 600 var(--f-l)/var(--lh-head) var(--font-head); }
 .scrolly-card :is(.fine, .credits, .crc-close) { font-size: var(--f-m); line-height: var(--lh-note); }
 ol.stages, ol.place-list, ul.limits { margin: 0; padding-left: var(--s4); display: flex; flex-direction: column; gap: var(--s1); color: var(--ink-2); }
 .pager { flex: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4) var(--s4); }
@@ -307,9 +307,9 @@ body.still .stage { grid-area: 1 / 1; }
   /* the cover's words: a strip of deep sea under the map, white, the disclaimer last */
   .cover-text { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto; padding: var(--s4) var(--s4) var(--s3); gap: var(--s3); border-radius: 0; background: var(--deep); color: var(--on-deep); align-items: stretch; }
   .cover::before { display: none; }
-  .cover h1 { color: var(--on-deep); font-size: 34px; }
+  .cover h1 { color: var(--on-deep); font-size: 44px; }
   .hero-figure { color: var(--on-deep); font-size: var(--f-l); }
-  .hero-figure .big { color: var(--on-deep); font-size: 26px; }
+  .hero-figure .big { color: var(--on-deep); font-size: 30px; }
   .cover .start { min-height: var(--tap); font-size: var(--f-l); }
   .cover b { color: inherit; }
   .start { background: var(--on-deep); color: var(--deep); }
@@ -324,9 +324,9 @@ body.still .stage { grid-area: 1 / 1; }
   body { --key-w: 180px; }
   body.started .site-header { visibility: hidden; }
   body.started .viewer { inset: 0; }
-  .cover-text { left: var(--s4); bottom: 40px; gap: var(--s3); --cover-w: 320px; }
-  .cover h1 { font-size: 34px; }
-  .hero-figure .big { font-size: 24px; }
+  .cover-text { left: var(--s4); bottom: 40px; gap: var(--s3); --cover-w: 360px; }
+  .cover h1 { font-size: 44px; }
+  .hero-figure .big { font-size: 26px; }
   .panel { padding: var(--s2) 0 var(--s2) var(--s2); }
   .pager { padding: var(--s1) var(--s2); }
   .legend { right: var(--s3); top: var(--s3); padding: 0; font-size: var(--f-s); }
