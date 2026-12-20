@@ -14,7 +14,8 @@ body { --font-ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; --font-t
   /* names on the map: towns, rivers, neighbours and counts; a place the step is about; the ocean; the halo and the dot */
   --map-name: 12px; --map-place: 13px; --map-ocean: 14px; --map-halo: 1px; --map-halo-close: 1.5px; --map-dot: 2px;
   /* times: a layer fades, the camera flies, the cover holds a layer and melts into the next, a flood grows by a step */
-  --fade: 400ms; --fly: 1400ms; --cover-hold: 6000ms; --cover-fade: 2000ms; --grow: 1000ms; }
+  --fade: 400ms; --fly: 1400ms; --cover-hold: 6000ms; --cover-fade: 2000ms; --grow: 1000ms;
+  --cover-wait: 1000ms; /* the longest the cover waits for the basemap's relief before it shows the first map */ }
 /* ?still=1, the stills of the illustrated article: the project's own colours on a white country */
 body.still { --land: #ffffff; --neighbour: #d9dcd8; --sea: #163a4d; --line: #d5d3cb; --on-accent: #ffffff;
   --name: #0b0b0b; --halo: #ffffff; --name-sea: #ffffff; --halo-sea: #163a4d; --name-river: #1f6396; --name-water: #c5d4da;

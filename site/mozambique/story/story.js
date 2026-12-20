@@ -216,6 +216,34 @@
     if (mask) { g.globalCompositeOperation = "destination-in"; g.drawImage(mask, 0, 0); }
     return URL.createObjectURL(await new Promise((res) => c.toBlob(res)));
   }
+  // The images load in turn, not all at once: the cover's first map before the map shows, then the next map of the cover,
+  // and so on; a step that needs an image not yet there moves it to the front. Until then a layer holds an empty picture.
+  // The stills load everything at once.
+  const BLANK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==";
+  const FILES = {}, loaded = new Set(), queue = [];
+  let loading = false, whenLoaded = () => {};
+  // the picture of a layer for the flood shown now: [file, mask, colours]
+  const fileOf = (id) => ({ "depth-country": [imageUrl("country", "depth")], "depth-chokwe": [imageUrl("chokwe", "depth")], "depth-frame": [frameUrl("depth"), null, PALE],
+    extent: [DATA + layer("extent").files[String(state.rp)]], "population-flooded": [DATA + layer("population").file, DATA + layer("extent").files[String(state.rp)]] }[id] || FILES[id]);
+  const rastersOf = (ids) => ids.filter((id) => fileOf(id) && !loaded.has(id));
+  function want(ids, first = true) {
+    const ids2 = rastersOf(ids).filter((id) => !queue.includes(id) || first);
+    for (const id of ids2) { const at = queue.indexOf(id); if (at >= 0) queue.splice(at, 1); }
+    if (first) queue.unshift(...ids2); else queue.push(...ids2);
+    pump();
+  }
+  async function pump() {
+    if (loading || !map) return;
+    loading = true;
+    while (queue.length) {
+      const id = queue.shift();
+      if (loaded.has(id)) continue;
+      const file = fileOf(id), url = await repaint(...file);
+      if (fileOf(id) !== file && fileOf(id).join() !== file.join()) { queue.unshift(id); continue; } // the flood changed meanwhile
+      setImage(id, url); loaded.add(id);
+    }
+    loading = false; whenLoaded();
+  }
   const addImage = (id, url, coordinates, opacity, before) => {
     map.addSource(id, { type: "image", url, coordinates });
     map.addLayer({ id, type: "raster", source: id, layout: { visibility: "none" },
@@ -348,6 +376,10 @@
       paint: { "text-color": ["match", ["get", "sea"], 1, css("--name-sea"), NAME], "text-halo-color": ["match", ["get", "sea"], 1, SEA, HALO], "text-halo-width": STILL ? 1.5 : num("--map-halo"), "text-halo-blur": SOFT } });
   }
   async function makeMap() {
+    // what the first map needs is asked for at once, side by side, not one after the other
+    const geoP = fetch(DATA + layerOf("provinces").file).then((r) => r.json()), cropP = fetch(DATA + CROP.file).then((r) => r.json());
+    if (!STILL) for (const group of ["depth", "water"]) repaint(imageUrl("country", group));
+    const styleP = STILL ? Promise.resolve(STYLE) : fetch(STYLE).then((r) => r.json()).catch(() => null);
     const link = document.createElement("link"); link.rel = "stylesheet"; link.href = LIB_CSS;
     const cssReady = new Promise((res) => { link.onload = res; link.onerror = res; setTimeout(res, 5000); });
     document.head.appendChild(link);
@@ -356,8 +388,9 @@
     await cssReady;
     const maplibregl = lib.default || lib;
     // the reader never moves the map: it changes only with the steps of the story. The values under the pointer still show
-    let style = STYLE;
-    if (!STILL) { try { style = { ...(await fetch(STYLE).then((r) => r.json())), "font-faces": FACES }; } catch (e) { return false; } }
+    let style = await styleP;
+    if (!style) return false;
+    if (!STILL) style = { ...style, "font-faces": FACES };
     map = new maplibregl.Map({ container: "map", style, bounds: PLACES.country, fitBoundsOptions: { padding: pad() },
       interactive: false, fadeDuration: STILL ? 0 : 300, canvasContextAttributes: { preserveDrawingBuffer: STILL },
       attributionControl: { compact: true, customAttribution: `Flood depth: JRC / Copernicus EMS global river flood maps ${M.versions.jrc_maps} · Population: GHSL · Cropland: ESA WorldCover · Boundaries: OCHA COD-AB · Satellite outline: Copernicus EMS (© European Union)` } });
@@ -367,7 +400,7 @@
     document.querySelector(".maplibregl-ctrl-attrib")?.removeAttribute("open");
     fitZoom = map.cameraForBounds(PLACES.country, { padding: pad() }).zoom;
     const before = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id;
-    const [geo] = await Promise.all([fetch(DATA + layerOf("provinces").file).then((r) => r.json()), loadPeople()]);
+    const [geo] = await Promise.all([geoP, loadPeople()]);
     restyleBasemap(geo, before);
     // model depth and permanent water: country, the country less the Chókwè box (frame), Chókwè at 90 m
     const URLS = { "water-country": imageUrl("country", "water"), "water-frame": frameUrl("water"), "water-chokwe": imageUrl("chokwe", "water"), population: DATA + layer("population").file,
@@ -375,7 +408,9 @@
       "observed-2026": DATA + layer("observed-2026").file, satellite: DATA + SAT.image.file };
     for (const id of ["rice-screen-country", "rice-screen-chokwe", "hotspot-chokwe", ...HOT.map((p) => `hotspot-${p.rank}`)]) URLS[id] = DATA + layer(id).file;
     for (const p of HOT) URLS[`hotspot-${p.rank}-frame`] = DATA + layer(`hotspot-${p.rank}`).frame_file;
-    await Promise.all(Object.keys(URLS).map(async (id) => { URLS[id] = await repaint(URLS[id], null, /^(depth|hotspot).*frame$/.test(id) ? PALE : PAINT); }));
+    for (const id of Object.keys(URLS)) FILES[id] = [URLS[id], null, /^(depth|hotspot).*frame$/.test(id) ? PALE : PAINT];
+    const now = STILL ? Object.keys(URLS) : SHOW[COVER[0]](); // the stills take every picture now; the page the cover's first map
+    await Promise.all(Object.keys(URLS).map(async (id) => { URLS[id] = now.includes(id) ? await repaint(...fileOf(id)) : BLANK; if (now.includes(id)) loaded.add(id); }));
     const addWater = (view) => addImage(`water-${view}`, URLS[`water-${view}`], layerOf("water", view === "frame" ? "country" : view).coordinates, STILL ? 0.85 : 1, before);
     // the coarse 1 km cells round a detailed box recede, so the eye stays on the 90 m map inside it
     for (const view of ["country", "frame", "chokwe"]) addImage(`depth-${view}`, URLS[`depth-${view}`],layerOf("depth", view === "frame" ? "country" : view).coordinates, view === "frame" && STILL ? 0.45 : 1, before);
@@ -385,7 +420,7 @@
     addImage("extent", URLS.extent, ext.coordinates, STILL ? ext.opacity : 0.75, before);
     for (const view of ["country", "frame", "chokwe"]) addWater(view);
     // people per km² in the 1 km squares the flood reaches: the two images, on one grid, put together
-    addImage("population-flooded", await repaint(DATA + pop.file, DATA + ext.files[String(RP.default)]), pop.coordinates, 1, before);
+    addImage("population-flooded", STILL ? await repaint(DATA + pop.file, DATA + ext.files[String(RP.default)]) : BLANK, pop.coordinates, 1, before);
     for (const id of ["rice-screen-country", "rice-screen-chokwe", "hotspot-chokwe", "observed-2026"]) {
       const l = layer(id); addImage(id, URLS[id],l.coordinates, id === "observed-2026" ? 1 : 0.95, before);
     }
@@ -400,7 +435,7 @@
       map.addLayer({ ...def, layout: { ...(def.layout || {}), visibility: "none" } }, under);
       OPACITY[def.id] = opacity; KIND[def.id] = kind;
     };
-    const crop = await fetch(DATA + CROP.file).then((r) => r.json());
+    const crop = await cropP;
     map.addSource("crop-squares", { type: "geojson", data: { type: "FeatureCollection", features: crop.features.map(square) } });
     add({ id: "crop-squares", type: "fill", source: "crop-squares",
       paint: { "fill-color": shade("ha", CROP_EDGES, CROP_TOKENS), "fill-opacity": 0.9, "fill-outline-color": css("--cell-line") } }, "fill", 0.9, before);
@@ -573,16 +608,16 @@
     if (!STILL && state.visible.includes("extent")) state.visible.push("water-country"); // lakes stay water, not flood
     if (stillOnly) state.visible = state.visible.filter((id) => stillOnly.includes(id));
     if (!map || !map.getSource("rings")) return;
-    if (shownRp !== state.rp && kind !== "grow") { // that step has a layer of its own for every return period
-      for (const view of ["country", "chokwe"]) setPainted(`depth-${view}`, imageUrl(view, "depth"));
-      setPainted("depth-frame", frameUrl("depth"), null, PALE);
-      setPainted("extent", DATA + layer("extent").files[String(state.rp)]);
+    if (shownRp !== state.rp && kind !== "grow") { // that step has a layer of its own for every return period; one not loaded yet takes it when it loads
+      for (const id of ["depth-country", "depth-chokwe", "depth-frame", "extent", ...(STILL ? [] : ["population-flooded"])]) if (STILL || loaded.has(id)) setPainted(id, ...fileOf(id));
       if (STILL) {
         map.getSource("people-notes").setData(PEOPLE[state.rp]);
         map.getSource("people-cells").setData(DATA + peopleAt(state.rp).file);
-      } else setPainted("population-flooded", DATA + layer("population").file, DATA + layer("extent").files[String(state.rp)]);
+      }
       shownRp = state.rp;
     }
+    if (!STILL) want(state.visible);
+    if (kind === "grow") whenLoaded(); // the growing flood, now if it has not started
     map.setFilter("province-pick", ["==", ["get", "name"], state.province || ""]);
     // a chapter that writes its own names makes room: the names it repeats step aside
     const hideNames = { provinces: OWN_LABELS, people: ["province-names"], crop: ["province-names"], places: ["province-names"], project: ["province-names"], "project-extent": ["province-names"] }[kind] || [];
@@ -595,7 +630,7 @@
     for (const id of OWN_LABELS) map.setLayoutProperty(id, "visibility", hideNames.includes(id) || (id === "province-names" && (narrow() || !STILL)) ? "none" : "visible");
     map.setFilter("water-names", ["!", ["in", ["get", "name"], ["literal", tiny ? WATER_NAMES.map(([name]) => name) : cover && (innerWidth < 1200 || innerHeight < 500) ? ["Indian Ocean"] : []]]]); // the key is there
     for (const id of ["town-dots", "town-names"]) map.setFilter(id, ["!", ["in", ["get", "name"], ["literal", hideTowns]]]);
-    const on = new Set(state.visible), quick = STILL || reduced.matches, ms = started() ? FADE_MS : COVER_FADE_MS;
+    const on = new Set(state.visible), quick = STILL || reduced.matches || !document.body.dataset.map, ms = started() ? FADE_MS : COVER_FADE_MS;
     for (const id of Object.keys(OPACITY)) {
       if (!map.getLayer(id)) continue;
       const visible = map.getLayoutProperty(id, "visibility") === "visible", prop = `${KIND[id]}-opacity`;
@@ -694,17 +729,32 @@
   if (!ok) $("stage-msg").textContent = "The map could not be loaded: the map library or the background map did not answer. The story's text and figures work without it.";
   paint(); moveTo(state.place);
   // the cover clears once, over a finished map; then its layers take turns, until the reader starts
-  if (ok) map.once("idle", () => {
+  // when all is drawn, or after --cover-wait at most while the relief still comes in; the stills wait for everything
+  let revealed = false;
+  if (ok && !STILL) setTimeout(() => map.fire("idle"), num("--cover-wait"));
+  if (ok) map.on("idle", () => {
+    if (revealed) return;
+    revealed = true;
     document.body.dataset.map = "1";
     if (STILL) return;
-    for (const rp of L.periods) repaint(DATA + layerOf("depth", "chokwe").files[String(rp)]).then((url) => {
+    // the growing flood at Chókwè loads last, unless the reader gets there first
+    const grow = () => { whenLoaded = () => {}; for (const rp of L.periods) repaint(DATA + layerOf("depth", "chokwe").files[String(rp)]).then((url) => {
       const id = `grow-${rp}`, above = L.periods.map((x) => `grow-${x}`).find((x) => L.periods.indexOf(Number(x.slice(5))) > L.periods.indexOf(rp) && map.getLayer(x));
       addImage(id, url, layerOf("depth", "chokwe").coordinates, 1, above || "water-chokwe");
       map.setPaintProperty(id, "raster-opacity", 0);
       if (state.layer === "grow" && started()) paint();
-    });
+    }); };
+    whenLoaded = grow;
     for (const id of Object.keys(OPACITY)) if (map.getLayer(id) && map.getLayoutProperty(id, "visibility") === "none") map.setPaintProperty(id, `${KIND[id]}-opacity`, 0);
-    if (!reduced.matches) setInterval(() => { if (started() || document.hidden || coverHeld) return; coverAt = (coverAt + 1) % COVER.length; paint(); }, COVER_MS);
+    // the maps of the cover in their order, then the rest
+    want(COVER.flatMap((k) => SHOW[k]()).concat(Object.keys(OPACITY)), false);
+    // the cover moves on once the next map's pictures are there
+    if (!reduced.matches) setInterval(() => {
+      if (started() || document.hidden || coverHeld) return;
+      const next = (coverAt + 1) % COVER.length, need = rastersOf(SHOW[COVER[next]]());
+      if (need.length) return want(need);
+      coverAt = next; paint();
+    }, COVER_MS);
   });
   addEventListener("resize", () => { fitSheet(); if (!ok) return; map.resize(); map.getSource("town-names").setData(towns()); paint(); moveTo(state.place); });
 
