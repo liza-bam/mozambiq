@@ -17,7 +17,8 @@ People who work on climate risk and sustainability at the World Bank, the World 
 
 ## Type
 
-- Headings and words are set in different faces, as typography asks. Archivo (600) sets the title, every heading and the cover's figure. Source Serif 4 tells the story: the paragraphs.
+- Headings and words are set in different faces, as typography asks. Archivo (600) sets the title, every heading and the cover's figure; Archivo 400 sets the line under the figure, in sentence case. Source Serif 4 tells the story: the paragraphs.
+- Title Case for the title, every heading, the chapter names in the tabs and the page title (AP style: short words such as the, of, in, on, at, to, and stay lower case unless first). A chapter's heading is `f-head`, 24 px.
 - Source Sans 3 shows the data: tabs, buttons, keys, numbers and every name on the map.
 - Text is 15 px and headings are 20 px, on every screen. Notes and keys are 13 px, small print is 12 px.
 - The cover is the one place set large, so it reads as a cover and not as a chapter: its title `f-cover` (60 to 112 px with the screen, 60 to 96 px on an upright tablet, line height `lh-cover` 0.98), its figure `f-cover-figure` (34 to 52 px) and the line under the figure `f-cover-lede` (17 to 20 px). On a phone the title is 44 px and the figure 30 px.
