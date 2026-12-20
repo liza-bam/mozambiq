@@ -22,7 +22,9 @@ jobs:
       # Texas CRC data explorer (shown under validation/explore/)
       - run: uv run python -m crc_data_explorer.build --verify
       # Texas hail risk
+      # Fetches NOAA Storm Events on every build; a NOAA outage must not stop the rest of the site from deploying
       - run: uv run python -m crc_lab.storm_events.build
+        continue-on-error: true
       - run: uv run python -m crc_lab.curves.build
       # site/data/assets and site/data/hail_compare are built locally (radar pulls, bias model) and committed
       # Keep the D0 explainers at their existing Pages URL (/explainers/...)
