@@ -9,7 +9,7 @@ People who work on climate risk and sustainability at the World Bank, the World 
 ## Colour
 
 - The ground is one clean blue family. The country is `land`, a very pale blue in soft relief. Round it the `sea` is a clean light blue and `neighbour` land a quieter tone of the same blue. There is no green ground, no grey and no beige.
-- The bars at the top and the foot of the cover are `deep`. The words lie on `panel`, lifted off the map by `shadow`. The map key lies on `key`, light teal, so the key reads as part of the map and the panel as the words.
+- The bars at the top and the foot of the cover are `deep`. The words lie on `panel`, lifted off the map by `shadow`. The map key lies on the map itself, with no box, its words kept clear by a halo of `land`, so the key reads as part of the map and the panel as the words.
 - One colour has one meaning. Water is blue (`c0` for the land a flood reaches, `c1` to `c4` for its depth). People are red (`people-0` to `people-4`). Fields are green (`crop-0` to `crop-3`). Water seen by a satellite is magenta (`obs`).
 - More is always darker, in every ramp.
 - Never put the red and the green ramps on one map. Some colour-blind readers cannot tell them apart.
@@ -39,15 +39,16 @@ People who work on climate risk and sustainability at the World Bank, the World 
 - The map fills the screen and the whole country fits with space round it. The panel and the key lie on it.
 - Each step flies to its own place and shows only the layers that step talks about. The reader cannot drag or zoom it.
 - A layer fades in 0.4 s and a flight takes 1.4 s. With reduced motion the map jumps. Nothing flashes.
-- The key is a small `key` box at the upper right, always in the same place, on every screen. Close up, the map keeps clear of it.
+- The key lies on the map at the upper right, with no box, always in the same place, on every screen and every step. Close up, the map keeps clear of it.
 - Names are few and small: main towns, long rivers, the neighbours and the ocean. Where the story frames a place, only that place is named.
 - People are a 1 km heat map, not circles.
 
 ## The panel
 
 - The story is open at once. Order: Try this, the heading, the words or the chart, then one See more.
-- A step never has two folds on a wider screen. Everything secondary goes into See more.
-- On a phone (up to 760 px) a step shows its heading alone, so the map keeps the room. Its words, with Try this, open under a first See more, and what is secondary under the second See more inside them.
+- A step has one control for what is folded: one link under the words that says what it will do. No plus or minus, and the folds have no headers of their own.
+- On a wider screen the words are open; the link reads See more and opens what is secondary, then reads See less.
+- On a phone (up to 760 px) a step shows its heading alone, so the map keeps the room. The link reads See more (the words, with Try this above them), then See even more (what is secondary), then See less, which folds the step back to its heading.
 
 ## The link preview
 
