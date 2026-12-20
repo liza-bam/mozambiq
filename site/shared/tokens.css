@@ -25,10 +25,10 @@
      observed by a satellite (outlines, misses) in ink; people in an orange ramp, drawn as circles when summed;
      cropland in a green ramp, drawn as squares when summed; the edge of a satellite image's footprint in grey */
   --obs: #0b0b0b;
-  --people-0: #fde2cb; --people-1: #f8ab7c; --people-2: #ec6a35; --people-3: #c13f14; --people-4: #6e1f06;
-  --people-mark: #e5531a;
-  --crop-0: #e6ecc8; --crop-1: #b4c97a; --crop-2: #78983a; --crop-3: #40611a;
-  --crop-mark: #40611a;
+  --people-0: #fbe3c0; --people-1: #f3b46f; --people-2: #df7d33; --people-3: #b24a10; --people-4: #6c2705;
+  --people-mark: #c95c1a;
+  --crop-0: #e2ebc6; --crop-1: #b9ce83; --crop-2: #83a34a; --crop-3: #4b6b21;
+  --crop-mark: #4a6b21;
   --coverage-edge: #9a988f;
   --report: #eb6834; --nodata: #c3c2b7;
 
