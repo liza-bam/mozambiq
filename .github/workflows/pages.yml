@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_noaa:
+        description: "Skip the NOAA Storm Events and curve builds (about 45 minutes) for a quick deploy"
+        type: boolean
+        default: false
 permissions:
   contents: read
   pages: write
@@ -24,8 +29,10 @@ jobs:
       # Texas hail risk
       # Fetches NOAA Storm Events on every build; a NOAA outage must not stop the rest of the site from deploying
       - run: uv run python -m crc_lab.storm_events.build
+        if: ${{ !inputs.skip_noaa }}
         continue-on-error: true
       - run: uv run python -m crc_lab.curves.build
+        if: ${{ !inputs.skip_noaa }}
         continue-on-error: true
       # site/data/assets and site/data/hail_compare are built locally (radar pulls, bias model) and committed
       # Keep the D0 explainers at their existing Pages URL (/explainers/...)
