@@ -130,6 +130,22 @@ asked the story to say that the study can do both river and coastal floods (18 D
 G1 and G2 come from different hazard models in one profile, so the story gives both as modelled and draws no exact
 ratio from them. "Region" in G3 is the pilot's model domain around Beira; the story says "around Beira".
 
+## Country areas, for comparison (20 Dec 2026)
+
+Read from the World Bank API, `https://api.worldbank.org/v2/country/CHE;LUX/indicator/AG.SRF.TOTL.K2?format=json`, year 2023.
+
+| id | Claim | Tag | Value and source | Notes |
+| --- | --- | --- | --- | --- |
+| <a id="H1"></a>H1 | The surface area of Switzerland is about 41,291 km² | [S] | 41,290.7 km², World Development Indicators AG.SRF.TOTL.K2, 2023 | The 37,866 km² flooded once in 100 years is 92% of it |
+| <a id="H2"></a>H2 | The surface area of Luxembourg is about 2,590 km² | [S] | 2,590 km², World Development Indicators AG.SRF.TOTL.K2, 2023 | 469,923 ha is 4,699 km², 1.8 times it |
+| <a id="H3"></a>H3 | The surface area of Cabo Verde is 4,030 km² | [S] | 4,030 km², same indicator, 2023 | 374,866 ha is 3,749 km², 93% of it |
+| <a id="H4"></a>H4 | The surface area of the Isle of Man is 572 km² | [S] | 572 km², same indicator, 2023 | 55,203 ha is 552 km², 97% of it |
+| <a id="H5"></a>H5 | The surface area of Malta is about 315 km² | [S] | 315.15 km², same indicator, 2023 | 33,000 ha is 330 km², 105% of it; the three places' 30,579 ha is 306 km², 97% of it |
+| <a id="H6"></a>H6 | The surface area of San Marino is about 61 km² | [S] | 61.2 km², same indicator, 2023 | 6,849 ha is 68 km², 112% of it |
+| <a id="H7"></a>H7 | The surface area of Liechtenstein is 160 km² | [S] | 160 km², same indicator, 2023 | 12,087 ha is 121 km², 76% of it; 13,396 ha is 134 km², 84% of it |
+
+H3 to H7 were read from the same address with `CPV;IMN;MLT;SMR;LIE` as the countries.
+
 ## Not checked, not used
 
 R1, R2, R3, R4, R5, R6, R7, R8 (shared rivers), A3 (January 2000 crests), B3 (2013 red alert), B6 (2013

@@ -64,6 +64,8 @@
   const present = (v) => v != null && v !== "" && v !== false;
   const PLACES_MODE = new URLSearchParams(location.search).get("places") === "long" ? "long" : "short";
 
+  const only = (root, view) => { for (const el of root.querySelectorAll("[data-only]")) if (el.dataset.only !== view) el.remove(); return root; };
+
   async function load(base = "./") {
     const story = new URL(base, location.href), data = new URL("../data/", story);
     const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u.pathname.split("/").pop()); return u.pathname.endsWith(".html") ? r.text() : r.json(); });
@@ -75,11 +77,13 @@
     const V = values(M, L);
     return {
       L, M, V, ledger, data: data.href, util,
-      part: (name) => document.importNode(doc.querySelector(`[data-part="${name}"]`), true),
+      // view: "story" (the interactive page) or "article" (the illustrated one); words marked data-only for the other view are left out
+      part: (name, view = "article") => only(document.importNode(doc.querySelector(`[data-part="${name}"]`), true), view),
       // the places chapter as one map and a list, then Chókwè (the default since 18 Dec 2026, owner); ?places=long keeps
       // the first version, one step per place: data-places="short" steps show by default, data-places="long" ones with the flag
       places: PLACES_MODE,
-      steps: () => [...doc.querySelectorAll(".scrolly-step")].filter((s) => !s.dataset.places || s.dataset.places === PLACES_MODE).map((s) => document.importNode(s, true)),
+      steps: (view = "article") => [...doc.querySelectorAll(".scrolly-step")].filter((s) => !s.dataset.places || s.dataset.places === PLACES_MODE)
+        .filter((s) => !s.dataset.only || s.dataset.only === view).map((s) => only(document.importNode(s, true), view)),
       fill: (root) => fill(root, { L, M, V, ledger }),
     };
   }

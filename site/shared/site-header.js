@@ -44,8 +44,8 @@
       ],
     },
     {
-      id: "mozambique", name: "Mozambique river flood", href: "mozambique/",
-      pages: [{ name: "Flood map", href: "mozambique/" }, { name: "Interactive story", href: "mozambique/story/" }, { name: "Illustrated story", href: "mozambique/story/illustrated/" }],
+      id: "mozambique", name: "Mozambique river flood", href: "mozambique/story/", solo: true, // shown to a client alone: no way out to the other projects
+      pages: [{ name: "Interactive story", href: "mozambique/story/" }, { name: "Illustrated story", href: "mozambique/story/illustrated/" }, { name: "Flood map", href: "mozambique/" }],
     },
   ];
 
@@ -77,11 +77,11 @@
 
   const home = el("a", { class: "home", href: rel(""), "aria-current": herePath === "" ? "page" : null }, "crc-lab");
   const projects = el("nav", { class: "projects", "aria-label": "Projects" });
-  for (const p of PROJECTS) {
+  for (const p of project && project.solo ? [project] : PROJECTS) {
     projects.append(el("a", { class: "proj", href: rel(p.href), "aria-current": project === p ? "page" : null }, p.name));
   }
   const parts = [home, projects];
-  if (project && project.pages.length) {
+  if (project && project.pages.length && !project.solo) {
     const pages = el("nav", { class: "pages", "aria-label": project.name + " pages" });
     for (const pg of project.pages) {
       const ext = /^https?:/.test(pg.href);

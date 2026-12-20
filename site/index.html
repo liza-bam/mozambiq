@@ -7,12 +7,13 @@
 <meta name="description" content="Climate risk screening built on Climate Risk Commons: rain-flood loss on the Brooklyn waterfront (draft), hail risk at Texas solar plants, and a validation of the framework's data sources.">
 <link rel="icon" href="data:,">
 <!-- Addresses from before the split (V5) carried the tab in the fragment. Send them to the page that now holds that tab,
-     before anything is drawn. A bare address shows this landing page. -->
+     before anything is drawn. A bare address goes to the Mozambique story. -->
 <script>
 const forward = () => {
   const tab = new URLSearchParams(location.hash.slice(1)).get("tab");
   const demo = new URLSearchParams(location.search).get("demo") === "1";
-  const to = tab === "crc" || tab === "crc-about" ? "validation/explore/" : tab || demo ? "hail/" : null;
+  // for now the site opens on the Mozambique story; the other projects keep their own addresses
+  const to = tab === "crc" || tab === "crc-about" ? "validation/explore/" : tab || demo ? "hail/" : "mozambique/story/";
   if (to) location.replace(to + location.search + location.hash);
 };
 forward();

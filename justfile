@@ -374,7 +374,7 @@ flood-citywide-page *args:
 flood-mozambique-page *args:
     uv run --extra flood python -m flood_lab.page_mozambique {{args}}
 
-# Copy linter, scroll QA at 1440, 390 and 320 px and both smoke tests; url is a served site root (`just serve`) or the live site.
+# Copy linter, scroll QA of the illustrated article (the story itself does not scroll) and both smoke tests; url is a served site root (`just serve`) or the live site.
 # Mozambique river flood: release checks of the map page and the story; screenshots go to `out`
 mozambique-checks url="http://127.0.0.1:8000/" out="/tmp/mozambique-checks":
     #!/usr/bin/env bash
@@ -382,8 +382,6 @@ mozambique-checks url="http://127.0.0.1:8000/" out="/tmp/mozambique-checks":
     root="{{url}}"; root="${root%/}/"
     fail=0
     node .claude/skills/scrolly-data-story/scripts/check-copy.mjs site/mozambique/story/index.html site/mozambique/story/story.js site/mozambique/story/story-text.html site/mozambique/story/story-text.js site/mozambique/story/illustrated/index.html site/mozambique/story/illustrated/illustrated.js site/mozambique/index.html site/mozambique/mozambique.js || fail=1
-    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-scrolly" "${root}mozambique/story/" --figures "#bars" || fail=1
-    QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-scrolly-solid" "${root}mozambique/story/?cards=solid" || fail=1
     QA_IGNORE=openfreemap node .claude/skills/scrolly-data-story/scripts/qa-scrolly.mjs "{{out}}/qa-illustrated" "${root}mozambique/story/illustrated/" --stages "#article" --steps "figure.still" --cards "img, .clip" --card-max 0.95 || fail=1
     node tools/smoke-mozambique.mjs "{{out}}/smoke-map" "${root}mozambique/" || fail=1
     node tools/smoke-mozambique-story.mjs "{{out}}/smoke-story" "${root}mozambique/story/" || fail=1

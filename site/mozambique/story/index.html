@@ -15,10 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Three maps of Mozambique, light blue on dark, showing modelled river flood depth for floods that come once in 10, 100 and 500 years.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c4a60">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="stylesheet" href="../../shared/tokens.css">
-<link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="../../shared/site-header.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <!-- Mozambique river flood, story v2, "a story told with maps" (docs/flood/work-items/mozambique-story-maps-design.md).
@@ -27,52 +30,46 @@
      meta.json. The words (headings, paragraphs, captions) are in story-text.html, shared with the illustrated article
      (illustrated/); story-text.js fills them. Outside context only from sources.json entries checked "S", each sentence
      in a span with data-src (its ledger ids).
-     Each step changes what the map shows; the camera moves only when the place changes (data-place).
-     Scroll engine: ../../shared/scrolly/ (framework-free; method after StanAlt/interactivedatastory, MIT). -->
+     Each step changes what the map shows, and the map flies to the step's place (data-place); the reader cannot move it.
+     Nothing scrolls the page. -->
 <header class="top" data-project="mozambique">
   <div class="top-right"><span class="draft-badge">Draft</span></div>
 </header>
 <script src="../../shared/site-header.js"></script>
 
-<!-- 0. Title card: white, the river network as the picture, the title and the headline figure. -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-text" id="hero-text">
+<!-- The cover: the title over the story's own map, which shows the whole country with its names at one size on every
+     screen. It is the plain sea until the map is drawn, then clears once; it lies over the viewer until the reader starts. -->
+<section class="cover" id="cover" aria-labelledby="hero-title">
+  <div class="cover-text" id="hero-text">
     <noscript><p>This story needs JavaScript. <a href="illustrated/">Read it as an illustrated article</a>.</p></noscript>
-    <button type="button" class="start" id="start">Start the story</button>
-    <a class="alt-link" href="illustrated/">Read as an illustrated article</a>
+    <button type="button" class="start" id="start">See the maps</button>
   </div>
-  <!-- The title card: the once-in-100-years flood map, still. River and town names are placed by their coordinates. -->
-  <figure class="hero-map">
-    <div class="hero-plate">
-      <img id="hero-img" alt="Mozambique with the once-in-100-years river flood drawn in blue">
-      <span class="pl w" style="left:44.1%;top:40.5%">Zambezi</span>
-      <span class="pl w" style="left:34.7%;top:63.9%">Save</span>
-      <span class="pl w" style="left:20.1%;top:78.9%">Limpopo</span>
-      <span class="pl w" style="left:41.7%;top:11.3%">Lake Niassa</span>
-      <span class="pl t" style="left:43.5%;top:55.9%">Beira</span>
-      <span class="pl t" style="left:62.8%;top:44%">Quelimane</span>
-      <span class="pl t" style="left:31.8%;top:33.6%">Tete</span>
-      <span class="pl t" style="left:22.3%;top:94.2%">Maputo</span>
-    </div>
-    <figcaption class="hero-cap">Blue is land the rivers flood once in 100 years. Water depth:
-      <span class="key"><i style="background:var(--c1)"></i>under 1 m<i style="background:var(--c2)"></i>1–3 m<i style="background:var(--c3)"></i>3–10 m<i style="background:var(--c4)"></i>over 10 m</span></figcaption>
-  </figure>
+  <p class="cover-credit">© OpenStreetMap contributors, OpenMapTiles, OpenFreeMap. Flood depth: JRC / Copernicus EMS. Relief: Mapzen Terrain Tiles.</p>
 </section>
 
-<!-- The story: no page scroll. Chapters are tabs along the top, the map fills the screen, the words sit in a panel to the
-     side (below the map on phones), and Back and Next move through the steps of a chapter in the same place. -->
+<!-- The story: no page scroll. Chapters are tabs along the top (up to 1000px a small slideshow: one chapter at a time, with arrows and a list), the map fills the screen, the words sit in a panel to the
+     side (below the map on phones), and Back and Next move through the steps of a chapter in the same place. The map's
+     title and key are on the map. -->
 <main class="viewer" id="viewer" aria-label="The story, told over a map">
-  <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+  <nav class="chapters" id="chapters" aria-label="Chapters">
+    <button type="button" class="home" id="home" aria-label="Back to the cover" title="Back to the cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7M6.5 9.5v10h11v-10"/></svg></button>
+    <div class="slides">
+      <button type="button" class="flip back" id="chapter-prev" aria-label="Previous chapter"></button>
+      <button type="button" class="now" id="menu" aria-expanded="false" aria-controls="tabs"><span class="line"><span id="menu-count"></span><span id="menu-name"></span></span><span class="marks" id="menu-marks" aria-hidden="true"></span></button>
+      <button type="button" class="flip" id="chapter-next" aria-label="Next chapter"></button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </nav>
   <div class="stage">
-    <div id="map" role="img" aria-label="Map of Mozambique; it changes with the story"></div>
-    <p class="stage-chip" id="stage-chip" aria-live="polite"></p>
+    <div id="map" role="group" aria-label="Map of Mozambique; it changes with the story"></div>
+    <div class="legend" id="legend" aria-live="off"></div>
     <p class="stage-msg" id="stage-msg" role="status"></p>
   </div>
-  <aside class="panel">
-    <div class="steps" id="steps"></div>
+  <aside class="panel" id="panel">
+    <div class="steps" id="steps" tabindex="-1"></div>
     <div class="pager">
       <button type="button" id="prev">Back</button>
-      <span id="count" aria-live="polite"></span>
+      <span id="count"></span>
       <button type="button" id="next" class="primary">Next</button>
     </div>
   </aside>
