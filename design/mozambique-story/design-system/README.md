@@ -39,7 +39,7 @@ People who work on climate risk and sustainability at the World Bank, the World 
 - The map fills the screen and the whole country fits with space round it. The panel and the key lie on it.
 - Each step flies to its own place and shows only the layers that step talks about. The reader cannot drag or zoom it.
 - A layer fades in 0.4 s and a flight takes 1.4 s. With reduced motion the map jumps. Nothing flashes.
-- The key lies on the map at the upper right, with no box, always in the same place, on every screen and every step. Close up, the map keeps clear of it.
+- The key lies on the map at the upper right, with no box, always in the same place, on every screen and every step. It is an overlay: it takes no room in the layout, and the map never moves or shrinks for it.
 - Names are few and small: main towns, long rivers, the neighbours and the ocean. Where the story frames a place, only that place is named.
 - People are a 1 km heat map, not circles.
 

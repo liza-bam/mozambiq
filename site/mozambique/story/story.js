@@ -164,12 +164,12 @@
   const pad = () => {
     if (STILL) return stillPad;
     const tabs = $("chapters").offsetHeight, low = innerHeight < 500;
-    const key = $("legend"), sheet = $("panel").offsetHeight;
+    const sheet = $("panel").offsetHeight;
     // the cover: the country as large as the screen takes. On an upright screen it runs under the title, which lies over Zambia
     if (!started()) return narrow() ? { top: 14, left: 12, right: 12, bottom: $("hero-text").offsetHeight + 14 } : innerHeight > innerWidth ? { top: 18, bottom: $("hero-text").offsetHeight + 100, left: 24, right: 24 } : { top: 18, bottom: 48, left: $("hero-text").offsetWidth + 30, right: 24 };
-    // the key is always at the upper right; on a phone the map keeps clear of it
-    if (narrow()) return { top: tabs + 12 + key.offsetHeight, left: 12, right: 12, bottom: sheet + 12 };
-    return { top: tabs + (low ? 12 : 40), bottom: low ? 12 : 40, left: $("panel").offsetWidth + (low ? 24 : 50), right: (low ? 24 : 50) + (state.place === "chokwe" && innerWidth > innerHeight ? key.offsetWidth : 0) };
+    // the key is an overlay at the upper right on every step and screen: it takes no room, and the map never moves for it
+    if (narrow()) return { top: tabs + 12, left: 12, right: 12, bottom: sheet + 12 };
+    return { top: tabs + (low ? 12 : 40), bottom: low ? 12 : 40, left: $("panel").offsetWidth + (low ? 24 : 50), right: low ? 24 : 50 };
   };
   const box = (b) => [[b[0], b[1]], [b[2], b[3]]];
   // beira: the stretch of coast the step about the sea speaks of, a frame and not data
