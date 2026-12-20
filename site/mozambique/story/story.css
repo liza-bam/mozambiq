@@ -219,29 +219,15 @@ body.cards-glass { --glass-a: .35; --glass-blur: 2px; --glass-lift: 1.15; }
 ol.stages, ol.place-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-2); }
 
 
-/* ---------- Night (story redesign v2, 20 Dec 2026): the whole story on the title card's dark ground ----------
-   One world from the first screen to the last: the land at night, data as light. One light per meaning:
-   flood = cold blue, brighter is deeper (the title card's classes); people on flooded land = hot coral, brighter is
-   more; cropland = young green; seen by the satellite = white; permanent water and neutrals = greys.
-   The tokens are overridden on <body>, not :root: story.js reads the light values on :root (the colours inside the
-   data PNGs) and the night values on <body>, and recolours each image in the browser; the data files stay as written.
-   Night palette checked with the dataviz validator on #0e1420 (flood #4a96f0, people #f2574a, crop #93c23a: CVD ΔE 8.6).
-   Type: Archivo (display, numbers, labels; its width axis gives the condensed figures) and Source Serif 4 (reading). */
-body {
-  --page: #0b1018; --surface: #121925; --hover: #182131; --sel: #1d2a40;
-  --ink: #eef2f7; --ink-2: #b6c1cf; --mute: #7d8796; --rule: #222d3f; --rule-2: #34425a;
-  --accent: #8fc0ff; --accent-soft: #1d2a40;
-  --warn-soft: #3a2a12; --warn-ink: #f5c77e; --warn-line: #5c4318;
-  --c0: #24497a; --c1: #2f62a8; --c2: #4a96f0; --c3: #8fc0ff; --c4: #e4f0ff;
-  --people-0: #43191b; --people-1: #7a2426; --people-2: #c0392f; --people-3: #f2574a; --people-4: #ffb3a3; --people-mark: #f2574a;
-  --crop-0: #1e2c14; --crop-1: #3b5a1c; --crop-2: #6a9628; --crop-3: #93c23a; --crop-mark: #93c23a;
-  --obs: #ffffff; --coverage-edge: #8793a8; --nodata: #34425a;
-  --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: "Source Serif 4", Georgia, serif;
-  --scrolly-card-w: 480px; --land: #121a26; --sea: #070b12; --water-night: #3a4558;
-  background: var(--page); color: var(--ink); font-family: var(--font-ui);
-}
-::selection { background: #2f62a8; color: #fff; }
-
+/* ---------- Atlas (story redesign v3, 20 Dec 2026): the maps first ----------
+   The story's maps are printed-atlas plain: a white country, grey neighbours, a pale sea, a black outline, no basemap
+   labels but the countries and the towns the story names (story.js restyleBasemap), river names and the data's own
+   numbers written on the map (story.js annotations). Data colours are the project's tokens, one colour per meaning.
+   Cards are narrow, white and quiet, their notes folded, so the map holds the screen. The title card stays dark.
+   Type: Archivo (display, labels, numbers) and Source Serif 4 (reading). */
+body { --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: "Source Serif 4", Georgia, serif;
+  --land: #ffffff; --neighbour: #ecebe7; --sea: #dde6ea; --scrolly-card-w: 380px; font-family: var(--font-ui); }
+.hero { --people-mark-hero: #ff7a4d; }
 /* title card: the river map fills the right of the screen and bleeds off it; the text sits on the dark */
 .hero { position: relative; overflow: hidden; padding: 0 0 0 6vw; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0;
   min-height: calc(100svh - var(--top)); background: radial-gradient(ellipse 60% 70% at 72% 50%, #14223a 0%, var(--hero-bg) 70%); }
@@ -250,7 +236,7 @@ body {
 .hero h1 { font-family: var(--font-ui); font-size: clamp(48px, 6.4vw, 100px); line-height: .92; font-weight: 800; font-stretch: 82%; letter-spacing: -.02em; }
 .hero-lede { font-family: var(--font-read); font-size: clamp(19px, 1.5vw, 23px); line-height: 1.4; color: var(--hero-ink-2); max-width: 30em; }
 .hero-figure { border-top: 0; padding-top: 0; gap: 6px 18px; align-items: center; }
-.hero-figure .big { font-size: clamp(64px, 7.2vw, 116px); font-weight: 700; font-stretch: 70%; letter-spacing: -.02em; color: var(--people-mark); line-height: .9; }
+.hero-figure .big { font-size: clamp(64px, 7.2vw, 116px); font-weight: 700; font-stretch: 70%; letter-spacing: -.02em; color: var(--people-mark-hero); line-height: .9; }
 .hero-figure .what { font-size: 17px; line-height: 1.35; color: var(--hero-ink); max-width: 13em; }
 .hero-map { height: calc(100svh - var(--top)); padding: 4vh 0 3vh; gap: 14px; }
 .hero-map img { max-height: calc(100% - 70px); filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 18px rgb(90 150 255 / .4)); }
@@ -264,48 +250,24 @@ body {
 .rp-label { color: var(--hero-mute); font-size: 13px; }
 .scroll-cue { font-size: 15px; }
 
-/* the stage and its chip, the map's controls */
-.scrolly-stage { background: var(--sea); }
-.stage-chip { background: rgb(14 20 32 / .86); border-color: var(--rule-2); color: var(--ink-2); font-size: 13px; box-shadow: none; }
-.stage-msg { background: var(--surface); border-color: var(--rule-2); }
-.maplibregl-ctrl-group { background: #121925 !important; box-shadow: 0 0 0 1px var(--rule-2) !important; }
-.maplibregl-ctrl-group button + button { border-top-color: var(--rule-2) !important; }
-.maplibregl-ctrl-group button .maplibregl-ctrl-icon, .maplibregl-ctrl-attrib-button { filter: invert(1) brightness(.85); }
-.maplibregl-ctrl-attrib { background: rgb(14 20 32 / .8) !important; color: var(--ink-2); }
-.maplibregl-ctrl-attrib a { color: var(--ink-2) !important; }
 
-/* cards: dark glass, light text, a serif to read; the chapter line takes the colour of what the map shows */
-.scrolly-card { border-radius: 10px; padding: 20px 24px; gap: 11px; border: 1px solid rgb(255 255 255 / .07); }
-.cards-glass .scrolly-card, .scrolly-card { background: rgb(13 19 30 / .86); text-shadow: none; --ink-2: #c3ccd8; --mute: #8f9aab;
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  box-shadow: 0 20px 50px rgb(0 0 0 / .45); border-color: rgb(255 255 255 / .08); }
-.scrolly-card h2, .after h2, .after h3 { font-family: var(--font-ui); font-weight: 700; font-stretch: 88%; letter-spacing: -.01em; color: var(--ink); }
-.scrolly-card h2 { font-size: clamp(24px, 2vw, 30px); line-height: 1.08; }
+.scrolly-stage { background: var(--sea); }
+.stage-chip { background: #fff; border: 1px solid var(--ink); border-radius: 0; box-shadow: none; font-size: 13px; color: var(--ink); }
+.scrolly-card, .cards-glass .scrolly-card { background: #fff; border: 1px solid #cfcdc6; border-radius: 0; box-shadow: none; text-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; padding: 20px 22px; gap: 10px; --ink-2: #3a3936; --mute: #5f5d58; }
+.scrolly-step:not(.is-active) .scrolly-card { opacity: .35; }
+.kicker { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 600; color: var(--mute) !important; }
+.scrolly-card h2, .after h2, .after h3 { font-family: var(--font-ui); font-weight: 700; font-stretch: 90%; letter-spacing: -.01em; }
+.scrolly-card h2 { font-size: clamp(22px, 1.8vw, 27px); line-height: 1.1; }
 .scrolly-card > p, .scrolly-card ol, .after p { font-family: var(--font-read); font-size: 16.5px; line-height: 1.45; }
-.scrolly-card p.fine, .scrolly-card p.placeholder, .scrolly-card p.try, .scrolly-card p.kicker { font-family: var(--font-ui); }
-.scrolly-card b { color: var(--ink); font-weight: 600; }
-.kicker { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 600; display: flex; align-items: center; gap: 8px;
-  color: var(--kick, var(--ink-2)) !important; }
-.kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--kick, var(--ink-2)); box-shadow: 0 0 10px var(--kick, transparent); flex: none; }
-.scrolly-step[data-layer="depth"], .scrolly-step[data-layer="project-extent"], .scrolly-step[data-layer="hotspot"] { --kick: var(--c3); }
-.scrolly-step[data-layer="people"], .scrolly-step[data-layer="places"], .scrolly-step[data-layer="population"], .scrolly-step[data-layer="provinces"] { --kick: var(--people-3); }
-.scrolly-step[data-layer="crop"], .scrolly-step[data-layer^="screen"] { --kick: var(--crop-3); }
-.scrolly-step[data-layer="observed"], .scrolly-step[data-layer="satellite"], .scrolly-step[data-layer="project"] { --kick: var(--obs); }
+.scrolly-card p.fine, .scrolly-card p.placeholder, .scrolly-card p.try, .scrolly-card p.kicker,
+.after p.kicker, .after p.try, .after p.fine { font-family: var(--font-ui); }
+.scrolly-card p.try { font-size: 14px; }
 .scrolly-card ol.place-list { font-size: 15.5px; gap: 3px; }
-.sw.circle, .sw.square { box-shadow: none; opacity: .9; }
-.sw.ring { border-color: var(--ink); }
-.sw[style*="var(--mute)"] { background: var(--water-night) !important; } /* permanent water: the slate of the night map */
-.tiles li, .cards-glass .tiles li { background: rgb(255 255 255 / .04); border-color: var(--rule-2); }
-.after p.kicker, .after p.try, .after p.fine { font-family: var(--font-ui); font-size: 15px; }
-.tiles .n { font-stretch: 80%; font-size: 26px; }
-.bars .bar { border-radius: 3px 3px 0 0; }
-.bars .v { color: var(--ink); }
-.chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--ink); color: var(--page); }
-.btn { background: var(--c3); color: #0b1018; }
-.btn:hover { background: var(--c4); }
-.progress { background: #121925; }
-#progress-bar { background: linear-gradient(90deg, var(--c2), var(--c3)); }
-.after, .end { color: var(--ink); }
+.tiles li { background: #fff; }
+.tiles .n { font-stretch: 80%; font-size: 24px; }
+.bars .bar { border-radius: 0; }
+.maplibregl-ctrl-group { border-radius: 0 !important; box-shadow: 0 0 0 1px var(--ink) !important; }
 
 @media (max-width: 760px) {
   /* phone: the river map stands behind the title, the text sits at the bottom of the first screen */
@@ -318,12 +280,13 @@ body {
   .hero-text { gap: 14px; padding: 0; }
   .hero h1 { font-size: 50px; }
   .hero-figure .big { font-size: 68px; }
-  .scrolly-card { padding: 18px 18px 16px; gap: 10px; }
-  .scrolly-card h2 { font-size: 23px; }
-  .scrolly-card > p, .scrolly-card ol { font-size: 16.5px; }
+}
+@media (max-width: 760px) {
+  .scrolly-card { padding: 14px 16px 12px; gap: 8px; }
+  .scrolly-card h2 { font-size: 20px; }
+  .scrolly-card > p, .scrolly-card ol { font-size: 15.5px; line-height: 1.4; }
 }
 @media (max-width: 360px) {
   .hero h1 { font-size: 42px; }
-  .scrolly-card > p, .scrolly-card ol { font-size: 15px; }
-  .scrolly-card { padding: 14px 14px 12px; }
+  .scrolly-card > p, .scrolly-card ol { font-size: 14.5px; }
 }
