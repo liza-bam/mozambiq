@@ -26,6 +26,7 @@ jobs:
       - run: uv run python -m crc_lab.storm_events.build
         continue-on-error: true
       - run: uv run python -m crc_lab.curves.build
+        continue-on-error: true
       # site/data/assets and site/data/hail_compare are built locally (radar pulls, bias model) and committed
       # Keep the D0 explainers at their existing Pages URL (/explainers/...)
       - run: mkdir -p site/explainers && cp docs/explainers/*.html docs/explainers/README.md site/explainers/
