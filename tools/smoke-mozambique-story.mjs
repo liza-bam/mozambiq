@@ -145,8 +145,9 @@ check(`the active step follows 0..${STEPS - 1} in order`, order.join() === [...A
 const table = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#bars-table tbody tr')].map((r) => [r.cells[0].textContent, r.cells[1].textContent]))"));
 check("the table under the bars: people per return period from meta.json", JSON.stringify(table) === JSON.stringify(RPS.map((rp) => [String(rp), ST.people.by_period[String(rp)].total.toLocaleString("en-GB")])), table);
 const caps = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.scrolly-card .cap')].map((c) => c.textContent))"));
-const folds = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.scrolly-step')].map((s) => [...s.querySelectorAll('details > summary')].map((x) => x.textContent.trim())))"));
+const folds = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.scrolly-step')].map((s) => [...s.querySelectorAll('details:not(.read) > summary')].map((x) => x.textContent.trim())))"));
 check("a step folds at most one thing, and calls it See more", folds.every((f) => f.length <= 1 && f.every((x) => x === "See more")), folds);
+check("a step's words fold under See more on a phone and stay open on a wider screen", await ev("[...document.querySelectorAll('.scrolly-step .read')].every((r) => r.open === !matchMedia('(max-width: 760px)').matches && r.querySelector(':scope > summary').textContent === 'See more')"));
 check("Try this comes first in its step", await ev("[...document.querySelectorAll('.scrolly-step .try')].every((t) => t.compareDocumentPosition(t.closest('.scrolly-step').querySelector('h2')) & Node.DOCUMENT_POSITION_FOLLOWING)"));
 check("every figure has its note, with no reference list in it (no Source: line, no ↗ link)", caps.length >= 10 && caps.every((c) => !c.includes("Source:") && !c.includes("↗")), caps.filter((c) => c.includes("Source:") || c.includes("↗")).map((c) => c.slice(0, 60)));
 const kick = (sel) => `JSON.stringify([...new Set([...document.querySelectorAll('${sel}')].map((t) => (t.closest('.scrolly-card, section') .querySelector('.kicker') || {}).textContent?.split(' · ')[0]))])`;

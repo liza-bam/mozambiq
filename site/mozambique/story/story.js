@@ -63,6 +63,20 @@
     notes.at(-1).before(more);
     for (const d of notes) { d.querySelector(":scope > summary").remove(); body.append(...d.childNodes); d.remove(); }
   }
+  // on a phone a step shows its heading alone and leaves the map the room: its words open under See more, and what is
+  // secondary under the second See more inside them. On a wider screen the words stay open.
+  const PHONE = matchMedia("(max-width: 760px)"), reads = [];
+  if (!STILL) for (const card of document.querySelectorAll("#steps .scrolly-card")) {
+    const h = card.querySelector(":scope > h2"); if (!h || !h.nextElementSibling) continue;
+    const read = document.createElement("details"), body = document.createElement("div");
+    read.className = "read"; read.innerHTML = "<summary>See more</summary>"; read.append(body);
+    const tip = card.querySelector(":scope > .try");
+    // the credits and the closing link stay open after the words: the page ends on them
+    body.append(...[...card.children].filter((el) => el !== h && el !== tip && !el.matches(".kicker, .credits, .crc-close") && (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    h.after(read); reads.push(read);
+  }
+  const unfold = () => { for (const r of reads) r.open = !PHONE.matches; };
+  unfold(); PHONE.addEventListener("change", unfold);
   const S = M.story;
   const SAT = M.satellite;
   const RP = { min: L.periods[0], default: L.default_period, max: L.periods[L.periods.length - 1], sat: SAT.period };
@@ -133,7 +147,7 @@
     const tabs = $("chapters").offsetHeight, low = innerHeight < 500;
     const key = $("legend"), sheet = $("panel").offsetHeight;
     // the cover: the country as large as the screen takes. On an upright screen it runs under the title, which lies over Zambia
-    if (!started()) return narrow() ? { top: 14, left: 12, right: 12, bottom: $("hero-text").offsetHeight + 14 } : { top: 18, bottom: 48, left: innerHeight > innerWidth ? 24 : $("hero-text").offsetWidth + 30, right: 24 };
+    if (!started()) return narrow() ? { top: 14, left: 12, right: 12, bottom: $("hero-text").offsetHeight + 14 } : innerHeight > innerWidth ? { top: 18, bottom: $("hero-text").offsetHeight + 100, left: 24, right: 24 } : { top: 18, bottom: 48, left: $("hero-text").offsetWidth + 30, right: 24 };
     // the key is always at the upper right; on a phone the map keeps clear of it
     if (narrow()) return { top: tabs + 12 + key.offsetHeight, left: 12, right: 12, bottom: sheet + 12 };
     return { top: tabs + (low ? 12 : 40), bottom: low ? 12 : 40, left: $("panel").offsetWidth + (low ? 24 : 50), right: (low ? 24 : 50) + (state.place === "chokwe" && innerWidth > innerHeight ? key.offsetWidth : 0) };
