@@ -18,7 +18,7 @@
   const LIB_CSS = "https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css";
   const STYLE = "https://tiles.openfreemap.org/styles/positron";
   const DATA = "../data/";
-  const FADE_MS = 400, FLY_MS = 1200;
+  const FADE_MS = 0, FLY_MS = 0; // nothing on this page fades or flies: a step switches the map at once
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -33,8 +33,7 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   const FLAGS = new URLSearchParams(location.search);
-  const GLASS = FLAGS.get("cards") !== "solid", STILL = FLAGS.has("still");
-  document.body.classList.toggle("cards-glass", GLASS);
+  const STILL = FLAGS.has("still");
   document.body.classList.toggle("still", STILL);
   let L, M, T;
   try {
@@ -47,9 +46,15 @@
   }
   // the words: title card, steps, chapter 8, and the credits and CRC link at the end, all from story-text.html
   $("hero-text").prepend(...T.part("hero").childNodes);
-  document.querySelector(".scrolly-steps").append(...T.steps());
-  $("beat-8").append(...T.part("after").childNodes);
-  $("end").append(...T.part("end").childNodes);
+  // the steps, then limits and method with the credits as the last step of the story
+  {
+    const last = document.createElement("div");
+    last.className = "scrolly-step"; last.id = "beat-8"; Object.assign(last.dataset, { place: "country", layer: "depth", rp: "default" });
+    const card = document.createElement("div"); card.className = "scrolly-card after";
+    card.append(...T.part("after").childNodes, ...T.part("end").childNodes);
+    last.append(card);
+    $("steps").append(...T.steps(), last);
+  }
   T.fill(document);
   const S = M.story;
   const per = (rp) => M.computed.periods[String(rp)];
@@ -65,56 +70,8 @@
   const PV = S.provinces, CROP = S.cropland;
   const state = { rp: RP.default, place: "country", layer: null, province: null, event: E26 ? E26.id : null };
 
-  // ---------- title card: the flood for every return period, in turn ----------
-  const hero = $("hero-img");
-  const heroFiles = M.story_hero_files;
-  const heroUrl = (rp) => DATA + heroFiles[String(rp)];
-  const heroState = { rp: RP.default, playing: false, stopped: false, paused: false, onScreen: true };
-  const FRAME_MS = 1600;
-  let heroTimer = null, heroFade = null;
-  function showHero(rp) {
-    heroState.rp = rp;
-    hero.src = heroUrl(rp);
-    hero.alt = `Mozambique with the once-in-${rp}-years river flood drawn in light blue; lakes in grey`;
-    $("hero-rp").innerHTML = `<b>Once in ${rp} years</b> · ${int(per(rp).land_km2)} km² of land under water`;
-    for (const b of $("rp-scale").children) b.setAttribute("aria-pressed", String(Number(b.dataset.rp) === rp));
-  }
-  function heroStep() {
-    const next = L.periods[(L.periods.indexOf(heroState.rp) + 1) % L.periods.length];
-    if (reducedMotion.matches) { showHero(next); return; }
-    hero.classList.add("fading");
-    clearTimeout(heroFade);
-    heroFade = setTimeout(() => { showHero(next); hero.classList.remove("fading"); }, 250);
-  }
-  function heroRun() {
-    const go = !heroState.stopped && !heroState.paused && heroState.onScreen && !document.hidden;
-    if (go && !heroTimer) heroTimer = setInterval(heroStep, FRAME_MS);
-    if (!go && heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-    heroState.playing = !!heroTimer;
-  }
-  const STOP_ON = ["pointerdown", "keydown", "wheel", "touchstart", "scroll"];
-  function heroStop(e) {
-    if (e && e.target && e.target.closest && e.target.closest("#hero-pause, #rp-scale")) return;
-    heroState.stopped = true; heroRun();
-    clearTimeout(heroFade); hero.classList.remove("fading");
-    if (heroState.rp !== RP.default) showHero(RP.default);
-    $("hero-pause").hidden = true;
-    for (const t of STOP_ON) removeEventListener(t, heroStop, { capture: true });
-  }
-  // the scale under the map: one tick per return period, taller for rarer floods; a click shows that flood and stops the cycle
-  $("rp-scale").innerHTML = L.periods.map((rp, i) => `<button type="button" data-rp="${rp}" style="--h:${8 + i * 5}px" aria-label="Once in ${rp} years">${rp}</button>`).join("");
-  $("rp-scale").onclick = (e) => { const b = e.target.closest("button"); if (b) { heroStop(); showHero(Number(b.dataset.rp)); } };
-  showHero(RP.default);
-  for (const rp of L.periods) new Image().src = heroUrl(rp);
-  for (const t of STOP_ON) addEventListener(t, heroStop, { capture: true, passive: true });
-  new IntersectionObserver((es) => { heroState.onScreen = es.some((x) => x.isIntersecting); heroRun(); }).observe(document.querySelector(".hero"));
-  document.addEventListener("visibilitychange", heroRun);
-  {
-    const pause = $("hero-pause");
-    pause.hidden = !reducedMotion.matches;
-    pause.onclick = () => { heroState.paused = !heroState.paused; pause.textContent = heroState.paused ? "Play" : "Pause"; pause.setAttribute("aria-pressed", String(heroState.paused)); heroRun(); };
-  }
-  heroRun();
+  // ---------- title card: the once-in-100-years flood map, still (no animation on this page's first screen) ----------
+  $("hero-img").src = DATA + layer("depth-country").files[String(RP.default)];
 
   // ---------- 4. people per return period ----------
   function bars() {
@@ -145,7 +102,7 @@
       const k = st.dataset.hot, p = hotOf(k);
       return `<button type="button" data-hot="${esc(k)}" aria-pressed="${k === mine}">${p ? `${p.rank} · ${esc(p.district)}` : esc(CH.name)}</button>`;
     }).join("");
-    box.onclick = (e) => { const b = e.target.closest("button"); if (!b || !scrolly) return; const i = scrolly.steps.findIndex((st) => st.dataset.hot === b.dataset.hot); if (i >= 0) scrolly.goTo(i); };
+    box.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const i = STEPS.findIndex((st) => st.dataset.hot === b.dataset.hot); if (i >= 0) goTo(i); };
   }
   // in the default places chapter only Chókwè is a place step, and one button would lead nowhere
   if (placeSteps().length < 2) for (const box of document.querySelectorAll(".places")) box.remove();
@@ -154,16 +111,11 @@
   // (the notes stay folded on every screen, so the map holds the screen and the card stays short)
 
   // ---------- map ----------
-  let map = null, stage = null, scrolly = null, fitZoom = 6;
+  let map = null, fitZoom = 6;
   let stillPad = { top: 32, bottom: 32, left: 32, right: 32 }, stillOnly = null; // set by still(), below
-  const pad = () => {
-    if (STILL) return stillPad;
-    if (narrow()) return { top: 56, left: 16, right: 16, bottom: Math.round(innerHeight * 0.5) };
-    const card = Math.min(380, innerWidth * 0.4);
-    // glass cards: the map runs under the left half of the card, so something shows through it
-    if (GLASS) return { top: 56, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + card * 0.4) };
-    return { top: 56, bottom: 32, right: 64, left: Math.round(innerWidth * 0.06 + card + 32) };
-  };
+  // the map has its own part of the screen (the panel sits beside it, or below it on phones): even margins, room for the
+  // chip at the top and the zoom buttons on the right
+  const pad = () => (STILL ? stillPad : narrow() ? { top: 40, left: 8, right: 8, bottom: 8 } : { top: 56, bottom: 24, left: 24, right: 56 });
   const box = (b) => [[b[0], b[1]], [b[2], b[3]]];
   const PLACES = { country: box(L.views.country.bounds), chokwe: box(L.views.chokwe.bounds) };
   for (const p of HOT) PLACES[`hotspot-${p.rank}`] = box(p.cell.bounds.map((v, i) => v + [-1, -1, 1, 1][i] * 0.6 * (p.cell.bounds[2] - p.cell.bounds[0])));
@@ -370,7 +322,6 @@
       OPACITY[`ring-${kind}-label`] = 1; KIND[`ring-${kind}-label`] = "text";
     }
     for (const id of Object.keys(OPACITY)) setTransition(id);
-    stage = ScrollyMapLibre.create(map, { padding: pad, duration: FLY_MS });
     return true;
   }
   const PROPS = { raster: ["raster-opacity"], fill: ["fill-opacity"], line: ["line-opacity"], circle: ["circle-opacity", "circle-stroke-opacity"], icon: ["icon-opacity"], text: ["text-opacity"] };
@@ -384,11 +335,11 @@
   const SHOW = {
     project: () => ["ring-chokwe", "ring-chokwe-label"],
     "project-extent": () => ["extent", "ring-chokwe", "ring-chokwe-label"],
-    places: () => ["extent", "people-cells", "ring-place", "ring-place-label"],
+    places: () => ["population", "extent", "ring-place", "ring-place-label"],
     observed: () => ["observed-2026", "coverage-2026"],
     population: () => ["population"],
     depth: () => ["depth-country", "water-country"],
-    people: () => ["extent", "people-cells", ...(state.rp === RP.default ? ["people-notes"] : [])],
+    people: () => ["population", "extent", ...(state.rp === RP.default ? ["people-notes"] : [])],
     provinces: () => ["provinces-fill", "province-counts", ...(state.province ? ["province-pick"] : [])],
     hotspot: () => (state.place === "chokwe" ? ["depth-frame", "water-frame", "hotspot-chokwe", "chokwe-box"] : [`${state.place}-frame`, state.place]),
     crop: () => ["extent", "crop-cells", "crop-notes"],
@@ -451,8 +402,7 @@
     if (!map || !PLACES[place]) return;
     const cam = map.cameraForBounds(PLACES[place], { padding: pad() });
     if (!cam) return;
-    if (info.reduced) map.jumpTo(cam);
-    else map.flyTo({ ...cam, duration: FLY_MS, essential: false });
+    map.jumpTo(cam);
   }
   function onStep(i, el, info) {
     state.rp = rpOf(el.dataset.rp || "default");
@@ -460,22 +410,64 @@
     const place = el.dataset.place || "country", moved = place !== state.place;
     state.place = place;
     bars(); paint();
-    if (stage && (moved || i === 0)) moveTo(place, info);
+    if (moved || i === 0) moveTo(place, info);
     document.body.dataset.step = String(i);
   }
 
-  // ---------- progress bar ----------
-  const progressBar = $("progress-bar");
-  const progress = () => { const h = document.documentElement.scrollHeight - innerHeight; progressBar.style.width = `${h > 0 ? (100 * scrollY) / h : 0}%`; };
-  addEventListener("scroll", progress, { passive: true }); progress();
+  // ---------- chapters and steps: tabs along the top, Back and Next in the panel, the arrow keys ----------
+  // a chapter is the run of steps whose kicker names the same chapter number; its tab carries the name once, with one
+  // tick per step
+  const STEPS = [...document.querySelectorAll("#steps .scrolly-step")];
+  const CHAPTERS = [];
+  for (const [i, st] of STEPS.entries()) {
+    const [num, name] = (st.querySelector(".kicker")?.textContent || "").split(" · ");
+    const last = CHAPTERS[CHAPTERS.length - 1];
+    if (last && last.num === num) last.steps.push(i); else CHAPTERS.push({ num, name: name || num, steps: [i] });
+  }
+  const chapterOf = (i) => CHAPTERS.findIndex((c) => c.steps.includes(i));
+  $("tabs").innerHTML = CHAPTERS.map((c, k) => `<button type="button" data-k="${k}"><span class="name">${esc(c.name)}</span>`
+    + `<span class="ticks" aria-hidden="true">${c.steps.map((i) => `<i data-i="${i}"></i>`).join("")}</span></button>`).join("");
+  $("tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) goTo(CHAPTERS[Number(b.dataset.k)].steps[0]); };
+  let current = -1;
+  function goTo(i) {
+    i = Math.max(0, Math.min(STEPS.length - 1, i));
+    if (i === current) return;
+    current = i;
+    for (const [j, st] of STEPS.entries()) { st.hidden = j !== i; st.classList.toggle("is-active", j === i); }
+    const k = chapterOf(i), c = CHAPTERS[k];
+    for (const b of $("tabs").children) {
+      const on = Number(b.dataset.k) === k;
+      if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      for (const t of b.querySelectorAll("i")) t.classList.toggle("on", Number(t.dataset.i) <= i && on);
+    }
+    $("tabs").children[k].scrollIntoView({ block: "nearest", inline: "nearest" });
+    $("count").textContent = `${c.name} · ${c.steps.indexOf(i) + 1} of ${c.steps.length}`;
+    $("prev").disabled = i === 0;
+    $("next").textContent = i === STEPS.length - 1 ? "Back to the start" : c.steps.indexOf(i) === c.steps.length - 1 ? `Next: ${CHAPTERS[k + 1].name}` : "Next";
+    $("steps").scrollTop = 0;
+    if (document.body.classList.contains("started")) history.replaceState(null, "", `#${STEPS[i].id}`);
+    onStep(i, STEPS[i], { reduced: true });
+  }
+  for (const [i, st] of STEPS.entries()) if (!st.id) st.id = `step-${i}`;
+  $("prev").onclick = () => goTo(current - 1);
+  $("next").onclick = () => goTo(current === STEPS.length - 1 ? 0 : current + 1);
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !document.body.classList.contains("started") || e.target.closest("input, textarea, select")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+  });
+  // the title card covers the viewer until the reader starts (or arrives with a step in the address)
+  const start = () => { document.body.classList.add("started"); history.replaceState(null, "", `#${STEPS[current].id}`); $("next").focus({ preventScroll: true }); if (map) map.resize(); };
+  $("start").onclick = start;
+  if (location.hash && STEPS.some((st) => `#${st.id}` === location.hash)) document.body.classList.add("started");
 
   bars(); provinceBars(); paint();
   const ok = await makeMap();
   if (!ok) $("stage-msg").textContent = "The map could not be loaded: the map library or the background map did not answer. The story's text and figures work without it.";
   reducedMotion.addEventListener?.("change", () => { if (map) for (const id of Object.keys(OPACITY)) setTransition(id); });
-  scrolly = Scrolly.create({ root: document.querySelector(".scrolly"), onStep });
+  goTo(Math.max(0, STEPS.findIndex((st) => `#${st.id}` === location.hash)));
   paint();
-  addEventListener("resize", () => { const cam = map && PLACES[state.place] && map.cameraForBounds(PLACES[state.place], { padding: pad() }); if (cam) map.jumpTo(cam); });
+  addEventListener("resize", () => { if (map) map.resize(); const cam = map && PLACES[state.place] && map.cameraForBounds(PLACES[state.place], { padding: pad() }); if (cam) map.jumpTo(cam); });
   // ---------- ?still=1: one calm still per chapter for the illustrated article ----------
   // still({ only, labels, bounds, pad }) sets the map of the current step for a still: only = the step's layers to keep
   // (the rest are hidden); labels = a pattern of the basemap label layers to keep (for example "city|town"; "" keeps
@@ -509,8 +501,8 @@
   }
   if (STILL) $("stage-msg").insertAdjacentHTML("afterend", `<p class="still-credit">© OpenStreetMap contributors · OpenMapTiles · OpenFreeMap</p>`);
 
-  window.__mozambiqueStory = { still, state, showHero, heroStop: () => heroStop(),
+  window.__mozambiqueStory = { still, state,
     setRp: (rp) => { state.rp = rp; bars(); paint(); }, goPlace: (place) => { state.place = place; moveTo(place, { reduced: false }); },
-    meta: M, layers: L, map: () => map, scrolly, hero: heroState, heroFrameMs: FRAME_MS, fadeMs: FADE_MS, flyMs: FLY_MS, places: PLACES, managed: () => Object.keys(OPACITY) };
+    meta: M, layers: L, map: () => map, goTo, steps: STEPS, fadeMs: FADE_MS, flyMs: FLY_MS, places: PLACES, managed: () => Object.keys(OPACITY) };
   document.body.dataset.ready = "1";
 })();

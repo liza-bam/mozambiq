@@ -85,18 +85,10 @@ const heroWant = ST.people.by_period[String(DEF)].total.toLocaleString("en-GB");
 const heroGot = await ev(`document.querySelector('.hero-figure [data-n="people:${DEF}"]').textContent`);
 check("the hero figure is the people on flooded land at the default period", heroGot === heroWant, [heroGot, heroWant]);
 check("the disclaimer is printed", (await ev("document.getElementById('disclaimer').textContent")) === META.disclaimer);
-const HEROES = Object.values(META.story_hero_files || {});
 const heroSrc = () => ev("document.getElementById('hero-img').getAttribute('src')");
-check("the title card shows a dark-palette hero image", HEROES.includes((await heroSrc()).split("/").pop()) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0, await heroSrc());
+check("the title card shows the default period's flood map", (await heroSrc()).endsWith(`country_rp${DEF}.png`) && (await ev("document.getElementById('hero-img').naturalWidth")) > 0, await heroSrc());
 await shot("story-hero-1440");
-{
-  const ms = await ev("window.__mozambiqueStory.heroFrameMs"), seen = new Set();
-  for (let k = 0; k < 4; k++) { seen.add((await heroSrc()).split("/").pop()); await sleep(ms); }
-  check("the title card plays through the return periods on its own", (await ev("window.__mozambiqueStory.hero.playing")) && seen.size >= 3, [...seen]);
-  await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Shift", code: "ShiftLeft" }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Shift", code: "ShiftLeft" });
-  await sleep(400); const after = await heroSrc(); await sleep(ms * 1.5);
-  check("the first key press stops it for good, on the default period", !(await ev("window.__mozambiqueStory.hero.playing")) && after.endsWith(META.story_hero_files[String(DEF)]) && (await heroSrc()) === after, [after, await heroSrc()]);
-}
+{ const before = await heroSrc(); await sleep(2500); check("the title card stays still", (await heroSrc()) === before); }
 // 3. beats: each step's layers (state and map after the fade), its place, its period
 const STEPS = await ev("document.querySelectorAll('.scrolly-step').length");
 check("18 scroll steps in chapters 1 to 9 (three in The project, two in Places)", STEPS === 18, STEPS);
@@ -177,10 +169,6 @@ for (const [w, h] of [[390, 844], [320, 780]]) {
 // 8. reduced motion: the camera jumps and layers switch without a fade
 await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
 await size(1440, 900); await open();
-check("under reduced motion the title card still plays, with a visible Pause button", (await ev("window.__mozambiqueStory.hero.playing")) && !(await ev("document.getElementById('hero-pause').hidden")));
-await ev("document.getElementById('hero-pause').click()"); await sleep(300);
-const held = await heroSrc(); await sleep((await ev("window.__mozambiqueStory.heroFrameMs")) * 1.5);
-check("Pause holds the image", !(await ev("window.__mozambiqueStory.hero.playing")) && (await heroSrc()) === held && (await ev("document.getElementById('hero-pause').textContent")) === "Play");
 if (mapOk) {
   await toStep(AT("beat-2"));
   check("under reduced motion the layers switch without a fade", (await ev("window.__mozambiqueStory.map().getPaintProperty('population', 'raster-opacity-transition').duration")) === 0);

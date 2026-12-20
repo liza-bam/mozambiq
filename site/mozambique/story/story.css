@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap");
 /* Mozambique river flood, story. Tokens: ../../shared/tokens.css; scroll layout: ../../shared/scrolly/scrolly.css;
    header: ../../shared/site-header.css. Reading type scale (--t-*). The title card is the only dark screen; its
    text colours (--hero-*) are used on this page only and live here for that reason; its background --hero-bg is in
@@ -35,14 +35,9 @@ button { font: inherit; color: inherit; }
 .scroll-cue { display: inline-flex; align-items: center; gap: 10px; color: var(--hero-ink); font-weight: 600; font-size: var(--t-s); margin-top: 12px; min-height: 44px; }
 .scroll-cue:hover { color: var(--hero-accent); text-decoration: none; }
 .hero-map { margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; height: min(80svh, 820px); }
-.hero-map img { max-width: 100%; max-height: calc(100% - 44px); min-height: 0; object-fit: contain; transition: opacity .25s; }
-.hero-map img.fading { opacity: .25; }
+.hero-map img { max-width: 100%; max-height: calc(100% - 44px); min-height: 0; object-fit: contain; }
 .hero-cap { display: flex; flex-wrap: wrap; justify-content: center; text-align: center; align-items: center; gap: 4px 12px; min-height: 34px; font-size: var(--t-s); color: var(--hero-ink-2); }
 .hero-cap b { color: var(--hero-ink); }
-.hero-pause { background: transparent; border: 1px solid var(--hero-mute); color: var(--hero-ink); border-radius: 999px; padding: 4px 14px;
-  min-height: 32px; font-size: var(--t-xs); font-weight: 600; cursor: pointer; }
-.hero-pause:hover { border-color: var(--hero-accent); color: var(--hero-accent); }
-@media (prefers-reduced-motion: reduce) { .hero-map img { transition: none; } }
 
 /* ---------- stage ---------- */
 .scrolly-stage { background: var(--hover); }
@@ -223,32 +218,36 @@ ol.stages, ol.place-list { margin: 0; padding-left: 20px; display: flex; flex-di
    The story's maps are printed-atlas plain: a white country, grey neighbours, a pale sea, a black outline, no basemap
    labels but the countries and the towns the story names (story.js restyleBasemap), river names and the data's own
    numbers written on the map (story.js annotations). Data colours are the project's tokens, one colour per meaning.
-   Cards are narrow, white and quiet, their notes folded, so the map holds the screen. The title card stays dark.
-   Type: Archivo (display, labels, numbers) and Source Serif 4 (reading). */
-body { --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: "Source Serif 4", Georgia, serif;
+   Cards are narrow, white and quiet, their notes folded, so the map holds the screen. The title card is white, its picture the river network.
+   Type: Archivo only. No chapter eyebrows: the map and the heading carry the place. */
+.kicker { display: none !important; }
+body { --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: var(--font-ui);
   --land: #ffffff; --neighbour: #ecebe7; --sea: #dde6ea; --scrolly-card-w: 380px; font-family: var(--font-ui); }
-.hero { --people-mark-hero: #ff7a4d; }
-/* title card: the river map fills the right of the screen and bleeds off it; the text sits on the dark */
-.hero { position: relative; overflow: hidden; padding: 0 0 0 6vw; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0;
-  min-height: calc(100svh - var(--top)); background: radial-gradient(ellipse 60% 70% at 72% 50%, #14223a 0%, var(--hero-bg) 70%); }
-.hero-text { gap: 26px; padding: 6vh 0; position: relative; z-index: 1; }
-.eyebrow { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; color: var(--hero-ink-2); font-stretch: 100%; }
-.hero h1 { font-family: var(--font-ui); font-size: clamp(48px, 6.4vw, 100px); line-height: .92; font-weight: 800; font-stretch: 82%; letter-spacing: -.02em; }
-.hero-lede { font-family: var(--font-read); font-size: clamp(19px, 1.5vw, 23px); line-height: 1.4; color: var(--hero-ink-2); max-width: 30em; }
-.hero-figure { border-top: 0; padding-top: 0; gap: 6px 18px; align-items: center; }
-.hero-figure .big { font-size: clamp(64px, 7.2vw, 116px); font-weight: 700; font-stretch: 70%; letter-spacing: -.02em; color: var(--people-mark-hero); line-height: .9; }
-.hero-figure .what { font-size: 17px; line-height: 1.35; color: var(--hero-ink); max-width: 13em; }
-.hero-map { height: calc(100svh - var(--top)); padding: 4vh 0 3vh; gap: 14px; }
-.hero-map img { max-height: calc(100% - 70px); filter: brightness(1.35) saturate(1.15) drop-shadow(0 0 18px rgb(90 150 255 / .4)); }
-.hero-cap { flex-direction: column; gap: 8px; }
-.rp-scale { display: flex; gap: 2px; align-items: flex-end; }
-.rp-scale button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 44px; min-height: 44px;
-  justify-content: flex-end; font: 600 13px/1 var(--font-ui); color: var(--hero-mute); }
-.rp-scale button::before { content: ""; width: 3px; height: var(--h); border-radius: 2px; background: currentColor; }
-.rp-scale button[aria-pressed="true"] { color: var(--hero-accent); }
-.rp-scale button:focus-visible { outline: 2px solid var(--hero-accent); outline-offset: 2px; border-radius: 4px; }
-.rp-label { color: var(--hero-mute); font-size: 13px; }
-.scroll-cue { font-size: 15px; }
+/* title card: an atlas plate. Paper, the once-in-100-years flood map with its rivers and towns named, the title and one
+   sentence. Nothing moves. The disclaimer is a quiet line at the foot of the screen. */
+.hero { --hero-ink: var(--ink); --hero-ink-2: #3a3936; --hero-mute: var(--mute); --hero-accent: var(--ink);
+  position: relative; background: #fbfaf7; color: var(--ink); padding: 0 3vw 0 7vw; gap: 3vw; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: calc(100svh - var(--top)); border-bottom: 1px solid #dedbd3; }
+.hero .eyebrow, .hero .hero-lede, .hero .alt-link { display: none; }
+.hero-text { gap: 28px; align-self: end; padding: 0 0 15vh; max-width: 600px; }
+.hero h1 { font-family: var(--font-ui); font-weight: 600; font-stretch: 92%; font-size: clamp(46px, 5.4vw, 88px); line-height: 1; letter-spacing: -.025em; }
+.hero h1, .hero-figure { text-wrap: balance; }
+.hero-figure { display: block; border: 0; padding: 0; font-family: var(--font-read); font-size: clamp(19px, 1.5vw, 24px); line-height: 1.4; max-width: 24em; }
+.hero-figure .big, .hero-figure .what { font: inherit; color: var(--ink); max-width: none; }
+.hero-figure .big { color: var(--people-3); }
+.hero-text .scroll-cue { color: var(--ink); font-size: 15px; margin: 0; }
+.hero-note { position: absolute; left: 7vw; right: 3vw; bottom: 14px; margin: 0; font-size: 11px; line-height: 1.4; color: var(--mute); }
+.hero-map { height: calc(100svh - var(--top)); padding: 3vh 0 7vh; gap: 12px; justify-content: center; }
+.hero-plate { position: relative; height: 100%; min-height: 0; aspect-ratio: 1160 / 1866; }
+.hero-plate img { display: block; width: 100%; height: 100%; max-height: none; transition: none; }
+.pl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 3px #fbfaf7, 0 0 3px #fbfaf7, 0 0 3px #fbfaf7; }
+.pl.w { font: italic 500 14px/1 var(--font-ui); color: #1c4f8f; }
+.pl.t { font: 500 12px/1 var(--font-ui); color: #3a3936; transform: translate(10px, -50%); }
+.pl.t::before { content: ""; position: absolute; left: -10px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--ink); }
+.hero-cap { display: block; max-width: 34em; text-align: left; font-size: 13px; line-height: 1.5; color: #3a3936; min-height: 0; }
+.hero-cap .key { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.hero-cap .key i { width: 12px; height: 12px; margin-left: 4px; }
 
 
 .scrolly-stage { background: var(--sea); }
@@ -256,7 +255,6 @@ body { --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: "So
 .scrolly-card, .cards-glass .scrolly-card { background: #fff; border: 1px solid #cfcdc6; border-radius: 0; box-shadow: none; text-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none; padding: 20px 22px; gap: 10px; --ink-2: #3a3936; --mute: #5f5d58; }
 .scrolly-step:not(.is-active) .scrolly-card { opacity: .35; }
-.kicker { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; font-weight: 600; color: var(--mute) !important; }
 .scrolly-card h2, .after h2, .after h3 { font-family: var(--font-ui); font-weight: 700; font-stretch: 90%; letter-spacing: -.01em; }
 .scrolly-card h2 { font-size: clamp(22px, 1.8vw, 27px); line-height: 1.1; }
 .scrolly-card > p, .scrolly-card ol, .after p { font-family: var(--font-read); font-size: 16.5px; line-height: 1.45; }
@@ -270,16 +268,16 @@ body { --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: "So
 .maplibregl-ctrl-group { border-radius: 0 !important; box-shadow: 0 0 0 1px var(--ink) !important; }
 
 @media (max-width: 760px) {
-  /* phone: the river map stands behind the title, the text sits at the bottom of the first screen */
-  .hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - var(--top)); padding: 0 20px 28px; }
-  .hero-map { position: absolute; inset: 0 0 auto 0; height: 64svh; padding: 6px 0 0; order: 0; z-index: 0; justify-content: flex-start; flex-direction: column-reverse; gap: 2px; }
-  .hero-cap { gap: 0 8px; flex-direction: row; font-size: 12px; }
-  .rp-scale button { min-width: 36px; font-size: 12px; }
-  .hero-map img { max-height: calc(100% - 64px); opacity: .9; }
-  .hero::after { content: ""; position: absolute; inset: 34svh 0 0 0; background: linear-gradient(180deg, rgb(14 20 32 / 0), var(--hero-bg) 38%); z-index: 0; pointer-events: none; }
-  .hero-text { gap: 14px; padding: 0; }
-  .hero h1 { font-size: 50px; }
-  .hero-figure .big { font-size: 68px; }
+  /* phone: the map on top, the title and sentence under it, the disclaimer last */
+  .hero { display: flex; flex-direction: column; padding: 0 20px 20px; gap: 20px; }
+  .hero-map { height: auto; padding: 16px 0 0; gap: 8px; align-items: center; }
+  .hero-plate { height: 52svh; }
+  .pl.w { font-size: 12px; } .pl.t { font-size: 10px; }
+  .hero-cap { font-size: 12px; }
+  .hero-text { gap: 16px; padding: 0; align-self: stretch; }
+  .hero h1 { font-size: 40px; }
+  .hero-figure { font-size: 18px; }
+  .hero-note { position: static; }
 }
 @media (max-width: 760px) {
   .scrolly-card { padding: 14px 16px 12px; gap: 8px; }
@@ -287,6 +285,6 @@ body { --font-ui: Archivo, "Helvetica Neue", Arial, sans-serif; --font-read: "So
   .scrolly-card > p, .scrolly-card ol { font-size: 15.5px; line-height: 1.4; }
 }
 @media (max-width: 360px) {
-  .hero h1 { font-size: 42px; }
+  .hero h1 { font-size: 34px; }
   .scrolly-card > p, .scrolly-card ol { font-size: 14.5px; }
 }
