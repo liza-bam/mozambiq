@@ -22,7 +22,12 @@ differs: layout, motion, the order of a step, See more, the key as an overlay, t
 ## Type
 
 - Larger everywhere: reading 18 px, headings 30 px, notes 15 px, small print 14 px; names on the map 14 to 17 px.
-- Headings, the cover's title and its figure: Archivo at 800, at its widest (125 %). The words: Source Serif 4. Data:
-  Source Sans 3.
-- The cover's title: 64 to 150 px with the screen, line height 0.9, white with a blue glow; its words are as wide as
+- Bars (header, chapters) grey-blue (`deep` #26324b); the panel and the key's plate dark navy-grey (`panel` #1a2338), so
+  neither merges with the black map. No glow round the panel.
+- Reading text 15 px in Inter, as in Classic map (Source Serif 4 there).
+- Headings, the cover's title and its figure: Jost at 500, a quiet geometric sans of the Futura family (OFL; Futura
+  where it is installed). The line under the figure: Jost 400. The words: Source Serif 4. Data: Source Sans 3.
+  Not used, as signs of a generated page: a wide heavy display face, a glow on the title.
+- The cover's title: 64 to 150 px with the screen, line height 0.98, plain white; its words are as wide as
   `cover-w` (520 to 1100 px). The panel is 400 px wide, the key 260 px.
+- Under the cover's words only a slight darkening (black at 45 %, fading out), never a heavy veil.
